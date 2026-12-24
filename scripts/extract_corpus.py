@@ -166,9 +166,17 @@ def clean_text(fragment: str) -> str:
 
 
 def paragraphs(fragment: str) -> list[str]:
+    """Return article paragraphs and list items in document order.
+
+    Bulleted and numbered lists are substantive content in several contributions
+    (for example the data-moat benefits in M08, the design-partner risks in M31,
+    the fundraise workflow in M33, and the research-media benefits in M43), so
+    they must be preserved alongside ``<p>`` blocks.
+    """
     out: list[str] = []
-    for m in re.finditer(r"<p[^>]*>(.*?)</p>", fragment, flags=re.S | re.I):
-        t = clean_text(m.group(1))
+    block_re = re.compile(r"<(p|li)\b[^>]*>(.*?)</\1>", flags=re.S | re.I)
+    for m in block_re.finditer(fragment):
+        t = clean_text(m.group(2))
         if t:
             out.append(t)
     return out
@@ -198,7 +206,7 @@ def extract_part1() -> list[dict]:
 
     ideas: list[dict] = []
     current_section: str | None = None
-    for idx, (kind, start, end, text, anchor) in enumerate(tokens):
+    for idx, (kind, _start, end, text, anchor) in enumerate(tokens):
         if kind == "h3":
             if text in PART1_SECTIONS:
                 current_section = text
@@ -209,9 +217,12 @@ def extract_part1() -> list[dict]:
             break
         next_start = tokens[idx + 1][1] if idx + 1 < len(tokens) else len(s)
         block = s[end:next_start]
-        about = block.find("About the Contributor")
-        if about >= 0:
-            block = block[:about]
+        # Trim article furniture: contributor cards and Substack's digest/recommendation
+        # embeds that follow the last essay in the body.
+        for marker in ("About the Contributor", 'class="digestPostEmbed', "subscription-widget-wrap"):
+            cut = block.find(marker)
+            if cut >= 0:
+                block = block[:cut]
         ps = paragraphs(block)
         if not ps:
             continue
@@ -429,7 +440,7 @@ def main() -> int:
         return 1
 
     ideas: list[dict] = []
-    for i, (entry, plan) in enumerate(zip(raw, PLAN), start=1):
+    for i, (entry, plan) in enumerate(zip(raw, PLAN, strict=True), start=1):
         code, slug, model_name = plan
         if int(code[1:]) != i:
             raise ValueError(f"Plan code {code} out of order at {i}")
@@ -461,6 +472,10 @@ def main() -> int:
             raise ValueError("Numbering mismatch")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    # Git normalizes CRLF to LF in the committed snapshots; hash the normalized
+    # bytes so manifest digests match the checked-in raw files on every platform.
+    part1_bytes = (RAW / "part1.html").read_bytes().replace(b"\r\n", b"\n")
+    part2_bytes = (RAW / "part2.html").read_bytes().replace(b"\r\n", b"\n")
     manifest = {
         "schema_version": "1.0",
         "generated_by": "scripts/extract_corpus.py",
@@ -468,16 +483,20 @@ def main() -> int:
             {
                 **{k: SOURCE_PART1[k] for k in ("part_title", "url", "published", "retrieved")},
                 "raw_file": "corpus/sources/raw/part1.html",
-                "raw_sha256": hashlib.sha256((RAW / "part1.html").read_bytes()).hexdigest(),
-                "raw_bytes": (RAW / "part1.html").stat().st_size,
+                "raw_sha256": hashlib.sha256(part1_bytes).hexdigest(),
+                "raw_bytes": len(part1_bytes),
                 "ideas": 21,
             },
             {
                 **{k: SOURCE_PART2[k] for k in ("part_title", "url", "published", "retrieved")},
                 "raw_file": "corpus/sources/raw/part2.html",
-                "raw_sha256": hashlib.sha256((RAW / "part2.html").read_bytes()).hexdigest(),
-                "raw_bytes": (RAW / "part2.html").stat().st_size,
+                "raw_sha256": hashlib.sha256(part2_bytes).hexdigest(),
+                "raw_bytes": len(part2_bytes),
                 "ideas": 25,
+                "notes": (
+                    "Committed snapshot is LF-normalized; the live fetch used CRLF line endings "
+                    "(377,499 bytes). Normalize CRLF to LF before hashing."
+                ),
             },
         ],
         "total_ideas": len(ideas),

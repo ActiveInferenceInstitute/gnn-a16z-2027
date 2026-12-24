@@ -15,66 +15,119 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--6
   published: '2026-12-16'
   heading: The models that broke our software will rebuild it
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'In short, 2027 will be the year models become part of the solution to the mess they created in 2026, as we start rebuilding our computing infrastructure.'
+idea_kind: prediction
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  Models that became exceedingly good at finding software vulnerabilities will lead
+  the rebuild of the computing stack in 2027: fixing flaws, rewriting components from
+  formal specifications with proven security properties, and designing isolation for
+  critical infrastructure that cannot be patched.
+request_or_prediction: >-
+  In 2027 models will fix vulnerabilities and rewrite software from scratch when
+  appropriate, build new code from formal specifications with machine-checked proofs
+  of security properties, and design isolation mechanisms for aging critical
+  infrastructure, extending the rebuild from applications to operating systems,
+  hypervisors, firmware, and hardware designs.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+- Models that are exceedingly good at finding vulnerabilities can locate flaws buried across decades of human-written code and aging critical infrastructure.
+- Models fix vulnerabilities and, where appropriate, rewrite components from scratch to eliminate entire classes of bugs instead of patching them one by one.
+- New code is built from formal specifications, and models prove that it satisfies specific security properties.
+- For critical infrastructure that cannot be upgraded or patched, models design isolation mechanisms that protect it from external attacks.
+- The rebuild expands from applications to operating systems, hypervisors, firmware, and hardware designs because securing applications alone leaves vulnerable foundations beneath them.
+bottleneck: >-
+  Decades of human-written code have buried flaws throughout the stack, and aging
+  critical infrastructure cannot simply be upgraded or patched; rebuilding safely
+  requires formal specifications, proofs of security properties, and isolation for
+  foundations that remain un-upgradable.
 gnn_model:
   name: Specification-First Software Rebuild
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    Security engineering lead choosing how to remediate a vulnerable computing
+    component in the software and critical-infrastructure stack.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Vulnerable legacy code
+    meaning: Decades-old human-written code with buried flaws and entire classes of bugs still present.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Spec-proven rebuild
+    meaning: Component rewritten from a formal specification with models proving it satisfies specific security properties.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Isolated legacy infrastructure
+    meaning: Critical infrastructure that cannot be upgraded or patched, protected by an isolation mechanism designed for it.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Vulnerability or attack exposure
+    meaning: Evidence of unfixed flaws, sandbox escapes, or external attack paths against the component.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Containment boundary holding
+    meaning: Observation that an isolation mechanism is shielding an un-patchable legacy system from external attacks.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Security proof passes
+    meaning: Machine-checked proof shows that rebuilt code satisfies its specified security properties.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Patch vulnerabilities
+    meaning: Fix discovered flaws in existing code without rebuilding the component from a formal specification.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Rebuild from formal specification
+    meaning: Rewrite the component from scratch against a formal spec and have models prove its security properties.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Design isolation mechanism
+    meaning: Build an isolation layer around critical infrastructure that cannot be upgraded or patched.
+  preference: >-
+    C favors a proof-verified rebuild: o2 (security proof passes) is preferred to
+    o1 (containment boundary holding), which is preferred to o0 (vulnerability or
+    attack exposure).
+  dynamics: >-
+    B makes patching incremental (vulnerable code mostly stays vulnerable), makes a
+    formal-specification rebuild move vulnerable code into the spec-proven state, and
+    makes isolation move legacy infrastructure into the isolated state while proven
+    and isolated postures persist under continued effort.
+  prior: >-
+    D starts mostly in vulnerable legacy code with some mass already on isolated
+    critical infrastructure and little on spec-proven rebuilds, matching the essay's
+    premise that decades of human-written code and aging critical infrastructure
+    carry buried flaws.
+  key_tradeoff: >-
+    Spending effort on incremental patching that leaves classes of bugs alive versus
+    committing to specification-first rewrites with proofs, or building isolation for
+    critical systems that cannot be patched at all.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: vulnerability_exposure_signal
+    semantic_type: risk
+    description: Observation of newly found vulnerabilities or exploit paths in human-written code that tells the rebuild lead what needs remediation.
+  - port: remediation_constraint_signal
+    semantic_type: state
+    description: Observation of whether a component can be upgraded or must be isolated because it is aging critical infrastructure that cannot be patched.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: remediation_mode_decision
+    semantic_type: option
+    description: Three-level signal (patch in place, rebuild from formal spec with proofs, or design isolation) that downstream verification and infrastructure models can treat as an observation.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Models reliably find and fix vulnerabilities, rewrite components from formal
+    specifications with machine-checked security proofs, and deploy isolation that
+    protects un-patchable critical infrastructure from attacks.
+  failure_signal: >-
+    Rewrites fail to prove their security properties, bugs keep recurring in patched
+    legacy code, or attacks bypass isolation of critical infrastructure.
   observable_metrics:
-  - TODO
+  - share of rebuilt code carrying machine-checked security proofs
+  - count and severity of vulnerabilities in patched versus rebuilt components
+  - number of un-patchable critical systems protected by designed isolation
+  - breadth of rebuild across applications, operating systems, hypervisors, firmware, and hardware designs
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+- >-
+  This is a coarse 3x3x3 illustrative model of the decision structure in the essay,
+  not an empirical forecast or a test of whether the 2027 prediction will come true.
+- >-
+  The model collapses three distinct remediation modes (patching, formal-spec
+  rewrite with proofs, and isolation) into three states and three actions and
+  cannot represent the full software, firmware, and hardware stack.
+- >-
+  Matrix entries are illustrative priors chosen to encode the essay's qualitative
+  claims, not estimates fitted to vulnerability or verification data.

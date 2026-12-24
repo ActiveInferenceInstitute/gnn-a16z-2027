@@ -14,66 +14,155 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--13
   published: '2026-12-16'
   heading: Build with them, not for them
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: "More and more of the founders we see in Speedrun sign design partners or pilots first and write code second. The customer shapes the product from the first commit."
+idea_kind: prescription
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  AI makes it cheap enough to ship a working prototype in a weekend that founders should sign
+  design partners or pilots first and write code second, letting a real customer shape the
+  product from the first commit. Building alongside committed partners compresses the feedback
+  loop, supplies real workflow evidence, and produces the earliest signs of product-market pull.
+request_or_prediction: >-
+  Segal describes and recommends flipping the old build-first, sell-second playbook: founders
+  sign design partners or paid pilots first, co-build a working prototype with a real customer,
+  treat partner conversations as the cheapest market test, and aim for three to five committed
+  partners with agreed success metrics that unlock paid contracts.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - AI lowers the cost of shipping a working prototype to a weekend, so a founder can co-build with a real prospective customer instead of guessing at an MVP first.
+  - Signing design partners or paid pilots first gives the founder real documents, edge cases, workflows, and data that shape the product from the first commit, while the founder stays keeper of the product vision and treats feedback as evidence rather than instructions.
+  - Hours-long feedback loops, where a partner flags a bug in the morning and an agent-assisted team ships a fix by dinner, turn partner evidence into improvements faster than a whiteboard can.
+  - Design partners and paid pilots double as sales references, making a pre-seed or seed round easier to raise than a thin demo and a deck alone.
+  - Pitching a prototype or free pilot to many prospects tests demand cheaply; partners who bring peers, expand usage, or fight to keep the product are the earliest signs of product-market fit.
+bottleneck: >-
+  Knowing what to build has become the hard part: the founder must pick three to five
+  committed partners, agree up front on success metrics that unlock a paid contract, stay
+  keeper of the product vision while treating feedback as evidence rather than instructions,
+  and avoid the four design-partner risks—the loudest partner quietly taking over the
+  roadmap, one-off custom work leaving a tool nobody else wants, friendly partners who never
+  sign a contract, and a Fortune 500 partner whose procurement cycle and security review can
+  eat a quarter or two.
 gnn_model:
   name: Design-Partner Discovery Loop
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    Founder of a pre-seed or seed-stage startup choosing how to run the next cycle of the
+    design-partner discovery loop.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Speculative build
+    meaning: >-
+      The product is built on the founder's whiteboard assumptions with no committed design
+      partner or real workflow evidence yet.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Partner-shaped learning
+    meaning: >-
+      A committed design partner is using a working prototype and feeding real documents,
+      edge cases, and workflow evidence back into fast iterations.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Validated pull
+    meaning: >-
+      Partners pay, expand usage, bring peers, or ask to roll out across their company, the
+      earliest signs of product-market fit.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Thin or no sign-up
+    meaning: >-
+      Prospects decline a pilot or offer only polite, uncommitted feedback, signaling weak
+      demand that the founder needs to investigate.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Partner engagement
+    meaning: >-
+      A partner shares real documents, edge cases, and data, flags bugs, and iterates through
+      an hours-long feedback loop.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Paid pull and expansion
+    meaning: >-
+      A partner signs a paid contract, expands usage, refers peers, or asks to roll the
+      product out across the company.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Build from the whiteboard
+    meaning: >-
+      Keep building a speculative MVP on the founder's own assumptions before finding a
+      committed customer.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Co-build with a design partner
+    meaning: >-
+      Recruit committed design partners and ship a working prototype and daily fixes alongside
+      their real workflow.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Test paid pull
+    meaning: >-
+      Pitch a prototype or free pilot to many prospects and convert committed partners against
+      agreed success metrics into paid contracts and rollout.
+  preference: >-
+    C favors validated pull: o2 (paid pull and expansion) is most preferred, o1 (partner
+    engagement) next, and o0 (thin or no sign-up) least, consistent with C=(-2.4, 0.3, 2.1).
+  dynamics: >-
+    B makes whiteboard building conservative and prone to stay in or regress toward speculative
+    build, co-building with a design partner shift probability mass into partner-shaped
+    learning, and testing paid pull convert partner engagement into validated pull; validated
+    pull decays toward earlier states under sustained solo building.
+  prior: >-
+    D starts skeptical, placing most initial mass on the speculative-build state because the
+    founder begins without a committed design partner or real customer evidence.
+  key_tradeoff: >-
+    Shipping fast alongside a partner yields real evidence and references but risks letting
+    one loud partner capture the roadmap or creating one-off custom work, while whiteboard-only
+    building avoids those dependencies but risks months spent on a product nobody wants.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: partner_workflow_evidence
+    semantic_type: evidence
+    description: >-
+      Upstream signals of partner usage, real documents, edge cases, bug reports, and
+      workflow pain that update beliefs about product evidence.
+  - port: prospect_demand_signal
+    semantic_type: market
+    description: >-
+      Observable response from prospects such as pilot sign-ups, declines, paid commitments,
+      or rollout requests that this model treats as observations of demand.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: partner_loop_action
+    semantic_type: option
+    description: >-
+      The chosen loop action (whiteboard build, co-build with a partner, or test paid pull)
+      as a three-level decision signal for downstream product and go-to-market models.
+  - port: pull_evidence_signal
+    semantic_type: evidence
+    description: >-
+      Belief-updated indicator of validated pull (paid contract, expansion, peer referrals)
+      that downstream fundraising or hiring models can consume.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    If tested, founders running a design-partner-first loop would show faster time to a
+    working prototype, higher conversion from partner or pilot to paid contract, and earlier
+    product-market-fit signals than founders who build first and sell second.
+  failure_signal: >-
+    Founders following the loop would spend months on one-off custom work without paid
+    conversion, remain dependent on a single loud partner, or show no better outcomes than
+    build-first teams.
   observable_metrics:
-  - TODO
+  - time from first partner conversation to working prototype
+  - number of committed design partners signed before writing core code
+  - conversion rate from design partner or free pilot to paid contract
+  - days from partner bug report to shipped fix
+  - rate of partner-driven usage expansion or peer referrals
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the
+    essay; it is not an empirical forecast or a test of whether design-partner-first building
+    outperforms other approaches.
+  - >-
+    The model collapses the founder's many levers (recruiting partners, scoping pilots,
+    pricing, saying no, and protecting the roadmap) into three actions and three latent states.
+  - >-
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims,
+    not estimates fitted to startup or product-discovery data.
+  - >-
+    The essay's four design-partner risks—the loudest partner quietly taking over the roadmap,
+    one-off custom work leaving a tool nobody else wants, friendly partners who give generous
+    feedback but never sign a contract, and a Fortune 500 partner whose procurement cycle and
+    security review can eat a quarter or two—are represented only indirectly as transition
+    and observation uncertainty.

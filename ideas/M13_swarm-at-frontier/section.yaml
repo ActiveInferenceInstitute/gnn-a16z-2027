@@ -14,66 +14,120 @@ source:
   anchor: https://www.a16z.news/i/229501557/andrew-tretyakov-frontier-a-swarm-will-be-useful-only-at-the-frontier
   published: '2026-12-16'
   heading: 'Andrew Tretyakov, Frontier: A swarm will be useful only at the frontier'
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'They’ll move to the problems the current model finds hardest, like formal proofs and open research questions. A swarm will always be most useful at the frontier.'
+idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  Teams of coordinating agents are worth their coordination cost only on tasks at the
+  frontier of current model capability; as models improve, the just-right number of
+  agents for any task falls, eventually to one, so swarms migrate to the hardest open
+  problems.
+request_or_prediction: >-
+  Predicts that in 2027 the just-right number of agents for a given task will fall with
+  each model generation and that swarms will move to problems current models find
+  hardest, such as formal proofs and open research questions, while advising a single
+  agent for most tasks today.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - A single capable agent often beats a multi-agent swarm on quality, cost, and latency per task because coordination adds overhead.
+  - Better models waste fewer attempts, so work that previously needed many agents fits into fewer hands, lowering the just-right swarm size each generation.
+  - More capable models can also coordinate larger swarms, letting swarms attack harder problems such as formal proofs and open research questions.
+  - As routine tasks fall within single-agent reach, swarms are pushed to the frontier where the current model struggles most.
+bottleneck: >-
+  Coordination overhead and per-task cost and latency of multi-agent teams versus the
+  capability ceiling of a single agent; swarms only pay off when a task is hard enough
+  that one agent cannot do it.
 gnn_model:
   name: Frontier-Task Swarm Allocator
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: An engineering lead or orchestrator deciding how many agents to assign to a task.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Routine task
+    meaning: Task is within reliable single-agent capability, so a swarm would add coordination overhead without a quality gain.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Near-frontier task
+    meaning: Task is at the edge of single-agent ability, where a small coordinated team reduces failed attempts.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Frontier task
+    meaning: Task is beyond single-agent reach, such as a formal proof or open research question, and needs a large coordinated swarm.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Clean single-agent success
+    meaning: A single-agent attempt solves the task cheaply and quickly, indicating a routine task.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Partial progress or small-team gain
+    meaning: A single agent struggles while a small coordinated team makes measurable progress.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Repeated single-agent failure
+    meaning: Single-agent attempts stall, the signature of a frontier task.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Single agent
+    meaning: Assign one agent to the task for the lowest coordination cost and latency.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Small coordinated swarm
+    meaning: Assign a small team of coordinating agents to a near-frontier task.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Large coordinated swarm
+    meaning: Assign a large swarm with shared coordination to a frontier task.
+  preference: >-
+    C favors efficient task resolution: o0 (clean single-agent success) is most
+    preferred, o1 (partial progress or small-team gain) next, and o2 (repeated
+    single-agent failure) least preferred.
+  dynamics: >-
+    B encodes action-conditioned progress: a single agent mostly holds routine tasks in
+    s0 but barely moves s1 or s2; a small swarm converts s1 to s0 and makes some progress
+    on s2; a large swarm converts s2 toward s1 and s0 while adding overhead on already
+    routine s0 tasks.
+  prior: >-
+    D puts most mass on routine and near-frontier tasks (s0 and s1), reflecting the
+    essay's claim that for most tasks today a single agent is the better choice and
+    frontier tasks are the exception.
+  key_tradeoff: >-
+    Paying swarm coordination cost and latency to crack tasks a single agent cannot
+    finish versus defaulting to a single agent and leaving frontier problems unsolved,
+    or over-provisioning swarms on routine work.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: task_difficulty_signal
+    semantic_type: state
+    description: Observed evidence of how far a task exceeds current single-agent capability, mapped to observations o0, o1, and o2.
+  - port: model_generation_capability
+    semantic_type: capability
+    description: Upstream readout of the current model generation's capability, which shifts the task frontier and the just-right swarm size.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: swarm_size_allocation
+    semantic_type: coordination
+    description: The chosen allocation (single agent, small swarm, or large swarm) that downstream orchestration and cost models can treat as an observation.
+  - port: frontier_task_flag
+    semantic_type: option
+    description: Signal that a task has been classified as frontier work warranting coordinated multi-agent effort.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Across successive model generations, the chosen agent count per task falls while
+    task completion quality and cost or latency hold or improve, and multi-agent
+    allocations concentrate on tasks single agents fail.
+  failure_signal: >-
+    Swarms are routinely assigned to tasks a single agent solves faster and cheaper, or
+    single-agent allocations persist on frontier tasks that coordinated teams could
+    complete.
   observable_metrics:
-  - TODO
+  - agents assigned per task over successive model generations
+  - task completion quality by allocation size
+  - cost and latency per completed task
+  - share of swarm deployments on tasks where single-agent attempts fail
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the essay's allocation
+    logic; it is not an empirical forecast of agent performance or swarm economics.
+  - >-
+    The model reduces task difficulty to three states and collapses swarm size,
+    coordination protocol, and model generation into three actions and a fixed
+    transition structure.
+  - >-
+    Matrix entries are illustrative priors encoding the essay's qualitative claims, not
+    estimates fitted to benchmark data such as the cited SQL-library bug-fixing test.
+  - >-
+    The essay's specific benchmark and agent-count anecdotes are not represented
+    numerically, and the model does not test whether the predictions hold.

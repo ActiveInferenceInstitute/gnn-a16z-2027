@@ -14,66 +14,122 @@ source:
   anchor: https://www.a16z.news/i/229501557/erik-torenberg-new-media-agents-close-the-gap-between-people-who-should-know-each-other
   published: '2026-12-16'
   heading: 'Erik Torenberg, New Media: Agents close the gap between people who should know each other'
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: "The better version we’ll see in 2027 runs agent to agent: mine talks to yours first, privately, compares what each of us wants, and only brings us the intro when both sides would say yes."
+idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  Personal agents given a standing job of finding people and opportunities worth
+  knowing will close the gap between people who should know each other by privately
+  comparing what each side wants agent to agent and bringing an introduction only
+  when both sides would say yes.
+request_or_prediction: >-
+  Erik Torenberg predicts that in 2027 personal agents will run introductions agent
+  to agent, privately comparing both sides' goals and extending an intro only on a
+  mutual yes, and that winning products will run quietly in the background, learn
+  from every yes and no, start small and invite-only, and be built around strong
+  community values.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - "Your personal agent already knows what you are working on, what you care about, and who you have been trying to reach, so it can spot overlaps that feeds and search boxes cannot surface."
+  - "Attention is scarce and crude request tools such as follows, DMs, and cold outbound increasingly fail, making permission to connect the harder problem."
+  - "One agent talks privately to the other agent, comparing what each person wants before either person is contacted."
+  - "The introduction is brought to both people only when both sides would say yes."
+  - "The system learns from every yes and no and earns trust one good introduction at a time."
+bottleneck: >-
+  Permission and mutual consent to make the connection under scarce attention:
+  privately checking whether both sides would say yes before surfacing an
+  introduction, and earning enough trust that the agent's outreach is not treated
+  as noise.
 gnn_model:
   name: Mutual-Consent Introduction Agent
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: "A personal introduction agent, for one side of a potential match or the brokering layer coordinating both, deciding how to advance a potential introduction."
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Overlap unsurfaced
+    meaning: "Two people who may benefit from knowing each other have not been matched, or their goals do not actually overlap."
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Overlap identified, consent unconfirmed
+    meaning: "A promising overlap in goals, work, or interests has been spotted, but whether both sides would say yes is not yet known."
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Mutual consent confirmed
+    meaning: "Both people's agents have confirmed that each side would welcome the introduction, so the intro can be made."
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: No overlap or decline
+    meaning: "Goals and context do not overlap meaningfully, or one side declines the connection."
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: One-sided or uncertain signal
+    meaning: "A promising overlap appears but only one side's interest is known or consent is still unclear."
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Mutual yes
+    meaning: "Both agents privately confirm that their people want to know each other and would welcome the intro."
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Scan for overlaps
+    meaning: "Run the standing background job that looks across work context and networks for people and opportunities worth knowing."
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Compare privately agent-to-agent
+    meaning: "Have my agent talk to yours first and privately compare what each person wants and cares about."
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Make the introduction
+    meaning: "Bring the intro to both people once both sides would say yes, and learn from the outcome."
+  preference: >-
+    C favors mutual consent: o2 (mutual yes) is preferred to o1 (one-sided or
+    uncertain signal), which is preferred to o0 (no overlap or decline).
+  dynamics: >-
+    B makes broad scanning the main route from unsurfaced overlap to an identified
+    match, makes private agent-to-agent comparison the strongest route from
+    identified overlap to confirmed mutual consent, and makes making an introduction
+    early, without confirmed consent, likely to be declined and regress toward no
+    overlap, while introductions with mutual consent persist.
+  prior: >-
+    D starts with most mass on the unsurfaced-overlap state, reflecting the claim
+    that most people who should know each other have not met and that discovery
+    usually depends on luck.
+  key_tradeoff: >-
+    Scanning broadly and making introductions quickly to capture opportunities
+    versus doing private agent-to-agent consent checks and withholding the intro
+    unless both sides would say yes, protecting scarce attention and trust.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: personal_context_profile
+    semantic_type: information
+    description: "What a person is working on, what they care about, and who they have been trying to reach, supplied by their personal agent."
+  - port: consent_signal
+    semantic_type: trust
+    description: "Private agent-to-agent signal of whether each side wants the connection and would say yes to an introduction."
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: introduction_decision
+    semantic_type: option
+    description: "Three-level decision signal (scan for overlaps, compare privately agent-to-agent, make the introduction) shared with the other person's agent and downstream scheduling tools."
+  - port: consent_outcome
+    semantic_type: outcome
+    description: "Record of whether both sides said yes and how the introduction was received, used to learn from every yes and no."
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Agent-to-agent introductions produce more accepted, high-quality connections
+    per unit of attention than feeds or cold outreach, with mutual consent confirmed
+    before either person is contacted.
+  failure_signal: >-
+    Introductions arrive without mutual consent and feel like noisy outreach, decline
+    rates stay high, or agents cannot surface overlaps beyond existing networks.
   observable_metrics:
-  - TODO
+  - "share of proposed introductions accepted by both sides"
+  - "number of successful introductions per person per period"
+  - "decline rate and attention cost per introduction"
+  - "diversity of matches beyond existing contacts"
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision
+    structure of the essay; it is not an empirical forecast or a test of the thesis.
+  - >-
+    The model assumes both people have agents that know enough context and can speak
+    privately; adoption, privacy, and data-sharing constraints are not modeled.
+  - >-
+    Trust and community values such as invite-only launches and strong community
+    norms are folded into observation probabilities rather than modeled as separate
+    hidden states.
+  - >-
+    Matrix entries are hand-set illustrative priors, not measured introduction or
+    consent rates.

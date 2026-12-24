@@ -15,66 +15,115 @@ source:
   anchor: https://www.a16z.news/i/229501557/eva-steinman-and-daisy-wolf-bio-health-the-physical-ai-revolution
   published: '2026-12-16'
   heading: 'Eva Steinman & Daisy Wolf, Bio + Health: The physical AI revolution'
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'In 2027, we expect physical AI to spread across the many hands-on tasks that quietly determine how much care a health system can deliver.'
+idea_kind: prediction_and_prescription
 call_to_builders: true
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  General-purpose robot models and cheaper hardware are making many hands-on clinical
+  and behind-the-scenes hospital tasks automatable for the first time; even partial
+  automation creates real value by relieving expensive, hard-to-staff roles and giving
+  physicians back hours for judgment and care.
+request_or_prediction: >-
+  Predicts that in 2027 physical AI will spread across the hands-on tasks that determine
+  how much care a health system can deliver, and invites builders working on physical
+  AI for healthcare, in or out of the operating room, to get in touch.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - Medical knowledge is easier to access than ever, but someone still has to deliver care through many small hands-on clinical and behind-the-scenes tasks.
+  - Those tasks together determine how many patients a health system and doctor can actually see, and the roles are expensive and incredibly hard to staff.
+  - General-purpose robot models and cheaper hardware make many of these tasks automatable for the first time.
+  - Even partial automation creates real value, gives physicians back hours for judgment and care only they can provide, and expands the supply of medicine.
+bottleneck: >-
+  The hands-on tasks are numerous and varied across clinical and behind-the-scenes
+  settings, and the roles are expensive and hard to staff; automation must work reliably
+  enough in practice to return physician hours and expand care supply.
 gnn_model:
   name: Hospital Physical-AI Task Router
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: A hospital operations leader or task router deciding whether to keep a hands-on care task human-only, deploy partial physical AI, or scale physical AI across tasks.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Human-only bottleneck
+    meaning: Hands-on tasks are performed entirely by scarce, expensive staff and constrain how many patients the system can see.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Partial physical-AI assistance
+    meaning: General-purpose robot models and cheaper hardware automate part of a task alongside staff, returning hours to physicians.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Scaled physical-AI task coverage
+    meaning: Physical AI spreads across clinical and behind-the-scenes tasks, expanding the supply of care.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Staffing constraint
+    meaning: Tasks are expensive and hard to staff and automation is absent or not yet viable.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Partial automation value
+    meaning: Physical AI handles part of a task, creating real value and freeing physician hours.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Expanded care supply
+    meaning: Scaled automation across tasks lets the health system and doctors see more patients.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Keep human-only
+    meaning: Continue staffing the task entirely with humans.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Deploy partial physical AI
+    meaning: Automate part of a hands-on task with general-purpose robot models and cheaper hardware.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Scale across tasks
+    meaning: Expand physical AI across clinical and behind-the-scenes tasks.
+  preference: >-
+    C favors expanded care supply: o2 (expanded care supply) is most preferred, o1
+    (partial automation value) next, and o0 (staffing constraint) least preferred.
+  dynamics: >-
+    B encodes action-conditioned automation progress: keeping tasks human-only holds s0;
+    deploying partial physical AI moves s0 to s1 and can reach s2; scaling across tasks
+    moves s1 strongly to s2 and makes s2 sticky.
+  prior: >-
+    D starts mostly in the human-only bottleneck state, reflecting the essay's starting
+    point that care still depends on scarce hands-on staff.
+  key_tradeoff: >-
+    Deploying physical AI into varied hands-on tasks before it is fully reliable versus
+    staying with human-only staffing that is expensive and hard to staff and caps care
+    supply.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: task_automation_readiness
+    semantic_type: capability
+    description: Observed readiness of general-purpose robot models and hardware for a given hands-on clinical or behind-the-scenes task.
+  - port: staffing_constraint_signal
+    semantic_type: resource
+    description: Observed staffing cost and shortage pressure for hands-on roles that physical AI could relieve.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: physical_ai_routing_decision
+    semantic_type: option
+    description: The chosen routing decision (human-only, partial physical AI, or scale across tasks) that downstream staffing and capacity models can treat as an observation.
+  - port: care_capacity_signal
+    semantic_type: outcome
+    description: The expected effect on physician hours returned and patients seen per health system.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Physical AI spreads across hands-on clinical and behind-the-scenes tasks in 2027,
+    even partial automation returns physician hours, and health systems can see more
+    patients.
+  failure_signal: >-
+    Physical AI deployments fail to work reliably in hands-on tasks or do not relieve
+    staffing constraints or expand care supply.
   observable_metrics:
-  - TODO
+  - number of hands-on tasks with physical AI deployed
+  - physician hours returned per week
+  - patients seen per health system or doctor
+  - cost and staffing gap for automated roles
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the essay's task-automation
+    logic; it is not an empirical forecast of hospital robotics adoption or a test of
+    the thesis.
+  - >-
+    The model collapses many clinical and behind-the-scenes tasks, robot capability,
+    hardware cost, and staffing constraints into three states and three actions.
+  - >-
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative
+    claims, not estimates fitted to hospital operations or robotics data.
+  - >-
+    The essay's invitation to builders is represented as a call to action, not as an
+    additional modeled agent.

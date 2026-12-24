@@ -14,66 +14,154 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--20
   published: '2026-12-16'
   heading: Experiencemaxxing
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'AI has been about outcomemaxxing. In 2027, consumers will demand experiencemaxxing.'
+idea_kind: prediction
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  After a phase in which AI was used mainly to maximize outcomes and efficiency,
+  consumers in 2027 will demand AI products that deliver immersive, fun, social,
+  and memorable experiences.
+request_or_prediction: >-
+  The contributor predicts that 2027 will produce a breakout consumer platform built
+  around immersive, AI-generated experiences that people return to because they care
+  what happens next, because their friends are there, and because it is fun.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - >-
+    AI capabilities such as better reasoning, memory, computer use, and faster image,
+    voice, and video models make ambitious interactive consumer experiences feasible.
+  - >-
+    Games can generate worlds around players' choices while stories remember what
+    happened last time and adapt as people participate.
+  - >-
+    Characters and friends can join the same experience and co-create or change it
+    together, adding relationship context that single-player, single-medium products lacked.
+  - >-
+    People return because they care what happens next and because friends are present,
+    turning immersive experiences into a breakout consumer platform.
+bottleneck: >-
+  Making experiences that are genuinely immersive and social rather than single-player
+  and confined to one medium, so that consumers get fun, status, community, agency,
+  and stories worth remembering instead of only efficiency.
 gnn_model:
   name: Experience-Seeking Consumer Choice
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    A consumer choosing how to spend their next block of attention and participation
+    among efficient utility work, solo AI experiences, and shared AI experiences.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Shallow single-player state
+    meaning: >-
+      The experience is generic, single-player, single-medium, or absent, so it
+      delivers little immersion or story worth remembering.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Responsive solo experience
+    meaning: >-
+      An AI-generated experience adapts to the consumer's choices and remembers
+      prior interactions, producing an engaging but still solo experience.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Shared immersive experience
+    meaning: >-
+      Friends or characters are present in the experience and co-create or change
+      it together, combining what happens next with community and relationship.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Flat or utilitarian outcome
+    meaning: >-
+      The activity feels like an efficient utility task or forgettable output with
+      low fun, agency, or emotional pull.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Engaging adaptive experience
+    meaning: >-
+      The experience visibly responds to choices and memory, making the consumer
+      care what happens next even though it remains mostly solo.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Shared story worth remembering
+    meaning: >-
+      The experience is fun and socially shared, with friends present and a story
+      or community worth returning to.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Use efficient utility
+    meaning: >-
+      Spend the session on an outcome-maxxing or productivity task instead of an
+      immersive experience.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Engage solo AI experience
+    meaning: >-
+      Enter a single-player AI-generated game, story, or character interaction and
+      iterate with it alone.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Invite friends to co-create
+    meaning: >-
+      Bring friends into an AI-generated experience so they are present and can
+      create and change it together.
+  preference: >-
+    C favors shared story-worthy experiences: o2 (shared story worth remembering)
+    is preferred to o1 (engaging adaptive experience), which is preferred to o0
+    (flat or utilitarian outcome).
+  dynamics: >-
+    B encodes that efficient utility use keeps or pulls the experience toward the
+    shallow state, solo immersive engagement builds the responsive solo state, and
+    inviting friends shifts probability mass further into the shared immersive state;
+    shared experiences tend to persist once friends are present.
+  prior: >-
+    D starts mostly in the shallow single-player state, reflecting the contributor's
+    observation that early AI entertainment has been largely single-player, focused
+    on one medium, and less immersive than desired.
+  key_tradeoff: >-
+    Spending attention on a familiar efficient utility task versus investing time
+    and social effort in an immersive solo or shared experience whose payoffs depend
+    on memory, friends, and whether the experience actually becomes absorbing.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: experience_engagement_signal
+    semantic_type: attention
+    description: >-
+      Observation of consumer engagement, return, and replay signals indicating
+      whether an AI experience is immersive enough to keep attention.
+  - port: social_presence_signal
+    semantic_type: coordination
+    description: >-
+      Observation of whether friends are present and participating in the same
+      experience or can be invited to co-create it.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: experience_mode_choice
+    semantic_type: attention
+    description: >-
+      Three-level consumer choice (utility task, solo experience, shared experience)
+      that media and consumer-product models can treat as an observation.
+  - port: shared_experience_signal
+    semantic_type: coordination
+    description: >-
+      Signal that an experience is socially shared and co-created, useful to
+      downstream social, community, and creator-platform models.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Consumers shift time and spending from utility tasks and single-player novelty
+    toward immersive AI experiences with memory and friends present, and return
+    because they care what happens next and because their friends are there.
+  failure_signal: >-
+    Consumer AI remains dominated by efficiency use cases or single-player,
+    single-medium novelty with high churn, and shared immersive experiences fail to
+    attract sustained return visits.
   observable_metrics:
-  - TODO
+  - share of consumer AI time spent in immersive versus utility experiences
+  - return rate and session frequency for AI-generated experiences
+  - share of experience sessions that include friends or other participants
+  - willingness to pay for immersive AI entertainment products
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of
+    the essay; it is not an empirical forecast or a test of whether a breakout
+    consumer platform appears in 2027.
+  - >-
+    The model compresses fun, status, community, agency, healthier bodies, longer
+    lives, and memorable stories into three hidden states and three observation classes.
+  - >-
+    Inviting friends is treated as an action one consumer can take, ignoring network
+    effects, platform design, and multi-user coordination complexity.
+  - >-
+    Matrix entries are explicit illustrative priors chosen to encode the essay's
+    qualitative claims, not estimates fitted to consumer engagement data.

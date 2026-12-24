@@ -15,66 +15,116 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--7
   published: '2026-12-16'
   heading: Cryptography gets built for change
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'When a cryptographic system is built with agility as a first-order design priority, a weakened assumption would then mean nothing more than a scheduled upgrade.'
+idea_kind: prediction
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  Cryptography will move from fixed, decades-long designs to systems built for change,
+  treating uncertainty about assumptions as an ordinary design constraint through
+  wider security margins, algorithm agility, and defense in depth, and spurring
+  flexible cryptographic hardware.
+request_or_prediction: >-
+  In 2027 cryptographic systems are expected to adopt security margins wide enough to
+  absorb better attacks, agility so a weakened algorithm can be replaced, and defense
+  in depth layering multiple approaches; because fixed-algorithm secure chips and
+  hardware security modules cannot be patched like software, a new generation of
+  flexible cryptographic hardware should follow.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+- Every cryptosystem rests on assumptions that may turn out to be wrong, and no one knows when unconditional cryptography will arrive.
+- Treating assumption risk as a default design constraint leads designers to widen security margins so systems can absorb better attacks.
+- Systems add agility so a weakened algorithm can be replaced in ongoing release cycles rather than after years-long redesigns.
+- Defense in depth layers multiple cryptographic approaches so one broken assumption does not compromise the whole system.
+- Since keys live in secure chips and hardware security modules built around fixed algorithms, the shift produces demand for more flexible cryptographic hardware, turning a weakened assumption into a scheduled upgrade.
+bottleneck: >-
+  Hardware is the catch: keys often live in secure chips and hardware security modules
+  built around a fixed set of algorithms that cannot be patched the way software can,
+  limiting how fast a weakened algorithm can be replaced.
 gnn_model:
   name: Crypto-Agility Upgrade Planner
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    Cryptography platform owner or security architect deciding how to harden a
+    deployed cryptographic system against assumption failure.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Rigid assumption-bound design
+    meaning: Cryptosystem chosen once around a fixed algorithm with narrow margins and no practical replacement path.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Hardened but not agile
+    meaning: Wider margins or layered defenses absorb pressure, but the algorithm remains hard to replace.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Agile and resilient design
+    meaning: Replaceable algorithms, defense in depth, and flexible hardware make assumption failure a routine upgrade.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Assumption under stress
+    meaning: Evidence that a cryptographic assumption is weakening or facing better attacks.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Hedge absorbing pressure
+    meaning: Margins or layered cryptography hold without a confirmed break of the underlying assumption.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Upgrade absorbed cleanly
+    meaning: A scheduled replacement or layered fallback handles a weakened assumption without compromising the system.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Widen security margins
+    meaning: Increase security margins on the current algorithm to absorb better attacks.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Layer defense in depth
+    meaning: Combine multiple cryptographic approaches so one broken assumption does not compromise the whole system.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
-  horizon: 12
+    name: Build agility and flexible hardware
+    meaning: Make algorithms replaceable, including in secure chips and hardware security modules, so upgrades are routine.
+  preference: >-
+    C favors cleanly absorbed changes: o2 (upgrade absorbed cleanly) is preferred to
+    o1 (hedge absorbing pressure), which is preferred to o0 (assumption under stress).
+  dynamics: >-
+    B makes widening margins mostly harden a rigid design into the hardened state,
+    layering defense in depth moves it further toward hardened resilience, and
+    building agility and flexible hardware moves both rigid and hardened systems toward
+    the agile state; agile designs persist under every action.
+  prior: >-
+    D starts mostly in the rigid assumption-bound state, reflecting the essay's premise
+    that cryptographic assumptions and designs were historically chosen once and left
+    alone for decades, with smaller mass on hardened and agile designs.
+  key_tradeoff: >-
+    Paying now to widen margins, layer defenses, and especially build algorithm
+    agility and flexible hardware before an assumption breaks, versus keeping a
+    fixed-algorithm design whose hardware cannot be patched if it does.
+  horizon: 14
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: assumption_risk_signal
+    semantic_type: risk
+    description: Observation of attacks or cryptanalytic progress that weakens a cryptographic assumption used by the system.
+  - port: hardware_agility_constraint
+    semantic_type: state
+    description: Observation of whether keys live in fixed-algorithm secure chips or hardware security modules that cannot be patched like software.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: crypto_upgrade_path
+    semantic_type: option
+    description: Three-level signal (widen margins, layer defense in depth, or build algorithm agility and flexible hardware) that downstream hardware and security models can treat as an observation.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Cryptographic systems ship with wide margins, replaceable algorithms, and layered
+    defenses at ordinary release cadence, and a weakened algorithm is replaced through
+    a scheduled upgrade rather than a crisis.
+  failure_signal: >-
+    Systems remain tied to fixed assumptions and un-patchable hardware, so a weakened
+    algorithm cannot be replaced without breaking deployments.
   observable_metrics:
-  - TODO
+  - time from weakened assumption to replacement algorithm in production
+  - number of independent cryptographic approaches layered in a system
+  - share of deployed secure chips and hardware security modules that support algorithm agility
+  - security margin maintained against improved attacks
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+- >-
+  This is a coarse 3x3x3 illustrative model of the decision structure in the essay,
+  not an empirical forecast or a test of the 2027 prediction.
+- >-
+  The model collapses three design responses (margins, defense in depth, and
+  agility with flexible hardware) into three actions and cannot represent the
+  cryptographic or hardware details of any real deployment.
+- >-
+  Matrix entries are illustrative priors chosen to encode the essay's qualitative
+  claims, not estimates fitted to cryptanalysis or hardware adoption data.
