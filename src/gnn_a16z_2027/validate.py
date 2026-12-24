@@ -12,15 +12,11 @@ from jsonschema import Draft202012Validator
 
 from . import gnn
 from .paths import (
-    IDEA_DIR_RE,
     IDEAS_DIR,
     ROOT,
     SCHEMA_DIR,
     corpus_ideas,
-    idea_dir,
-    load_section,
     load_yaml,
-    model_path,
     section_path,
 )
 
@@ -161,7 +157,6 @@ def validate_gnn_text(path: Path, section: dict[str, Any]) -> tuple[list[str], d
     if "TODO" in text:
         errs.append("model.gnn.md still contains TODO placeholder text")
     secs = parse_gnn_sections(text)
-    found_order = [s for s in CANONICAL_SECTIONS if s in secs]
     missing = [s for s in CANONICAL_SECTIONS if s not in secs]
     if missing:
         errs.append(f"model.gnn.md missing canonical sections: {missing}")
@@ -228,7 +223,6 @@ def validate_all(
     schema = json.loads((SCHEMA_DIR / "section.schema.json").read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
     ideas = corpus_ideas()
-    corpus_by_code = {x["code"]: x for x in ideas}
     selected = [x for x in ideas if codes is None or x["code"] in codes]
     gnn_exe = gnn.find_gnn()
     use_gnn = bool(run_gnn and gnn_exe)

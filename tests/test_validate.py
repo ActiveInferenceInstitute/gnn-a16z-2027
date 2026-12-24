@@ -43,10 +43,7 @@ def test_m01_passes_without_gnn_cli():
 
 
 def test_unfinished_skeleton_fails_validation_without_gnn_cli():
-    # Use a temporary copy of the corpus/schema layout so the test is independent
-    # of how many batch branches have been merged into the working tree.
-    import gnn_a16z_2027.validate as v
-
+    # Independent of how many batch branches have been merged into the working tree.
     code = "M46"
     if not section_path(code).exists():
         pytest.skip("M46 directory not present")

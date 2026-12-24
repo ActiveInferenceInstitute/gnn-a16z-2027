@@ -206,7 +206,7 @@ def extract_part1() -> list[dict]:
 
     ideas: list[dict] = []
     current_section: str | None = None
-    for idx, (kind, start, end, text, anchor) in enumerate(tokens):
+    for idx, (kind, _start, end, text, anchor) in enumerate(tokens):
         if kind == "h3":
             if text in PART1_SECTIONS:
                 current_section = text
@@ -440,7 +440,7 @@ def main() -> int:
         return 1
 
     ideas: list[dict] = []
-    for i, (entry, plan) in enumerate(zip(raw, PLAN), start=1):
+    for i, (entry, plan) in enumerate(zip(raw, PLAN, strict=True), start=1):
         code, slug, model_name = plan
         if int(code[1:]) != i:
             raise ValueError(f"Plan code {code} out of order at {i}")
