@@ -62,7 +62,7 @@ def test_source_paragraphs_are_complete_and_attributed():
 def test_call_to_builders_flags():
     ideas = {x["code"]: x for x in load_corpus()["ideas"]}
     flagged = [code for code, x in ideas.items() if x["call_to_builders"]]
-    assert flagged == ["M17", "M29", "M32", "M41"]
+    assert flagged == ["M17", "M29", "M30", "M31", "M32", "M41"]
     # The contributor pairs with ampersands/commas are split correctly.
     assert ideas["M08"]["contributors"] == ["Angela Strange", "James da Costa"]
     assert ideas["M25"]["contributors"] == ["Dan Boneh", "Ittai Abraham"]

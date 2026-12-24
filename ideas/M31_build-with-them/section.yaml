@@ -16,7 +16,7 @@ source:
   heading: Build with them, not for them
   excerpt: "More and more of the founders we see in Speedrun sign design partners or pilots first and write code second. The customer shapes the product from the first commit."
 idea_kind: prescription
-call_to_builders: false
+call_to_builders: true
 thesis: >-
   AI makes it cheap enough to ship a working prototype in a weekend that founders should sign
   design partners or pilots first and write code second, letting a real customer shape the

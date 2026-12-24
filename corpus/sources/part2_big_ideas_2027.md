@@ -36,7 +36,7 @@ We have seen talent flock to address AI safety problems and believe that ultimat
 
 ### M24 — Security is the New Moat
 
-*Joel de la Garza (Frontier)*
+*Joel de la Garza (Information Security)*
 
 Anthropic’s release of Mythos was a Copernican turn for the security industry. Whether the security industry liked to admit it or not, security through obscurity was the core of how we protected most systems. Mythos proved that AI models could not only competently hack things, but they could do it at a scale and cost that made any potential system vulnerability exploitable. This has led to a Cambrian explosion in security vulnerabilities and attacks. With the cost of open-weight models moving towards zero and the release of open source penetration testing harnesses everything that can be hacked will be hacked and done so for very little money in a short period of time.
 

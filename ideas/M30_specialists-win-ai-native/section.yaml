@@ -16,7 +16,7 @@ source:
   heading: Why specialists will win in AI-native startups
   excerpt: 'Generalists think AI agents are turning them into specialists. I think the bigger opportunity runs counter: agents let specialists operate as generalists, while maintaining their unique edge.'
 idea_kind: prediction_and_prescription
-call_to_builders: false
+call_to_builders: true
 thesis: >-
   AI agents let spiky specialists operate as generalists while keeping their unique
   non-consensus edge, so AI-native startups that hire uncomfortably spiky

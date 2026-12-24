@@ -113,7 +113,7 @@ BATCHES = {
 PART2_TEAMS = {
     22: "Growth",
     23: "Infrastructure",
-    24: "Frontier",
+    24: "Information Security",
     25: "Frontier",
     26: "Frontier",
     27: "Frontier",
@@ -313,7 +313,8 @@ def call_to_builders(paragraphs_: list[str]) -> bool:
     joined = " ".join(paragraphs_)
     return bool(
         re.search(
-            r"we[’']d love to (talk|meet|hear)|if you[’']re (building|working on)[^.]*we[’']d love",
+            r"(?:we[’']d|we would|speedrun team would|team would) love to (talk|meet|hear)"
+            r"|if you[’']re (building|working on)[^.]*(?:love to (talk|meet|hear))",
             joined,
             flags=re.I,
         )
@@ -504,7 +505,7 @@ def main() -> int:
         "extraction_date": date.today().isoformat(),
         "notes": [
             "Idea order is publication order: Part 1 ideas 1-21, Part 2 ideas 22-46.",
-            "Part 2 contributor team labels are read from contributor bios in the article.",
+            "Part 2 contributor team labels are read from contributor bios; M24's bio names information security but no team, so a descriptive practice label is used.",
             "The frozen planned_model_name values are the GNN ModelName for each idea.",
         ],
     }

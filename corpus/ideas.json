@@ -93,7 +93,7 @@
     "extraction_date": "2026-12-24",
     "notes": [
       "Idea order is publication order: Part 1 ideas 1-21, Part 2 ideas 22-46.",
-      "Part 2 contributor team labels are read from contributor bios in the article.",
+      "Part 2 contributor team labels are read from contributor bios; M24's bio names information security but no team, so a descriptive practice label is used.",
       "The frozen planned_model_name values are the GNN ModelName for each idea."
     ]
   },
@@ -774,7 +774,7 @@
       "contributors": [
         "Joel de la Garza"
       ],
-      "contributor_team": "Frontier",
+      "contributor_team": "Information Security",
       "paragraphs": [
         "Anthropic’s release of Mythos was a Copernican turn for the security industry. Whether the security industry liked to admit it or not, security through obscurity was the core of how we protected most systems. Mythos proved that AI models could not only competently hack things, but they could do it at a scale and cost that made any potential system vulnerability exploitable. This has led to a Cambrian explosion in security vulnerabilities and attacks. With the cost of open-weight models moving towards zero and the release of open source penetration testing harnesses everything that can be hacked will be hacked and done so for very little money in a short period of time.",
         "As these forces continue to make software easier to build and even cheaper to attack, enterprise value will accrue to vendors that customers can trust to protect their assets and data. Features can and will be copied, but earning and keeping customer trust will become the primary way to grow and protect your business. Companies that invest in security will thrive while those that do not will be overrun by the autonomous attacking hordes."
@@ -953,7 +953,7 @@
       "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
       "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--12",
       "source_heading": "Why specialists will win in AI-native startups",
-      "call_to_builders": false,
+      "call_to_builders": true,
       "word_count": 345
     },
     {
@@ -989,7 +989,7 @@
       "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
       "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--13",
       "source_heading": "Build with them, not for them",
-      "call_to_builders": false,
+      "call_to_builders": true,
       "word_count": 492
     },
     {
