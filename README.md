@@ -79,7 +79,7 @@ The raw source pages, clean archives, and extracted paragraph-level corpus are i
 | `interop/` | Interoperability chains and design notes. |
 | `evidence/` | GNN validation, extraction, rendering, PyMDP execution, and interop evidence. |
 | `manuscript/` | IMRAD paper source, narrative, LaTeX, PDF, HTML, and per-model cards. |
-| `tests/` | 95 unit/integration tests covering corpus, sections, models, interop, evidence, catalog, and paper. |
+| `tests/` | 96 tests (95 pass, 1 conditional skip with `GNN_HOME`) covering corpus, sections, models, interop, evidence, catalog, and paper. |
 
 ## Reproduce
 
