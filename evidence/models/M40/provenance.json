@@ -1,0 +1,68 @@
+{
+  "code": "M40",
+  "model_file": "ideas/M40_agentic-mechanism-design/model.gnn.md",
+  "model_file_sha256": "97cd01461041fbdb93875842d02cff6ce32bdf2ab048bb665680af683c67234a",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Agentic_Marketplace_Mechanism_pymdp.py",
+    "artifact_sha256": "16d5587b401a55ed2cf41b9d706ce693f0efec6c48c875f74ad71fce80731347",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 3.0696,
+    "artifact_sha256": "16d5587b401a55ed2cf41b9d706ce693f0efec6c48c875f74ad71fce80731347",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 15,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

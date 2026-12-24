@@ -1,0 +1,68 @@
+{
+  "code": "M45",
+  "model_file": "ideas/M45_vibe-coding-to-vibe-crafting/model.gnn.md",
+  "model_file_sha256": "9e448afe90c08989fa6b4177b34332ee2dda354468c795d96a91e82b2742127f",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Taste-Details_Craft_Loop_pymdp.py",
+    "artifact_sha256": "30f24b49cd8f25cccf708a4d095e43627adf0991dd72ceadd07295ac7b2310bf",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 2.3919,
+    "artifact_sha256": "30f24b49cd8f25cccf708a4d095e43627adf0991dd72ceadd07295ac7b2310bf",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 12,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

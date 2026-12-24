@@ -1,0 +1,1028 @@
+{
+  "ok": true,
+  "gnn_cli": "/Volumes/GitVault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation/.venv/bin/gnn",
+  "gnn_validation_requested": true,
+  "gnn_validation_ran": true,
+  "selected_codes": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M29",
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34",
+    "M35",
+    "M36",
+    "M37",
+    "M38",
+    "M39",
+    "M40",
+    "M41",
+    "M42",
+    "M43",
+    "M44",
+    "M45",
+    "M46"
+  ],
+  "counts": {
+    "selected": 46,
+    "passed": 46,
+    "failed": 0
+  },
+  "ideas": {
+    "M01": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M01_cost-down-everything",
+      "model_name": "Cost-Down Learning Curve",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M02": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M02_superhuman-hardware-engineering",
+      "model_name": "Atoms-in-the-Loop Hardware Studio",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M03": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M03_machine-ergonomics",
+      "model_name": "Machine-Ergonomic Factory Retrofitter",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M04": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M04_physical-design-loop",
+      "model_name": "Physical Design Verification Loop",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M05": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M05_bits-wedge-atoms-prize",
+      "model_name": "Bits-to-Atoms Crossing",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M06": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M06_self-improving-harness",
+      "model_name": "Self-Improving Harness",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M07": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M07_every-team-like-engineering",
+      "model_name": "Goal-to-Experiment Business Loop",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M08": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M08_enterprise-owns-intelligence",
+      "model_name": "Sovereign Enterprise Reward Model",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M09": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M09_human-coordination-capability",
+      "model_name": "Coordination-Aware Change Agent",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M10": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M10_multi-enterprise-agents",
+      "model_name": "Verifiable Cross-Enterprise Delegation",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M11": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M11_agentic-watercooler",
+      "model_name": "Engineered Serendipity Broker",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M12": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M12_agents-close-intro-gap",
+      "model_name": "Mutual-Consent Introduction Agent",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M13": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M13_swarm-at-frontier",
+      "model_name": "Frontier-Task Swarm Allocator",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M14": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M14_model-the-scientist",
+      "model_name": "Scientist-Trace R&D Learner",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M15": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M15_bio-computing-commercial",
+      "model_name": "Bio-Computing Validation Gate",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M16": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M16_phase-infinity-convergence",
+      "model_name": "Phase-Infinity Evidence Loop",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M17": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M17_physical-ai-healthcare",
+      "model_name": "Hospital Physical-AI Task Router",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M18": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M18_brain-breakout-year",
+      "model_name": "Brain-Interface Translation Cycle",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M19": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M19_world-model-intuition",
+      "model_name": "Inverse-Question World Model",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M20": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M20_ai-mathematical-modeling",
+      "model_name": "Model-Formulation Search Loop",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M21": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M21_scientific-paradigm-cracks",
+      "model_name": "Anomaly-Replication Paradigm Probe",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M22": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M22_cyber-stack-rebuilt-efficacy",
+      "model_name": "Continuous-Efficacy Defense Stack",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M23": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M23_ai-safety-becomes-security",
+      "model_name": "Containment-and-Monitor Gate",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M24": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M24_security-new-moat",
+      "model_name": "Trust-Moat Investment Game",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M25": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M25_models-rebuild-software",
+      "model_name": "Specification-First Software Rebuild",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M26": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M26_cryptography-built-for-change",
+      "model_name": "Crypto-Agility Upgrade Planner",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M27": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M27_ai-native-programming-verification",
+      "model_name": "Spec-Led Verification Workflow",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M28": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M28_make-agentic-hacking-costly",
+      "model_name": "Deception-Defense Cost Raiser",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M29": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M29_billion-dollar-lemonade-stand",
+      "model_name": "AI-Native Student Venture Launch",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M30": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M30_specialists-win-ai-native",
+      "model_name": "Spiky-Specialist Team Assembly",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M31": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M31_build-with-them",
+      "model_name": "Design-Partner Discovery Loop",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M32": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M32_agents-no-skin-in-game",
+      "model_name": "Accountable-Cofounder Escalation",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M33": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M33_fundraise-function-call",
+      "model_name": "Permissioned Seed-Round Matching",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M34": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M34_revenue-new-pre-seed",
+      "model_name": "Traction-First Seed Screen",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M35": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M35_dming-the-hiring-manager",
+      "model_name": "Hiring-Manager Honeypot",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M36": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M36_hiring-signal-edit-history",
+      "model_name": "Revision-History Talent Signal",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M37": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M37_experiencemaxxing",
+      "model_name": "Experience-Seeking Consumer Choice",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M38": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M38_imagination-to-products",
+      "model_name": "Imagine-to-Make Custom Product",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M39": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M39_proactive-commerce",
+      "model_name": "Pre-Intent Proactive Commerce",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M40": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M40_agentic-mechanism-design",
+      "model_name": "Agentic Marketplace Mechanism",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M41": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M41_tiny-social-network",
+      "model_name": "Tiny-Network Trust Filter",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M42": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M42_offline-world-online",
+      "model_name": "Conversational Offline Marketplace",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M43": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M43_research-media-as-access",
+      "model_name": "Lab-to-Media Distribution Funnel",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M44": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M44_new-media-gets-old",
+      "model_name": "Media-Cycle Position Tracker",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M45": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M45_vibe-coding-to-vibe-crafting",
+      "model_name": "Taste-Details Craft Loop",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    },
+    "M46": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "dir": "ideas/M46_fourth-age-of-orality",
+      "model_name": "Voice-to-Writing Thought Loop",
+      "gnn": {
+        "ok": true,
+        "valid": true,
+        "compliance": {
+          "level": "compliance",
+          "compliant": true,
+          "missing_sections": []
+        },
+        "variables_count": 12,
+        "connections_count": 11,
+        "error": null,
+        "stderr_tail": "",
+        "stdout_tail": ""
+      }
+    }
+  },
+  "global_errors": []
+}

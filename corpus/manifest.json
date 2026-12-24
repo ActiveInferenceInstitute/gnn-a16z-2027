@@ -18,9 +18,10 @@
       "published": "2026-12-16",
       "retrieved": "2026-12-24",
       "raw_file": "corpus/sources/raw/part2.html",
-      "raw_sha256": "38a2c65df7238c220798f88c5136c8cc59d43efa21a936379f90ae83cb5b4672",
-      "raw_bytes": 377499,
-      "ideas": 25
+      "raw_sha256": "aa94bac9aefe3ab9a5ac07adea95a0628c5463f9ca7bd4f8a1cf348c37b01ebd",
+      "raw_bytes": 377417,
+      "ideas": 25,
+      "notes": "Committed snapshot is LF-normalized; the live fetch used CRLF line endings (377,499 bytes). Normalize CRLF to LF before hashing."
     }
   ],
   "total_ideas": 46,
@@ -91,7 +92,7 @@
   "extraction_date": "2026-12-24",
   "notes": [
     "Idea order is publication order: Part 1 ideas 1-21, Part 2 ideas 22-46.",
-    "Part 2 contributor team labels are read from contributor bios in the article.",
+    "Part 2 contributor team labels are read from contributor bios; M24's bio names information security but no team, so a descriptive practice label is used.",
     "The frozen planned_model_name values are the GNN ModelName for each idea."
   ]
 }

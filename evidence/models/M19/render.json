@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "data": {
+    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M19_world-model-intuition/model.gnn.md",
+    "framework": "pymdp",
+    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M19-vbjux2iu/render",
+    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M19-vbjux2iu/gnn-render-jbw4ztrr",
+    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M19-vbjux2iu/gnn-render-jbw4ztrr/model.gnn/pymdp/Inverse-Question_World_Model_pymdp.py"
+  },
+  "error": null,
+  "meta": {
+    "version": "2026.12.16",
+    "command": "render"
+  }
+}

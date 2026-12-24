@@ -14,66 +14,119 @@ source:
   anchor: https://www.a16z.news/i/229501557/seema-amble-apps-every-team-operates-like-engineering
   published: '2026-12-16'
   heading: 'Seema Amble, Apps: Every team operates like engineering'
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: "A system needs to exist that connects a business goal to experiments, live rollouts, and a record of which decisions worked."
+idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  Companies will reorganize work so agents take a messy business goal and run the
+  change-measure-decide loop that coding agents already demonstrate across marketing,
+  onboarding, pricing, claims, and other measurable teams, and a system connecting a
+  business goal to experiments, live rollouts, and a decision record will be needed.
+request_or_prediction: >-
+  Seema Amble predicts that every team will increasingly operate like engineering as
+  agents act across a team's tools to pursue measurable goals, and points builders to
+  the missing system that connects a business goal to simulations, live rollouts, and
+  a record of which decisions worked.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - "Coding agents established the template: an agent makes a change, runs it, measures the result, and uses that result to decide what to try next."
+  - "Agents act across the tools a team uses and observe how a decision turned out, while falling model costs unlock simulations at scale."
+  - "An agent given a measurable goal tests campaigns or options against simulated buyers, then runs the most promising ones with a small live audience."
+  - "The gap between predicted and actual outcomes shapes where the next dollar goes, while environments calibrated against real outcomes keep the loop honest."
+  - "Because pilots that once took months can be tried far more often, the contribution expects teams to try roughly 1000x more ideas."
+bottleneck: >-
+  Turning a business goal into an operational loop requires places for agents to
+  experiment, environments kept calibrated against real outcomes, control over which
+  experiments reach customers, and an audit trail of what the agent tried and why;
+  the approach starts where outcomes are measurable and enough history exists to build
+  a believable simulation.
 gnn_model:
   name: Goal-to-Experiment Business Loop
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: "An experiment-orchestrating agent, or the business experiment system guiding it, that pursues a measurable business goal and chooses how to spend the next unit of effort."
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Off-target and uncalibrated
+    meaning: "The agent's hypotheses are unvalidated and the simulation may diverge from real buyer or customer outcomes."
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Promising candidate under live test
+    meaning: "A candidate move has emerged from simulation and is being tested with a small live audience while predicted and actual results remain uncertain."
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Validated outcome
+    meaning: "A decision has been shown to move the business goal under calibrated real-world measurement and is ready to scale."
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Prediction-reality gap
+    meaning: "Measured results miss the goal and simulation predictions diverge from what actually happened."
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Promising but unconfirmed signal
+    meaning: "Simulation or a small live pilot shows partial lift toward the goal without enough evidence to commit."
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Validated goal progress
+    meaning: "A live, calibrated measurement shows the move closes the gap to the stated business goal."
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Simulate candidates
+    meaning: "Run many cheap experiments against simulated buyers or calibrated environments to search the option space."
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Run small live pilot
+    meaning: "Test the most promising candidate with a limited live audience and compare predicted with actual outcomes."
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Scale validated move
+    meaning: "Roll the proven decision out to customers and record what was tried and why."
+  preference: >-
+    C favors validated progress toward the business goal: o2 (validated goal
+    progress) is preferred to o1 (promising but unconfirmed signal), which is preferred
+    to o0 (prediction-reality gap).
+  dynamics: >-
+    B makes simulated experiments strong at exploring from the off-target state but
+    weak at final validation, makes a small live pilot the main path from promising
+    candidate to validated outcome, and makes premature scaling from an unvalidated
+    state likely to waste budget and regress.
+  prior: >-
+    D places most mass on the off-target and uncalibrated state because a new business
+    goal begins with untested hypotheses and simulations that are not yet trusted.
+  key_tradeoff: >-
+    Spending cheap simulated iterations to search broadly versus paying for live pilots
+    and full rollouts that can actually validate a move against real customer outcomes.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: business_goal_signal
+    semantic_type: outcome
+    description: "Measured progress toward the business goal, such as qualified leads, onboarding time, or churn, that the agent treats as an observation."
+  - port: simulation_calibration_signal
+    semantic_type: evidence
+    description: "Evidence on how closely simulated or predicted experiment results match live outcomes, used to judge whether a candidate is validated."
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: experiment_allocation_decision
+    semantic_type: option
+    description: "Three-level signal (simulate, small live pilot, scale) describing how the agent will spend the next unit of experiment budget."
+  - port: experiment_audit_record
+    semantic_type: evidence
+    description: "Record of what the agent tried, which experiment reached customers, and why, usable downstream for auditing and learning."
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Agents given a measurable business goal try many more experiments per unit budget,
+    calibrate predictions against live outcomes, and reach the goal faster with a
+    usable decision audit trail.
+  failure_signal: >-
+    Simulations stay uncalibrated, live rollouts miss the target or expose customers
+    to failed experiments, or organizations cannot connect goals to experiments and
+    records of what was tried.
   observable_metrics:
-  - TODO
+  - "number of experiments tried per unit budget"
+  - "gap between predicted and realized experiment outcomes"
+  - "measured progress toward the stated business goal"
+  - "share of live rollouts preceded by a recorded decision rationale"
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision
+    structure of the essay; it is not an empirical forecast or a test of the thesis.
+  - >-
+    The essay's preconditions (measurable outcomes, enough history for a believable
+    simulation, and more options than anyone has time to try) are assumed rather than
+    modeled.
+  - >-
+    Matrix entries are hand-set illustrative priors, not fitted parameters, and the
+    model collapses diverse business functions and experiment types into three hidden
+    states, three observation classes, and three actions.

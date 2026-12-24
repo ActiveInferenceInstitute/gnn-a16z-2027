@@ -14,66 +14,117 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--8
   published: '2026-12-16'
   heading: AI-native programming changes how we design and verify software (but leave more room for human programmers)
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'AI makes widespread formal verification plausible at scale because it can produce both an implementation and a machine-checkable proof that the implementation satisfies some specification.'
+idea_kind: prediction
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  As AI multiplies the amount of code written, pressure to avoid "AI slop" will push
+  software toward widespread formal verification in which AI produces both
+  implementations and machine-checkable proofs, while humans focus on declarative
+  specifications and gatekeeping spec libraries.
+request_or_prediction: >-
+  In 2027, Neu expects AI to write implementations together with machine-checkable
+  proofs against specifications, humans to move from imperative algorithms to
+  declarative specs and spec review, and AI-native programming to leave more room
+  for human programmers in different roles.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+- AI multiplies the amount of code written, so avoiding AI slop requires fewer bugs per line and creates pressure toward formal verification.
+- AI can produce both an implementation and a machine-checkable proof that the implementation satisfies a specification, making widespread formal verification plausible at scale.
+- Humans leave imperative algorithm-writing to AI and focus on declarative specifications that precisely express creator intent and user wants.
+- Agents reuse and adapt fragments from multiple open-source repositories and prove the combined code satisfies the spec, while humans gatekeep and review contributions to reusable spec libraries.
+- Existing languages and abstractions may prove a poor fit for specs, driving new tools, and as with compilers, more human programmers may be needed in different roles.
+bottleneck: >-
+  Specifications and oversight are the hard part: humans must express intent
+  precisely and carefully review AI-assisted specs, because using AI as a heuristic
+  spec writer without oversight risks bugs creeping back in by way of the spec, and
+  current languages may fit specs poorly.
 gnn_model:
   name: Spec-Led Verification Workflow
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    Software team lead choosing how a component is specified, implemented, and
+    verified in an AI-native programming workflow.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Unverified AI-generated code
+    meaning: Implementation produced without a formally checked specification, carrying AI-slop bug risk.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Machine-checked implementation
+    meaning: AI generated an implementation together with a proof that it satisfies the specification.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Reviewed reusable specification
+    meaning: Human-gatekept specification in a spec library serves as ground truth for reuse and contributions.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Bug or spec gap
+    meaning: A defect, failed check, or ambiguous specification reveals risk of bugs creeping in.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Proof check succeeds
+    meaning: Machine-checkable proof verifies the implementation against its specification.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Spec adopted and reviewed
+    meaning: A human-reviewed specification becomes reusable ground truth for downstream implementations.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Ship AI-written code unverified
+    meaning: Let AI write code directly without a formal specification or machine-checkable proof.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Generate implementation and proof
+    meaning: Have AI produce both the implementation and a machine-checkable proof against a specification.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
-  horizon: 12
+    name: Author and gatekeep reusable spec
+    meaning: Write or carefully review a declarative specification for a reusable spec library.
+  preference: >-
+    C favors a reviewed reusable specification as ground truth: o2 (spec adopted and
+    reviewed) is preferred to o1 (proof check succeeds), which is preferred to o0
+    (bug or spec gap).
+  dynamics: >-
+    B makes shipping unverified code keep or pull the workflow toward unverified code,
+    drives generation of an implementation with proof toward the machine-checked
+    state, and moves authoring or gatekeeping a spec toward the reviewed reusable
+    specification state; reviewed specs persist under continued work.
+  prior: >-
+    D starts mostly in unverified AI-generated code with smaller mass on
+    machine-checked implementations and reviewed specs, reflecting the essay's
+    starting pressure of AI-multiplied code volume and emerging formal verification.
+  key_tradeoff: >-
+    Shipping AI-written code quickly without verification versus investing in
+    precise specifications, machine-checkable proofs, and human gatekeeping that
+    keeps the spec trustworthy as ground truth.
+  horizon: 10
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: code_volume_signal
+    semantic_type: information
+    description: Observation of AI-multiplied code output and the resulting bug pressure that motivates stronger verification.
+  - port: spec_intent_signal
+    semantic_type: state
+    description: Observation of whether a declarative specification clearly captures human creator intent and user wants.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: verification_workflow_choice
+    semantic_type: option
+    description: Three-level signal (ship unverified code, generate implementation with proof, or author and gatekeep a reusable spec) that downstream development-tool models can treat as an observation.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Formal verification becomes widespread, AI delivers implementations with
+    machine-checkable proofs, and human effort shifts to authoring and gatekeeping
+    specifications and reusable spec libraries.
+  failure_signal: >-
+    AI-written code remains largely unverified, proofs fail to keep pace with code
+    volume, or specs drift from human intent so bugs enter through the spec.
   observable_metrics:
-  - TODO
+  - share of AI-written code accompanied by machine-checkable proofs
+  - bugs per line in AI-generated software
+  - number of reusable specifications maintained with human review
+  - number of human programmers and share working on specifications
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+- >-
+  This is a coarse 3x3x3 illustrative model of the decision structure in the essay,
+  not an empirical forecast or a test of the 2027 prediction.
+- >-
+  The model collapses AI-native practices (spec authoring, proof generation,
+  library gatekeeping, and tooling change) into three actions and three states and
+  does not model proof-assistant or language semantics.
+- >-
+  Matrix entries are illustrative priors chosen to encode the essay's qualitative
+  claims, not estimates fitted to software-engineering or verification data.

@@ -36,7 +36,7 @@ We have seen talent flock to address AI safety problems and believe that ultimat
 
 ### M24 — Security is the New Moat
 
-*Joel de la Garza (Frontier)*
+*Joel de la Garza (Information Security)*
 
 Anthropic’s release of Mythos was a Copernican turn for the security industry. Whether the security industry liked to admit it or not, security through obscurity was the core of how we protected most systems. Mythos proved that AI models could not only competently hack things, but they could do it at a scale and cost that made any potential system vulnerability exploitable. This has led to a Cambrian explosion in security vulnerabilities and attacks. With the cost of open-weight models moving towards zero and the release of open source penetration testing harnesses everything that can be hacked will be hacked and done so for very little money in a short period of time.
 
@@ -132,6 +132,14 @@ The search for design partners is also the cheapest market test a founder can ru
 
 The design-partner-first approach has real risks. Watch for these four:
 
+The loudest design partner quietly takes over your roadmap.
+
+Too much one-off custom work leaves you with a tool nobody else wants.
+
+Friendly partners who give generous feedback but never sign a contract.
+
+A Fortune 500 partner that brings credibility, along with a long procurement cycle and a security review that can eat a quarter or two.
+
 The founders who get this right pick three to five partners who are committed to their success. They agree with each partner up front on the success metrics that will unlock a paid contract. They remain the keepers of their product vision and treat partner feedback as evidence rather than instructions. Most of all, they build enough trust and rapport to say “no” to unreasonable demands.
 
 AI made building cheap. Knowing what to build is now the hard part. When design partners bring in their peers, expand their usage or fight to keep the product, you’ve found more than a customer. You’ve found the earliest signs of product-market fit, months before you would have guessed your way there.
@@ -163,6 +171,14 @@ In 2027 it does. A founder will raise a seed round the way she spins up a server
 We have run the prototype. At a16z speedrun’s last Demo Day, ~2K investors asked for 9K+ introductions to 80 companies in just a few days. The investors who register already ask us for an API, not a deck, and founders ask for the platform as a protocol their agents can call. What is missing is the call that joins them.
 
 Here’s the future workflow:
+
+Discover: the investor describes the company she wants in a sentence and agents find it in repos, hiring pages and customer reviews before any database does.
+
+Verify: the founder connects billing, bank and cap table once, and nobody asks whether the number is true.
+
+Stage: a first believer, a seed lead and a multistage fund see the same company the same day and each take the piece they are built for.
+
+Close: a standard term sheet, a SAFE that chases its own signature, a person who signs.
 
 This is not a listing. Open seed markets have existed since 2016 (remember crowd-funding?) and the best founders never listed, because being visibly for sale is a bad signal. The call is private, verified and permissioned, and nobody else knows it was made.
 
@@ -293,6 +309,12 @@ In 2027, AI will use these existing channels to bring the rest of the economy on
 There’s a massive demand for good science communication and research media. PMF is there and YC is already entering the market with its Paper Club series (160k+ views).
 
 Creating media that helps research labs with science communication and the distribution of their research could have a lot of benefits:
+
+Catching spinouts early (e.g., Tutor Intelligence out of MIT CSAIL, many spinouts from the Fluid Interfaces group at MIT Media Lab)
+
+Building relationships early to scout emerging talent from BAIR, SAIL, the Baker Lab, etc., whether to fund them or place them at a portco. It could be especially relevant if the next big waves are in bio and physical AI.
+
+Build goodwill that attaches to the a16z brand.
 
 The bar for prestige research media is quite low. Format wise this could be an extension of originals where we go directly to the labs and give them a distribution platform for their research. It could also make sense as a collab with MTS.
 

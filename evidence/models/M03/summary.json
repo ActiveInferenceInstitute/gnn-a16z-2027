@@ -1,0 +1,28 @@
+{
+  "code": "M03",
+  "model_name": "Machine-Ergonomic Factory Retrofitter",
+  "gnn_valid": true,
+  "variables": 12,
+  "connections": 11,
+  "parsed_num_states": 3,
+  "parsed_num_observations": 3,
+  "parsed_num_actions": 3,
+  "rendered": true,
+  "executed": true,
+  "simulation_success": true,
+  "num_timesteps": 16,
+  "observation_counts": [
+    5,
+    2,
+    9
+  ],
+  "action_counts": [
+    0,
+    0,
+    16
+  ],
+  "mean_variational_free_energy": 0.9895271807909012,
+  "mean_neg_efe": 1.1388513389974833,
+  "all_beliefs_valid": true,
+  "runtime_seconds": 3.1309
+}

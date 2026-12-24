@@ -1,0 +1,562 @@
+{
+  "status": "success",
+  "data": {
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "A_matrix": [
+      [
+        0.86,
+        0.18,
+        0.04
+      ],
+      [
+        0.1,
+        0.68,
+        0.16
+      ],
+      [
+        0.04,
+        0.14,
+        0.8
+      ]
+    ],
+    "B_matrix": [
+      [
+        [
+          0.88,
+          0.22,
+          0.03
+        ],
+        [
+          0.09,
+          0.66,
+          0.17
+        ],
+        [
+          0.03,
+          0.12,
+          0.8
+        ]
+      ],
+      [
+        [
+          0.82,
+          0.58,
+          0.1
+        ],
+        [
+          0.13,
+          0.34,
+          0.42
+        ],
+        [
+          0.05,
+          0.08,
+          0.48
+        ]
+      ],
+      [
+        [
+          0.76,
+          0.52,
+          0.28
+        ],
+        [
+          0.16,
+          0.36,
+          0.46
+        ],
+        [
+          0.08,
+          0.12,
+          0.26
+        ]
+      ]
+    ],
+    "C_vector": [
+      2.1,
+      0.3,
+      -1.7
+    ],
+    "D_vector": [
+      0.55,
+      0.3,
+      0.15
+    ],
+    "E_vector": [
+      0.28,
+      0.36,
+      0.36
+    ],
+    "state_variables": [
+      {
+        "name": "s",
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Current hidden-state belief"
+      },
+      {
+        "name": "s_prime",
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Next hidden-state belief"
+      },
+      {
+        "name": "t",
+        "dimensions": [
+          1
+        ],
+        "type": "float",
+        "comment": "Discrete time step"
+      }
+    ],
+    "observation_variables": [
+      {
+        "name": "o",
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Observation"
+      }
+    ],
+    "action_variables": [
+      {
+        "name": "u",
+        "dimensions": [
+          1
+        ],
+        "type": "float",
+        "comment": "Chosen action index"
+      },
+      {
+        "name": "π",
+        "dimensions": [
+          3
+        ],
+        "type": "float",
+        "comment": "Policy over the three actions"
+      }
+    ],
+    "state_factors": [
+      {
+        "name": "s",
+        "size": 3,
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Current hidden-state belief",
+        "index": 0,
+        "role": "factor"
+      },
+      {
+        "name": "s_prime",
+        "size": 3,
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Next hidden-state belief",
+        "index": 1,
+        "role": "bookkeeping"
+      }
+    ],
+    "observation_modalities": [
+      {
+        "name": "o",
+        "size": 3,
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Observation",
+        "index": 0,
+        "role": "factor"
+      }
+    ],
+    "control_factors": [
+      {
+        "name": "u",
+        "size": 1,
+        "dimensions": [
+          1
+        ],
+        "type": "float",
+        "comment": "Chosen action index",
+        "index": 0,
+        "role": "factor"
+      },
+      {
+        "name": "π",
+        "size": 3,
+        "dimensions": [
+          3
+        ],
+        "type": "float",
+        "comment": "Policy over the three actions",
+        "index": 1,
+        "role": "bookkeeping"
+      }
+    ],
+    "connections": [
+      [
+        "D",
+        ">",
+        "s"
+      ],
+      [
+        "s",
+        "-",
+        "A"
+      ],
+      [
+        "A",
+        "-",
+        "o"
+      ],
+      [
+        "s",
+        ">",
+        "s_prime"
+      ],
+      [
+        "s",
+        "-",
+        "B"
+      ],
+      [
+        "C",
+        ">",
+        "G"
+      ],
+      [
+        "E",
+        ">",
+        "π"
+      ],
+      [
+        "G",
+        ">",
+        "π"
+      ],
+      [
+        "π",
+        ">",
+        "u"
+      ],
+      [
+        "B",
+        ">",
+        "u"
+      ],
+      [
+        "u",
+        ">",
+        "s_prime"
+      ]
+    ],
+    "model_name": "Frontier-Task Swarm Allocator",
+    "model_annotation": "A compact categorical Active Inference model of the frontier-swarm thesis in \"A swarm will be useful only at the frontier\". The decision maker is an engineering lead or orchestrator deciding how many agents to assign to a task. Hidden state s tracks the task's position relative to the current model frontier: routine and single-agent solvable (s0), near-frontier where a small coordinated team helps (s1), or frontier work beyond single-agent reach (s2). Observations o are noisy readouts of task difficulty and progress: clean single-agent success (o0), partial progress or small-team gain (o1), and repeated single-agent failure (o2). Actions u are assign a single agent (u0), assign a small coordinated swarm (u1), and assign a large coordinated swarm (u2). The preference vector C favors efficient task resolution with o0 preferred to o1 preferred to o2, and D starts most mass on routine and near-frontier tasks. The model is an illustrative decision architecture, not an empirical forecast of agent performance or swarm economics.",
+    "ontology_mapping": {
+      "A": "LikelihoodMatrix",
+      "B": "TransitionMatrix",
+      "C": "LogPreferenceVector",
+      "D": "PriorOverHiddenStates",
+      "E": "Habit",
+      "G": "ExpectedFreeEnergy",
+      "s": "HiddenState",
+      "s_prime": "NextHiddenState",
+      "o": "Observation",
+      "π": "PolicyVector",
+      "u": "Action",
+      "t": "Time"
+    },
+    "num_timesteps": 12,
+    "model_parameters": {
+      "b_tensor_order": "action_next_state_previous_state",
+      "num_hidden_states": 3,
+      "num_obs": 3,
+      "num_actions": 3,
+      "num_timesteps": 12
+    },
+    "matrices": {
+      "A": [
+        [
+          0.86,
+          0.18,
+          0.04
+        ],
+        [
+          0.1,
+          0.68,
+          0.16
+        ],
+        [
+          0.04,
+          0.14,
+          0.8
+        ]
+      ],
+      "B": [
+        [
+          [
+            0.88,
+            0.22,
+            0.03
+          ],
+          [
+            0.09,
+            0.66,
+            0.17
+          ],
+          [
+            0.03,
+            0.12,
+            0.8
+          ]
+        ],
+        [
+          [
+            0.82,
+            0.58,
+            0.1
+          ],
+          [
+            0.13,
+            0.34,
+            0.42
+          ],
+          [
+            0.05,
+            0.08,
+            0.48
+          ]
+        ],
+        [
+          [
+            0.76,
+            0.52,
+            0.28
+          ],
+          [
+            0.16,
+            0.36,
+            0.46
+          ],
+          [
+            0.08,
+            0.12,
+            0.26
+          ]
+        ]
+      ],
+      "C": [
+        2.1,
+        0.3,
+        -1.7
+      ],
+      "D": [
+        0.55,
+        0.3,
+        0.15
+      ],
+      "E": [
+        0.28,
+        0.36,
+        0.36
+      ]
+    },
+    "matrix_provenance": {
+      "A": {
+        "source": "InitialParameterization",
+        "shape": [
+          3,
+          3
+        ],
+        "derived": false
+      },
+      "B": {
+        "source": "InitialParameterization",
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "derived": false,
+        "declared_order": [
+          "action",
+          "next_state",
+          "previous_state"
+        ],
+        "declared_order_explicit": true,
+        "claimed_slice_convention": "rows_next_columns_previous",
+        "detected_order": [
+          "action",
+          "next_state",
+          "previous_state"
+        ],
+        "canonical_order": [
+          "next_state",
+          "previous_state",
+          "action"
+        ],
+        "contradiction": false,
+        "reason": null
+      },
+      "C": {
+        "source": "InitialParameterization",
+        "shape": [
+          3
+        ],
+        "derived": false
+      },
+      "D": {
+        "source": "InitialParameterization",
+        "shape": [
+          3
+        ],
+        "derived": false
+      },
+      "E": {
+        "source": "InitialParameterization",
+        "shape": [
+          3
+        ],
+        "derived": false
+      }
+    },
+    "passive_model": false,
+    "adapter_notes": [],
+    "initial_parameterization": {
+      "A": [
+        [
+          0.86,
+          0.18,
+          0.04
+        ],
+        [
+          0.1,
+          0.68,
+          0.16
+        ],
+        [
+          0.04,
+          0.14,
+          0.8
+        ]
+      ],
+      "B": [
+        [
+          [
+            0.88,
+            0.22,
+            0.03
+          ],
+          [
+            0.09,
+            0.66,
+            0.17
+          ],
+          [
+            0.03,
+            0.12,
+            0.8
+          ]
+        ],
+        [
+          [
+            0.82,
+            0.58,
+            0.1
+          ],
+          [
+            0.13,
+            0.34,
+            0.42
+          ],
+          [
+            0.05,
+            0.08,
+            0.48
+          ]
+        ],
+        [
+          [
+            0.76,
+            0.52,
+            0.28
+          ],
+          [
+            0.16,
+            0.36,
+            0.46
+          ],
+          [
+            0.08,
+            0.12,
+            0.26
+          ]
+        ]
+      ],
+      "C": [
+        2.1,
+        0.3,
+        -1.7
+      ],
+      "D": [
+        0.55,
+        0.3,
+        0.15
+      ],
+      "E": [
+        0.28,
+        0.36,
+        0.36
+      ]
+    },
+    "model_kind": "discrete",
+    "gnn_section": "ActInfPOMDP",
+    "gnn_version": "2026.12.12",
+    "extraction_schema_version": "1.0.0",
+    "num_state_factors": 1,
+    "num_observation_modalities": 1,
+    "num_control_factors": 1,
+    "dimension_provenance": {
+      "num_states": {
+        "value": 3,
+        "source": "variable_dimensions"
+      },
+      "num_observations": {
+        "value": 3,
+        "source": "variable_dimensions"
+      },
+      "num_actions": {
+        "value": 3,
+        "source": "ModelParameters"
+      },
+      "num_timesteps": {
+        "value": 12,
+        "source": "ModelParameters"
+      }
+    },
+    "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi).\n# Here B encodes how the chosen allocation size (single agent, small swarm, large swarm)\n# moves a task between routine, near-frontier, and frontier progress states."
+  },
+  "error": null,
+  "meta": {
+    "version": "2026.12.16",
+    "command": "extract"
+  }
+}

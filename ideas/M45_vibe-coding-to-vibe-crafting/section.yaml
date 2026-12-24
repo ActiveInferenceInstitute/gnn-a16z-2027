@@ -14,66 +14,153 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--28
   published: '2026-12-16'
   heading: We move from vibe-coding to vibe-crafting
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: '“Vibecoding” gave amateurs a way to make software without mastering the technical details. “Vibecrafting” will let them sweat the details and make exactly whatever it is they have in mind, even in fields where they previously had little-to-no experience.'
+idea_kind: prediction
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  In 2027 AI-assisted creation moves from vibe-coding to vibe-crafting: better
+  models and more skilled users let amateurs sweat the details and produce works
+  that seem tasteful, intentional, and professional.
+request_or_prediction: >-
+  The essay predicts that most people will encounter extraordinary AI-made works
+  in 2027, as creators push models out of their default register and carve out
+  intricate, irreplicable works.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - >-
+    Better models make AI output harder to dismiss as slop and raise the ceiling
+    of what a first draft can be.
+  - >-
+    More people learn to push models out of their averaged-out default register, the
+    generic voice that sands off the edges.
+  - >-
+    Creators sweat the details, adding careful choices and personal quirks that read
+    as discernment and intention rather than machine tells.
+  - >-
+    The resulting works feel crafted and professional, so audiences notice taste
+    instead of the odd details that give away the machine.
+  - >-
+    Creative output expands across software, writing, art, film, music, games, and
+    physical goods such as devices, apparel, furniture, and instruments.
+bottleneck: >-
+  The averaged-out default register of the models and the determination required to
+  push past it; accepting the first output leaves creators stuck with generic
+  aesthetic sameness.
 gnn_model:
   name: Taste-Details Craft Loop
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    An AI-assisted maker deciding how to move a draft out of the default AI
+    register and into a crafted work.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Default AI output
+    meaning: >-
+      The draft sits in the model's averaged-out default register with a generic,
+      roboticized sheen.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Details in progress
+    meaning: >-
+      The maker is pushing the model out of its default register and iterating on
+      specific details.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Crafted work
+    meaning: >-
+      The work is intricate and irreplicable, with deliberate details and personal
+      quirks that read as professional.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Slop signal
+    meaning: >-
+      The output shows machine tells, aesthetic sameness, or generic default
+      choices.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Iteration signal
+    meaning: >-
+      The draft shows emerging deliberate choices and partial refinement.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Finished craft signal
+    meaning: >-
+      The work reads as tasteful, intentional, and finished to a professional
+      standard.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Accept default output
+    meaning: >-
+      Ship the model's first-pass output as-is.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Push model out of default
+    meaning: >-
+      Use better prompting and iteration to push the model past its averaged-out
+      register.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Carve and finish details
+    meaning: >-
+      Hand-finish the work with careful choices and personal quirks until it is
+      lapidary.
+  preference: >-
+    C favors o2 (finished craft) over o1 (iteration) over o0 (slop), with
+    log-preference values (-2.3, -0.2, 2.5), matching the move from vibe-coding to
+    vibe-crafting.
+  dynamics: >-
+    B makes accepting the default output nearly absorbing in the default state,
+    while pushing the model moves a default draft toward details in progress and
+    carving and finishing moves a detailed draft to crafted work; crafted work is
+    sticky under every action.
+  prior: >-
+    D starts with most mass on the default output state, because AI-assisted
+    creation begins from the model's averaged-out register and crafting is what
+    pushes beyond it.
+  key_tradeoff: >-
+    The effort of repeatedly pushing and hand-finishing drafts versus accepting the
+    model's first-pass output, which is faster but leaves the generic slop register.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: model_output_draft_signal
+    semantic_type: information
+    description: >-
+      Observation of the AI draft's current quality and whether machine tells or
+      default-register voice are present.
+  - port: tool_skill_signal
+    semantic_type: capability
+    description: >-
+      Observation of the creator's skill at working with models to push past the
+      default aesthetic.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: craft_iteration_action
+    semantic_type: option
+    description: >-
+      The chosen craft-loop move (accept, push, or carve and finish) that can be
+      passed downstream as a signal of revision effort.
+  - port: work_taste_signal
+    semantic_type: outcome
+    description: >-
+      An outcome signal of whether the work carries intentional taste and personal
+      quirks rather than slop.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    If tested, AI-assisted creators who iterate and hand-finish details produce
+    works rated as tasteful, intentional, and professional at higher rates than
+    those who accept default outputs.
+  failure_signal: >-
+    If tested, AI outputs remain dominated by generic slop and machine tells, and
+    effortful iteration does not yield works audiences perceive as crafted.
   observable_metrics:
-  - TODO
+  - share of AI-made works rated as tasteful or professional by audiences
+  - number of revision iterations before shipping a work
+  - rate of user-reported personal quirks or intentional choices
+  - audience detection of machine tells versus discernment
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure
+    of the essay; it is not an empirical forecast or a test of the thesis.
+  - >-
+    The model compresses vibe-crafting into one three-state draft loop and folds
+    the essay's two enabling trends (better models and better tool use) into the
+    action priors rather than modeling them as separate dynamics.
+  - >-
+    Matrix entries are illustrative priors chosen to encode the qualitative craft
+    loop, not measured ratings of taste or craft quality.
+  - >-
+    The source's examples across software, writing, art, film, music, games, and
+    physical goods are represented by a single generic creator decision maker.

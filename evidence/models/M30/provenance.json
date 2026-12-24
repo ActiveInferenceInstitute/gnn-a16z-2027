@@ -1,0 +1,68 @@
+{
+  "code": "M30",
+  "model_file": "ideas/M30_specialists-win-ai-native/model.gnn.md",
+  "model_file_sha256": "7c1c1faeedf03c96d151f8ac08c5928a7cea0bd6d801e935ddd5e89bd03db942",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Spiky-Specialist_Team_Assembly_pymdp.py",
+    "artifact_sha256": "d5da1123be6791a1c1cb9b3412dcf9635714b723b4d329798e74d1c031a4d7f2",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 2.4062,
+    "artifact_sha256": "d5da1123be6791a1c1cb9b3412dcf9635714b723b4d329798e74d1c031a4d7f2",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 16,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

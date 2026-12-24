@@ -1,0 +1,68 @@
+{
+  "code": "M22",
+  "model_file": "ideas/M22_cyber-stack-rebuilt-efficacy/model.gnn.md",
+  "model_file_sha256": "c45e1f7064d64dd6c4556a5aa8bcd73c6c0a4b593e4ba4d42aac5f56cff6ff90",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Continuous-Efficacy_Defense_Stack_pymdp.py",
+    "artifact_sha256": "de4688816cf991eb65f72931ff1515e38f7e18b8782b2afef48d8e26e41c986d",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 2.4622,
+    "artifact_sha256": "de4688816cf991eb65f72931ff1515e38f7e18b8782b2afef48d8e26e41c986d",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 12,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

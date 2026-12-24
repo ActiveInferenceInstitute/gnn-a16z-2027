@@ -1,0 +1,28 @@
+{
+  "code": "M42",
+  "model_name": "Conversational Offline Marketplace",
+  "gnn_valid": true,
+  "variables": 12,
+  "connections": 11,
+  "parsed_num_states": 3,
+  "parsed_num_observations": 3,
+  "parsed_num_actions": 3,
+  "rendered": true,
+  "executed": true,
+  "simulation_success": true,
+  "num_timesteps": 14,
+  "observation_counts": [
+    5,
+    2,
+    7
+  ],
+  "action_counts": [
+    0,
+    2,
+    12
+  ],
+  "mean_variational_free_energy": 1.0144872856991631,
+  "mean_neg_efe": 0.9885757771276292,
+  "all_beliefs_valid": true,
+  "runtime_seconds": 3.2474
+}

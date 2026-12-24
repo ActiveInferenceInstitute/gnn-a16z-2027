@@ -1,0 +1,562 @@
+{
+  "status": "success",
+  "data": {
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "A_matrix": [
+      [
+        0.76,
+        0.16,
+        0.05
+      ],
+      [
+        0.16,
+        0.66,
+        0.13
+      ],
+      [
+        0.08,
+        0.18,
+        0.82
+      ]
+    ],
+    "B_matrix": [
+      [
+        [
+          0.68,
+          0.34,
+          0.22
+        ],
+        [
+          0.24,
+          0.52,
+          0.28
+        ],
+        [
+          0.08,
+          0.14,
+          0.5
+        ]
+      ],
+      [
+        [
+          0.16,
+          0.05,
+          0.04
+        ],
+        [
+          0.66,
+          0.45,
+          0.16
+        ],
+        [
+          0.18,
+          0.5,
+          0.8
+        ]
+      ],
+      [
+        [
+          0.36,
+          0.06,
+          0.02
+        ],
+        [
+          0.34,
+          0.24,
+          0.08
+        ],
+        [
+          0.3,
+          0.7,
+          0.9
+        ]
+      ]
+    ],
+    "C_vector": [
+      -2.5,
+      -0.2,
+      2.3
+    ],
+    "D_vector": [
+      0.64,
+      0.23,
+      0.13
+    ],
+    "E_vector": [
+      0.42,
+      0.34,
+      0.24
+    ],
+    "state_variables": [
+      {
+        "name": "s",
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Current hidden-state belief"
+      },
+      {
+        "name": "s_prime",
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Next hidden-state belief"
+      },
+      {
+        "name": "t",
+        "dimensions": [
+          1
+        ],
+        "type": "float",
+        "comment": "Discrete time step"
+      }
+    ],
+    "observation_variables": [
+      {
+        "name": "o",
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Observation"
+      }
+    ],
+    "action_variables": [
+      {
+        "name": "u",
+        "dimensions": [
+          1
+        ],
+        "type": "float",
+        "comment": "Chosen action index"
+      },
+      {
+        "name": "π",
+        "dimensions": [
+          3
+        ],
+        "type": "float",
+        "comment": "Policy over the three actions"
+      }
+    ],
+    "state_factors": [
+      {
+        "name": "s",
+        "size": 3,
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Current hidden-state belief",
+        "index": 0,
+        "role": "factor"
+      },
+      {
+        "name": "s_prime",
+        "size": 3,
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Next hidden-state belief",
+        "index": 1,
+        "role": "bookkeeping"
+      }
+    ],
+    "observation_modalities": [
+      {
+        "name": "o",
+        "size": 3,
+        "dimensions": [
+          3,
+          1
+        ],
+        "type": "float",
+        "comment": "Observation",
+        "index": 0,
+        "role": "factor"
+      }
+    ],
+    "control_factors": [
+      {
+        "name": "u",
+        "size": 1,
+        "dimensions": [
+          1
+        ],
+        "type": "float",
+        "comment": "Chosen action index",
+        "index": 0,
+        "role": "factor"
+      },
+      {
+        "name": "π",
+        "size": 3,
+        "dimensions": [
+          3
+        ],
+        "type": "float",
+        "comment": "Policy over the three actions",
+        "index": 1,
+        "role": "bookkeeping"
+      }
+    ],
+    "connections": [
+      [
+        "D",
+        ">",
+        "s"
+      ],
+      [
+        "s",
+        "-",
+        "A"
+      ],
+      [
+        "A",
+        "-",
+        "o"
+      ],
+      [
+        "s",
+        ">",
+        "s_prime"
+      ],
+      [
+        "s",
+        "-",
+        "B"
+      ],
+      [
+        "C",
+        ">",
+        "G"
+      ],
+      [
+        "E",
+        ">",
+        "π"
+      ],
+      [
+        "G",
+        ">",
+        "π"
+      ],
+      [
+        "π",
+        ">",
+        "u"
+      ],
+      [
+        "B",
+        ">",
+        "u"
+      ],
+      [
+        "u",
+        ">",
+        "s_prime"
+      ]
+    ],
+    "model_name": "Sovereign Enterprise Reward Model",
+    "model_annotation": "A compact categorical Active Inference model of the enterprise-ownership thesis in \"In 2027, enterprises will take back ownership of their intelligence\", in which the decision maker is an enterprise AI lead, working with a vertical AI partner, deciding how to build and deploy intelligence on the company's proprietary data. Hidden state s tracks the enterprise's position: generic and moat-exposed (s0), a proprietary reward model in calibration (s1), or sovereign specialized intelligence (s2). Observations o are noisy readouts of program evidence—a data and rubric gap (o0), specialization gains emerging (o1), and defensible performance on the company's own tasks (o2)—and actions u are share data or rent generic AI (u0), build a proprietary reward model from past decisions and expert rubrics (u1), and deploy and refine the specialized model in production (u2). The preference vector C favors defensible specialized performance (o2 > o1 > o0), and D starts heavily on the generic moat-exposed state. This is a coarse illustrative decision architecture, not an empirical forecast for any enterprise.",
+    "ontology_mapping": {
+      "A": "LikelihoodMatrix",
+      "B": "TransitionMatrix",
+      "C": "LogPreferenceVector",
+      "D": "PriorOverHiddenStates",
+      "E": "Habit",
+      "G": "ExpectedFreeEnergy",
+      "s": "HiddenState",
+      "s_prime": "NextHiddenState",
+      "o": "Observation",
+      "π": "PolicyVector",
+      "u": "Action",
+      "t": "Time"
+    },
+    "num_timesteps": 12,
+    "model_parameters": {
+      "b_tensor_order": "action_next_state_previous_state",
+      "num_hidden_states": 3,
+      "num_obs": 3,
+      "num_actions": 3,
+      "num_timesteps": 12
+    },
+    "matrices": {
+      "A": [
+        [
+          0.76,
+          0.16,
+          0.05
+        ],
+        [
+          0.16,
+          0.66,
+          0.13
+        ],
+        [
+          0.08,
+          0.18,
+          0.82
+        ]
+      ],
+      "B": [
+        [
+          [
+            0.68,
+            0.34,
+            0.22
+          ],
+          [
+            0.24,
+            0.52,
+            0.28
+          ],
+          [
+            0.08,
+            0.14,
+            0.5
+          ]
+        ],
+        [
+          [
+            0.16,
+            0.05,
+            0.04
+          ],
+          [
+            0.66,
+            0.45,
+            0.16
+          ],
+          [
+            0.18,
+            0.5,
+            0.8
+          ]
+        ],
+        [
+          [
+            0.36,
+            0.06,
+            0.02
+          ],
+          [
+            0.34,
+            0.24,
+            0.08
+          ],
+          [
+            0.3,
+            0.7,
+            0.9
+          ]
+        ]
+      ],
+      "C": [
+        -2.5,
+        -0.2,
+        2.3
+      ],
+      "D": [
+        0.64,
+        0.23,
+        0.13
+      ],
+      "E": [
+        0.42,
+        0.34,
+        0.24
+      ]
+    },
+    "matrix_provenance": {
+      "A": {
+        "source": "InitialParameterization",
+        "shape": [
+          3,
+          3
+        ],
+        "derived": false
+      },
+      "B": {
+        "source": "InitialParameterization",
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "derived": false,
+        "declared_order": [
+          "action",
+          "next_state",
+          "previous_state"
+        ],
+        "declared_order_explicit": true,
+        "claimed_slice_convention": "rows_next_columns_previous",
+        "detected_order": [
+          "action",
+          "next_state",
+          "previous_state"
+        ],
+        "canonical_order": [
+          "next_state",
+          "previous_state",
+          "action"
+        ],
+        "contradiction": false,
+        "reason": null
+      },
+      "C": {
+        "source": "InitialParameterization",
+        "shape": [
+          3
+        ],
+        "derived": false
+      },
+      "D": {
+        "source": "InitialParameterization",
+        "shape": [
+          3
+        ],
+        "derived": false
+      },
+      "E": {
+        "source": "InitialParameterization",
+        "shape": [
+          3
+        ],
+        "derived": false
+      }
+    },
+    "passive_model": false,
+    "adapter_notes": [],
+    "initial_parameterization": {
+      "A": [
+        [
+          0.76,
+          0.16,
+          0.05
+        ],
+        [
+          0.16,
+          0.66,
+          0.13
+        ],
+        [
+          0.08,
+          0.18,
+          0.82
+        ]
+      ],
+      "B": [
+        [
+          [
+            0.68,
+            0.34,
+            0.22
+          ],
+          [
+            0.24,
+            0.52,
+            0.28
+          ],
+          [
+            0.08,
+            0.14,
+            0.5
+          ]
+        ],
+        [
+          [
+            0.16,
+            0.05,
+            0.04
+          ],
+          [
+            0.66,
+            0.45,
+            0.16
+          ],
+          [
+            0.18,
+            0.5,
+            0.8
+          ]
+        ],
+        [
+          [
+            0.36,
+            0.06,
+            0.02
+          ],
+          [
+            0.34,
+            0.24,
+            0.08
+          ],
+          [
+            0.3,
+            0.7,
+            0.9
+          ]
+        ]
+      ],
+      "C": [
+        -2.5,
+        -0.2,
+        2.3
+      ],
+      "D": [
+        0.64,
+        0.23,
+        0.13
+      ],
+      "E": [
+        0.42,
+        0.34,
+        0.24
+      ]
+    },
+    "model_kind": "discrete",
+    "gnn_section": "ActInfPOMDP",
+    "gnn_version": "2026.12.12",
+    "extraction_schema_version": "1.0.0",
+    "num_state_factors": 1,
+    "num_observation_modalities": 1,
+    "num_control_factors": 1,
+    "dimension_provenance": {
+      "num_states": {
+        "value": 3,
+        "source": "variable_dimensions"
+      },
+      "num_observations": {
+        "value": 3,
+        "source": "variable_dimensions"
+      },
+      "num_actions": {
+        "value": 3,
+        "source": "ModelParameters"
+      },
+      "num_timesteps": {
+        "value": 12,
+        "source": "ModelParameters"
+      }
+    },
+    "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t)\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi).\n# Here B makes renting generic AI erode or preserve the moat-exposed state, building a proprietary reward model the main route into calibration, and production deployment the strongest route to sovereign specialized intelligence."
+  },
+  "error": null,
+  "meta": {
+    "version": "2026.12.16",
+    "command": "extract"
+  }
+}

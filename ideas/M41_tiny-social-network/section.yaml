@@ -14,66 +14,161 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--24
   published: '2026-12-16'
   heading: The rise of the tiny social network
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'As polished content becomes easier to produce, I expect people to place a greater premium on who chose to send them something, and why.'
+idea_kind: prediction_and_prescription
 call_to_builders: true
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  In 2027 a new wave of social products will be built around the handful of people
+  who matter most, because relationship context and trust make content more
+  valuable as AI-polished content becomes abundant.
+request_or_prediction: >-
+  The contributor predicts a new wave of social products for tiny networks of close
+  friends and invites builders building for the five or fifteen people someone most
+  wants to hear from to get in touch.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - >-
+    Social products have rewarded expanding reach, but sharing is moving toward a
+    barbell between global entertainment feeds and a few close friends who know
+    taste, history, and humor.
+  - >-
+    The same content means something different depending on the sender: a
+    recommendation from a friend who knows your taste can settle plans in a way a
+    stranger's post cannot.
+  - >-
+    As AI makes polished content abundant, people place a greater premium on who
+    chose to send something and why, making trust, shared experience, and personal
+    attention more valuable.
+  - >-
+    Products built around small trusted networks turn messages, inside jokes, and
+    recommendations into decisions and meetups while keeping each person's network
+    deliberately small.
+bottleneck: >-
+  Designing social products that capture the relationship context and trust of a
+  deliberately small network and turn it into useful decisions, plans, and shared
+  history, without reverting to reach-maximizing feeds.
 gnn_model:
   name: Tiny-Network Trust Filter
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    A person, or a tiny-network product acting for them, deciding whether to
+    broadcast for reach, consume the global feed, or share and act within a small
+    trusted circle.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Stranger or broadcast context
+    meaning: >-
+      Content comes from a distant or unknown source or a global feed, with no
+      relationship context and mainly competes for attention.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Ambiguous acquaintance context
+    meaning: >-
+      Content comes from the sprawling middle of friends, acquaintances, and
+      former coworkers whose taste and intent are not clearly known.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Trusted-circle context
+    meaning: >-
+      Content comes from a few close friends who know the person's taste, history,
+      and sense of humor, supplying trust and shared context.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Attention-grabbing noise
+    meaning: >-
+      Polished content competes for attention or feels irrelevant, with low trust
+      and no relational context.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Useful information
+    meaning: >-
+      Content is informative, such as a recommendation or event listing, but does
+      not carry enough relationship context to settle a decision.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Decisive trusted signal
+    meaning: >-
+      A friend's recommendation, invitation, or inside joke settles plans or
+      organizes a weekend because of who sent it.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Expand reach and broadcast
+    meaning: >-
+      Optimize for more friends, followers, and views by sharing widely to a broad
+      audience.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Scroll the global feed
+    meaning: >-
+      Consume entertainment from creators you may never meet at the global-feed
+      end of the barbell.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Share within tiny circle
+    meaning: >-
+      Send and engage with content among the handful of close friends who matter
+      most and know the person's taste and history.
+  preference: >-
+    C favors decisive signals from trusted relationships: o2 (decisive trusted
+    signal) is preferred to o1 (useful information), which is preferred to o0
+    (attention-grabbing noise).
+  dynamics: >-
+    B encodes that broadcasting for reach and scrolling the global feed pull
+    context away from the trusted circle toward stranger or broad-audience states,
+    while sharing within the tiny circle builds trusted-circle context and shared
+    history that tends to persist.
+  prior: >-
+    D starts mostly in stranger and acquaintance contexts, reflecting the past
+    fifteen years in which social products rewarded expanding reach and feeds grew
+    abundant.
+  key_tradeoff: >-
+    Pursuing broad reach and abundant global-feed content versus investing in a
+    deliberately small trusted circle whose relationship context makes content more
+    decisive and valuable.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: relationship_context_signal
+    semantic_type: trust
+    description: >-
+      Observation of whether a sender is a stranger, acquaintance, or close
+      trusted friend with shared taste, history, and humor.
+  - port: content_abundance_signal
+    semantic_type: attention
+    description: >-
+      Observation of the volume of polished AI-generated content competing for
+      attention in feeds.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: sharing_audience_choice
+    semantic_type: attention
+    description: >-
+      Three-level sharing or filtering choice (broadcast, global feed, tiny circle)
+      that social product models can treat as an observation.
+  - port: trusted_circle_signal
+    semantic_type: trust
+    description: >-
+      Trusted-network membership and relationship context exposed to downstream
+      recommendation and planning models.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Social products built around small close networks attract sustained use,
+    people place greater weight on who sent content, sharing shifts toward tiny
+    circles, and shared recommendations or inside jokes turn into plans and
+    decisions.
+  failure_signal: >-
+    Reach-driven global feeds remain dominant, tiny-network products fail to reach
+    millions of users while keeping networks small, and sharing stays concentrated
+    in broad audiences.
   observable_metrics:
-  - TODO
+  - share of shares sent to a small close-friend circle
+  - retention and engagement of tiny-network social products
+  - share of shared content that leads to a decision or meetup
+  - response and acceptance rates for trusted-sender versus stranger content
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of
+    the essay; it is not an empirical forecast or a test of whether tiny social
+    networks succeed in 2027.
+  - >-
+    The model compresses relationship strength, trust, and shared history into
+    three hidden states and treats the tiny circle as fixed rather than forming
+    dynamically across users.
+  - >-
+    It abstracts away multi-user network effects, creator economics, moderation,
+    and product design details.
+  - >-
+    Matrix entries are explicit illustrative priors chosen to encode the essay's
+    qualitative claims, not estimates fitted to social engagement data.

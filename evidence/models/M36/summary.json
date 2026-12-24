@@ -1,0 +1,28 @@
+{
+  "code": "M36",
+  "model_name": "Revision-History Talent Signal",
+  "gnn_valid": true,
+  "variables": 12,
+  "connections": 11,
+  "parsed_num_states": 3,
+  "parsed_num_observations": 3,
+  "parsed_num_actions": 3,
+  "rendered": true,
+  "executed": true,
+  "simulation_success": true,
+  "num_timesteps": 9,
+  "observation_counts": [
+    4,
+    1,
+    4
+  ],
+  "action_counts": [
+    0,
+    0,
+    9
+  ],
+  "mean_variational_free_energy": 1.0761459072430928,
+  "mean_neg_efe": 0.9665666123231252,
+  "all_beliefs_valid": true,
+  "runtime_seconds": 2.0828
+}

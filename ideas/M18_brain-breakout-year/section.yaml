@@ -14,66 +14,118 @@ source:
   anchor: https://www.a16z.news/i/229501557/zak-doric-bio-health-the-brains-breakout-year
   published: '2026-12-16'
   heading: 'Zak Doric, Bio + Health: The brain’s breakout year'
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'In 2027, we expect a wave of new companies and products built around an expanding ability to understand, treat, and interact with the brain.'
+idea_kind: prediction
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  In 2027 advances in AI, neural interfaces, and drug delivery will open the brain's
+  fortress, producing a wave of companies and products that expand the ability to
+  understand, treat, and interact with the brain across genetic medicines, brain
+  shuttles, invasive and noninvasive BCIs.
+request_or_prediction: >-
+  Predicts a 2027 wave of new companies and products built around an expanding ability
+  to understand, treat, and interact with the brain, including shuttled medicines
+  entering or advancing through clinical trials, chronic BCI implants reaching more
+  people, and progress toward consumer noninvasive interfaces.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - Advances in AI, neural interfaces, and drug delivery lower the barriers that have made the brain a fortress.
+  - Brain shuttles could replace risky spinal taps or neurosurgery with simple injections, moving shuttled genetic medicines into clinical trials for Alzheimer's and other neurodegenerative diseases.
+  - Chronic BCI implants in human studies help people with paralysis and generate high-resolution brain data that can resolve fundamental neuroscience questions and reveal new therapeutic targets.
+  - Better AI models and scaling laws improve noninvasive EEG and MEG decoding, opening consumer applications such as telepathy and silent-speech interfaces.
+bottleneck: >-
+  Access to the brain remains risky and technically hard: bypassing the blood-brain
+  barrier has required spinal taps or neurosurgery, implants must reach more people to
+  generate data, and noninvasive decoding has long faced skepticism about how much
+  neural information can be read outside the skull.
 gnn_model:
   name: Brain-Interface Translation Cycle
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: A neurotechnology company or brain-interface developer deciding which modality of the brain translation cycle to advance.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Fortress closed
+    meaning: Brain access is limited, delivery requires risky procedures, implants are early, and noninvasive decoding is doubted.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Early human evidence
+    meaning: A modality shows human evidence of target engagement, chronic implants are in human studies, or better AI improves decoding.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Scaled translation
+    meaning: A growing wave of products and high-volume human brain data unlocks fundamental discoveries and restored function.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Access barrier
+    meaning: Brain remains a fortress with risky delivery, early implants, or skeptical noninvasive decoding.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Early human evidence
+    meaning: First human target engagement, chronic implants in human studies, or improved AI decoding.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Scaled translation
+    meaning: Growing clinical or consumer adoption and high-volume brain data unlocking discoveries and restored function.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Advance brain-delivery medicine
+    meaning: Develop brain shuttles, chemogenetics, and genetic medicines that reach the brain less invasively.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Advance invasive BCI implants
+    meaning: Bring chronic implants into more human studies to restore function and collect high-resolution brain data.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Advance noninvasive interfaces
+    meaning: Improve EEG and MEG decoding, silent-speech, and consumer telepathy systems with better AI models.
+  preference: >-
+    C favors scaled translation: o2 (scaled translation) is most preferred, o1 (early
+    human evidence) next, and o0 (access barrier) least preferred.
+  dynamics: >-
+    B encodes action-conditioned progress along the translation cycle: advancing
+    brain-delivery medicine moves s0 strongly to s1; advancing invasive BCI implants
+    moves s1 strongly to s2 through high-resolution data; advancing noninvasive
+    interfaces moves s0 to s1 and s1 toward s2, with s2 sticky under all actions.
+  prior: >-
+    D starts mostly in the fortress-closed state, reflecting the essay's premise that
+    the brain has been hard to access and treat.
+  key_tradeoff: >-
+    Concentrating investment in one modality (delivery medicine, invasive implants, or
+    noninvasive interfaces) versus the long, risky path from early human evidence to
+    scaled translation and discovery.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: brain_access_evidence
+    semantic_type: evidence
+    description: Human evidence of target engagement, implant safety, or decoding performance across brain-interface modalities.
+  - port: neural_data_stream
+    semantic_type: information
+    description: High-resolution human brain recordings and clinical trial observations generated as interfaces reach more people.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: brain_modality_investment
+    semantic_type: option
+    description: The chosen modality to advance (delivery medicine, invasive BCI, or noninvasive interface) that downstream neurotech models can treat as an observation.
+  - port: translation_maturity_stage
+    semantic_type: state
+    description: The inferred stage of the brain translation cycle (fortress closed, early human evidence, or scaled translation).
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    In 2027 a growing wave of shuttled medicines enters or advances through trials,
+    chronic implants reach more people, noninvasive decoding improves, and new brain data
+    yields discoveries or restored function.
+  failure_signal: >-
+    Brain access remains risky and early, shuttled medicines stall in trials, implants
+    do not scale, or noninvasive decoding fails to deliver consumer applications.
   observable_metrics:
-  - TODO
+  - number of shuttled medicines entering or advancing through clinical trials
+  - number of people with chronic BCI implants
+  - noninvasive decoding accuracy for EEG, MEG, and silent speech
+  - volume of high-resolution human brain data collected
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the essay's
+    translation-cycle logic; it is not an empirical forecast of neurotechnology adoption
+    or a test of the thesis.
+  - >-
+    The model collapses drug delivery, chemogenetics, invasive BCIs, noninvasive
+    decoding, and neuroscience discovery into three states and three actions.
+  - >-
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative
+    claims, not estimates fitted to clinical, neural, or market data.
+  - >-
+    Company names, the 2026 Nobel Prize, and specific trial expectations in the essay
+    are not represented numerically in the model.

@@ -1,0 +1,68 @@
+{
+  "code": "M38",
+  "model_file": "ideas/M38_imagination-to-products/model.gnn.md",
+  "model_file_sha256": "a574ef8b494f1e7bd86e5a2f0e829af8bc234945e1518340b9a2c6037593dd26",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Imagine-to-Make_Custom_Product_pymdp.py",
+    "artifact_sha256": "c6e0e60bd2bcd07ae3d2ac750917036736f137e6dd2f7faf0479b11001ee7fc4",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 2.3815,
+    "artifact_sha256": "c6e0e60bd2bcd07ae3d2ac750917036736f137e6dd2f7faf0479b11001ee7fc4",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 10,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}
