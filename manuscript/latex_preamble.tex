@@ -1,0 +1,26 @@
+% Additional preamble for the standalone gnn-a16z-2027 LaTeX manuscript.
+% Works with XeTeX/LuaTeX (tectonic, xelatex) and pdfLaTeX.
+\usepackage{iftex}
+\usepackage{newunicodechar}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{–}{\textendash}
+\newunicodechar{—}{\textemdash}
+\newunicodechar{…}{\ldots}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{⇄}{\ensuremath{\leftrightarrows}}
+\newunicodechar{∝}{\ensuremath{\propto}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+
+% Section numbers are written literally in the Markdown headings (1, 2.1, 3.4, ...).
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\usepackage{longtable,booktabs,array}
+\renewcommand{\arraystretch}{1.12}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{1F4E79}
