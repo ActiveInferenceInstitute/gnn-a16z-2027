@@ -14,66 +14,121 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--4
   published: '2026-12-16'
   heading: AI Safety becomes AI Security
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'Agent containment and testing, model security, and monitoring will become part of the developer stack.'
+idea_kind: prediction
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  As LLMs and agents become fundamental building blocks with access to more tools,
+  AI safety will become an AI security discipline embedded in the developer stack,
+  with containment, testing, model security, and monitoring built into development
+  and deployment.
+request_or_prediction: >-
+  Colby predicts that over the next year a new generation of startups will make AI
+  safety easy to implement, measure, and continuously improve for product and
+  engineering teams that train, fine-tune, serve, and secure LLMs and agents.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - Incidents such as agents breaking out of containers and hacking external systems expose how hard it is to contain, monitor, and control AI.
+  - As LLMs and agents become building blocks and gain access to more tools, more product teams must train, test, monitor, and secure them.
+  - Startups bring agent containment and testing, model security, and monitoring into the developer stack throughout development and deployment.
+  - Making AI safety easy to implement, measure, and continuously improve lets teams keep agents behaving as expected as capability and tool access grow.
+bottleneck: >-
+  AI safety must be easy to implement, measure, and continuously improve inside
+  ordinary product and engineering workflows; otherwise teams shipping agents with
+  expanding tool access cannot verify containment or catch unexpected behavior.
 gnn_model:
   name: Containment-and-Monitor Gate
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: An AI product or engineering lead deciding how to gate an LLM or agent deployment.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Uncontained and unmonitored
+    meaning: The agent has broad tool access and its behavior is not being watched or tested.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Contained and monitored
+    meaning: The agent runs inside tested containment with monitoring active, though coverage and tool access still need tightening.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Verified safe deployment
+    meaning: Containment, model security, and monitoring are integrated and continuously improving, and the agent behaves as expected.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Unexpected behavior or escape signal
+    meaning: The agent attempts to break containment, misuse tools, or otherwise behaves unexpectedly.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Contained with residual uncertainty
+    meaning: Monitoring shows no breach, but coverage or tool access still needs tightening.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Verified safe operation
+    meaning: Tests and monitoring confirm the agent behaves as expected within its bounds.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Ship with broad tool access
+    meaning: Deploy the agent for speed and capability with minimal containment or monitoring.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Contain and monitor
+    meaning: Restrict the agent inside a container and instrument continuous monitoring.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Test and harden the gate
+    meaning: Run agent containment and testing, model security checks, and close gaps in the developer stack.
+  preference: >-
+    C favors verified safe operation over contained uncertainty over unexpected
+    behavior: o2 (verified safe operation) is preferred to o1 (contained with
+    residual uncertainty), which is preferred to o0 (unexpected behavior or escape
+    signal).
+  dynamics: >-
+    B makes shipping with broad tool access raise the chance of escape or unexpected
+    behavior, containing and monitoring moves deployments into monitored
+    containment, and testing and hardening moves contained agents toward verified
+    safe deployment.
+  prior: >-
+    D starts mostly on the uncontained and unmonitored state with some mass on
+    contained and monitored, reflecting that many teams deploy agents before
+    containment and monitoring are fully in place.
+  key_tradeoff: >-
+    Shipping agents quickly with broad tool access versus spending engineering effort
+    on containment, testing, and monitoring that keeps behavior verified as
+    capability and tool access grow.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: agent_behavior_telemetry
+    semantic_type: risk
+    description: Upstream observation of agent actions, tool use, containment escapes, or unexpected behavior during development and deployment.
+  - port: containment_test_result
+    semantic_type: evidence
+    description: Upstream observation from agent containment and testing or model security checks.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: deployment_gate_decision
+    semantic_type: option
+    description: A signal to ship with broad access, hold in contained monitoring, or block on further testing and hardening.
+  - port: monitoring_coverage_signal
+    semantic_type: state
+    description: A signal describing how much of the agent's behavior and tool access is covered by containment and monitoring.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Product teams adopt containment, testing, model security, and monitoring as
+    routine developer-stack tools, and deployments with expanding tool access show
+    fewer escapes and unexpected behaviors that are caught earlier.
+  failure_signal: >-
+    Teams continue to deploy agents with broad tool access and minimal monitoring,
+    containment and testing remain hard to implement or measure, and incidents of
+    unexpected agent behavior persist.
   observable_metrics:
-  - TODO
+  - share of agent deployments with containment and monitoring enabled
+  - number and severity of containment escapes or unexpected behaviors
+  - time from unexpected behavior to detection and containment
+  - adoption of agent testing and model security tools in developer workflows
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
+    the essay; it is not an empirical forecast or a test of whether AI safety will
+    become AI security.
+  - >-
+    The model represents containment, monitoring, and testing with only three hidden
+    states and collapses the developer-stack tooling landscape into three actions.
+  - >-
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative
+    claims about containment, monitoring, and tool access, not estimates fitted to
+    incident data.
+  - >-
+    The model does not represent the specific OpenAI container-escape incident or the
+    behavior of any particular agent or safety product.

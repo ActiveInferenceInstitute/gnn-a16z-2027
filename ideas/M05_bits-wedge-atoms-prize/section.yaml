@@ -14,66 +14,158 @@ source:
   anchor: https://www.a16z.news/i/229501557/troy-kirwin-speedrun-bits-are-the-wedge-atoms-are-the-prize
   published: '2026-12-16'
   heading: 'Troy Kirwin, Speedrun: Bits are the wedge, atoms are the prize'
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: >-
+    In 2027, the strongest software founding teams will start crossing the chasm into
+    the physical world.
+idea_kind: prediction
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  In 2027, leading software founding teams will cross from bits into atoms, using
+  software ownership of a vertical as the wedge and newly off-the-shelf hardware,
+  robotic foundation models, and teleoperation to deploy machines without a hardware
+  co-founder.
+request_or_prediction: >-
+  Kirwin predicts the strongest software teams will cross into the physical world in
+  2027 as robotic foundation models turn manipulation into an API, hardware becomes a
+  catalog item, and teleoperation lets teams ship partial autonomy and improve weekly,
+  starting with AI wearable glasses that guide frontline workers and collect training data.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - Software-native outsider founders already own the operating system of niche vertical businesses in bits—order flow, bill of parts, customer communications—plus distribution and trust.
+  - Robotic foundation models turn manipulation into an API, off-the-shelf arms, quadrupeds, mobile bases, and humanoids become catalog items, and teleoperation lets teams ship at partial autonomy and improve weekly.
+  - The stack removes the controls engineer, motion-planning PhD, and systems integrator, leaving perception, orchestration, integration, and distribution as software and operations work.
+  - AI wearable glasses with real-time voice and vision become the first physical glimpse, guiding frontline workers while every hour of footage trains the robot that eventually does the job.
+  - Vertical startups progress from selling software to selling knowledge work to owning and deploying the machines that do physical work.
+bottleneck: >-
+  Bits-to-atoms is the rarest trick in tech because it demands a different
+  specialization: a team that can ship code is not inherently a team that can ship
+  hardware, run a factory, or manage a fleet, and most earlier attempts failed.
 gnn_model:
   name: Bits-to-Atoms Crossing
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    Software-native founder in a niche vertical choosing the next step in crossing
+    from bits into physical operations.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Bits-only wedge
+    meaning: >-
+      Team owns the vertical's software operating system and customer trust but has
+      not yet deployed machines or collected physical operational data.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Assisted atoms deployment
+    meaning: >-
+      Team deploys AI wearable glasses or teleoperated machines at partial autonomy,
+      guiding frontline workers and accumulating training data weekly.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Owned autonomous operations
+    meaning: >-
+      Team owns and deploys machines that perform physical work using accumulated
+      data, robotic foundation models, catalog hardware, and software orchestration.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Bits-only traction
+    meaning: >-
+      Software adoption and vertical trust are observed, with little or no physical
+      deployment data or machine operations.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Partial-autonomy atoms
+    meaning: >-
+      Glasses-guided or teleoperated workflows are shipping and generating footage
+      and training data, with humans still doing the physical work.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Autonomous physical work
+    meaning: >-
+      Deployed machines perform the physical work with software orchestration and
+      fleet operations.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Deepen the bits operating system
+    meaning: >-
+      Strengthen ownership of order flow, bill of parts, customer communications, and
+      other software systems of record in the vertical.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Deploy glasses and teleoperation
+    meaning: >-
+      Ship AI wearable glasses with real-time voice and vision or teleoperation so
+      frontline work ships at partial autonomy and generates training data.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
-  horizon: 12
+    name: Deploy autonomous machine fleet
+    meaning: >-
+      Commit to owned and operated machines using robotic foundation models and
+      off-the-shelf hardware to perform physical work.
+  preference: >-
+    C favors machines doing physical work: o2 (autonomous physical work) is preferred
+    to o1 (partial-autonomy atoms), which is preferred to o0 (bits-only traction).
+  dynamics: >-
+    B makes deepening the bits operating system keep the team in the bits-only wedge
+    and stable there, makes glasses and teleoperation move bits-only teams strongly to
+    assisted deployment and generate data, and makes autonomous fleet deployment move
+    an assisted team strongly to owned autonomous operations while failing mostly to
+    cross when attempted directly from a bits-only wedge; autonomous operations persist.
+  prior: >-
+    D starts mostly in the bits-only wedge state because the essay's software founding
+    teams begin with software ownership and vertical distribution before crossing.
+  key_tradeoff: >-
+    Staying with the high-margin bits wedge or shipping partial autonomy through
+    glasses and teleoperation to accumulate data, versus committing to owned autonomous
+    machines before the team has hardware, factory, and fleet experience.
+  horizon: 18
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: vertical_os_strength
+    semantic_type: information
+    description: >-
+      Observed ownership of the vertical's software operating system, order flow,
+      customer communications, and distribution trust.
+  - port: autonomy_stack_readiness
+    semantic_type: capability
+    description: >-
+      Observed maturity of robotic foundation models, catalog hardware, teleoperation
+      tooling, and AI wearable glasses available to the team.
+  - port: field_footage_signal
+    semantic_type: evidence
+    description: >-
+      Hours of glasses and teleoperation footage plus deployment outcomes available as
+      training data for eventual autonomous machines.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: crossing_action_signal
+    semantic_type: option
+    description: >-
+      Chosen crossing step (deepen bits OS, deploy glasses/teleop, or deploy autonomous
+      fleet) that robotics and fleet models can treat as an observation.
+  - port: crossing_stage_state
+    semantic_type: state
+    description: >-
+      Inferred bits-to-atoms crossing stage passed to robotics, hardware, and
+      vertical-software models.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Software-native teams with vertical distribution and trust deploy glasses,
+    teleoperation, and then owned autonomous machines in the field without needing a
+    hardware co-founder, while footage converts into improving autonomous performance.
+  failure_signal: >-
+    Software teams remain stuck in bits or stall in partial-autonomy pilots, unable to
+    ship hardware, run a factory, or manage a fleet, repeating earlier failed crossings.
   observable_metrics:
-  - TODO
+  - share of vertical software teams with physical deployments
+  - time from bits-only product to first deployed machines
+  - hours of glasses and teleoperation footage collected
+  - share of physical operations executed at partial or full autonomy
+  - share of deployments using off-the-shelf hardware versus custom builds
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
+    the essay; it is not an empirical startup-outcome model or a forecast for any
+    specific vertical or team.
+  - >-
+    It collapses distinct physical embodiments—wearable glasses, teleoperated arms,
+    quadrupeds, mobile bases, humanoids, and fleets—into a single assisted-to-autonomous
+    progression.
+  - >-
+    It assumes robotic foundation models, catalog hardware, and teleoperation keep
+    lowering integration burden; if those enablers stall, the transition probabilities
+    overstate how easily teams cross.
+  - >-
+    Capital intensity, regulation, failure and exit dynamics, and vertical
+    heterogeneity are not modeled; matrix entries and the 18-step horizon are
+    illustrative priors, not fitted to startup data.

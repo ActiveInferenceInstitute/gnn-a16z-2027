@@ -14,66 +14,153 @@ source:
   anchor: https://www.a16z.news/i/229501557/will-bitsky-american-dynamism-machine-ergonomics
   published: '2026-12-16'
   heading: 'Will Bitsky, American Dynamism: Machine ergonomics'
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: >-
+    Just as computational logic is etched into silicon, production logic needs to be
+    encoded into the factory itself. Process knowledge needs to be embodied.
+idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  Just as software was overhauled for agentic use in 2026, physical manufacturing
+  infrastructure will be retrofitted in 2027 for intelligent machines—encoding
+  production logic and process knowledge into the factory itself.
+request_or_prediction: >-
+  Bitsky predicts 2027 will bring the rise of machine ergonomics: an overhaul of
+  factories, tools, and hardware for data collection, model training, and fleet
+  management, designed for human-machine teaming and cellular, composable
+  production in anticipation of robotic automation.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - The digital world relaxed human-centric ergonomic constraints in 2026 to retrofit developer tools, data infrastructure, and applications for agents.
+  - The same shift now reaches manufacturing and supply chains, where infrastructure built around human ergonomics is ill-suited to intelligent machines.
+  - Factories are overhauled for data collection, model training, and fleet management, with sensor and camera placement optimized for RL and simulation.
+  - Production logic is encoded into the factory and process knowledge is embodied in cellular, composable production cells and human-machine teams.
+  - Technicians gain productivity and safety alongside machines, preparing the ground for robotic automation that arrives later rather than overnight.
+bottleneck: >-
+  Automation comes last: robot models and deployment motions take time to improve,
+  so the binding constraint is retrofitting factories, tools, and hardware for data
+  collection, model training, and fleet management before robots can be deployed.
 gnn_model:
   name: Machine-Ergonomic Factory Retrofitter
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    Factory operations lead choosing which retrofitting lever to apply next to make a
+    plant ready for intelligent machines and eventual robotic automation.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Human-ergonomic legacy plant
+    meaning: >-
+      Layout, tools, and sensor coverage are designed around human operators, process
+      knowledge is tacit, and little production data is machine-readable.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Instrumented human-machine teaming plant
+    meaning: >-
+      Sensors, cameras, cellular modules, and technician workflows begin capturing
+      process knowledge and encoding parts of production logic.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Machine-ergonomic cellular plant
+    meaning: >-
+      Production logic is embodied in composable, extensible cells with data pipelines
+      ready for RL, model training, and fleet management.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Human-centric friction
+    meaning: >-
+      Process knowledge remains tacit with technicians, sensor coverage is poor, and
+      layouts and tools still assume purely human ergonomics.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Partial instrumentation and teaming
+    meaning: >-
+      Data collection and human-machine teaming are improving technician productivity
+      and safety, and some process knowledge is becoming machine-readable.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Machine-ergonomic readiness
+    meaning: >-
+      Cellular, composable production cells, RL-ready sensor placement, and fleet
+      management pipelines make the plant ready for intelligent machines.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Instrument for data collection
+    meaning: >-
+      Overhaul sensor and camera placement for RL and simulation, protecting IP while
+      capturing machine-readable production data.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Redesign for human-machine teaming
+    meaning: >-
+      Reconfigure layouts and tools into cellular, composable cells that empower
+      technicians to raise productivity and safety alongside machines.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
-  horizon: 12
+    name: Encode production logic
+    meaning: >-
+      Embody process knowledge into the factory itself and build model-training and
+      fleet-management infrastructure for future robotic automation.
+  preference: >-
+    C favors machine-ergonomic readiness: o2 (machine-ergonomic readiness) is
+    preferred to o1 (partial instrumentation and teaming), which is preferred to o0
+    (human-centric friction).
+  dynamics: >-
+    B makes instrumentation move a legacy plant strongly toward partial
+    instrumentation, makes human-machine teaming redesign strengthen and extend
+    teaming cells, and makes encoding production logic move an instrumented plant
+    strongly into a machine-ergonomic cellular state; legacy plants are sticky and
+    machine-ergonomic plants tend to persist under every action.
+  prior: >-
+    D starts mostly in the human-ergonomic legacy state because existing factories,
+    tools, and hardware were built around human use rather than modern production logic.
+  key_tradeoff: >-
+    Spending on data instrumentation, cell redesign, and process encoding now while
+    robotic models and deployment motions are still maturing, rather than waiting or
+    forcing automation prematurely before the factory is ready.
+  horizon: 16
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: factory_data_readiness
+    semantic_type: information
+    description: >-
+      Observed availability of machine-readable sensor, camera, and process data from
+      the plant, treated as evidence of instrumentation progress.
+  - port: robot_deployment_maturity
+    semantic_type: capability
+    description: >-
+      Observed maturity of robot models and deployment motions, indicating how much
+      factory retrofitting must lead eventual automation.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: retrofit_action_signal
+    semantic_type: option
+    description: >-
+      Chosen plant retrofit lever (instrumentation, human-machine teaming, or encoded
+      production logic) that robotics and workforce models can treat as an observation.
+  - port: factory_readiness_state
+    semantic_type: state
+    description: >-
+      Inferred machine-ergonomic readiness stage passed to robotics, supply-chain, and
+      workforce-planning models.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Factories show more machine-readable process data, cellular and composable layouts,
+    and human-machine teaming that raises technician productivity and safety while
+    preparing data and fleet infrastructure for later robot deployment.
+  failure_signal: >-
+    Retrofits leave process knowledge tacit and layouts human-centric, collected data
+    is unusable for RL or training, or automation is forced before data, model, and
+    fleet infrastructure are ready.
   observable_metrics:
-  - TODO
+  - share of production steps instrumented for machine-readable data
+  - share of process knowledge documented and encoded into factory systems
+  - technician productivity and safety incident rates
+  - time and cost to onboard a robot policy in the plant
+  - modularity and reusability of production cells
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
+    the essay; it is not an empirical factory model or a forecast for any manufacturing
+    sector.
+  - >-
+    It collapses overlapping retrofit levers—sensor placement, cellular layout,
+    human-machine teaming, process encoding, and fleet management—into three actions
+    and three hidden states.
+  - >-
+    The readiness ladder is monotone, whereas the essay stresses that automation comes
+    last and that v1 factories mix craftsmanship and brute force; state s2 represents
+    machine-ergonomic readiness, not full autonomy.
+  - >-
+    Matrix entries and the 16-step horizon are illustrative priors chosen to encode the
+    essay's qualitative claims, not estimates fitted to factory or labor data.

@@ -692,17 +692,13 @@
         "Today, just as in Einstein’s time, there is empirical data that has not yet been reconciled with our theoretical understanding of science.",
         "I expect some of the next clues to come from observations now dismissed as fringe. To name three: candidate flashes in sky photographs taken before Sputnik, the Baltic Sea anomaly, and reported telepathy involving nonspeaking autistic people.",
         "In 2027, I expect some unusual claims to become firm experimental results through independent replication. These replications will begin to draw serious scientific and media attention. When these results resist existing explanations, new theories will have to account for them.",
-        "This will be the start of a new paradigm shift in science — hopefully leading to a more advanced model of physics and biology, which — if discovered — could open the way to technologies even more transformative than the semiconductor.",
-        "Big Ideas 2026: Part 1\na16z New Media\n·\nDecember 9, 2025\n\nRead full story\n\nBig Ideas 2026: Part 2\na16z New Media\n·\nDecember 10, 2025\n\nRead full story\n\nSubscribe\n\nThis newsletter is provided for informational purposes only, and should not be relied upon as legal, business, investment, or tax advice. Furthermore, this content is not investment advice, nor is it intended for use by any investors or prospective investors in any a16z funds. This newsletter may link to other websites or contain other information obtained from third-party sources - a16z has not independently verified nor makes any representations about the current or enduring accuracy of such information. If this content includes third-party advertisements, a16z has not reviewed such advertisements and does not endorse any advertising content or related companies contained therein. Any investments or portfolio companies mentioned, referred to, or described are not representative of all investments in vehicles managed by a16z; visit https://a16z.com/investment-list/ for a full list of investments. Other important information can be found at a16z.com/disclosures. You’re receiving this newsletter since you opted in earlier; if you would like to opt out of future newsletters you may unsubscribe immediately.",
-        "314\n\n15\n39\n\nShare\n\nDiscussion about this post\nComments Restacks\n\nStefan Furcoi\n\nDec 16\n\nHad to read this twice, so much to take from this article",
-        "Thank you for posting Maggie",
-        "Like (1)\nReply\n\nSheri Hinish\n\n1d\n\nSupply chains may test Christian Crowley's verifiable delegation early, because a purchase order already grants authority across company lines. A carrier's agent rebooking freight at 3 a.m. would need the same kind of preapproved limits he describes, and procurement teams already set limits like these as spend thresholds and approval tiers. Revocation is the hard part. An agent still acting for a supplier that was offboarded last quarter is the 2027 version of a former employee whose badge still opens the door."
+        "This will be the start of a new paradigm shift in science — hopefully leading to a more advanced model of physics and biology, which — if discovered — could open the way to technologies even more transformative than the semiconductor."
       ],
       "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
       "source_anchor": "https://www.a16z.news/i/229501557/tom-hollands-new-media-cracks-in-the-scientific-paradigm-begin-to-show",
       "source_heading": "Tom Hollands, New Media: Cracks in the scientific paradigm begin to show",
       "call_to_builders": false,
-      "word_count": 613
+      "word_count": 301
     },
     {
       "code": "M22",
@@ -981,6 +977,10 @@
         "Building this way can pay off quickly, because a design partner’s real pain and observable workflow beat a founder’s whiteboard every time. The feedback loop shrinks to hours: a partner flags a bug in the morning, and a small team working with agents ships the fix by dinner. Design partners also hand over real documents, edge cases and data that make the product better for future customers. Design partners and paid pilots also become strong references in your sales process and make a pre-seed or seed round far easier to raise than a thin demo and a deck alone.",
         "The search for design partners is also the cheapest market test a founder can run. Pitch a working prototype or a free pilot to thirty prospects, and the results will tell you how strong demand really is. If ten say yes, three pay, and one asks to roll it out across their company, you’ve found real pull. If no one signs up, find out why. Better to compress your learning into a couple of weeks of conversations than to burn six months and countless cans of Celsius coding a product nobody wants.",
         "The design-partner-first approach has real risks. Watch for these four:",
+        "The loudest design partner quietly takes over your roadmap.",
+        "Too much one-off custom work leaves you with a tool nobody else wants.",
+        "Friendly partners who give generous feedback but never sign a contract.",
+        "A Fortune 500 partner that brings credibility, along with a long procurement cycle and a security review that can eat a quarter or two.",
         "The founders who get this right pick three to five partners who are committed to their success. They agree with each partner up front on the success metrics that will unlock a paid contract. They remain the keepers of their product vision and treat partner feedback as evidence rather than instructions. Most of all, they build enough trust and rapport to say “no” to unreasonable demands.",
         "AI made building cheap. Knowing what to build is now the hard part. When design partners bring in their peers, expand their usage or fight to keep the product, you’ve found more than a customer. You’ve found the earliest signs of product-market fit, months before you would have guessed your way there.",
         "If you’re building with your customers instead of for them, the speedrun team would love to meet you!"
@@ -989,7 +989,7 @@
       "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--13",
       "source_heading": "Build with them, not for them",
       "call_to_builders": false,
-      "word_count": 435
+      "word_count": 492
     },
     {
       "code": "M32",
@@ -1041,6 +1041,10 @@
         "In 2027 it does. A founder will raise a seed round the way she spins up a server: state what you have, state what you need, and capital answers.",
         "We have run the prototype. At a16z speedrun’s last Demo Day, ~2K investors asked for 9K+ introductions to 80 companies in just a few days. The investors who register already ask us for an API, not a deck, and founders ask for the platform as a protocol their agents can call. What is missing is the call that joins them.",
         "Here’s the future workflow:",
+        "Discover: the investor describes the company she wants in a sentence and agents find it in repos, hiring pages and customer reviews before any database does.",
+        "Verify: the founder connects billing, bank and cap table once, and nobody asks whether the number is true.",
+        "Stage: a first believer, a seed lead and a multistage fund see the same company the same day and each take the piece they are built for.",
+        "Close: a standard term sheet, a SAFE that chases its own signature, a person who signs.",
         "This is not a listing. Open seed markets have existed since 2016 (remember crowd-funding?) and the best founders never listed, because being visibly for sale is a bad signal. The call is private, verified and permissioned, and nobody else knows it was made.",
         "Demo Day does not disappear; it stops being the only day. The company that hits its milestone on a Tuesday gets bidders on Wednesday. Investors still back people, and the partner still signs. When the fundraise is a function call though, hearing first is worth less and judging well is worth everything."
       ],
@@ -1048,7 +1052,7 @@
       "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--15",
       "source_heading": "The fundraise becomes a function call",
       "call_to_builders": false,
-      "word_count": 227
+      "word_count": 314
     },
     {
       "code": "M34",
@@ -1324,13 +1328,16 @@
       "paragraphs": [
         "There’s a massive demand for good science communication and research media. PMF is there and YC is already entering the market with its Paper Club series (160k+ views).",
         "Creating media that helps research labs with science communication and the distribution of their research could have a lot of benefits:",
+        "Catching spinouts early (e.g., Tutor Intelligence out of MIT CSAIL, many spinouts from the Fluid Interfaces group at MIT Media Lab)",
+        "Building relationships early to scout emerging talent from BAIR, SAIL, the Baker Lab, etc., whether to fund them or place them at a portco. It could be especially relevant if the next big waves are in bio and physical AI.",
+        "Build goodwill that attaches to the a16z brand.",
         "The bar for prestige research media is quite low. Format wise this could be an extension of originals where we go directly to the labs and give them a distribution platform for their research. It could also make sense as a collab with MTS."
       ],
       "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
       "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--26",
       "source_heading": "Research media as access",
       "call_to_builders": false,
-      "word_count": 93
+      "word_count": 162
     },
     {
       "code": "M44",
