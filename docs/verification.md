@@ -40,10 +40,12 @@ PY="$GNN_HOME/.venv/bin/python"
 ```
 
 The CI `gnn-validation` job pins the GNN checkout to the full commit SHA
-`e218900b5a9950947a1a50b26655b19c6347f6e9` (GNN version `2026.12.16`) and installs
-its frozen environment with `uv sync --frozen --python 3.14` inside the GNN
-checkout. Record or check the GNN commit/version when collecting evidence; a local
-checkout at a different commit can behave differently.
+`e218900b5a9950947a1a50b26655b19c6347f6e9` (GNN version `2026.12.16`), pins
+`uv` 0.13.6 (required by GNN's `uv.toml`, `>=0.13.6,<0.14`), installs the frozen
+GNN environment with `uv sync --frozen --python 3.14` inside the GNN checkout,
+and runs `scripts/validate_repo.py --gnn --verbose` with the GNN venv Python.
+Record or check the GNN commit/version when collecting evidence; a local checkout
+at a different commit can behave differently.
 
 ## Ladder at a glance
 

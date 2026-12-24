@@ -19,6 +19,8 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -56,9 +58,15 @@ class Audit:
         return "\n".join(lines)
 
 
-def pdf_page_count(data: bytes) -> int:
-    # Count page objects robustly enough for a local pdfTeX/XeTeX-produced PDF.
-    return len(re.findall(rb"/Type\s*/Page\b", data))
+def pdf_page_count(path: Path) -> int:
+    """Count PDF pages using pdfinfo when available, with a raw regex fallback."""
+    if shutil.which("pdfinfo"):
+        proc = subprocess.run(["pdfinfo", str(path)], capture_output=True, text=True, timeout=60)
+        m = re.search(r"^Pages:\s+(\d+)\s*$", proc.stdout, flags=re.M)
+        if m:
+            return int(m.group(1))
+    # Fallback for uncompressed page dictionaries.
+    return len(re.findall(rb"/Type\s*/Page\b", path.read_bytes()))
 
 
 def main() -> int:
@@ -243,7 +251,7 @@ def main() -> int:
     a.check("manuscript/gnn-a16z-2027.tex exists", tex_p.exists() and tex_p.stat().st_size > 10_000, f"{tex_p.stat().st_size if tex_p.exists() else 0} bytes")
     if pdf_p.exists():
         pdf_bytes = pdf_p.read_bytes()
-        pages = pdf_page_count(pdf_bytes)
+        pages = pdf_page_count(pdf_p)
         a.check("manuscript/gnn-a16z-2027.pdf exists and has >= 20 pages", len(pdf_bytes) > 100_000 and pages >= 20, f"{len(pdf_bytes)} bytes, {pages} pages")
     else:
         a.check("manuscript/gnn-a16z-2027.pdf exists and has >= 20 pages", False, "missing")
