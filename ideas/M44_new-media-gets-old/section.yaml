@@ -14,66 +14,148 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--27
   published: '2026-12-16'
   heading: New media gets old (and that’s a good thing)
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'The takeaway is that media, like finance, real estate, politics, and fashion, is subject to cycles. 2027 will mark the apex of the current new media cycle.'
+idea_kind: prediction
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  Media moves through cycles like finance or fashion: new media gets old when its
+  mythologies die and its tools are democratized, and 2027 will mark the apex of the
+  current new media cycle.
+request_or_prediction: >-
+  The essay predicts that 2027 will mark the apex of the current new media cycle,
+  after which the cycle turns, the old becomes new again, and everyone figures out
+  what comes next.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - >-
+    New media formats spread across timelines and become familiar as explainers and
+    how-to guides teach people how to make them.
+  - >-
+    Familiarity kills the mythologies around a format, making it feel old and
+    democratized rather than sacred or ivory-tower.
+  - >-
+    Getting old is good because it means the format is more accessible and less
+    exclusive, even though it also means saturation.
+  - >-
+    Media history cycles through saturation and revival, as with repeated pivots to
+    video and older forms such as New Journalism.
+  - >-
+    The current new media cycle reaches its apex in 2027, and the next turn is left
+    for people to discover.
+bottleneck: >-
+  Reading the cycle position correctly and deciding how to act as the current new
+  media format reaches its apex and saturates; the essay deliberately leaves what
+  comes next open.
 gnn_model:
   name: Media-Cycle Position Tracker
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    A media creator or strategy lead choosing a cycle move for a format as it
+    matures.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Emerging format
+    meaning: >-
+      A format is still new and scarce, surrounded by myth and not yet mainstream.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Cycle apex
+    meaning: >-
+      The format is at the top of the current new media cycle, saturated and widely
+      imitated.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Democratized and renewed
+    meaning: >-
+      The format's mythologies are dead and it is accessible; old formats are
+      recycled or a new cycle forms.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Novelty signal
+    meaning: >-
+      The format appears scarce, sacred, or ivory-tower, with little imitation.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Apex saturation signal
+    meaning: >-
+      The format is everywhere on the timeline and appears in explainers and
+      how-to guides.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Democratization and renewal signal
+    meaning: >-
+      The format feels familiar and accessible, and old or recycled forms are
+      becoming new again.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Ride the current format
+    meaning: >-
+      Keep exploiting the current new-media format and its familiar playbook.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Explain and democratize
+    meaning: >-
+      Publish explainers and how-to guides that make the format more accessible and
+      familiar to more people.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Recycle and pioneer
+    meaning: >-
+      Revive an old form or build a next-cycle format, as everything old becomes
+      new again.
+  preference: >-
+    C favors o2 (democratization and renewal) over o1 (apex saturation) over o0
+    (novelty), with log-preference values (-1.5, 0.1, 1.9), consistent with the
+    essay's claim that getting old is a good thing.
+  dynamics: >-
+    B lets riding the current format hold the apex, while explaining and
+    democratizing and recycling and pioneering both move an apex format toward the
+    democratized-and-renewed state; recycling and pioneering moves renewal back
+    toward an emerging format.
+  prior: >-
+    D places most mass on the apex state because the essay predicts that 2027 marks
+    the apex of the current new media cycle.
+  key_tradeoff: >-
+    Exploiting the current format at its apex versus spending effort explaining it
+    or recycling and pioneering the next cycle before the turn is clear.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: media_format_saturation_signal
+    semantic_type: attention
+    description: >-
+      Observation of how ubiquitous a media format is on timelines and in
+      explainers, indicating cycle saturation.
+  - port: format_renewal_signal
+    semantic_type: information
+    description: >-
+      Observation of format familiarity, democratization, and old-format revival
+      that marks a cycle turn.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: media_cycle_action
+    semantic_type: option
+    description: >-
+      A signal of whether the media operator rides the current format, explains and
+      democratizes it, or recycles and pioneers a next-cycle format.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    If tested, the current new media format shows apex saturation by 2027, followed
+    by measurable democratization and evidence that old or recycled formats re-enter
+    the cycle.
+  failure_signal: >-
+    If tested, the current new media format keeps growing without saturation or
+    cycle turn after 2027, or its maturation does not coincide with greater
+    accessibility.
   observable_metrics:
-  - TODO
+  - share of new-media creators using a given format
+  - volume of explainers and how-to guides for the format
+  - timeline ubiquity or mentions of the format
+  - rate of revival of prior media formats
+  - audience familiarity or access with the format
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure
+    of the essay; it is not an empirical forecast or a test of the thesis.
+  - >-
+    The media cycle is compressed to three states and three actions; historical
+    examples such as New Journalism and repeated pivots to video are not modeled
+    separately.
+  - >-
+    The preference ordering treats democratization and renewal as preferred to apex
+    saturation and novelty, following the essay's claim that getting old is good.
+  - >-
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative
+    claims, not estimates fitted to media-audience data.

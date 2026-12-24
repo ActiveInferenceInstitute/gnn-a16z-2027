@@ -14,66 +14,147 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--26
   published: '2026-12-16'
   heading: Research media as access
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'There’s a massive demand for good science communication and research media. PMF is there and YC is already entering the market with its Paper Club series (160k+ views).'
+idea_kind: prescription
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  Research media is an access business: demand for science communication is already
+  proven, the prestige bar is low, and a media platform that goes directly to labs
+  can give research the distribution it lacks.
+request_or_prediction: >-
+  The essay proposes that a media operator could build research media by going
+  directly to labs and giving them a distribution platform for their research, as an
+  extension of originals or as a collaboration with MTS.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - >-
+    Demand for good science communication and research media is already large, with
+    proof points such as YC's Paper Club series (160k+ views) and visible PMF.
+  - >-
+    Research labs have valuable research but lack the science-communication support
+    and distribution platform to reach broad audiences.
+  - >-
+    The bar for prestige research media is low, so a credible format can give labs
+    access to distribution without an entrenched incumbent format to displace.
+  - >-
+    Media can go directly to labs and give them a distribution platform for their
+    research, either as an extension of originals or as a collaboration with MTS.
+  - >-
+    Helping labs communicate and distribute research would generate benefits for
+    both the labs and the research-media platform that provides the access.
+bottleneck: >-
+  Turning proven demand for research media into a repeatable format that gets labs
+  to participate and actually gives their research distribution access, while the
+  prestige media bar remains low and the benefits are left largely unenumerated.
 gnn_model:
   name: Lab-to-Media Distribution Funnel
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    A research-media editor or platform lead deciding how to give a research lab a
+    distribution platform.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Unmediated research
+    meaning: >-
+      Research lab output exists but has no public media distribution or audience
+      access.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Access in progress
+    meaning: >-
+      The lab is engaged with the media platform and its research is being packaged
+      for science communication and distribution.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Distribution access realized
+    meaning: >-
+      The lab's research reaches a broad audience through the research-media
+      platform.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Weak demand signal
+    meaning: >-
+      Little audience engagement, awareness, or demand is visible for the lab's
+      research.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Early engagement signal
+    meaning: >-
+      Some audience traction or editorial progress is appearing around the research
+      media piece.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Strong demand proof
+    meaning: >-
+      Strong audience demand or a proof point like the large viewership cited in the
+      essay.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Pitch labs directly
+    meaning: >-
+      Go directly to research labs and offer them a distribution platform for their
+      research.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Extend originals format
+    meaning: >-
+      Produce a research-media piece as an extension of the originals format.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Collaborate with MTS
+    meaning: >-
+      Use a collaboration with MTS to publish and distribute research media.
+  preference: >-
+    C favors o2 (strong demand proof) over o1 (early engagement) over o0 (weak
+    demand signal), with log-preference values (-2.1, 0.4, 1.7).
+  dynamics: >-
+    B makes direct lab outreach strongest at moving unmediated research into access
+    in progress, while extending the originals format and collaborating with MTS
+    offer distinct routes into realized distribution, with MTS collaboration
+    highest from an engaged state; realized access is sticky under all actions.
+  prior: >-
+    D is concentrated at s0 (unmediated research), reflecting the premise that labs
+    need a platform to distribute their research.
+  key_tradeoff: >-
+    Spending editorial effort to go directly to labs and build an originals-format
+    research offering versus borrowing reach through an MTS collaboration.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: research_lab_media_signal
+    semantic_type: information
+    description: >-
+      Upstream observation of research output readiness and willingness of a lab to
+      participate in a media distribution platform.
+  - port: audience_demand_signal
+    semantic_type: attention
+    description: >-
+      Observation of audience demand and engagement for science communication and
+      research media.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: media_distribution_action
+    semantic_type: option
+    description: >-
+      A three-way editorial decision signal (direct lab pitch, originals-format
+      extension, or MTS collaboration) that downstream media models can treat as an
+      observation.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    If tested, labs reached through direct research media show measurable gains in
+    audience access and research distribution, and audience demand sustains the
+    research-media format.
+  failure_signal: >-
+    If tested, research-media pieces fail to attract audiences, labs report no
+    distribution gains, or the format cannot be sustained beyond one-off pieces.
   observable_metrics:
-  - TODO
+  - audience views or reach per research-media piece
+  - number of labs given a direct distribution platform
+  - share of research-media output produced through direct pitches, originals extension, or MTS collaboration
+  - research distribution or communication gains reported by labs
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure
+    of the essay; it is not an empirical forecast or a test of the thesis.
+  - >-
+    The model compresses the proposal into three media actions and three funnel
+    states; the source's benefits list is truncated, and the MTS collaboration is
+    represented only as a distribution path.
+  - >-
+    Matrix entries are illustrative priors chosen to encode qualitative claims, not
+    estimates fitted to audience, viewership, or lab data.
+  - >-
+    The 160k+ views cited in the source is a single example from the source, not a
+    modeled measurement.
