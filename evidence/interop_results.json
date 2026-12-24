@@ -1,0 +1,4547 @@
+{
+  "schema_version": "1.0",
+  "method": {
+    "name": "exact_horizon1_active_inference",
+    "description": "Pure-Python exact horizon-1 Active Inference over each model's 3x3x3 GNN matrices. The 46 models are illustrative formalizations, not empirical forecasts.",
+    "matrix_conventions": {
+      "A": "A[o,s] = P(o|s); rows are observations, columns are hidden states; each column sums to 1.",
+      "B": "B[u,s_next,s_prev] = P(s_next|s_prev,u); b_tensor_order=action_next_state_previous_state; within each action slice u, rows are next states and columns are previous states; each column sums to 1.",
+      "C": "C[o]: real log-preference over observations in nats; only differences matter.",
+      "D": "D[s]: prior probability over initial hidden states; sums to 1.",
+      "E": "E[u]: habit prior probability over actions; sums to 1."
+    },
+    "belief_update": "b(s) ∝ p(s) * A[o,s], normalized. p = D at t=0; after choosing action u_t, p_{t+1}(s') = Σ_s B[u_t,s',s] b_t(s). If Σ_s p(s) A[o,s] = 0, fall back to b(s) ∝ A[o,s].",
+    "state_prediction": "q_u(s') = Σ_s B[u,s',s] b(s).",
+    "observation_prediction": "r_u(o) = Σ_{s'} A[o,s'] q_u(s').",
+    "expected_utility": "U(u) = Σ_o r_u(o) * C[o].",
+    "state_information_gain": "I(u) = Σ_o r_u(o) * D_KL(q_u(s'|o) || q_u(s')), where q_u(s'|o) = A[o,s'] q_u(s') / r_u(o); the expected Bayesian surprise (state information gain) of the next state given the predicted observation.",
+    "habit_term": "log E[u].",
+    "policy": "π(u) ∝ exp(U(u) + I(u) + log E[u]); equivalently G(u) = -(U(u) + I(u) + log E[u]) and π(u) ∝ exp(-G(u)). Natural logs (nats). Actions with E[u] = 0 get policy weight 0.",
+    "action_selection": "Sample u_t ~ Categorical(π) by cumulative inversion with random.Random.random().",
+    "rng_seeding": "Each model and seed uses independent 'env' and 'action' streams: random.Random(int.from_bytes(sha256('gnn-a16z-2027|v1|{seed}|{code}|{stream}').digest()[:8], 'big')). Coupled and uncoupled runs use the same per-step action stream for a node, so an action difference reflects a policy difference rather than a different uniform draw.",
+    "root_node": "Generative: sample initial state s_0 ~ D once; each step sample o_t ~ A[:,s_t], update belief and choose u_t, then sample s_{t+1} ~ B[u_t,:,s_t].",
+    "coupled_node": "With one incoming edge (u,v): observation o_t = mapping[u_t] from the upstream model's action at the same step; update belief on o_t, choose v's action, and propagate v's belief prior through B under that action. No own-state observation is sampled for a coupled child.",
+    "uncoupled_baseline": "Every node runs standalone and generatively for the same seed and steps with its own env/action streams, ignoring all incoming edges.",
+    "self_edge": "A self-edge u->u is lagged feedback: at t=0 the node bootstraps generatively (D, A observation, action, B state advance); at t>=1 its observation is mapping[its own previous action].",
+    "response_rate": "Fraction of downstream seed-steps where the coupled chosen action differs from the uncoupled-baseline chosen action for the edge's downstream model; n_observations = len(seeds) * steps per edge. Comparable action streams make this a policy-response measure, not an independent-samples effect size.",
+    "traces": "Per chain, traces[code][seed] stores compact action strings ('0'..'2' per step) for the coupled and uncoupled runs.",
+    "steps": 24,
+    "seeds_override": null,
+    "allow_partial": false,
+    "skipped_chains": []
+  },
+  "chains": [
+    {
+      "id": "section-1-intelligence-gets-physical",
+      "title": "Section 1 — Intelligence Gets Physical: from cost-down volume to bits-to-atoms",
+      "kind": "section_loop",
+      "rationale": "This loop follows the physical-production arc of Part 1's first section: unit-cost discipline creates the volume context for hardware build-test iteration, which in turn shapes machine-ergonomic factories, verifiable physical design, and finally the decision of a software team to cross from bits into atoms.",
+      "sequence": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "edges": [
+        {
+          "from": "M01",
+          "to": "M02",
+          "semantic_type": "option",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M01's production commitment—pilot a small batch (u0), commit volume (u1), or verticalize and automate (u2)—is the manufacturing context M02's hardware studio observes as lossy physical feedback (o0), partial loop closure (o1), or tight physical feedback (o2): a volume commitment justifies a tighter atoms-in-the-loop cycle, while a small pilot signals that simulation-first iteration still fits."
+        },
+        {
+          "from": "M02",
+          "to": "M03",
+          "semantic_type": "capability",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M02's choice to improve simulation (u0), build a physical test pipeline (u1), or codify process knowledge and supply capacity (u2) reveals which iteration practices are ready to be encoded into the factory, which M03's machine-ergonomics retrofitter observes as human-centric friction (o0), partial instrumentation and teaming (o1), or machine-ergonomic readiness (o2)."
+        },
+        {
+          "from": "M03",
+          "to": "M04",
+          "semantic_type": "state",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M03's retrofit choice—instrument for data collection (u0), redesign for human-machine teaming (u1), or encode production logic (u2)—tells M04's physical design verification loop how much of the production environment is instrumented and machine-readable, which it observes as verification failures (o0), digital checks passing (o1), or physical tests confirming (o2)."
+        },
+        {
+          "from": "M04",
+          "to": "M05",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M04's verification action—run the AI edit-and-check CAD loop (u0), run simulation and a world model (u1), or build, measure, and test (u2)—produces the evidence a software team weighing the bits-to-atoms crossing observes as bits-only traction (o0), partial-autonomy atoms (o1), or autonomous physical work (o2)."
+        }
+      ],
+      "steps": 24,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "per_edge_effects": {
+        "M01->M02": {
+          "response_rate": 0.06770833333333333,
+          "coupled_action_counts": [
+            66,
+            67,
+            59
+          ],
+          "baseline_action_counts": [
+            66,
+            70,
+            56
+          ],
+          "n_observations": 192
+        },
+        "M02->M03": {
+          "response_rate": 0.036458333333333336,
+          "coupled_action_counts": [
+            41,
+            86,
+            65
+          ],
+          "baseline_action_counts": [
+            42,
+            87,
+            63
+          ],
+          "n_observations": 192
+        },
+        "M03->M04": {
+          "response_rate": 0.036458333333333336,
+          "coupled_action_counts": [
+            62,
+            48,
+            82
+          ],
+          "baseline_action_counts": [
+            64,
+            47,
+            81
+          ],
+          "n_observations": 192
+        },
+        "M04->M05": {
+          "response_rate": 0.09375,
+          "coupled_action_counts": [
+            75,
+            71,
+            46
+          ],
+          "baseline_action_counts": [
+            77,
+            69,
+            46
+          ],
+          "n_observations": 192
+        }
+      },
+      "mean_response_rate": 0.05859375,
+      "traces": {
+        "M01": {
+          "0": {
+            "coupled": "120021001002202000222022",
+            "baseline": "120021001002202000222022"
+          },
+          "1": {
+            "coupled": "202121102211222111022222",
+            "baseline": "202121102211222111022222"
+          },
+          "2": {
+            "coupled": "220222012222010022112120",
+            "baseline": "220222012222010022112120"
+          },
+          "3": {
+            "coupled": "102101102201102200112120",
+            "baseline": "102101102201102200112120"
+          },
+          "4": {
+            "coupled": "210022202120110102212221",
+            "baseline": "210022202120110102212221"
+          },
+          "5": {
+            "coupled": "222201012211122211122020",
+            "baseline": "222201012211122211122020"
+          },
+          "6": {
+            "coupled": "222201210200222002011102",
+            "baseline": "222201210200222002011102"
+          },
+          "7": {
+            "coupled": "220010110100222210011001",
+            "baseline": "220010110100222210011001"
+          }
+        },
+        "M02": {
+          "0": {
+            "coupled": "200100101220010200222000",
+            "baseline": "200100101120010200222000"
+          },
+          "1": {
+            "coupled": "001122202022001002100112",
+            "baseline": "001122202022012102111112"
+          },
+          "2": {
+            "coupled": "022021200012221211202111",
+            "baseline": "022021200012221211202111"
+          },
+          "3": {
+            "coupled": "200122121122111212100011",
+            "baseline": "200111011122111212100011"
+          },
+          "4": {
+            "coupled": "010210011201010020121111",
+            "baseline": "010210011201010020121111"
+          },
+          "5": {
+            "coupled": "100201111011100211101122",
+            "baseline": "100201111011100211001122"
+          },
+          "6": {
+            "coupled": "102120012200000201012122",
+            "baseline": "102120012200000201012022"
+          },
+          "7": {
+            "coupled": "211011122221110200222020",
+            "baseline": "211010122221110200222020"
+          }
+        },
+        "M03": {
+          "0": {
+            "coupled": "211112212012121221112101",
+            "baseline": "211012212022121121112101"
+          },
+          "1": {
+            "coupled": "111122002021112110210120",
+            "baseline": "111122002021112110210120"
+          },
+          "2": {
+            "coupled": "102212211110102102121111",
+            "baseline": "102211211110102102121111"
+          },
+          "3": {
+            "coupled": "222111222001121100110121",
+            "baseline": "222111222001121100110121"
+          },
+          "4": {
+            "coupled": "221202011211001121002221",
+            "baseline": "221202011211001121002221"
+          },
+          "5": {
+            "coupled": "112112010112112200212002",
+            "baseline": "112112010112112200212002"
+          },
+          "6": {
+            "coupled": "120110000222202201111122",
+            "baseline": "120110000222202201111122"
+          },
+          "7": {
+            "coupled": "022012012112212111211010",
+            "baseline": "012012012112112111212010"
+          }
+        },
+        "M04": {
+          "0": {
+            "coupled": "112002201022211120002111",
+            "baseline": "112002201022211120002011"
+          },
+          "1": {
+            "coupled": "222202022222120000202220",
+            "baseline": "222202022222120000202220"
+          },
+          "2": {
+            "coupled": "102202200212222010020022",
+            "baseline": "102202200212222010020022"
+          },
+          "3": {
+            "coupled": "222202220022002210201211",
+            "baseline": "222202220022002210201211"
+          },
+          "4": {
+            "coupled": "120020210121112202000220",
+            "baseline": "120020210121012202000220"
+          },
+          "5": {
+            "coupled": "201201102010022121011022",
+            "baseline": "201201102010022120011022"
+          },
+          "6": {
+            "coupled": "110212011010001111221122",
+            "baseline": "110211011020101111221122"
+          },
+          "7": {
+            "coupled": "112220202200011020221202",
+            "baseline": "112220202200011020221201"
+          }
+        },
+        "M05": {
+          "0": {
+            "coupled": "020011210200120201110211",
+            "baseline": "021011210100120101100201"
+          },
+          "1": {
+            "coupled": "202100100021202012101001",
+            "baseline": "202100101021202002101001"
+          },
+          "2": {
+            "coupled": "121201101202122110110100",
+            "baseline": "121201101202122110210000"
+          },
+          "3": {
+            "coupled": "211021100101210020101112",
+            "baseline": "211121100101210020101112"
+          },
+          "4": {
+            "coupled": "100110210202011011122220",
+            "baseline": "110110210202011012122220"
+          },
+          "5": {
+            "coupled": "012122200100100020102000",
+            "baseline": "012112200100000020102000"
+          },
+          "6": {
+            "coupled": "212022110210011101211110",
+            "baseline": "212022200210011101211010"
+          },
+          "7": {
+            "coupled": "201121102000020110010000",
+            "baseline": "201121102000020111010000"
+          }
+        }
+      }
+    },
+    {
+      "id": "section-2-the-company-that-learns",
+      "title": "Section 2 — The Company That Learns: from self-improving harnesses to frontier swarms",
+      "kind": "section_loop",
+      "rationale": "This loop tracks how learning becomes an organizational capability: harnesses that improve their own workflows generate experiment evidence, enterprises encode that evidence in sovereign reward models, change agents coordinate access and escalation, and verifiable delegation, engineered serendipity, and mutual consent set up the frontier-task swarms that remain useful only at the frontier.",
+      "sequence": [
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "edges": [
+        {
+          "from": "M06",
+          "to": "M07",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M06's choice to execute with a fixed harness (u0), capture failures and successes (u1), or eval-gate and adopt a change (u2) is evidence about how much of the learning loop is instrumented, which M07's goal-to-experiment business loop observes as a prediction-reality gap (o0), promising but unconfirmed signal (o1), or validated goal progress (o2)."
+        },
+        {
+          "from": "M07",
+          "to": "M08",
+          "semantic_type": "information",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M07's choice to simulate candidates (u0), run a small live pilot (u1), or scale a validated move (u2) generates the outcome record M08's sovereign enterprise reward model observes as a data and rubric gap (o0), specialization gains emerging (o1), or defensible performance (o2), because an enterprise can encode its own success rubric only once business experiments produce labelled traces on its own book of business."
+        },
+        {
+          "from": "M08",
+          "to": "M09",
+          "semantic_type": "coordination",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M08's ownership and reward-model choice—share data or rent generic AI (u0), build a proprietary reward model (u1), or deploy and refine it in production (u2)—tells M09's coordination-aware change agent how much organizational openness and alignment to expect when it observes stalled and misaligned adoption (o0), responsive engagement (o1), or aligned adoption (o2)."
+        },
+        {
+          "from": "M09",
+          "to": "M10",
+          "semantic_type": "trust",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M09's coordination choice—push autonomously (u0), call the right human (u1), or parallelize stakeholder outreach (u2)—produces the authority-and-escalation signal M10's verifiable cross-enterprise delegation observes as verification failure (o0), a partial or ambiguous credential (o1), or valid delegation (o2)."
+        },
+        {
+          "from": "M10",
+          "to": "M11",
+          "semantic_type": "coordination",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M10's delegation choice—deny or require manual approval (u0), accept self-reported authority (u1), or verify signed delegation and enforce limits (u2)—sets the sharing posture M11's engineered-serendipity broker observes as exact echo only (o0), adjacent half-relevant signal (o1), or unexpected fruitful connection (o2): verified, enforced delegation lets useful adjacent signals spread, while denial keeps the watercooler closed."
+        },
+        {
+          "from": "M11",
+          "to": "M12",
+          "semantic_type": "attention",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M11's choice to do direct precision retrieval (u0), fuzzy adjacent search (u1), or release candidates into watercooler space (u2) is an attention signal for M12's mutual-consent introduction agent, which observes it as no overlap or decline (o0), one-sided or uncertain signal (o1), or mutual yes (o2)."
+        },
+        {
+          "from": "M12",
+          "to": "M13",
+          "semantic_type": "coordination",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M12's action—scan for overlaps (u0), compare privately agent-to-agent (u1), or make the introduction (u2)—reveals how much coordination an opportunity needs, which M13's frontier-task swarm allocator observes as clean single-agent success (o0), partial progress or small-team gain (o1), or repeated single-agent failure (o2) that requires a coordinated swarm at the frontier."
+        }
+      ],
+      "steps": 24,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "per_edge_effects": {
+        "M06->M07": {
+          "response_rate": 0.06770833333333333,
+          "coupled_action_counts": [
+            65,
+            87,
+            40
+          ],
+          "baseline_action_counts": [
+            73,
+            76,
+            43
+          ],
+          "n_observations": 192
+        },
+        "M07->M08": {
+          "response_rate": 0.052083333333333336,
+          "coupled_action_counts": [
+            44,
+            83,
+            65
+          ],
+          "baseline_action_counts": [
+            49,
+            81,
+            62
+          ],
+          "n_observations": 192
+        },
+        "M08->M09": {
+          "response_rate": 0.109375,
+          "coupled_action_counts": [
+            53,
+            79,
+            60
+          ],
+          "baseline_action_counts": [
+            62,
+            72,
+            58
+          ],
+          "n_observations": 192
+        },
+        "M09->M10": {
+          "response_rate": 0.07291666666666667,
+          "coupled_action_counts": [
+            75,
+            45,
+            72
+          ],
+          "baseline_action_counts": [
+            77,
+            49,
+            66
+          ],
+          "n_observations": 192
+        },
+        "M10->M11": {
+          "response_rate": 0.036458333333333336,
+          "coupled_action_counts": [
+            51,
+            69,
+            72
+          ],
+          "baseline_action_counts": [
+            50,
+            70,
+            72
+          ],
+          "n_observations": 192
+        },
+        "M11->M12": {
+          "response_rate": 0.046875,
+          "coupled_action_counts": [
+            73,
+            90,
+            29
+          ],
+          "baseline_action_counts": [
+            72,
+            85,
+            35
+          ],
+          "n_observations": 192
+        },
+        "M12->M13": {
+          "response_rate": 0.09895833333333333,
+          "coupled_action_counts": [
+            45,
+            80,
+            67
+          ],
+          "baseline_action_counts": [
+            42,
+            87,
+            63
+          ],
+          "n_observations": 192
+        }
+      },
+      "mean_response_rate": 0.06919642857142858,
+      "traces": {
+        "M06": {
+          "0": {
+            "coupled": "200000212120020010012010",
+            "baseline": "200000212120020010012010"
+          },
+          "1": {
+            "coupled": "100210110120200100112110",
+            "baseline": "100210110120200100112110"
+          },
+          "2": {
+            "coupled": "102202110102011200011120",
+            "baseline": "102202110102011200011120"
+          },
+          "3": {
+            "coupled": "021101020011202220000222",
+            "baseline": "021101020011202220000222"
+          },
+          "4": {
+            "coupled": "011100210110222101112020",
+            "baseline": "011100210110222101112020"
+          },
+          "5": {
+            "coupled": "111210120102022202002020",
+            "baseline": "111210120102022202002020"
+          },
+          "6": {
+            "coupled": "201202010200002212221020",
+            "baseline": "201202010200002212221020"
+          },
+          "7": {
+            "coupled": "210011211001010102011121",
+            "baseline": "210011211001010102011121"
+          }
+        },
+        "M07": {
+          "0": {
+            "coupled": "111212211001011110100000",
+            "baseline": "111202211001011110100000"
+          },
+          "1": {
+            "coupled": "121021120211111101201101",
+            "baseline": "121021020211111001200101"
+          },
+          "2": {
+            "coupled": "110220222010111011011101",
+            "baseline": "110220222010110020011101"
+          },
+          "3": {
+            "coupled": "200111111221012100011121",
+            "baseline": "200111011221012100011121"
+          },
+          "4": {
+            "coupled": "001111012121221020101022",
+            "baseline": "001112012120221020101022"
+          },
+          "5": {
+            "coupled": "220012011110100001000000",
+            "baseline": "220012011120100001001000"
+          },
+          "6": {
+            "coupled": "100101101100112201002201",
+            "baseline": "100101100100112201002201"
+          },
+          "7": {
+            "coupled": "012210011222201121112000",
+            "baseline": "012210011222201121112000"
+          }
+        },
+        "M08": {
+          "0": {
+            "coupled": "112120212021012112102112",
+            "baseline": "112120212021012112102112"
+          },
+          "1": {
+            "coupled": "022202020110211110101011",
+            "baseline": "022202020110210100100011"
+          },
+          "2": {
+            "coupled": "112202112221111122211010",
+            "baseline": "112202112211111122211010"
+          },
+          "3": {
+            "coupled": "112022212112211200121102",
+            "baseline": "112022212112211200121102"
+          },
+          "4": {
+            "coupled": "202111222111002220121210",
+            "baseline": "202111222111002220121210"
+          },
+          "5": {
+            "coupled": "221222010112100212011221",
+            "baseline": "220222010112100202011221"
+          },
+          "6": {
+            "coupled": "011022012220202010120110",
+            "baseline": "011022012220202010111110"
+          },
+          "7": {
+            "coupled": "111001101100011112221111",
+            "baseline": "111001101100010111221111"
+          }
+        },
+        "M09": {
+          "0": {
+            "coupled": "121120110102200210221011",
+            "baseline": "122120110102200210221011"
+          },
+          "1": {
+            "coupled": "201221012011021021222210",
+            "baseline": "201221012010021020222210"
+          },
+          "2": {
+            "coupled": "111110110011102011202100",
+            "baseline": "111110010010102011202100"
+          },
+          "3": {
+            "coupled": "200122222020022011111211",
+            "baseline": "201122222020022011111111"
+          },
+          "4": {
+            "coupled": "212112111001012012020212",
+            "baseline": "212112111001012112020202"
+          },
+          "5": {
+            "coupled": "202200010111211100111002",
+            "baseline": "202200010111211100100002"
+          },
+          "6": {
+            "coupled": "010120202221011220101122",
+            "baseline": "010120202220111210000122"
+          },
+          "7": {
+            "coupled": "020121121110122220112111",
+            "baseline": "020121111100122220211101"
+          }
+        },
+        "M10": {
+          "0": {
+            "coupled": "211120220000110021210222",
+            "baseline": "111020210000120121210112"
+          },
+          "1": {
+            "coupled": "222211000221120002221002",
+            "baseline": "222211000221120002221002"
+          },
+          "2": {
+            "coupled": "120020201002212020120002",
+            "baseline": "120020201002212020120002"
+          },
+          "3": {
+            "coupled": "200010002200122100220020",
+            "baseline": "200010002200222100120020"
+          },
+          "4": {
+            "coupled": "112000220200020112001202",
+            "baseline": "102000220200010112001202"
+          },
+          "5": {
+            "coupled": "201021011222021011222021",
+            "baseline": "201021011222021011212021"
+          },
+          "6": {
+            "coupled": "100220202102110012110220",
+            "baseline": "100220202102110012110120"
+          },
+          "7": {
+            "coupled": "110202210021001020202212",
+            "baseline": "110202210021001020202202"
+          }
+        },
+        "M11": {
+          "0": {
+            "coupled": "100012100011211210220112",
+            "baseline": "100012110011210210220112"
+          },
+          "1": {
+            "coupled": "122022110011121212100221",
+            "baseline": "122022110011021212100222"
+          },
+          "2": {
+            "coupled": "121101200122020021211110",
+            "baseline": "121101200122021021211110"
+          },
+          "3": {
+            "coupled": "122120022022210200122202",
+            "baseline": "122120022022210200122202"
+          },
+          "4": {
+            "coupled": "022010212221121001001211",
+            "baseline": "022010212211121001001211"
+          },
+          "5": {
+            "coupled": "122210221202010110210120",
+            "baseline": "122210221202010110210120"
+          },
+          "6": {
+            "coupled": "022021011212201122011221",
+            "baseline": "022021011212201122011221"
+          },
+          "7": {
+            "coupled": "001202021012212121121221",
+            "baseline": "011202021012212121121221"
+          }
+        },
+        "M12": {
+          "0": {
+            "coupled": "010001101001210001202011",
+            "baseline": "010001001001210001202011"
+          },
+          "1": {
+            "coupled": "000000000011110201111100",
+            "baseline": "000000000011210201112100"
+          },
+          "2": {
+            "coupled": "120201110001210012111100",
+            "baseline": "120201110001210012111100"
+          },
+          "3": {
+            "coupled": "110011100120121111100102",
+            "baseline": "110012110120121111100102"
+          },
+          "4": {
+            "coupled": "022012001220210101100001",
+            "baseline": "022012001220210101100001"
+          },
+          "5": {
+            "coupled": "010011012101021121211010",
+            "baseline": "010011012101021121211010"
+          },
+          "6": {
+            "coupled": "220111100010111011111211",
+            "baseline": "220111100011111011112211"
+          },
+          "7": {
+            "coupled": "021012120111111120111021",
+            "baseline": "021012120211121120111021"
+          }
+        },
+        "M13": {
+          "0": {
+            "coupled": "212022001120120011011211",
+            "baseline": "212022001120110011011211"
+          },
+          "1": {
+            "coupled": "110012210012211212202121",
+            "baseline": "111112210112211212212121"
+          },
+          "2": {
+            "coupled": "211022110210201212112200",
+            "baseline": "211022111210101201112200"
+          },
+          "3": {
+            "coupled": "222011110110020212001202",
+            "baseline": "222011210110020212001202"
+          },
+          "4": {
+            "coupled": "112211102121111011201112",
+            "baseline": "112211102121111011201112"
+          },
+          "5": {
+            "coupled": "100122220011121210121222",
+            "baseline": "101122220011111210021222"
+          },
+          "6": {
+            "coupled": "212111110212201211012200",
+            "baseline": "102111110212211201022100"
+          },
+          "7": {
+            "coupled": "222010120211100222211201",
+            "baseline": "222010120211100222211201"
+          }
+        }
+      }
+    },
+    {
+      "id": "section-3-life-reengineered",
+      "title": "Section 3 — Life, Reengineered: from R&D traces to a paradigm probe",
+      "kind": "section_loop",
+      "rationale": "This loop moves through the life-science stack from learning how expert R&D is done, through bio-computing validation and Phase ∞ evidence generation, into physical care delivery, brain-interface translation, inverse-question world models, and mathematical modeling, ending at the anomalous results that could crack a paradigm.",
+      "sequence": [
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18",
+        "M19",
+        "M20",
+        "M21"
+      ],
+      "edges": [
+        {
+          "from": "M14",
+          "to": "M15",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M14's choice to model nature only (u0), collect and train on expert traces (u1), or run closed-loop R&D (u2) determines the quality of evidence about how a discovery program actually works, which M15's bio-computing validation gate observes as viability failure (o0), validation signal (o1), or commercial traction (o2)."
+        },
+        {
+          "from": "M15",
+          "to": "M16",
+          "semantic_type": "state",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M15's validation decision—defer and stay silicon (u0), validate in drug discovery and testing (u1), or scale toward a new architecture (u2)—reports the scientific and regulatory readiness of an intervention, which M16's Phase ∞ evidence loop observes as blind handoff (o0), real-world signal (o1), or validated real-world evidence (o2) as it links product development to care delivery."
+        },
+        {
+          "from": "M16",
+          "to": "M17",
+          "semantic_type": "information",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M16's evidence-loop choice—keep a siloed handoff (u0), mine real-world data (u1), or build the Phase ∞ bridge (u2)—produces the continuous real-world health signal that M17's hospital physical-AI task router observes as staffing constraint (o0), partial automation value (o1), or expanded care supply (o2)."
+        },
+        {
+          "from": "M17",
+          "to": "M18",
+          "semantic_type": "outcome",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M17's routing decision—keep tasks human-only (u0), deploy partial physical AI (u1), or scale across tasks (u2)—yields the delivery outcome and patient-data context M18's brain-interface translation cycle observes as an access barrier (o0), early human evidence (o1), or scaled translation (o2)."
+        },
+        {
+          "from": "M18",
+          "to": "M19",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M18's choice of which interface or delivery path to advance—brain-delivery medicine (u0), invasive BCI implants (u1), or noninvasive interfaces (u2)—produces checkable biological evidence that M19's inverse-question world model observes as ungrounded answer (o0), testable lead (o1), or verified answer (o2)."
+        },
+        {
+          "from": "M19",
+          "to": "M20",
+          "semantic_type": "information",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M19's action—run forward simulation (u0), ask an inverse question (u1), or run a fast physical check (u2)—gives M20's model-formulation search loop the real-world structure it observes as intractable or uninformative (o0), partial promise (o1), or tractable and sharp (o2) while balancing tractability against sharp prescriptions."
+        },
+        {
+          "from": "M20",
+          "to": "M21",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M20's choice to hand-formulate from experience (u0), AI-generate alternatives (u1), or stress-test against the problem (u2) yields the evidence M21's anomaly-replication paradigm probe observes as a dismissible anomaly (o0), replication in progress (o1), or a firm replicated result (o2)."
+        }
+      ],
+      "steps": 24,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "per_edge_effects": {
+        "M14->M15": {
+          "response_rate": 0.046875,
+          "coupled_action_counts": [
+            67,
+            70,
+            55
+          ],
+          "baseline_action_counts": [
+            68,
+            69,
+            55
+          ],
+          "n_observations": 192
+        },
+        "M15->M16": {
+          "response_rate": 0.08333333333333333,
+          "coupled_action_counts": [
+            55,
+            70,
+            67
+          ],
+          "baseline_action_counts": [
+            63,
+            66,
+            63
+          ],
+          "n_observations": 192
+        },
+        "M16->M17": {
+          "response_rate": 0.11458333333333333,
+          "coupled_action_counts": [
+            71,
+            65,
+            56
+          ],
+          "baseline_action_counts": [
+            71,
+            67,
+            54
+          ],
+          "n_observations": 192
+        },
+        "M17->M18": {
+          "response_rate": 0.015625,
+          "coupled_action_counts": [
+            81,
+            63,
+            48
+          ],
+          "baseline_action_counts": [
+            80,
+            64,
+            48
+          ],
+          "n_observations": 192
+        },
+        "M18->M19": {
+          "response_rate": 0.21354166666666666,
+          "coupled_action_counts": [
+            53,
+            55,
+            84
+          ],
+          "baseline_action_counts": [
+            62,
+            62,
+            68
+          ],
+          "n_observations": 192
+        },
+        "M19->M20": {
+          "response_rate": 0.109375,
+          "coupled_action_counts": [
+            71,
+            59,
+            62
+          ],
+          "baseline_action_counts": [
+            71,
+            60,
+            61
+          ],
+          "n_observations": 192
+        },
+        "M20->M21": {
+          "response_rate": 0.0625,
+          "coupled_action_counts": [
+            41,
+            83,
+            68
+          ],
+          "baseline_action_counts": [
+            48,
+            75,
+            69
+          ],
+          "n_observations": 192
+        }
+      },
+      "mean_response_rate": 0.09226190476190475,
+      "traces": {
+        "M14": {
+          "0": {
+            "coupled": "210010201101111102012101",
+            "baseline": "210010201101111102012101"
+          },
+          "1": {
+            "coupled": "112010100021201011010122",
+            "baseline": "112010100021201011010122"
+          },
+          "2": {
+            "coupled": "021210021000022001022201",
+            "baseline": "021210021000022001022201"
+          },
+          "3": {
+            "coupled": "011200001000212120000110",
+            "baseline": "011200001000212120000110"
+          },
+          "4": {
+            "coupled": "010112010011200101221122",
+            "baseline": "010112010011200101221122"
+          },
+          "5": {
+            "coupled": "200200000002102002011121",
+            "baseline": "200200000002102002011121"
+          },
+          "6": {
+            "coupled": "002100012210101120002210",
+            "baseline": "002100012210101120002210"
+          },
+          "7": {
+            "coupled": "011111100100000110010000",
+            "baseline": "011111100100000110010000"
+          }
+        },
+        "M15": {
+          "0": {
+            "coupled": "112210110112210121202220",
+            "baseline": "112210110112210121202220"
+          },
+          "1": {
+            "coupled": "102200011101200200121002",
+            "baseline": "102200111111200200121002"
+          },
+          "2": {
+            "coupled": "100212202100110012012201",
+            "baseline": "101212202100110022012201"
+          },
+          "3": {
+            "coupled": "020211022101222121212002",
+            "baseline": "020211022100222121202002"
+          },
+          "4": {
+            "coupled": "012221110201200120110100",
+            "baseline": "012221100201200120110100"
+          },
+          "5": {
+            "coupled": "122100202120211211211010",
+            "baseline": "122100202110211211211010"
+          },
+          "6": {
+            "coupled": "022012002101020111010012",
+            "baseline": "022012002101020111000012"
+          },
+          "7": {
+            "coupled": "200001100021111001111010",
+            "baseline": "200001100021111001111010"
+          }
+        },
+        "M16": {
+          "0": {
+            "coupled": "210010120121110202120121",
+            "baseline": "210110110121110201120121"
+          },
+          "1": {
+            "coupled": "220121221010110002121011",
+            "baseline": "220021211010010002121011"
+          },
+          "2": {
+            "coupled": "220112101210211010011200",
+            "baseline": "220112101200211000001200"
+          },
+          "3": {
+            "coupled": "200212222021210202110002",
+            "baseline": "200212222021210202111002"
+          },
+          "4": {
+            "coupled": "122201102222102112211221",
+            "baseline": "122201102222102012211220"
+          },
+          "5": {
+            "coupled": "012110122002010200120112",
+            "baseline": "012110122002010200120112"
+          },
+          "6": {
+            "coupled": "121222020111010111012220",
+            "baseline": "121222020001010111012210"
+          },
+          "7": {
+            "coupled": "022020202101012102111122",
+            "baseline": "022020202101012102011122"
+          }
+        },
+        "M17": {
+          "0": {
+            "coupled": "110210102121121221011001",
+            "baseline": "110210012121120221021001"
+          },
+          "1": {
+            "coupled": "111021011020002012120120",
+            "baseline": "111021011020001002120020"
+          },
+          "2": {
+            "coupled": "002112001010201121201010",
+            "baseline": "002112000000201121201010"
+          },
+          "3": {
+            "coupled": "201200211201220020012221",
+            "baseline": "201201211201220010112121"
+          },
+          "4": {
+            "coupled": "220020200102010000020212",
+            "baseline": "220020200102010000020212"
+          },
+          "5": {
+            "coupled": "011120202010120011202010",
+            "baseline": "011120212010120111202000"
+          },
+          "6": {
+            "coupled": "100111212120010121221221",
+            "baseline": "200121212120110121121221"
+          },
+          "7": {
+            "coupled": "202012102220210000111001",
+            "baseline": "202011102220210100111001"
+          }
+        },
+        "M18": {
+          "0": {
+            "coupled": "000121121010020111102001",
+            "baseline": "000121121010020111102001"
+          },
+          "1": {
+            "coupled": "000012012102000222210200",
+            "baseline": "000012012102000222210200"
+          },
+          "2": {
+            "coupled": "202220001110002001112010",
+            "baseline": "202220001110002001112010"
+          },
+          "3": {
+            "coupled": "102010220100221011001020",
+            "baseline": "102010220100221011001020"
+          },
+          "4": {
+            "coupled": "110211210020202012012220",
+            "baseline": "110211210020202112012220"
+          },
+          "5": {
+            "coupled": "202001110111211001121100",
+            "baseline": "202001110121211001121100"
+          },
+          "6": {
+            "coupled": "211111021100112210002201",
+            "baseline": "211111021100112210001201"
+          },
+          "7": {
+            "coupled": "201010000022212100100000",
+            "baseline": "201010000022212100100000"
+          }
+        },
+        "M19": {
+          "0": {
+            "coupled": "122102222100201002102202",
+            "baseline": "121002222000100002102102"
+          },
+          "1": {
+            "coupled": "021221121002120020101112",
+            "baseline": "021221121002120020100111"
+          },
+          "2": {
+            "coupled": "221011211221201022022202",
+            "baseline": "211021100121101012022101"
+          },
+          "3": {
+            "coupled": "221202012011102101222022",
+            "baseline": "220201012010111100112022"
+          },
+          "4": {
+            "coupled": "201001012211000222021020",
+            "baseline": "200002022210000222021020"
+          },
+          "5": {
+            "coupled": "121220121010010222101222",
+            "baseline": "221210021010110222101222"
+          },
+          "6": {
+            "coupled": "222202110111102210021000",
+            "baseline": "222202110111102210011011"
+          },
+          "7": {
+            "coupled": "212102222212122220122220",
+            "baseline": "212102212212112220022120"
+          }
+        },
+        "M20": {
+          "0": {
+            "coupled": "220001100120110111102111",
+            "baseline": "220001100120110011102111"
+          },
+          "1": {
+            "coupled": "021000212222012100012110",
+            "baseline": "021110212222022000012110"
+          },
+          "2": {
+            "coupled": "001111002200002111021002",
+            "baseline": "001010102210002111021002"
+          },
+          "3": {
+            "coupled": "110202220101012202010101",
+            "baseline": "110202220101012201010101"
+          },
+          "4": {
+            "coupled": "021122120202222200002120",
+            "baseline": "021122010202222201002220"
+          },
+          "5": {
+            "coupled": "200201200020120021222200",
+            "baseline": "210211200020020021212200"
+          },
+          "6": {
+            "coupled": "110111011200122212010210",
+            "baseline": "110111011200122212010100"
+          },
+          "7": {
+            "coupled": "120202121210012002221020",
+            "baseline": "120202221210012002221020"
+          }
+        },
+        "M21": {
+          "0": {
+            "coupled": "101100221112021112212120",
+            "baseline": "101100221112021102212020"
+          },
+          "1": {
+            "coupled": "012111011221010111222121",
+            "baseline": "012111001221000111222121"
+          },
+          "2": {
+            "coupled": "020222111222022221022011",
+            "baseline": "020222111222022221022011"
+          },
+          "3": {
+            "coupled": "111111210200211002211201",
+            "baseline": "111111210200211002211201"
+          },
+          "4": {
+            "coupled": "210112121012102202111101",
+            "baseline": "210112120012102202111101"
+          },
+          "5": {
+            "coupled": "200002212211112211121112",
+            "baseline": "200002212210012211121212"
+          },
+          "6": {
+            "coupled": "002202102110211111212102",
+            "baseline": "002202012100211111212102"
+          },
+          "7": {
+            "coupled": "102211102101222100022212",
+            "baseline": "102211102101222101022212"
+          }
+        }
+      }
+    },
+    {
+      "id": "section-4-trust-under-fire",
+      "title": "Section 4 — Trust Under Fire: from continuous efficacy to costly agentic hacking",
+      "kind": "section_loop",
+      "rationale": "This loop runs through the security stack rebuild: continuous efficacy testing and containment define what safety is demonstrable, which feeds security-as-moat investment, specification-first rebuilds, crypto-agility planning, and proof-carrying verification, until active deception raises the cost of agentic attack.",
+      "sequence": [
+        "M22",
+        "M23",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28"
+      ],
+      "edges": [
+        {
+          "from": "M22",
+          "to": "M23",
+          "semantic_type": "risk",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M22's defense-stack choice—buy another tool (u0), deploy a defensive swarm to test (u1), or subtract and narrow (u2)—produces the risk and attack-surface observation M23's containment-and-monitor gate observes as unexpected behavior or an escape signal (o0), contained with residual uncertainty (o1), or verified safe operation (o2)."
+        },
+        {
+          "from": "M23",
+          "to": "M24",
+          "semantic_type": "trust",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M23's choice to ship with broad tool access (u0), contain and monitor (u1), or test and harden the gate (u2) signals how much safety the product stack demonstrably provides, which M24's security-as-moat investment game observes as breach or trust loss (o0), hardening visible but unproven (o1), or a trusted protector (o2)."
+        },
+        {
+          "from": "M24",
+          "to": "M25",
+          "semantic_type": "resource",
+          "mapping": [
+            0,
+            2,
+            1
+          ],
+          "rationale": "M24's actions order as rely on obscurity (u0), invest in security hardening (u1), and compete on features (u2), while M25's observations order from vulnerability or attack exposure (o0), through a containment boundary holding (o1), to a security proof passing (o2). The [0,2,1] mapping swaps u1 and u2 because M24's strongest security commitment is investing in hardening (u1), which should read as the strongest verification signal (o2), whereas competing on features (u2) is only a partial containment signal (o1)."
+        },
+        {
+          "from": "M25",
+          "to": "M26",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M25's choice to patch vulnerabilities (u0), rebuild from a formal specification (u1), or design an isolation mechanism (u2) reveals which cryptographic assumptions and hardware dependencies remain in the rebuilt stack, which M26's crypto-agility upgrade planner observes as an assumption under stress (o0), a hedge absorbing pressure (o1), or an upgrade absorbed cleanly (o2)."
+        },
+        {
+          "from": "M26",
+          "to": "M27",
+          "semantic_type": "information",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M26's crypto-agility decision—widen security margins (u0), layer defense in depth (u1), or build agility and flexible hardware (u2)—imposes specification constraints that M27's spec-led verification workflow observes as a bug or spec gap (o0), a proof check succeeding (o1), or a spec adopted and reviewed (o2)."
+        },
+        {
+          "from": "M27",
+          "to": "M28",
+          "semantic_type": "risk",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M27's verification action—ship AI-written code unverified (u0), generate an implementation and proof (u1), or author and gatekeep a reusable spec (u2)—changes how much exploitable surface remains, which M28's deception-defense cost raiser observes as intrusion progressing cheaply (o0), an agent entangled or breaking rules (o1), or attack cost raised (o2)."
+        }
+      ],
+      "steps": 24,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "per_edge_effects": {
+        "M22->M23": {
+          "response_rate": 0.03125,
+          "coupled_action_counts": [
+            34,
+            86,
+            72
+          ],
+          "baseline_action_counts": [
+            35,
+            86,
+            71
+          ],
+          "n_observations": 192
+        },
+        "M23->M24": {
+          "response_rate": 0.020833333333333332,
+          "coupled_action_counts": [
+            41,
+            108,
+            43
+          ],
+          "baseline_action_counts": [
+            43,
+            106,
+            43
+          ],
+          "n_observations": 192
+        },
+        "M24->M25": {
+          "response_rate": 0.041666666666666664,
+          "coupled_action_counts": [
+            81,
+            63,
+            48
+          ],
+          "baseline_action_counts": [
+            85,
+            63,
+            44
+          ],
+          "n_observations": 192
+        },
+        "M25->M26": {
+          "response_rate": 0.08333333333333333,
+          "coupled_action_counts": [
+            76,
+            46,
+            70
+          ],
+          "baseline_action_counts": [
+            82,
+            48,
+            62
+          ],
+          "n_observations": 192
+        },
+        "M26->M27": {
+          "response_rate": 0.078125,
+          "coupled_action_counts": [
+            72,
+            63,
+            57
+          ],
+          "baseline_action_counts": [
+            74,
+            64,
+            54
+          ],
+          "n_observations": 192
+        },
+        "M27->M28": {
+          "response_rate": 0.046875,
+          "coupled_action_counts": [
+            81,
+            50,
+            61
+          ],
+          "baseline_action_counts": [
+            84,
+            45,
+            63
+          ],
+          "n_observations": 192
+        }
+      },
+      "mean_response_rate": 0.05034722222222222,
+      "traces": {
+        "M22": {
+          "0": {
+            "coupled": "220212112010101002221110",
+            "baseline": "220212112010101002221110"
+          },
+          "1": {
+            "coupled": "212112010121012022101220",
+            "baseline": "212112010121012022101220"
+          },
+          "2": {
+            "coupled": "110021212022200002122112",
+            "baseline": "110021212022200002122112"
+          },
+          "3": {
+            "coupled": "212211000221020212220012",
+            "baseline": "212211000221020212220012"
+          },
+          "4": {
+            "coupled": "212021122212021112122210",
+            "baseline": "212021122212021112122210"
+          },
+          "5": {
+            "coupled": "020111012221021212211120",
+            "baseline": "020111012221021212211120"
+          },
+          "6": {
+            "coupled": "120022212100012222222022",
+            "baseline": "120022212100012222222022"
+          },
+          "7": {
+            "coupled": "021020100101200222011122",
+            "baseline": "021020100101200222011122"
+          }
+        },
+        "M23": {
+          "0": {
+            "coupled": "111220221120211221111012",
+            "baseline": "111220221120211221111012"
+          },
+          "1": {
+            "coupled": "012211022111222110021011",
+            "baseline": "012211021111122110021011"
+          },
+          "2": {
+            "coupled": "212212102111122211012121",
+            "baseline": "212212102111112211022121"
+          },
+          "3": {
+            "coupled": "001210210111221201210021",
+            "baseline": "001210210111221201210021"
+          },
+          "4": {
+            "coupled": "012201101112221212222212",
+            "baseline": "012201101112221212222212"
+          },
+          "5": {
+            "coupled": "211010201111200122021211",
+            "baseline": "211010201211200122021211"
+          },
+          "6": {
+            "coupled": "120121122222211110110112",
+            "baseline": "120121122222211110110112"
+          },
+          "7": {
+            "coupled": "221112101021220202112102",
+            "baseline": "221112101020220202112102"
+          }
+        },
+        "M24": {
+          "0": {
+            "coupled": "111211201111111011201221",
+            "baseline": "111211201111111011201221"
+          },
+          "1": {
+            "coupled": "111101012011202202111201",
+            "baseline": "111101012011202202111201"
+          },
+          "2": {
+            "coupled": "110121111101212001002122",
+            "baseline": "110121111101212000002122"
+          },
+          "3": {
+            "coupled": "122010221111212101101112",
+            "baseline": "122010221111212101101112"
+          },
+          "4": {
+            "coupled": "021102112021111021012101",
+            "baseline": "020102012021111021012101"
+          },
+          "5": {
+            "coupled": "111011111000110211022212",
+            "baseline": "111011111000110211022212"
+          },
+          "6": {
+            "coupled": "211121210111111011002122",
+            "baseline": "211121210111111011002122"
+          },
+          "7": {
+            "coupled": "101111000111112001211111",
+            "baseline": "101111000111112011211111"
+          }
+        },
+        "M25": {
+          "0": {
+            "coupled": "111020221120221010211111",
+            "baseline": "111020221120221010211111"
+          },
+          "1": {
+            "coupled": "102021100020001011021022",
+            "baseline": "102021100020001011021022"
+          },
+          "2": {
+            "coupled": "101021220211102011120000",
+            "baseline": "101021210201102001020000"
+          },
+          "3": {
+            "coupled": "000001100222012122010220",
+            "baseline": "000001100222012122000210"
+          },
+          "4": {
+            "coupled": "202200000120122211111101",
+            "baseline": "202100000120122211111101"
+          },
+          "5": {
+            "coupled": "102001011021201020000002",
+            "baseline": "102001011021201020000002"
+          },
+          "6": {
+            "coupled": "012001001102022120102200",
+            "baseline": "012001001102022120102100"
+          },
+          "7": {
+            "coupled": "011200000001110111001020",
+            "baseline": "011200000001110111001020"
+          }
+        },
+        "M26": {
+          "0": {
+            "coupled": "122110120021121121010021",
+            "baseline": "122110120021221120010021"
+          },
+          "1": {
+            "coupled": "021200220000102002002200",
+            "baseline": "021200220000102002002200"
+          },
+          "2": {
+            "coupled": "120112220022121000210202",
+            "baseline": "120012220022111000210201"
+          },
+          "3": {
+            "coupled": "022120120020001022102121",
+            "baseline": "022110120020001022102021"
+          },
+          "4": {
+            "coupled": "121120012100210202102101",
+            "baseline": "121120002100210202102101"
+          },
+          "5": {
+            "coupled": "212020222210000020010201",
+            "baseline": "212010121210000020010201"
+          },
+          "6": {
+            "coupled": "020200212110002021020021",
+            "baseline": "020200212110002021010021"
+          },
+          "7": {
+            "coupled": "222022020110020200222102",
+            "baseline": "222012020000020200122102"
+          }
+        },
+        "M27": {
+          "0": {
+            "coupled": "211202021210001011101102",
+            "baseline": "211202021210001011101102"
+          },
+          "1": {
+            "coupled": "012110121101201200200021",
+            "baseline": "012110121101201201200021"
+          },
+          "2": {
+            "coupled": "220221210010021020200020",
+            "baseline": "220121210010021020200010"
+          },
+          "3": {
+            "coupled": "001101220210200221011020",
+            "baseline": "002100220210100221011020"
+          },
+          "4": {
+            "coupled": "022100120022112210221011",
+            "baseline": "022100120022112210221011"
+          },
+          "5": {
+            "coupled": "011100002102001002100210",
+            "baseline": "011100002102000002100110"
+          },
+          "6": {
+            "coupled": "201112112222112002001201",
+            "baseline": "101112112221012002001201"
+          },
+          "7": {
+            "coupled": "001100102221012201110122",
+            "baseline": "002100102221012201210212"
+          }
+        },
+        "M28": {
+          "0": {
+            "coupled": "121221001021200202100000",
+            "baseline": "121221001021200202100000"
+          },
+          "1": {
+            "coupled": "120120200220220220222002",
+            "baseline": "020120200220220220222002"
+          },
+          "2": {
+            "coupled": "101002001200111002100101",
+            "baseline": "101102001200111002100001"
+          },
+          "3": {
+            "coupled": "100121102001010110001200",
+            "baseline": "000121102001010120000200"
+          },
+          "4": {
+            "coupled": "010102110011020110020210",
+            "baseline": "020102110011020110020210"
+          },
+          "5": {
+            "coupled": "022102221221012121120002",
+            "baseline": "022102211221012121120002"
+          },
+          "6": {
+            "coupled": "220001020001101200102020",
+            "baseline": "220001020002101200102020"
+          },
+          "7": {
+            "coupled": "100222001220210222202222",
+            "baseline": "100222001220210222202222"
+          }
+        }
+      }
+    },
+    {
+      "id": "section-5-the-new-founder-class",
+      "title": "Section 5 — The New Founder Class: from student launch to revision-history hiring",
+      "kind": "section_loop",
+      "rationale": "This loop follows a founder from an AI-native student launch through spiky-specialist team assembly, design-partner discovery, accountable cofounder escalation, permissioned fundraising, traction-first screening, and the public hiring signals that make process and revision history the new talent evidence.",
+      "sequence": [
+        "M29",
+        "M30",
+        "M31",
+        "M32",
+        "M33",
+        "M34",
+        "M35",
+        "M36"
+      ],
+      "edges": [
+        {
+          "from": "M29",
+          "to": "M30",
+          "semantic_type": "option",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M29's launch choice—build a small lemonade stand (u0), launch a niche passion product (u1), or scale the niche product globally (u2)—reveals how broad the problem space is and which gaps remain, which M30's spiky-specialist team assembly observes as consensus output (o0), a visible specialist edge (o1), or specialist-as-generalist outperformance (o2)."
+        },
+        {
+          "from": "M30",
+          "to": "M31",
+          "semantic_type": "capability",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M30's team-assembly choice—hire a consensus generalist (u0), hire a spiky specialist (u1), or equip that specialist with AI leverage (u2)—tells M31's design-partner discovery loop what the team can credibly co-build, which it observes as thin or no sign-up (o0), partner engagement (o1), or paid pull and expansion (o2)."
+        },
+        {
+          "from": "M31",
+          "to": "M32",
+          "semantic_type": "trust",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M31's choice to build from the whiteboard (u0), co-build with a design partner (u1), or test paid pull (u2) is a signal of real pull and mutual commitment that M32's accountable-cofounder escalation observes as stake-free agreement or avoidance (o0), a trusted objection raised (o1), or a shared decision with stakes (o2)."
+        },
+        {
+          "from": "M32",
+          "to": "M33",
+          "semantic_type": "trust",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M32's action—ask the agent (u0), consult an accountable counterpart (u1), or bind that counterpart into the outcome (u2)—changes the credibility and stake behind the company, which M33's permissioned seed-round matching observes as silence or a slow pipeline (o0), qualified investor engagement (o1), or terms and bidders (o2)."
+        },
+        {
+          "from": "M33",
+          "to": "M34",
+          "semantic_type": "market",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M33's matching choice—work the manual list (u0), invoke the permissioned call (u1), or list publicly for sale (u2)—produces a live market signal that M34's traction-first seed screen observes as proxy signals only (o0), verified traction numbers (o1), or a traction-backed meeting or early check (o2)."
+        },
+        {
+          "from": "M34",
+          "to": "M35",
+          "semantic_type": "market",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M34's screen decision—screen on proxies (u0), verify traction numbers (u1), or commit to a meeting or early check (u2)—tells the market which companies have real demand, which M35's hiring-manager honeypot observes as AI slop and silence (o0), top-talent attention (o1), or a direct DM from a top candidate (o2) when deciding how publicly to pitch roles."
+        },
+        {
+          "from": "M35",
+          "to": "M36",
+          "semantic_type": "attention",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M35's choice to publish a conventional JD (u0), become the public honeypot (u1), or run upside-down hiring (u2) creates the candidate attention and process trail M36's revision-history talent signal observes as the finished product only (o0), revision moves and rationale (o1), or intervention judgment confirmed (o2)."
+        }
+      ],
+      "steps": 24,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "per_edge_effects": {
+        "M29->M30": {
+          "response_rate": 0.052083333333333336,
+          "coupled_action_counts": [
+            61,
+            63,
+            68
+          ],
+          "baseline_action_counts": [
+            60,
+            65,
+            67
+          ],
+          "n_observations": 192
+        },
+        "M30->M31": {
+          "response_rate": 0.052083333333333336,
+          "coupled_action_counts": [
+            59,
+            82,
+            51
+          ],
+          "baseline_action_counts": [
+            57,
+            84,
+            51
+          ],
+          "n_observations": 192
+        },
+        "M31->M32": {
+          "response_rate": 0.14583333333333334,
+          "coupled_action_counts": [
+            57,
+            70,
+            65
+          ],
+          "baseline_action_counts": [
+            61,
+            66,
+            65
+          ],
+          "n_observations": 192
+        },
+        "M32->M33": {
+          "response_rate": 0.14583333333333334,
+          "coupled_action_counts": [
+            70,
+            93,
+            29
+          ],
+          "baseline_action_counts": [
+            75,
+            89,
+            28
+          ],
+          "n_observations": 192
+        },
+        "M33->M34": {
+          "response_rate": 0.16145833333333334,
+          "coupled_action_counts": [
+            62,
+            81,
+            49
+          ],
+          "baseline_action_counts": [
+            69,
+            80,
+            43
+          ],
+          "n_observations": 192
+        },
+        "M34->M35": {
+          "response_rate": 0.14583333333333334,
+          "coupled_action_counts": [
+            58,
+            64,
+            70
+          ],
+          "baseline_action_counts": [
+            63,
+            64,
+            65
+          ],
+          "n_observations": 192
+        },
+        "M35->M36": {
+          "response_rate": 0.125,
+          "coupled_action_counts": [
+            66,
+            73,
+            53
+          ],
+          "baseline_action_counts": [
+            67,
+            69,
+            56
+          ],
+          "n_observations": 192
+        }
+      },
+      "mean_response_rate": 0.11830357142857142,
+      "traces": {
+        "M29": {
+          "0": {
+            "coupled": "011220121022220012002111",
+            "baseline": "011220121022220012002111"
+          },
+          "1": {
+            "coupled": "022000110100020002222120",
+            "baseline": "022000110100020002222120"
+          },
+          "2": {
+            "coupled": "212011020021222201021122",
+            "baseline": "212011020021222201021122"
+          },
+          "3": {
+            "coupled": "121010212211100200201122",
+            "baseline": "121010212211100200201122"
+          },
+          "4": {
+            "coupled": "122012122121122220120202",
+            "baseline": "122012122121122220120202"
+          },
+          "5": {
+            "coupled": "021021220110212222021021",
+            "baseline": "021021220110212222021021"
+          },
+          "6": {
+            "coupled": "012101201011012021010022",
+            "baseline": "012101201011012021010022"
+          },
+          "7": {
+            "coupled": "201211012011120200100111",
+            "baseline": "201211012011120200100111"
+          }
+        },
+        "M30": {
+          "0": {
+            "coupled": "001022011120010121002000",
+            "baseline": "001022011120010121002000"
+          },
+          "1": {
+            "coupled": "122101212201002121110000",
+            "baseline": "122101212202002121110000"
+          },
+          "2": {
+            "coupled": "011122002022220212112112",
+            "baseline": "011122002021220212112112"
+          },
+          "3": {
+            "coupled": "200020012021122121112120",
+            "baseline": "200020012021022121112120"
+          },
+          "4": {
+            "coupled": "202110210202210002010210",
+            "baseline": "202110210202210002010211"
+          },
+          "5": {
+            "coupled": "201210000201221211220221",
+            "baseline": "201210010201221211220221"
+          },
+          "6": {
+            "coupled": "121012221200121102020110",
+            "baseline": "221011221200121102020110"
+          },
+          "7": {
+            "coupled": "011121211220022200121122",
+            "baseline": "011121111210022200122122"
+          }
+        },
+        "M31": {
+          "0": {
+            "coupled": "122001111110122011202022",
+            "baseline": "122001111110122011202022"
+          },
+          "1": {
+            "coupled": "122201001201201101000120",
+            "baseline": "122201001201101111000120"
+          },
+          "2": {
+            "coupled": "012211200202100220110021",
+            "baseline": "012211201202100220110021"
+          },
+          "3": {
+            "coupled": "020022010002011201021221",
+            "baseline": "020022010002011201021221"
+          },
+          "4": {
+            "coupled": "110222101011011111121102",
+            "baseline": "111222100011011011121102"
+          },
+          "5": {
+            "coupled": "110111011211001111102111",
+            "baseline": "110111011211001111102111"
+          },
+          "6": {
+            "coupled": "222220201111012001112102",
+            "baseline": "122220201211012001112102"
+          },
+          "7": {
+            "coupled": "110212000010101121101221",
+            "baseline": "110212100010101121101222"
+          }
+        },
+        "M32": {
+          "0": {
+            "coupled": "122100010120222222220010",
+            "baseline": "122100010120222212220010"
+          },
+          "1": {
+            "coupled": "121002201002101220121211",
+            "baseline": "022002201002201220121121"
+          },
+          "2": {
+            "coupled": "110010022101210210221112",
+            "baseline": "110010122102210210221112"
+          },
+          "3": {
+            "coupled": "201021021101120020200122",
+            "baseline": "201021021001120011200122"
+          },
+          "4": {
+            "coupled": "202110211102022202010122",
+            "baseline": "201121201102022202010122"
+          },
+          "5": {
+            "coupled": "102211221111201121211202",
+            "baseline": "102210211201201021211202"
+          },
+          "6": {
+            "coupled": "102021011111112000012110",
+            "baseline": "102020011111112000112110"
+          },
+          "7": {
+            "coupled": "122210012102121001020210",
+            "baseline": "122200012002021011010211"
+          }
+        },
+        "M33": {
+          "0": {
+            "coupled": "101121111022212101011101",
+            "baseline": "111110011022222101011100"
+          },
+          "1": {
+            "coupled": "200111012120110101112021",
+            "baseline": "200111012110010101112021"
+          },
+          "2": {
+            "coupled": "100112100001021112120200",
+            "baseline": "100102111000021112120200"
+          },
+          "3": {
+            "coupled": "010111210100021000111120",
+            "baseline": "010110210100021000111121"
+          },
+          "4": {
+            "coupled": "001102111010100010021100",
+            "baseline": "101002101000101010021101"
+          },
+          "5": {
+            "coupled": "021010000100011201011112",
+            "baseline": "021010000101011200021112"
+          },
+          "6": {
+            "coupled": "010110011100120011010110",
+            "baseline": "011110011100120010010010"
+          },
+          "7": {
+            "coupled": "121011111011110121011222",
+            "baseline": "121011111001110111011222"
+          }
+        },
+        "M34": {
+          "0": {
+            "coupled": "121010110010120110221222",
+            "baseline": "121010100010110120220222"
+          },
+          "1": {
+            "coupled": "000111011201111011110112",
+            "baseline": "000110011201110011010122"
+          },
+          "2": {
+            "coupled": "111220002010112112000212",
+            "baseline": "111120002000112012000212"
+          },
+          "3": {
+            "coupled": "112011221210112021002001",
+            "baseline": "112011221200112021001001"
+          },
+          "4": {
+            "coupled": "101010002011010110200010",
+            "baseline": "101010002012010110200010"
+          },
+          "5": {
+            "coupled": "121200220201211021020220",
+            "baseline": "120100220201201121010211"
+          },
+          "6": {
+            "coupled": "112021021100212122012110",
+            "baseline": "111120021100212211021110"
+          },
+          "7": {
+            "coupled": "211110112011101202120102",
+            "baseline": "211110112011101112120102"
+          }
+        },
+        "M35": {
+          "0": {
+            "coupled": "200101121210222121110112",
+            "baseline": "200001020110222021020112"
+          },
+          "1": {
+            "coupled": "121201010012220020211020",
+            "baseline": "121101010112220020210020"
+          },
+          "2": {
+            "coupled": "012001212111020202212001",
+            "baseline": "012001212110020202202001"
+          },
+          "3": {
+            "coupled": "121200210011222020021212",
+            "baseline": "121200210020122021021202"
+          },
+          "4": {
+            "coupled": "021100212201022121022112",
+            "baseline": "021100212201021121121111"
+          },
+          "5": {
+            "coupled": "021121211001102202000101",
+            "baseline": "021120211101102202010101"
+          },
+          "6": {
+            "coupled": "102020120222120101210001",
+            "baseline": "102020020222120111110101"
+          },
+          "7": {
+            "coupled": "110021201222212200221122",
+            "baseline": "110021201222212200221122"
+          }
+        },
+        "M36": {
+          "0": {
+            "coupled": "100012112001201012200221",
+            "baseline": "100012112000211012200221"
+          },
+          "1": {
+            "coupled": "120122011210201200101012",
+            "baseline": "120122001210211200201012"
+          },
+          "2": {
+            "coupled": "010110102002111021022212",
+            "baseline": "011110102002011021022202"
+          },
+          "3": {
+            "coupled": "210012120221221012100211",
+            "baseline": "210012220220221012100211"
+          },
+          "4": {
+            "coupled": "020201210012221101011210",
+            "baseline": "020200200112221111011210"
+          },
+          "5": {
+            "coupled": "000010011110010020101122",
+            "baseline": "010020011110010021000122"
+          },
+          "6": {
+            "coupled": "020122102000210212011220",
+            "baseline": "020122102111210212010220"
+          },
+          "7": {
+            "coupled": "111120110002111111120210",
+            "baseline": "111120110002111101120210"
+          }
+        }
+      }
+    },
+    {
+      "id": "section-6-what-we-buy-watch-and-play",
+      "title": "Section 6 — What We Buy, Watch, and Play: from immersive experience to thought made audible",
+      "kind": "section_loop",
+      "rationale": "This loop starts with experience-seeking consumers and AI-made custom products, continues through proactive commerce, agentic marketplace mechanisms, tiny-network trust, conversational offline marketplaces, research media, media cycles, and vibe-crafting, and ends with voice becoming the new writing.",
+      "sequence": [
+        "M37",
+        "M38",
+        "M39",
+        "M40",
+        "M41",
+        "M42",
+        "M43",
+        "M44",
+        "M45",
+        "M46"
+      ],
+      "edges": [
+        {
+          "from": "M37",
+          "to": "M38",
+          "semantic_type": "attention",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M37's consumer choice—use efficient utility (u0), engage solo with an AI experience (u1), or invite friends to co-create (u2)—signals how much experience-seeking demand people bring, which M38's imagine-to-make custom product loop observes as a generic or stalled outcome (o0), a fitting design preview (o1), or a custom product delivered (o2)."
+        },
+        {
+          "from": "M38",
+          "to": "M39",
+          "semantic_type": "option",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M38's choice to pick an in-stock mass-produced item (u0), visualize and customize with AI (u1), or order a custom make (u2) produces the preference and context signal M39's pre-intent proactive commerce model observes as a mismatched or uncertain need (o0), a plausible product suggestion (o1), or a well-matched proactive purchase (o2)."
+        },
+        {
+          "from": "M39",
+          "to": "M40",
+          "semantic_type": "market",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M39's choice to wait for an explicit request (u0), suggest from device signals (u1), or buy proactively (u2) reveals demand and context that M40's agentic marketplace mechanism observes as strained agent interaction (o0), partial agent fit (o1), or a well-run agent market (o2) when designing rules and interfaces for buyer and seller agents."
+        },
+        {
+          "from": "M40",
+          "to": "M41",
+          "semantic_type": "attention",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M40's mechanism-design choice—treat agents as humans (u0), block or restrict them (u1), or design an agent-native mechanism (u2)—determines how much useful context reaches a person, which M41's tiny-network trust filter observes as attention-grabbing noise (o0), useful information (o1), or a decisive trusted signal (o2)."
+        },
+        {
+          "from": "M41",
+          "to": "M42",
+          "semantic_type": "trust",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M41's trust-filter action—expand reach and broadcast (u0), scroll the global feed (u1), or share within the tiny circle (u2)—is a trust observation for M42's conversational offline marketplace: a close-circle share reads as the warmest context that helps complete a purchase (o2), while broadcast noise or passive scrolling stalls with offline vendors (o0/o1)."
+        },
+        {
+          "from": "M42",
+          "to": "M43",
+          "semantic_type": "attention",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M42's choice to require formal onboarding (u0), contact vendors on existing channels (u1), or coordinate a purchase (u2) shows where real-world demand and attention are concentrated, which M43's lab-to-media distribution funnel observes as a weak demand signal (o0), early engagement signal (o1), or strong demand proof (o2)."
+        },
+        {
+          "from": "M43",
+          "to": "M44",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M43's distribution choice—pitch labs directly (u0), extend the originals format (u1), or collaborate with MTS (u2)—produces reach and saturation evidence that M44's media-cycle position tracker observes as a novelty signal (o0), an apex saturation signal (o1), or a democratization and renewal signal (o2)."
+        },
+        {
+          "from": "M44",
+          "to": "M45",
+          "semantic_type": "information",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M44's cycle-position choice—ride the current format (u0), explain and democratize it (u1), or recycle and pioneer (u2)—tells M45's taste-details craft loop what register the audience has already exhausted, which it observes as a slop signal (o0), an iteration signal (o1), or a finished craft signal (o2)."
+        },
+        {
+          "from": "M45",
+          "to": "M46",
+          "semantic_type": "information",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M45's craft choice—accept the default output (u0), push the model out of its default register (u1), or carve and finish the details (u2)—signals how much intentionality sits behind the output, which M46's voice-to-writing thought loop observes as an oral signal (o0), a machine-mediated signal (o1), or an analytical signal (o2)."
+        }
+      ],
+      "steps": 24,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "per_edge_effects": {
+        "M37->M38": {
+          "response_rate": 0.03125,
+          "coupled_action_counts": [
+            41,
+            98,
+            53
+          ],
+          "baseline_action_counts": [
+            41,
+            100,
+            51
+          ],
+          "n_observations": 192
+        },
+        "M38->M39": {
+          "response_rate": 0.057291666666666664,
+          "coupled_action_counts": [
+            70,
+            70,
+            52
+          ],
+          "baseline_action_counts": [
+            74,
+            67,
+            51
+          ],
+          "n_observations": 192
+        },
+        "M39->M40": {
+          "response_rate": 0.09375,
+          "coupled_action_counts": [
+            93,
+            29,
+            70
+          ],
+          "baseline_action_counts": [
+            91,
+            37,
+            64
+          ],
+          "n_observations": 192
+        },
+        "M40->M41": {
+          "response_rate": 0.026041666666666668,
+          "coupled_action_counts": [
+            65,
+            52,
+            75
+          ],
+          "baseline_action_counts": [
+            65,
+            55,
+            72
+          ],
+          "n_observations": 192
+        },
+        "M41->M42": {
+          "response_rate": 0.046875,
+          "coupled_action_counts": [
+            45,
+            93,
+            54
+          ],
+          "baseline_action_counts": [
+            48,
+            88,
+            56
+          ],
+          "n_observations": 192
+        },
+        "M42->M43": {
+          "response_rate": 0.005208333333333333,
+          "coupled_action_counts": [
+            65,
+            70,
+            57
+          ],
+          "baseline_action_counts": [
+            65,
+            71,
+            56
+          ],
+          "n_observations": 192
+        },
+        "M43->M44": {
+          "response_rate": 0.09375,
+          "coupled_action_counts": [
+            73,
+            72,
+            47
+          ],
+          "baseline_action_counts": [
+            73,
+            74,
+            45
+          ],
+          "n_observations": 192
+        },
+        "M44->M45": {
+          "response_rate": 0.14583333333333334,
+          "coupled_action_counts": [
+            62,
+            73,
+            57
+          ],
+          "baseline_action_counts": [
+            74,
+            65,
+            53
+          ],
+          "n_observations": 192
+        },
+        "M45->M46": {
+          "response_rate": 0.07291666666666667,
+          "coupled_action_counts": [
+            60,
+            77,
+            55
+          ],
+          "baseline_action_counts": [
+            66,
+            71,
+            55
+          ],
+          "n_observations": 192
+        }
+      },
+      "mean_response_rate": 0.0636574074074074,
+      "traces": {
+        "M37": {
+          "0": {
+            "coupled": "121221011210101110120112",
+            "baseline": "121221011210101110120112"
+          },
+          "1": {
+            "coupled": "211110201112210211100201",
+            "baseline": "211110201112210211100201"
+          },
+          "2": {
+            "coupled": "210102210022210110021111",
+            "baseline": "210102210022210110021111"
+          },
+          "3": {
+            "coupled": "021012211112101111102100",
+            "baseline": "021012211112101111102100"
+          },
+          "4": {
+            "coupled": "112121012112011112111121",
+            "baseline": "112121012112011112111121"
+          },
+          "5": {
+            "coupled": "110111200110002111121211",
+            "baseline": "110111200110002111121211"
+          },
+          "6": {
+            "coupled": "101010122111101121211102",
+            "baseline": "101010122111101121211102"
+          },
+          "7": {
+            "coupled": "111012121100211222221112",
+            "baseline": "111012121100211222221112"
+          }
+        },
+        "M38": {
+          "0": {
+            "coupled": "122120221111200111011121",
+            "baseline": "121120221121200111011121"
+          },
+          "1": {
+            "coupled": "112220221010201111211121",
+            "baseline": "112220221010201111211121"
+          },
+          "2": {
+            "coupled": "110210012220122102101121",
+            "baseline": "110210012220122102101121"
+          },
+          "3": {
+            "coupled": "112111222211112002221002",
+            "baseline": "112111222211112002221002"
+          },
+          "4": {
+            "coupled": "121221110121101111101200",
+            "baseline": "121221110111101111100200"
+          },
+          "5": {
+            "coupled": "111111121020221011111122",
+            "baseline": "111111121020221011111122"
+          },
+          "6": {
+            "coupled": "201110110000021111011202",
+            "baseline": "201110110001021111011202"
+          },
+          "7": {
+            "coupled": "011122111201120012101110",
+            "baseline": "011122111101120012101110"
+          }
+        },
+        "M39": {
+          "0": {
+            "coupled": "010112200221121221021201",
+            "baseline": "010112200220121121021201"
+          },
+          "1": {
+            "coupled": "212002001011112020100121",
+            "baseline": "212002001011112020100121"
+          },
+          "2": {
+            "coupled": "111010020012002220201001",
+            "baseline": "111010021012002220201001"
+          },
+          "3": {
+            "coupled": "100210121022020001211101",
+            "baseline": "100210121022020001211101"
+          },
+          "4": {
+            "coupled": "100112010221111201010210",
+            "baseline": "100121010220111201010200"
+          },
+          "5": {
+            "coupled": "010202002102210121110100",
+            "baseline": "010202012002210121110100"
+          },
+          "6": {
+            "coupled": "221211002010000221202110",
+            "baseline": "221211002010000220202110"
+          },
+          "7": {
+            "coupled": "012020121011101021201012",
+            "baseline": "012020021011101021201012"
+          }
+        },
+        "M40": {
+          "0": {
+            "coupled": "212001000020121100200211",
+            "baseline": "201001100020122100200111"
+          },
+          "1": {
+            "coupled": "010220000022200000012210",
+            "baseline": "010220000022200000011210"
+          },
+          "2": {
+            "coupled": "100202021200200002202000",
+            "baseline": "100202020200200002202000"
+          },
+          "3": {
+            "coupled": "020201201022220222002121",
+            "baseline": "020201201022220212002120"
+          },
+          "4": {
+            "coupled": "010020102200200002001000",
+            "baseline": "010020102200200012001000"
+          },
+          "5": {
+            "coupled": "012000212221202200122200",
+            "baseline": "012000212221202200122200"
+          },
+          "6": {
+            "coupled": "002012220022200202120020",
+            "baseline": "102002210022100212120020"
+          },
+          "7": {
+            "coupled": "222010010222001201000222",
+            "baseline": "222010010222001101110222"
+          }
+        },
+        "M41": {
+          "0": {
+            "coupled": "221212022122020110000211",
+            "baseline": "221212022122020110000211"
+          },
+          "1": {
+            "coupled": "110011221102122222010020",
+            "baseline": "110011221102122222010020"
+          },
+          "2": {
+            "coupled": "100210202202112212012021",
+            "baseline": "100210202202012212012021"
+          },
+          "3": {
+            "coupled": "111201022220221122022011",
+            "baseline": "111201022220221122022011"
+          },
+          "4": {
+            "coupled": "110000222122200001200022",
+            "baseline": "110000212122200001200022"
+          },
+          "5": {
+            "coupled": "000112011001002202020100",
+            "baseline": "000112011001002202020100"
+          },
+          "6": {
+            "coupled": "022212220112210202210212",
+            "baseline": "022112220112210202210212"
+          },
+          "7": {
+            "coupled": "001001201022202120102021",
+            "baseline": "001001201022201120102121"
+          }
+        },
+        "M42": {
+          "0": {
+            "coupled": "112010101210110012112122",
+            "baseline": "112010101210110012012122"
+          },
+          "1": {
+            "coupled": "212101102011200121122112",
+            "baseline": "212101102011200121122112"
+          },
+          "2": {
+            "coupled": "011121120111002112211220",
+            "baseline": "111121120101002112211220"
+          },
+          "3": {
+            "coupled": "201011021002212211010101",
+            "baseline": "201011021002212211010101"
+          },
+          "4": {
+            "coupled": "012010111212112110111122",
+            "baseline": "012010111212212110111022"
+          },
+          "5": {
+            "coupled": "212221002220111011211020",
+            "baseline": "212221002220111011211020"
+          },
+          "6": {
+            "coupled": "021120021121101012010111",
+            "baseline": "021120021121100012010112"
+          },
+          "7": {
+            "coupled": "211112211021012101201121",
+            "baseline": "211111211022012101201121"
+          }
+        },
+        "M43": {
+          "0": {
+            "coupled": "112210012202010022120101",
+            "baseline": "112210012202010022120101"
+          },
+          "1": {
+            "coupled": "021012211222021002010111",
+            "baseline": "021012211222021002010111"
+          },
+          "2": {
+            "coupled": "202112000202021102122121",
+            "baseline": "202112000202021102122121"
+          },
+          "3": {
+            "coupled": "102000110212021110022112",
+            "baseline": "102000110212021110022111"
+          },
+          "4": {
+            "coupled": "221102100100101112100211",
+            "baseline": "221102100100101112100211"
+          },
+          "5": {
+            "coupled": "120211210100211102221000",
+            "baseline": "120211210100211102221000"
+          },
+          "6": {
+            "coupled": "200112000200110212212011",
+            "baseline": "200112000200110212212011"
+          },
+          "7": {
+            "coupled": "100012000100120111210122",
+            "baseline": "100012000100120111210122"
+          }
+        },
+        "M44": {
+          "0": {
+            "coupled": "020010110000011202101010",
+            "baseline": "020110111000011202101010"
+          },
+          "1": {
+            "coupled": "202100202100001121211221",
+            "baseline": "202100202100001121111221"
+          },
+          "2": {
+            "coupled": "000020001011112021011110",
+            "baseline": "010020001011112021011120"
+          },
+          "3": {
+            "coupled": "100112201120010120211212",
+            "baseline": "100102201120020120121212"
+          },
+          "4": {
+            "coupled": "200100202022102222211221",
+            "baseline": "200100202011102222111221"
+          },
+          "5": {
+            "coupled": "102010000101102110201121",
+            "baseline": "102010100101102100201121"
+          },
+          "6": {
+            "coupled": "120210111221101011011001",
+            "baseline": "120210111221101011012001"
+          },
+          "7": {
+            "coupled": "010201112110210012000022",
+            "baseline": "010201011010210012000022"
+          }
+        },
+        "M45": {
+          "0": {
+            "coupled": "121101101221212010211220",
+            "baseline": "211101101221202110211120"
+          },
+          "1": {
+            "coupled": "120002111211101112220200",
+            "baseline": "120002111210000012220200"
+          },
+          "2": {
+            "coupled": "011011112202222002000100",
+            "baseline": "000011111202222002000100"
+          },
+          "3": {
+            "coupled": "111200200002102120110102",
+            "baseline": "100200200002102120110102"
+          },
+          "4": {
+            "coupled": "201211012021110000220021",
+            "baseline": "201211002021110010221021"
+          },
+          "5": {
+            "coupled": "212001001112202010112100",
+            "baseline": "202001001112202011101101"
+          },
+          "6": {
+            "coupled": "102102012020122012212111",
+            "baseline": "102102012020122011212111"
+          },
+          "7": {
+            "coupled": "212011110212020111020211",
+            "baseline": "212000010202020011020211"
+          }
+        },
+        "M46": {
+          "0": {
+            "coupled": "112012222021110101121021",
+            "baseline": "112002222021110101121121"
+          },
+          "1": {
+            "coupled": "010121200010110012110111",
+            "baseline": "010021200010110012110111"
+          },
+          "2": {
+            "coupled": "202200200021110120011102",
+            "baseline": "202200200021110120010102"
+          },
+          "3": {
+            "coupled": "022221110200100100201021",
+            "baseline": "022221110200100101201020"
+          },
+          "4": {
+            "coupled": "222221020020222211121021",
+            "baseline": "222221020020222210221021"
+          },
+          "5": {
+            "coupled": "011202201120211220211211",
+            "baseline": "011202201120211220111211"
+          },
+          "6": {
+            "coupled": "110010211202101111001210",
+            "baseline": "110010201202101111001110"
+          },
+          "7": {
+            "coupled": "201121111201010100101120",
+            "baseline": "201121111201020000100120"
+          }
+        }
+      }
+    },
+    {
+      "id": "spanning-trustworthy-atoms",
+      "title": "Trustworthy atoms: authority, defense, and moat across the hardware stack",
+      "kind": "spanning_loop",
+      "rationale": "Cutting from cost-down hardware through cross-enterprise delegation and continuous defense to security as a moat, this chain shows how a physical production commitment becomes verifiable authority, an attack surface, a deception budget, and finally a trust investment.",
+      "sequence": [
+        "M01",
+        "M10",
+        "M22",
+        "M28",
+        "M24"
+      ],
+      "edges": [
+        {
+          "from": "M01",
+          "to": "M10",
+          "semantic_type": "coordination",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M01's production commitment—pilot a small batch (u0), commit volume (u1), or verticalize and automate (u2)—is an instruction an external supplier's agent will carry out, which M10's verifiable delegation observes as verification failure (o0), a partial credential (o1), or valid signed delegation enforced within limits (o2)."
+        },
+        {
+          "from": "M10",
+          "to": "M22",
+          "semantic_type": "risk",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M10's delegation choice—deny or require manual approval (u0), accept self-reported authority (u1), or verify signed delegation and enforce limits (u2)—determines which permissions and connections exist in production, which M22's continuous-efficacy defense stack observes as unproven coverage or expanding exposure (o0), gaps exposed by testing (o1), or efficacy demonstrated and exposure contained (o2)."
+        },
+        {
+          "from": "M22",
+          "to": "M28",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M22's choice to buy another tool (u0), deploy a defensive swarm to test (u1), or subtract and narrow the stack (u2) reveals where defenses actually hold, which M28's deception-defense cost raiser observes as intrusion progressing cheaply (o0), an agent entangled in deception (o1), or attack cost raised (o2)."
+        },
+        {
+          "from": "M28",
+          "to": "M24",
+          "semantic_type": "trust",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M28's active-defense choice—passive controls (u0), deploy decoys and traps (u1), or deploy agent challenges (u2)—produces a visible security posture that M24's trust-moat investment game observes as breach or trust loss (o0), hardening visible but unproven (o1), or a trusted protector (o2)."
+        }
+      ],
+      "steps": 24,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "per_edge_effects": {
+        "M01->M10": {
+          "response_rate": 0.10416666666666667,
+          "coupled_action_counts": [
+            79,
+            43,
+            70
+          ],
+          "baseline_action_counts": [
+            77,
+            49,
+            66
+          ],
+          "n_observations": 192
+        },
+        "M10->M22": {
+          "response_rate": 0.041666666666666664,
+          "coupled_action_counts": [
+            47,
+            65,
+            80
+          ],
+          "baseline_action_counts": [
+            50,
+            61,
+            81
+          ],
+          "n_observations": 192
+        },
+        "M22->M28": {
+          "response_rate": 0.06770833333333333,
+          "coupled_action_counts": [
+            84,
+            50,
+            58
+          ],
+          "baseline_action_counts": [
+            84,
+            45,
+            63
+          ],
+          "n_observations": 192
+        },
+        "M28->M24": {
+          "response_rate": 0.010416666666666666,
+          "coupled_action_counts": [
+            41,
+            108,
+            43
+          ],
+          "baseline_action_counts": [
+            43,
+            106,
+            43
+          ],
+          "n_observations": 192
+        }
+      },
+      "mean_response_rate": 0.055989583333333336,
+      "traces": {
+        "M01": {
+          "0": {
+            "coupled": "120021001002202000222022",
+            "baseline": "120021001002202000222022"
+          },
+          "1": {
+            "coupled": "202121102211222111022222",
+            "baseline": "202121102211222111022222"
+          },
+          "2": {
+            "coupled": "220222012222010022112120",
+            "baseline": "220222012222010022112120"
+          },
+          "3": {
+            "coupled": "102101102201102200112120",
+            "baseline": "102101102201102200112120"
+          },
+          "4": {
+            "coupled": "210022202120110102212221",
+            "baseline": "210022202120110102212221"
+          },
+          "5": {
+            "coupled": "222201012211122211122020",
+            "baseline": "222201012211122211122020"
+          },
+          "6": {
+            "coupled": "222201210200222002011102",
+            "baseline": "222201210200222002011102"
+          },
+          "7": {
+            "coupled": "220010110100222210011001",
+            "baseline": "220010110100222210011001"
+          }
+        },
+        "M10": {
+          "0": {
+            "coupled": "211020210000110021210212",
+            "baseline": "111020210000120121210112"
+          },
+          "1": {
+            "coupled": "222212000221120002221002",
+            "baseline": "222211000221120002221002"
+          },
+          "2": {
+            "coupled": "120010201002212020220002",
+            "baseline": "120020201002212020120002"
+          },
+          "3": {
+            "coupled": "200000102200222100120020",
+            "baseline": "200010002200222100120020"
+          },
+          "4": {
+            "coupled": "112000110200020112001202",
+            "baseline": "102000220200010112001202"
+          },
+          "5": {
+            "coupled": "201021011122021022212021",
+            "baseline": "201021011222021011212021"
+          },
+          "6": {
+            "coupled": "100220202102110002110220",
+            "baseline": "100220202102110012110120"
+          },
+          "7": {
+            "coupled": "210202210020001020202202",
+            "baseline": "110202210021001020202202"
+          }
+        },
+        "M22": {
+          "0": {
+            "coupled": "121212112010101002221110",
+            "baseline": "220212112010101002221110"
+          },
+          "1": {
+            "coupled": "212112011121002022101220",
+            "baseline": "212112010121012022101220"
+          },
+          "2": {
+            "coupled": "110021212022200002112112",
+            "baseline": "110021212022200002122112"
+          },
+          "3": {
+            "coupled": "212211000221020212220012",
+            "baseline": "212211000221020212220012"
+          },
+          "4": {
+            "coupled": "212022122212021112122210",
+            "baseline": "212021122212021112122210"
+          },
+          "5": {
+            "coupled": "020111012221121212211120",
+            "baseline": "020111012221021212211120"
+          },
+          "6": {
+            "coupled": "120022212100012222222022",
+            "baseline": "120022212100012222222022"
+          },
+          "7": {
+            "coupled": "021020100101210222011122",
+            "baseline": "021020100101200222011122"
+          }
+        },
+        "M28": {
+          "0": {
+            "coupled": "211221001121200202000000",
+            "baseline": "121221001021200202100000"
+          },
+          "1": {
+            "coupled": "020120210220220220222002",
+            "baseline": "020120200220220220222002"
+          },
+          "2": {
+            "coupled": "101102001200011002100001",
+            "baseline": "101102001200111002100001"
+          },
+          "3": {
+            "coupled": "000121102000010110001200",
+            "baseline": "000121102001010120000200"
+          },
+          "4": {
+            "coupled": "020102110011020110020210",
+            "baseline": "020102110011020110020210"
+          },
+          "5": {
+            "coupled": "022102211221012121120002",
+            "baseline": "022102211221012121120002"
+          },
+          "6": {
+            "coupled": "220001020002101200101020",
+            "baseline": "220001020002101200102020"
+          },
+          "7": {
+            "coupled": "100221001220110222201222",
+            "baseline": "100222001220210222202222"
+          }
+        },
+        "M24": {
+          "0": {
+            "coupled": "111211201111111011201221",
+            "baseline": "111211201111111011201221"
+          },
+          "1": {
+            "coupled": "111101012011202202111201",
+            "baseline": "111101012011202202111201"
+          },
+          "2": {
+            "coupled": "110121111101212001002122",
+            "baseline": "110121111101212000002122"
+          },
+          "3": {
+            "coupled": "122010221111212101101112",
+            "baseline": "122010221111212101101112"
+          },
+          "4": {
+            "coupled": "020102112021111021012101",
+            "baseline": "020102012021111021012101"
+          },
+          "5": {
+            "coupled": "111011111000110211022212",
+            "baseline": "111011111000110211022212"
+          },
+          "6": {
+            "coupled": "211121210111111011002122",
+            "baseline": "211121210111111011002122"
+          },
+          "7": {
+            "coupled": "101111000111112011211111",
+            "baseline": "101111000111112011211111"
+          }
+        }
+      }
+    },
+    {
+      "id": "spanning-science-to-care",
+      "title": "From R&D traces to the clinic and back: containment, evidence, and inverse questions",
+      "kind": "spanning_loop",
+      "rationale": "A self-improving research loop only reaches care if it is contained, validated in real-world evidence streams, routed into physical tasks, and queried as a checked world model; this chain crosses Life, Company, Trust, and back to Life.",
+      "sequence": [
+        "M14",
+        "M06",
+        "M23",
+        "M16",
+        "M17",
+        "M19"
+      ],
+      "edges": [
+        {
+          "from": "M14",
+          "to": "M06",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M14's choice to model nature only (u0), collect and train on expert traces (u1), or run closed-loop R&D (u2) produces the process evidence M06's self-improving harness observes as repeated failure and stagnation (o0), eval-gated improvement (o1), or compounding improvement (o2) when turning failures into regression tests and successes into reusable methods."
+        },
+        {
+          "from": "M06",
+          "to": "M23",
+          "semantic_type": "risk",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M06's choice to execute with a fixed harness (u0), capture failures and successes (u1), or eval-gate and adopt a change (u2) reveals how autonomous and how tested the harness is, which M23's containment-and-monitor gate observes as unexpected behavior or an escape signal (o0), contained with residual uncertainty (o1), or verified safe operation (o2)."
+        },
+        {
+          "from": "M23",
+          "to": "M16",
+          "semantic_type": "trust",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M23's containment choice—ship with broad tool access (u0), contain and monitor (u1), or test and harden the gate (u2)—sets how much real-world data and action a system can be trusted with, which M16's Phase ∞ evidence loop observes as blind handoff (o0), a real-world signal (o1), or validated real-world evidence (o2)."
+        },
+        {
+          "from": "M16",
+          "to": "M17",
+          "semantic_type": "information",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M16's evidence-loop choice—keep a siloed handoff (u0), mine real-world data (u1), or build the Phase ∞ bridge (u2)—generates the signal M17's hospital physical-AI task router observes as a staffing constraint (o0), partial automation value (o1), or expanded care supply (o2)."
+        },
+        {
+          "from": "M17",
+          "to": "M19",
+          "semantic_type": "outcome",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M17's routing outcome—keep tasks human-only (u0), deploy partial physical AI (u1), or scale across tasks (u2)—produces checkable real-world results that M19's inverse-question world model observes as an ungrounded answer (o0), a testable lead (o1), or a verified answer (o2) when learning which answers can be checked quickly."
+        }
+      ],
+      "steps": 24,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "per_edge_effects": {
+        "M14->M06": {
+          "response_rate": 0.08854166666666667,
+          "coupled_action_counts": [
+            67,
+            68,
+            57
+          ],
+          "baseline_action_counts": [
+            77,
+            61,
+            54
+          ],
+          "n_observations": 192
+        },
+        "M06->M23": {
+          "response_rate": 0.046875,
+          "coupled_action_counts": [
+            33,
+            87,
+            72
+          ],
+          "baseline_action_counts": [
+            35,
+            86,
+            71
+          ],
+          "n_observations": 192
+        },
+        "M23->M16": {
+          "response_rate": 0.0625,
+          "coupled_action_counts": [
+            59,
+            70,
+            63
+          ],
+          "baseline_action_counts": [
+            63,
+            66,
+            63
+          ],
+          "n_observations": 192
+        },
+        "M16->M17": {
+          "response_rate": 0.109375,
+          "coupled_action_counts": [
+            70,
+            66,
+            56
+          ],
+          "baseline_action_counts": [
+            71,
+            67,
+            54
+          ],
+          "n_observations": 192
+        },
+        "M17->M19": {
+          "response_rate": 0.16145833333333334,
+          "coupled_action_counts": [
+            59,
+            49,
+            84
+          ],
+          "baseline_action_counts": [
+            62,
+            62,
+            68
+          ],
+          "n_observations": 192
+        }
+      },
+      "mean_response_rate": 0.09375,
+      "traces": {
+        "M14": {
+          "0": {
+            "coupled": "210010201101111102012101",
+            "baseline": "210010201101111102012101"
+          },
+          "1": {
+            "coupled": "112010100021201011010122",
+            "baseline": "112010100021201011010122"
+          },
+          "2": {
+            "coupled": "021210021000022001022201",
+            "baseline": "021210021000022001022201"
+          },
+          "3": {
+            "coupled": "011200001000212120000110",
+            "baseline": "011200001000212120000110"
+          },
+          "4": {
+            "coupled": "010112010011200101221122",
+            "baseline": "010112010011200101221122"
+          },
+          "5": {
+            "coupled": "200200000002102002011121",
+            "baseline": "200200000002102002011121"
+          },
+          "6": {
+            "coupled": "002100012210101120002210",
+            "baseline": "002100012210101120002210"
+          },
+          "7": {
+            "coupled": "011111100100000110010000",
+            "baseline": "011111100100000110010000"
+          }
+        },
+        "M06": {
+          "0": {
+            "coupled": "201100212120021110012011",
+            "baseline": "200000212120020010012010"
+          },
+          "1": {
+            "coupled": "100210110120100100122110",
+            "baseline": "100210110120200100112110"
+          },
+          "2": {
+            "coupled": "102202210102011200121120",
+            "baseline": "102202110102011200011120"
+          },
+          "3": {
+            "coupled": "021101020011202220110222",
+            "baseline": "021101020011202220000222"
+          },
+          "4": {
+            "coupled": "011100200110222101112020",
+            "baseline": "011100210110222101112020"
+          },
+          "5": {
+            "coupled": "111210121202022202012020",
+            "baseline": "111210120102022202002020"
+          },
+          "6": {
+            "coupled": "201202010200002212221020",
+            "baseline": "201202010200002212221020"
+          },
+          "7": {
+            "coupled": "210011211001011102011121",
+            "baseline": "210011211001010102011121"
+          }
+        },
+        "M23": {
+          "0": {
+            "coupled": "111220221120211221111012",
+            "baseline": "111220221120211221111012"
+          },
+          "1": {
+            "coupled": "012211022111222110021011",
+            "baseline": "012211021111122110021011"
+          },
+          "2": {
+            "coupled": "212212102111122211012121",
+            "baseline": "212212102111112211022121"
+          },
+          "3": {
+            "coupled": "001210210111221201210021",
+            "baseline": "001210210111221201210021"
+          },
+          "4": {
+            "coupled": "112201101112221212222212",
+            "baseline": "012201101112221212222212"
+          },
+          "5": {
+            "coupled": "211010201121200122021211",
+            "baseline": "211010201211200122021211"
+          },
+          "6": {
+            "coupled": "120121122222211110110112",
+            "baseline": "120121122222211110110112"
+          },
+          "7": {
+            "coupled": "121112101021220202112102",
+            "baseline": "221112101020220202112102"
+          }
+        },
+        "M16": {
+          "0": {
+            "coupled": "210010010121110202121121",
+            "baseline": "210110110121110201120121"
+          },
+          "1": {
+            "coupled": "220021211010110002121011",
+            "baseline": "220021211010010002121011"
+          },
+          "2": {
+            "coupled": "210112101210211001011200",
+            "baseline": "220112101200211000001200"
+          },
+          "3": {
+            "coupled": "200212222021210202111102",
+            "baseline": "200212222021210202111002"
+          },
+          "4": {
+            "coupled": "122201102222102012211220",
+            "baseline": "122201102222102012211220"
+          },
+          "5": {
+            "coupled": "012110122002010200120112",
+            "baseline": "012110122002010200120112"
+          },
+          "6": {
+            "coupled": "121222020001010111012220",
+            "baseline": "121222020001010111012210"
+          },
+          "7": {
+            "coupled": "012020202101012102011122",
+            "baseline": "022020202101012102011122"
+          }
+        },
+        "M17": {
+          "0": {
+            "coupled": "110210112121121221011001",
+            "baseline": "110210012121120221021001"
+          },
+          "1": {
+            "coupled": "111021011020002012120120",
+            "baseline": "111021011020001002120020"
+          },
+          "2": {
+            "coupled": "002112001010201121201010",
+            "baseline": "002112000000201121201010"
+          },
+          "3": {
+            "coupled": "201200211201220020012221",
+            "baseline": "201201211201220010112121"
+          },
+          "4": {
+            "coupled": "220020200102010000020212",
+            "baseline": "220020200102010000020212"
+          },
+          "5": {
+            "coupled": "011120202010120011202010",
+            "baseline": "011120212010120111202000"
+          },
+          "6": {
+            "coupled": "100111212120010121221221",
+            "baseline": "200121212120110121121221"
+          },
+          "7": {
+            "coupled": "202012102220210000111001",
+            "baseline": "202011102220210100111001"
+          }
+        },
+        "M19": {
+          "0": {
+            "coupled": "122002222000200001202202",
+            "baseline": "121002222000100002102102"
+          },
+          "1": {
+            "coupled": "020221121002220020101111",
+            "baseline": "021221121002120020100111"
+          },
+          "2": {
+            "coupled": "221021111221101012022202",
+            "baseline": "211021100121101012022101"
+          },
+          "3": {
+            "coupled": "221202012010102101222022",
+            "baseline": "220201012010111100112022"
+          },
+          "4": {
+            "coupled": "201002022210001222022020",
+            "baseline": "200002022210000222021020"
+          },
+          "5": {
+            "coupled": "221210020010110222101222",
+            "baseline": "221210021010110222101222"
+          },
+          "6": {
+            "coupled": "222202110111102210011000",
+            "baseline": "222202110111102210011011"
+          },
+          "7": {
+            "coupled": "212102222212122220122220",
+            "baseline": "212102212212112220022120"
+          }
+        }
+      }
+    },
+    {
+      "id": "spanning-agent-economy",
+      "title": "The agent-to-agent economy: coordination, delegation, marketplaces, and consent",
+      "kind": "spanning_loop",
+      "rationale": "Enterprise agents that learn to coordinate must carry verifiable authority into marketplaces, where proactive commerce and close-network trust determine whose recommendation gets attention and when two people should actually be introduced.",
+      "sequence": [
+        "M09",
+        "M10",
+        "M40",
+        "M39",
+        "M41",
+        "M12"
+      ],
+      "edges": [
+        {
+          "from": "M09",
+          "to": "M10",
+          "semantic_type": "trust",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M09's decision to push autonomously (u0), call the right human (u1), or parallelize stakeholder outreach (u2) is the coordination signal M10's verifiable cross-enterprise delegation observes as verification failure (o0), a partial or ambiguous credential (o1), or valid delegation (o2)."
+        },
+        {
+          "from": "M10",
+          "to": "M40",
+          "semantic_type": "coordination",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M10's delegation choice—deny or require manual approval (u0), accept self-reported authority (u1), or verify signed delegation and enforce limits (u2)—defines what agents may disclose and do on a platform, which M40's agentic marketplace mechanism observes as strained agent interaction (o0), partial agent fit (o1), or a well-run agent market (o2)."
+        },
+        {
+          "from": "M40",
+          "to": "M39",
+          "semantic_type": "market",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M40's mechanism-design choice—treat agents as humans (u0), block or restrict them (u1), or design an agent-native mechanism (u2)—shapes how well demand can be expressed, which M39's proactive commerce model observes as a mismatched or uncertain need (o0), a plausible product suggestion (o1), or a well-matched proactive purchase (o2)."
+        },
+        {
+          "from": "M39",
+          "to": "M41",
+          "semantic_type": "attention",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M39's choice to wait for an explicit request (u0), suggest from device signals (u1), or buy proactively (u2) generates agent-initiated signals that M41's tiny-network trust filter observes as attention-grabbing noise (o0), useful information (o1), or a decisive trusted signal (o2) when deciding whether a recommendation deserves attention because of who sent it."
+        },
+        {
+          "from": "M41",
+          "to": "M12",
+          "semantic_type": "trust",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M41's trust-filter action—expand reach and broadcast (u0), scroll the global feed (u1), or share within the tiny circle (u2)—is the trust signal M12's mutual-consent introduction agent observes as no overlap or decline (o0), one-sided or uncertain signal (o1), or mutual yes (o2): close-circle sharing is the strongest evidence that both sides would say yes."
+        }
+      ],
+      "steps": 24,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "per_edge_effects": {
+        "M09->M10": {
+          "response_rate": 0.06770833333333333,
+          "coupled_action_counts": [
+            79,
+            44,
+            69
+          ],
+          "baseline_action_counts": [
+            77,
+            49,
+            66
+          ],
+          "n_observations": 192
+        },
+        "M10->M40": {
+          "response_rate": 0.11979166666666667,
+          "coupled_action_counts": [
+            95,
+            28,
+            69
+          ],
+          "baseline_action_counts": [
+            91,
+            37,
+            64
+          ],
+          "n_observations": 192
+        },
+        "M40->M39": {
+          "response_rate": 0.078125,
+          "coupled_action_counts": [
+            73,
+            72,
+            47
+          ],
+          "baseline_action_counts": [
+            74,
+            67,
+            51
+          ],
+          "n_observations": 192
+        },
+        "M39->M41": {
+          "response_rate": 0.026041666666666668,
+          "coupled_action_counts": [
+            66,
+            52,
+            74
+          ],
+          "baseline_action_counts": [
+            65,
+            55,
+            72
+          ],
+          "n_observations": 192
+        },
+        "M41->M12": {
+          "response_rate": 0.08333333333333333,
+          "coupled_action_counts": [
+            72,
+            93,
+            27
+          ],
+          "baseline_action_counts": [
+            72,
+            85,
+            35
+          ],
+          "n_observations": 192
+        }
+      },
+      "mean_response_rate": 0.075,
+      "traces": {
+        "M09": {
+          "0": {
+            "coupled": "122120110102200210221011",
+            "baseline": "122120110102200210221011"
+          },
+          "1": {
+            "coupled": "201221012010021020222210",
+            "baseline": "201221012010021020222210"
+          },
+          "2": {
+            "coupled": "111110010010102011202100",
+            "baseline": "111110010010102011202100"
+          },
+          "3": {
+            "coupled": "201122222020022011111111",
+            "baseline": "201122222020022011111111"
+          },
+          "4": {
+            "coupled": "212112111001012112020202",
+            "baseline": "212112111001012112020202"
+          },
+          "5": {
+            "coupled": "202200010111211100100002",
+            "baseline": "202200010111211100100002"
+          },
+          "6": {
+            "coupled": "010120202220111210000122",
+            "baseline": "010120202220111210000122"
+          },
+          "7": {
+            "coupled": "020121111100122220211101",
+            "baseline": "020121111100122220211101"
+          }
+        },
+        "M10": {
+          "0": {
+            "coupled": "211020220000110021210222",
+            "baseline": "111020210000120121210112"
+          },
+          "1": {
+            "coupled": "222211000220120002221002",
+            "baseline": "222211000221120002221002"
+          },
+          "2": {
+            "coupled": "120020101002212020120002",
+            "baseline": "120020201002212020120002"
+          },
+          "3": {
+            "coupled": "200010002200122100220020",
+            "baseline": "200010002200222100120020"
+          },
+          "4": {
+            "coupled": "112000220200020112001202",
+            "baseline": "102000220200010112001202"
+          },
+          "5": {
+            "coupled": "201021011222021011212021",
+            "baseline": "201021011222021011212021"
+          },
+          "6": {
+            "coupled": "100220202102110012110120",
+            "baseline": "100220202102110012110120"
+          },
+          "7": {
+            "coupled": "110202210020001020202202",
+            "baseline": "110202210021001020202202"
+          }
+        },
+        "M40": {
+          "0": {
+            "coupled": "212002000020121200200200",
+            "baseline": "201001100020122100200111"
+          },
+          "1": {
+            "coupled": "000120000022201000001220",
+            "baseline": "010220000022200000011210"
+          },
+          "2": {
+            "coupled": "100202021200200002202000",
+            "baseline": "100202020200200002202000"
+          },
+          "3": {
+            "coupled": "020201201022220222002211",
+            "baseline": "020201201022220212002120"
+          },
+          "4": {
+            "coupled": "010020102200200002001000",
+            "baseline": "010020102200200012001000"
+          },
+          "5": {
+            "coupled": "012000212221202200122200",
+            "baseline": "012000212221202200122200"
+          },
+          "6": {
+            "coupled": "102002210022100212120020",
+            "baseline": "102002210022100212120020"
+          },
+          "7": {
+            "coupled": "222010010222001201000222",
+            "baseline": "222010010222001101110222"
+          }
+        },
+        "M39": {
+          "0": {
+            "coupled": "010112200221111121021201",
+            "baseline": "010112200220121121021201"
+          },
+          "1": {
+            "coupled": "212002101011112010100121",
+            "baseline": "212002001011112020100121"
+          },
+          "2": {
+            "coupled": "111010020012002220201001",
+            "baseline": "111010021012002220201001"
+          },
+          "3": {
+            "coupled": "100210121022020001211101",
+            "baseline": "100210121022020001211101"
+          },
+          "4": {
+            "coupled": "100111010221111201010210",
+            "baseline": "100121010220111201010200"
+          },
+          "5": {
+            "coupled": "010212012002210021110100",
+            "baseline": "010202012002210121110100"
+          },
+          "6": {
+            "coupled": "221211002010000220202110",
+            "baseline": "221211002010000220202110"
+          },
+          "7": {
+            "coupled": "001020121000101021201012",
+            "baseline": "012020021011101021201012"
+          }
+        },
+        "M41": {
+          "0": {
+            "coupled": "221212022122020110000211",
+            "baseline": "221212022122020110000211"
+          },
+          "1": {
+            "coupled": "110011221102122222010020",
+            "baseline": "110011221102122222010020"
+          },
+          "2": {
+            "coupled": "100210202202012212012021",
+            "baseline": "100210202202012212012021"
+          },
+          "3": {
+            "coupled": "111201012220221222022011",
+            "baseline": "111201022220221122022011"
+          },
+          "4": {
+            "coupled": "110000212122200001200022",
+            "baseline": "110000212122200001200022"
+          },
+          "5": {
+            "coupled": "000112011001002202020200",
+            "baseline": "000112011001002202020100"
+          },
+          "6": {
+            "coupled": "022112220112210202210212",
+            "baseline": "022112220112210202210212"
+          },
+          "7": {
+            "coupled": "001001201022202120102021",
+            "baseline": "001001201022201120102121"
+          }
+        },
+        "M12": {
+          "0": {
+            "coupled": "020001101002110001201011",
+            "baseline": "010001001001210001202011"
+          },
+          "1": {
+            "coupled": "000000000011110201111100",
+            "baseline": "000000000011210201112100"
+          },
+          "2": {
+            "coupled": "120201110001210012111100",
+            "baseline": "120201110001210012111100"
+          },
+          "3": {
+            "coupled": "111011110120121111100101",
+            "baseline": "110012110120121111100102"
+          },
+          "4": {
+            "coupled": "022012001220210101100001",
+            "baseline": "022012001220210101100001"
+          },
+          "5": {
+            "coupled": "010010012101021121111010",
+            "baseline": "010011012101021121211010"
+          },
+          "6": {
+            "coupled": "220111100010111011111211",
+            "baseline": "220111100011111011112211"
+          },
+          "7": {
+            "coupled": "021012120111111120111021",
+            "baseline": "021012120211121120111021"
+          }
+        }
+      }
+    },
+    {
+      "id": "spanning-verifiable-software-to-capital",
+      "title": "From formal specs to fundraise calls: verifiable software as market infrastructure",
+      "kind": "spanning_loop",
+      "rationale": "Rebuilding software from specifications and proving it correct creates the attestations that make cross-enterprise delegation and agentic marketplaces trustworthy, extending the same verification logic to a private, permissioned seed-round function call.",
+      "sequence": [
+        "M25",
+        "M27",
+        "M10",
+        "M40",
+        "M33"
+      ],
+      "edges": [
+        {
+          "from": "M25",
+          "to": "M27",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M25's choice to patch vulnerabilities (u0), rebuild from a formal specification (u1), or design an isolation mechanism (u2) determines which specifications and proofs exist, which M27's spec-led verification workflow observes as a bug or spec gap (o0), a proof check succeeding (o1), or a spec adopted and reviewed (o2)."
+        },
+        {
+          "from": "M27",
+          "to": "M10",
+          "semantic_type": "information",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M27's verification workflow—ship AI-written code unverified (u0), generate an implementation and proof (u1), or author and gatekeep a reusable spec (u2)—produces the attestations M10's verifiable cross-enterprise delegation observes as verification failure (o0), a partial or ambiguous credential (o1), or valid delegation (o2)."
+        },
+        {
+          "from": "M10",
+          "to": "M40",
+          "semantic_type": "trust",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M10's delegation choice—deny or require manual approval (u0), accept self-reported authority (u1), or verify signed delegation and enforce limits (u2)—gives each agent a verifiable permission level, which M40's agentic marketplace mechanism observes as strained agent interaction (o0), partial agent fit (o1), or a well-run agent market (o2)."
+        },
+        {
+          "from": "M40",
+          "to": "M33",
+          "semantic_type": "coordination",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M40's mechanism-design choice—treat agents as humans (u0), block or restrict them (u1), or design an agent-native mechanism (u2)—establishes the protocol M33's permissioned seed-round matching observes as silence or a slow pipeline (o0), qualified investor engagement (o1), or terms and bidders (o2) when a founder's agent makes a private, verified call for capital."
+        }
+      ],
+      "steps": 24,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "per_edge_effects": {
+        "M25->M27": {
+          "response_rate": 0.0625,
+          "coupled_action_counts": [
+            70,
+            64,
+            58
+          ],
+          "baseline_action_counts": [
+            74,
+            64,
+            54
+          ],
+          "n_observations": 192
+        },
+        "M27->M10": {
+          "response_rate": 0.09375,
+          "coupled_action_counts": [
+            79,
+            47,
+            66
+          ],
+          "baseline_action_counts": [
+            77,
+            49,
+            66
+          ],
+          "n_observations": 192
+        },
+        "M10->M40": {
+          "response_rate": 0.10416666666666667,
+          "coupled_action_counts": [
+            92,
+            33,
+            67
+          ],
+          "baseline_action_counts": [
+            91,
+            37,
+            64
+          ],
+          "n_observations": 192
+        },
+        "M40->M33": {
+          "response_rate": 0.14583333333333334,
+          "coupled_action_counts": [
+            66,
+            95,
+            31
+          ],
+          "baseline_action_counts": [
+            75,
+            89,
+            28
+          ],
+          "n_observations": 192
+        }
+      },
+      "mean_response_rate": 0.1015625,
+      "traces": {
+        "M25": {
+          "0": {
+            "coupled": "111020221120221010211111",
+            "baseline": "111020221120221010211111"
+          },
+          "1": {
+            "coupled": "102021100020001011021022",
+            "baseline": "102021100020001011021022"
+          },
+          "2": {
+            "coupled": "101021210201102001020000",
+            "baseline": "101021210201102001020000"
+          },
+          "3": {
+            "coupled": "000001100222012122000210",
+            "baseline": "000001100222012122000210"
+          },
+          "4": {
+            "coupled": "202100000120122211111101",
+            "baseline": "202100000120122211111101"
+          },
+          "5": {
+            "coupled": "102001011021201020000002",
+            "baseline": "102001011021201020000002"
+          },
+          "6": {
+            "coupled": "012001001102022120102100",
+            "baseline": "012001001102022120102100"
+          },
+          "7": {
+            "coupled": "011200000001110111001020",
+            "baseline": "011200000001110111001020"
+          }
+        },
+        "M27": {
+          "0": {
+            "coupled": "211202021210001012101102",
+            "baseline": "211202021210001011101102"
+          },
+          "1": {
+            "coupled": "012110121101201200200121",
+            "baseline": "012110121101201201200021"
+          },
+          "2": {
+            "coupled": "220221210010021020200020",
+            "baseline": "220121210010021020200010"
+          },
+          "3": {
+            "coupled": "002100221210100221011020",
+            "baseline": "002100220210100221011020"
+          },
+          "4": {
+            "coupled": "021110120022112210221011",
+            "baseline": "022100120022112210221011"
+          },
+          "5": {
+            "coupled": "011100002102000002100210",
+            "baseline": "011100002102000002100110"
+          },
+          "6": {
+            "coupled": "201112112221112002001201",
+            "baseline": "101112112221012002001201"
+          },
+          "7": {
+            "coupled": "102100102221012201210212",
+            "baseline": "002100102221012201210212"
+          }
+        },
+        "M10": {
+          "0": {
+            "coupled": "112020220000110021210212",
+            "baseline": "111020210000120121210112"
+          },
+          "1": {
+            "coupled": "222211000221120002211002",
+            "baseline": "222211000221120002221002"
+          },
+          "2": {
+            "coupled": "120010201002212020120002",
+            "baseline": "120020201002212020120002"
+          },
+          "3": {
+            "coupled": "100000002200222100120020",
+            "baseline": "200010002200222100120020"
+          },
+          "4": {
+            "coupled": "112000220200020112001202",
+            "baseline": "102000220200010112001202"
+          },
+          "5": {
+            "coupled": "101021011222011011212021",
+            "baseline": "201021011222021011212021"
+          },
+          "6": {
+            "coupled": "100220202102210002110120",
+            "baseline": "100220202102110012110120"
+          },
+          "7": {
+            "coupled": "210202200021001020202212",
+            "baseline": "110202210021001020202202"
+          }
+        },
+        "M40": {
+          "0": {
+            "coupled": "211002000020121200200211",
+            "baseline": "201001100020122100200111"
+          },
+          "1": {
+            "coupled": "000120000022201000011220",
+            "baseline": "010220000022200000011210"
+          },
+          "2": {
+            "coupled": "100202021200200002202000",
+            "baseline": "100202020200200002202000"
+          },
+          "3": {
+            "coupled": "020201201022220222002211",
+            "baseline": "020201201022220212002120"
+          },
+          "4": {
+            "coupled": "010020102200200002001000",
+            "baseline": "010020102200200012001000"
+          },
+          "5": {
+            "coupled": "012000212221202200122200",
+            "baseline": "012000212221202200122200"
+          },
+          "6": {
+            "coupled": "102002210022100212120020",
+            "baseline": "102002210022100212120020"
+          },
+          "7": {
+            "coupled": "122010010222001201000222",
+            "baseline": "222010010222001101110222"
+          }
+        },
+        "M33": {
+          "0": {
+            "coupled": "011120111022212101011100",
+            "baseline": "111110011022222101011100"
+          },
+          "1": {
+            "coupled": "200011112110010211112021",
+            "baseline": "200111012110010101112021"
+          },
+          "2": {
+            "coupled": "100112100001022212120210",
+            "baseline": "100102111000021112120200"
+          },
+          "3": {
+            "coupled": "010111210100021000111121",
+            "baseline": "010110210100021000111121"
+          },
+          "4": {
+            "coupled": "101102111010111010021101",
+            "baseline": "101002101000101010021101"
+          },
+          "5": {
+            "coupled": "121010000100011201111112",
+            "baseline": "021010000101011200021112"
+          },
+          "6": {
+            "coupled": "010110011100120010010110",
+            "baseline": "011110011100120010010010"
+          },
+          "7": {
+            "coupled": "121011111001110121011222",
+            "baseline": "121011111001110111011222"
+          }
+        }
+      }
+    },
+    {
+      "id": "spanning-attention-to-capital",
+      "title": "Attention, process, and capital: how public signals become verified traction",
+      "kind": "spanning_loop",
+      "rationale": "In an AI-native market, public media attention, revision-history evidence, traction metrics, and permissioned fundraising calls form one pipeline: hiring managers and research media compete for attention, process evidence verifies teams, and verified numbers earn the meeting.",
+      "sequence": [
+        "M35",
+        "M43",
+        "M44",
+        "M36",
+        "M34",
+        "M33"
+      ],
+      "edges": [
+        {
+          "from": "M35",
+          "to": "M43",
+          "semantic_type": "attention",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M35's choice to publish a conventional JD (u0), become the public honeypot (u1), or run upside-down hiring (u2) creates attention that M43's lab-to-media distribution funnel observes as a weak demand signal (o0), early engagement signal (o1), or strong demand proof (o2) when deciding which research stories and formats can break through the same feeds."
+        },
+        {
+          "from": "M43",
+          "to": "M44",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M43's distribution decision—pitch labs directly (u0), extend the originals format (u1), or collaborate with MTS (u2)—yields reach and saturation evidence that M44's media-cycle position tracker observes as a novelty signal (o0), an apex saturation signal (o1), or a democratization and renewal signal (o2)."
+        },
+        {
+          "from": "M44",
+          "to": "M36",
+          "semantic_type": "information",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M44's cycle-position choice—ride the current format (u0), explain and democratize it (u1), or recycle and pioneer (u2)—tells M36's revision-history talent signal what the public surface already shows (polished outputs are cheap), which it observes as the finished product only (o0), revision moves and rationale (o1), or intervention judgment confirmed (o2)."
+        },
+        {
+          "from": "M36",
+          "to": "M34",
+          "semantic_type": "evidence",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M36's choice to judge the finished artifact (u0), run a revision interview (u1), or center revision history in hiring (u2) produces process evidence about a team's judgment, which M34's traction-first seed screen observes as proxy signals only (o0), verified traction numbers (o1), or a traction-backed meeting or early check (o2)."
+        },
+        {
+          "from": "M34",
+          "to": "M33",
+          "semantic_type": "market",
+          "mapping": [
+            0,
+            1,
+            2
+          ],
+          "rationale": "M34's screen decision—screen on proxies (u0), verify traction numbers (u1), or commit to a meeting or early check (u2)—is the market signal M33's permissioned seed-round matching observes as silence or a slow pipeline (o0), qualified investor engagement (o1), or terms and bidders (o2)."
+        }
+      ],
+      "steps": 24,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "per_edge_effects": {
+        "M35->M43": {
+          "response_rate": 0.015625,
+          "coupled_action_counts": [
+            65,
+            70,
+            57
+          ],
+          "baseline_action_counts": [
+            65,
+            71,
+            56
+          ],
+          "n_observations": 192
+        },
+        "M43->M44": {
+          "response_rate": 0.09375,
+          "coupled_action_counts": [
+            73,
+            72,
+            47
+          ],
+          "baseline_action_counts": [
+            73,
+            74,
+            45
+          ],
+          "n_observations": 192
+        },
+        "M44->M36": {
+          "response_rate": 0.09895833333333333,
+          "coupled_action_counts": [
+            59,
+            80,
+            53
+          ],
+          "baseline_action_counts": [
+            67,
+            69,
+            56
+          ],
+          "n_observations": 192
+        },
+        "M36->M34": {
+          "response_rate": 0.16145833333333334,
+          "coupled_action_counts": [
+            67,
+            79,
+            46
+          ],
+          "baseline_action_counts": [
+            69,
+            80,
+            43
+          ],
+          "n_observations": 192
+        },
+        "M34->M33": {
+          "response_rate": 0.16145833333333334,
+          "coupled_action_counts": [
+            68,
+            96,
+            28
+          ],
+          "baseline_action_counts": [
+            75,
+            89,
+            28
+          ],
+          "n_observations": 192
+        }
+      },
+      "mean_response_rate": 0.10625,
+      "traces": {
+        "M35": {
+          "0": {
+            "coupled": "200001020110222021020112",
+            "baseline": "200001020110222021020112"
+          },
+          "1": {
+            "coupled": "121101010112220020210020",
+            "baseline": "121101010112220020210020"
+          },
+          "2": {
+            "coupled": "012001212110020202202001",
+            "baseline": "012001212110020202202001"
+          },
+          "3": {
+            "coupled": "121200210020122021021202",
+            "baseline": "121200210020122021021202"
+          },
+          "4": {
+            "coupled": "021100212201021121121111",
+            "baseline": "021100212201021121121111"
+          },
+          "5": {
+            "coupled": "021120211101102202010101",
+            "baseline": "021120211101102202010101"
+          },
+          "6": {
+            "coupled": "102020020222120111110101",
+            "baseline": "102020020222120111110101"
+          },
+          "7": {
+            "coupled": "110021201222212200221122",
+            "baseline": "110021201222212200221122"
+          }
+        },
+        "M43": {
+          "0": {
+            "coupled": "112210012202010022120101",
+            "baseline": "112210012202010022120101"
+          },
+          "1": {
+            "coupled": "021012211222021002010211",
+            "baseline": "021012211222021002010111"
+          },
+          "2": {
+            "coupled": "202112000202021102122221",
+            "baseline": "202112000202021102122121"
+          },
+          "3": {
+            "coupled": "102000110212021110022111",
+            "baseline": "102000110212021110022111"
+          },
+          "4": {
+            "coupled": "211102100100101112100211",
+            "baseline": "221102100100101112100211"
+          },
+          "5": {
+            "coupled": "120211210100211102221000",
+            "baseline": "120211210100211102221000"
+          },
+          "6": {
+            "coupled": "200112000200110212212011",
+            "baseline": "200112000200110212212011"
+          },
+          "7": {
+            "coupled": "100012000100120111210122",
+            "baseline": "100012000100120111210122"
+          }
+        },
+        "M44": {
+          "0": {
+            "coupled": "020010110000011202101010",
+            "baseline": "020110111000011202101010"
+          },
+          "1": {
+            "coupled": "202100202100001121211221",
+            "baseline": "202100202100001121111221"
+          },
+          "2": {
+            "coupled": "000020001011112021011110",
+            "baseline": "010020001011112021011120"
+          },
+          "3": {
+            "coupled": "100112201120010120211212",
+            "baseline": "100102201120020120121212"
+          },
+          "4": {
+            "coupled": "200100202022102222211221",
+            "baseline": "200100202011102222111221"
+          },
+          "5": {
+            "coupled": "102010000101102110201121",
+            "baseline": "102010100101102100201121"
+          },
+          "6": {
+            "coupled": "120210111221101011011001",
+            "baseline": "120210111221101011012001"
+          },
+          "7": {
+            "coupled": "010201112110210012000022",
+            "baseline": "010201011010210012000022"
+          }
+        },
+        "M36": {
+          "0": {
+            "coupled": "100012112101211011200221",
+            "baseline": "100012112000211012200221"
+          },
+          "1": {
+            "coupled": "120122011211211200101012",
+            "baseline": "120122001210211200201012"
+          },
+          "2": {
+            "coupled": "011110102002111021122202",
+            "baseline": "011110102002011021022202"
+          },
+          "3": {
+            "coupled": "210012120221221012100211",
+            "baseline": "210012220220221012100211"
+          },
+          "4": {
+            "coupled": "021201210112221101011210",
+            "baseline": "020200200112221111011210"
+          },
+          "5": {
+            "coupled": "010020111110010021000122",
+            "baseline": "010020011110010021000122"
+          },
+          "6": {
+            "coupled": "020022102001210212010220",
+            "baseline": "020122102111210212010220"
+          },
+          "7": {
+            "coupled": "111120110002111111120210",
+            "baseline": "111120110002111101120210"
+          }
+        },
+        "M34": {
+          "0": {
+            "coupled": "121010100010120120221222",
+            "baseline": "121010100010110120220222"
+          },
+          "1": {
+            "coupled": "000100011101011011110122",
+            "baseline": "000110011201110011010122"
+          },
+          "2": {
+            "coupled": "111220002010212112000212",
+            "baseline": "111120002000112012000212"
+          },
+          "3": {
+            "coupled": "212011221200112020001011",
+            "baseline": "112011221200112021001001"
+          },
+          "4": {
+            "coupled": "101010002011010110200010",
+            "baseline": "101010002012010110200010"
+          },
+          "5": {
+            "coupled": "121200220201211121010210",
+            "baseline": "120100220201201121010211"
+          },
+          "6": {
+            "coupled": "112011011100212121012110",
+            "baseline": "111120021100212211021110"
+          },
+          "7": {
+            "coupled": "211100112011101202120102",
+            "baseline": "211110112011101112120102"
+          }
+        },
+        "M33": {
+          "0": {
+            "coupled": "101111111022212101011000",
+            "baseline": "111110011022222101011100"
+          },
+          "1": {
+            "coupled": "200011112110110211112020",
+            "baseline": "200111012110010101112021"
+          },
+          "2": {
+            "coupled": "100102110001021112120200",
+            "baseline": "100102111000021112120200"
+          },
+          "3": {
+            "coupled": "010111210000020000111121",
+            "baseline": "010110210100021000111121"
+          },
+          "4": {
+            "coupled": "011102111100111010021101",
+            "baseline": "101002101000101010021101"
+          },
+          "5": {
+            "coupled": "021010000100011201111112",
+            "baseline": "021010000101011200021112"
+          },
+          "6": {
+            "coupled": "010111011100120010010110",
+            "baseline": "011110011100120010010010"
+          },
+          "7": {
+            "coupled": "121011111011110121011222",
+            "baseline": "121011111001110111011222"
+          }
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "models_expected": 46,
+    "models_covered": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26",
+      "M27",
+      "M28",
+      "M29",
+      "M30",
+      "M31",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M36",
+      "M37",
+      "M38",
+      "M39",
+      "M40",
+      "M41",
+      "M42",
+      "M43",
+      "M44",
+      "M45",
+      "M46"
+    ],
+    "uncovered": [],
+    "chains_covering_all": true
+  },
+  "summary": {
+    "n_chains": 11,
+    "section_loops": 6,
+    "spanning_loops": 5,
+    "mean_response_rate": 0.08052248677248677,
+    "min_edge_response_rate": 0.005208333333333333,
+    "max_edge_response_rate": 0.21354166666666666
+  }
+}
