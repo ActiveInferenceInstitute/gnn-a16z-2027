@@ -1,0 +1,653 @@
+"""Hermetic tests for the deterministic catalog/README generator."""
+
+from __future__ import annotations
+
+import copy
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+from gnn_a16z_2027 import catalog
+from gnn_a16z_2027.catalog import (
+    GENERATED_MARKER,
+    CatalogError,
+    build_repo,
+    check_repo,
+    format_build_result,
+    render_idea_readme,
+    render_ideas_index,
+    section_incompleteness,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+SECTION_GROUPS = [
+    (1, 1, 5, "Intelligence Gets Physical"),
+    (1, 6, 13, "The Company That Learns"),
+    (1, 14, 21, "Life, Reengineered"),
+    (2, 22, 28, "Trust Under Fire"),
+    (2, 29, 36, "The New Founder Class"),
+    (2, 37, 46, "What We Buy, Watch, and Play"),
+]
+
+
+def _group_for(number: int) -> tuple[int, str]:
+    for part, low, high, name in SECTION_GROUPS:
+        if low <= number <= high:
+            return part, name
+    raise ValueError(f"no section group for {number}")
+
+
+def _model_name(number: int) -> str:
+    return f"Synthetic Model {number:02d}"
+
+
+def _make_meta(number: int) -> dict:
+    part, section = _group_for(number)
+    return {
+        "code": f"M{number:02d}",
+        "number": number,
+        "slug": f"synthetic-idea-{number:02d}",
+        "part": part,
+        "part_title": f"Big Ideas 2027: Part {part}",
+        "section": section,
+        "title": f"Synthetic idea {number:02d}",
+        "contributors": [f"Author {number:02d}"],
+        "contributor_team": f"Team {part}",
+        "source": {
+            "url": f"https://example.test/big-ideas-2027-part-{part}",
+            "anchor": f"https://example.test/big-ideas-2027-part-{part}#m{number:02d}",
+            "published": "2026-12-16",
+            "heading": f"Author {number:02d}, Team {part}: Synthetic idea {number:02d}",
+            "excerpt": f"Verbatim synthetic source sentence for idea {number:02d}.",
+        },
+        "idea_kind": "thesis",
+        "call_to_builders": number % 2 == 0,
+    }
+
+
+def _make_section(number: int, **overrides: object) -> dict:
+    section: dict = {
+        "schema_version": "1.0",
+        **_make_meta(number),
+        "thesis": f"Thesis for synthetic idea {number:02d} stated in enough words.",
+        "request_or_prediction": f"Request or prediction for synthetic idea {number:02d} with enough detail.",
+        "mechanism": [
+            f"First synthetic causal step for idea {number:02d} with adequate detail.",
+            f"Second synthetic causal step for idea {number:02d} with adequate detail.",
+            f"Third synthetic causal step for idea {number:02d} with adequate detail.",
+        ],
+        "bottleneck": f"Synthetic bottleneck for idea {number:02d} described in enough words.",
+        "gnn_model": {
+            "name": _model_name(number),
+            "model_class": "categorical_pomdp_3x3x3",
+            "decision_maker": f"Synthetic decision maker for idea {number:02d}.",
+            "hidden_states": [
+                {
+                    "index": index,
+                    "name": f"Hidden state {index}",
+                    "meaning": f"Meaning of hidden state {index} for idea {number:02d}.",
+                }
+                for index in range(3)
+            ],
+            "observations": [
+                {
+                    "index": index,
+                    "name": f"Observation {index}",
+                    "meaning": f"Meaning of observation {index} for idea {number:02d}.",
+                }
+                for index in range(3)
+            ],
+            "actions": [
+                {
+                    "index": index,
+                    "name": f"Action {index}",
+                    "meaning": f"Meaning of action {index} for idea {number:02d}.",
+                }
+                for index in range(3)
+            ],
+            "preference": f"Preference ordering over observations for idea {number:02d}.",
+            "dynamics": f"Dynamics description for idea {number:02d} with enough detail.",
+            "prior": f"Prior description for idea {number:02d}.",
+            "key_tradeoff": f"Key tradeoff description for idea {number:02d}.",
+            "horizon": 12,
+        },
+        "interoperability": {
+            "consumes": [
+                {
+                    "port": "upstream_signal",
+                    "semantic_type": "state",
+                    "description": f"Upstream signal consumed by idea {number:02d}.",
+                }
+            ],
+            "exposes": [
+                {
+                    "port": "downstream_signal",
+                    "semantic_type": "option",
+                    "description": f"Downstream signal exposed by idea {number:02d}.",
+                }
+            ],
+        },
+        "evaluation": {
+            "success_signal": f"Success signal for synthetic idea {number:02d} if tested.",
+            "failure_signal": f"Failure signal for synthetic idea {number:02d} if tested.",
+            "observable_metrics": [f"Metric A for idea {number:02d}", f"Metric B for idea {number:02d}"],
+        },
+        "assumptions_and_limits": [
+            f"Coarse 3x3x3 synthetic illustration for idea {number:02d}, not an empirical forecast.",
+            f"Second synthetic limit for idea {number:02d} with enough detail.",
+        ],
+    }
+    section.update(overrides)
+    return section
+
+
+def _make_corpus_idea(number: int) -> dict:
+    meta = _make_meta(number)
+    return {
+        "code": meta["code"],
+        "number": number,
+        "slug": meta["slug"],
+        "batch": "A",
+        "planned_model_name": _model_name(number),
+        "part": meta["part"],
+        "part_title": meta["part_title"],
+        "published": "2026-12-16",
+        "retrieved": "2026-12-24",
+        "section": meta["section"],
+        "title": meta["title"],
+        "contributors": meta["contributors"],
+        "contributor_team": meta["contributor_team"],
+        "paragraphs": [meta["source"]["excerpt"]],
+        "source_url": meta["source"]["url"],
+        "source_anchor": meta["source"]["anchor"],
+        "source_heading": meta["source"]["heading"],
+        "call_to_builders": meta["call_to_builders"],
+        "word_count": 7,
+    }
+
+
+def _write_corpus(root: Path, ideas: list[dict] | None = None) -> list[dict]:
+    ideas = ideas if ideas is not None else [_make_corpus_idea(number) for number in range(1, 47)]
+    path = root / "corpus" / "ideas.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"manifest": {"schema_version": "1.0", "total_ideas": 46}, "ideas": ideas}
+    path.write_text(yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    return ideas
+
+
+def _opt(number: int, ideas: list[dict] | None = None) -> dict:
+    if ideas is None:
+        return _make_corpus_idea(number)
+    return next(idea for idea in ideas if int(idea["number"]) == number)
+
+
+def _write_section(root: Path, idea: dict, section: dict) -> Path:
+    directory = root / "ideas" / f"{idea['code']}_{idea['slug']}"
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / "section.yaml"
+    path.write_text(yaml.safe_dump(section, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    return path
+
+
+def _write_complete_fixture(root: Path, ideas: list[dict] | None = None) -> list[dict]:
+    ideas = _write_corpus(root, ideas)
+    for idea in ideas:
+        number = int(idea["number"])
+        section = _make_section(number)
+        if idea.get("planned_model_name"):
+            section["gnn_model"]["name"] = idea["planned_model_name"]
+        if idea.get("slug"):
+            section["slug"] = idea["slug"]
+        _write_section(root, idea, section)
+    return ideas
+
+
+def _split_row(line: str) -> list[str]:
+    assert line.startswith("|") and line.endswith("|")
+    return [cell.strip() for cell in re.split(r"(?<!\\)\|", line[1:-1])]
+
+
+def _tree_contents(root: Path) -> dict[str, bytes]:
+    return {
+        path.relative_to(root).as_posix(): path.read_bytes()
+        for path in sorted(root.rglob("README.md"))
+    }
+
+
+def test_section_incompleteness_flags_todo_and_missing_shape() -> None:
+    section = _make_section(1)
+    assert section_incompleteness(section) is None
+
+    todo = copy.deepcopy(section)
+    todo["thesis"] = "TODO: write the thesis later"
+    assert section_incompleteness(todo) == "contains TODO/placeholder values"
+
+    missing = copy.deepcopy(section)
+    del missing["bottleneck"]
+    reason = section_incompleteness(missing)
+    assert reason is not None and "bottleneck" in reason
+
+    empty = copy.deepcopy(section)
+    empty["mechanism"] = []
+    assert section_incompleteness(empty) == "mechanism must be a non-empty list"
+
+
+def test_render_idea_readme_is_deterministic_and_complete() -> None:
+    section = _make_section(1)
+    first = render_idea_readme(section)
+    second = render_idea_readme(copy.deepcopy(section))
+    assert first == second
+    assert first.startswith(GENERATED_MARKER)
+    assert first.endswith("\n")
+
+    expected_fragments = [
+        "# M01 \u2014 Synthetic idea 01",
+        "| Code | `M01` |",
+        "| Number | 1 |",
+        "| GNN model name | Synthetic Model 01 |",
+        "| Part | 1 \u2014 Big Ideas 2027: Part 1 |",
+        "| Section | Intelligence Gets Physical |",
+        "| Contributors | Author 01 |",
+        "| Contributor team | Team 1 |",
+        "| Source | [source anchor](https://example.test/big-ideas-2027-part-1#m01)",
+        "| Idea kind | `thesis` |",
+        "| Call to builders | no |",
+        "## Idea and request",
+        "### Thesis",
+        "Thesis for synthetic idea 01 stated in enough words.",
+        "### Request or prediction",
+        "Request or prediction for synthetic idea 01 with enough detail.",
+        "### Source excerpt",
+        "> Verbatim synthetic source sentence for idea 01.",
+        "### Mechanism",
+        "1. First synthetic causal step for idea 01 with adequate detail.",
+        "### Bottleneck",
+        "Synthetic bottleneck for idea 01 described in enough words.",
+        "## GNN model",
+        "[`model.gnn.md`](model.gnn.md)",
+        "`A`, `B`, `C`, `D`, `E`",
+        "- **Decision maker:** Synthetic decision maker for idea 01.",
+        "- **Preference (`C`):** Preference ordering over observations for idea 01.",
+        "- **Dynamics (`B`):** Dynamics description for idea 01 with enough detail.",
+        "- **Prior (`D`):** Prior description for idea 01.",
+        "- **Key tradeoff:** Key tradeoff description for idea 01.",
+        "- **Horizon:** 12 steps",
+        "### Hidden states (`s`)",
+        "| 0 | Hidden state 0 | Meaning of hidden state 0 for idea 01. |",
+        "### Observations (`o`)",
+        "### Actions (`u`)",
+        "## Interoperability",
+        "### Consumes",
+        "| `upstream_signal` | `state` | Upstream signal consumed by idea 01. |",
+        "### Exposes",
+        "| `downstream_signal` | `option` | Downstream signal exposed by idea 01. |",
+        "## Evaluation signals",
+        "- **Success signal:** Success signal for synthetic idea 01 if tested.",
+        "- **Failure signal:** Failure signal for synthetic idea 01 if tested.",
+        "  - Metric A for idea 01",
+        "## Assumptions and limits",
+        "- Coarse 3x3x3 synthetic illustration for idea 01, not an empirical forecast.",
+        "## Evidence",
+        "- Evidence guide: `evidence/README.md`",
+        "- Model evidence path: `evidence/models/M01/summary.json`",
+        "does not report, summarize, or assert",
+    ]
+    for fragment in expected_fragments:
+        assert fragment in first, fragment
+
+    incomplete = copy.deepcopy(section)
+    incomplete["thesis"] = "TODO"
+    with pytest.raises(CatalogError):
+        render_idea_readme(incomplete)
+
+
+def test_markdown_tables_escape_pipes_and_collapse_newlines(tmp_path: Path) -> None:
+    section = _make_section(
+        1,
+        title="Pipe | title\nsecond line",
+        contributors=["A | B", "C\nD"],
+        contributor_team="Team | One",
+    )
+    section["source"]["heading"] = "Heading | with pipe"
+    section["gnn_model"]["hidden_states"][0]["name"] = "State | zero\nvariant"
+    section["gnn_model"]["hidden_states"][0]["meaning"] = "Meaning | pipe\nwrapped"
+    section["interoperability"]["consumes"][0]["description"] = "Upstream | signal\nsplit"
+    section["interoperability"]["exposes"][0]["port"] = "down|stream"
+
+    text = render_idea_readme(section)
+    assert "State | zero" not in text
+    assert "Team | One" not in text
+    assert "Upstream | signal" not in text
+
+    meta_rows = {
+        cells[0]: cells
+        for cells in (_split_row(line) for line in text.splitlines() if line.startswith("| "))
+        if len(cells) == 2
+    }
+    assert meta_rows["Title"][1] == "Pipe \\| title second line"
+    assert meta_rows["Contributors"][1] == "A \\| B, C D"
+    assert meta_rows["Contributor team"][1] == "Team \\| One"
+    assert meta_rows["Source heading"][1] == "Heading \\| with pipe"
+
+    hidden_row = next(line for line in text.splitlines() if "State \\| zero variant" in line)
+    hidden_cells = _split_row(hidden_row)
+    assert len(hidden_cells) == 3
+    assert hidden_cells == ["0", "State \\| zero variant", "Meaning \\| pipe wrapped"]
+
+    port_row = next(line for line in text.splitlines() if "Upstream \\| signal split" in line)
+    port_cells = _split_row(port_row)
+    assert len(port_cells) == 3
+    assert port_cells[0] == "`upstream_signal`"
+    assert port_cells[2] == "Upstream \\| signal split"
+
+    expose_row = next(line for line in text.splitlines() if "down\\|stream" in line)
+    expose_cells = _split_row(expose_row)
+    assert len(expose_cells) == 3
+    assert expose_cells[0] == "`down\\|stream`"
+
+    # The index table escapes corpus metadata too.
+    ideas = [_make_corpus_idea(number) for number in range(1, 47)]
+    ideas[0]["planned_model_name"] = "Model | Name"
+    ideas[0]["title"] = "Pipe | title\nwrapped"
+    ideas[0]["contributor_team"] = "Team | One"
+    ideas[2]["contributors"] = ["One | Two", "Three"]
+    _write_corpus(tmp_path, ideas)
+    for idea in ideas:
+        section_for_idea = _make_section(int(idea["number"]))
+        section_for_idea["gnn_model"]["name"] = idea["planned_model_name"]
+        _write_section(tmp_path, idea, section_for_idea)
+    result = build_repo(tmp_path)
+    assert result.ok, result.errors
+    index = (tmp_path / "ideas" / "README.md").read_text(encoding="utf-8")
+    row1 = _split_row(
+        next(line for line in index.splitlines() if line.startswith("| 1 | ") and "M01_synthetic-idea-01" in line)
+    )
+    assert len(row1) == 8
+    assert row1[1] == "[M01](M01_synthetic-idea-01/README.md)"
+    assert row1[2] == "Model \\| Name"
+    assert row1[3] == "Pipe \\| title wrapped"
+    assert row1[5] == "Team \\| One"
+    row3 = _split_row(
+        next(line for line in index.splitlines() if line.startswith("| 3 | ") and "M03_synthetic-idea-03" in line)
+    )
+    assert len(row3) == 8
+    assert row3[4] == "One \\| Two, Three"
+
+
+def test_default_requires_all_46_and_only_existing_warns(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    ideas = _write_corpus(root)
+    _write_section(root, _opt(1, ideas), _make_section(1))
+    for number in range(2, 46):
+        _write_section(root, _opt(number, ideas), _make_section(number, thesis="TODO: finish this section"))
+    # M46 has no directory at all.
+
+    result = build_repo(root)
+    assert not result.ok
+    assert result.written == []
+    assert len(result.errors) == 1
+    assert "45 of 46 idea sections are missing or incomplete" in result.errors[0]
+    assert "M02: contains TODO/placeholder values" in result.errors[0]
+    assert "M46: missing section.yaml" in result.errors[0]
+    assert not (root / "ideas" / "README.md").exists()
+    assert not (root / "ideas" / "M01_synthetic-idea-01" / "README.md").exists()
+
+    check_default = check_repo(root)
+    assert not check_default.ok
+    assert check_default.errors
+    assert not (root / "ideas" / "README.md").exists()
+
+    partial = build_repo(root, only_existing=True)
+    assert partial.ok, partial.errors
+    assert len(partial.warnings) == 1
+    assert "--only-existing" in partial.warnings[0]
+    assert "skipping 45 idea(s)" in partial.warnings[0]
+    assert "M02" in partial.warnings[0] and "M46" in partial.warnings[0]
+    assert set(partial.written) == {
+        "ideas/README.md",
+        "ideas/M01_synthetic-idea-01/README.md",
+    }
+    assert (root / "ideas" / "M01_synthetic-idea-01" / "README.md").exists()
+    assert not (root / "ideas" / "M02_synthetic-idea-02" / "README.md").exists()
+
+    index = (root / "ideas" / "README.md").read_text(encoding="utf-8")
+    assert "[M01](M01_synthetic-idea-01/README.md)" in index
+    assert "M02 *(pending)*" in index
+    assert "[M02]" not in index
+    assert "pending" in index
+    for number in range(1, 47):
+        assert f"M{number:02d}" in index
+        assert _model_name(number) in index
+        assert f"[model.gnn.md](M{number:02d}_synthetic-idea-{number:02d}/model.gnn.md)" in index
+        assert f"[section.yaml](M{number:02d}_synthetic-idea-{number:02d}/section.yaml)" in index
+
+    check_partial = check_repo(root, only_existing=True)
+    assert check_partial.ok, (check_partial.stale, check_partial.missing, check_partial.errors)
+    assert check_partial.unchanged
+    assert not check_repo(root).ok
+
+
+def test_real_corpus_index_includes_all_46_planned_codes_and_names(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    (root / "corpus").mkdir(parents=True)
+    shutil.copy(REPO_ROOT / "corpus" / "ideas.yaml", root / "corpus" / "ideas.yaml")
+    m01_dir = REPO_ROOT / "ideas" / "M01_cost-down-everything"
+    (root / "ideas" / "M01_cost-down-everything").mkdir(parents=True)
+    shutil.copy(m01_dir / "section.yaml", root / "ideas" / "M01_cost-down-everything" / "section.yaml")
+
+    result = build_repo(root, only_existing=True)
+    assert result.ok, result.errors
+    assert len(result.warnings) == 1
+    assert "skipping 45 idea(s)" in result.warnings[0]
+    assert set(result.written) == {
+        "ideas/README.md",
+        "ideas/M01_cost-down-everything/README.md",
+    }
+    index = (root / "ideas" / "README.md").read_text(encoding="utf-8")
+    corpus = yaml.safe_load((REPO_ROOT / "corpus" / "ideas.yaml").read_text(encoding="utf-8"))
+    assert len(corpus["ideas"]) == 46
+    for idea in corpus["ideas"]:
+        assert idea["code"] in index
+        assert idea["planned_model_name"] in index
+        assert f"M{int(idea['number']):02d}_{idea['slug']}/model.gnn.md" in index
+        assert f"M{int(idea['number']):02d}_{idea['slug']}/section.yaml" in index
+    assert "[M01](M01_cost-down-everything/README.md)" in index
+
+
+def test_build_is_deterministic_and_only_existing_matches_full_when_complete(tmp_path: Path) -> None:
+    root_a = tmp_path / "a"
+    root_b = tmp_path / "b"
+    root_c = tmp_path / "c"
+    _write_complete_fixture(root_a)
+    _write_complete_fixture(root_b)
+    _write_complete_fixture(root_c)
+
+    result_a = build_repo(root_a)
+    result_b = build_repo(root_b)
+    result_c = build_repo(root_c, only_existing=True)
+    assert result_a.ok and result_b.ok and result_c.ok
+    assert result_c.warnings == []
+    assert len(result_a.written) == 47
+    assert result_a.written == result_b.written == result_c.written
+    assert _tree_contents(root_a) == _tree_contents(root_b) == _tree_contents(root_c)
+
+    index = (root_a / "ideas" / "README.md").read_text(encoding="utf-8")
+    assert "(pending)" not in index
+    assert "| 1 | Intelligence Gets Physical | 5 | M01\u2013M05 |" in index
+    assert "| 1 | The Company That Learns | 8 | M06\u2013M13 |" in index
+    assert "| 1 | Life, Reengineered | 8 | M14\u2013M21 |" in index
+    assert "| 2 | Trust Under Fire | 7 | M22\u2013M28 |" in index
+    assert "| 2 | The New Founder Class | 8 | M29\u2013M36 |" in index
+    assert "| 2 | What We Buy, Watch, and Play | 10 | M37\u2013M46 |" in index
+    assert "| **Total** |  | **46** | **M01\u2013M46** |" in index
+    positions = [index.index(f"[M{number:02d}]") for number in range(1, 47)]
+    assert positions == sorted(positions)
+
+    # Index rendering is a direct function of corpus metadata and complete sections.
+    ideas = catalog.load_corpus_ideas(root_a)
+    sections = catalog.load_state(root_a).sections
+    assert render_ideas_index(ideas, sections) == index
+
+
+def test_check_detects_stale_and_missing_without_writing(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    _write_complete_fixture(root)
+    build = build_repo(root)
+    assert build.ok and len(build.written) == 47
+
+    clean = check_repo(root)
+    assert clean.ok
+    assert clean.mode == "check"
+    assert clean.stale == [] and clean.missing == []
+    assert len(clean.unchanged) == 47
+    assert "OK  47 generated file(s) up to date" in format_build_result(clean)
+
+    index_path = root / "ideas" / "README.md"
+    m01_readme = root / "ideas" / "M01_synthetic-idea-01" / "README.md"
+    m01_before = m01_readme.read_text(encoding="utf-8")
+    index_path.write_text(index_path.read_text(encoding="utf-8") + "stale edit\n", encoding="utf-8")
+    stale = check_repo(root)
+    assert not stale.ok
+    assert stale.stale == ["ideas/README.md"]
+    assert stale.missing == []
+    assert len(stale.unchanged) == 46
+    assert "STALE ideas/README.md" in format_build_result(stale, verbose=True)
+    assert index_path.read_text(encoding="utf-8").endswith("stale edit\n")
+    assert m01_readme.read_text(encoding="utf-8") == m01_before
+
+    repaired = build_repo(root)
+    assert repaired.ok
+    assert repaired.written == ["ideas/README.md"]
+    assert check_repo(root).ok
+
+    section_path = root / "ideas" / "M01_synthetic-idea-01" / "section.yaml"
+    section = yaml.safe_load(section_path.read_text(encoding="utf-8"))
+    section["thesis"] = "A revised thesis for synthetic idea 01 with enough words."
+    section_path.write_text(yaml.safe_dump(section, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    stale_after_edit = check_repo(root)
+    assert not stale_after_edit.ok
+    assert stale_after_edit.stale == ["ideas/M01_synthetic-idea-01/README.md"]
+    assert "A revised thesis" not in m01_readme.read_text(encoding="utf-8")
+    rebuilt = build_repo(root)
+    assert rebuilt.ok
+    assert rebuilt.written == ["ideas/M01_synthetic-idea-01/README.md"]
+    assert "A revised thesis for synthetic idea 01 with enough words." in m01_readme.read_text(encoding="utf-8")
+    assert check_repo(root).ok
+
+    m46_readme = root / "ideas" / "M46_synthetic-idea-46" / "README.md"
+    m46_readme.unlink()
+    missing = check_repo(root)
+    assert not missing.ok
+    assert missing.missing == ["ideas/M46_synthetic-idea-46/README.md"]
+    assert missing.stale == []
+    assert "MISSING ideas/M46_synthetic-idea-46/README.md" in format_build_result(missing, verbose=True)
+    assert not m46_readme.exists()
+    rebuilt_missing = build_repo(root)
+    assert rebuilt_missing.ok
+    assert rebuilt_missing.written == ["ideas/M46_synthetic-idea-46/README.md"]
+    assert m46_readme.exists()
+
+
+def test_refuses_to_overwrite_non_generated_readme(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    _write_complete_fixture(root)
+    target = root / "ideas" / "M01_synthetic-idea-01" / "README.md"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("# hand-written readme\n", encoding="utf-8")
+
+    result = build_repo(root)
+    assert not result.ok
+    assert result.written == []
+    assert any("refusing to overwrite non-generated file" in error for error in result.errors)
+    assert "ideas/M01_synthetic-idea-01/README.md" in result.errors[0]
+    assert target.read_text(encoding="utf-8") == "# hand-written readme\n"
+    assert not (root / "ideas" / "README.md").exists()
+
+    checked = check_repo(root)
+    assert not checked.ok
+    assert any("refusing to overwrite non-generated file" in error for error in checked.errors)
+    assert not (root / "ideas" / "README.md").exists()
+
+    target.write_text(GENERATED_MARKER + "\nold generated content\n", encoding="utf-8")
+    rebuilt = build_repo(root)
+    assert rebuilt.ok, rebuilt.errors
+    assert len(rebuilt.written) == 47
+    assert "ideas/README.md" in rebuilt.written
+    assert "ideas/M01_synthetic-idea-01/README.md" in rebuilt.written
+    assert "## Metadata" in target.read_text(encoding="utf-8")
+    assert check_repo(root).ok
+
+    target.write_text(GENERATED_MARKER + "\nstale generated content\n", encoding="utf-8")
+    stale_generated = build_repo(root)
+    assert stale_generated.ok, stale_generated.errors
+    assert stale_generated.written == ["ideas/M01_synthetic-idea-01/README.md"]
+    assert check_repo(root).ok
+
+
+def test_cli_wrapper_check_build_and_errors(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    ideas = _write_corpus(root)
+    _write_section(root, _opt(1, ideas), _make_section(1))
+    for number in range(2, 47):
+        _write_section(root, _opt(number, ideas), _make_section(number, thesis="TODO: pending"))
+    script = REPO_ROOT / "scripts" / "build_repo.py"
+
+    def run_cli(*args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, str(script), "--root", str(root), *args],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    help_run = run_cli("--help")
+    assert help_run.returncode == 0
+    assert "--check" in help_run.stdout and "--only-existing" in help_run.stdout
+
+    fresh_check = run_cli("--check", "--only-existing", "--verbose")
+    assert fresh_check.returncode != 0
+    assert "MISSING ideas/README.md" in fresh_check.stdout
+    assert "FAIL" in fresh_check.stdout
+    assert not (root / "ideas" / "README.md").exists()
+
+    built = run_cli("--only-existing", "--verbose")
+    assert built.returncode == 0
+    assert "WARNING: --only-existing" in built.stdout
+    assert "WROTE ideas/README.md" in built.stdout
+    assert "WROTE ideas/M01_synthetic-idea-01/README.md" in built.stdout
+    assert (root / "ideas" / "README.md").exists()
+
+    ok_check = run_cli("--check", "--only-existing", "--verbose")
+    assert ok_check.returncode == 0
+    assert "OK  2 generated file(s) up to date" in ok_check.stdout
+    assert "OK ideas/README.md" in ok_check.stdout
+
+    default_check = run_cli("--check", "--verbose")
+    assert default_check.returncode != 0
+    assert "ERROR:" in default_check.stdout
+    assert "45 of 46 idea sections are missing or incomplete" in default_check.stdout
+    assert "FAIL" in default_check.stdout
+
+    (root / "ideas" / "README.md").write_text(
+        (root / "ideas" / "README.md").read_text(encoding="utf-8") + "drift\n", encoding="utf-8"
+    )
+    stale_check = run_cli("--check", "--only-existing", "--verbose")
+    assert stale_check.returncode != 0
+    assert "STALE ideas/README.md" in stale_check.stdout
+
+    empty_root = tmp_path / "empty"
+    empty_root.mkdir()
+    missing_corpus = subprocess.run(
+        [sys.executable, str(script), "--root", str(empty_root)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert missing_corpus.returncode != 0
+    assert "ERROR: missing corpus file" in missing_corpus.stdout
