@@ -1,0 +1,114 @@
+schema_version: '1.0'
+code: M01
+number: 1
+slug: cost-down-everything
+part: 1
+part_title: 'Big Ideas 2027: Part 1'
+section: Intelligence Gets Physical
+title: Cost down everything
+contributors:
+- Jess Leão
+contributor_team: American Dynamism
+source:
+  url: https://www.a16z.news/p/big-ideas-2027-part-1
+  anchor: https://www.a16z.news/i/229501557/jess-leao-american-dynamism-cost-down-everything
+  published: '2026-12-16'
+  heading: 'Jess Leão, American Dynamism: Cost down everything'
+  excerpt: 'SpaceX taught us a lesson with Starlink: cost down matters.'
+idea_kind: prescription
+call_to_builders: false
+thesis: >-
+  Hardware categories from interceptors to reactors become abundant only when builders
+  drive unit cost down aggressively, compress hardware into cheaper designs, and commit
+  enough production volume for learning curves to compound.
+request_or_prediction: >-
+  Builders should question every requirement, delete parts, swap and verticalize
+  components, automate, and commit to volume so that expensive hardware categories
+  reach low-cost, large-scale production.
+mechanism:
+  - Requirements are interrogated and nonessential parts are deleted or swapped, lowering bill-of-materials cost.
+  - Vertical integration and automation remove supplier margins and labor steps from the production process.
+  - Enough volume is committed for cumulative production to move down the learning curve.
+  - Lower unit costs expand demand and make previously uneconomic hardware categories deployable at scale.
+bottleneck: >-
+  Committing enough volume to move down the learning curve before unit costs have
+  fallen, across categories such as interceptors, motors, satellites, and reactors.
+gnn_model:
+  name: Cost-Down Learning Curve
+  model_class: categorical_pomdp_3x3x3
+  decision_maker: Hardware program lead choosing how aggressively to industrialize a hardware category.
+  hidden_states:
+  - index: 0
+    name: Early and expensive
+    meaning: Low-volume, high-unit-cost production with most learning still ahead.
+  - index: 1
+    name: Scaling under committed volume
+    meaning: Volume commitment is converting cumulative production into falling unit costs.
+  - index: 2
+    name: Mature low-cost equilibrium
+    meaning: Automated, verticalized production where costs are low and stable enough to expand demand.
+  observations:
+  - index: 0
+    name: High cost pressure
+    meaning: Unit costs remain high and volume is too thin to reveal a learning curve.
+  - index: 1
+    name: Emerging cost decline
+    meaning: Production experience is beginning to show up as measurable unit-cost reductions.
+  - index: 2
+    name: Low-cost equilibrium
+    meaning: Costs sit at a scale-produced level that supports wide deployment.
+  actions:
+  - index: 0
+    name: Pilot small batch
+    meaning: Fund a limited pilot to learn without committing large production volume.
+  - index: 1
+    name: Commit volume
+    meaning: Place a large enough order to move production down the learning curve.
+  - index: 2
+    name: Verticalize and automate
+    meaning: Bring key steps in-house and automate them to remove cost and supplier friction.
+  preference: >-
+    C favors low-cost observations: o2 (low-cost equilibrium) is preferred to o1
+    (emerging cost decline), which is preferred to o0 (high cost pressure).
+  dynamics: >-
+    B makes pilots conservative, while committing volume and verticalizing shift
+    probability mass from early and scaling states toward the mature low-cost state;
+    mature production tends to stay mature under every action.
+  prior: >-
+    D starts skeptical, with most mass on the early-and-expensive state, reflecting
+    the precondition that costs have not yet come down.
+  key_tradeoff: >-
+    Spending scarce capital to commit volume or automate before the learning curve has
+    visibly paid off, versus piloting cautiously and remaining stuck at high unit cost.
+  horizon: 12
+interoperability:
+  consumes:
+  - port: chemical_supply_signal
+    semantic_type: state
+    description: Upstream observation of component, material, or supply-chain readiness that constrains production cost.
+  exposes:
+  - port: production_volume_commitment
+    semantic_type: option
+    description: A three-level commitment signal (pilot, volume, verticalize) that downstream factory and supply models can treat as an observation.
+evaluation:
+  success_signal: >-
+    Unit cost falls materially as cumulative production volume rises, and the cost
+    decline unlocks demand that was previously uneconomic.
+  failure_signal: >-
+    Unit costs plateau or rise despite volume commitments, or the program remains
+    trapped in small pilots without reaching a lower-cost regime.
+  observable_metrics:
+  - unit cost per unit produced
+  - cumulative production volume
+  - share of production steps automated or verticalized
+assumptions_and_limits:
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
+    the essay; it is not an empirical cost model or a forecast for any hardware category.
+  - >-
+    The model collapses distinct levers (deleting parts, swapping components,
+    verticalizing, automating, and committing volume) into three actions and represents
+    the learning curve with only three hidden states.
+  - >-
+    The matrix entries are illustrative priors chosen to encode the essay's qualitative
+    claims, not estimates fitted to manufacturing data.

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software or paper, please cite it as below."
+title: "gnn-a16z-2027: Forty-Six Big Ideas 2027 as Standalone and Interoperable Generalized Notation Notation Models"
+type: software
+version: "0.1.0"
+license: Apache-2.0
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    orcid: "https://orcid.org/0000-0001-6232-9096"
+    affiliation: Active Inference Institute
+repository-code: https://github.com/ActiveInferenceInstitute/gnn-a16z-2027
+url: https://github.com/ActiveInferenceInstitute/gnn-a16z-2027
+keywords:
+  - Generalized Notation Notation
+  - GNN
+  - Active Inference
+  - POMDP
+  - a16z Big Ideas 2027
+  - reproducible research
+references:
+  - type: article
+    title: "Generalized Notation Notation for Active Inference Models"
+    authors:
+      - family-names: Smékal
+        given-names: Jakub
+      - family-names: Friedman
+        given-names: Daniel Ari
+    journal: Active Inference Journal
+    year: 2023
+    doi: "10.5281/zenodo.7803328"

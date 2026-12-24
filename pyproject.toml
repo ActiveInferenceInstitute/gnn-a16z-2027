@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gnn-a16z-2027"
+version = "0.1.0"
+description = "46 standalone and interoperable GNN models for a16z Big Ideas 2027, with an IMRAD paper"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Active Inference Institute", email = "daniel@activeinference.institute" },
+]
+keywords = ["GNN", "active inference", "POMDP", "a16z", "Big Ideas 2027", "reproducible research"]
+dependencies = [
+  "PyYAML>=6.0",
+  "jsonschema>=4.20",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+gnn-a16z = "gnn_a16z_2027.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gnn_a16z_2027"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

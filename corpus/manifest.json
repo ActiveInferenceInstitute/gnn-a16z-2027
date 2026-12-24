@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "scripts/extract_corpus.py",
+  "sources": [
+    {
+      "part_title": "Big Ideas 2027: Part 1",
+      "url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "raw_file": "corpus/sources/raw/part1.html",
+      "raw_sha256": "f4804f2872b34d4f6b5e49fe68776afd8606a6e5450db0f6f9857bd465ad4612",
+      "raw_bytes": 326725,
+      "ideas": 21
+    },
+    {
+      "part_title": "Big Ideas 2027: Part 2",
+      "url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "raw_file": "corpus/sources/raw/part2.html",
+      "raw_sha256": "38a2c65df7238c220798f88c5136c8cc59d43efa21a936379f90ae83cb5b4672",
+      "raw_bytes": 377499,
+      "ideas": 25
+    }
+  ],
+  "total_ideas": 46,
+  "batches": {
+    "A": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06"
+    ],
+    "B": [
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12"
+    ],
+    "C": [
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18"
+    ],
+    "D": [
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24"
+    ],
+    "E": [
+      "M25",
+      "M26",
+      "M27",
+      "M28",
+      "M29",
+      "M30"
+    ],
+    "F": [
+      "M31",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M36"
+    ],
+    "G": [
+      "M37",
+      "M38",
+      "M39",
+      "M40",
+      "M41",
+      "M42"
+    ],
+    "H": [
+      "M43",
+      "M44",
+      "M45",
+      "M46"
+    ]
+  },
+  "extraction_date": "2026-12-24",
+  "notes": [
+    "Idea order is publication order: Part 1 ideas 1-21, Part 2 ideas 22-46.",
+    "Part 2 contributor team labels are read from contributor bios in the article.",
+    "The frozen planned_model_name values are the GNN ModelName for each idea."
+  ]
+}

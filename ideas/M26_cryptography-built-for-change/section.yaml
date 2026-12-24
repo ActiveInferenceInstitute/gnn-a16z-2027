@@ -1,0 +1,80 @@
+schema_version: '1.0'
+code: M26
+number: 26
+slug: cryptography-built-for-change
+part: 2
+part_title: 'Big Ideas 2027: Part 2'
+section: Trust Under Fire
+title: Cryptography gets built for change
+contributors:
+- Ittai Abraham
+- Justin Thaler
+contributor_team: Frontier
+source:
+  url: https://a16z.com/newsletter/big-ideas-2027-part-2/
+  anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--7
+  published: '2026-12-16'
+  heading: Cryptography gets built for change
+  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
+idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+call_to_builders: false
+thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
+request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+mechanism:
+- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
+bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+gnn_model:
+  name: Crypto-Agility Upgrade Planner
+  model_class: categorical_pomdp_3x3x3
+  decision_maker: 'TODO: who or what chooses among the three actions'
+  hidden_states:
+  - index: 0
+    name: TODO
+    meaning: TODO
+  - index: 1
+    name: TODO
+    meaning: TODO
+  - index: 2
+    name: TODO
+    meaning: TODO
+  observations:
+  - index: 0
+    name: TODO
+    meaning: TODO
+  - index: 1
+    name: TODO
+    meaning: TODO
+  - index: 2
+    name: TODO
+    meaning: TODO
+  actions:
+  - index: 0
+    name: TODO
+    meaning: TODO
+  - index: 1
+    name: TODO
+    meaning: TODO
+  - index: 2
+    name: TODO
+    meaning: TODO
+  preference: 'TODO: what C favors; log-preference ordering over observations'
+  dynamics: 'TODO: how B encodes action-conditioned transitions'
+  prior: 'TODO: what D says about the initial state and why'
+  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+  horizon: 12
+interoperability:
+  consumes:
+  - port: TODO_snake_case
+    semantic_type: TODO
+    description: 'TODO: upstream signal this model can treat as an observation'
+  exposes:
+  - port: TODO_snake_case
+    semantic_type: TODO
+    description: 'TODO: decision signal this model''s action can pass downstream'
+evaluation:
+  success_signal: 'TODO: what observation would support the thesis if tested'
+  failure_signal: 'TODO: what observation would count against it'
+  observable_metrics:
+  - TODO
+assumptions_and_limits:
+- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'

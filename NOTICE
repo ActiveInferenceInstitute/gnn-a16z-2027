@@ -1,0 +1,12 @@
+gnn-a16z-2027
+Copyright 2026 Active Inference Institute
+
+This repository includes:
+- Code and model specifications authored for this project, licensed under
+  Apache-2.0 (see LICENSE), and prose/documentation under CC BY 4.0.
+- Quotations and archived web pages from Andreessen Horowitz ("a16z") Big Ideas
+  2027 Parts 1 and 2 under corpus/sources/. Those source texts remain the property
+  of their respective authors and publisher; they are included solely as cited
+  research input and are not relicensed by this project.
+- References to Generalized Notation Notation (GNN) and related tools, which are
+  maintained by the Active Inference Institute under their own licenses.

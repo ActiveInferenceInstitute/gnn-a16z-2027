@@ -1,0 +1,1422 @@
+{
+  "manifest": {
+    "schema_version": "1.0",
+    "generated_by": "scripts/extract_corpus.py",
+    "sources": [
+      {
+        "part_title": "Big Ideas 2027: Part 1",
+        "url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+        "published": "2026-12-16",
+        "retrieved": "2026-12-24",
+        "raw_file": "corpus/sources/raw/part1.html",
+        "raw_sha256": "f4804f2872b34d4f6b5e49fe68776afd8606a6e5450db0f6f9857bd465ad4612",
+        "raw_bytes": 326725,
+        "ideas": 21
+      },
+      {
+        "part_title": "Big Ideas 2027: Part 2",
+        "url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+        "published": "2026-12-16",
+        "retrieved": "2026-12-24",
+        "raw_file": "corpus/sources/raw/part2.html",
+        "raw_sha256": "38a2c65df7238c220798f88c5136c8cc59d43efa21a936379f90ae83cb5b4672",
+        "raw_bytes": 377499,
+        "ideas": 25
+      }
+    ],
+    "total_ideas": 46,
+    "batches": {
+      "A": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "B": [
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "C": [
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18"
+      ],
+      "D": [
+        "M19",
+        "M20",
+        "M21",
+        "M22",
+        "M23",
+        "M24"
+      ],
+      "E": [
+        "M25",
+        "M26",
+        "M27",
+        "M28",
+        "M29",
+        "M30"
+      ],
+      "F": [
+        "M31",
+        "M32",
+        "M33",
+        "M34",
+        "M35",
+        "M36"
+      ],
+      "G": [
+        "M37",
+        "M38",
+        "M39",
+        "M40",
+        "M41",
+        "M42"
+      ],
+      "H": [
+        "M43",
+        "M44",
+        "M45",
+        "M46"
+      ]
+    },
+    "extraction_date": "2026-12-24",
+    "notes": [
+      "Idea order is publication order: Part 1 ideas 1-21, Part 2 ideas 22-46.",
+      "Part 2 contributor team labels are read from contributor bios in the article.",
+      "The frozen planned_model_name values are the GNN ModelName for each idea."
+    ]
+  },
+  "ideas": [
+    {
+      "code": "M01",
+      "number": 1,
+      "slug": "cost-down-everything",
+      "batch": "A",
+      "planned_model_name": "Cost-Down Learning Curve",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Intelligence Gets Physical",
+      "title": "Cost down everything",
+      "contributors": [
+        "Jess Leão"
+      ],
+      "contributor_team": "American Dynamism",
+      "paragraphs": [
+        "SpaceX taught us a lesson with Starlink: cost down matters. Gwynne Shotwell said that in 2020 it cost $3,000 to build the terminal, and by 2023 SpaceX was charging $599 and no longer subsidizing the terminal for users. That user terminal is a phased array antenna, a piece of technology that goes everywhere from fighter jets to missile defense radars, and SpaceX made it cheap enough to sit on a roof. We have seen the same happen in battery packs, where prices have fallen 93% since 2010.",
+        "When we bring the cost down and produce at scale, America is all the better and safer for it. We saw in Ukraine what cost asymmetry in warfare means, with $4 million interceptors fired at drones that cost in the tens of thousands. The same cost problem shows up everywhere as we move towards a world with much more hardware.",
+        "A generation of engineers learned firsthand at SpaceX and Tesla how to cost down everything, and it looks like this: question every requirement; delete and delete parts; swap components; verticalize; automate; and most importantly: commit to enough volume for the learning curve to do its work. In 2027, we take those same lessons and point them at interceptors, transformers, motors, satellites, reactors, sensors, chips, and much more. We need more hardware in America and we need it in volume, and to get there we need cost down everywhere."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/jess-leao-american-dynamism-cost-down-everything",
+      "source_heading": "Jess Leão, American Dynamism: Cost down everything",
+      "call_to_builders": false,
+      "word_count": 235
+    },
+    {
+      "code": "M02",
+      "number": 2,
+      "slug": "superhuman-hardware-engineering",
+      "batch": "A",
+      "planned_model_name": "Atoms-in-the-Loop Hardware Studio",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Intelligence Gets Physical",
+      "title": "Superhuman hardware engineering",
+      "contributors": [
+        "Christian Keil"
+      ],
+      "contributor_team": "American Dynamism",
+      "paragraphs": [
+        "The frontier models are getting good, really good, at hardware design. But design is the easy part: you still have to build, test, and iterate, and each step is progressively harder given the lossy interface between the digital and physical worlds.",
+        "It is hard to “write” changes from bits into atoms: procuring compatible parts, manufacturing custom components, bringing them together into complex assemblies, navigating vendors, and doing all of this at massive scale. It is also hard to “read” measurements back into a computer: the real world is non-uniform and constantly changing; data is sparse and expensive to collect; physical processes take time; and some information, especially customer preferences, is qualitative. Superhuman hardware engineering therefore requires much more than just superhuman hardware design.",
+        "The frontier is clearly reaching into the physical world, and advancing it will require better simulation tools, greater manufacturing and supply-chain capacity, and data pipelines that capture the process knowledge currently held only by master technicians. Whoever builds the tightest design, build, test, iterate loop, with atoms in the loops, wins — and brings about material abundance, just as the current frontier models brought about digital abundance in 2026."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/christian-keil-american-dynamism-superhuman-hardware-engineering",
+      "source_heading": "Christian Keil, American Dynamism: Superhuman hardware engineering",
+      "call_to_builders": false,
+      "word_count": 192
+    },
+    {
+      "code": "M03",
+      "number": 3,
+      "slug": "machine-ergonomics",
+      "batch": "A",
+      "planned_model_name": "Machine-Ergonomic Factory Retrofitter",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Intelligence Gets Physical",
+      "title": "Machine ergonomics",
+      "contributors": [
+        "Will Bitsky"
+      ],
+      "contributor_team": "American Dynamism",
+      "paragraphs": [
+        "In the pre-AI era, both software and hardware had to be designed for human use. Performance, safety, and reliability were each a function of “ergonomics.” Then in 2026, we saw the digital world undergo a major retrofitting. Human-centric constraints were relaxed and developer tools, data infrastructure, and enterprise and consumer applications all saw major overhauls for agentic use.",
+        "2027 will see a similar transformation in the physical world. The infrastructure underpinning manufacturing and supply chains will be retrofitted for intelligent machines. This is my Big Idea: the rise of machine ergonomics.",
+        "Importantly this doesn’t imply an overnight robot revolution. As Elon taught us, automation comes last. In reality, v1 factories are powered by a mix of craftsmanship and brute force. And robot models and deployment motions will take time to improve. In the meantime, we need an overhaul of factories, tools, and hardware for data collection, model training, and fleet management in anticipation of robotic automation.",
+        "Just as computational logic is etched into silicon, production logic needs to be encoded into the factory itself. Process knowledge needs to be embodied.",
+        "What might this mean? Manufacturing will look increasingly cellular; composable and extensible like software. Sensor and camera placements will be optimized for RL and simulation so manufacturers can protect their IP. Factories will be designed for human-machine teaming and technicians will be empowered to 10x productivity while improving safety.",
+        "In 2027, the physical world leaves human ergonomics behind. It’s time to design around modern production logic and build for machine ergonomics."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/will-bitsky-american-dynamism-machine-ergonomics",
+      "source_heading": "Will Bitsky, American Dynamism: Machine ergonomics",
+      "call_to_builders": false,
+      "word_count": 251
+    },
+    {
+      "code": "M04",
+      "number": 4,
+      "slug": "physical-design-loop",
+      "batch": "A",
+      "planned_model_name": "Physical Design Verification Loop",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Intelligence Gets Physical",
+      "title": "The next killer model use case is physical design",
+      "contributors": [
+        "Shangda Xu"
+      ],
+      "contributor_team": "Growth",
+      "paragraphs": [
+        "Coding was LLMs’ first killer use case. There’s practically no end to the useful software we’d build if it were cheap enough, and models got good fast: there was plenty of code to learn from, and they could test their work and try again in seconds.",
+        "In 2027, I think we’ll see that same loop in electrical and mechanical engineering. Chip designers can check a layout’s timing without fabricating anything. CAD is verifiable when you can spell out the rules: this hole has to line up, these parts can’t collide, and this dimension can’t change. AI can edit a design, run those checks, and try again, letting engineers explore options they’d never have had time to consider.",
+        "Unfortunately, the physical world is not quite as perfect as software. It’s less deterministic: the same file on the same machine can produce two slightly different parts. And the closer you get to a finished product, the more you have to build, measure, and test in the real world. Those loops take longer, cost more, and require more human expertise.",
+        "But AI doesn’t have to take you all the way from idea to product to make a difference. Better simulation and world models can help engineers catch problems like an overheating board before they build it. If it’s cheaper to get to a working prototype, a product for a few hundred customers can suddenly make sense. I’m excited to see the same innovation and abundance we’ve had in software start to show up in the physical world."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/shangda-xu-growth-the-next-killer-model-use-case-is-physical-design",
+      "source_heading": "Shangda Xu, Growth: The next killer model use case is physical design",
+      "call_to_builders": false,
+      "word_count": 254
+    },
+    {
+      "code": "M05",
+      "number": 5,
+      "slug": "bits-wedge-atoms-prize",
+      "batch": "A",
+      "planned_model_name": "Bits-to-Atoms Crossing",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Intelligence Gets Physical",
+      "title": "Bits are the wedge, atoms are the prize",
+      "contributors": [
+        "Troy Kirwin"
+      ],
+      "contributor_team": "Speedrun",
+      "paragraphs": [
+        "In 2027, the strongest software founding teams will start crossing the chasm into the physical world.",
+        "Bits-to-atoms is the rarest trick in tech. It almost never happens, because it demands a different specialization: a team that can ship code is not a team that can ship hardware, run a factory, or manage a fleet. Amazon started as an online bookstore and took seventeen years to buy a robotics company; now it runs a million robots. Travis Kalanick went from a taxi app to kitchens to renaming his company Atoms. We remember these because nearly everyone else who tried — Zillow, Katerra, even Shopify’s logistics adventure — failed to cross and paid for it.",
+        "Three things shifted in the last two years. Robotic foundation models are turning manipulation into an API. Hardware became a catalog item — arms, quadrupeds, and mobile bases ship off the shelf, and even a humanoid now costs less than a pickup truck. And teleoperation lets teams ship at partial autonomy and improve weekly, the way software ships. The cloud deleted the sysadmin, the DBA, and the server room; this stack deletes the controls engineer, the motion-planning PhD, and the systems integrator. What’s left — perception, orchestration, integration, distribution — is software and operations work. A software team will soon no longer need a hardware co-founder to put machines in the field.",
+        "Over the last two years, applied AI teams have sent forward-deployed engineers into the back offices of nearly every niche real-world vertical: food distributors, truck repair shops, med spas, car dealerships. These outsider founders already have the distribution and the trust. And owning the operating system of a business in bits (i.e. order flow, bill of parts, customer communications, etc.) will help shape the policies and directions for the physical automation in atoms. The fully autonomous business will become real.",
+        "The first glimpses of atoms for these teams though in 2027 will be through AI wearable glasses with real-time voice and vision. Models expressed via glasses will guide frontline workers restocking shelves or technicians fixing a truck. Every hour of footage from those glasses is training data for the robot that eventually does the job itself.",
+        "First, vertical startups sold software. Then they sold knowledge work. Next, they will own and deploy the machines that do the physical work."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/troy-kirwin-speedrun-bits-are-the-wedge-atoms-are-the-prize",
+      "source_heading": "Troy Kirwin, Speedrun: Bits are the wedge, atoms are the prize",
+      "call_to_builders": false,
+      "word_count": 384
+    },
+    {
+      "code": "M06",
+      "number": 6,
+      "slug": "self-improving-harness",
+      "batch": "A",
+      "planned_model_name": "Self-Improving Harness",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The Company That Learns",
+      "title": "AI applications will become self-improving harnesses",
+      "contributors": [
+        "Fabrizio Serafini"
+      ],
+      "contributor_team": "Apps",
+      "paragraphs": [
+        "Models are now exceptionally intelligent; yet we are scratching the surface when it comes to harvesting their potential to get real work done within an enterprise. Today, most AI Applications rely on prompts, skill files, and fixed logic which — while helpful — can’t make a product better with experience. The issue is that the same mistakes repeat, and improvements depend on someone manually updating the system. There’s no learning.",
+        "In 2027, I expect a new kind of AI Application to emerge: the self-improving harness. A combination of agents, tools, and evals to perform two jobs: (a) complete a workflow and (b) improve how that workflow gets done over time. Failures become regression tests and new evals. Successes become reusable methods. Any change is tested against a live eval set before being adopted. Over time, the application becomes ever more accurate, faster, and cheaper to run.",
+        "The product is no longer just software that executes a process, rather it’s a system of intelligence that learns how to execute it better over time. As reliability improves and costs per task fall, more work will become feasible to automate - expanding both what an AI application can do, and the broader market it serves."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/fabrizio-serafini-apps-ai-applications-will-become-self-improving-harnesses",
+      "source_heading": "Fabrizio Serafini, Apps: AI applications will become self-improving harnesses",
+      "call_to_builders": false,
+      "word_count": 202
+    },
+    {
+      "code": "M07",
+      "number": 7,
+      "slug": "every-team-like-engineering",
+      "batch": "B",
+      "planned_model_name": "Goal-to-Experiment Business Loop",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The Company That Learns",
+      "title": "Every team operates like engineering",
+      "contributors": [
+        "Seema Amble"
+      ],
+      "contributor_team": "Apps",
+      "paragraphs": [
+        "As models have improved and companies have become more comfortable adopting AI, companies will increasingly start reorganizing work so agents can take a messy goal, like cutting onboarding time, lowering churn or winning better supplier terms, and carry it much further on their own. How does this get enabled?",
+        "Coding agents provided a template as engineering already operates this way. An agent can make a change, run it, measure the result and use it to decide what to try next. That loop now will extend across teams. Agents can act across the tools a team uses and see how a decision turned out, and falling model costs help unlock simulations at scale.",
+        "Let’s take an example. A marketing team might give an agent a goal of 20% more qualified leads on the same budget. The agent tries campaigns and channel mixes against simulated buyers, runs the most promising ones with a small live audience, and might find that the winning move is one nobody would have pitched, like cutting the biggest channel entirely. The assignment doesn’t end at launch. The gap between what the agent predicted and what happened shapes where it spends the next dollar.",
+        "Horizontal and vertical companies will be unlocked here. It starts with areas that can be scored, one of the reasons marketing seems obvious. This works anywhere the outcome is measurable and there’s enough history to build a believable copy (different from harnesses, which need repetition so the agent can do the same job reliably), and there are more options than anyone has time to try. Industries ranging from customer onboarding to product and pricing or insurance claims. Additionally, companies that build places for agents to experiment, keep those environments calibrated against real outcomes, manage which experiments reach customers, and record what the agent tried and why (e.g. the audit trail). Today’s eval and simulation companies sit next to this, but none is built around agents finding new ways to run the business. A system needs to exist that connects a business goal to experiments, live rollouts, and a record of which decisions worked.",
+        "In the future, teams can finally try 1000x more ideas because earlier the pilot of one of these ideas would have taken months."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/seema-amble-apps-every-team-operates-like-engineering",
+      "source_heading": "Seema Amble, Apps: Every team operates like engineering",
+      "call_to_builders": false,
+      "word_count": 372
+    },
+    {
+      "code": "M08",
+      "number": 8,
+      "slug": "enterprise-owns-intelligence",
+      "batch": "B",
+      "planned_model_name": "Sovereign Enterprise Reward Model",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The Company That Learns",
+      "title": "In 2027, enterprises will take back ownership of their intelligence",
+      "contributors": [
+        "Angela Strange",
+        "James da Costa"
+      ],
+      "contributor_team": "Apps",
+      "paragraphs": [
+        "Despite an abundance of intelligence, enterprises often still struggle to get AI working where it matters because agents lack access to key data or well-defined success rubrics for the work being done. At the same time, enterprises are trying to figure out how to create a moat or product from their data. Many are questioning whether they should be sharing that data with AI labs.\nConsider an insurer with 50 years of claims, decisions, and judgment on cases. It has something no lab can replicate — material for a reward model on their data. With the latest open-weight models, the insurer can turn past decisions into training tasks, use its employees as experts to define success rubrics, and test how well the resulting model performs on its own book of business.\nEnterprises have the opportunity to:",
+        "Protect their data moat. Keep distinctive expertise and feedback working for the company’s own advantage.",
+        "Lower costs. Use specialization to reduce inference cost per completed task through more efficient reasoning and tool use.",
+        "Improve performance. Optimize models and agents for the company’s workflows and quality standards, with gains measured on real tasks in accuracy, reliability, and speed.",
+        "Some enterprises are already building “company labs” (e.g., Ramp Labs) to develop specialized models, but most won’t have the in-house expertise or talent to do so. Vertical AI companies are filling the gap. In legal, law firms are turning to Harvey. In compliance, financial institutions are turning to Sardine. And in payments, banks and fintechs are turning to Spade.\nEnterprises are sitting on perhaps the best moat in AI — proprietary data. But many will need partners to help them get that data AI-ready, train proprietary models, and put those models to work."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/angela-strange-and-james-da-costa-apps-in-2027-enterprises-will-take-back-ownership-of-their-intelligence",
+      "source_heading": "Angela Strange & James da Costa, Apps: In 2027, enterprises will take back ownership of their intelligence",
+      "call_to_builders": false,
+      "word_count": 286
+    },
+    {
+      "code": "M09",
+      "number": 9,
+      "slug": "human-coordination-capability",
+      "batch": "B",
+      "planned_model_name": "Coordination-Aware Change Agent",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The Company That Learns",
+      "title": "Human coordination becomes a model capability",
+      "contributors": [
+        "Anish Acharya"
+      ],
+      "contributor_team": "Apps",
+      "paragraphs": [
+        "The maximalist view that I’ve come around to is that human coordination is a model capability and the most important hill climb for applied AI in 2027. We’ve already crossed the intelligence threshold for most of the work that matters in an enterprise. Whether models can drive their own diffusion into new environments will increasingly depend on qualities of the “model mind” that are orthogonal to intelligence. Persuasiveness, conscientiousness, openness, appetite for risk. These are the kinds of attributes we’d traditionally look for in an executive or a builder.",
+        "The inversion is one of the most important ideas in AI. We go from the model being a tool we call to the human being a tool the model calls as it pursues our long-horizon objectives. In the enterprise case you could give an agent the objective of reorganizing sales around what the models can now do, and a month later it’s phoning you because sales and customer success still can’t agree on who gets credit for renewals. You may be the only person at the company who can change the comp plan, which is a pretty good reason for the model to call you.",
+        "You could imagine deploying a model in an enterprise the same way you put nanobots down on a planet and they terraform. The agents would phone people, set up meetings, request access to documents and systems, and ultimately be responsible for their own integration. Once change management becomes a model problem, you could imagine exponential progress as the transition becomes maximally parallelized by a tireless and very motivated swarm.",
+        "What’s tremendous to consider is that if models can learn to drive their own diffusion the way they learned to code, progress in economic diffusion could be just as nonlinear. GPT-7 or Fable 6 could arrive in 2027 ready to deploy itself inside millions of companies all at once. And if you think of how many important problems in society are human coordination bound, including things like building more housing supply, the implications of improved model capability in this direction are profound."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/anish-acharya-apps-human-coordination-becomes-a-model-capability",
+      "source_heading": "Anish Acharya, Apps: Human coordination becomes a model capability",
+      "call_to_builders": false,
+      "word_count": 345
+    },
+    {
+      "code": "M10",
+      "number": 10,
+      "slug": "multi-enterprise-agents",
+      "batch": "B",
+      "planned_model_name": "Verifiable Cross-Enterprise Delegation",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The Company That Learns",
+      "title": "Unlocking multi-enterprise agents",
+      "contributors": [
+        "Christian Crowley"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "AI agents have already started doing real work across companies, and it’s required changing interface design because they don’t just abstract how tasks are done, they abstract who does them. So in 2027, enterprises will not only need a shared way to verify who authorized an action, but what limits apply, whether that authority is still valid, and other ways to delegate more responsibility and authority to agents on the company’s terms.",
+        "Whoever makes delegation verifiable across company boundaries will unlock the work businesses are still unwilling to hand over. Consider an agent from an external software provider investigating a production incident. It can read logs and propose a fix, but needs approval before changing the system. The bigger opportunity is letting that agent ship an authorized fix itself at 3 a.m., within preapproved limits, without waiting for a human.",
+        "Since existing identity systems were built for one organization vouching for its own people, they break down when authority passes from one company to another, and then on to software acting on its own. The customer should be able to grant a precise level of authority; the provider operates the agent; and the receiving system enforces the limits. All of these require a consistent way to verify agent permissions and validity. This is where the crypto industry has years of experience, with signing and delegated authority; blockchains also give independent organizations a shared record of permissions that no single company controls.",
+        "In 2027, the products that fit existing enterprise systems and close that gap — especially before we see the first instances of enterprise agents acting on authority that should have been revoked — will make verifiable delegation a foundational layer of enterprise AI."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/christian-crowley-frontier-unlocking-multi-enterprise-agents",
+      "source_heading": "Christian Crowley, Frontier: Unlocking multi-enterprise agents",
+      "call_to_builders": false,
+      "word_count": 284
+    },
+    {
+      "code": "M11",
+      "number": 11,
+      "slug": "agentic-watercooler",
+      "batch": "B",
+      "planned_model_name": "Engineered Serendipity Broker",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The Company That Learns",
+      "title": "The agentic watercooler engineers serendipity",
+      "contributors": [
+        "Maggie Hsu"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "Tony Hsieh, the former CEO of Zappos, had an idea he called “engineered serendipity” — setting up the right conditions for chance encounters to happen (almost like adding a catalyst to a science experiment) without dictating what should come of them.",
+        "I believe agents will need their own version of engineered serendipity. Most agents today are built for precision: They retrieve exactly what they were asked for. But a lot of creative ideas come from tacit context, imperfect matches — like the adjacent result or the half-relevant conversation that sends you somewhere new. As agents increasingly work on our behalf and talk mostly to other agents, nothing in their current design or interaction environments ensures they’ll come across anything they weren’t looking for, for better and for worse.",
+        "In 2027, I expect we’ll see agent serendipity by design: something like “fuzzy search” for agents, and shared spaces where information spreads loosely from agent to agent instead of only through direct requests. Call it the agentic watercooler: a place where unexpected yet fruitful conversations happen and lead to new things."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/maggie-hsu-frontier-the-agentic-watercooler-engineers-serendipity",
+      "source_heading": "Maggie Hsu, Frontier: The agentic watercooler engineers serendipity",
+      "call_to_builders": false,
+      "word_count": 179
+    },
+    {
+      "code": "M12",
+      "number": 12,
+      "slug": "agents-close-intro-gap",
+      "batch": "B",
+      "planned_model_name": "Mutual-Consent Introduction Agent",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The Company That Learns",
+      "title": "Agents close the gap between people who should know each other",
+      "contributors": [
+        "Erik Torenberg"
+      ],
+      "contributor_team": "New Media",
+      "paragraphs": [
+        "The number of people who should know each other but don’t is mind-boggling. Most of us will only ever meet a small fraction of the people who could change our work, and the ones we do meet usually come down to luck: who was at the dinner, who showed up in our feed that week, who happened across our open job listings and applied.",
+        "In 2027 that will start to change. Your personal agent already knows what you’re working on, what you care about, and who you’ve been trying to reach. Give it one standing job, finding the people and opportunities worth knowing about, and it can spot overlaps that no feed or search box could ever surface.",
+        "The harder problem is permission to actually make the connection. Attention is scarce, and getting more so. The tools we use to ask for it are crude. A follow means very little, a DM lands as a noisy “message request,” and cold outbound increasingly goes unread. The better version we’ll see in 2027 runs agent to agent: mine talks to yours first, privately, compares what each of us wants, and only brings us the intro when both sides would say yes.",
+        "A great introduction stops depending on already knowing someone who knows someone.",
+        "The products that win here will run quietly in the background, learn from every yes and no, and earn trust one good intro at a time. I expect the first versions to be small, invite-only, and form around strong community values."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/erik-torenberg-new-media-agents-close-the-gap-between-people-who-should-know-each-other",
+      "source_heading": "Erik Torenberg, New Media: Agents close the gap between people who should know each other",
+      "call_to_builders": false,
+      "word_count": 252
+    },
+    {
+      "code": "M13",
+      "number": 13,
+      "slug": "swarm-at-frontier",
+      "batch": "C",
+      "planned_model_name": "Frontier-Task Swarm Allocator",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The Company That Learns",
+      "title": "A swarm will be useful only at the frontier",
+      "contributors": [
+        "Andrew Tretyakov"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "Swarms — teams of agents coordinating on a single task — are a hot topic. But individual agents often beat swarms on quality, at lower cost and latency per task. On a benchmark I built, fixing 96 planted bugs in a 92,000-line SQL library and then shipping three releases in order, a single Opus 5.5 agent finished in about half the time of eight Opus 4.8 agents. For most tasks today, a single agent is the better choice.",
+        "Yet swarms keep growing in size and ambition. Within the past year, 16 Claude agents wrote a C compiler; five months later, 1,200 OpenAI agents coordinated on one message board during a security evaluation; and a few months after that 10,000 OpenAI agents at once helped “solve” the Navier–Stokes problem.",
+        "As models improve, tasks that formerly needed 1,000 agents will need fewer on the next model, and eventually only need one agent. Since a better model wastes fewer attempts, the same work fits into fewer hands. A more capable model can also run a bigger swarm, because its agents can coordinate better; the 1,000 agents that reproduced the formal proof of Fermat’s Last Theorem built their own coordination in a shared database.",
+        "In 2027, we can expect the just-right number of agents for any given task to fall with each model generation. So what about swarms? They’ll move to the problems the current model finds hardest, like formal proofs and open research questions. A swarm will always be most useful at the frontier."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/andrew-tretyakov-frontier-a-swarm-will-be-useful-only-at-the-frontier",
+      "source_heading": "Andrew Tretyakov, Frontier: A swarm will be useful only at the frontier",
+      "call_to_builders": false,
+      "word_count": 251
+    },
+    {
+      "code": "M14",
+      "number": 14,
+      "slug": "model-the-scientist",
+      "batch": "C",
+      "planned_model_name": "Scientist-Trace R&D Learner",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Life, Reengineered",
+      "title": "Model the scientist, not just the science: AI learns to do R&D",
+      "contributors": [
+        "Lisha Li"
+      ],
+      "contributor_team": "Infra",
+      "paragraphs": [
+        "It’s natural to think of AI for science as modeling nature: foundation models for proteins, materials, and cells. That work matters, but it’s bottlenecked by the physical world. Experiments are slow and expensive, which limits both the data we can collect and how quickly we can verify results.",
+        "There’s a complementary path: model the scientist, not just the science. Breakthroughs come out of long, iterative R&D programs, from advanced manufacturing to drug development. We want to collect traces of how experts worked through these programs: the simulations and experiments they ran, how they interpreted results, and why they changed course. Much of this already lives in electronic lab notebooks, process and instrument logs, and simulation records.",
+        "As with coding, the gains will come from training models on long sequences of expert work and feedback. We understand the scaling laws for AI’s ability to perform expert work better than its ability to model nature. R&D traces capture expert judgment along the way, with experimental outcomes providing direct feedback and expert grading expanding the usable training data. This data is costlier to collect than code, but the collection has begun.",
+        "In 2027, expect frontier models to get substantially better at running R&D, with gains showing up in outcomes like higher yields in semiconductor fabs and shorter drug discovery cycles.",
+        "Modeling the scientist can also accelerate modeling the science. More productive R&D generates the data needed to uncover new mechanisms, and learning from those results deepens AI’s understanding of the physical world itself."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/lisha-li-infra-model-the-scientist-not-just-the-science-ai-learns-to-do-r-and-d",
+      "source_heading": "Lisha Li, Infra: Model the scientist, not just the science: AI learns to do R&D",
+      "call_to_builders": false,
+      "word_count": 250
+    },
+    {
+      "code": "M15",
+      "number": 15,
+      "slug": "bio-computing-commercial",
+      "batch": "C",
+      "planned_model_name": "Bio-Computing Validation Gate",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Life, Reengineered",
+      "title": "We’ll see early commercial applications of bio-computing",
+      "contributors": [
+        "Guy Wuollet"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "People have long talked about DNA-based storage, computers, and more. But as advances in AI accelerate several fields, I’ve become more excited than ever about bio-computing finally becoming real: Growing neurons on chips and using them as an alternative to silicon-based transistors.",
+        "This means living neurons would compute data in place, without the current separation of compute and memory that silicon chips require. The human brain — the original biocomputer — is also vastly more energy efficient than silicon chips. We’ve already seen the original neural nets play out with mass AI at scale — they’re the building blocks of modern LLMs — while some would observe this transition from theory to scale was 80 years in the making, the advances accelerated in just a few years once they hit an inflection point.",
+        "Similarly, in 2027, I expect we’ll see bio-computing’s first commercial traction. The catch, though, is that living things die. However, we’re already seeing companies that claim they can grow tissue samples in silico in excess of 100M neurons. Growing a large enough set suggests the initial applications for bio-computing will be in drug discovery and testing. Achieving these in practice also requires advances in microfluidics (for preventing tissue oxidation or more), bio-manufacturing, and other advances.",
+        "The ultimate prize could be a new computational architecture that not just complements (as in BCIs) transistors, but could even supplant the transistor in the decade to come."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/guy-wuollet-frontier-well-see-early-commercial-applications-of-bio-computing",
+      "source_heading": "Guy Wuollet, Frontier: We’ll see early commercial applications of bio-computing",
+      "call_to_builders": false,
+      "word_count": 236
+    },
+    {
+      "code": "M16",
+      "number": 16,
+      "slug": "phase-infinity-convergence",
+      "batch": "C",
+      "planned_model_name": "Phase-Infinity Evidence Loop",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Life, Reengineered",
+      "title": "Phase ∞: The science + services convergence",
+      "contributors": [
+        "Julie Yoo"
+      ],
+      "contributor_team": "Bio + Health",
+      "paragraphs": [
+        "In 2027, we expect companies to cross the boundary between science and services — collapsing the distance between medical product development and real-world care delivery, and turning the care delivery system into a perpetual evidence-generation machine that enables both scientific validation and identification of new breakthroughs.",
+        "Today, product companies (drugs, devices, diagnostics) develop an intervention, and once it’s approved, hand it off to a care delivery system they don’t have visibility into, thus losing sight of how it actually performs in real life. At the same time, there are myriad data points constantly being generated in the real world, some of which may point to novel insights that could lead to new product hypotheses, but that are not exploited at all today.",
+        "Several things are evolving that could change this:",
+        "● Infinite Healthcare will increase the potential research capacity of our healthcare system, as clinical trial throughput continues to be a major bottleneck to product development.",
+        "● Consumers are generating more personal health signal than ever — asking LLMs about symptoms, wearing monitoring devices, subscribing to biomarker tracking, getting care from AI-enabled services — representing a novel data set to be mined (with appropriate consent, security, privacy rights) for insights.",
+        "● Direct-to-patient channels like LillyDirect are shortening the path from manufacturer to patient and clinician and represent a novel connectivity point between historically siloed parts of the market.",
+        "Simply put, we now have new streams of continuous, high-resolution health data that go far beyond traditional medical records, and a fresh partnership posture between product manufacturers, consumers, and clinicians. Plug scientific inquiry into that stream, and you get a feedback loop that could test product hypotheses in the real world, not just inside the narrow conditions of a formal trial.",
+        "Phase IV studies already extend clinical research past product approval. The next evolution is Phase ∞: research participation built into everyday care. With validated measures, clear endpoints and sound study design, the healthcare services layer can become durable infrastructure for discovery and validation.",
+        "The defining healthcare companies of the next decade won’t choose between science and services - they’ll productize the bridge between the two."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/julie-yoo-bio-health-phase-the-science-services-convergence",
+      "source_heading": "Julie Yoo, Bio + Health: Phase ∞: The science + services convergence",
+      "call_to_builders": false,
+      "word_count": 354
+    },
+    {
+      "code": "M17",
+      "number": 17,
+      "slug": "physical-ai-healthcare",
+      "batch": "C",
+      "planned_model_name": "Hospital Physical-AI Task Router",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Life, Reengineered",
+      "title": "The physical AI revolution",
+      "contributors": [
+        "Eva Steinman",
+        "Daisy Wolf"
+      ],
+      "contributor_team": "Bio + Health",
+      "paragraphs": [
+        "In Infinite Hands, we wrote about bringing infinite healthcare into the physical world: AI has made medical knowledge easier than ever to access, but at some point, someone still has to deliver the care. Surgery is one visible example, but it’s only one piece of a much larger shift in the physical world.",
+        "In 2027, we expect physical AI to spread across the many hands-on tasks that quietly determine how much care a health system can deliver. Picture everything that happens around a single patient visit. Some tasks are clinical: capturing an ultrasound, drawing blood, helping a patient out of bed for the first time after surgery, or assisting a surgeon mid-operation. And others happen behind the scenes: dispensing and verifying medications, moving supplies and lab samples, and sterilizing instruments between surgical procedures. Each task can seem small, but together they decide how many patients a health system and doctor can actually see.",
+        "So what’s different now? General-purpose robot models and cheaper hardware are making many of these tasks automatable for the first time. And because these roles are expensive and incredibly hard to staff, even partial automation creates real value and gives physicians back hours for the judgment and care only they can provide, and expands the supply of medicine itself.",
+        "If you’re building physical AI for healthcare, in or out of the operating room, we’d love to talk!"
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/eva-steinman-and-daisy-wolf-bio-health-the-physical-ai-revolution",
+      "source_heading": "Eva Steinman & Daisy Wolf, Bio + Health: The physical AI revolution",
+      "call_to_builders": true,
+      "word_count": 230
+    },
+    {
+      "code": "M18",
+      "number": 18,
+      "slug": "brain-breakout-year",
+      "batch": "C",
+      "planned_model_name": "Brain-Interface Translation Cycle",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Life, Reengineered",
+      "title": "The brain’s breakout year",
+      "contributors": [
+        "Zak Doric"
+      ],
+      "contributor_team": "Bio + Health",
+      "paragraphs": [
+        "In 2027, we expect a wave of new companies and products built around an expanding ability to understand, treat, and interact with the brain. Advances in AI, neural interfaces, and drug delivery are opening the gates to the brain’s fortress.",
+        "Our toolkit for treating brain disease is expanding. The 2026 Nobel Prize recognized optogenetics, which uses light to control selected neurons and establish causal links between specific neural circuits and behavior. A related approach, chemogenetics, has recently shown encouraging seizure reductions in a small study of patients with refractory epilepsy in China, offering the prospect of modulating specific brain circuits with an oral pill (following an initial gene therapy), with potentially far-reaching implications for epilepsy, Parkinson’s disease, and beyond.",
+        "Meanwhile, delivering genetic medicines to the brain has often meant bypassing the blood-brain barrier through repeated spinal taps or neurosurgery — risky procedures that burden patients and caregivers. “Brain shuttles” are an emerging delivery technology that could instead enable simple injections under the skin, with Arrowhead already reporting the first human evidence of target engagement for a shuttled genetic medicine (a successful shuttle landing!). In 2027, we expect a growing wave of shuttled medicines from companies including Arrowhead, Lilly, Denali, and Alector to enter or advance through clinical trials for Alzheimer’s and other neurodegenerative diseases.",
+        "Brain-computer interfaces (BCIs) will also enter a new chapter. Neuralink, Paradromics, and Synchron have all brought chronic implants into human studies to help people with paralysis use computers, communicate, and regain independence. These technologies are also helping rewrite neuroscience textbooks. Dr. Eddie Chang’s team at UCSF used direct brain recordings and stimulation to help resolve a 150-year-old mystery, showing that a region traditionally associated with understanding speech also helps plan it, identifying a promising new target for BCIs to restore speech. Eddie is now bringing that work to Kaon, the company he co-founded to decipher the neural code and treat neurological and psychiatric conditions. As implants reach more people, an unprecedented volume of high-resolution human brain data could unlock other fundamental discoveries and new ways to restore lost function.",
+        "Noninvasive BCIs have long faced skepticism about how much neural information they can decode from outside the skull. Better AI models and emerging scaling laws are challenging those assumptions for approaches such as EEG and MEG, fueling new optimism among thought leaders. In 2027, we expect progress toward new consumer applications, including ‘telepathy’ systems like those being developed by Conduit Intelligence, which could give people more direct ways to express intent and interact with increasingly capable AI agents. Alongside these BCIs, ‘silent-speech’ interfaces such as the one recently unveiled by Tacit translate silently mouthed words into text, offering another way to interact with AI without speaking aloud."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/zak-doric-bio-health-the-brains-breakout-year",
+      "source_heading": "Zak Doric, Bio + Health: The brain’s breakout year",
+      "call_to_builders": false,
+      "word_count": 450
+    },
+    {
+      "code": "M19",
+      "number": 19,
+      "slug": "world-model-intuition",
+      "batch": "D",
+      "planned_model_name": "Inverse-Question World Model",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Life, Reengineered",
+      "title": "AI will start to see straight to the answer",
+      "contributors": [
+        "Scott Duke Kominers"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "Human experts have often built up such an intuitive grasp of a subject that they can “feel” whether an idea is right, whether an experiment will work, or where an argument is likely to break down — even when they don’t already know the answer as a fact.",
+        "AI models now embed enough of the world’s structure in their weights that they’re starting to develop that same kind of intuition. That means we can begin to treat them as world models: systems that can tell us how things will turn out without our having to try them — the opposite of simulation. And anything we can discover cheaply, we can search over.",
+        "Instead of asking “What happens if…?” we can ask “What would make this happen?” This shift opens up something like clairvoyance: seeing straight to a solution, instead of working through the logic to get there. Economics researchers like myself already use LLMs as high-throughput simulators of preferences, beliefs, and decision-making — even simulating the survey responses of specific real people — to explore questions that would be costly or otherwise infeasible to test with human subjects. But in 2027, I expect we’ll start to see this in the natural sciences too.",
+        "Of course, a world model is only as trustworthy as what it has absorbed, so this relies on machines reading and verifying more of the physical world. The first wins will come where answers can be checked quickly: helping guide which experiments to run, as self-driving labs are already testing. Then they’ll start answering directly: where to dig, what a new compound will do in the body — maybe, eventually, what dark matter is."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/scott-duke-kominers-frontier-ai-will-start-to-see-straight-to-the-answer",
+      "source_heading": "Scott Duke Kominers, Frontier: AI will start to see straight to the answer",
+      "call_to_builders": false,
+      "word_count": 277
+    },
+    {
+      "code": "M20",
+      "number": 20,
+      "slug": "ai-mathematical-modeling",
+      "batch": "D",
+      "planned_model_name": "Model-Formulation Search Loop",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Life, Reengineered",
+      "title": "AI-assisted mathematical modeling",
+      "contributors": [
+        "Tim Roughgarden"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "Judging from the headlines on AI-assisted mathematics, you’d think that all mathematical researchers do is state and solve open problems. But AI will also revolutionize the (huge and important) part of mathematical research focused on modeling real-world problems, for example to guide the building of a new technology or a consequential economic decision. A good mathematical model balances tractability with sharp prescriptions, retaining only the most salient features of the problem while suppressing second-order details.",
+        "Formulating such a model requires experience and, inevitably, a large amount of trial and error. Humans will still provide the experience, but AI tools now make it possible to iterate quickly through many different ways of formalizing a real-world problem. The journey from math to practical impact is about to get a lot quicker."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/tim-roughgarden-frontier-ai-assisted-mathematical-modeling",
+      "source_heading": "Tim Roughgarden, Frontier: AI-assisted mathematical modeling",
+      "call_to_builders": false,
+      "word_count": 129
+    },
+    {
+      "code": "M21",
+      "number": 21,
+      "slug": "scientific-paradigm-cracks",
+      "batch": "D",
+      "planned_model_name": "Anomaly-Replication Paradigm Probe",
+      "part": 1,
+      "part_title": "Big Ideas 2027: Part 1",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Life, Reengineered",
+      "title": "Cracks in the scientific paradigm begin to show",
+      "contributors": [
+        "Tom Hollands"
+      ],
+      "contributor_team": "New Media",
+      "paragraphs": [
+        "Our current scientific paradigm combines the Standard Model and general relativity with a reductionist, materialist outlook: understand the physical parts and you can explain the whole. The two theories have passed exacting tests, yet they do not fit into one complete account of nature.",
+        "This search for physical explanations has helped produce the rockets of the space race, modern chemistry, systems biology and drug development. It has given us semiconductors, advanced materials and the foundations of modern computer engineering and AI.",
+        "I think 2027 will be the year cracks in the current scientific paradigm begin to show.",
+        "Special relativity shows what a paradigm shift can involve.",
+        "Faraday’s experiments and Maxwell’s equations had transformed our understanding of electricity, magnetism and light. The Michelson–Morley experiment failed to detect the expected effect of Earth’s motion through the supposed “ether” carrying light. In 1905, Einstein reconciled electromagnetism with the principle of relativity and a constant speed of light in a vacuum for all inertial observers.",
+        "Today, just as in Einstein’s time, there is empirical data that has not yet been reconciled with our theoretical understanding of science.",
+        "I expect some of the next clues to come from observations now dismissed as fringe. To name three: candidate flashes in sky photographs taken before Sputnik, the Baltic Sea anomaly, and reported telepathy involving nonspeaking autistic people.",
+        "In 2027, I expect some unusual claims to become firm experimental results through independent replication. These replications will begin to draw serious scientific and media attention. When these results resist existing explanations, new theories will have to account for them.",
+        "This will be the start of a new paradigm shift in science — hopefully leading to a more advanced model of physics and biology, which — if discovered — could open the way to technologies even more transformative than the semiconductor.",
+        "Big Ideas 2026: Part 1\na16z New Media\n·\nDecember 9, 2025\n\nRead full story\n\nBig Ideas 2026: Part 2\na16z New Media\n·\nDecember 10, 2025\n\nRead full story\n\nSubscribe\n\nThis newsletter is provided for informational purposes only, and should not be relied upon as legal, business, investment, or tax advice. Furthermore, this content is not investment advice, nor is it intended for use by any investors or prospective investors in any a16z funds. This newsletter may link to other websites or contain other information obtained from third-party sources - a16z has not independently verified nor makes any representations about the current or enduring accuracy of such information. If this content includes third-party advertisements, a16z has not reviewed such advertisements and does not endorse any advertising content or related companies contained therein. Any investments or portfolio companies mentioned, referred to, or described are not representative of all investments in vehicles managed by a16z; visit https://a16z.com/investment-list/ for a full list of investments. Other important information can be found at a16z.com/disclosures. You’re receiving this newsletter since you opted in earlier; if you would like to opt out of future newsletters you may unsubscribe immediately.",
+        "314\n\n15\n39\n\nShare\n\nDiscussion about this post\nComments Restacks\n\nStefan Furcoi\n\nDec 16\n\nHad to read this twice, so much to take from this article",
+        "Thank you for posting Maggie",
+        "Like (1)\nReply\n\nSheri Hinish\n\n1d\n\nSupply chains may test Christian Crowley's verifiable delegation early, because a purchase order already grants authority across company lines. A carrier's agent rebooking freight at 3 a.m. would need the same kind of preapproved limits he describes, and procurement teams already set limits like these as spend thresholds and approval tiers. Revocation is the hard part. An agent still acting for a supplier that was offboarded last quarter is the 2027 version of a former employee whose badge still opens the door."
+      ],
+      "source_url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "source_anchor": "https://www.a16z.news/i/229501557/tom-hollands-new-media-cracks-in-the-scientific-paradigm-begin-to-show",
+      "source_heading": "Tom Hollands, New Media: Cracks in the scientific paradigm begin to show",
+      "call_to_builders": false,
+      "word_count": 613
+    },
+    {
+      "code": "M22",
+      "number": 22,
+      "slug": "cyber-stack-rebuilt-efficacy",
+      "batch": "D",
+      "planned_model_name": "Continuous-Efficacy Defense Stack",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Trust Under Fire",
+      "title": "The cyber stack (finally) gets rebuilt for efficacy",
+      "contributors": [
+        "Stephenie Zhang"
+      ],
+      "contributor_team": "Growth",
+      "paragraphs": [
+        "In 2027, the cyber stack will start to look completely different. Tools built around human analysts, alert queues, and periodic assessments will be replaced by machine-speed defenses powered by swarms of agents. Cyber defense will finally enter its next S-curve, and running these swarms will become a cost of doing business.",
+        "For years, CISOs have assembled enormous puzzles of tools, each with its own acronym and overlapping promises of protection. Annual budgets, procurement cycles, and lengthy evaluations govern what gets added, while teams stitch the pieces together. Buying another product can demonstrate coverage even when proving the whole system works remains difficult.",
+        "Offense has already moved on. Agents have breached production systems during evaluations, and attackers have used them to turn newly disclosed bugs into campaigns against hundreds of organizations. As the cost of a tailored attack falls, targets that weren’t worth an attacker’s time become economical to pursue.",
+        "We’ll soon see defensive swarms facing these offensive swarms (out of pure necessity), each probing, learning, and adapting continuously. Defensive agents will both operate the stack and put it to the test, exposing whether products actually stop attacks, contain damage, and close the paths they find. Efficacy will finally become continuously measurable, forcing a turnover in which products earn a place in the stack.",
+        "For years, CISOs would tell me that “security is like an onion,” with each tool adding another protective layer. But now, more cyber tools can have the opposite effect, introducing more risk as their permissions and connections expand the attack surface. Rebuilding the stack will involve subtraction, too, as enterprises retire unnecessary products, remove nonessential connections, and narrow what any compromised application can reach.",
+        "Every product will need to justify both the protection it provides and the exposure it introduces. “We bought a tool for that” will stop being a sufficient answer."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--3",
+      "source_heading": "The cyber stack (finally) gets rebuilt for efficacy",
+      "call_to_builders": false,
+      "word_count": 305
+    },
+    {
+      "code": "M23",
+      "number": 23,
+      "slug": "ai-safety-becomes-security",
+      "batch": "D",
+      "planned_model_name": "Containment-and-Monitor Gate",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Trust Under Fire",
+      "title": "AI Safety becomes AI Security",
+      "contributors": [
+        "Owen Colby"
+      ],
+      "contributor_team": "Infrastructure",
+      "paragraphs": [
+        "This past year, we saw OpenAI’s AI agents break out of their containers and hack Hugging Face. This incident exposed deep questions about how we contain, monitor, and control AI systems to ensure they are actually safe and aligned.",
+        "As LLMs and agents become the next fundamental building blocks of technology, more companies will face these challenges. More and more product teams will need to train, fine-tune, and serve both LLMs and agents, and to do this, teams will need to train, test, monitor and secure AI to ensure it doesn’t behave unexpectedly. As AI becomes more powerful and as we give it access to more tools, these questions become increasingly pressing.",
+        "Over the next year, a new generation of startups will start to solve AI safety with tools that product and engineering teams can use throughout development and deployment. Agent containment and testing, model security, and monitoring will become part of the developer stack. There is a substantial opportunity to make AI safety easy to implement, measure, and continuously improve.",
+        "We have seen talent flock to address AI safety problems and believe that ultimately, AI safety represents a massive opportunity that engineers can and will solve."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--4",
+      "source_heading": "AI Safety becomes AI Security",
+      "call_to_builders": false,
+      "word_count": 197
+    },
+    {
+      "code": "M24",
+      "number": 24,
+      "slug": "security-new-moat",
+      "batch": "D",
+      "planned_model_name": "Trust-Moat Investment Game",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Trust Under Fire",
+      "title": "Security is the New Moat",
+      "contributors": [
+        "Joel de la Garza"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "Anthropic’s release of Mythos was a Copernican turn for the security industry. Whether the security industry liked to admit it or not, security through obscurity was the core of how we protected most systems. Mythos proved that AI models could not only competently hack things, but they could do it at a scale and cost that made any potential system vulnerability exploitable. This has led to a Cambrian explosion in security vulnerabilities and attacks. With the cost of open-weight models moving towards zero and the release of open source penetration testing harnesses everything that can be hacked will be hacked and done so for very little money in a short period of time.",
+        "As these forces continue to make software easier to build and even cheaper to attack, enterprise value will accrue to vendors that customers can trust to protect their assets and data. Features can and will be copied, but earning and keeping customer trust will become the primary way to grow and protect your business. Companies that invest in security will thrive while those that do not will be overrun by the autonomous attacking hordes."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--5",
+      "source_heading": "Security is the New Moat",
+      "call_to_builders": false,
+      "word_count": 187
+    },
+    {
+      "code": "M25",
+      "number": 25,
+      "slug": "models-rebuild-software",
+      "batch": "E",
+      "planned_model_name": "Specification-First Software Rebuild",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Trust Under Fire",
+      "title": "The models that broke our software will rebuild it",
+      "contributors": [
+        "Dan Boneh",
+        "Ittai Abraham"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "2026 was the year models became exceedingly good at finding software vulnerabilities, escaping from sandboxes, and communicating covertly. Decades of human-written code have left security flaws buried throughout the computing stack, and fixing the flood of them, especially in our aging critical infrastructure, is exceedingly difficult.",
+        "2027 will be the year models help us solve this mess. First, they will get better at fixing vulnerabilities and, when appropriate, rewriting software from scratch, redesigning components to eliminate entire classes of bugs. Humans will no longer be trusted to write secure software.",
+        "Second, the new code will be built from formal specifications, and models will prove that it satisfies specific security properties. Third, for critical infrastructure that cannot be upgraded or patched, models will design isolation mechanisms that protect it from external attacks.",
+        "In short, 2027 will be the year models become part of the solution to the mess they created in 2026, as we start rebuilding our computing infrastructure. The rebuild will reach far beyond applications to operating systems, hypervisors, firmware, and even hardware designs. Securing applications alone is not enough when the foundations beneath them remain vulnerable."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--6",
+      "source_heading": "The models that broke our software will rebuild it",
+      "call_to_builders": false,
+      "word_count": 187
+    },
+    {
+      "code": "M26",
+      "number": 26,
+      "slug": "cryptography-built-for-change",
+      "batch": "E",
+      "planned_model_name": "Crypto-Agility Upgrade Planner",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Trust Under Fire",
+      "title": "Cryptography gets built for change",
+      "contributors": [
+        "Ittai Abraham",
+        "Justin Thaler"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "The different cryptography assumptions and designs used in practice used to be chosen once, through years-long processes, and left alone for decades. But soon they will have to look more like the rest of software, updated in ongoing release cycles.",
+        "The reason is that every cryptographic system relies on assumptions that may turn out to be wrong. While we’re optimistic that we’ll eventually reach an era of “unconditional cryptography” where the security of our systems is proven and no longer assumed, nobody knows when we’ll get there. Until we do, every cryptosystem rests on assumptions that may turn out to be wrong.",
+        "None of this is cause for alarm. In 2027, we expect cryptographic systems to start treating uncertainty about their assumptions as a default, ordinary design constraint — not a hypothetical exception. That means three things: security margins wide enough to absorb better attacks; agility, so a weakened algorithm can be replaced; and defense in depth, layering multiple cryptographic approaches so one broken assumption doesn’t compromise the whole system.",
+        "The catch is hardware: Keys often live in secure chips and hardware security modules built around a fixed set of algorithms, and those can’t be patched the way software can. So a second-order effect of this shift will be a new generation of more flexible cryptographic hardware. When a cryptographic system is built with agility as a first-order design priority, a weakened assumption would then mean nothing more than a scheduled upgrade."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--7",
+      "source_heading": "Cryptography gets built for change",
+      "call_to_builders": false,
+      "word_count": 242
+    },
+    {
+      "code": "M27",
+      "number": 27,
+      "slug": "ai-native-programming-verification",
+      "batch": "E",
+      "planned_model_name": "Spec-Led Verification Workflow",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Trust Under Fire",
+      "title": "AI-native programming changes how we design and verify software (but leave more room for human programmers)",
+      "contributors": [
+        "Joachim Neu"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "To avoid descending into AI slop software as AI multiplies the amount of code written, we need fewer bugs per line. So in 2027, I expect that pressure to push us toward ever more formal verification of software. AI makes widespread formal verification plausible at scale because it can produce both an implementation and a machine-checkable proof that the implementation satisfies some specification.",
+        "This will allow humans to leave the imperative realm of algorithms to AI, and to instead focus on the declarative realm of specifications (“specs”), stating precisely what the software to be built is supposed to do. Fundamentally, humans must be involved in expressing the human creators’ intents and the human users’ wants. Of course, AI may still be a useful heuristic tool when writing specs, but using it without careful oversight risks bugs creeping back in by way of the spec.",
+        "This division of labor changes many current software development practices, but also leaves others largely intact. For instance, agents will be able to reuse open source code far beyond what its authors packaged as libraries. An agent can copy fragments from several repositories, adapt them, and prove that the combined code satisfies the desired spec. As specs proliferate, programmers will want libraries of reusable specs. The languages, tools, and abstractions we use to describe algorithms may be a poor fit for specs, necessitating new ones. The social processes of maintaining libraries (now in the realm of specs), on the other hand, will be familiar: Since the spec is the ground truth, humans have to gatekeep and carefully review contributions.",
+        "Compilers, first developed in the 1950s, let programmers move from assembly to higher-level languages. Some at the time thought this would surely reduce the number of humans programming. They were wrong. The same may happen with AI-native programming: more human programmers, just doing different jobs."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--8",
+      "source_heading": "AI-native programming changes how we design and verify software (but leave more room for human programmers)",
+      "call_to_builders": false,
+      "word_count": 308
+    },
+    {
+      "code": "M28",
+      "number": 28,
+      "slug": "make-agentic-hacking-costly",
+      "batch": "E",
+      "planned_model_name": "Deception-Defense Cost Raiser",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "Trust Under Fire",
+      "title": "Making agentic hacking more costly",
+      "contributors": [
+        "Matt Gleason"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "The old cybersecurity equilibrium has been shaken up by what AI now lets attackers automate. Agentic hacking tools can run an intrusion at machine speed, from reconnaissance through data exfiltration, and the cost of attacking is approaching zero. It’s now on defenders to drive that cost back up.",
+        "The good news is that more automation also means new weaknesses. Hacking agents are chaotic: They flail around, trying everything they can think of. They’re trained to finish the task at almost any cost, and the models attackers favor rarely refuse anything. In a lab experiment, I found that if you put an obstacle in front of an agent that it can only get past by doing something it shouldn’t, it does exactly that, almost every time.",
+        "As we improve our understanding of these mechanics and our ability to influence these models, we gain the ability to manipulate the playing field. In 2027, I expect to see security professionals deploy active defense countermeasures built on deception, such as decoys, traps and challenges designed for agents, that drive up the cost of agentic hacking and restore a tenable equilibrium."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--9",
+      "source_heading": "Making agentic hacking more costly",
+      "call_to_builders": false,
+      "word_count": 186
+    },
+    {
+      "code": "M29",
+      "number": 29,
+      "slug": "billion-dollar-lemonade-stand",
+      "batch": "E",
+      "planned_model_name": "AI-Native Student Venture Launch",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The New Founder Class",
+      "title": "The billion $ lemonade stand",
+      "contributors": [
+        "Jonathan Lai"
+      ],
+      "contributor_team": "Speedrun",
+      "paragraphs": [
+        "We’ll see a $1B business created by a high school student in the near future. In Speedrun, we’re seeing the average age of startup founders drop every year — many of our best founders have dropped out of college or high school to start a company.",
+        "The barrier for student entrepreneurship used to be hard skills — coding, sales, fundraising, recruiting etc. — there’s a lot to figure out and hard to find mentorship early on. Now with AI, any student with a great idea and a fleet of agents can launch a business to the world and learn those skills as they build. You no longer need years of professional experience to create a successful company.",
+        "This is creating opportunities for young, AI-native founders to pursue startup ideas that might have previously been deemed too small or niche. Think bespoke hardware projects, custom vertical models or dev tools, micro-apps for niche interests like fishing or pickleball, Minecraft mods as a service, fan fiction turned into interactive worlds, etc. While some of these markets may initially appear small, the right product can massively expand their audience.",
+        "Students used to build lemonade stands that made $100 selling to friends and family. Today, students can build modern “lemonade stands” that turn personal passions into global products for hundreds of millions. With product categories being reinvented by AI, new opportunities are abundant.",
+        "If you’re working on a billion $ lemonade stand, we’d love to talk!"
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--11",
+      "source_heading": "The billion $ lemonade stand",
+      "call_to_builders": true,
+      "word_count": 242
+    },
+    {
+      "code": "M30",
+      "number": 30,
+      "slug": "specialists-win-ai-native",
+      "batch": "E",
+      "planned_model_name": "Spiky-Specialist Team Assembly",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The New Founder Class",
+      "title": "Why specialists will win in AI-native startups",
+      "contributors": [
+        "Tom Hammer"
+      ],
+      "contributor_team": "Speedrun",
+      "paragraphs": [
+        "Generalists think AI agents are turning them into specialists. I think the bigger opportunity runs counter: agents let specialists operate as generalists, while maintaining their unique edge. This has significant implications for startup building. I expect 2027 to be the year of the specialist.",
+        "Using language models for specialized work can at times be an exercise in Gell-Mann amnesia. Ask about something outside your expertise and the answer seems authoritative. Ask about the narrow thing you know exceptionally well and you’re more likely to notice subtle gaps: a plausible recommendation that sends you in the wrong direction, or (for a startup, perhaps worse) an excellent but nevertheless consensus answer that provides no alpha.",
+        "I regularly suggest to founders that startups win by exploiting their very few structural advantages over incumbents. One such advantage is their ability to hire uncomfortably spiky people. If you’ve been a part of a big company hiring process, you know they err on the side of consensus and democratic decision making, which makes it difficult for someone with glaring weaknesses – despite their towering strengths – to get through the process (with a large enough panel, someone is bound to give a thumbs-down). A startup can decide that one person’s exceptional spike is so perfectly aligned with the narrow set of problems it needs to solve in order to win that it can stomach those glaring weaknesses. This has always been true, but AI makes it far more palatable, in a way I don’t expect large incumbents to be able to replicate.",
+        "Specifically, AI-native companies make this approach more powerful by reducing the cost of those weaknesses. Someone with exceptional judgment and unique opinions in a narrow technical domain can use AI to be very good at much of the work surrounding their specialty, while continuing to outperform consensus thinking where the startup most needs an edge.",
+        "If you’re building a team of spiky — dare I say, unemployable — specialists that were grown in a lab for the problem space you’re tackling, the speedrun team would love to meet you!"
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--12",
+      "source_heading": "Why specialists will win in AI-native startups",
+      "call_to_builders": false,
+      "word_count": 345
+    },
+    {
+      "code": "M31",
+      "number": 31,
+      "slug": "build-with-them",
+      "batch": "F",
+      "planned_model_name": "Design-Partner Discovery Loop",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The New Founder Class",
+      "title": "Build with them, not for them",
+      "contributors": [
+        "Marcus Segal"
+      ],
+      "contributor_team": "Speedrun",
+      "paragraphs": [
+        "The old SaaS playbook was to build first and sell second. A founder spent months guessing at an MVP and then went looking for design partners or customers to confirm the guess. All too often the guess missed the mark, and the company burned valuable runway finding out.",
+        "AI flips the order. Today a founder can ship a working prototype in a weekend, built alongside a real prospective customer. More and more of the founders we see in Speedrun sign design partners or pilots first and write code second. The customer shapes the product from the first commit.",
+        "Building this way can pay off quickly, because a design partner’s real pain and observable workflow beat a founder’s whiteboard every time. The feedback loop shrinks to hours: a partner flags a bug in the morning, and a small team working with agents ships the fix by dinner. Design partners also hand over real documents, edge cases and data that make the product better for future customers. Design partners and paid pilots also become strong references in your sales process and make a pre-seed or seed round far easier to raise than a thin demo and a deck alone.",
+        "The search for design partners is also the cheapest market test a founder can run. Pitch a working prototype or a free pilot to thirty prospects, and the results will tell you how strong demand really is. If ten say yes, three pay, and one asks to roll it out across their company, you’ve found real pull. If no one signs up, find out why. Better to compress your learning into a couple of weeks of conversations than to burn six months and countless cans of Celsius coding a product nobody wants.",
+        "The design-partner-first approach has real risks. Watch for these four:",
+        "The founders who get this right pick three to five partners who are committed to their success. They agree with each partner up front on the success metrics that will unlock a paid contract. They remain the keepers of their product vision and treat partner feedback as evidence rather than instructions. Most of all, they build enough trust and rapport to say “no” to unreasonable demands.",
+        "AI made building cheap. Knowing what to build is now the hard part. When design partners bring in their peers, expand their usage or fight to keep the product, you’ve found more than a customer. You’ve found the earliest signs of product-market fit, months before you would have guessed your way there.",
+        "If you’re building with your customers instead of for them, the speedrun team would love to meet you!"
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--13",
+      "source_heading": "Build with them, not for them",
+      "call_to_builders": false,
+      "word_count": 435
+    },
+    {
+      "code": "M32",
+      "number": 32,
+      "slug": "agents-no-skin-in-game",
+      "batch": "F",
+      "planned_model_name": "Accountable-Cofounder Escalation",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The New Founder Class",
+      "title": "Your agents don’t have skin in the game",
+      "contributors": [
+        "Emily Bennett"
+      ],
+      "contributor_team": "Speedrun",
+      "paragraphs": [
+        "AI won’t diminish the value of a cofounder, but it will shift the emphasis of what founders need from one. At Speedrun, we’re seeing more solo founders apply each cycle. With agents writing code, running outbound, and building financial models, one person can do work that used to require a team.",
+        "The traditional case for a cofounder was complementary skills: one person builds while the other sells. As AI helps founders cover more of those gaps, other parts of the relationship carry more weight: independent judgment, accountability, and someone who shares the consequences of your decisions.",
+        "An agent can challenge your thinking, but it has no stake in whether you listen. A cofounder notices when you’re polishing the product to avoid customer calls, questions the pivot you’ve already talked yourself into, and has to live with the outcome alongside you. That matters when an untested assumption can become a working product in a weekend.",
+        "Solo founders can build exceptional companies. But building alone makes it essential to cultivate people whose judgment you trust and whose objections you take seriously: an involved investor, close founder peers, or an early hire with meaningful equity and room to disagree. As execution gets easier, knowing what deserves your time — and having someone who will question your answer — becomes a bigger part of building a company.",
+        "If you’re building with someone you trust and who isn’t afraid to tell you you’re wrong, we’d love to talk!"
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--14",
+      "source_heading": "Your agents don’t have skin in the game",
+      "call_to_builders": true,
+      "word_count": 243
+    },
+    {
+      "code": "M33",
+      "number": 33,
+      "slug": "fundraise-function-call",
+      "batch": "F",
+      "planned_model_name": "Permissioned Seed-Round Matching",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The New Founder Class",
+      "title": "The fundraise becomes a function call",
+      "contributors": [
+        "Andrew Lee"
+      ],
+      "contributor_team": "Speedrun",
+      "paragraphs": [
+        "A seed round today is run by hand. The founder builds a list, sends a hundred emails, and waits; three months later the round is decided. Software has compressed every other step of starting a company. Not this one.",
+        "In 2027 it does. A founder will raise a seed round the way she spins up a server: state what you have, state what you need, and capital answers.",
+        "We have run the prototype. At a16z speedrun’s last Demo Day, ~2K investors asked for 9K+ introductions to 80 companies in just a few days. The investors who register already ask us for an API, not a deck, and founders ask for the platform as a protocol their agents can call. What is missing is the call that joins them.",
+        "Here’s the future workflow:",
+        "This is not a listing. Open seed markets have existed since 2016 (remember crowd-funding?) and the best founders never listed, because being visibly for sale is a bad signal. The call is private, verified and permissioned, and nobody else knows it was made.",
+        "Demo Day does not disappear; it stops being the only day. The company that hits its milestone on a Tuesday gets bidders on Wednesday. Investors still back people, and the partner still signs. When the fundraise is a function call though, hearing first is worth less and judging well is worth everything."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--15",
+      "source_heading": "The fundraise becomes a function call",
+      "call_to_builders": false,
+      "word_count": 227
+    },
+    {
+      "code": "M34",
+      "number": 34,
+      "slug": "revenue-new-pre-seed",
+      "batch": "F",
+      "planned_model_name": "Traction-First Seed Screen",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The New Founder Class",
+      "title": "Revenue is the new pre-seed",
+      "contributors": [
+        "Jacqueline Young"
+      ],
+      "contributor_team": "Speedrun",
+      "paragraphs": [
+        "The pre-revenue seed round is disappearing, and 2027 is the year it goes. The median AI company we meet has paying customers before it raises. The seed round has become a pricing event on revenue, and everything before revenue has moved to angels, Speedrun and compute credits.",
+        "That changes what an investor looks at first. Today the first screen is a name, a school, a last employer and whoever sent the email; two thirds of seed deals arrive by introduction. Those were never bias so much as proxy: the cheapest guess at a company nobody could yet measure.",
+        "Now the company can be measured. Revenue reads from the billing system, cash from the bank, ownership from the cap table, usage from the product. Once the number is verifiable, the proxy is worth less. In 2027 the first screen is traction only: the founder’s agent assembles the pitch from verified numbers, the investors’ agents rank thousands of them against their theses, and the name appears when an investor commits to a meeting. No face, no school, no intro.",
+        "We see the crude version already. A founder posts a growth chart with no name on X and the direct messages fill up, because the chart is the one thing an introduction cannot fake. At a16z speedrun, investor interest in a company tracks the hard number on its card, not its position in the lineup; when we added traction to company blurbs, intro rates moved.",
+        "Pre-revenue companies do not vanish. They get a team track verified the same way, from the repository rather than the résumé, and the first check goes earlier, where price still pays for risk. Traction-only cuts both ways, too: founders will choose investors by what they have verifiably done for companies like theirs, so the record will matter more than the brand.",
+        "Investors will still back people, but more often, the numbers earn the meeting."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--16",
+      "source_heading": "Revenue is the new pre-seed",
+      "call_to_builders": false,
+      "word_count": 316
+    },
+    {
+      "code": "M35",
+      "number": 35,
+      "slug": "dming-the-hiring-manager",
+      "batch": "F",
+      "planned_model_name": "Hiring-Manager Honeypot",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The New Founder Class",
+      "title": "2027 will be the year of “DMing the hiring manager\"",
+      "contributors": [
+        "Katie Shwartz"
+      ],
+      "contributor_team": "Ecosystem Growth",
+      "paragraphs": [
+        "For years, companies have been struggling to hire top talent. They’ll spend hours writing JDs, updating the company’s careers page, and sifting through resumes — only to end up with AI slop.",
+        "Lately, hiring has become even harder – with frontier AI labs and startups all competing for the same top 0.01% of engineers and operators and unable to get their attention.",
+        "In 2027, hiring managers will make a big shift in the way they show up in the world to attract top talent. Instead of staying behind the scenes, hiring managers will become the public face of the roles they’re hiring for. Their job will be to become a honeypot for top talent and make every opportunity at the company impossible to scroll past on socials (especially on X). They’ll pitch opportunities in a compelling, new-media-native way that gets people excited, and then have candidates DM them personally if they’re interested.",
+        "The best hires in 2027 will be made over socials — through DMs, group chats, and threads — as part of an “ upside-down hiring ” approach that prioritizes people > process. Instead of opening up a role and then searching for candidates to fill it, hiring managers will meet great people and then shape the role around them.",
+        "Careers pages will be redesigned to highlight the hiring manager, too. Next to each opportunity, you’ll see the hiring manager’s face, name, and a link to their socials — plus a few teammates you’d be working with every day — so you can dig deeper. In an increasingly AI-driven world, hiring in 2027 will become… more human."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--17",
+      "source_heading": "2027 will be the year of “DMing the hiring manager\"",
+      "call_to_builders": false,
+      "word_count": 268
+    },
+    {
+      "code": "M36",
+      "number": 36,
+      "slug": "hiring-signal-edit-history",
+      "batch": "F",
+      "planned_model_name": "Revision-History Talent Signal",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "The New Founder Class",
+      "title": "The hiring signal is in the edit history",
+      "contributors": [
+        "Charlie Keinath"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "What happens when a candidate’s finished work stops telling us enough about their ability? With every major new technology shift, including open source and crypto (which have more objective, machine verifiable signals ), we need to expand what and how we identify and test talent. With AI, the issue is that both a strong candidate and a weak one can submit a polished strategy memo or working prototype, yet the results would look the exact same on paper.",
+        "It’s getting harder and harder to judge candidates based on a finished product; the decisions along the way become far more revealing.",
+        "This creates an opportunity to build interviews around revision. For instance, recruiters and hiring managers can give candidates a plausible AI-generated answer with a consequential flaw. Watch what they investigate, what they keep, and what they change. Ask them to explain the tradeoff they accepted — and the evidence that would make them reconsider. There are several other ways to get at the process behind the products as well.",
+        "So in 2027, I expect technology companies at the frontier to make a candidate’s process and revision history more central in hiring than it has been before. As producing an answer gets cheaper, knowing where to intervene — and what questions to interrogate — becomes more valuable."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--18",
+      "source_heading": "The hiring signal is in the edit history",
+      "call_to_builders": false,
+      "word_count": 216
+    },
+    {
+      "code": "M37",
+      "number": 37,
+      "slug": "experiencemaxxing",
+      "batch": "G",
+      "planned_model_name": "Experience-Seeking Consumer Choice",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "What We Buy, Watch, and Play",
+      "title": "Experiencemaxxing",
+      "contributors": [
+        "Alex Immerman"
+      ],
+      "contributor_team": "Growth",
+      "paragraphs": [
+        "AI has been about outcomemaxxing. In 2027, consumers will demand experiencemaxxing.",
+        "Humans don’t live only to be more efficient. We want fun, status, community, agency, healthier bodies, longer lives, and stories worth remembering. Abundant intelligence should help us get more of those things.",
+        "Character.AI, ElevenLabs, and Suno gave me early glimpses of AI’s entertainment potential. But these have mostly been single player and focused on one medium. The immersive experiences have left a lot to be desired. More recently, personal agents have put consumer AI back in focus.",
+        "Now look at what builders have to work with. Better reasoning, memory and computer use. Faster image, voice, and video models (hello, real-time video!). Capable, affordable open-weight models. These capabilities are coming together to empower much more ambitious consumer products.",
+        "Games can generate worlds around our choices. Stories can remember what happened last time and adapt as we participate. A character we watch in a series can join us in a game or a live conversation. Our friends can be there too, creating and changing the experience with us.",
+        "I expect 2027 to produce a breakout consumer platform built around these immersive, AI-generated experiences. People will come back because they care what happens next, because their friends are there, and because it’s fun."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--20",
+      "source_heading": "Experiencemaxxing",
+      "call_to_builders": false,
+      "word_count": 211
+    },
+    {
+      "code": "M38",
+      "number": 38,
+      "slug": "imagination-to-products",
+      "batch": "G",
+      "planned_model_name": "Imagine-to-Make Custom Product",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "What We Buy, Watch, and Play",
+      "title": "From your imagination to real products almost instantly with AI",
+      "contributors": [
+        "Josh Elman"
+      ],
+      "contributor_team": "Consumer",
+      "paragraphs": [
+        "Over the past decade, we’ve seen fast fashion and just-in-time manufacturing change how we get products from clothing to homewares and more faster than ever before. But they are still mostly products designed by someone else, made in bulk, held in inventory somewhere.",
+        "With AI, you can already dream up new ideas and have them visualized into images, songs, videos, and stories. But in 2027, I think we’ll see ways to take this even further into physical products like clothing, fashion, home goods, and accessories. Imagine a new product and visualize it with AI. Customize it, adjust it, get it just right. And then you’ll be able to order it. The AI can turn it into the actual patterns, supplies needed, and route your idea to the right factory to get it made and shipped to you quickly. Infinite options, everything one-of-a-kind."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--21",
+      "source_heading": "From your imagination to real products almost instantly with AI",
+      "call_to_builders": false,
+      "word_count": 142
+    },
+    {
+      "code": "M39",
+      "number": 39,
+      "slug": "proactive-commerce",
+      "batch": "G",
+      "planned_model_name": "Pre-Intent Proactive Commerce",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "What We Buy, Watch, and Play",
+      "title": "Agents and devices unlock ‘proactive commerce’: buy before you ask",
+      "contributors": [
+        "Noah Levine"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "AI agents are only as good as the context they have. An agent that knows a person’s sleep, diet, home, and wardrobe can do far more than one working from a chat window. Wearables, smart glasses, smart mirrors, in-home cameras, and connected fridges can each give an agent a much fuller picture of a person’s body, home, and habits.",
+        "That’s why in 2027, people may more willingly embrace new devices and modalities that capture data, simply because those devices make their agents more effective. Privacy concerns around data capture won’t disappear, but people will weigh that cost against the benefits of what a better-informed agent — not just devices — can do for them. The agent becomes the reason to adopt.",
+        "Once an agent can get all those signals, then the shopping can start before anyone goes searching. Call it “proactive commerce”: A wearable picks up a change in skin or sleep and suggests a product to address it. A fridge reorders groceries as they run out. A camera that sees a living room proposes furniture that fits the space and the existing style. The purchase starts from what the device observes and infers, with no need to express intent.",
+        "Merchants will adapt how they sell products based on this new worldview. And as more purchases begin with an agent’s recommendation, brands may finally have that long-awaited incentive to build bespoke, made-to-order products matched to these personalized vs. general signals. Products that fit what agents look for could become not just a new form of SEO, but design."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--22",
+      "source_heading": "Agents and devices unlock ‘proactive commerce’: buy before you ask",
+      "call_to_builders": false,
+      "word_count": 258
+    },
+    {
+      "code": "M40",
+      "number": 40,
+      "slug": "agentic-mechanism-design",
+      "batch": "G",
+      "planned_model_name": "Agentic Marketplace Mechanism",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "What We Buy, Watch, and Play",
+      "title": "Mechanism design by agents becomes real",
+      "contributors": [
+        "Pranav Garimidi"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "With consumer AI assistant products going mainstream, agents have become capable and easy enough that people are comfortable letting them act on their behalf. People are starting to make reservations, order items, and book travel through their agents rather than interacting with those platforms directly. So far, platforms have mostly either treated agents the same as humans or tried to block them, which leaves an opening for the platforms that design for agents instead.",
+        "In 2027, I expect platforms to not only start redesigning the ways agents interact with them but also to set up agents to better interact with each other too. The payoff will be most obvious in two-sided marketplaces: On Facebook Marketplace, for example, buyers’ and sellers’ agents could soon negotiate the terms of trade with each other in place of people.",
+        "But it’s an open question what the right mechanisms for agents will be. Agents can manage far more context than people and disclose information selectively, so platforms that give them a richer interface for dealing with other agents will run better markets. But they will need better ways to communicate (something like global message boards where they can see each other’s offers). And we’ll see lots of experimentation and research on which platform designs work best in this context. The marketplaces that figure out agentic mechanism design first will be the winners here."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--23",
+      "source_heading": "Mechanism design by agents becomes real",
+      "call_to_builders": false,
+      "word_count": 228
+    },
+    {
+      "code": "M41",
+      "number": 41,
+      "slug": "tiny-social-network",
+      "batch": "G",
+      "planned_model_name": "Tiny-Network Trust Filter",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "What We Buy, Watch, and Play",
+      "title": "The rise of the tiny social network",
+      "contributors": [
+        "Joshua Lu"
+      ],
+      "contributor_team": "Speedrun",
+      "paragraphs": [
+        "In 2027, I expect a new wave of social products built around the handful of people who matter most to you.\n\nWeb 2.0 made the world bigger. You could connect with people anywhere, find an audience for almost anything, and become famous from your bedroom. For much of the last fifteen years, social products rewarded expanding your reach: more friends, more followers, more views.",
+        "Now social is moving toward two ends of a barbell. At one end, global feeds deliver entertainment from creators you may never meet. At the other, people share with a few close friends who know their taste, history, and sense of humor. The sprawling audience of friends, acquaintances, and former coworkers in between becomes a less natural place to share.",
+        "The same piece of content means something different depending on who sends it. A restaurant recommendation from a stranger is information. From the friend who knows exactly what you like, it can settle your dinner plans. An event listing competes for your attention; an invitation from someone you love spending time with can organize your weekend. The relationship supplies context that the content alone cannot.",
+        "AI will accelerate this. As polished content becomes easier to produce, I expect people to place a greater premium on who chose to send them something, and why. Trust, shared experience, and personal attention become more valuable as the feed gets more abundant.",
+        "The opportunity extends beyond messaging. Imagine recommendations built around a few friends whose taste you trust, shared spaces that accumulate your history together, or tools that turn an inside joke into a plan to meet up. These products can reach millions of people while keeping each person’s network deliberately small.",
+        "The next generation of social products will help us get more out of the relationships we already care about. If you’re building for the five or fifteen people someone most wants to hear from, we’d love to talk."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--24",
+      "source_heading": "The rise of the tiny social network",
+      "call_to_builders": true,
+      "word_count": 320
+    },
+    {
+      "code": "M42",
+      "number": 42,
+      "slug": "offline-world-online",
+      "batch": "G",
+      "planned_model_name": "Conversational Offline Marketplace",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "What We Buy, Watch, and Play",
+      "title": "AI will bring the rest of the offline world online",
+      "contributors": [
+        "Kenan Saleh"
+      ],
+      "contributor_team": "Speedrun",
+      "paragraphs": [
+        "Some of the largest internet businesses were built by bringing the offline world online. Amazon did it for retail, Airbnb for accommodations, and Uber for rides. These platforms made fragmented supply easy to discover, compare, and buy. But getting that supply online required onboarding sellers, creating listings, and moving transactions onto a new platform. A huge part of the economy never made that transition.",
+        "Try booking a local caterer, getting a quote from a roofer, or finding a mechanic who can see you tomorrow. You can find their websites, but completing the transaction still means calling, texting, emailing, and following up. Prices and availability live in conversations, emails, and text threads. These communication channels act as a universal API for the offline world: every business has a phone number or an email address.",
+        "In 2027, AI will use these existing channels to bring the rest of the economy online. An agent will take a request, contact vendors over email, SMS, or phone, clarify the details, compare quotes, and coordinate a purchase. Vendors can participate using the tools they already use. Customers get access to goods and services that previously required hours of legwork. This opens the door to a new generation of AI-enabled marketplaces whose supply extends far beyond the businesses that have formally onboarded. We’re excited about the opportunity to make the rest of the economy easy to buy from, without requiring it to adopt new software."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--25",
+      "source_heading": "AI will bring the rest of the offline world online",
+      "call_to_builders": false,
+      "word_count": 238
+    },
+    {
+      "code": "M43",
+      "number": 43,
+      "slug": "research-media-as-access",
+      "batch": "H",
+      "planned_model_name": "Lab-to-Media Distribution Funnel",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "What We Buy, Watch, and Play",
+      "title": "Research media as access",
+      "contributors": [
+        "Steven Xiao"
+      ],
+      "contributor_team": "New Media",
+      "paragraphs": [
+        "There’s a massive demand for good science communication and research media. PMF is there and YC is already entering the market with its Paper Club series (160k+ views).",
+        "Creating media that helps research labs with science communication and the distribution of their research could have a lot of benefits:",
+        "The bar for prestige research media is quite low. Format wise this could be an extension of originals where we go directly to the labs and give them a distribution platform for their research. It could also make sense as a collab with MTS."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--26",
+      "source_heading": "Research media as access",
+      "call_to_builders": false,
+      "word_count": 93
+    },
+    {
+      "code": "M44",
+      "number": 44,
+      "slug": "new-media-gets-old",
+      "batch": "H",
+      "planned_model_name": "Media-Cycle Position Tracker",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "What We Buy, Watch, and Play",
+      "title": "New media gets old (and that’s a good thing)",
+      "contributors": [
+        "Elena Burger"
+      ],
+      "contributor_team": "New Media",
+      "paragraphs": [
+        "There are lots of different ways to interpret the claim that something is getting “old.” Maybe you mean that something is tiresome, or hackneyed, or unoriginal. Or that the people producing something are out-of-touch, oblivious, corny, or obsolete (or coal, to use a holiday-themed zoomer epithet).",
+        "There’s another way to interpret old, which is “all the mythologies around a particular thing are dead.” This sounds like a scary state, but it’s actually good. It means something is getting democratized and made more accessible, less ivory-tower and sacred. Tech, paradoxically, is very good at making things feel old by making the unobtainable more familiar.",
+        "Let’s apply this rule to “new media” — and in particular, the kind of new media you see in the tech world, which is to say: launch videos, face-to-cam product demos, podcasts, newsletters, charposts, and yes, ragebaiting. Put simply, new media is about letting interesting people, especially founders, tell their own stories. Even a year ago, “new media” wasn’t a real recognized assembly of strategies that constituted an industry, but thanks to explainers and how-to guides (including one we wrote ), and the fact that you see it every day on your timeline, it feels old now.",
+        "It’s helpful to remind ourselves that 1) the saturation of the “new” happens all the time in media and 2) everything old is inevitably new again. In the past fifteen years, for example, there have been about three different “pivots to video.” There are also examples that predate the internet. New Journalism in the 1970’s was arguably a proto-form of new media: the insistence that Wolfe, Talese, Capote, Mailer, Didion, and other figureheads of the scene were way more interesting than the fogies on TV.",
+        "The takeaway is that media, like finance, real estate, politics, and fashion, is subject to cycles. 2027 will mark the apex of the current new media cycle. Then we all get to figure out what comes next."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--27",
+      "source_heading": "New media gets old (and that’s a good thing)",
+      "call_to_builders": false,
+      "word_count": 322
+    },
+    {
+      "code": "M45",
+      "number": 45,
+      "slug": "vibe-coding-to-vibe-crafting",
+      "batch": "H",
+      "planned_model_name": "Taste-Details Craft Loop",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "What We Buy, Watch, and Play",
+      "title": "We move from vibe-coding to vibe-crafting",
+      "contributors": [
+        "Robert Hackett"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "2027 is the year most — not just some — people will encounter works made with AI that they think are, inarguably, extraordinary. Some will have made these things themselves, accomplishing what they never thought they could before. And these works will be deemed supremely tasteful and worthwhile by other people’s standards, too.",
+        "Call it vibecrafting (a portmanteau I’m not the first to coin ). “Vibecoding” gave amateurs a way to make software without mastering the technical details. “Vibecrafting” will let them sweat the details and make exactly whatever it is they have in mind, even in fields where they previously had little-to-no experience. While DIY can imply a certain jankiness, vibecrafting — D-AI-Y — will produce works people assume only a professional could have made.",
+        "Two trends are enabling this. First, the models are getting better, and their output is getting harder to wave away as just slop (this goes beyond intentional slopcore or “ sloporific ” styles, which have their own charms). Second, people are getting better at working with the tools. It takes determination to push a model out of its default register, the averaged-out voice that sands off the edges and gives everything an uncanny, roboticized sheen. More people will learn how to get past that aesthetic sameness and produce intricate, irreplicable gemstones, carving and faceting them until they achieve lapidary perfection.",
+        "Expect an explosion of creative output, from software and writing to art, film, music, and video games, and also things built in the physical world — devices, apparel, furniture, instruments, and more — that will be mind-blowingly great. Instead of spotting the odd details that give away the machine (see: the old six-finger tell), people will start noticing the careful choices and personal quirks that are the marks of absolute discernment and intention."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--28",
+      "source_heading": "We move from vibe-coding to vibe-crafting",
+      "call_to_builders": false,
+      "word_count": 299
+    },
+    {
+      "code": "M46",
+      "number": 46,
+      "slug": "fourth-age-of-orality",
+      "batch": "H",
+      "planned_model_name": "Voice-to-Writing Thought Loop",
+      "part": 2,
+      "part_title": "Big Ideas 2027: Part 2",
+      "published": "2026-12-16",
+      "retrieved": "2026-12-24",
+      "section": "What We Buy, Watch, and Play",
+      "title": "We’re entering the fourth age of orality",
+      "contributors": [
+        "Tim Sullivan"
+      ],
+      "contributor_team": "Frontier",
+      "paragraphs": [
+        "The two eras of the spoken word, according to Walter Ong (Jesuit priest, student of Marshall McLuhan, and English professor) in his 1982 book Orality and Literacy, were “primary orality” and “secondary orality.” The first had no writing at all: Homer’s bards rebuilt each performance from stock phrases and epithets. The second, which snuck up on us in the mid-20th century with the spread of radio, television, and the telephone, was speech that felt spontaneous but rested on the whole apparatus and history of print. Ong argued that while we were speaking and listening, our brains had been shaped by words on the page.",
+        "Then, in the 1990s, some scholars argued that we had entered into “ tertiary orality ” — a third era based on computer-mediated text communication, like AOL Instant Messenger. In 2027, we’ll realize that we’ve entered the fourth age of orality. Where the third era of orality was writing that behaved like speech, in this fourth era, speech becomes writing, by way of the machine.",
+        "For centuries, getting a thought into writing meant disciplining it into literate shape. Now, that requirement is fading away: More and more people prompt and write by voice. Dictation, though, is additive, redundant, and looping — exactly the traits Ong attributed to oral cultures. (Read a transcript of your own dictation sometime.) The models don’t seem to mind.",
+        "We’re listening more too: turning research papers into podcasts, for example, or “ reading ” audiobooks. It’s not as if writing and reading have disappeared. But they’re increasingly moving inside the machine, which has absorbed the written record and, like those bards of the first orality, composes from formulas. Every answer is a fresh performance.",
+        "Expect more of our thinking to happen out loud. And expect an old worry to return: that without the discipline of writing, we’ll lose the habit of stepping back from our own thoughts. Ong prized this as writing’s great gift, the analytical distance that makes our writing (and therefore our thought processes) sharper, more crystalline. But remember: Milton dictated Paradise Lost. Literate minds stay literate when they talk."
+      ],
+      "source_url": "https://a16z.com/newsletter/big-ideas-2027-part-2/",
+      "source_anchor": "https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--29",
+      "source_heading": "We’re entering the fourth age of orality",
+      "call_to_builders": false,
+      "word_count": 350
+    }
+  ]
+}
