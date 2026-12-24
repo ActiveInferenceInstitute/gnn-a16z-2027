@@ -472,6 +472,10 @@ def main() -> int:
             raise ValueError("Numbering mismatch")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    # Git normalizes CRLF to LF in the committed snapshots; hash the normalized
+    # bytes so manifest digests match the checked-in raw files on every platform.
+    part1_bytes = (RAW / "part1.html").read_bytes().replace(b"\r\n", b"\n")
+    part2_bytes = (RAW / "part2.html").read_bytes().replace(b"\r\n", b"\n")
     manifest = {
         "schema_version": "1.0",
         "generated_by": "scripts/extract_corpus.py",
@@ -479,16 +483,20 @@ def main() -> int:
             {
                 **{k: SOURCE_PART1[k] for k in ("part_title", "url", "published", "retrieved")},
                 "raw_file": "corpus/sources/raw/part1.html",
-                "raw_sha256": hashlib.sha256((RAW / "part1.html").read_bytes()).hexdigest(),
-                "raw_bytes": (RAW / "part1.html").stat().st_size,
+                "raw_sha256": hashlib.sha256(part1_bytes).hexdigest(),
+                "raw_bytes": len(part1_bytes),
                 "ideas": 21,
             },
             {
                 **{k: SOURCE_PART2[k] for k in ("part_title", "url", "published", "retrieved")},
                 "raw_file": "corpus/sources/raw/part2.html",
-                "raw_sha256": hashlib.sha256((RAW / "part2.html").read_bytes()).hexdigest(),
-                "raw_bytes": (RAW / "part2.html").stat().st_size,
+                "raw_sha256": hashlib.sha256(part2_bytes).hexdigest(),
+                "raw_bytes": len(part2_bytes),
                 "ideas": 25,
+                "notes": (
+                    "Committed snapshot is LF-normalized; the live fetch used CRLF line endings "
+                    "(377,499 bytes). Normalize CRLF to LF before hashing."
+                ),
             },
         ],
         "total_ideas": len(ideas),

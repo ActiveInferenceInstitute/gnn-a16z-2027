@@ -15,9 +15,11 @@ manifest:
     published: '2026-12-16'
     retrieved: '2026-12-24'
     raw_file: corpus/sources/raw/part2.html
-    raw_sha256: 38a2c65df7238c220798f88c5136c8cc59d43efa21a936379f90ae83cb5b4672
-    raw_bytes: 377499
+    raw_sha256: aa94bac9aefe3ab9a5ac07adea95a0628c5463f9ca7bd4f8a1cf348c37b01ebd
+    raw_bytes: 377417
     ideas: 25
+    notes: Committed snapshot is LF-normalized; the live fetch used CRLF line endings (377,499 bytes). Normalize
+      CRLF to LF before hashing.
   total_ideas: 46
   batches:
     A:
