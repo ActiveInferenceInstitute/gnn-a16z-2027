@@ -14,66 +14,153 @@ source:
   anchor: https://www.a16z.news/i/229501557/fabrizio-serafini-apps-ai-applications-will-become-self-improving-harnesses
   published: '2026-12-16'
   heading: 'Fabrizio Serafini, Apps: AI applications will become self-improving harnesses'
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: >-
+    Failures become regression tests and new evals. Successes become reusable methods.
+idea_kind: prediction
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  In 2027 a new kind of AI application will emerge—the self-improving harness—a
+  combination of agents, tools, and evals that both completes a workflow and improves
+  how that workflow gets done over time.
+request_or_prediction: >-
+  Serafini expects AI applications to become self-improving harnesses that turn
+  failures into regression tests and new evals, turn successes into reusable methods,
+  and test any change against a live eval set before adopting it, becoming more
+  accurate, faster, and cheaper to run.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - Most current AI applications rely on prompts, skill files, and fixed logic that cannot learn from experience, so the same mistakes repeat and improvements require manual updates.
+  - >-
+    A self-improving harness combines agents, tools, and evals to perform two jobs:
+    complete a workflow and improve how that workflow gets done over time.
+  - Failures become regression tests and new evals, while successes become reusable methods.
+  - Any proposed change is tested against a live eval set before being adopted, so accepted changes accumulate rather than regress.
+  - Reliability improves and cost per task falls, making more work feasible to automate and expanding both what the application can do and the market it serves.
+bottleneck: >-
+  Building a trustworthy live eval loop and feedback capture that converts workflow
+  outcomes into regression tests, reusable methods, and eval-gated changes instead of
+  repeating mistakes or depending on manual updates.
 gnn_model:
   name: Self-Improving Harness
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    AI application team or harness controller choosing how to handle the next workflow
+    execution and its improvement feedback.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Fixed-logic application
+    meaning: >-
+      Application runs on prompts, skill files, and fixed workflow logic; mistakes
+      repeat and improvements depend on manual updates.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Eval-gated learning harness
+    meaning: >-
+      Outcomes are captured as regression tests, new evals, and reusable methods, and
+      candidate changes are tested against a live eval set before adoption.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Compounding system of intelligence
+    meaning: >-
+      The harness reliably improves accuracy, speed, and cost per task over time,
+      making more work feasible to automate and expanding its market.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Repeated failure and stagnation
+    meaning: >-
+      The same mistakes recur, manual intervention is needed, and reliability or cost
+      per task is not improving.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Eval-gated improvement
+    meaning: >-
+      New regression tests, evals, and reusable methods are adopted after passing the
+      live eval set, yielding measurable but not yet compounding gains.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Compounding improvement
+    meaning: >-
+      Accuracy rises and cost per task falls over time, so additional work becomes
+      feasible to automate and the served market expands.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Execute with fixed harness
+    meaning: >-
+      Complete the workflow using current prompts, skill files, and fixed logic
+      without capturing new learning.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Capture failures and successes
+    meaning: >-
+      Convert failures into regression tests and new evals, and turn successes into
+      reusable methods.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
-  horizon: 12
+    name: Eval-gate and adopt a change
+    meaning: >-
+      Test a proposed harness change against the live eval set and adopt it only if it
+      passes.
+  preference: >-
+    C favors a compounding self-improving application: o2 (compounding improvement)
+    is preferred to o1 (eval-gated improvement), which is preferred to o0 (repeated
+    failure and stagnation).
+  dynamics: >-
+    B makes fixed execution keep a fixed-logic application stuck and lets an
+    improving harness drift back without maintenance, makes capturing failures and
+    successes move fixed-logic applications strongly into eval-gated learning, and
+    makes eval-gated adoption move learning harnesses strongly into compounding
+    improvement; compounding systems tend to persist under every action.
+  prior: >-
+    D starts mostly in the fixed-logic application state because today most AI
+    applications rely on prompts, skill files, and fixed logic that cannot learn from
+    experience.
+  key_tradeoff: >-
+    Spending effort on evals, regression tests, reusable methods, and eval-gated
+    adoption versus simply executing the workflow with fixed prompts and logic.
+  horizon: 20
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: workflow_execution_outcome
+    semantic_type: outcome
+    description: >-
+      Observed success, failure, accuracy, latency, and cost of each workflow
+      execution as feedback to the harness.
+  - port: live_eval_set_signal
+    semantic_type: evidence
+    description: >-
+      Current regression tests and live eval set pass or fail results used to gate
+      candidate changes.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: harness_improvement_action
+    semantic_type: option
+    description: >-
+      Chosen action (fixed execution, capture evals and methods, or eval-gated
+      adoption) that workflow and eval models can treat as an observation.
+  - port: harness_maturity_state
+    semantic_type: state
+    description: >-
+      Inferred maturity stage of the self-improving harness passed to workflow
+      automation and market-expansion models.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Over time the application becomes more accurate, faster, and cheaper to run as
+    failures become regression tests and new evals, successes become reusable methods,
+    and eval-gated changes are adopted to expand feasible automation.
+  failure_signal: >-
+    Mistakes repeat, improvements still depend on manual updates, candidate changes
+    are adopted without passing a live eval set or never adopted, and reliability and
+    cost per task stagnate.
   observable_metrics:
-  - TODO
+  - repeated-mistake rate and regression test coverage
+  - accuracy on the live eval set
+  - cost and latency per completed task
+  - share of harness changes adopted after passing evals
+  - share of workflow tasks feasible to automate
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
+    the essay; it is not an empirical application-performance model or a forecast for
+    any specific enterprise workflow.
+  - >-
+    It collapses the two jobs (complete a workflow and improve how it gets done) and
+    the three feedback mechanisms into three actions and a single maturity ladder.
+  - >-
+    It assumes the live eval set faithfully represents production quality; eval
+    overfitting, gaming, and distribution shift are not modeled.
+  - >-
+    Accuracy, speed, and cost are combined into one preferred observation class rather
+    than tracked as separate outcomes; matrix entries and the 20-step horizon are
+    illustrative priors, not fitted telemetry.
