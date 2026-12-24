@@ -1,0 +1,462 @@
+{
+  "schema_version": "1.0",
+  "paper": "gnn-a16z-2027",
+  "paper_date": "2026-12-24",
+  "partial": false,
+  "n_models_included": 46,
+  "n_models_expected": 46,
+  "complete_inputs": true,
+  "models": [
+    {
+      "number": 1,
+      "code": "M01",
+      "model_name": "Cost-Down Learning Curve",
+      "section_path": "ideas/M01_cost-down-everything/section.yaml",
+      "card_path": "generated/models/M01.md",
+      "subsection_heading": "### 3.4 Model 1 (M01) — Cost-Down Learning Curve",
+      "evidence_available": true
+    },
+    {
+      "number": 2,
+      "code": "M02",
+      "model_name": "Atoms-in-the-Loop Hardware Studio",
+      "section_path": "ideas/M02_superhuman-hardware-engineering/section.yaml",
+      "card_path": "generated/models/M02.md",
+      "subsection_heading": "### 3.5 Model 2 (M02) — Atoms-in-the-Loop Hardware Studio",
+      "evidence_available": true
+    },
+    {
+      "number": 3,
+      "code": "M03",
+      "model_name": "Machine-Ergonomic Factory Retrofitter",
+      "section_path": "ideas/M03_machine-ergonomics/section.yaml",
+      "card_path": "generated/models/M03.md",
+      "subsection_heading": "### 3.6 Model 3 (M03) — Machine-Ergonomic Factory Retrofitter",
+      "evidence_available": true
+    },
+    {
+      "number": 4,
+      "code": "M04",
+      "model_name": "Physical Design Verification Loop",
+      "section_path": "ideas/M04_physical-design-loop/section.yaml",
+      "card_path": "generated/models/M04.md",
+      "subsection_heading": "### 3.7 Model 4 (M04) — Physical Design Verification Loop",
+      "evidence_available": true
+    },
+    {
+      "number": 5,
+      "code": "M05",
+      "model_name": "Bits-to-Atoms Crossing",
+      "section_path": "ideas/M05_bits-wedge-atoms-prize/section.yaml",
+      "card_path": "generated/models/M05.md",
+      "subsection_heading": "### 3.8 Model 5 (M05) — Bits-to-Atoms Crossing",
+      "evidence_available": true
+    },
+    {
+      "number": 6,
+      "code": "M06",
+      "model_name": "Self-Improving Harness",
+      "section_path": "ideas/M06_self-improving-harness/section.yaml",
+      "card_path": "generated/models/M06.md",
+      "subsection_heading": "### 3.9 Model 6 (M06) — Self-Improving Harness",
+      "evidence_available": true
+    },
+    {
+      "number": 7,
+      "code": "M07",
+      "model_name": "Goal-to-Experiment Business Loop",
+      "section_path": "ideas/M07_every-team-like-engineering/section.yaml",
+      "card_path": "generated/models/M07.md",
+      "subsection_heading": "### 3.10 Model 7 (M07) — Goal-to-Experiment Business Loop",
+      "evidence_available": true
+    },
+    {
+      "number": 8,
+      "code": "M08",
+      "model_name": "Sovereign Enterprise Reward Model",
+      "section_path": "ideas/M08_enterprise-owns-intelligence/section.yaml",
+      "card_path": "generated/models/M08.md",
+      "subsection_heading": "### 3.11 Model 8 (M08) — Sovereign Enterprise Reward Model",
+      "evidence_available": true
+    },
+    {
+      "number": 9,
+      "code": "M09",
+      "model_name": "Coordination-Aware Change Agent",
+      "section_path": "ideas/M09_human-coordination-capability/section.yaml",
+      "card_path": "generated/models/M09.md",
+      "subsection_heading": "### 3.12 Model 9 (M09) — Coordination-Aware Change Agent",
+      "evidence_available": true
+    },
+    {
+      "number": 10,
+      "code": "M10",
+      "model_name": "Verifiable Cross-Enterprise Delegation",
+      "section_path": "ideas/M10_multi-enterprise-agents/section.yaml",
+      "card_path": "generated/models/M10.md",
+      "subsection_heading": "### 3.13 Model 10 (M10) — Verifiable Cross-Enterprise Delegation",
+      "evidence_available": true
+    },
+    {
+      "number": 11,
+      "code": "M11",
+      "model_name": "Engineered Serendipity Broker",
+      "section_path": "ideas/M11_agentic-watercooler/section.yaml",
+      "card_path": "generated/models/M11.md",
+      "subsection_heading": "### 3.14 Model 11 (M11) — Engineered Serendipity Broker",
+      "evidence_available": true
+    },
+    {
+      "number": 12,
+      "code": "M12",
+      "model_name": "Mutual-Consent Introduction Agent",
+      "section_path": "ideas/M12_agents-close-intro-gap/section.yaml",
+      "card_path": "generated/models/M12.md",
+      "subsection_heading": "### 3.15 Model 12 (M12) — Mutual-Consent Introduction Agent",
+      "evidence_available": true
+    },
+    {
+      "number": 13,
+      "code": "M13",
+      "model_name": "Frontier-Task Swarm Allocator",
+      "section_path": "ideas/M13_swarm-at-frontier/section.yaml",
+      "card_path": "generated/models/M13.md",
+      "subsection_heading": "### 3.16 Model 13 (M13) — Frontier-Task Swarm Allocator",
+      "evidence_available": true
+    },
+    {
+      "number": 14,
+      "code": "M14",
+      "model_name": "Scientist-Trace R&D Learner",
+      "section_path": "ideas/M14_model-the-scientist/section.yaml",
+      "card_path": "generated/models/M14.md",
+      "subsection_heading": "### 3.17 Model 14 (M14) — Scientist-Trace R&D Learner",
+      "evidence_available": true
+    },
+    {
+      "number": 15,
+      "code": "M15",
+      "model_name": "Bio-Computing Validation Gate",
+      "section_path": "ideas/M15_bio-computing-commercial/section.yaml",
+      "card_path": "generated/models/M15.md",
+      "subsection_heading": "### 3.18 Model 15 (M15) — Bio-Computing Validation Gate",
+      "evidence_available": true
+    },
+    {
+      "number": 16,
+      "code": "M16",
+      "model_name": "Phase-Infinity Evidence Loop",
+      "section_path": "ideas/M16_phase-infinity-convergence/section.yaml",
+      "card_path": "generated/models/M16.md",
+      "subsection_heading": "### 3.19 Model 16 (M16) — Phase-Infinity Evidence Loop",
+      "evidence_available": true
+    },
+    {
+      "number": 17,
+      "code": "M17",
+      "model_name": "Hospital Physical-AI Task Router",
+      "section_path": "ideas/M17_physical-ai-healthcare/section.yaml",
+      "card_path": "generated/models/M17.md",
+      "subsection_heading": "### 3.20 Model 17 (M17) — Hospital Physical-AI Task Router",
+      "evidence_available": true
+    },
+    {
+      "number": 18,
+      "code": "M18",
+      "model_name": "Brain-Interface Translation Cycle",
+      "section_path": "ideas/M18_brain-breakout-year/section.yaml",
+      "card_path": "generated/models/M18.md",
+      "subsection_heading": "### 3.21 Model 18 (M18) — Brain-Interface Translation Cycle",
+      "evidence_available": true
+    },
+    {
+      "number": 19,
+      "code": "M19",
+      "model_name": "Inverse-Question World Model",
+      "section_path": "ideas/M19_world-model-intuition/section.yaml",
+      "card_path": "generated/models/M19.md",
+      "subsection_heading": "### 3.22 Model 19 (M19) — Inverse-Question World Model",
+      "evidence_available": true
+    },
+    {
+      "number": 20,
+      "code": "M20",
+      "model_name": "Model-Formulation Search Loop",
+      "section_path": "ideas/M20_ai-mathematical-modeling/section.yaml",
+      "card_path": "generated/models/M20.md",
+      "subsection_heading": "### 3.23 Model 20 (M20) — Model-Formulation Search Loop",
+      "evidence_available": true
+    },
+    {
+      "number": 21,
+      "code": "M21",
+      "model_name": "Anomaly-Replication Paradigm Probe",
+      "section_path": "ideas/M21_scientific-paradigm-cracks/section.yaml",
+      "card_path": "generated/models/M21.md",
+      "subsection_heading": "### 3.24 Model 21 (M21) — Anomaly-Replication Paradigm Probe",
+      "evidence_available": true
+    },
+    {
+      "number": 22,
+      "code": "M22",
+      "model_name": "Continuous-Efficacy Defense Stack",
+      "section_path": "ideas/M22_cyber-stack-rebuilt-efficacy/section.yaml",
+      "card_path": "generated/models/M22.md",
+      "subsection_heading": "### 3.25 Model 22 (M22) — Continuous-Efficacy Defense Stack",
+      "evidence_available": true
+    },
+    {
+      "number": 23,
+      "code": "M23",
+      "model_name": "Containment-and-Monitor Gate",
+      "section_path": "ideas/M23_ai-safety-becomes-security/section.yaml",
+      "card_path": "generated/models/M23.md",
+      "subsection_heading": "### 3.26 Model 23 (M23) — Containment-and-Monitor Gate",
+      "evidence_available": true
+    },
+    {
+      "number": 24,
+      "code": "M24",
+      "model_name": "Trust-Moat Investment Game",
+      "section_path": "ideas/M24_security-new-moat/section.yaml",
+      "card_path": "generated/models/M24.md",
+      "subsection_heading": "### 3.27 Model 24 (M24) — Trust-Moat Investment Game",
+      "evidence_available": true
+    },
+    {
+      "number": 25,
+      "code": "M25",
+      "model_name": "Specification-First Software Rebuild",
+      "section_path": "ideas/M25_models-rebuild-software/section.yaml",
+      "card_path": "generated/models/M25.md",
+      "subsection_heading": "### 3.28 Model 25 (M25) — Specification-First Software Rebuild",
+      "evidence_available": true
+    },
+    {
+      "number": 26,
+      "code": "M26",
+      "model_name": "Crypto-Agility Upgrade Planner",
+      "section_path": "ideas/M26_cryptography-built-for-change/section.yaml",
+      "card_path": "generated/models/M26.md",
+      "subsection_heading": "### 3.29 Model 26 (M26) — Crypto-Agility Upgrade Planner",
+      "evidence_available": true
+    },
+    {
+      "number": 27,
+      "code": "M27",
+      "model_name": "Spec-Led Verification Workflow",
+      "section_path": "ideas/M27_ai-native-programming-verification/section.yaml",
+      "card_path": "generated/models/M27.md",
+      "subsection_heading": "### 3.30 Model 27 (M27) — Spec-Led Verification Workflow",
+      "evidence_available": true
+    },
+    {
+      "number": 28,
+      "code": "M28",
+      "model_name": "Deception-Defense Cost Raiser",
+      "section_path": "ideas/M28_make-agentic-hacking-costly/section.yaml",
+      "card_path": "generated/models/M28.md",
+      "subsection_heading": "### 3.31 Model 28 (M28) — Deception-Defense Cost Raiser",
+      "evidence_available": true
+    },
+    {
+      "number": 29,
+      "code": "M29",
+      "model_name": "AI-Native Student Venture Launch",
+      "section_path": "ideas/M29_billion-dollar-lemonade-stand/section.yaml",
+      "card_path": "generated/models/M29.md",
+      "subsection_heading": "### 3.32 Model 29 (M29) — AI-Native Student Venture Launch",
+      "evidence_available": true
+    },
+    {
+      "number": 30,
+      "code": "M30",
+      "model_name": "Spiky-Specialist Team Assembly",
+      "section_path": "ideas/M30_specialists-win-ai-native/section.yaml",
+      "card_path": "generated/models/M30.md",
+      "subsection_heading": "### 3.33 Model 30 (M30) — Spiky-Specialist Team Assembly",
+      "evidence_available": true
+    },
+    {
+      "number": 31,
+      "code": "M31",
+      "model_name": "Design-Partner Discovery Loop",
+      "section_path": "ideas/M31_build-with-them/section.yaml",
+      "card_path": "generated/models/M31.md",
+      "subsection_heading": "### 3.34 Model 31 (M31) — Design-Partner Discovery Loop",
+      "evidence_available": true
+    },
+    {
+      "number": 32,
+      "code": "M32",
+      "model_name": "Accountable-Cofounder Escalation",
+      "section_path": "ideas/M32_agents-no-skin-in-game/section.yaml",
+      "card_path": "generated/models/M32.md",
+      "subsection_heading": "### 3.35 Model 32 (M32) — Accountable-Cofounder Escalation",
+      "evidence_available": true
+    },
+    {
+      "number": 33,
+      "code": "M33",
+      "model_name": "Permissioned Seed-Round Matching",
+      "section_path": "ideas/M33_fundraise-function-call/section.yaml",
+      "card_path": "generated/models/M33.md",
+      "subsection_heading": "### 3.36 Model 33 (M33) — Permissioned Seed-Round Matching",
+      "evidence_available": true
+    },
+    {
+      "number": 34,
+      "code": "M34",
+      "model_name": "Traction-First Seed Screen",
+      "section_path": "ideas/M34_revenue-new-pre-seed/section.yaml",
+      "card_path": "generated/models/M34.md",
+      "subsection_heading": "### 3.37 Model 34 (M34) — Traction-First Seed Screen",
+      "evidence_available": true
+    },
+    {
+      "number": 35,
+      "code": "M35",
+      "model_name": "Hiring-Manager Honeypot",
+      "section_path": "ideas/M35_dming-the-hiring-manager/section.yaml",
+      "card_path": "generated/models/M35.md",
+      "subsection_heading": "### 3.38 Model 35 (M35) — Hiring-Manager Honeypot",
+      "evidence_available": true
+    },
+    {
+      "number": 36,
+      "code": "M36",
+      "model_name": "Revision-History Talent Signal",
+      "section_path": "ideas/M36_hiring-signal-edit-history/section.yaml",
+      "card_path": "generated/models/M36.md",
+      "subsection_heading": "### 3.39 Model 36 (M36) — Revision-History Talent Signal",
+      "evidence_available": true
+    },
+    {
+      "number": 37,
+      "code": "M37",
+      "model_name": "Experience-Seeking Consumer Choice",
+      "section_path": "ideas/M37_experiencemaxxing/section.yaml",
+      "card_path": "generated/models/M37.md",
+      "subsection_heading": "### 3.40 Model 37 (M37) — Experience-Seeking Consumer Choice",
+      "evidence_available": true
+    },
+    {
+      "number": 38,
+      "code": "M38",
+      "model_name": "Imagine-to-Make Custom Product",
+      "section_path": "ideas/M38_imagination-to-products/section.yaml",
+      "card_path": "generated/models/M38.md",
+      "subsection_heading": "### 3.41 Model 38 (M38) — Imagine-to-Make Custom Product",
+      "evidence_available": true
+    },
+    {
+      "number": 39,
+      "code": "M39",
+      "model_name": "Pre-Intent Proactive Commerce",
+      "section_path": "ideas/M39_proactive-commerce/section.yaml",
+      "card_path": "generated/models/M39.md",
+      "subsection_heading": "### 3.42 Model 39 (M39) — Pre-Intent Proactive Commerce",
+      "evidence_available": true
+    },
+    {
+      "number": 40,
+      "code": "M40",
+      "model_name": "Agentic Marketplace Mechanism",
+      "section_path": "ideas/M40_agentic-mechanism-design/section.yaml",
+      "card_path": "generated/models/M40.md",
+      "subsection_heading": "### 3.43 Model 40 (M40) — Agentic Marketplace Mechanism",
+      "evidence_available": true
+    },
+    {
+      "number": 41,
+      "code": "M41",
+      "model_name": "Tiny-Network Trust Filter",
+      "section_path": "ideas/M41_tiny-social-network/section.yaml",
+      "card_path": "generated/models/M41.md",
+      "subsection_heading": "### 3.44 Model 41 (M41) — Tiny-Network Trust Filter",
+      "evidence_available": true
+    },
+    {
+      "number": 42,
+      "code": "M42",
+      "model_name": "Conversational Offline Marketplace",
+      "section_path": "ideas/M42_offline-world-online/section.yaml",
+      "card_path": "generated/models/M42.md",
+      "subsection_heading": "### 3.45 Model 42 (M42) — Conversational Offline Marketplace",
+      "evidence_available": true
+    },
+    {
+      "number": 43,
+      "code": "M43",
+      "model_name": "Lab-to-Media Distribution Funnel",
+      "section_path": "ideas/M43_research-media-as-access/section.yaml",
+      "card_path": "generated/models/M43.md",
+      "subsection_heading": "### 3.46 Model 43 (M43) — Lab-to-Media Distribution Funnel",
+      "evidence_available": true
+    },
+    {
+      "number": 44,
+      "code": "M44",
+      "model_name": "Media-Cycle Position Tracker",
+      "section_path": "ideas/M44_new-media-gets-old/section.yaml",
+      "card_path": "generated/models/M44.md",
+      "subsection_heading": "### 3.47 Model 44 (M44) — Media-Cycle Position Tracker",
+      "evidence_available": true
+    },
+    {
+      "number": 45,
+      "code": "M45",
+      "model_name": "Taste-Details Craft Loop",
+      "section_path": "ideas/M45_vibe-coding-to-vibe-crafting/section.yaml",
+      "card_path": "generated/models/M45.md",
+      "subsection_heading": "### 3.48 Model 45 (M45) — Taste-Details Craft Loop",
+      "evidence_available": true
+    },
+    {
+      "number": 46,
+      "code": "M46",
+      "model_name": "Voice-to-Writing Thought Loop",
+      "section_path": "ideas/M46_fourth-age-of-orality/section.yaml",
+      "card_path": "generated/models/M46.md",
+      "subsection_heading": "### 3.49 Model 46 (M46) — Voice-to-Writing Thought Loop",
+      "evidence_available": true
+    }
+  ],
+  "inputs": {
+    "corpus": "corpus/ideas.yaml",
+    "evidence_summary": "evidence/summary.json",
+    "interop_results": "evidence/interop_results.json",
+    "validation_report": "evidence/validation.json",
+    "narrative_sources": [
+      "manuscript/00_abstract.md",
+      "manuscript/01_introduction.md",
+      "manuscript/02_methods.md",
+      "manuscript/04_discussion.md",
+      "manuscript/05_conclusion.md",
+      "manuscript/06_data_and_code.md"
+    ]
+  },
+  "software_versions": {
+    "generated_at": "2026-12-24T22:57:43Z",
+    "gnn_version": "2026.12.16",
+    "gnn_commit": "e218900b5a9950947a1a50b26655b19c6347f6e9",
+    "pymdp_version": "1.0.5"
+  },
+  "input_sha256": {
+    "corpus/ideas.yaml": "34e0faae2972186adc3101b378f33402bc2080e8f1d8dd99ac7490cbf3965653",
+    "corpus/manifest.json": "868f42a55099ef9d49703d80f7248959c766d3e94c336c76de7358b5a8f663dc",
+    "evidence/summary.json": "f438afb4f1a0f89240179c2a6a3545abf93bf0ec75adb44da69a289a039e948b",
+    "evidence/interop_results.json": "24926eef530a59bf079e40a0fb0074186bd0a15c9574f13055b63d51696ae7dc",
+    "evidence/validation.json": "cc03f1784a822eb347837dd2d2eb29bc0e65d7688d26e9d8f76644f2da8020f4",
+    "manuscript/00_abstract.md": "cabd128a3efd17beb1182afd8f1f072e0ebbd16e906f9dc97461bc65ab856e37",
+    "manuscript/01_introduction.md": "927e15082910e51a81dd05dc13331bb87bad32686ead5e928744e78b0824ddac",
+    "manuscript/02_methods.md": "5045be52de6105fd52b2a76cd785b7187c115cc5786f5715ba0d873a0246ef7f",
+    "manuscript/04_discussion.md": "c65bbb3f79e8fb62910f7fac4fe880d19c075f886504b1dde6b07f28ad08dc57",
+    "manuscript/05_conclusion.md": "218bb5be910f49792a6f7badc59fbeba8fa0f76f6d0975b5c33ba0a3d2a95269",
+    "manuscript/06_data_and_code.md": "0d4025827a6bd8ad297b4d44bb4e50e88fc733c4824a4194e92b01bd61760359",
+    "manuscript/references.bib": "f97ddcb7dfed521e6059308a413655c57e320328b8a75b776f25b03ca713f6c7",
+    "manuscript/latex_preamble.tex": "4f772a792e920de2272c9ff4d77ac52349ad9410dad7d9535e94b9b320dcf601",
+    "manuscript/paper.css": "3174b7a4ba4e4159626484bcf83b03f699b88be0b1d4d7fbb571266a47f241ea"
+  },
+  "pdf_engine": "tectonic"
+}
