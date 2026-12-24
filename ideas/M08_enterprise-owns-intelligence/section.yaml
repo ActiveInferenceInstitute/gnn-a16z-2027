@@ -15,66 +15,120 @@ source:
   anchor: https://www.a16z.news/i/229501557/angela-strange-and-james-da-costa-apps-in-2027-enterprises-will-take-back-ownership-of-their-intelligence
   published: '2026-12-16'
   heading: 'Angela Strange & James da Costa, Apps: In 2027, enterprises will take back ownership of their intelligence'
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: "It has something no lab can replicate — material for a reward model on their data."
+idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  Enterprises will take back ownership of their intelligence by turning proprietary
+  data and employee judgment into reward models and specialized open-weight models,
+  often with vertical AI partners, to protect their data moat, lower inference cost,
+  and improve performance on real tasks.
+request_or_prediction: >-
+  Angela Strange and James da Costa predict that in 2027 enterprises will use
+  proprietary data and expert-defined success rubrics to build their own specialized
+  models, and that vertical AI companies will fill the gap for enterprises that lack
+  the in-house expertise to build company labs alone.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - "Enterprises hold proprietary data such as decades of claims, decisions, and case judgment that AI labs cannot replicate."
+  - "With open-weight models, past decisions become training tasks and employees act as experts who define success rubrics."
+  - "The resulting enterprise reward model and specialized model are tested on the company's own book of business and optimized for its workflows."
+  - "Specialization protects the data moat, lowers inference cost per completed task, and improves accuracy, reliability, and speed on real tasks."
+  - "Where internal expertise is missing, vertical AI partners help make data AI-ready, train proprietary models, and put those models to work."
+bottleneck: >-
+  Enterprises often lack access to key data and well-defined success rubrics for the
+  work, and most lack the in-house expertise or talent to build company labs, so many
+  need partners to get data AI-ready, train proprietary models, and deploy them.
 gnn_model:
   name: Sovereign Enterprise Reward Model
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: "An enterprise AI lead, working with a vertical AI partner, deciding how to build and deploy intelligence on the company's proprietary data."
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Generic and moat-exposed
+    meaning: "Proprietary data is not AI-ready or is shared with an AI lab, success rubrics are undefined, and generic agents perform poorly where the work matters."
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Proprietary reward model in calibration
+    meaning: "Past decisions are being turned into training tasks, employees are defining success rubrics, and the specialized model is being tested on the company's own book of business."
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Sovereign specialized intelligence
+    meaning: "A proprietary model is deployed on company workflows with the data moat protected, lower inference cost, and measured gains on real tasks."
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Data and rubric gap
+    meaning: "Agents lack access to key data or a well-defined success rubric, and generic models miss the company's quality bar."
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Specialization gains emerging
+    meaning: "Internal evaluation on the company's own tasks shows the proprietary model improving against expert-defined rubrics."
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Defensible performance
+    meaning: "The specialized model delivers better accuracy, reliability, speed, and cost per completed task on the company's book of business while keeping the data advantage."
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Share data or rent generic AI
+    meaning: "Send proprietary data to an AI lab or rely on a generic model, gaining capability quickly but eroding the data moat and rubric control."
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Build proprietary reward model
+    meaning: "Turn past decisions into training tasks, have employees define success rubrics, and train or tune a specialized model with a vertical partner."
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Deploy and refine in production
+    meaning: "Put the specialized model to work on company workflows and measure performance and cost on real tasks while keeping feedback in-house."
+  preference: >-
+    C favors defensible specialized performance: o2 (defensible performance) is
+    preferred to o1 (specialization gains emerging), which is preferred to o0 (data
+    and rubric gap).
+  dynamics: >-
+    B makes sharing data or renting generic AI likely to keep or return the enterprise
+    to the generic moat-exposed state, makes building a proprietary reward model the
+    main path into calibration, and makes production deployment the strongest path
+    from calibration to sovereign specialized intelligence; premature deployment from
+    the generic state yields only modest gains.
+  prior: >-
+    D starts heavily on the generic and moat-exposed state, reflecting the premise
+    that enterprises have abundant intelligence available yet still struggle because
+    agents lack key data and well-defined success rubrics.
+  key_tradeoff: >-
+    Renting generic intelligence quickly by sharing data with an AI lab versus
+    investing in proprietary data preparation, employee-defined rubrics, and a
+    specialized model that keeps the moat and lowers cost.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: proprietary_data_readiness
+    semantic_type: state
+    description: "Assessment of how AI-ready the enterprise's proprietary data and employee-defined success rubrics are."
+  - port: task_performance_signal
+    semantic_type: outcome
+    description: "Measured accuracy, reliability, speed, and cost per completed task on the company's own book of business."
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: intelligence_ownership_decision
+    semantic_type: option
+    description: "Three-level signal (share data or rent, build proprietary reward model, deploy in production) for downstream enterprise AI planning models."
+  - port: enterprise_reward_signal
+    semantic_type: information
+    description: "Enterprise-specific reward or rubric signal that downstream agent models can consume to align behavior with company quality standards."
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Enterprises that build reward models on proprietary data show better accuracy,
+    reliability, speed, and lower inference cost per completed task on their own
+    workflows while keeping data and rubrics in-house.
+  failure_signal: >-
+    Enterprises share data with labs without gaining durable performance or a moat, or
+    remain stuck because data is never made AI-ready and success rubrics are never
+    defined.
   observable_metrics:
-  - TODO
+  - "share of proprietary data made AI-ready"
+  - "performance on company tasks against expert-defined rubrics"
+  - "inference cost per completed task"
+  - "retention of proprietary data and feedback in-house"
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision
+    structure of the essay; it is not an empirical forecast or a test of the thesis.
+  - >-
+    The essay names insurance, legal, compliance, and payments as illustrative
+    verticals; the model abstracts away industry differences and the make-versus-
+    partner choice.
+  - >-
+    Matrix entries are hand-set illustrative priors designed around the essay's claims
+    about data moats, rubrics, and specialization, not fitted to any enterprise
+    dataset or benchmark.
