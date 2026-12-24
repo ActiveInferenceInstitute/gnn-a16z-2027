@@ -14,66 +14,153 @@ source:
   anchor: https://www.a16z.news/i/229501557/christian-keil-american-dynamism-superhuman-hardware-engineering
   published: '2026-12-16'
   heading: 'Christian Keil, American Dynamism: Superhuman hardware engineering'
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: >-
+    Whoever builds the tightest design, build, test, iterate loop, with atoms in the
+    loops, wins — and brings about material abundance, just as the current frontier
+    models brought about digital abundance in 2026.
+idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  Frontier models are getting good at hardware design, but the binding challenge is
+  the lossy interface between bits and atoms; whoever closes the tightest
+  design-build-test-iterate loop with atoms in the loop captures material abundance.
+request_or_prediction: >-
+  Keil predicts frontier AI will reach into the physical world and argues that
+  builders need better simulation tools, greater manufacturing and supply-chain
+  capacity, and data pipelines that capture technician process knowledge to close
+  the hardware iteration loop.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - Frontier models make hardware design cheaper and faster, but design is only the easy first step.
+  - Writing changes from bits to atoms is hard because parts must be procured, custom components manufactured, assemblies brought together, vendors navigated, and all of it done at scale.
+  - Reading measurements back into a computer is also hard because the physical world is non-uniform and changing, data is sparse and expensive, processes take time, and customer preferences are qualitative.
+  - Better simulation, manufacturing and supply-chain capacity, and data pipelines that capture master-technician process knowledge tighten the loop between digital design and physical evidence.
+  - The team that closes the tightest design-build-test-iterate loop with atoms in the loop turns physical iteration into compounding learning and unlocks material abundance.
+bottleneck: >-
+  The lossy, slow, and expensive interface between bits and atoms: sparse and costly
+  measurement data, non-uniform physical processes, vendor and manufacturing
+  friction, and tacit process knowledge held only by master technicians.
 gnn_model:
   name: Atoms-in-the-Loop Hardware Studio
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    Hardware studio engineering lead choosing where to invest the next iteration to
+    tighten the design-build-test-iterate loop with atoms in the loop.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Design decoupled from atoms
+    meaning: >-
+      Digital design is strong but builds, measurements, and physical feedback are
+      slow, sparse, or absent, so the loop barely closes.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Partially instrumented loop
+    meaning: >-
+      Builds, tests, and vendor feedback begin returning to design, with some test
+      data and process knowledge captured but not yet fast or scalable.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Tight atoms-in-the-loop cycle
+    meaning: >-
+      Simulation, manufacturing capacity, and process-knowledge pipelines make
+      design-build-test-iterate fast, rich, and repeatable at scale.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Lossy physical feedback
+    meaning: >-
+      Sparse, slow, or non-uniform measurements and vendor friction; design changes
+      do not reliably translate into working atoms.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Partial loop closure
+    meaning: >-
+      Some test measurements, build outcomes, or supply-chain signals feed back into
+      design iteration, but coverage remains incomplete.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Tight physical feedback
+    meaning: >-
+      Fast, rich build-measure-test feedback and reusable process knowledge flow
+      reliably back into design and scale.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Improve simulation and world models
+    meaning: >-
+      Invest in better digital simulation of physical behavior so problems are caught
+      before committing to an expensive physical build.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Build physical test pipeline
+    meaning: >-
+      Procure parts, build assemblies, and instrument tests to read real-world
+      measurements back into the computer faster.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
-  horizon: 12
+    name: Codify process knowledge and supply capacity
+    meaning: >-
+      Capture master-technician process knowledge in data pipelines and expand
+      manufacturing and supply-chain capacity around the studio.
+  preference: >-
+    C favors tight atoms-in-the-loop feedback: o2 (tight physical feedback) is
+    preferred to o1 (partial loop closure), which is preferred to o0 (lossy physical
+    feedback).
+  dynamics: >-
+    B makes simulation improvements mostly advance design-only work toward partial
+    closure, makes physical test pipelines move the studio strongly from decoupled
+    to partially instrumented, and makes process-knowledge codification and supply
+    capacity shift partially instrumented loops into a tight scalable cycle; each
+    state is somewhat sticky and the tight loop tends to persist under every action.
+  prior: >-
+    D starts mostly in the design-decoupled state because frontier design tools are
+    already strong while physical feedback remains the lossy bottleneck.
+  key_tradeoff: >-
+    Investing in faster digital simulation versus paying the slow, expensive cost of
+    physical builds and measurements versus codifying technician knowledge and supply
+    capacity that convert a partial loop into a durable scalable one.
+  horizon: 14
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: design_candidate_signal
+    semantic_type: information
+    description: >-
+      AI-generated hardware design, simulation result, or proposed design change
+      observed as the current digital design state.
+  - port: physical_test_feedback
+    semantic_type: evidence
+    description: >-
+      Build outcomes, measurement data, vendor constraints, and supply-chain throughput
+      observed from the physical side of the loop.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: loop_closure_investment
+    semantic_type: option
+    description: >-
+      Three-level investment choice (simulation, physical test pipeline, or process
+      codification) that downstream factory and supply models can treat as an observation.
+  - port: loop_closure_stage
+    semantic_type: state
+    description: >-
+      Inferred stage of the design-build-test-iterate loop passed to manufacturing,
+      supply-chain, and robotics models.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    Design-build-test-iterate cycle time and cost fall while physical builds succeed
+    more often, because rich test data, simulation, and captured process knowledge
+    feed back into design at scale.
+  failure_signal: >-
+    Design tools improve but physical iteration remains slow and lossy, measurement
+    data stays sparse, process knowledge remains tacit with master technicians, and
+    loop closure stalls.
   observable_metrics:
-  - TODO
+  - iteration cycle time from design change to verified physical test
+  - cost per physical build and test iteration
+  - share of test measurements captured in reusable data pipelines
+  - first-pass physical build success rate
+  - share of master-technician process knowledge documented
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
+    the essay; it is not an empirical model of hardware engineering productivity or a
+    forecast for any specific hardware category.
+  - >-
+    The model treats simulation, physical test pipelines, and process codification as
+    three separable actions even though they overlap and reinforce one another in practice.
+  - >-
+    It collapses heterogeneous bits-to-atoms frictions (vendor navigation, part
+    procurement, non-uniform materials, qualitative customer preferences, and long
+    physical lead times) into three noisy observation classes.
+  - >-
+    Matrix entries and the 14-step horizon are illustrative priors chosen to encode the
+    essay's qualitative claims, not estimates fitted to manufacturing or test data.
