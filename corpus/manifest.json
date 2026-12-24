@@ -92,7 +92,7 @@
   "extraction_date": "2026-12-24",
   "notes": [
     "Idea order is publication order: Part 1 ideas 1-21, Part 2 ideas 22-46.",
-    "Part 2 contributor team labels are read from contributor bios in the article.",
+    "Part 2 contributor team labels are read from contributor bios; M24's bio names information security but no team, so a descriptive practice label is used.",
     "The frozen planned_model_name values are the GNN ModelName for each idea."
   ]
 }
