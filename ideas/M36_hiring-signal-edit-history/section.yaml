@@ -14,66 +14,152 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--18
   published: '2026-12-16'
   heading: The hiring signal is in the edit history
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: "For instance, recruiters and hiring managers can give candidates a plausible AI-generated answer with a consequential flaw. Watch what they investigate, what they keep, and what they change."
+idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  As AI makes it cheap to produce a polished strategy memo or working prototype, a
+  candidate's finished work no longer distinguishes strong from weak applicants on paper.
+  The decisions along the way—what a candidate investigates, keeps, changes, and the
+  tradeoffs they accept—become the more revealing hiring signal, so interviews and
+  evaluation shift toward revision and process.
+request_or_prediction: >-
+  Keinath expects frontier technology companies in 2027 to make a candidate's process and
+  revision history more central in hiring, and points to revision-based interviews—such as
+  giving candidates a plausible AI-generated answer with a consequential flaw and asking
+  them to explain the tradeoff they accepted—as a way to observe how they think.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - AI lets both strong and weak candidates submit a polished strategy memo or working prototype, so finished outputs look the same on paper and stop revealing ability.
+  - As with open source and crypto, which added more objective, machine-verifiable signals, AI requires expanding what and how companies identify and test talent.
+  - Interviews built around revision, such as giving a plausible AI-generated answer with a consequential flaw and watching what a candidate investigates, keeps, and changes, expose the decisions behind the output.
+  - Asking candidates to explain the tradeoff they accepted and the evidence that would make them reconsider surfaces where they intervene and what questions they interrogate.
+  - Frontier companies make process and revision history more central because as producing an answer gets cheaper, knowing where to intervene becomes more valuable.
+bottleneck: >-
+  Designing evaluation that genuinely reveals the process behind a polished artifact—when
+  producing answers is cheap and finished work no longer separates strong from weak
+  candidates—and making revision evidence central and comparable in hiring decisions.
 gnn_model:
   name: Revision-History Talent Signal
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: >-
+    A recruiter or hiring manager choosing how to evaluate a candidate: score the finished
+    artifact, run a revision-based interview, or make the candidate's revision history
+    central to the hiring decision.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Polished output, opaque process
+    meaning: >-
+      The candidate has produced a finished memo or prototype whose process is unobserved,
+      so a strong and a weak candidate look identical on paper.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Revision behavior observed
+    meaning: >-
+      The candidate's decisions under revision—what they investigate, keep, change, and the
+      tradeoff they accept—are being surfaced and explained.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Verified intervention judgment
+    meaning: >-
+      Revision evidence shows the candidate knows where to intervene and what questions to
+      interrogate, making process and edit history a central hiring signal.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Finished product only
+    meaning: >-
+      A polished strategy memo or working prototype with no window into the decisions
+      behind it.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Revision moves and rationale
+    meaning: >-
+      The candidate investigates, keeps, changes, or defends parts of a flawed AI-generated
+      answer and explains the tradeoff accepted and the evidence that would change their
+      mind.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Intervention judgment confirmed
+    meaning: >-
+      The candidate's revision history reliably reveals where to intervene and what to
+      interrogate, distinguishing strong from weak process.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Judge the finished artifact
+    meaning: >-
+      Evaluate the candidate on the polished memo or prototype alone, as it appears on
+      paper.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Run a revision interview
+    meaning: >-
+      Give the candidate a plausible AI-generated answer with a consequential flaw, watch
+      what they investigate, keep, and change, and ask them to explain the tradeoff they
+      accepted and the evidence that would make them reconsider.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
-  horizon: 12
+    name: Center revision history in hiring
+    meaning: >-
+      Examine the candidate's edit and revision history directly and weight process
+      evidence in advancing or hiring decisions.
+  preference: >-
+    C favors verified intervention judgment: o2 (intervention judgment confirmed) is most
+    preferred, o1 (revision moves and rationale) next, and o0 (finished product only) least,
+    consistent with C=(-2.2, 0.35, 2.45).
+  dynamics: >-
+    B encodes the evaluation path: judging only the finished artifact (u0) keeps or regresses
+    the candidate in the opaque-process state, the revision interview (u1) shifts probability
+    mass into observed revision behavior, and centering revision history (u2) converts
+    observed revisions into verified intervention judgment and makes it persist.
+  prior: >-
+    D starts with most mass on the opaque-process state, reflecting the essay's starting
+    point that candidates present finished products that look the same on paper.
+  key_tradeoff: >-
+    Finished artifacts are fast to compare but conceal whether a candidate can reason
+    through consequential flaws, whereas revision interviews and edit-history review cost
+    more effort and process design but distinguish strong from weak candidates as answer
+    production gets cheaper.
+  horizon: 9
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: candidate_artifact_signal
+    semantic_type: capability
+    description: >-
+      Candidate's finished work, such as a polished strategy memo or working prototype, and
+      its revision or edit history.
+  - port: revision_exercise_response
+    semantic_type: evidence
+    description: >-
+      Observable candidate moves in a revision exercise: what they investigate, keep, and
+      change, plus the tradeoff and disconfirming evidence they explain.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: revision_screen_action
+    semantic_type: option
+    description: >-
+      The chosen evaluation approach (finished artifact, revision interview, or
+      revision-history-centered decision) for downstream hiring models.
+  - port: process_evidence_signal
+    semantic_type: evidence
+    description: >-
+      Belief-updated readout of the candidate's intervention judgment and process quality
+      as a hiring signal.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    If tested, revision-based evaluation would distinguish strong from weak candidates who
+    submit similar finished AI-assisted work, and revision-history signals would predict
+    on-the-job performance better than artifact-only review.
+  failure_signal: >-
+    Finished artifacts would remain as predictive of performance as revision evidence, or
+    revision interviews would add noise and cost without separating candidate ability.
   observable_metrics:
-  - TODO
+  - predictive validity of finished-artifact scores versus revision-history scores for later performance
+  - rate at which reviewers distinguish strong from weak candidates with identical finished outputs
+  - share of frontier-company hiring processes that include revision exercises or edit-history review
+  - candidate ability to identify consequential flaws and explain accepted tradeoffs
+  - cost and time per hire of revision-based evaluation versus artifact review
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the
+    essay; it is not an empirical forecast or a validated selection instrument.
+  - >-
+    The model compresses several ways of getting at the process behind products into three
+    actions and three latent states and treats process quality as a single latent dimension.
+  - >-
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims,
+    not estimates fitted to hiring or performance-prediction data.
+  - >-
+    The model does not address the validity, fairness, or legal constraints of using
+    revision history and process data in employment decisions.
