@@ -14,66 +14,122 @@ source:
   anchor: https://www.a16z.news/i/229501557/scott-duke-kominers-frontier-ai-will-start-to-see-straight-to-the-answer
   published: '2026-12-16'
   heading: 'Scott Duke Kominers, Frontier: AI will start to see straight to the answer'
-  excerpt: 'TODO: copy one verbatim sentence from the source that best states the idea or request'
-idea_kind: 'TODO: one of prediction | prescription | thesis | prediction_and_prescription'
+  excerpt: 'That means we can begin to treat them as world models: systems that can tell us how things will turn out without our having to try them — the opposite of simulation.'
+idea_kind: prediction
 call_to_builders: false
-thesis: 'TODO: 1-2 plain sentences stating the idea accurately'
-request_or_prediction: 'TODO: what the contributor predicts will happen or asks builders to build'
+thesis: >-
+  AI models now absorb enough structure about the world to act as world models that
+  answer inverse questions — "What would make this happen?" — and see straight to
+  solutions without running a simulation, provided their answers can be checked
+  against the physical world.
+request_or_prediction: >-
+  Kominers predicts that in 2027 AI world models will move from economics-style
+  high-throughput simulation into the natural sciences, first guiding which
+  experiments to run and then answering directly where to dig, what a compound will
+  do in the body, or eventually what dark matter is.
 mechanism:
-- 'TODO: 3-5 causal steps linking the idea to its claimed outcome'
-bottleneck: 'TODO: the binding constraint or hard part the idea identifies'
+  - AI models embed enough of the world's structure in their weights to form an intuitive world model.
+  - The world model can answer inverse questions ("What would make this happen?") instead of only forward "What happens if...?" simulations.
+  - Cheap candidate answers can be searched over and checked quickly where verification is fast, as self-driving labs already do.
+  - Verified answers build trust and let the model answer more directly in domains where the physical world can confirm or refute it.
+bottleneck: >-
+  A world model is only as trustworthy as what it has absorbed, so progress depends
+  on machines reading and verifying more of the physical world and on fast checks
+  that catch wrong answers before they are trusted.
 gnn_model:
   name: Inverse-Question World Model
   model_class: categorical_pomdp_3x3x3
-  decision_maker: 'TODO: who or what chooses among the three actions'
+  decision_maker: A scientific research lead using an AI world model to turn a question into a verified discovery.
   hidden_states:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Unverified guess
+    meaning: The world model's answer is plausible but has not been grounded or checked against the physical world.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Checkable candidate
+    meaning: The answer points to a concrete prediction or experiment that can be tested quickly.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Verified insight
+    meaning: The answer survived physical-world verification and can be trusted and searched over.
   observations:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Ungrounded answer
+    meaning: The model output conflicts with data, cannot be checked, or looks like an artifact of absorbed noise.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Testable lead
+    meaning: The answer is coherent and points to a concrete experiment or check that has not yet been run.
   - index: 2
-    name: TODO
-    meaning: TODO
+    name: Verified answer
+    meaning: An experiment or fast physical check confirms the world model's prediction.
   actions:
   - index: 0
-    name: TODO
-    meaning: TODO
+    name: Run forward simulation
+    meaning: Ask "What happens if...?" and work through a conventional forward simulation or trial.
   - index: 1
-    name: TODO
-    meaning: TODO
+    name: Ask inverse question
+    meaning: Ask "What would make this happen?" to query the world model for candidate causes or solutions.
   - index: 2
-    name: TODO
-    meaning: TODO
-  preference: 'TODO: what C favors; log-preference ordering over observations'
-  dynamics: 'TODO: how B encodes action-conditioned transitions'
-  prior: 'TODO: what D says about the initial state and why'
-  key_tradeoff: 'TODO: the central exploration/exploitation or commitment tradeoff'
+    name: Run fast physical check
+    meaning: Test the candidate quickly in the physical world, for example through a self-driving lab.
+  preference: >-
+    C favors verified answers over testable leads over ungrounded answers: o2
+    (verified answer) is preferred to o1 (testable lead), which is preferred to o0
+    (ungrounded answer).
+  dynamics: >-
+    B makes forward simulation slow and mostly stuck in unverified or checkable
+    states, inverse questions cheaply generate checkable candidates, and fast
+    physical checks convert candidates into verified insights; verified insights
+    tend to persist under every action.
+  prior: >-
+    D starts mostly on the unverified-guess state with some mass on checkable
+    candidates, reflecting that a world model's intuition must still be grounded
+    before it can be trusted.
+  key_tradeoff: >-
+    Trusting the world model's cheap inverse answers and searching over them versus
+    spending on physical verification to make sure the answers are actually right.
   horizon: 12
 interoperability:
   consumes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: upstream signal this model can treat as an observation'
+  - port: physical_world_verification_signal
+    semantic_type: evidence
+    description: Upstream observation of whether a model answer has been checked against experiments, measurements, or physical-world data.
+  - port: domain_structure_coverage
+    semantic_type: information
+    description: Upstream signal describing how much of the relevant physical domain the world model has absorbed and can represent.
   exposes:
-  - port: TODO_snake_case
-    semantic_type: TODO
-    description: 'TODO: decision signal this model''s action can pass downstream'
+  - port: inverse_question_candidate
+    semantic_type: option
+    description: A candidate cause, location, or solution proposed by the world model that downstream lab or search models can test.
+  - port: verification_priority
+    semantic_type: attention
+    description: A signal ranking which candidate answers should be checked first because fast verification is available.
 evaluation:
-  success_signal: 'TODO: what observation would support the thesis if tested'
-  failure_signal: 'TODO: what observation would count against it'
+  success_signal: >-
+    AI world models propose inverse answers that survive fast physical checks at a
+    materially higher rate than forward simulation or expert guesswork, and verified
+    answers accumulate into trusted direct answers in natural-science domains.
+  failure_signal: >-
+    Model answers fail physical checks, cannot be verified at useful speed, or remain
+    confined to domains where no cheap check exists, so researchers cannot trust them
+    without running the full simulation or experiment anyway.
   observable_metrics:
-  - TODO
+  - fraction of inverse-question answers confirmed by subsequent experiments
+  - time and cost from question to verified answer
+  - number of candidate answers searched per verified discovery
+  - share of natural-science experiments initiated from world-model suggestions
 assumptions_and_limits:
-- 'TODO: at least two explicit limits, including that this is a coarse illustrative model'
+  - >-
+    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
+    the essay; it is not an empirical forecast or a test of whether AI will develop
+    trustworthy world-model intuition.
+  - >-
+    The model collapses forward simulation, inverse questioning, and physical
+    verification into three actions and represents trust in a world model with only
+    three hidden states.
+  - >-
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative
+    claims about verification speed and grounding, not estimates fitted to scientific
+    discovery data.
+  - >-
+    The model does not represent the specific domains Kominers names (preference
+    simulation, self-driving labs, drug discovery, dark matter); it stays at the
+    level of a generic research question.
