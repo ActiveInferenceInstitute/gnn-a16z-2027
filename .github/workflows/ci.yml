@@ -47,9 +47,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Set up uv and Python 3.14
+      # GNN's uv.toml requires uv >=0.13.6,<0.14; pin the uv version used to
+      # materialize the frozen GNN environment so `uv sync --frozen` is admitted.
+      - name: Set up uv 0.13.6 and Python 3.14
         uses: astral-sh/setup-uv@v7
         with:
+          version: "0.13.6"
           python-version: "3.14"
           enable-cache: true
 
@@ -66,4 +69,6 @@ jobs:
         run: uv sync --frozen --python 3.14
 
       - name: Validate sections and models with GNN
-        run: GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation" uv run python scripts/validate_repo.py --gnn --verbose
+        run: |
+          GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation"
+          "$GNN_HOME/.venv/bin/python" scripts/validate_repo.py --gnn --verbose
