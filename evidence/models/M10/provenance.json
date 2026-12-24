@@ -1,0 +1,68 @@
+{
+  "code": "M10",
+  "model_file": "ideas/M10_multi-enterprise-agents/model.gnn.md",
+  "model_file_sha256": "e8e611160ae2afb6c1c5ee32faffd9c9837810019406f1f087496e2d85f1a59c",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Verifiable_Cross-Enterprise_Delegation_pymdp.py",
+    "artifact_sha256": "fea3707ee9c638b61d0f31ae91b2ff34ce87c0e8d2696f789ea163ed71b5d8af",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 2.325,
+    "artifact_sha256": "fea3707ee9c638b61d0f31ae91b2ff34ce87c0e8d2696f789ea163ed71b5d8af",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 12,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

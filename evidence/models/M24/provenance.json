@@ -1,0 +1,68 @@
+{
+  "code": "M24",
+  "model_file": "ideas/M24_security-new-moat/model.gnn.md",
+  "model_file_sha256": "f81a1783d002c53c1a53458734deed1a8f858a9b840096402ab9ae341ff4b90f",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Trust-Moat_Investment_Game_pymdp.py",
+    "artifact_sha256": "f5b30af6ebd5e173875d33d4edee3d32f13473abd1e1846491d45f6ffc240d5e",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 2.736,
+    "artifact_sha256": "f5b30af6ebd5e173875d33d4edee3d32f13473abd1e1846491d45f6ffc240d5e",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 16,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

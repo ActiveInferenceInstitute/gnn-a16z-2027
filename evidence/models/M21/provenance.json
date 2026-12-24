@@ -1,0 +1,68 @@
+{
+  "code": "M21",
+  "model_file": "ideas/M21_scientific-paradigm-cracks/model.gnn.md",
+  "model_file_sha256": "af630839d911ae30d435dcbf714d7ffe6d0df0fde0b03888262b0334344dde72",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Anomaly-Replication_Paradigm_Probe_pymdp.py",
+    "artifact_sha256": "ec9d830b9a73b7c9a85b7473ca9de77ef9e94688321807a61275af5698aa01c5",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 2.7039,
+    "artifact_sha256": "ec9d830b9a73b7c9a85b7473ca9de77ef9e94688321807a61275af5698aa01c5",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 20,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

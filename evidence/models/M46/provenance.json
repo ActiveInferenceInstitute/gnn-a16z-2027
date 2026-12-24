@@ -1,0 +1,68 @@
+{
+  "code": "M46",
+  "model_file": "ideas/M46_fourth-age-of-orality/model.gnn.md",
+  "model_file_sha256": "d83b95881975631789fb4d64fef4ebad714d88311e72564254d6cbf651dbe762",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Voice-to-Writing_Thought_Loop_pymdp.py",
+    "artifact_sha256": "80e23d1bab77db8e2fe23b601e5e4b834b90ccd6eaf72e7c131b9ab1575dc009",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 2.2496,
+    "artifact_sha256": "80e23d1bab77db8e2fe23b601e5e4b834b90ccd6eaf72e7c131b9ab1575dc009",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 12,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

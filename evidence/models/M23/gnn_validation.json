@@ -1,0 +1,28 @@
+{
+  "status": "success",
+  "data": {
+    "valid": true,
+    "semantic": {
+      "file_path": "unknown",
+      "file_name": "unknown",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "semantic_score": 1.0,
+      "recovery": false
+    },
+    "compliance": {
+      "level": "compliance",
+      "compliant": true,
+      "missing_sections": []
+    },
+    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M23_ai-safety-becomes-security/model.gnn.md",
+    "variables_count": 12,
+    "connections_count": 11
+  },
+  "error": null,
+  "meta": {
+    "version": "2026.12.16",
+    "command": "validate"
+  }
+}

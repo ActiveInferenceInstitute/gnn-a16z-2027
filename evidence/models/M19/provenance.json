@@ -1,0 +1,68 @@
+{
+  "code": "M19",
+  "model_file": "ideas/M19_world-model-intuition/model.gnn.md",
+  "model_file_sha256": "43313cbfc76edd7210a990351195adf86573b4ebc37a0a191f1cbf3b6fab827c",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Inverse-Question_World_Model_pymdp.py",
+    "artifact_sha256": "45eaaf1cc4d6ae20cd3a65a79afba1d02baf569b523b96957beb5ddaa42028e5",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 2.2442,
+    "artifact_sha256": "45eaaf1cc4d6ae20cd3a65a79afba1d02baf569b523b96957beb5ddaa42028e5",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 12,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

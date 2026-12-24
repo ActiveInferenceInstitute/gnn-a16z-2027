@@ -1,0 +1,68 @@
+{
+  "code": "M07",
+  "model_file": "ideas/M07_every-team-like-engineering/model.gnn.md",
+  "model_file_sha256": "33c6b59b49cc233b2dd95fcbdfe701fe382e373fc9810ca3d8b748ddc74f3689",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Goal-to-Experiment_Business_Loop_pymdp.py",
+    "artifact_sha256": "89f0d66aaba3089e09fa0f7b5637a545db6a6bd253925f6e2fceb9cd603e88fc",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 2.3243,
+    "artifact_sha256": "89f0d66aaba3089e09fa0f7b5637a545db6a6bd253925f6e2fceb9cd603e88fc",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 12,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

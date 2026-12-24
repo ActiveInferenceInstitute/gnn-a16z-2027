@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "data": {
+    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M27_ai-native-programming-verification/model.gnn.md",
+    "framework": "pymdp",
+    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M27-ajj3p39j/render",
+    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M27-ajj3p39j/gnn-render-e9v3vlk1",
+    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M27-ajj3p39j/gnn-render-e9v3vlk1/model.gnn/pymdp/Spec-Led_Verification_Workflow_pymdp.py"
+  },
+  "error": null,
+  "meta": {
+    "version": "2026.12.16",
+    "command": "render"
+  }
+}

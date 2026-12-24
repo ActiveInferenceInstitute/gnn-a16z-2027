@@ -1,0 +1,68 @@
+{
+  "code": "M03",
+  "model_file": "ideas/M03_machine-ergonomics/model.gnn.md",
+  "model_file_sha256": "28421fb7f7d0bae6dc33beb57f587ab133623e69704cf16a2aad075229c052fb",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Machine-Ergonomic_Factory_Retrofitter_pymdp.py",
+    "artifact_sha256": "ffa0a5d325cdf1ce20badc6d298ae87e7ca1186a264c8eae93431d35ebeba8be",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 3.1309,
+    "artifact_sha256": "ffa0a5d325cdf1ce20badc6d298ae87e7ca1186a264c8eae93431d35ebeba8be",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 16,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

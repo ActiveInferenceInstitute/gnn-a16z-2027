@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "data": {
+    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M22_cyber-stack-rebuilt-efficacy/model.gnn.md",
+    "framework": "pymdp",
+    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M22-60qicbml/render",
+    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M22-60qicbml/gnn-render-hnfl4guh",
+    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M22-60qicbml/gnn-render-hnfl4guh/model.gnn/pymdp/Continuous-Efficacy_Defense_Stack_pymdp.py"
+  },
+  "error": null,
+  "meta": {
+    "version": "2026.12.16",
+    "command": "render"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "code": "M08",
+  "model_name": "Sovereign Enterprise Reward Model",
+  "gnn_valid": true,
+  "variables": 12,
+  "connections": 11,
+  "parsed_num_states": 3,
+  "parsed_num_observations": 3,
+  "parsed_num_actions": 3,
+  "rendered": true,
+  "executed": true,
+  "simulation_success": true,
+  "num_timesteps": 12,
+  "observation_counts": [
+    5,
+    1,
+    6
+  ],
+  "action_counts": [
+    0,
+    0,
+    12
+  ],
+  "mean_variational_free_energy": 1.0818728432059288,
+  "mean_neg_efe": 0.9002292702595392,
+  "all_beliefs_valid": true,
+  "runtime_seconds": 2.3145
+}

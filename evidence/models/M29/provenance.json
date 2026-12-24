@@ -1,0 +1,68 @@
+{
+  "code": "M29",
+  "model_file": "ideas/M29_billion-dollar-lemonade-stand/model.gnn.md",
+  "model_file_sha256": "e0248a00536c8491db20a5e35e773efd9172cf4bae511d50381747f9d29ffee4",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "AI-Native_Student_Venture_Launch_pymdp.py",
+    "artifact_sha256": "5cac4bd94ac6ee34c839e2b57de0400d591e4020445ec6deaf5579c0af278ec8",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 2.4976,
+    "artifact_sha256": "5cac4bd94ac6ee34c839e2b57de0400d591e4020445ec6deaf5579c0af278ec8",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 18,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}

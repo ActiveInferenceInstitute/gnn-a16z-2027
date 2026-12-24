@@ -1,0 +1,68 @@
+{
+  "code": "M42",
+  "model_file": "ideas/M42_offline-world-online/model.gnn.md",
+  "model_file_sha256": "6ca7180940b211ff9f857f6d6f6c7e4e992e698645a967a1540e0990dc6056d7",
+  "gnn_validation": {
+    "ok": true,
+    "valid": true,
+    "compliance": "compliance",
+    "compliant": true,
+    "variables_count": 12,
+    "connections_count": 11,
+    "envelope_status": "success",
+    "error": null
+  },
+  "extract": {
+    "ok": true,
+    "num_states": 3,
+    "num_observations": 3,
+    "num_actions": 3,
+    "matrix_shapes": {
+      "A_matrix": [
+        3,
+        3
+      ],
+      "B_matrix": [
+        3,
+        3,
+        3
+      ],
+      "C_vector": [
+        3
+      ],
+      "D_vector": [
+        3
+      ],
+      "E_vector": [
+        3
+      ]
+    }
+  },
+  "render": {
+    "ok": true,
+    "artifact_filename": "Conversational_Offline_Marketplace_pymdp.py",
+    "artifact_sha256": "0dbcf9113d2230c5e8e7aa30ef521ce909d38dd6eb0e2c1bcdb057d7c39e4900",
+    "evidence_copy": "rendered_pymdp.py"
+  },
+  "execution": {
+    "ok": true,
+    "returncode": 0,
+    "runtime_seconds": 3.2474,
+    "artifact_sha256": "0dbcf9113d2230c5e8e7aa30ef521ce909d38dd6eb0e2c1bcdb057d7c39e4900",
+    "simulation_found": true,
+    "summary": {
+      "simulation_success": true,
+      "all_beliefs_valid": true,
+      "num_timesteps": 14,
+      "validation": {
+        "all_beliefs_valid": true,
+        "beliefs_sum_to_one": true,
+        "actions_in_range": true,
+        "pymdp_version_ge_1_0_0": true,
+        "all_valid": true
+      },
+      "schema_version": "pymdp_simulation_v1"
+    }
+  },
+  "errors": []
+}
