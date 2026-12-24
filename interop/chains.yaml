@@ -1,0 +1,765 @@
+# Interoperability chains for gnn-a16z-2027.
+#
+# Schema
+# ------
+# chains: list of chain objects.
+#   id:          unique chain identifier (kebab-case)
+#   title:       human-readable title
+#   kind:        "section_loop" | "spanning_loop"
+#   rationale:   why this chain exists as a narrative
+#   steps:       ordered list of model codes (the chain's node sequence)
+#   seeds:       integer seeds run for this chain (runner default: 8 seeds 0..7)
+#   edges:       ordered list of typed couplings:
+#       from:          upstream model code (appears in steps)
+#       to:            downstream model code (appears in steps)
+#       semantic_type: one of capability, risk, trust, resource, evidence,
+#                      coordination, market, attention, state, option, outcome,
+#                      information
+#       mapping:       3 integers in {0,1,2}; upstream action index -> downstream
+#                      observation index. [0,1,2] is identity; non-identity
+#                      permutations are used only where the rationale justifies
+#                      the reordering of action and observation indices.
+#       rationale:     1-2 sentences explaining why the upstream decision is a
+#                      meaningful observation for the downstream model.
+#
+# The six section_loop chains partition M01-M46 exactly once in corpus narrative
+# order. The spanning_loop chains cut across sections and reuse models; they do
+# not change the one-cover-per-model guarantee of the section loops.
+
+chains:
+  # ---------------------------------------------------------------------------
+  # Section loops: one per Big Ideas section group, in narrative order.
+  # ---------------------------------------------------------------------------
+  - id: "section-1-intelligence-gets-physical"
+    title: "Section 1 — Intelligence Gets Physical: from cost-down volume to bits-to-atoms"
+    kind: "section_loop"
+    rationale: >-
+      This loop follows the physical-production arc of Part 1's first section: unit-cost
+      discipline creates the volume context for hardware build-test iteration, which in
+      turn shapes machine-ergonomic factories, verifiable physical design, and finally the
+      decision of a software team to cross from bits into atoms.
+    steps: [M01, M02, M03, M04, M05]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    edges:
+      - from: M01
+        to: M02
+        semantic_type: option
+        mapping: [0, 1, 2]
+        rationale: >-
+          M01's production commitment—pilot a small batch (u0), commit volume (u1), or
+          verticalize and automate (u2)—is the manufacturing context M02's hardware studio
+          observes as lossy physical feedback (o0), partial loop closure (o1), or tight
+          physical feedback (o2): a volume commitment justifies a tighter atoms-in-the-loop
+          cycle, while a small pilot signals that simulation-first iteration still fits.
+      - from: M02
+        to: M03
+        semantic_type: capability
+        mapping: [0, 1, 2]
+        rationale: >-
+          M02's choice to improve simulation (u0), build a physical test pipeline (u1), or
+          codify process knowledge and supply capacity (u2) reveals which iteration practices
+          are ready to be encoded into the factory, which M03's machine-ergonomics retrofitter
+          observes as human-centric friction (o0), partial instrumentation and teaming (o1),
+          or machine-ergonomic readiness (o2).
+      - from: M03
+        to: M04
+        semantic_type: state
+        mapping: [0, 1, 2]
+        rationale: >-
+          M03's retrofit choice—instrument for data collection (u0), redesign for human-machine
+          teaming (u1), or encode production logic (u2)—tells M04's physical design verification
+          loop how much of the production environment is instrumented and machine-readable,
+          which it observes as verification failures (o0), digital checks passing (o1), or
+          physical tests confirming (o2).
+      - from: M04
+        to: M05
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M04's verification action—run the AI edit-and-check CAD loop (u0), run simulation and
+          a world model (u1), or build, measure, and test (u2)—produces the evidence a software
+          team weighing the bits-to-atoms crossing observes as bits-only traction (o0),
+          partial-autonomy atoms (o1), or autonomous physical work (o2).
+
+  - id: "section-2-the-company-that-learns"
+    title: "Section 2 — The Company That Learns: from self-improving harnesses to frontier swarms"
+    kind: "section_loop"
+    rationale: >-
+      This loop tracks how learning becomes an organizational capability: harnesses that
+      improve their own workflows generate experiment evidence, enterprises encode that
+      evidence in sovereign reward models, change agents coordinate access and escalation,
+      and verifiable delegation, engineered serendipity, and mutual consent set up the
+      frontier-task swarms that remain useful only at the frontier.
+    steps: [M06, M07, M08, M09, M10, M11, M12, M13]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    edges:
+      - from: M06
+        to: M07
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M06's choice to execute with a fixed harness (u0), capture failures and successes
+          (u1), or eval-gate and adopt a change (u2) is evidence about how much of the learning
+          loop is instrumented, which M07's goal-to-experiment business loop observes as a
+          prediction-reality gap (o0), promising but unconfirmed signal (o1), or validated goal
+          progress (o2).
+      - from: M07
+        to: M08
+        semantic_type: information
+        mapping: [0, 1, 2]
+        rationale: >-
+          M07's choice to simulate candidates (u0), run a small live pilot (u1), or scale a
+          validated move (u2) generates the outcome record M08's sovereign enterprise reward
+          model observes as a data and rubric gap (o0), specialization gains emerging (o1), or
+          defensible performance (o2), because an enterprise can encode its own success rubric
+          only once business experiments produce labelled traces on its own book of business.
+      - from: M08
+        to: M09
+        semantic_type: coordination
+        mapping: [0, 1, 2]
+        rationale: >-
+          M08's ownership and reward-model choice—share data or rent generic AI (u0), build a
+          proprietary reward model (u1), or deploy and refine it in production (u2)—tells M09's
+          coordination-aware change agent how much organizational openness and alignment to
+          expect when it observes stalled and misaligned adoption (o0), responsive engagement
+          (o1), or aligned adoption (o2).
+      - from: M09
+        to: M10
+        semantic_type: trust
+        mapping: [0, 1, 2]
+        rationale: >-
+          M09's coordination choice—push autonomously (u0), call the right human (u1), or
+          parallelize stakeholder outreach (u2)—produces the authority-and-escalation signal
+          M10's verifiable cross-enterprise delegation observes as verification failure (o0),
+          a partial or ambiguous credential (o1), or valid delegation (o2).
+      - from: M10
+        to: M11
+        semantic_type: coordination
+        mapping: [0, 1, 2]
+        rationale: >-
+          M10's delegation choice—deny or require manual approval (u0), accept self-reported
+          authority (u1), or verify signed delegation and enforce limits (u2)—sets the sharing
+          posture M11's engineered-serendipity broker observes as exact echo only (o0),
+          adjacent half-relevant signal (o1), or unexpected fruitful connection (o2): verified,
+          enforced delegation lets useful adjacent signals spread, while denial keeps the
+          watercooler closed.
+      - from: M11
+        to: M12
+        semantic_type: attention
+        mapping: [0, 1, 2]
+        rationale: >-
+          M11's choice to do direct precision retrieval (u0), fuzzy adjacent search (u1), or
+          release candidates into watercooler space (u2) is an attention signal for M12's
+          mutual-consent introduction agent, which observes it as no overlap or decline (o0),
+          one-sided or uncertain signal (o1), or mutual yes (o2).
+      - from: M12
+        to: M13
+        semantic_type: coordination
+        mapping: [0, 1, 2]
+        rationale: >-
+          M12's action—scan for overlaps (u0), compare privately agent-to-agent (u1), or make
+          the introduction (u2)—reveals how much coordination an opportunity needs, which
+          M13's frontier-task swarm allocator observes as clean single-agent success (o0),
+          partial progress or small-team gain (o1), or repeated single-agent failure (o2)
+          that requires a coordinated swarm at the frontier.
+
+  - id: "section-3-life-reengineered"
+    title: "Section 3 — Life, Reengineered: from R&D traces to a paradigm probe"
+    kind: "section_loop"
+    rationale: >-
+      This loop moves through the life-science stack from learning how expert R&D is done,
+      through bio-computing validation and Phase ∞ evidence generation, into physical care
+      delivery, brain-interface translation, inverse-question world models, and
+      mathematical modeling, ending at the anomalous results that could crack a paradigm.
+    steps: [M14, M15, M16, M17, M18, M19, M20, M21]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    edges:
+      - from: M14
+        to: M15
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M14's choice to model nature only (u0), collect and train on expert traces (u1), or
+          run closed-loop R&D (u2) determines the quality of evidence about how a discovery
+          program actually works, which M15's bio-computing validation gate observes as
+          viability failure (o0), validation signal (o1), or commercial traction (o2).
+      - from: M15
+        to: M16
+        semantic_type: state
+        mapping: [0, 1, 2]
+        rationale: >-
+          M15's validation decision—defer and stay silicon (u0), validate in drug discovery and
+          testing (u1), or scale toward a new architecture (u2)—reports the scientific and
+          regulatory readiness of an intervention, which M16's Phase ∞ evidence loop observes
+          as blind handoff (o0), real-world signal (o1), or validated real-world evidence (o2)
+          as it links product development to care delivery.
+      - from: M16
+        to: M17
+        semantic_type: information
+        mapping: [0, 1, 2]
+        rationale: >-
+          M16's evidence-loop choice—keep a siloed handoff (u0), mine real-world data (u1), or
+          build the Phase ∞ bridge (u2)—produces the continuous real-world health signal that
+          M17's hospital physical-AI task router observes as staffing constraint (o0), partial
+          automation value (o1), or expanded care supply (o2).
+      - from: M17
+        to: M18
+        semantic_type: outcome
+        mapping: [0, 1, 2]
+        rationale: >-
+          M17's routing decision—keep tasks human-only (u0), deploy partial physical AI (u1),
+          or scale across tasks (u2)—yields the delivery outcome and patient-data context M18's
+          brain-interface translation cycle observes as an access barrier (o0), early human
+          evidence (o1), or scaled translation (o2).
+      - from: M18
+        to: M19
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M18's choice of which interface or delivery path to advance—brain-delivery medicine
+          (u0), invasive BCI implants (u1), or noninvasive interfaces (u2)—produces checkable
+          biological evidence that M19's inverse-question world model observes as ungrounded
+          answer (o0), testable lead (o1), or verified answer (o2).
+      - from: M19
+        to: M20
+        semantic_type: information
+        mapping: [0, 1, 2]
+        rationale: >-
+          M19's action—run forward simulation (u0), ask an inverse question (u1), or run a fast
+          physical check (u2)—gives M20's model-formulation search loop the real-world structure
+          it observes as intractable or uninformative (o0), partial promise (o1), or tractable
+          and sharp (o2) while balancing tractability against sharp prescriptions.
+      - from: M20
+        to: M21
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M20's choice to hand-formulate from experience (u0), AI-generate alternatives (u1),
+          or stress-test against the problem (u2) yields the evidence M21's anomaly-replication
+          paradigm probe observes as a dismissible anomaly (o0), replication in progress (o1),
+          or a firm replicated result (o2).
+
+  - id: "section-4-trust-under-fire"
+    title: "Section 4 — Trust Under Fire: from continuous efficacy to costly agentic hacking"
+    kind: "section_loop"
+    rationale: >-
+      This loop runs through the security stack rebuild: continuous efficacy testing and
+      containment define what safety is demonstrable, which feeds security-as-moat
+      investment, specification-first rebuilds, crypto-agility planning, and proof-carrying
+      verification, until active deception raises the cost of agentic attack.
+    steps: [M22, M23, M24, M25, M26, M27, M28]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    edges:
+      - from: M22
+        to: M23
+        semantic_type: risk
+        mapping: [0, 1, 2]
+        rationale: >-
+          M22's defense-stack choice—buy another tool (u0), deploy a defensive swarm to test
+          (u1), or subtract and narrow (u2)—produces the risk and attack-surface observation
+          M23's containment-and-monitor gate observes as unexpected behavior or an escape
+          signal (o0), contained with residual uncertainty (o1), or verified safe operation
+          (o2).
+      - from: M23
+        to: M24
+        semantic_type: trust
+        mapping: [0, 1, 2]
+        rationale: >-
+          M23's choice to ship with broad tool access (u0), contain and monitor (u1), or test
+          and harden the gate (u2) signals how much safety the product stack demonstrably
+          provides, which M24's security-as-moat investment game observes as breach or trust
+          loss (o0), hardening visible but unproven (o1), or a trusted protector (o2).
+      - from: M24
+        to: M25
+        semantic_type: resource
+        mapping: [0, 2, 1]
+        rationale: >-
+          M24's actions order as rely on obscurity (u0), invest in security hardening (u1), and
+          compete on features (u2), while M25's observations order from vulnerability or attack
+          exposure (o0), through a containment boundary holding (o1), to a security proof
+          passing (o2). The [0,2,1] mapping swaps u1 and u2 because M24's strongest security
+          commitment is investing in hardening (u1), which should read as the strongest
+          verification signal (o2), whereas competing on features (u2) is only a partial
+          containment signal (o1).
+      - from: M25
+        to: M26
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M25's choice to patch vulnerabilities (u0), rebuild from a formal specification (u1),
+          or design an isolation mechanism (u2) reveals which cryptographic assumptions and
+          hardware dependencies remain in the rebuilt stack, which M26's crypto-agility upgrade
+          planner observes as an assumption under stress (o0), a hedge absorbing pressure
+          (o1), or an upgrade absorbed cleanly (o2).
+      - from: M26
+        to: M27
+        semantic_type: information
+        mapping: [0, 1, 2]
+        rationale: >-
+          M26's crypto-agility decision—widen security margins (u0), layer defense in depth
+          (u1), or build agility and flexible hardware (u2)—imposes specification constraints
+          that M27's spec-led verification workflow observes as a bug or spec gap (o0), a proof
+          check succeeding (o1), or a spec adopted and reviewed (o2).
+      - from: M27
+        to: M28
+        semantic_type: risk
+        mapping: [0, 1, 2]
+        rationale: >-
+          M27's verification action—ship AI-written code unverified (u0), generate an
+          implementation and proof (u1), or author and gatekeep a reusable spec (u2)—changes
+          how much exploitable surface remains, which M28's deception-defense cost raiser
+          observes as intrusion progressing cheaply (o0), an agent entangled or breaking rules
+          (o1), or attack cost raised (o2).
+
+  - id: "section-5-the-new-founder-class"
+    title: "Section 5 — The New Founder Class: from student launch to revision-history hiring"
+    kind: "section_loop"
+    rationale: >-
+      This loop follows a founder from an AI-native student launch through spiky-specialist
+      team assembly, design-partner discovery, accountable cofounder escalation, permissioned
+      fundraising, traction-first screening, and the public hiring signals that make process
+      and revision history the new talent evidence.
+    steps: [M29, M30, M31, M32, M33, M34, M35, M36]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    edges:
+      - from: M29
+        to: M30
+        semantic_type: option
+        mapping: [0, 1, 2]
+        rationale: >-
+          M29's launch choice—build a small lemonade stand (u0), launch a niche passion product
+          (u1), or scale the niche product globally (u2)—reveals how broad the problem space is
+          and which gaps remain, which M30's spiky-specialist team assembly observes as
+          consensus output (o0), a visible specialist edge (o1), or specialist-as-generalist
+          outperformance (o2).
+      - from: M30
+        to: M31
+        semantic_type: capability
+        mapping: [0, 1, 2]
+        rationale: >-
+          M30's team-assembly choice—hire a consensus generalist (u0), hire a spiky specialist
+          (u1), or equip that specialist with AI leverage (u2)—tells M31's design-partner
+          discovery loop what the team can credibly co-build, which it observes as thin or no
+          sign-up (o0), partner engagement (o1), or paid pull and expansion (o2).
+      - from: M31
+        to: M32
+        semantic_type: trust
+        mapping: [0, 1, 2]
+        rationale: >-
+          M31's choice to build from the whiteboard (u0), co-build with a design partner (u1),
+          or test paid pull (u2) is a signal of real pull and mutual commitment that M32's
+          accountable-cofounder escalation observes as stake-free agreement or avoidance (o0),
+          a trusted objection raised (o1), or a shared decision with stakes (o2).
+      - from: M32
+        to: M33
+        semantic_type: trust
+        mapping: [0, 1, 2]
+        rationale: >-
+          M32's action—ask the agent (u0), consult an accountable counterpart (u1), or bind
+          that counterpart into the outcome (u2)—changes the credibility and stake behind the
+          company, which M33's permissioned seed-round matching observes as silence or a slow
+          pipeline (o0), qualified investor engagement (o1), or terms and bidders (o2).
+      - from: M33
+        to: M34
+        semantic_type: market
+        mapping: [0, 1, 2]
+        rationale: >-
+          M33's matching choice—work the manual list (u0), invoke the permissioned call (u1),
+          or list publicly for sale (u2)—produces a live market signal that M34's
+          traction-first seed screen observes as proxy signals only (o0), verified traction
+          numbers (o1), or a traction-backed meeting or early check (o2).
+      - from: M34
+        to: M35
+        semantic_type: market
+        mapping: [0, 1, 2]
+        rationale: >-
+          M34's screen decision—screen on proxies (u0), verify traction numbers (u1), or commit
+          to a meeting or early check (u2)—tells the market which companies have real demand,
+          which M35's hiring-manager honeypot observes as AI slop and silence (o0), top-talent
+          attention (o1), or a direct DM from a top candidate (o2) when deciding how publicly
+          to pitch roles.
+      - from: M35
+        to: M36
+        semantic_type: attention
+        mapping: [0, 1, 2]
+        rationale: >-
+          M35's choice to publish a conventional JD (u0), become the public honeypot (u1), or
+          run upside-down hiring (u2) creates the candidate attention and process trail M36's
+          revision-history talent signal observes as the finished product only (o0), revision
+          moves and rationale (o1), or intervention judgment confirmed (o2).
+
+  - id: "section-6-what-we-buy-watch-and-play"
+    title: "Section 6 — What We Buy, Watch, and Play: from immersive experience to thought made audible"
+    kind: "section_loop"
+    rationale: >-
+      This loop starts with experience-seeking consumers and AI-made custom products,
+      continues through proactive commerce, agentic marketplace mechanisms, tiny-network
+      trust, conversational offline marketplaces, research media, media cycles, and
+      vibe-crafting, and ends with voice becoming the new writing.
+    steps: [M37, M38, M39, M40, M41, M42, M43, M44, M45, M46]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    edges:
+      - from: M37
+        to: M38
+        semantic_type: attention
+        mapping: [0, 1, 2]
+        rationale: >-
+          M37's consumer choice—use efficient utility (u0), engage solo with an AI experience
+          (u1), or invite friends to co-create (u2)—signals how much experience-seeking demand
+          people bring, which M38's imagine-to-make custom product loop observes as a generic or
+          stalled outcome (o0), a fitting design preview (o1), or a custom product delivered
+          (o2).
+      - from: M38
+        to: M39
+        semantic_type: option
+        mapping: [0, 1, 2]
+        rationale: >-
+          M38's choice to pick an in-stock mass-produced item (u0), visualize and customize
+          with AI (u1), or order a custom make (u2) produces the preference and context signal
+          M39's pre-intent proactive commerce model observes as a mismatched or uncertain need
+          (o0), a plausible product suggestion (o1), or a well-matched proactive purchase (o2).
+      - from: M39
+        to: M40
+        semantic_type: market
+        mapping: [0, 1, 2]
+        rationale: >-
+          M39's choice to wait for an explicit request (u0), suggest from device signals (u1),
+          or buy proactively (u2) reveals demand and context that M40's agentic marketplace
+          mechanism observes as strained agent interaction (o0), partial agent fit (o1), or a
+          well-run agent market (o2) when designing rules and interfaces for buyer and seller
+          agents.
+      - from: M40
+        to: M41
+        semantic_type: attention
+        mapping: [0, 1, 2]
+        rationale: >-
+          M40's mechanism-design choice—treat agents as humans (u0), block or restrict them
+          (u1), or design an agent-native mechanism (u2)—determines how much useful context
+          reaches a person, which M41's tiny-network trust filter observes as attention-grabbing
+          noise (o0), useful information (o1), or a decisive trusted signal (o2).
+      - from: M41
+        to: M42
+        semantic_type: trust
+        mapping: [0, 1, 2]
+        rationale: >-
+          M41's trust-filter action—expand reach and broadcast (u0), scroll the global feed
+          (u1), or share within the tiny circle (u2)—is a trust observation for M42's
+          conversational offline marketplace: a close-circle share reads as the warmest context
+          that helps complete a purchase (o2), while broadcast noise or passive scrolling stalls
+          with offline vendors (o0/o1).
+      - from: M42
+        to: M43
+        semantic_type: attention
+        mapping: [0, 1, 2]
+        rationale: >-
+          M42's choice to require formal onboarding (u0), contact vendors on existing channels
+          (u1), or coordinate a purchase (u2) shows where real-world demand and attention are
+          concentrated, which M43's lab-to-media distribution funnel observes as a weak demand
+          signal (o0), early engagement signal (o1), or strong demand proof (o2).
+      - from: M43
+        to: M44
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M43's distribution choice—pitch labs directly (u0), extend the originals format (u1),
+          or collaborate with MTS (u2)—produces reach and saturation evidence that M44's
+          media-cycle position tracker observes as a novelty signal (o0), an apex saturation
+          signal (o1), or a democratization and renewal signal (o2).
+      - from: M44
+        to: M45
+        semantic_type: information
+        mapping: [0, 1, 2]
+        rationale: >-
+          M44's cycle-position choice—ride the current format (u0), explain and democratize it
+          (u1), or recycle and pioneer (u2)—tells M45's taste-details craft loop what register
+          the audience has already exhausted, which it observes as a slop signal (o0), an
+          iteration signal (o1), or a finished craft signal (o2).
+      - from: M45
+        to: M46
+        semantic_type: information
+        mapping: [0, 1, 2]
+        rationale: >-
+          M45's craft choice—accept the default output (u0), push the model out of its default
+          register (u1), or carve and finish the details (u2)—signals how much intentionality
+          sits behind the output, which M46's voice-to-writing thought loop observes as an oral
+          signal (o0), a machine-mediated signal (o1), or an analytical signal (o2).
+
+  # ---------------------------------------------------------------------------
+  # Spanning loops: cross-domain chains that cut across the six sections.
+  # ---------------------------------------------------------------------------
+  - id: "spanning-trustworthy-atoms"
+    title: "Trustworthy atoms: authority, defense, and moat across the hardware stack"
+    kind: "spanning_loop"
+    rationale: >-
+      Cutting from cost-down hardware through cross-enterprise delegation and continuous
+      defense to security as a moat, this chain shows how a physical production commitment
+      becomes verifiable authority, an attack surface, a deception budget, and finally a
+      trust investment.
+    steps: [M01, M10, M22, M28, M24]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    edges:
+      - from: M01
+        to: M10
+        semantic_type: coordination
+        mapping: [0, 1, 2]
+        rationale: >-
+          M01's production commitment—pilot a small batch (u0), commit volume (u1), or
+          verticalize and automate (u2)—is an instruction an external supplier's agent will
+          carry out, which M10's verifiable delegation observes as verification failure (o0),
+          a partial credential (o1), or valid signed delegation enforced within limits (o2).
+      - from: M10
+        to: M22
+        semantic_type: risk
+        mapping: [0, 1, 2]
+        rationale: >-
+          M10's delegation choice—deny or require manual approval (u0), accept self-reported
+          authority (u1), or verify signed delegation and enforce limits (u2)—determines which
+          permissions and connections exist in production, which M22's continuous-efficacy
+          defense stack observes as unproven coverage or expanding exposure (o0), gaps exposed
+          by testing (o1), or efficacy demonstrated and exposure contained (o2).
+      - from: M22
+        to: M28
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M22's choice to buy another tool (u0), deploy a defensive swarm to test (u1), or
+          subtract and narrow the stack (u2) reveals where defenses actually hold, which M28's
+          deception-defense cost raiser observes as intrusion progressing cheaply (o0), an
+          agent entangled in deception (o1), or attack cost raised (o2).
+      - from: M28
+        to: M24
+        semantic_type: trust
+        mapping: [0, 1, 2]
+        rationale: >-
+          M28's active-defense choice—passive controls (u0), deploy decoys and traps (u1), or
+          deploy agent challenges (u2)—produces a visible security posture that M24's trust-moat
+          investment game observes as breach or trust loss (o0), hardening visible but unproven
+          (o1), or a trusted protector (o2).
+
+  - id: "spanning-science-to-care"
+    title: "From R&D traces to the clinic and back: containment, evidence, and inverse questions"
+    kind: "spanning_loop"
+    rationale: >-
+      A self-improving research loop only reaches care if it is contained, validated in
+      real-world evidence streams, routed into physical tasks, and queried as a checked
+      world model; this chain crosses Life, Company, Trust, and back to Life.
+    steps: [M14, M06, M23, M16, M17, M19]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    edges:
+      - from: M14
+        to: M06
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M14's choice to model nature only (u0), collect and train on expert traces (u1), or
+          run closed-loop R&D (u2) produces the process evidence M06's self-improving harness
+          observes as repeated failure and stagnation (o0), eval-gated improvement (o1), or
+          compounding improvement (o2) when turning failures into regression tests and successes
+          into reusable methods.
+      - from: M06
+        to: M23
+        semantic_type: risk
+        mapping: [0, 1, 2]
+        rationale: >-
+          M06's choice to execute with a fixed harness (u0), capture failures and successes
+          (u1), or eval-gate and adopt a change (u2) reveals how autonomous and how tested the
+          harness is, which M23's containment-and-monitor gate observes as unexpected behavior
+          or an escape signal (o0), contained with residual uncertainty (o1), or verified safe
+          operation (o2).
+      - from: M23
+        to: M16
+        semantic_type: trust
+        mapping: [0, 1, 2]
+        rationale: >-
+          M23's containment choice—ship with broad tool access (u0), contain and monitor (u1),
+          or test and harden the gate (u2)—sets how much real-world data and action a system
+          can be trusted with, which M16's Phase ∞ evidence loop observes as blind handoff (o0),
+          a real-world signal (o1), or validated real-world evidence (o2).
+      - from: M16
+        to: M17
+        semantic_type: information
+        mapping: [0, 1, 2]
+        rationale: >-
+          M16's evidence-loop choice—keep a siloed handoff (u0), mine real-world data (u1), or
+          build the Phase ∞ bridge (u2)—generates the signal M17's hospital physical-AI task
+          router observes as a staffing constraint (o0), partial automation value (o1), or
+          expanded care supply (o2).
+      - from: M17
+        to: M19
+        semantic_type: outcome
+        mapping: [0, 1, 2]
+        rationale: >-
+          M17's routing outcome—keep tasks human-only (u0), deploy partial physical AI (u1), or
+          scale across tasks (u2)—produces checkable real-world results that M19's
+          inverse-question world model observes as an ungrounded answer (o0), a testable lead
+          (o1), or a verified answer (o2) when learning which answers can be checked quickly.
+
+  - id: "spanning-agent-economy"
+    title: "The agent-to-agent economy: coordination, delegation, marketplaces, and consent"
+    kind: "spanning_loop"
+    rationale: >-
+      Enterprise agents that learn to coordinate must carry verifiable authority into
+      marketplaces, where proactive commerce and close-network trust determine whose
+      recommendation gets attention and when two people should actually be introduced.
+    steps: [M09, M10, M40, M39, M41, M12]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    edges:
+      - from: M09
+        to: M10
+        semantic_type: trust
+        mapping: [0, 1, 2]
+        rationale: >-
+          M09's decision to push autonomously (u0), call the right human (u1), or parallelize
+          stakeholder outreach (u2) is the coordination signal M10's verifiable cross-enterprise
+          delegation observes as verification failure (o0), a partial or ambiguous credential
+          (o1), or valid delegation (o2).
+      - from: M10
+        to: M40
+        semantic_type: coordination
+        mapping: [0, 1, 2]
+        rationale: >-
+          M10's delegation choice—deny or require manual approval (u0), accept self-reported
+          authority (u1), or verify signed delegation and enforce limits (u2)—defines what
+          agents may disclose and do on a platform, which M40's agentic marketplace mechanism
+          observes as strained agent interaction (o0), partial agent fit (o1), or a well-run
+          agent market (o2).
+      - from: M40
+        to: M39
+        semantic_type: market
+        mapping: [0, 1, 2]
+        rationale: >-
+          M40's mechanism-design choice—treat agents as humans (u0), block or restrict them
+          (u1), or design an agent-native mechanism (u2)—shapes how well demand can be
+          expressed, which M39's proactive commerce model observes as a mismatched or uncertain
+          need (o0), a plausible product suggestion (o1), or a well-matched proactive purchase
+          (o2).
+      - from: M39
+        to: M41
+        semantic_type: attention
+        mapping: [0, 1, 2]
+        rationale: >-
+          M39's choice to wait for an explicit request (u0), suggest from device signals (u1),
+          or buy proactively (u2) generates agent-initiated signals that M41's tiny-network
+          trust filter observes as attention-grabbing noise (o0), useful information (o1), or a
+          decisive trusted signal (o2) when deciding whether a recommendation deserves
+          attention because of who sent it.
+      - from: M41
+        to: M12
+        semantic_type: trust
+        mapping: [0, 1, 2]
+        rationale: >-
+          M41's trust-filter action—expand reach and broadcast (u0), scroll the global feed
+          (u1), or share within the tiny circle (u2)—is the trust signal M12's mutual-consent
+          introduction agent observes as no overlap or decline (o0), one-sided or uncertain
+          signal (o1), or mutual yes (o2): close-circle sharing is the strongest evidence that
+          both sides would say yes.
+    # Note: M09 -> M10 here also appears in section-2; the chain repeats it as the
+    # bridge into the cross-domain marketplace narrative.
+
+  - id: "spanning-verifiable-software-to-capital"
+    title: "From formal specs to fundraise calls: verifiable software as market infrastructure"
+    kind: "spanning_loop"
+    rationale: >-
+      Rebuilding software from specifications and proving it correct creates the attestations
+      that make cross-enterprise delegation and agentic marketplaces trustworthy, extending
+      the same verification logic to a private, permissioned seed-round function call.
+    steps: [M25, M27, M10, M40, M33]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    edges:
+      - from: M25
+        to: M27
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M25's choice to patch vulnerabilities (u0), rebuild from a formal specification (u1),
+          or design an isolation mechanism (u2) determines which specifications and proofs
+          exist, which M27's spec-led verification workflow observes as a bug or spec gap (o0),
+          a proof check succeeding (o1), or a spec adopted and reviewed (o2).
+      - from: M27
+        to: M10
+        semantic_type: information
+        mapping: [0, 1, 2]
+        rationale: >-
+          M27's verification workflow—ship AI-written code unverified (u0), generate an
+          implementation and proof (u1), or author and gatekeep a reusable spec (u2)—produces
+          the attestations M10's verifiable cross-enterprise delegation observes as verification
+          failure (o0), a partial or ambiguous credential (o1), or valid delegation (o2).
+      - from: M10
+        to: M40
+        semantic_type: trust
+        mapping: [0, 1, 2]
+        rationale: >-
+          M10's delegation choice—deny or require manual approval (u0), accept self-reported
+          authority (u1), or verify signed delegation and enforce limits (u2)—gives each agent a
+          verifiable permission level, which M40's agentic marketplace mechanism observes as
+          strained agent interaction (o0), partial agent fit (o1), or a well-run agent market
+          (o2).
+      - from: M40
+        to: M33
+        semantic_type: coordination
+        mapping: [0, 1, 2]
+        rationale: >-
+          M40's mechanism-design choice—treat agents as humans (u0), block or restrict them
+          (u1), or design an agent-native mechanism (u2)—establishes the protocol M33's
+          permissioned seed-round matching observes as silence or a slow pipeline (o0),
+          qualified investor engagement (o1), or terms and bidders (o2) when a founder's agent
+          makes a private, verified call for capital.
+
+  - id: "spanning-attention-to-capital"
+    title: "Attention, process, and capital: how public signals become verified traction"
+    kind: "spanning_loop"
+    rationale: >-
+      In an AI-native market, public media attention, revision-history evidence, traction
+      metrics, and permissioned fundraising calls form one pipeline: hiring managers and
+      research media compete for attention, process evidence verifies teams, and verified
+      numbers earn the meeting.
+    steps: [M35, M43, M44, M36, M34, M33]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+    edges:
+      - from: M35
+        to: M43
+        semantic_type: attention
+        mapping: [0, 1, 2]
+        rationale: >-
+          M35's choice to publish a conventional JD (u0), become the public honeypot (u1), or
+          run upside-down hiring (u2) creates attention that M43's lab-to-media distribution
+          funnel observes as a weak demand signal (o0), early engagement signal (o1), or strong
+          demand proof (o2) when deciding which research stories and formats can break through
+          the same feeds.
+      - from: M43
+        to: M44
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M43's distribution decision—pitch labs directly (u0), extend the originals format
+          (u1), or collaborate with MTS (u2)—yields reach and saturation
+          evidence that M44's media-cycle position tracker observes as a novelty signal (o0),
+          an apex saturation signal (o1), or a democratization and renewal signal (o2).
+      - from: M44
+        to: M36
+        semantic_type: information
+        mapping: [0, 1, 2]
+        rationale: >-
+          M44's cycle-position choice—ride the current format (u0), explain and democratize it
+          (u1), or recycle and pioneer (u2)—tells M36's revision-history talent signal what the
+          public surface already shows (polished outputs are cheap), which it observes as the
+          finished product only (o0), revision moves and rationale (o1), or intervention
+          judgment confirmed (o2).
+      - from: M36
+        to: M34
+        semantic_type: evidence
+        mapping: [0, 1, 2]
+        rationale: >-
+          M36's choice to judge the finished artifact (u0), run a revision interview (u1), or
+          center revision history in hiring (u2) produces process evidence about a team's
+          judgment, which M34's traction-first seed screen observes as proxy signals only (o0),
+          verified traction numbers (o1), or a traction-backed meeting or early check (o2).
+      - from: M34
+        to: M33
+        semantic_type: market
+        mapping: [0, 1, 2]
+        rationale: >-
+          M34's screen decision—screen on proxies (u0), verify traction numbers (u1), or commit
+          to a meeting or early check (u2)—is the market signal M33's permissioned seed-round
+          matching observes as silence or a slow pipeline (o0), qualified investor engagement
+          (o1), or terms and bidders (o2).
