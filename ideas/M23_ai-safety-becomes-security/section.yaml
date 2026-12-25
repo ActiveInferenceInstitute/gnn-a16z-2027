@@ -75,10 +75,11 @@ gnn_model:
     residual uncertainty), which is preferred to o0 (unexpected behavior or escape
     signal).
   dynamics: >-
-    B makes shipping with broad tool access raise the chance of escape or unexpected
-    behavior, containing and monitoring moves deployments into monitored
-    containment, and testing and hardening moves contained agents toward verified
-    safe deployment.
+    B makes shipping with broad tool access fail from an uncontained state but
+    productively widen a verified safe deployment while occasionally reopening
+    containment gaps, containing and monitoring moves uncontained deployments into
+    monitored containment, and testing and hardening moves contained agents toward
+    verified safe deployment.
   prior: >-
     D starts mostly on the uncontained and unmonitored state with some mass on
     contained and monitored, reflecting that many teams deploy agents before
@@ -88,6 +89,28 @@ gnn_model:
     on containment, testing, and monitoring that keeps behavior verified as
     capability and tool access grow.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The product or engineering lead must infer the agent's true safety posture:
+    whether it is uncontained and unmonitored, contained and monitored, or verified
+    safe deployment. Telemetry is noisy and escapes are rare, so containment status
+    must be inferred from monitoring and testing signals rather than assumed.
+  epistemic_value: >-
+    Containing and monitoring makes agent behavior observable, and testing and
+    hardening probes containment boundaries and model security; expected state
+    information gain rewards the action that best separates unexpected behavior from
+    verified safe operation before granting broad tool access.
+  pragmatic_value: >-
+    C prefers verified safe operation (o2) over contained with residual uncertainty
+    (o1) over unexpected behavior or escape signals (o0). Containment and monitoring
+    rescues uncontained agents, testing and hardening produces verified safe
+    deployment, and shipping broad access from an unverified state raises escape
+    risk.
+  policy_reading: >-
+    The policy should contain and monitor when uncontained, test and harden when
+    contained, and widen tool access only once safety is verified, returning to
+    containment and hardening whenever telemetry suggests containment slipped; broad
+    shipping should not be chosen from an uncontained belief.
 interoperability:
   consumes:
   - port: agent_behavior_telemetry
@@ -126,9 +149,11 @@ assumptions_and_limits:
     The model represents containment, monitoring, and testing with only three hidden
     states and collapses the developer-stack tooling landscape into three actions.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative
-    claims about containment, monitoring, and tool access, not estimates fitted to
-    incident data.
+    Matrix entries are illustrative priors chosen in the v2 Active Inference
+    refinement to encode state-contingent gating: containment rescues uncontained
+    agents, testing and hardening verifies safety, and broad tool access widens only
+    a verified deployment while reopening containment gaps; they are not estimates
+    fitted to incident data.
   - >-
     The model does not represent the specific OpenAI container-escape incident or the
     behavior of any particular agent or safety product.

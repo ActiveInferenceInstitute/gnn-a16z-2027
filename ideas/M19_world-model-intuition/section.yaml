@@ -75,18 +75,44 @@ gnn_model:
     (verified answer) is preferred to o1 (testable lead), which is preferred to o0
     (ungrounded answer).
   dynamics: >-
-    B makes forward simulation slow and mostly stuck in unverified or checkable
-    states, inverse questions cheaply generate checkable candidates, and fast
-    physical checks convert candidates into verified insights; verified insights
-    tend to persist under every action.
+    B makes forward simulation preserve a verified insight while leaving unverified
+    guesses stuck, inverse questions cheaply convert unverified guesses into
+    checkable candidates, and fast physical checks convert checkable candidates
+    into verified insights while mostly failing on ungrounded guesses; from a
+    verified insight, grounded forward simulation maintains verification best while
+    inverse questions and repeated checks branch back toward checkable candidates.
   prior: >-
     D starts mostly on the unverified-guess state with some mass on checkable
     candidates, reflecting that a world model's intuition must still be grounded
     before it can be trusted.
   key_tradeoff: >-
-    Trusting the world model's cheap inverse answers and searching over them versus
-    spending on physical verification to make sure the answers are actually right.
+    Using cheap inverse questions to generate and search over candidates when
+    grounding is uncertain versus paying for fast physical checks to turn
+    candidates into verified insights, then maintaining verified insights through
+    grounded forward simulation.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The research lead must infer how far an AI world model's answer is actually
+    grounded against the physical world: whether it is an unverified guess, a
+    checkable candidate, or a verified insight. The true grounding status is hidden
+    because observations are noisy readouts of the answer and cannot directly
+    distinguish a plausible artifact from a real lead.
+  epistemic_value: >-
+    Inverse questions cheaply surface whether a vague intuition can be turned into
+    a concrete testable lead, and fast physical checks resolve whether a candidate
+    is real; expected state information gain rewards actions whose observations
+    would sharply separate unverified guesses from verified insights.
+  pragmatic_value: >-
+    C prefers verified answers (o2) over testable leads (o1) over ungrounded
+    answers (o0). Inverse questions move unverified guesses toward checkable
+    candidates, physical checks move candidates to verified insights, and grounded
+    forward simulation keeps verified insights stable.
+  policy_reading: >-
+    The policy should switch with belief rather than lock onto one tool: ask an
+    inverse question when grounding is uncertain, pay for a fast physical check
+    once a candidate is testable, and refine with forward simulation when an
+    insight is already verified, returning to checks if verification slips.
 interoperability:
   consumes:
   - port: physical_world_verification_signal
@@ -126,9 +152,11 @@ assumptions_and_limits:
     verification into three actions and represents trust in a world model with only
     three hidden states.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative
-    claims about verification speed and grounding, not estimates fitted to scientific
-    discovery data.
+    Matrix entries are illustrative priors chosen in the v2 Active Inference
+    refinement to encode state-contingent verification: inverse questions generate
+    checkable candidates, fast physical checks verify them, and grounded forward
+    simulation maintains verified insights; they are not estimates fitted to
+    scientific discovery data.
   - >-
     The model does not represent the specific domains Kominers names (preference
     simulation, self-driving labs, drug discovery, dark matter); it stays at the
