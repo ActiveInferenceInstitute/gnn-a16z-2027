@@ -12,142 +12,200 @@ contributors:
 contributor_team: Frontier
 source:
   url: https://a16z.com/newsletter/big-ideas-2027-part-2/
-  anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--7
+  anchor: >-
+    https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--7
   published: '2026-12-16'
   heading: Cryptography gets built for change
-  excerpt: 'When a cryptographic system is built with agility as a first-order design priority, a weakened assumption would then mean nothing more than a scheduled upgrade.'
+  excerpt: >-
+    When a cryptographic system is built with agility as a first-order design priority, a
+    weakened assumption would then mean nothing more than a scheduled upgrade.
 idea_kind: prediction
 call_to_builders: false
 thesis: >-
-  Cryptography will move from fixed, decades-long designs to systems built for change,
-  treating uncertainty about assumptions as an ordinary design constraint through
-  wider security margins, algorithm agility, and defense in depth, and spurring
-  flexible cryptographic hardware.
+  Cryptography will move from fixed, decades-long designs to systems built for change, treating
+  uncertainty about assumptions as an ordinary design constraint through wider security margins,
+  algorithm agility, and defense in depth, and spurring flexible cryptographic hardware.
 request_or_prediction: >-
-  In 2027 cryptographic systems are expected to adopt security margins wide enough to
-  absorb better attacks, agility so a weakened algorithm can be replaced, and defense
-  in depth layering multiple approaches; because fixed-algorithm secure chips and
-  hardware security modules cannot be patched like software, a new generation of
-  flexible cryptographic hardware should follow.
+  In 2027 cryptographic systems are expected to adopt security margins wide enough to absorb
+  better attacks, agility so a weakened algorithm can be replaced, and defense in depth layering
+  multiple approaches; because fixed-algorithm secure chips and hardware security modules
+  cannot be patched like software, a new generation of flexible cryptographic hardware should
+  follow.
 mechanism:
-- Every cryptosystem rests on assumptions that may turn out to be wrong, and no one knows when unconditional cryptography will arrive.
-- Treating assumption risk as a default design constraint leads designers to widen security margins so systems can absorb better attacks.
-- Systems add agility so a weakened algorithm can be replaced in ongoing release cycles rather than after years-long redesigns.
-- Defense in depth layers multiple cryptographic approaches so one broken assumption does not compromise the whole system.
-- Since keys live in secure chips and hardware security modules built around fixed algorithms, the shift produces demand for more flexible cryptographic hardware, turning a weakened assumption into a scheduled upgrade.
+- >-
+  Every cryptosystem rests on assumptions that may turn out to be wrong, and no one knows
+  when unconditional cryptography will arrive.
+- >-
+  Treating assumption risk as a default design constraint leads designers to widen security
+  margins so systems can absorb better attacks.
+- >-
+  Systems add agility so a weakened algorithm can be replaced in ongoing release cycles rather
+  than after years-long redesigns.
+- >-
+  Defense in depth layers multiple cryptographic approaches so one broken assumption does
+  not compromise the whole system.
+- >-
+  Since keys live in secure chips and hardware security modules built around fixed algorithms,
+  the shift produces demand for more flexible cryptographic hardware, turning a weakened assumption
+  into a scheduled upgrade.
 bottleneck: >-
-  Hardware is the catch: keys often live in secure chips and hardware security modules
-  built around a fixed set of algorithms that cannot be patched the way software can,
-  limiting how fast a weakened algorithm can be replaced.
+  Hardware is the catch: keys often live in secure chips and hardware security modules built
+  around a fixed set of algorithms that cannot be patched the way software can, limiting how
+  fast a weakened algorithm can be replaced.
 gnn_model:
   name: Crypto-Agility Upgrade Planner
   model_class: categorical_pomdp_3x3x3
   decision_maker: >-
-    Cryptography platform owner or security architect deciding how to harden a
-    deployed cryptographic system against assumption failure.
+    Cryptography platform owner or security architect deciding how to harden a deployed cryptographic
+    system against assumption failure, balancing margins, layering, and flexible hardware.
   hidden_states:
   - index: 0
     name: Rigid assumption-bound design
-    meaning: Cryptosystem chosen once around a fixed algorithm with narrow margins and no practical replacement path.
+    meaning: >-
+      Cryptosystem chosen once around a fixed algorithm with narrow margins and no practical
+      replacement path.
   - index: 1
     name: Hardened but not agile
-    meaning: Wider margins or layered defenses absorb pressure, but the algorithm remains hard to replace.
+    meaning: >-
+      Wider margins or layered defenses absorb pressure, but the algorithm remains hard to
+      replace.
   - index: 2
     name: Agile and resilient design
-    meaning: Replaceable algorithms, defense in depth, and flexible hardware make assumption failure a routine upgrade.
+    meaning: >-
+      Replaceable algorithms, defense in depth, and flexible hardware make assumption failure
+      a routine upgrade.
   observations:
   - index: 0
     name: Assumption under stress
-    meaning: Evidence that a cryptographic assumption is weakening or facing better attacks.
+    meaning: >-
+      Evidence that a cryptographic assumption is weakening or facing better attacks; dominant
+      from rigid design but possible during stress on a hardened design.
   - index: 1
     name: Hedge absorbing pressure
-    meaning: Margins or layered cryptography hold without a confirmed break of the underlying assumption.
+    meaning: >-
+      Margins or layered cryptography hold without a confirmed break; the main readout of
+      a hardened design, with cross-talk from rigid hedging and agile residual pressure.
   - index: 2
     name: Upgrade absorbed cleanly
-    meaning: A scheduled replacement or layered fallback handles a weakened assumption without compromising the system.
+    meaning: >-
+      A scheduled replacement or layered fallback handles a weakened assumption without compromising
+      the system; the cleanest readout of an agile, flexible-hardware posture.
   actions:
   - index: 0
     name: Widen security margins
-    meaning: Increase security margins on the current algorithm to absorb better attacks.
+    meaning: >-
+      Increase security margins on the current algorithm; hardens a rigid design into the
+      hardened state (s0->s1 = 0.78), sustains margins at hardened (s1->s1 = 0.66), and is
+      a poor fit once agile (s2->s1 = 0.48, s2->s0 = 0.30).
   - index: 1
     name: Layer defense in depth
-    meaning: Combine multiple cryptographic approaches so one broken assumption does not compromise the whole system.
+    meaning: >-
+      Combine multiple cryptographic approaches so one broken assumption does not compromise
+      the whole system; mostly stalls from rigid (s0->s0 = 0.58), moves hardened designs toward
+      agile resilience via layered protection (s1->s2 = 0.54, s1->s0 = 0.14), and is less
+      sustaining than pure agility once agile (s2->s1 = 0.50).
   - index: 2
     name: Build agility and flexible hardware
-    meaning: Make algorithms replaceable, including in secure chips and hardware security modules, so upgrades are routine.
+    meaning: >-
+      Make algorithms replaceable, including in secure chips and hardware security modules;
+      slow from rigid (s0->s0 = 0.66), carries hardware-migration disruption risk from hardened
+      (s1->s0 = 0.40, s1->s2 = 0.40, s1->s1 = 0.20), and sustains the agile posture (s2->s2
+      = 0.58).
   preference: >-
-    C favors cleanly absorbed changes: o2 (upgrade absorbed cleanly) is preferred to
-    o1 (hedge absorbing pressure), which is preferred to o0 (assumption under stress).
+    C = (-2.2, 0.4, 2.2) ranks o2 clean upgrade absorption (2.2) above o1 hedge absorbing
+    pressure (0.4) above o0 assumption under stress (-2.2), so clean scheduled replacement
+    is the clear target and even a holding hedge has positive value.
   dynamics: >-
-    B makes widening margins harden a rigid design into the hardened state, makes
-    building agility and flexible hardware move a hardened design into the agile
-    state (while remaining slow from rigid), and makes layering defense in depth
-    sustain layered resilience once agile; agile designs persist but drift slightly
-    under less-suited actions.
+    Widening margins (u0) is the safe path from rigid to hardened (s0->s1 = 0.78) but cannot
+    create replaceable algorithms; layering (u1) is the safer hardened-to-agile route (s1->s2
+    = 0.54) because hardware migration (u2) from hardened carries a 0.40 risk of falling back
+    to rigid; once agile, u2 sustains agility (s2->s2 = 0.58) while u1 loses ground to the
+    hardened state (s2->s1 = 0.50).
   prior: >-
-    D starts mostly in the rigid assumption-bound state, reflecting the essay's premise
-    that cryptographic assumptions and designs were historically chosen once and left
-    alone for decades, with smaller mass on hardened and agile designs.
+    D = (0.56, 0.24, 0.20) starts mostly in the rigid assumption-bound design left alone for
+    decades, with a quarter hardened and only one-fifth already agile, matching the essay's
+    fixed-hardware premise.
   key_tradeoff: >-
-    Paying now to widen margins, layer defenses, and especially build algorithm
-    agility and flexible hardware before an assumption breaks, versus keeping a
-    fixed-algorithm design whose hardware cannot be patched if it does.
+    Paying for margins and layering before an assumption fails versus committing to disruptive
+    algorithm agility and flexible hardware; hardware migration is riskiest from a partially
+    hardened state even though agility gives the highest expected information gain.
   horizon: 14
 active_inference:
   inference_problem: >-
-    The cryptography owner cannot directly see whether a deployed system is a rigid
-    assumption-bound design, hardened but not agile, or genuinely agile with flexible
-    hardware; it must infer posture from noisy signals of assumptions under stress,
-    hedges absorbing pressure, and upgrades absorbed cleanly.
+    The platform owner must infer whether the deployed system is a rigid assumption-bound
+    design, hardened but not agile, or genuinely agile with flexible hardware. Stress observations
+    can arise from both rigid and hardened systems, hedge observations are common to hardened
+    and agile postures, and a clean upgrade is only weakly visible until agility is actually
+    in place.
   epistemic_value: >-
-    Margins, layering, and agility build generate different stress readouts, so
-    information gain favors probes that distinguish a rigid design from a hardened
-    one and a hardened design from an agile one; observing whether a hedge holds or
-    an upgrade is absorbed resolves where the next investment belongs.
+    Building algorithm agility and flexible hardware (u2) carries the most information: it
+    maximizes IG at 210 of 231 grid beliefs (mean IG 0.255, versus 0.234 for layering and
+    0.165 for margins) because hardware migration spreads predicted next states across rigid,
+    hardened, and agile outcomes. Layering (u1) leads IG on 21/231 beliefs near the hardened-agile
+    boundary, and margins (u0) never maximize IG on the grid. In the seed-0 t=0 hedge posterior,
+    u2 edges u1 on IG (0.256 vs 0.251), yet u1 still wins the policy on pragmatic value.
   pragmatic_value: >-
-    C prefers o[2] clean upgrade absorption over o[1] hedge absorbing pressure over
-    o[0] assumption under stress; widening margins moves a rigid design to hardened,
-    building agility and flexible hardware moves hardened to agile, and layering
-    sustains resilient absorption once agile.
+    C = (-2.2, 0.4, 2.2) values a cleanly absorbed upgrade most and a holding hedge positively.
+    At pure rigid design (s0) widening margins is clearly optimal (neg-EFE 0.080, p=0.999);
+    at pure hardened-but-not-agile (s1) layering wins (neg-EFE 0.856, p=0.999) because its
+    0.54 chance of agile beats the 0.40 fallback risk of hardware migration; at pure agile
+    design (s2) agility and flexible hardware wins (neg-EFE 0.873, p=0.999) while layering
+    loses ground. In the seed-0 hedge mixture u1 layering is selected first (neg-EFE 0.330
+    vs 0.153 for margins and 0.136 for agility), confirming that the lower-risk bridge beats
+    the higher-IG migration when the belief is mostly hardened.
   policy_reading: >-
-    The policy should widen margins when belief is rigid, invest in algorithm agility
-    and flexible hardware when belief is hardened but not agile, and layer defense in
-    depth when belief is agile; switches occur as noisy stress observations change
-    which posture is credible, producing a staged hardening-then-agility cycle.
+    Design intent: widen margins when rigid, layer defenses when hardened (avoiding risky
+    hardware migration from a partially hardened state), and build or sustain agility and
+    flexible hardware once agile. On seed 0 the opening hedge observation splits belief between
+    rigid and hardened (q=(0.430, 0.440, 0.130)), so the policy starts with layering (p=0.908)
+    and then uses all three actions: counts u0/u1/u2 = [2, 7, 5] over 14 steps, sequence [1,
+    0, 1, 2, 2, 0, 1, 1, 2, 1, 1, 1, 2, 2]. Switches follow stress, hedge, and clean-upgrade
+    observations; no action exceeds 0.50 share at seed 0, and seeds 0-4 pass with maximum
+    share 0.50-0.57, so this is not a single-seed tie artifact.
 interoperability:
   consumes:
   - port: assumption_risk_signal
     semantic_type: risk
-    description: Observation of attacks or cryptanalytic progress that weakens a cryptographic assumption used by the system.
+    description: >-
+      Observation of attacks or cryptanalytic progress that weakens a cryptographic assumption
+      used by the system.
   - port: hardware_agility_constraint
     semantic_type: state
-    description: Observation of whether keys live in fixed-algorithm secure chips or hardware security modules that cannot be patched like software.
+    description: >-
+      Observation of whether keys live in fixed-algorithm secure chips or hardware security
+      modules that cannot be patched like software.
   exposes:
   - port: crypto_upgrade_path
     semantic_type: option
-    description: Three-level signal (widen margins, layer defense in depth, or build algorithm agility and flexible hardware) that downstream hardware and security models can treat as an observation.
+    description: >-
+      Three-level signal (widen margins u0, layer defense in depth u1, or build algorithm
+      agility and flexible hardware u2) that downstream hardware and security models can treat
+      as an observation.
 evaluation:
   success_signal: >-
-    Cryptographic systems ship with wide margins, replaceable algorithms, and layered
-    defenses at ordinary release cadence, and a weakened algorithm is replaced through
-    a scheduled upgrade rather than a crisis.
+    Cryptographic systems ship with wide margins, replaceable algorithms, and layered defenses
+    at ordinary release cadence, and a weakened algorithm is replaced through a scheduled
+    upgrade rather than a crisis.
   failure_signal: >-
-    Systems remain tied to fixed assumptions and un-patchable hardware, so a weakened
-    algorithm cannot be replaced without breaking deployments.
+    Systems remain tied to fixed assumptions and un-patchable hardware, so a weakened algorithm
+    cannot be replaced without breaking deployments.
   observable_metrics:
   - time from weakened assumption to replacement algorithm in production
   - number of independent cryptographic approaches layered in a system
-  - share of deployed secure chips and hardware security modules that support algorithm agility
+  - >-
+    share of deployed secure chips and hardware security modules that support algorithm agility
   - security margin maintained against improved attacks
 assumptions_and_limits:
 - >-
-  This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference
-  behavior with state-contingent hardening actions and belief-driven switching; it
-  is not an empirical forecast or a test of the 2027 prediction.
+  This 3x3x3 crypto-agility POMDP is a qualitative illustration, not a forecast or empirical
+  test of the 2027 prediction; A/B/C/D/E are hand-set priors.
 - >-
-  The model collapses three design responses (margins, defense in depth, and
-  agility with flexible hardware) into three actions and cannot represent the
-  cryptographic or hardware details of any real deployment.
+  Wide margins, defense in depth, and agility/flexible hardware collapse into three slices,
+  leaving out concrete algorithms, key management, and hardware-module architectures.
 - >-
-  Matrix entries are illustrative priors chosen to encode the essay's qualitative
-  claims, not estimates fitted to cryptanalysis or hardware adoption data.
+  The 0.40 fallback risk from hardened to rigid under hardware migration is an illustrative
+  device that makes layering safer; real migration risk depends on supply chains and standards
+  absent here.
+- >-
+  Seeds 0-4 all pass with max single-action share 0.50-0.57 and positive preference gain;
+  clearing these illustrative thresholds does not show real crypto-agility effectiveness.

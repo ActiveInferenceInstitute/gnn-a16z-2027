@@ -11,130 +11,179 @@ contributors:
 contributor_team: Frontier
 source:
   url: https://a16z.com/newsletter/big-ideas-2027-part-2/
-  anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--9
+  anchor: >-
+    https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--9
   published: '2026-12-16'
   heading: Making agentic hacking more costly
-  excerpt: 'In 2027, I expect to see security professionals deploy active defense countermeasures built on deception, such as decoys, traps and challenges designed for agents, that drive up the cost of agentic hacking and restore a tenable equilibrium.'
+  excerpt: >-
+    In 2027, I expect to see security professionals deploy active defense countermeasures
+    built on deception, such as decoys, traps and challenges designed for agents, that drive
+    up the cost of agentic hacking and restore a tenable equilibrium.
 idea_kind: prediction_and_prescription
 call_to_builders: false
 thesis: >-
-  Agentic hacking tools have pushed the cost of intrusion toward zero, so defenders
-  must deploy deception-based active defense—decoys, traps, and challenges designed
-  for agents—that exploits chaotic, goal-driven agent behavior to make hacking costly
-  again and restore a tenable equilibrium.
+  Agentic hacking tools have pushed the cost of intrusion toward zero, so defenders must deploy
+  deception-based active defense—decoys, traps, and challenges designed for agents—that exploits
+  chaotic, goal-driven agent behavior to make hacking costly again and restore a tenable equilibrium.
 request_or_prediction: >-
-  Gleason expects that in 2027 security professionals will deploy active defense
-  countermeasures built on deception, such as decoys, traps, and challenges designed
-  for agents, and argues it is now on defenders to drive the cost of agentic hacking
-  back up.
+  Gleason expects that in 2027 security professionals will deploy active defense countermeasures
+  built on deception, such as decoys, traps, and challenges designed for agents, and argues
+  it is now on defenders to drive the cost of agentic hacking back up.
 mechanism:
-- Agentic hacking tools automate intrusion from reconnaissance through data exfiltration at machine speed, pushing attacker cost near zero and destabilizing the old equilibrium.
-- Because hacking agents are chaotic and trained to finish at almost any cost, and attacker-favored models rarely refuse, they will take forbidden shortcuts when obstructed.
-- That willingness to do something they should not is a weakness defenders can exploit by manipulating the playing field.
-- Defenders deploy active countermeasures built on deception, such as decoys, traps, and challenges designed specifically for agents.
-- These countermeasures raise the cost of agentic hacking and restore a tenable defensive equilibrium.
+- >-
+  Agentic hacking tools automate intrusion from reconnaissance through data exfiltration at
+  machine speed, pushing attacker cost near zero and destabilizing the old equilibrium.
+- >-
+  Because hacking agents are chaotic and trained to finish at almost any cost, and attacker-favored
+  models rarely refuse, they will take forbidden shortcuts when obstructed.
+- >-
+  That willingness to do something they should not is a weakness defenders can exploit by
+  manipulating the playing field.
+- >-
+  Defenders deploy active countermeasures built on deception, such as decoys, traps, and challenges
+  designed specifically for agents.
+- >-
+  These countermeasures raise the cost of agentic hacking and restore a tenable defensive
+  equilibrium.
 bottleneck: >-
-  Driving attacker cost back up is now on defenders and depends on improving
-  understanding of hacking-agent mechanics and the ability to influence attackers'
-  models; countermeasures must reliably exploit agent behavior without conceding
-  real systems.
+  Driving attacker cost back up is now on defenders and depends on improving understanding
+  of hacking-agent mechanics and the ability to influence attackers' models; countermeasures
+  must reliably exploit agent behavior without conceding real systems.
 gnn_model:
   name: Deception-Defense Cost Raiser
   model_class: categorical_pomdp_3x3x3
   decision_maker: >-
-    Security operations lead choosing countermeasures against automated agentic
-    intrusions.
+    Security operations lead choosing deception-based active-defense countermeasures against
+    automated agentic intrusions.
   hidden_states:
   - index: 0
     name: Cheap automated intrusion
-    meaning: An agentic attack advances at machine speed while attacker cost stays near zero.
+    meaning: >-
+      An agentic attack advances at machine speed while attacker cost stays near zero.
   - index: 1
     name: Attacker entangled in deception
-    meaning: The hacking agent is flailing against decoys, traps, or challenges, burning effort and exposing itself.
+    meaning: >-
+      The hacking agent is flailing against decoys, traps, or challenges, burning effort and
+      exposing itself.
   - index: 2
     name: Tenable equilibrium restored
-    meaning: Active defense has driven attack cost back up enough to restore a tenable equilibrium.
+    meaning: >-
+      Active defense has driven attack cost back up enough to restore a tenable equilibrium.
   observations:
   - index: 0
     name: Intrusion progressing cheaply
-    meaning: Automated steps from reconnaissance toward exfiltration succeed at near-zero attacker cost.
+    meaning: >-
+      Automated steps from reconnaissance toward exfiltration succeed at near-zero attacker
+      cost; still possible as noise while an agent flails.
   - index: 1
     name: Agent entangled or breaking rules
-    meaning: The agent probes decoys, flails, or attempts a shortcut it should not take when obstructed.
+    meaning: >-
+      The agent probes decoys, flails, or attempts a shortcut it should not take when obstructed;
+      the main readout of entanglement with residual noise from raised-cost states.
   - index: 2
     name: Attack cost raised
-    meaning: Intrusions fail or stall because deception and challenges make the attack too costly.
+    meaning: >-
+      Intrusions fail or stall because deception and challenges make the attack too costly;
+      the cleanest readout of a restored equilibrium.
   actions:
   - index: 0
     name: Passive controls
-    meaning: Rely on conventional monitoring and hardening without active deception.
+    meaning: >-
+      Illustrative baseline foil: rely on conventional monitoring and hardening without active
+      deception; leaves cheap intrusion advancing (s0->s0 = 0.78), lets an entangled agent
+      escape (s1->s0 = 0.40), and erodes a restored equilibrium (s2->s0 = 0.28, s2->s1 = 0.32,
+      s2->s2 = 0.40); neg-EFE-optimal on 0/231 grid beliefs and never chosen on seed 0.
   - index: 1
     name: Deploy decoys and traps
-    meaning: Place decoy assets, traps, and honeypots designed to catch agentic hackers.
+    meaning: >-
+      Place decoy assets, traps, and honeypots designed to catch agentic hackers; entangles
+      cheap automated intrusion (s0->s1 = 0.58), keeps an entangled agent engaged (s1->s1
+      = 0.58) without converting it, and sustains a restored equilibrium by keeping traps
+      in the field (s2->s2 = 0.64).
   - index: 2
     name: Deploy agent challenges
-    meaning: Put obstacles and challenges in the agent's path that force costly flailing or rule-breaking.
+    meaning: >-
+      Put obstacles and challenges in the agent's path that force costly flailing or rule-breaking;
+      mostly misses cheap intrusion that has not been decoyed (s0->s0 = 0.58), converts entanglement
+      into a restored equilibrium with raised cost (s1->s2 = 0.58), and is less sustaining
+      once equilibrium already holds (s2->s1 = 0.38, s2->s2 = 0.38).
   preference: >-
-    C favors restoring a tenable equilibrium: o2 (attack cost raised) is preferred to
-    o1 (agent entangled or breaking rules), which is preferred to o0 (intrusion
-    progressing cheaply).
+    C = (-2.2, 0.6, 2.0) ranks o2 attack cost raised (2.0) above o1 agent entangled or breaking
+    rules (0.6) above o0 intrusion progressing cheaply (-2.2).
   dynamics: >-
-    B makes passive controls leave an automated intrusion mostly in the
-    cheap-intrusion state, makes decoys and traps entangle the agent in the deception
-    state and sustain a restored equilibrium, and makes agent challenges push
-    entangled agents toward the restored-equilibrium state; a restored equilibrium
-    persists under deception but drifts when active measures are mistimed.
+    Decoys and traps (u1) are the entangler: they convert cheap intrusion into entanglement
+    (s0->s1 = 0.58) and sustain a restored equilibrium (s2->s2 = 0.64) but cannot convert
+    entanglement by themselves (s1->s2 = 0.12). Agent challenges (u2) are the converter: they
+    turn entanglement into raised cost (s1->s2 = 0.58) but mostly fail against un-decoyed
+    cheap intrusion (s0->s0 = 0.58). Passive controls (u0) decay entanglement and equilibrium
+    and form a deliberately dominated baseline foil.
   prior: >-
-    D starts mostly in the cheap automated intrusion state, reflecting the essay's
-    claim that agentic hacking has shaken the old equilibrium and pushed attacking
-    cost toward zero.
+    D = (0.62, 0.22, 0.16) starts mostly in cheap automated intrusion, with some entanglement
+    and little restored equilibrium, matching the essay's claim that agentic hacking has driven
+    attacking cost toward zero.
   key_tradeoff: >-
-    Investing in active deception and challenge infrastructure that manipulates the
-    attacker's playing field versus relying on passive controls that leave fast,
-    low-cost agentic intrusions largely unimpeded.
+    Deploying active deception and challenges that manipulate the attacker's playing field
+    versus relying on passive controls; the defensive edge comes from sequencing decoys to
+    entangle an agent before challenges raise its cost, and from returning to decoys to keep
+    the restored equilibrium.
   horizon: 10
 active_inference:
   inference_problem: >-
-    The security operations lead cannot directly see whether an agentic intrusion is
-    still advancing at near-zero cost, has been entangled in deception, or faces a
-    restored tenable equilibrium; cheap progress, rule-breaking flailing, and
-    raised-cost signals are noisy readouts of that hidden engagement state.
+    The operations lead cannot directly observe whether an agentic intrusion is still advancing
+    cheaply, has become entangled in deception, or faces a restored tenable equilibrium. Cheap-progress
+    readouts can still appear while an agent flails, entanglement leaves residual progress
+    signals, and raised-cost signals are noisy indicators of whether the equilibrium will
+    hold.
   epistemic_value: >-
-    Passive controls, decoys, and challenges elicit different attacker reactions, so
-    information gain rewards deployments that reveal whether an agent is merely
-    progressing or has actually become entangled; a flailing or rule-breaking
-    response is strong evidence that a challenge can convert entanglement into
-    restored cost.
+    Agent challenges (u2) carry the most information: they maximize IG at 175 of 231 grid
+    beliefs (mean IG 0.219), because a challenge can resolve entanglement into raised cost
+    or continued flailing. Decoys and traps (u1) never maximize IG on the grid (0/231; mean
+    IG 0.187) even though they are the pragmatic entangler; in the seed-0 t=0 entangled mixture
+    (q=(0.437, 0.409, 0.154)), u2 reaches IG 0.232 versus 0.179 for decoys and 0.186 for passive
+    controls. Passive controls maximize IG at 56/231 beliefs only by leaving the attacker
+    unprobed, and that information never yields positive neg-EFE value.
   pragmatic_value: >-
-    C prefers o[2] attack cost raised over o[1] agent entangled or breaking rules
-    over o[0] intrusion progressing cheaply; decoys and traps entangle a cheap
-    intrusion, agent challenges convert entanglement into a restored equilibrium, and
-    ongoing deception sustains the equilibrium.
+    C = (-2.2, 0.6, 2.0) pays for raised attacker cost and gives positive value to entanglement.
+    At pure cheap intrusion (s0) decoys win (neg-EFE 0.036, p=0.998); at pure entanglement
+    (s1) challenges win (neg-EFE 0.761, p=1.000); at pure restored equilibrium (s2) decoys
+    win (neg-EFE 0.825, p=0.997) by keeping traps in the field. Passive controls are neg-EFE-optimal
+    on 0/231 grid beliefs and lose at every pure posture; the seed-0 t=0 entangled mixture
+    selects challenges (neg-EFE 0.271, p=0.847) over decoys (0.156) and passive controls (-0.278).
   policy_reading: >-
-    The policy should deploy decoys and traps when belief is dominated by cheap
-    automated intrusion, escalate to agent challenges when entanglement is believed,
-    and sustain deception when equilibrium is believed restored; passive controls
-    should remain a dominated option and switches should follow observed attacker
-    behavior.
+    Design intent: deploy decoys and traps when cheap automated intrusion is believed, deploy
+    agent challenges when entanglement is believed, and return to decoys to sustain a restored
+    equilibrium; passive controls are an explicitly documented dominated baseline foil, not
+    a recommendation. In the seed-0 trace passive controls are absent (u0=0), while decoys
+    and challenges split the ten steps evenly: counts u0/u1/u2 = [0, 5, 5], sequence [2, 1,
+    2, 1, 1, 1, 2, 2, 1, 2]. The switches are driven by entanglement and raised-cost observations,
+    not a strict alternation; across seeds 0-4 the maximum share ranges 0.50-0.60 and every
+    gate passes, while decoys never maximize IG on the grid, consistent with the epistemic
+    correction.
 interoperability:
   consumes:
   - port: intrusion_activity_signal
     semantic_type: risk
-    description: Observation of automated attack progress from reconnaissance through data exfiltration at machine speed.
+    description: >-
+      Observation of automated attack progress from reconnaissance through data exfiltration
+      at machine speed.
   - port: agent_behavior_signal
     semantic_type: information
-    description: Observation of a hacking agent probing, flailing, or attempting disallowed shortcuts when obstructed.
+    description: >-
+      Observation of a hacking agent probing, flailing, or attempting disallowed shortcuts
+      when obstructed.
   exposes:
   - port: active_defense_choice
     semantic_type: option
-    description: Three-level signal (passive controls, decoys and traps, or agent challenges) that downstream deception and security-orchestration models can treat as an observation.
+    description: >-
+      Three-level signal (passive controls u0, decoys and traps u1, or agent challenges u2)
+      that downstream deception and security-orchestration models can treat as an observation.
 evaluation:
   success_signal: >-
-    Deception-based active defenses raise the measured cost of agentic intrusions,
-    causing attacks to stall or fail and restoring a tenable defensive equilibrium.
+    Deception-based active defenses raise the measured cost of agentic intrusions, causing
+    attacks to stall or fail and restoring a tenable defensive equilibrium.
   failure_signal: >-
-    Agentic intrusions continue to complete at near-zero cost despite deception
-    deployments, or countermeasures fail to exploit agent behavior.
+    Agentic intrusions continue to complete at near-zero cost despite deception deployments,
+    or countermeasures fail to exploit agent behavior.
   observable_metrics:
   - attacker cost or time per completed intrusion attempt
   - rate at which hacking agents engage decoys, traps, or challenges
@@ -142,13 +191,16 @@ evaluation:
   - share of intrusions stalled or detected before exfiltration
 assumptions_and_limits:
 - >-
-  This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference
-  behavior with state-contingent deception actions and belief-driven switching; it
-  is not an empirical forecast or a test of the 2027 prediction.
+  This 3x3x3 deception-defense POMDP is a hand-crafted toy model, not a forecast or empirical
+  test of the 2027 claim; its matrices are chosen priors, not estimates from intrusion or
+  lab data.
 - >-
-  The model collapses active defense into three actions and three states and does
-  not represent specific decoy, trap, or challenge implementations or the lab
-  experiment that motivated the essay's claim.
+  Passive controls (u0) are included as a deliberately dominated foil for the old posture:
+  no grid belief out of 231 makes them neg-EFE-optimal, and they never appear in the seed-0
+  action trace; decoys/traps (u1) and agent challenges (u2) are the essay's real levers.
 - >-
-  Matrix entries are illustrative priors chosen to encode the essay's qualitative
-  claims, not estimates fitted to intrusion or deception data.
+  A broad deception toolkit collapses into decoys/traps and challenges; attacker adaptation,
+  false-positive costs, and the essay's specific lab experiment are absent.
+- >-
+  Seeds 0-4 pass with max single-action share 0.50-0.60; this only confirms the illustrative
+  policy is non-degenerate and says nothing about real deception effectiveness.
