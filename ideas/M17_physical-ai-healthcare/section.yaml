@@ -74,9 +74,10 @@ gnn_model:
     C favors expanded care supply: o2 (expanded care supply) is most preferred, o1
     (partial automation value) next, and o0 (staffing constraint) least preferred.
   dynamics: >-
-    B encodes action-conditioned automation progress: keeping tasks human-only holds s0;
-    deploying partial physical AI moves s0 to s1 and can reach s2; scaling across tasks
-    moves s1 strongly to s2 and makes s2 sticky.
+    B encodes action-conditioned automation progress: keeping tasks human-only holds s0
+    and lets readiness decay; deploying partial physical AI moves s0 to s1; scaling
+    across tasks moves s1 strongly to s2 but premature scaling from s0 delivers little
+    value.
   prior: >-
     D starts mostly in the human-only bottleneck state, reflecting the essay's starting
     point that care still depends on scarce hands-on staff.
@@ -85,6 +86,27 @@ gnn_model:
     staying with human-only staffing that is expensive and hard to staff and caps care
     supply.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The hospital operations leader cannot directly observe how automatable each
+    hands-on task currently is; staffing constraints, partial automation value, and
+    expanded care supply are noisy signals of whether a task is human-only, partially
+    assisted, or scaled across tasks.
+  epistemic_value: >-
+    Deploying partial physical AI generates observations about robot reliability and
+    staffing relief, and the information-gain term rewards partial deployments that most
+    clearly reveal whether a task is ready to scale across clinical and behind-the-scenes
+    settings.
+  pragmatic_value: >-
+    C ranks expanded care supply above partial automation value and above staffing
+    constraints; actions achieve it by deploying partial physical AI to return physician
+    hours and then scaling tasks once reliability is demonstrated.
+  policy_reading: >-
+    The expected policy deploys partial physical AI from the human-only bottleneck,
+    scales across tasks once partial automation value is observed, and avoids premature
+    scaling before reliability is evident. A trajectory that keeps every task human-only
+    despite staffing pressure or scales immediately without partial evidence would
+    indicate poor state inference.
 interoperability:
   consumes:
   - port: task_automation_readiness
@@ -117,7 +139,8 @@ assumptions_and_limits:
   - >-
     This is a coarse 3x3x3 categorical POMDP that formalizes the essay's task-automation
     logic; it is not an empirical forecast of hospital robotics adoption or a test of
-    the thesis.
+    the thesis. Its v2 refinement makes action suitability state-contingent so the
+    simulated policy switches between partial deployment and scaling as beliefs change.
   - >-
     The model collapses many clinical and behind-the-scenes tasks, robot capability,
     hardware cost, and staffing constraints into three states and three actions.

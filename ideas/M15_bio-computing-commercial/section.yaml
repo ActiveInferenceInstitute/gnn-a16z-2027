@@ -76,8 +76,8 @@ gnn_model:
   dynamics: >-
     B encodes action-conditioned viability: deferring lets tissue decay toward the
     fragile state; validating in drug discovery moves s0 to s1 and can reach s2; scaling
-    toward a new architecture pushes s1 to s2 but risks tissue failure from a fragile
-    s0 base.
+    toward a new architecture moves s1 strongly to s2 but mostly fails from a fragile s0
+    base.
   prior: >-
     D starts mostly in the fragile tissue-demo state, reflecting the essay's warning
     that living things die and that bio-computing is only now approaching first
@@ -86,6 +86,27 @@ gnn_model:
     Investing early in validation or architecture-scale ambition while tissue viability
     is fragile versus deferring to silicon and risking missing the inflection point.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The venture lead cannot directly see whether a neuron-on-chip platform is a fragile
+    tissue demo, a viable large-scale assay, or a commercial architecture; viability
+    failures, validation signals, and commercial traction are noisy indicators that must
+    be integrated to estimate maturity.
+  epistemic_value: >-
+    Validation assays in drug discovery and testing generate the observations that
+    separate fragile tissue from genuinely viable cultures, and the information-gain term
+    rewards validation steps that clarify whether tissue viability and microfluidics are
+    mature enough to merit scaling.
+  pragmatic_value: >-
+    C ranks commercial traction above validation signal and above viability failure;
+    actions pursue it by using validation to build a viable assay and then scaling toward
+    a new architecture only from a viable base.
+  policy_reading: >-
+    The expected policy validates early when the platform is mostly fragile, scales once
+    validation signals a viable large-scale assay, and avoids indefinite deferral because
+    deferral decays viability. Repeated premature scaling from a fragile state or
+    permanent deferral would indicate the model is ignoring its belief about tissue
+    maturity.
 interoperability:
   consumes:
   - port: tissue_viability_signal
@@ -118,7 +139,8 @@ assumptions_and_limits:
   - >-
     This is a coarse 3x3x3 categorical POMDP that formalizes the essay's validation-gate
     decision; it is not an empirical forecast of bio-computing viability or market
-    adoption.
+    adoption. Its v2 refinement makes action suitability state-contingent so the
+    simulated policy switches between validation and scaling as beliefs change.
   - >-
     The model collapses microfluidics, bio-manufacturing, tissue viability, and
     commercial adoption into three states and three actions and does not model the

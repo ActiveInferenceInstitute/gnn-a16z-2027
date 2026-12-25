@@ -73,9 +73,10 @@ gnn_model:
     (trace-trained progress) next, and o0 (physical bottleneck) least preferred.
   dynamics: >-
     B encodes action-conditioned movement along the R&D learning path: modeling nature
-    alone keeps the system in s0; collecting and training on expert traces moves s0
-    toward s1 and s1 toward s2; closed-loop R&D with experimental feedback moves s1
-    strongly to s2 and makes s2 sticky.
+    alone holds s0 but lets trace-trained capability decay toward nature-only; collecting
+    and training on expert traces moves s0 to s1 and sustains s2 as fresh expert grading
+    arrives; closed-loop R&D moves s1 strongly to s2, but premature closed-loop use from
+    s0 barely advances.
   prior: >-
     D starts mostly in the nature-only state with some trace activity, reflecting the
     essay's observation that modeling nature is the natural default and R&D-trace
@@ -85,6 +86,27 @@ gnn_model:
     programs versus staying with cheaper nature-modeling data that remains bottlenecked
     by slow physical experiments.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The platform cannot directly observe whether its model is merely modeling nature,
+    has become a trace-trained R&D apprentice, or is genuinely running closed-loop R&D;
+    it must infer capability stage from noisy progress signals such as physical
+    bottlenecks, expert-trace gains, and R&D outcomes.
+  epistemic_value: >-
+    Collecting and training on expert traces produces observations that distinguish
+    nature-only behavior from real R&D judgment, and the information-gain term rewards
+    trace collection and feedback steps that most reduce uncertainty about the model's
+    capability stage.
+  pragmatic_value: >-
+    C ranks R&D outcome gains above trace-trained progress and above the physical
+    bottleneck; actions reach them by investing in expert-trace data early and then
+    closing the loop with experiments so outcomes compound.
+  policy_reading: >-
+    The policy should invest in expert-trace collection while the platform is uncertain
+    and near nature-only, shift into closed-loop R&D once trace-trained capability is
+    evident, and return to trace collection when feedback data are stale. A trajectory
+    that never leaves nature-only or that runs closed-loop R&D before traces exist would
+    show the inference is failing.
 interoperability:
   consumes:
   - port: expert_rnd_trace_stream
@@ -118,7 +140,8 @@ assumptions_and_limits:
   - >-
     This is a coarse 3x3x3 categorical POMDP that formalizes the essay's R&D-learning
     logic; it is not an empirical forecast of AI R&D performance or a test of the
-    thesis.
+    thesis. Its v2 refinement makes action suitability state-contingent so the simulated
+    policy switches between trace collection and closed-loop R&D as beliefs change.
   - >-
     The model compresses a rich data-collection and training pipeline into three states
     and three actions and does not represent scaling laws, data cost, or experiment
