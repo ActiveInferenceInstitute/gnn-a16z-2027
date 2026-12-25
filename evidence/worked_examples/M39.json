@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M39",
+  "number": 39,
+  "model_name": "Pre-Intent Proactive Commerce",
+  "section": "What We Buy, Watch, and Play",
+  "title": "Agents and devices unlock ‘proactive commerce’: buy before you ask",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Under-informed context",
+      "Signal-rich ambiguous need",
+      "Inferred need confirmed"
+    ],
+    "observations": [
+      "Mismatched or uncertain need",
+      "Plausible product suggestion",
+      "Well-matched proactive purchase"
+    ],
+    "actions": [
+      "Wait for explicit request",
+      "Suggest from device signals",
+      "Buy proactively"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Plausible product suggestion",
+    "prior_D": [
+      0.58,
+      0.29,
+      0.13
+    ],
+    "posterior_q0": [
+      0.38688158988952637,
+      0.5480822920799255,
+      0.06503612548112869
+    ],
+    "prior_predictive_expected_preference": -0.27723,
+    "observed_preference_C_o0": 0.25,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Wait for explicit request",
+        "predicted_next_state": [
+          0.6479544208198785,
+          0.26875486873090265,
+          0.08329071789979935
+        ],
+        "predicted_observation": [
+          0.5010049491204321,
+          0.3532547009557485,
+          0.1457403573743999
+        ],
+        "expected_utility": -0.44914433974184104,
+        "info_gain": 0.2380013071713165,
+        "neg_efe": -0.21114303257052452,
+        "policy_probability": 1.4578274393281168e-07,
+        "pymdp_neg_efe": -0.21114271879196167,
+        "pymdp_policy_probability": 1.4578363050077314e-07
+      },
+      {
+        "index": 1,
+        "action_label": "Suggest from device signals",
+        "predicted_next_state": [
+          0.1702501371502876,
+          0.5650139032304287,
+          0.26473596706986424
+        ],
+        "predicted_observation": [
+          0.2105689825117588,
+          0.4727219611853361,
+          0.3167090637534856
+        ],
+        "expected_utility": 0.5309289811588822,
+        "info_gain": 0.27596660085525226,
+        "neg_efe": 0.8068955820141345,
+        "policy_probability": 0.9974264349998683,
+        "pymdp_neg_efe": 0.8068955540657043,
+        "pymdp_policy_probability": 0.997426450252533
+      },
+      {
+        "index": 2,
+        "action_label": "Buy proactively",
+        "predicted_next_state": [
+          0.3894719304144383,
+          0.39208449900150294,
+          0.21844357803463937
+        ],
+        "predicted_observation": [
+          0.3401546435758472,
+          0.3994105666667223,
+          0.26043479720801116
+        ],
+        "expected_utility": 0.1386612762501836,
+        "info_gain": 0.32766447304766155,
+        "neg_efe": 0.46632574929784515,
+        "policy_probability": 0.0025734192173877883,
+        "pymdp_neg_efe": 0.46632570028305054,
+        "pymdp_policy_probability": 0.0025734184309840202
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Suggest from device signals",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Suggest from device signals",
+    "max_abs_efe_error": 3.137785628548606e-07,
+    "max_abs_policy_probability_error": 1.5252664686826733e-08,
+    "interpretation": "At t=0 the observation o_1='Plausible product suggestion' (C=+0.2500) updates the prior D=(0.5800, 0.2900, 0.1300) to q_0=(0.3869, 0.5481, 0.0650). Action u_1='Suggest from device signals' has the highest computed policy probability (0.997426), combining EU=+0.530929 and IG=+0.275967 (neg-EFE=+0.806896). The sampled action was the same, u_1='Suggest from device signals' (policy probability 0.997426). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M39/extracted.json",
+    "simulation": "models/M39/simulation.json"
+  }
+}

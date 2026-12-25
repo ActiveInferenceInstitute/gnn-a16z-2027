@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M24",
+  "number": 24,
+  "model_name": "Trust-Moat Investment Game",
+  "section": "Trust Under Fire",
+  "title": "Security is the New Moat",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Exposed and distrusted",
+      "Investing in security",
+      "Trust moat established"
+    ],
+    "observations": [
+      "Breach or trust loss",
+      "Hardening visible but unproven",
+      "Trusted protector"
+    ],
+    "actions": [
+      "Rely on obscurity",
+      "Invest in security hardening",
+      "Compete on features"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Hardening visible but unproven",
+    "prior_D": [
+      0.55,
+      0.25,
+      0.2
+    ],
+    "posterior_q0": [
+      0.4049079716205597,
+      0.4907975196838379,
+      0.10429446399211884
+    ],
+    "prior_predictive_expected_preference": -0.495,
+    "observed_preference_C_o0": 0.0,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Rely on obscurity",
+        "predicted_next_state": [
+          0.5382208417356015,
+          0.3366257478296757,
+          0.1251533657312393
+        ],
+        "predicted_observation": [
+          0.43763679443597797,
+          0.3658895528018475,
+          0.19647360805869102
+        ],
+        "expected_utility": -0.6029079659432174,
+        "info_gain": 0.2740019012747683,
+        "neg_efe": -0.32890606466844907,
+        "policy_probability": 5.1936565464604446e-11,
+        "pymdp_neg_efe": -0.32890594005584717,
+        "pymdp_policy_probability": 5.193649330048622e-11
+      },
+      {
+        "index": 1,
+        "action_label": "Invest in security hardening",
+        "predicted_next_state": [
+          0.07024539634585382,
+          0.40766870006918904,
+          0.5220858588814735
+        ],
+        "predicted_observation": [
+          0.1319079707711935,
+          0.3665214591771364,
+          0.5015705253481865
+        ],
+        "expected_utility": 0.9241563864424823,
+        "info_gain": 0.24173204999112147,
+        "neg_efe": 1.1658884364336037,
+        "policy_probability": 0.9993254302571039,
+        "pymdp_neg_efe": 1.1658885478973389,
+        "pymdp_policy_probability": 0.9993253946304321
+      },
+      {
+        "index": 2,
+        "action_label": "Compete on features",
+        "predicted_next_state": [
+          0.17368097737431526,
+          0.48895703703165055,
+          0.3373619408905506
+        ],
+        "predicted_observation": [
+          0.21015152712613344,
+          0.41196746822148567,
+          0.37788095994889737
+        ],
+        "expected_utility": 0.4193235820569099,
+        "info_gain": 0.2862336488127635,
+        "neg_efe": 0.7055572308696734,
+        "policy_probability": 0.0006745696909595444,
+        "pymdp_neg_efe": 0.7055572271347046,
+        "pymdp_policy_probability": 0.0006745673599652946
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Invest in security hardening",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Invest in security hardening",
+    "max_abs_efe_error": 1.24612601903884e-07,
+    "max_abs_policy_probability_error": 3.562667172385403e-08,
+    "interpretation": "At t=0 the observation o_1='Hardening visible but unproven' (C=+0.0000) updates the prior D=(0.5500, 0.2500, 0.2000) to q_0=(0.4049, 0.4908, 0.1043). Action u_1='Invest in security hardening' has the highest computed policy probability (0.999325), combining EU=+0.924156 and IG=+0.241732 (neg-EFE=+1.165888). The sampled action was the same, u_1='Invest in security hardening' (policy probability 0.999325). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M24/extracted.json",
+    "simulation": "models/M24/simulation.json"
+  }
+}

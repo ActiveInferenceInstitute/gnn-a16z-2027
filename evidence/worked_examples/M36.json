@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M36",
+  "number": 36,
+  "model_name": "Revision-History Talent Signal",
+  "section": "The New Founder Class",
+  "title": "The hiring signal is in the edit history",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Polished output, opaque process",
+      "Revision behavior observed",
+      "Verified intervention judgment"
+    ],
+    "observations": [
+      "Finished product only",
+      "Revision moves and rationale",
+      "Intervention judgment confirmed"
+    ],
+    "actions": [
+      "Judge the finished artifact",
+      "Run a revision interview",
+      "Center revision history in hiring"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Finished product only",
+    "prior_D": [
+      0.7,
+      0.22,
+      0.08
+    ],
+    "posterior_q0": [
+      0.9330143332481384,
+      0.0601503811776638,
+      0.006835270207375288
+    ],
+    "prior_predictive_expected_preference": -0.8637999999999999,
+    "observed_preference_C_o0": -2.2,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Judge the finished artifact",
+        "predicted_next_state": [
+          0.7565276690153405,
+          0.18695146834012122,
+          0.0565208472777158
+        ],
+        "predicted_observation": [
+          0.6228298591302708,
+          0.26534524624110206,
+          0.11182487926180475
+        ],
+        "expected_utility": -1.0033838997107885,
+        "info_gain": 0.2089961792762761,
+        "neg_efe": -0.7943877204345123,
+        "policy_probability": 1.5749623929342323e-08,
+        "pymdp_neg_efe": -0.7943875193595886,
+        "pymdp_policy_probability": 1.57496522490419e-08
+      },
+      {
+        "index": 1,
+        "action_label": "Run a revision interview",
+        "predicted_next_state": [
+          0.13450444033369421,
+          0.771524252621457,
+          0.09397129167802633
+        ],
+        "predicted_observation": [
+          0.23305590846361593,
+          0.5634773662245832,
+          0.20346670994497837
+        ],
+        "expected_utility": 0.18298751892384607,
+        "info_gain": 0.184537390533567,
+        "neg_efe": 0.36752490945741306,
+        "policy_probability": 0.9999984197371462,
+        "pymdp_neg_efe": 0.3675249218940735,
+        "pymdp_policy_probability": 0.9999984502792358
+      },
+      {
+        "index": 2,
+        "action_label": "Center revision history in hiring",
+        "predicted_next_state": [
+          0.656199575541541,
+          0.21864661291707307,
+          0.1251537961745635
+        ],
+        "predicted_observation": [
+          0.5530768167978618,
+          0.2815097699753475,
+          0.16541339785996828
+        ],
+        "expected_utility": -0.7129777527070023,
+        "info_gain": 0.29264052558099835,
+        "neg_efe": -0.4203372271260039,
+        "policy_probability": 1.564513229768013e-06,
+        "pymdp_neg_efe": -0.4203372597694397,
+        "pymdp_policy_probability": 1.5645118764950894e-06
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Run a revision interview",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Run a revision interview",
+    "max_abs_efe_error": 2.0107492371135294e-07,
+    "max_abs_policy_probability_error": 3.054208963515492e-08,
+    "interpretation": "At t=0 the observation o_0='Finished product only' (C=-2.2000) updates the prior D=(0.7000, 0.2200, 0.0800) to q_0=(0.9330, 0.0602, 0.0068). Action u_1='Run a revision interview' has the highest computed policy probability (0.999998), combining EU=+0.182988 and IG=+0.184537 (neg-EFE=+0.367525). The sampled action was the same, u_1='Run a revision interview' (policy probability 0.999998). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M36/extracted.json",
+    "simulation": "models/M36/simulation.json"
+  }
+}

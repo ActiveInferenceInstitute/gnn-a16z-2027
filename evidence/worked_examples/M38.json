@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M38",
+  "number": 38,
+  "model_name": "Imagine-to-Make Custom Product",
+  "section": "What We Buy, Watch, and Play",
+  "title": "From your imagination to real products almost instantly with AI",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Vague or generic product",
+      "Refined custom design",
+      "Realized one-of-a-kind product"
+    ],
+    "observations": [
+      "Generic or stalled outcome",
+      "Fitting design preview",
+      "Custom product delivered"
+    ],
+    "actions": [
+      "Pick in-stock mass-produced item",
+      "Visualize and customize with AI",
+      "Order custom make"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Generic or stalled outcome",
+    "prior_D": [
+      0.74,
+      0.19,
+      0.07
+    ],
+    "posterior_q0": [
+      0.945686936378479,
+      0.05058572068810463,
+      0.003727368311956525
+    ],
+    "prior_predictive_expected_preference": -0.9252799999999998,
+    "observed_preference_C_o0": -2.4,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Pick in-stock mass-produced item",
+        "predicted_next_state": [
+          0.8049627499491908,
+          0.16086262160679327,
+          0.03417465382255614
+        ],
+        "predicted_observation": [
+          0.604727812819113,
+          0.29380309499143625,
+          0.10146911756799092
+        ],
+        "expected_utility": -1.1095330283484632,
+        "info_gain": 0.15351608155316662,
+        "neg_efe": -0.9560169467952966,
+        "policy_probability": 4.7315011789346624e-09,
+        "pymdp_neg_efe": -0.9560169577598572,
+        "pymdp_policy_probability": 4.73149563973152e-09
+      },
+      {
+        "index": 1,
+        "action_label": "Visualize and customize with AI",
+        "predicted_next_state": [
+          0.3068157720286399,
+          0.5620660416921601,
+          0.13111821165774018
+        ],
+        "predicted_observation": [
+          0.309150808464177,
+          0.4516447400654201,
+          0.2392044768489432
+        ],
+        "expected_utility": -0.00845732617204073,
+        "info_gain": 0.2783254501325453,
+        "neg_efe": 0.2698681239605045,
+        "policy_probability": 0.9988513788221975,
+        "pymdp_neg_efe": 0.26986822485923767,
+        "pymdp_policy_probability": 0.9988514184951782
+      },
+      {
+        "index": 2,
+        "action_label": "Order custom make",
+        "predicted_next_state": [
+          0.5353780785808341,
+          0.3282108694501221,
+          0.13641107734758406
+        ],
+        "predicted_observation": [
+          0.43879617931614634,
+          0.35284335249788135,
+          0.20836049356451258
+        ],
+        "expected_utility": -0.42635659069810516,
+        "info_gain": 0.30918198185727147,
+        "neg_efe": -0.1171746088408337,
+        "policy_probability": 0.0011486164463013866,
+        "pymdp_neg_efe": -0.11717462539672852,
+        "pymdp_policy_probability": 0.0011486144503578544
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Visualize and customize with AI",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Visualize and customize with AI",
+    "max_abs_efe_error": 1.0089873314633735e-07,
+    "max_abs_policy_probability_error": 3.967298067841796e-08,
+    "interpretation": "At t=0 the observation o_0='Generic or stalled outcome' (C=-2.4000) updates the prior D=(0.7400, 0.1900, 0.0700) to q_0=(0.9457, 0.0506, 0.0037). Action u_1='Visualize and customize with AI' has the highest computed policy probability (0.998851), combining EU=-0.008457 and IG=+0.278325 (neg-EFE=+0.269868). The sampled action was the same, u_1='Visualize and customize with AI' (policy probability 0.998851). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M38/extracted.json",
+    "simulation": "models/M38/simulation.json"
+  }
+}

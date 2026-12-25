@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M23",
+  "number": 23,
+  "model_name": "Containment-and-Monitor Gate",
+  "section": "Trust Under Fire",
+  "title": "AI Safety becomes AI Security",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Uncontained and unmonitored",
+      "Contained and monitored",
+      "Verified safe deployment"
+    ],
+    "observations": [
+      "Unexpected behavior or escape signal",
+      "Contained with residual uncertainty",
+      "Verified safe operation"
+    ],
+    "actions": [
+      "Ship with broad tool access",
+      "Contain and monitor",
+      "Test and harden the gate"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Contained with residual uncertainty",
+    "prior_D": [
+      0.55,
+      0.3,
+      0.15
+    ],
+    "posterior_q0": [
+      0.3171471953392029,
+      0.600910484790802,
+      0.08194233477115631
+    ],
+    "prior_predictive_expected_preference": -0.35825000000000007,
+    "observed_preference_C_o0": 0.5,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Ship with broad tool access",
+        "predicted_next_state": [
+          0.48068286046385766,
+          0.3302731476724148,
+          0.18904400676488875
+        ],
+        "predicted_observation": [
+          0.41911897489726546,
+          0.34333794216960667,
+          0.23754309783428906
+        ],
+        "expected_utility": -0.19148278304114946,
+        "info_gain": 0.3419002962043066,
+        "neg_efe": 0.15041751316315716,
+        "policy_probability": 2.42620933018031e-07,
+        "pymdp_neg_efe": 0.15041759610176086,
+        "pymdp_policy_probability": 2.426214678052929e-07
+      },
+      {
+        "index": 1,
+        "action_label": "Contain and monitor",
+        "predicted_next_state": [
+          0.06503793716430664,
+          0.5735963675379753,
+          0.36136571019887925
+        ],
+        "predicted_observation": [
+          0.14418695210814475,
+          0.4559766384720802,
+          0.39983642432093625
+        ],
+        "expected_utility": 0.7392872636616231,
+        "info_gain": 0.23210140692002157,
+        "neg_efe": 0.9713886705816447,
+        "policy_probability": 0.10755440870711569,
+        "pymdp_neg_efe": 0.9713886380195618,
+        "pymdp_policy_probability": 0.10755447298288345
+      },
+      {
+        "index": 2,
+        "action_label": "Test and harden the gate",
+        "predicted_next_state": [
+          0.16921092733740806,
+          0.24487101942300799,
+          0.5859180681407451
+        ],
+        "predicted_observation": [
+          0.18631897022128105,
+          0.29923020127862693,
+          0.5144508434012532
+        ],
+        "expected_utility": 0.8058788469992578,
+        "info_gain": 0.31878736529380447,
+        "neg_efe": 1.1246662122930622,
+        "policy_probability": 0.8924453486719512,
+        "pymdp_neg_efe": 1.1246662139892578,
+        "pymdp_policy_probability": 0.8924452662467957
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Test and harden the gate",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Test and harden the gate",
+    "max_abs_efe_error": 8.29386037071167e-08,
+    "max_abs_policy_probability_error": 8.242515558976038e-08,
+    "interpretation": "At t=0 the observation o_1='Contained with residual uncertainty' (C=+0.5000) updates the prior D=(0.5500, 0.3000, 0.1500) to q_0=(0.3171, 0.6009, 0.0819). Action u_2='Test and harden the gate' has the highest computed policy probability (0.892445), combining EU=+0.805879 and IG=+0.318787 (neg-EFE=+1.124666). The sampled action was the same, u_2='Test and harden the gate' (policy probability 0.892445). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M23/extracted.json",
+    "simulation": "models/M23/simulation.json"
+  }
+}

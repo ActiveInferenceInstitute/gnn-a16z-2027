@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M35",
+  "number": 35,
+  "model_name": "Hiring-Manager Honeypot",
+  "section": "The New Founder Class",
+  "title": "2027 will be the year of “DMing the hiring manager\"",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Unseen by top talent",
+      "Honeypot attention",
+      "Upside-down hiring in progress"
+    ],
+    "observations": [
+      "AI slop and silence",
+      "Top-talent attention",
+      "Direct DM from a top candidate"
+    ],
+    "actions": [
+      "Publish a conventional JD",
+      "Become the public honeypot",
+      "Run upside-down hiring"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "AI slop and silence",
+    "prior_D": [
+      0.74,
+      0.18,
+      0.08
+    ],
+    "posterior_q0": [
+      0.9462295770645142,
+      0.047213114798069,
+      0.00655737891793251
+    ],
+    "prior_predictive_expected_preference": -1.01732,
+    "observed_preference_C_o0": -2.3,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Publish a conventional JD",
+        "predicted_next_state": [
+          0.7609443164989353,
+          0.18363935682922602,
+          0.05541639745235443
+        ],
+        "predicted_observation": [
+          0.6256896838344634,
+          0.263656084015593,
+          0.1106543029304594
+        ],
+        "expected_utility": -1.0986538683969527,
+        "info_gain": 0.2062016447887034,
+        "neg_efe": -0.8924522236082493,
+        "policy_probability": 1.4601424345179262e-08,
+        "pymdp_neg_efe": -0.8924521803855896,
+        "pymdp_policy_probability": 1.4601439168870911e-08
+      },
+      {
+        "index": 1,
+        "action_label": "Become the public honeypot",
+        "predicted_next_state": [
+          0.13556722283363343,
+          0.7729180873185397,
+          0.09151476062834263
+        ],
+        "predicted_observation": [
+          0.23398506581261758,
+          0.5641882365651429,
+          0.2018267684027553
+        ],
+        "expected_utility": 0.09942159379117199,
+        "info_gain": 0.1833940503309887,
+        "neg_efe": 0.2828156441221607,
+        "policy_probability": 0.9999990765384968,
+        "pymdp_neg_efe": 0.28281569480895996,
+        "pymdp_policy_probability": 0.9999990463256836
+      },
+      {
+        "index": 2,
+        "action_label": "Run upside-down hiring",
+        "predicted_next_state": [
+          0.6649049664288759,
+          0.21933116372674705,
+          0.11576394062489272
+        ],
+        "predicted_observation": [
+          0.5595070570420474,
+          0.28185890553332865,
+          0.15863410820513962
+        ],
+        "expected_utility": -0.8180457687566802,
+        "info_gain": 0.284375419159572,
+        "neg_efe": -0.5336703495971082,
+        "policy_probability": 9.088600787751026e-07,
+        "pymdp_neg_efe": -0.5336701273918152,
+        "pymdp_policy_probability": 9.088627166420338e-07
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Become the public honeypot",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Become the public honeypot",
+    "max_abs_efe_error": 2.2220529305450043e-07,
+    "max_abs_policy_probability_error": 3.021281325121805e-08,
+    "interpretation": "At t=0 the observation o_0='AI slop and silence' (C=-2.3000) updates the prior D=(0.7400, 0.1800, 0.0800) to q_0=(0.9462, 0.0472, 0.0066). Action u_1='Become the public honeypot' has the highest computed policy probability (0.999999), combining EU=+0.099422 and IG=+0.183394 (neg-EFE=+0.282816). The sampled action was the same, u_1='Become the public honeypot' (policy probability 0.999999). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M35/extracted.json",
+    "simulation": "models/M35/simulation.json"
+  }
+}

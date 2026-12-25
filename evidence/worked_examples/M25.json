@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M25",
+  "number": 25,
+  "model_name": "Specification-First Software Rebuild",
+  "section": "Trust Under Fire",
+  "title": "The models that broke our software will rebuild it",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Vulnerable legacy code",
+      "Spec-proven rebuild",
+      "Isolated legacy infrastructure"
+    ],
+    "observations": [
+      "Vulnerability or attack exposure",
+      "Containment boundary holding",
+      "Security proof passes"
+    ],
+    "actions": [
+      "Patch vulnerabilities",
+      "Rebuild from formal specification",
+      "Design isolation mechanism"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Vulnerability or attack exposure",
+    "prior_D": [
+      0.64,
+      0.12,
+      0.24
+    ],
+    "posterior_q0": [
+      0.9398281574249268,
+      0.01719198003411293,
+      0.042979948222637177
+    ],
+    "prior_predictive_expected_preference": -0.7430399999999998,
+    "observed_preference_C_o0": -2.0,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Patch vulnerabilities",
+        "predicted_next_state": [
+          0.8161032201722265,
+          0.11203439466655254,
+          0.07186247084289789
+        ],
+        "predicted_observation": [
+          0.6853536391988396,
+          0.14886648874133826,
+          0.16577995774149895
+        ],
+        "expected_utility": -1.0425300567147135,
+        "info_gain": 0.23936641740365236,
+        "neg_efe": -0.8031636393110612,
+        "policy_probability": 3.875384807167925e-09,
+        "pymdp_neg_efe": -0.8031637072563171,
+        "pymdp_policy_probability": 3.87537912871494e-09
+      },
+      {
+        "index": 1,
+        "action_label": "Rebuild from formal specification",
+        "predicted_next_state": [
+          0.7233811488747597,
+          0.16716333962976931,
+          0.10945559717714787
+        ],
+        "predicted_observation": [
+          0.6174911689653992,
+          0.17442981464862825,
+          0.20807910206764935
+        ],
+        "expected_utility": -0.825553991279304,
+        "info_gain": 0.32475199844288133,
+        "neg_efe": -0.5008019928364227,
+        "policy_probability": 4.890336527050714e-07,
+        "pymdp_neg_efe": -0.5008019208908081,
+        "pymdp_policy_probability": 4.890345053354395e-07
+      },
+      {
+        "index": 2,
+        "action_label": "Design isolation mechanism",
+        "predicted_next_state": [
+          0.09845273047685624,
+          0.12481376476585865,
+          0.776733590438962
+        ],
+        "predicted_observation": [
+          0.16838969921618702,
+          0.6281788500666617,
+          0.20343153639882802
+        ],
+        "expected_utility": 0.15503313709884878,
+        "info_gain": 0.2561310362715405,
+        "neg_efe": 0.41116417337038924,
+        "policy_probability": 0.9999995070909624,
+        "pymdp_neg_efe": 0.41116416454315186,
+        "pymdp_policy_probability": 0.9999995231628418
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Design isolation mechanism",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Design isolation mechanism",
+    "max_abs_efe_error": 7.194561457701809e-08,
+    "max_abs_policy_probability_error": 1.6071879382906218e-08,
+    "interpretation": "At t=0 the observation o_0='Vulnerability or attack exposure' (C=-2.0000) updates the prior D=(0.6400, 0.1200, 0.2400) to q_0=(0.9398, 0.0172, 0.0430). Action u_2='Design isolation mechanism' has the highest computed policy probability (1.000000), combining EU=+0.155033 and IG=+0.256131 (neg-EFE=+0.411164). The sampled action was the same, u_2='Design isolation mechanism' (policy probability 1.000000). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M25/extracted.json",
+    "simulation": "models/M25/simulation.json"
+  }
+}

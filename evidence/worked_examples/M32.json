@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M32",
+  "number": 32,
+  "model_name": "Accountable-Cofounder Escalation",
+  "section": "The New Founder Class",
+  "title": "Your agents don’t have skin in the game",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Unchecked assumption",
+      "Accountable challenge engaged",
+      "Shared-consequence commitment"
+    ],
+    "observations": [
+      "Stake-free agreement or avoidance",
+      "Trusted objection raised",
+      "Shared decision with stakes"
+    ],
+    "actions": [
+      "Ask the agent",
+      "Consult an accountable counterpart",
+      "Bind a counterpart into the outcome"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Stake-free agreement or avoidance",
+    "prior_D": [
+      0.72,
+      0.19,
+      0.09
+    ],
+    "posterior_q0": [
+      0.9414920806884766,
+      0.05096394568681717,
+      0.0075440057553350925
+    ],
+    "prior_predictive_expected_preference": -1.14362,
+    "observed_preference_C_o0": -2.6,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Ask the agent",
+        "predicted_next_state": [
+          0.7591835999349132,
+          0.18485331349540504,
+          0.05596311870031059
+        ],
+        "predicted_observation": [
+          0.6245378940435127,
+          0.2642751953448635,
+          0.11118694274225274
+        ],
+        "expected_utility": -1.2734771723422316,
+        "info_gain": 0.2074089591760323,
+        "neg_efe": -1.0660682131661994,
+        "policy_probability": 1.3607950089649977e-09,
+        "pymdp_neg_efe": -1.0660679340362549,
+        "pymdp_policy_probability": 1.3608018045729864e-09
+      },
+      {
+        "index": 1,
+        "action_label": "Consult an accountable counterpart",
+        "predicted_next_state": [
+          0.13516848826780917,
+          0.7721877884212882,
+          0.09264375544153154
+        ],
+        "predicted_observation": [
+          0.23361365476837384,
+          0.5638157775570639,
+          0.20257059980519118
+        ],
+        "expected_utility": 0.06378612819647425,
+        "info_gain": 0.1839789339359308,
+        "neg_efe": 0.24776506213240504,
+        "policy_probability": 0.9999998586325485,
+        "pymdp_neg_efe": 0.24776504933834076,
+        "pymdp_policy_probability": 0.9999998807907104
+      },
+      {
+        "index": 2,
+        "action_label": "Bind a counterpart into the outcome",
+        "predicted_next_state": [
+          0.6618374148849397,
+          0.2194316922267899,
+          0.11873092501889915
+        ],
+        "predicted_observation": [
+          0.5572788006174844,
+          0.28191016849786976,
+          0.1608110630152747
+        ],
+        "expected_utility": -0.9823764755727071,
+        "info_gain": 0.28711475348466586,
+        "neg_efe": -0.6952617220880413,
+        "policy_probability": 1.4000665644179697e-07,
+        "pymdp_neg_efe": -0.6952613592147827,
+        "pymdp_policy_probability": 1.40007543336651e-07
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Consult an accountable counterpart",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Consult an accountable counterpart",
+    "max_abs_efe_error": 3.6287325855255403e-07,
+    "max_abs_policy_probability_error": 2.2158161971930213e-08,
+    "interpretation": "At t=0 the observation o_0='Stake-free agreement or avoidance' (C=-2.6000) updates the prior D=(0.7200, 0.1900, 0.0900) to q_0=(0.9415, 0.0510, 0.0075). Action u_1='Consult an accountable counterpart' has the highest computed policy probability (1.000000), combining EU=+0.063786 and IG=+0.183979 (neg-EFE=+0.247765). The sampled action was the same, u_1='Consult an accountable counterpart' (policy probability 1.000000). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M32/extracted.json",
+    "simulation": "models/M32/simulation.json"
+  }
+}

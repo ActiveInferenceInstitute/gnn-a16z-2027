@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M40",
+  "number": 40,
+  "model_name": "Agentic Marketplace Mechanism",
+  "section": "What We Buy, Watch, and Play",
+  "title": "Mechanism design by agents becomes real",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Legacy or blocked agent channel",
+      "Rich interface without shared offers",
+      "Agent-native mechanism"
+    ],
+    "observations": [
+      "Strained agent interaction",
+      "Partial agent fit",
+      "Well-run agent market"
+    ],
+    "actions": [
+      "Treat agents as humans",
+      "Block or restrict agents",
+      "Design agent-native mechanism"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Strained agent interaction",
+    "prior_D": [
+      0.72,
+      0.18,
+      0.1
+    ],
+    "posterior_q0": [
+      0.934408962726593,
+      0.05682216212153435,
+      0.00876885186880827
+    ],
+    "prior_predictive_expected_preference": -0.83704,
+    "observed_preference_C_o0": -2.2,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Treat agents as humans",
+        "predicted_next_state": [
+          0.33644334645941854,
+          0.5515257675200701,
+          0.11203086273744703
+        ],
+        "predicted_observation": [
+          0.3538442576704547,
+          0.4449154578894377,
+          0.20124026115704327
+        ],
+        "expected_utility": -0.17788663528943435,
+        "info_gain": 0.2414489331990835,
+        "neg_efe": 0.06356229790964915,
+        "policy_probability": 0.9904128234265903,
+        "pymdp_neg_efe": 0.06356208026409149,
+        "pymdp_policy_probability": 0.9904127717018127
+      },
+      {
+        "index": 1,
+        "action_label": "Block or restrict agents",
+        "predicted_next_state": [
+          0.7827253426890821,
+          0.16311819930560886,
+          0.05415643472224474
+        ],
+        "predicted_observation": [
+          0.6112858512010426,
+          0.2790576921175234,
+          0.10965643339836971
+        ],
+        "expected_utility": -1.0029272856587081,
+        "info_gain": 0.16746780450199128,
+        "neg_efe": -0.8354594811567169,
+        "policy_probability": 3.6570972866050817e-07,
+        "pymdp_neg_efe": -0.8354597687721252,
+        "pymdp_policy_probability": 3.6570941119862255e-07
+      },
+      {
+        "index": 2,
+        "action_label": "Design agent-native mechanism",
+        "predicted_next_state": [
+          0.5213609160855412,
+          0.34549280188977716,
+          0.1331462587416172
+        ],
+        "predicted_observation": [
+          0.4546530951805413,
+          0.3558989747483283,
+          0.18944790678806603
+        ],
+        "expected_utility": -0.46003661524292094,
+        "info_gain": 0.27440228828098806,
+        "neg_efe": -0.18563432696193288,
+        "policy_probability": 0.00958681086368103,
+        "pymdp_neg_efe": -0.18563440442085266,
+        "pymdp_policy_probability": 0.00958682969212532
+      }
+    ],
+    "selected_action_index": 0,
+    "selected_action_label": "Treat agents as humans",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Treat agents as humans",
+    "max_abs_efe_error": 2.8761540837862754e-07,
+    "max_abs_policy_probability_error": 5.172477757220406e-08,
+    "interpretation": "At t=0 the observation o_0='Strained agent interaction' (C=-2.2000) updates the prior D=(0.7200, 0.1800, 0.1000) to q_0=(0.9344, 0.0568, 0.0088). Action u_0='Treat agents as humans' has the highest computed policy probability (0.990413), combining EU=-0.177887 and IG=+0.241449 (neg-EFE=+0.063562). The sampled action was the same, u_0='Treat agents as humans' (policy probability 0.990413). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M40/extracted.json",
+    "simulation": "models/M40/simulation.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M26",
+  "number": 26,
+  "model_name": "Crypto-Agility Upgrade Planner",
+  "section": "Trust Under Fire",
+  "title": "Cryptography gets built for change",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Rigid assumption-bound design",
+      "Hardened but not agile",
+      "Agile and resilient design"
+    ],
+    "observations": [
+      "Assumption under stress",
+      "Hedge absorbing pressure",
+      "Upgrade absorbed cleanly"
+    ],
+    "actions": [
+      "Widen security margins",
+      "Layer defense in depth",
+      "Build agility and flexible hardware"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Hedge absorbing pressure",
+    "prior_D": [
+      0.62,
+      0.24,
+      0.14
+    ],
+    "posterior_q0": [
+      0.31313133239746094,
+      0.6060606241226196,
+      0.08080808073282242
+    ],
+    "prior_predictive_expected_preference": -0.5686000000000001,
+    "observed_preference_C_o0": 0.3,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Widen security margins",
+        "predicted_next_state": [
+          0.08040404379367828,
+          0.7773737679421903,
+          0.14222222551703453
+        ],
+        "predicted_observation": [
+          0.15183030899465086,
+          0.5781737597733737,
+          0.26999596848487856
+        ],
+        "expected_utility": 0.4874157725074887,
+        "info_gain": 0.1791128037657852,
+        "neg_efe": 0.6665285762732739,
+        "policy_probability": 0.0008682252231418489,
+        "pymdp_neg_efe": 0.6665284633636475,
+        "pymdp_policy_probability": 0.000868224713485688
+      },
+      {
+        "index": 1,
+        "action_label": "Layer defense in depth",
+        "predicted_next_state": [
+          0.17616162531077864,
+          0.40121213726699356,
+          0.42262627467513086
+        ],
+        "predicted_observation": [
+          0.21133738344311717,
+          0.37313132757842543,
+          0.41553132623136046
+        ],
+        "expected_utility": 0.6442723376539349,
+        "info_gain": 0.32385564286551655,
+        "neg_efe": 0.9681279805194514,
+        "policy_probability": 0.08117475267513803,
+        "pymdp_neg_efe": 0.968127965927124,
+        "pymdp_policy_probability": 0.08117479830980301
+      },
+      {
+        "index": 2,
+        "action_label": "Build agility and flexible hardware",
+        "predicted_next_state": [
+          0.1971717280894518,
+          0.21595960520207882,
+          0.5868687039613724
+        ],
+        "predicted_observation": [
+          0.2223394047468901,
+          0.272674758207798,
+          0.504985874298215
+        ],
+        "expected_utility": 0.8046218353348971,
+        "info_gain": 0.3151027890263269,
+        "neg_efe": 1.119724624361224,
+        "policy_probability": 0.9179570221017201,
+        "pymdp_neg_efe": 1.1197246313095093,
+        "pymdp_policy_probability": 0.9179569482803345
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Build agility and flexible hardware",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Build agility and flexible hardware",
+    "max_abs_efe_error": 1.129096264262941e-07,
+    "max_abs_policy_probability_error": 7.382138567102459e-08,
+    "interpretation": "At t=0 the observation o_1='Hedge absorbing pressure' (C=+0.3000) updates the prior D=(0.6200, 0.2400, 0.1400) to q_0=(0.3131, 0.6061, 0.0808). Action u_2='Build agility and flexible hardware' has the highest computed policy probability (0.917957), combining EU=+0.804622 and IG=+0.315103 (neg-EFE=+1.119725). The sampled action was the same, u_2='Build agility and flexible hardware' (policy probability 0.917957). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M26/extracted.json",
+    "simulation": "models/M26/simulation.json"
+  }
+}

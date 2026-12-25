@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M42",
+  "number": 42,
+  "model_name": "Conversational Offline Marketplace",
+  "section": "What We Buy, Watch, and Play",
+  "title": "AI will bring the rest of the offline world online",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Offline unlisted supply",
+      "Conversational quote in progress",
+      "Coordinated offline purchase"
+    ],
+    "observations": [
+      "Unlisted or stalled response",
+      "Quote and availability gathered",
+      "Purchase completed with offline vendor"
+    ],
+    "actions": [
+      "Require formal onboarding",
+      "Contact on existing channels",
+      "Coordinate purchase"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Unlisted or stalled response",
+    "prior_D": [
+      0.76,
+      0.18,
+      0.06
+    ],
+    "posterior_q0": [
+      0.9496747255325317,
+      0.046217042952775955,
+      0.004108181223273277
+    ],
+    "prior_predictive_expected_preference": -0.8760599999999998,
+    "observed_preference_C_o0": -2.2,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Require formal onboarding",
+        "predicted_next_state": [
+          0.7680143410898745,
+          0.17905853180214765,
+          0.05292707681655884
+        ],
+        "predicted_observation": [
+          0.5896263318385929,
+          0.29740070363786075,
+          0.11297291423212738
+        ],
+        "expected_utility": -0.8999371669152938,
+        "info_gain": 0.18511684134930317,
+        "neg_efe": -0.7148203255659906,
+        "policy_probability": 8.315104240384066e-08,
+        "pymdp_neg_efe": -0.7148203253746033,
+        "pymdp_policy_probability": 8.31511002274965e-08
+      },
+      {
+        "index": 1,
+        "action_label": "Contact on existing channels",
+        "predicted_next_state": [
+          0.2887641083449125,
+          0.579774020947516,
+          0.13146182041615248
+        ],
+        "predicted_observation": [
+          0.3030223750505596,
+          0.4730105891373009,
+          0.22396698552072047
+        ],
+        "expected_utility": 0.06258343760300428,
+        "info_gain": 0.26678984746913526,
+        "neg_efe": 0.32937328507213953,
+        "policy_probability": 0.9990260417476182,
+        "pymdp_neg_efe": 0.32937324047088623,
+        "pymdp_policy_probability": 0.9990260601043701
+      },
+      {
+        "index": 2,
+        "action_label": "Coordinate purchase",
+        "predicted_next_state": [
+          0.537233798224479,
+          0.32649091091007,
+          0.13627524057403206
+        ],
+        "predicted_observation": [
+          0.4466053189633415,
+          0.35874438441097745,
+          0.1946502463342622
+        ],
+        "expected_utility": -0.37492896757848576,
+        "info_gain": 0.30034916307864684,
+        "neg_efe": -0.07457980449983892,
+        "policy_probability": 0.0009738751013394427,
+        "pymdp_neg_efe": -0.07457992434501648,
+        "pymdp_policy_probability": 0.0009738739463500679
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Contact on existing channels",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Contact on existing channels",
+    "max_abs_efe_error": 1.1984517755969648e-07,
+    "max_abs_policy_probability_error": 1.8356751896320134e-08,
+    "interpretation": "At t=0 the observation o_0='Unlisted or stalled response' (C=-2.2000) updates the prior D=(0.7600, 0.1800, 0.0600) to q_0=(0.9497, 0.0462, 0.0041). Action u_1='Contact on existing channels' has the highest computed policy probability (0.999026), combining EU=+0.062583 and IG=+0.266790 (neg-EFE=+0.329373). The sampled action was the same, u_1='Contact on existing channels' (policy probability 0.999026). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M42/extracted.json",
+    "simulation": "models/M42/simulation.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M06",
+  "number": 6,
+  "model_name": "Self-Improving Harness",
+  "section": "The Company That Learns",
+  "title": "AI applications will become self-improving harnesses",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Fixed-logic application",
+      "Eval-gated learning harness",
+      "Compounding system of intelligence"
+    ],
+    "observations": [
+      "Repeated failure and stagnation",
+      "Eval-gated improvement",
+      "Compounding improvement"
+    ],
+    "actions": [
+      "Execute workflow with current harness",
+      "Capture failures and successes",
+      "Eval-gate and adopt a change"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Repeated failure and stagnation",
+    "prior_D": [
+      0.75,
+      0.18,
+      0.07
+    ],
+    "posterior_q0": [
+      0.9551020860671997,
+      0.032326534390449524,
+      0.01257142424583435
+    ],
+    "prior_predictive_expected_preference": -0.5927549999999999,
+    "observed_preference_C_o0": -1.3,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Execute workflow with current harness",
+        "predicted_next_state": [
+          0.8460392239689827,
+          0.11302041351795197,
+          0.04094040721654892
+        ],
+        "predicted_observation": [
+          0.6768462849766016,
+          0.18572368197441103,
+          0.13743007775247099
+        ],
+        "expected_utility": -0.7032832128567994,
+        "info_gain": 0.1701944121426331,
+        "neg_efe": -0.5330888007141663,
+        "policy_probability": 5.765880188631769e-05,
+        "pymdp_neg_efe": -0.5330885648727417,
+        "pymdp_policy_probability": 5.7658893638290465e-05
+      },
+      {
+        "index": 1,
+        "action_label": "Capture failures and successes",
+        "predicted_next_state": [
+          0.31687511667609214,
+          0.6330645179748535,
+          0.05006041005253792
+        ],
+        "predicted_observation": [
+          0.32230633309036494,
+          0.5341532319605351,
+          0.1435404796525836
+        ],
+        "expected_utility": -0.20051135822094976,
+        "info_gain": 0.2991166158675866,
+        "neg_efe": 0.09860525764663683,
+        "policy_probability": 0.9998610617978863,
+        "pymdp_neg_efe": 0.09860540926456451,
+        "pymdp_policy_probability": 0.9998610019683838
+      },
+      {
+        "index": 2,
+        "action_label": "Eval-gate and adopt a change",
+        "predicted_next_state": [
+          0.8242612631618976,
+          0.1322661279141903,
+          0.043472653627395635
+        ],
+        "predicted_observation": [
+          0.6622550512358546,
+          0.1986183106198907,
+          0.13912668284773827
+        ],
+        "expected_utility": -0.6810740502697229,
+        "info_gain": 0.18896802309924104,
+        "neg_efe": -0.49210602717048185,
+        "policy_probability": 8.127940022741762e-05,
+        "pymdp_neg_efe": -0.49210596084594727,
+        "pymdp_policy_probability": 8.127927867462859e-05
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Capture failures and successes",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Capture failures and successes",
+    "max_abs_efe_error": 2.3584142461174906e-07,
+    "max_abs_policy_probability_error": 5.982950246341545e-08,
+    "interpretation": "At t=0 the observation o_0='Repeated failure and stagnation' (C=-1.3000) updates the prior D=(0.7500, 0.1800, 0.0700) to q_0=(0.9551, 0.0323, 0.0126). Action u_1='Capture failures and successes' has the highest computed policy probability (0.999861), combining EU=-0.200511 and IG=+0.299117 (neg-EFE=+0.098605). The sampled action was the same, u_1='Capture failures and successes' (policy probability 0.999861). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M06/extracted.json",
+    "simulation": "models/M06/simulation.json"
+  }
+}

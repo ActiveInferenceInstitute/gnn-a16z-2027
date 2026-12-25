@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M43",
+  "number": 43,
+  "model_name": "Lab-to-Media Distribution Funnel",
+  "section": "What We Buy, Watch, and Play",
+  "title": "Research media as access",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Unmediated research",
+      "Access in progress",
+      "Distribution access realized"
+    ],
+    "observations": [
+      "Weak demand signal",
+      "Early engagement signal",
+      "Strong demand proof"
+    ],
+    "actions": [
+      "Pitch labs directly",
+      "Extend originals format",
+      "Collaborate with MTS"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Weak demand signal",
+    "prior_D": [
+      0.65,
+      0.25,
+      0.1
+    ],
+    "posterior_q0": [
+      0.9218181371688843,
+      0.06363636255264282,
+      0.014545456506311893
+    ],
+    "prior_predictive_expected_preference": -0.7566000000000002,
+    "observed_preference_C_o0": -2.1,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Pitch labs directly",
+        "predicted_next_state": [
+          0.4370181608572602,
+          0.5010727055277675,
+          0.06190908984281123
+        ],
+        "predicted_observation": [
+          0.4159770714299753,
+          0.4218388907643035,
+          0.16218399403356015
+        ],
+        "expected_utility": -0.42910350384017454,
+        "info_gain": 0.27717150438960475,
+        "neg_efe": -0.1519319994505698,
+        "policy_probability": 0.9806918972453409,
+        "pymdp_neg_efe": -0.1519317924976349,
+        "pymdp_policy_probability": 0.9806919097900391
+      },
+      {
+        "index": 1,
+        "action_label": "Extend originals format",
+        "predicted_next_state": [
+          0.6021636073570699,
+          0.3106545324064791,
+          0.08718181646429003
+        ],
+        "predicted_observation": [
+          0.5201537935925649,
+          0.31571016834881155,
+          0.16413599428646267
+        ],
+        "expected_utility": -0.6870077089178752,
+        "info_gain": 0.2809419980443916,
+        "neg_efe": -0.4060657108734836,
+        "policy_probability": 0.01681243779420212,
+        "pymdp_neg_efe": -0.40606558322906494,
+        "pymdp_policy_probability": 0.01681242510676384
+      },
+      {
+        "index": 2,
+        "action_label": "Collaborate with MTS",
+        "predicted_next_state": [
+          0.6488908778410404,
+          0.27590907930396497,
+          0.07519999908283354
+        ],
+        "predicted_observation": [
+          0.5507781557451933,
+          0.2960130782637745,
+          0.1532087222188711
+        ],
+        "expected_utility": -0.7777740679873152,
+        "info_gain": 0.2621200404486116,
+        "neg_efe": -0.5156540275387036,
+        "policy_probability": 0.0024956649604570367,
+        "pymdp_neg_efe": -0.5156539082527161,
+        "pymdp_policy_probability": 0.0024956618435680866
+      }
+    ],
+    "selected_action_index": 0,
+    "selected_action_label": "Pitch labs directly",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Pitch labs directly",
+    "max_abs_efe_error": 2.069529349002508e-07,
+    "max_abs_policy_probability_error": 1.2687438280534202e-08,
+    "interpretation": "At t=0 the observation o_0='Weak demand signal' (C=-2.1000) updates the prior D=(0.6500, 0.2500, 0.1000) to q_0=(0.9218, 0.0636, 0.0145). Action u_0='Pitch labs directly' has the highest computed policy probability (0.980692), combining EU=-0.429104 and IG=+0.277172 (neg-EFE=-0.151932). The sampled action was the same, u_0='Pitch labs directly' (policy probability 0.980692). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M43/extracted.json",
+    "simulation": "models/M43/simulation.json"
+  }
+}
