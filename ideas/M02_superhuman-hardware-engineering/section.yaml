@@ -94,47 +94,57 @@ gnn_model:
       Capture master-technician process knowledge in data pipelines and expand
       manufacturing and supply-chain capacity around the studio.
   preference: >-
-    C = (-1.20, 0.10, 1.10) ranks o2 (tight physical feedback) above o1 (partial loop
+    C = (-1.45, 0.10, 1.30) ranks o2 (tight physical feedback) above o1 (partial loop
     closure) above o0 (lossy physical feedback), so pragmatic value rewards a genuinely
-    closed loop rather than fast digital iteration.
+    closed loop rather than fast digital iteration alone.
   dynamics: >-
-    B makes simulation the only action that reliably leaves s0 (0.66 into s1), while a
-    premature test pipeline (0.84 on s0) or premature codification (0.87 on s0) mostly
-    burns budget in place. From s1 the physical test pipeline closes the loop with 0.55
-    and codification with 0.38; at s2 codification holds the tight cycle with 0.75,
-    testing with 0.54, and simulation-only iteration is penalized because it drifts back
-    toward decoupled design (0.20 on s0, 0.48 on s1, only 0.32 on s2).
+    B encodes a non-monotone atoms-in-the-loop mechanism. The physical test pipeline u1
+    is what creates partial closure from s0 (s1 0.58; s0 0.34, s2 0.08); calibrated
+    simulation u0 is what tightens a partial loop to s2 (0.62 from s1; s1 0.32, s0 0.06)
+    but drifts back toward decoupled design when over-used at s2 (s0 0.20, s1 0.42, s2
+    0.38); codification and supply capacity u2 holds a tight cycle (s2 0.60 from s2, s1
+    0.50 from s1, stays s0 0.82 when premature). The test pipeline also maintains s2 at
+    0.50 and simulation alone from s0 mostly leaves the loop decoupled (s0 0.68).
   prior: >-
     D = (0.68, 0.25, 0.07) starts mostly decoupled from atoms because frontier design
     tools are already strong while physical feedback remains the lossy bottleneck, and
     it keeps enough mass off s0 that belief updating can redirect investment.
   key_tradeoff: >-
-    Investing in faster digital simulation (cheap, high expected information gain while
-    the loop is open) versus paying the slow, expensive cost of physical builds and
-    measurements (higher expected utility once instrumentation exists) versus codifying
-    technician knowledge and supply capacity that convert a partial loop into a durable
-    scalable one.
+    Paying for physical test pipelines to put atoms in the loop versus investing in
+    cheaper simulation and world models that tighten a partial loop once some data exist,
+    while codifying process knowledge and supply capacity only pays off after physical
+    feedback exists and simulation-only iteration at scale drifts away from atoms.
   horizon: 14
 active_inference:
   inference_problem: >-
-    The studio lead cannot observe how tightly the design-build-test loop is actually
-    closed: build outcomes arrive late, measurements are sparse, and a fast simulated
-    result can mask a loop that has drifted away from the atoms, so the belief over
-    s0/s1/s2 must be inferred from noisy feedback before capacity is committed.
+    Build outcomes and measurements arrive late and unevenly, and a simulated result can
+    look tight while the loop has drifted away from the atoms; the studio lead must infer
+    whether the studio is decoupled, partially closed, or tight from noisy physical
+    feedback before committing capacity.
   epistemic_value: >-
-    Simulation is the informative action while the loop is decoupled because its outcome
-    separates a studio that can iterate digitally from one that cannot; expected state
-    information gain is what keeps simulation attractive in s0 instead of a premature
-    test pipeline.
+    Across the simplex, simulation is the most frequent state-information winner (162 of
+    231 grid points) because its action slice fans probability across all three loop
+    states; at pure s0 the first physical test pipeline is actually IG-best (0.240 vs
+    0.211 for simulation) and is chosen as both pragmatic and epistemic move. At pure s1
+    simulation leads EU (0.569) while the test pipeline retains slightly higher raw IG
+    (0.302 vs 0.273); at pure s2 simulation has the largest raw IG (0.351) but low EU
+    (0.199), so codification wins the policy on expected utility (0.510 vs 0.432 for
+    testing).
   pragmatic_value: >-
-    C ranks o2 above o1 above o0, so expected utility rewards the actions that actually
-    close the loop: the physical test pipeline from s1 and codified process knowledge and
-    supply capacity from s2, while pure simulation at s2 drifts back toward o1 and o0.
+    C = (-1.45, 0.10, 1.30) prefers tight feedback to partial closure to lossy feedback.
+    In pure s0 the physical test pipeline has EU -0.230 (simulation -0.577, codification
+    -0.731); once the loop is partially closed, simulation gives EU 0.569 and codification
+    0.237; at tight closure codification reaches EU 0.510 while testing gives 0.432.
+    Seed-0 observations exceed the prior-predictive preference by +0.542.
   policy_reading: >-
-    Expect simulation-heavy investment while s0 is believed, a switch to the physical
-    test pipeline when partial closure is inferred, and a codification-led policy with a
-    soft tail of testing at s2; the readable Active Inference signature is that the
-    action changes when the inferred loop state changes, not that one lever always wins.
+    Intended behavior is a loop-closure ladder held in check by drift: test pipeline out
+    of decoupled design, calibrated simulation from partial closure, codification and
+    supply capacity at tight closure. All three actions own non-empty regions of the
+    belief simplex (EFE-best grid counts 93/96/42; pure-state posterior probabilities
+    0.997 for u1 at s0, 0.992 for u0 at s1, 0.751 for u2 at s2). The seed-0 rollout of 14
+    steps actually chose u0=4, u1=5, u2=5 in the order [1,1,2,0,2,1,1,0,2,0,1,0,2,2], so
+    the policy visits test, simulation, and codification and switches on inferred loop
+    state; policy margins on mixed beliefs vary with noisy feedback.
 interoperability:
   consumes:
   - port: design_candidate_signal
@@ -189,7 +199,6 @@ assumptions_and_limits:
     Matrix entries and the 14-step horizon are illustrative priors chosen to encode the
     essay's qualitative claims, not estimates fitted to manufacturing or test data.
   - >-
-    The v2 Active Inference refinement makes the investment policy loop-state contingent
-    (simulate while decoupled, test while partially closed, codify while tight) and its
-    rollout statistics describe that illustrative decision architecture, not measured
-    studio behavior.
+    This v3 remediation makes the investment policy loop-state contingent and verified
+    across seeds 0-4 (all pass the recorded criteria; seed-0 counts u0=4, u1=5, u2=5),
+    but the action distribution and belief entropy vary by seed and are not a forecast.
