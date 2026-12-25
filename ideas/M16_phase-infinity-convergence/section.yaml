@@ -75,16 +75,19 @@ gnn_model:
     preferred, o1 (real-world signal) next, and o0 (blind handoff) least preferred.
   dynamics: >-
     B encodes action-conditioned movement around the evidence loop: staying siloed lets
-    visibility decay back to s0; mining real-world data moves s0 to s1 and can reach s2;
-    building the Phase ∞ bridge moves s1 strongly to s2 but premature bridge-building
-    from s0 rarely yields validated evidence.
+    visibility decay back to s0; mining real-world data moves s0 to s1 and keeps a running
+    s2 loop fed with fresh signal; building the Phase ∞ bridge moves s1 strongly to s2 but
+    yields little validated evidence from a siloed s0 and decays from s2 without new data.
+    The siloed handoff is therefore a dominated status quo rather than a competing
+    strategy.
   prior: >-
     D starts mostly in the siloed-handoff state, reflecting the essay's description of
     today's product companies losing sight of real-world performance.
   key_tradeoff: >-
-    Investing in the data, validated measures, endpoints, and partnerships needed to
-    build the Phase ∞ bridge versus keeping the familiar siloed product handoff and
-    leaving real-world evidence unexploited.
+    Investing in the data, validated measures, endpoints, and partnerships needed to build
+    the Phase ∞ bridge versus keeping the familiar siloed product handoff and leaving
+    real-world evidence unexploited; once continuous health data exist, the siloed handoff
+    loses visibility faster than it preserves focus.
   horizon: 12
 active_inference:
   inference_problem: >-
@@ -98,14 +101,15 @@ active_inference:
     information-gain term rewards data-mining steps that reduce uncertainty before a
     costly Phase ∞ bridge is built.
   pragmatic_value: >-
-    C ranks validated real-world evidence above real-world signal and above blind
-    handoff; actions achieve it by mining real-world data first and then embedding
-    research participation in everyday care to generate durable validated evidence.
+    C ranks validated real-world evidence above real-world signal and above blind handoff;
+    mining real-world data first, then embedding research participation in everyday care,
+    and then continuing to mine fresh signal is what generates durable validated evidence.
   policy_reading: >-
-    The policy should mine real-world data when the company is siloed, build the Phase ∞
-    bridge once signal is captured, and keep feeding the loop with new data to sustain
-    validation. A policy stuck in siloed handoff or building the bridge before any signal
-    appears would show it is not tracking evidence quality.
+    The expected policy mines real-world data while the company is siloed, builds the
+    Phase ∞ bridge once real-world signal is captured, then keeps mining new data to
+    sustain validated evidence; because staying siloed erodes visibility, it should never
+    be chosen. A policy stuck in siloed handoff, or one that builds the bridge before any
+    signal appears, would show it is not tracking evidence quality.
 interoperability:
   consumes:
   - port: real_world_health_signal
@@ -139,8 +143,9 @@ assumptions_and_limits:
   - >-
     This is a coarse 3x3x3 categorical POMDP that formalizes the essay's evidence-loop
     logic; it is not an empirical forecast of healthcare market structure or a test of
-    the thesis. Its v2 refinement makes action suitability state-contingent so the
-    simulated policy switches between data mining and bridge-building as beliefs change.
+    the thesis. Its v2 refinement makes action suitability state-contingent, so the
+    simulated policy switches between data mining and bridge-building as beliefs change,
+    while the siloed handoff remains a deliberately dominated status quo.
   - >-
     The model compresses clinical trial throughput, consumer data streams,
     direct-to-patient channels, and evidence governance into three states and three

@@ -72,11 +72,12 @@ gnn_model:
     C favors R&D outcome gains: o2 (R&D outcome gains) is most preferred, o1
     (trace-trained progress) next, and o0 (physical bottleneck) least preferred.
   dynamics: >-
-    B encodes action-conditioned movement along the R&D learning path: modeling nature
-    alone holds s0 but lets trace-trained capability decay toward nature-only; collecting
-    and training on expert traces moves s0 to s1 and sustains s2 as fresh expert grading
-    arrives; closed-loop R&D moves s1 strongly to s2, but premature closed-loop use from
-    s0 barely advances.
+    B encodes action-conditioned movement along the R&D learning path with one deliberate
+    reversal: modeling nature alone holds s0 and lets trace-trained capability decay, but
+    it consolidates s2 because it turns fresh closed-loop outcomes into better physical
+    models; collecting and training on expert traces moves s0 to s1 and sustains s1 as
+    expert grading arrives; closed-loop R&D moves s1 strongly to s2, barely advances
+    from s0, and erodes s2 when repeated without new modeling.
   prior: >-
     D starts mostly in the nature-only state with some trace activity, reflecting the
     essay's observation that modeling nature is the natural default and R&D-trace
@@ -84,7 +85,8 @@ gnn_model:
   key_tradeoff: >-
     Paying the higher cost of collecting expert R&D traces and running feedback-rich
     programs versus staying with cheaper nature-modeling data that remains bottlenecked
-    by slow physical experiments.
+    by slow physical experiments; modeling nature is only a consolidating move once the
+    loop is running, so the sequence of investments matters as much as their cost.
   horizon: 12
 active_inference:
   inference_problem: >-
@@ -93,20 +95,20 @@ active_inference:
     it must infer capability stage from noisy progress signals such as physical
     bottlenecks, expert-trace gains, and R&D outcomes.
   epistemic_value: >-
-    Collecting and training on expert traces produces observations that distinguish
-    nature-only behavior from real R&D judgment, and the information-gain term rewards
-    trace collection and feedback steps that most reduce uncertainty about the model's
-    capability stage.
+    Trace collection and closed-loop runs produce observations that distinguish nature-only
+    behavior from real R&D judgment, and the information-gain term rewards the investment
+    whose readout most reduces uncertainty about the capability stage, so the platform
+    explores before committing to a costly loop.
   pragmatic_value: >-
     C ranks R&D outcome gains above trace-trained progress and above the physical
     bottleneck; actions reach them by investing in expert-trace data early and then
     closing the loop with experiments so outcomes compound.
   policy_reading: >-
-    The policy should invest in expert-trace collection while the platform is uncertain
-    and near nature-only, shift into closed-loop R&D once trace-trained capability is
-    evident, and return to trace collection when feedback data are stale. A trajectory
-    that never leaves nature-only or that runs closed-loop R&D before traces exist would
-    show the inference is failing.
+    The expected policy collects expert traces while the platform is near nature-only,
+    shifts into closed-loop R&D once trace-trained capability is evident, then alternates
+    nature modeling and loop runs to consolidate the closed-loop state, returning to trace
+    collection when capability decays. A trajectory stuck in nature-only modeling, or one
+    that runs the loop before traces exist, would show the inference is failing.
 interoperability:
   consumes:
   - port: expert_rnd_trace_stream
@@ -140,8 +142,9 @@ assumptions_and_limits:
   - >-
     This is a coarse 3x3x3 categorical POMDP that formalizes the essay's R&D-learning
     logic; it is not an empirical forecast of AI R&D performance or a test of the
-    thesis. Its v2 refinement makes action suitability state-contingent so the simulated
-    policy switches between trace collection and closed-loop R&D as beliefs change.
+    thesis. Its v2 refinement makes action suitability state-contingent, so the simulated
+    policy moves among trace collection, closed-loop R&D, and nature-modeling consolidation
+    as beliefs about capability change.
   - >-
     The model compresses a rich data-collection and training pipeline into three states
     and three actions and does not represent scaling laws, data cost, or experiment

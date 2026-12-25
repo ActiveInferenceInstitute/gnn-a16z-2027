@@ -76,17 +76,19 @@ gnn_model:
     human evidence) next, and o0 (access barrier) least preferred.
   dynamics: >-
     B encodes action-conditioned progress along the translation cycle: advancing
-    brain-delivery medicine moves s0 strongly to s1; advancing invasive BCI implants
-    moves s1 strongly to s2 through high-resolution data but is risky from s0; advancing
-    noninvasive interfaces moves s0 to s1 and s1 toward s2 more modestly through better AI
-    decoding, with s2 partly sticky under all actions.
+    brain-delivery medicine opens s0 toward s1 but cannot hold scaled translation;
+    advancing invasive BCI implants is risky from s0, converts s1 strongly to s2 through
+    high-resolution data, and only partly sustains s2; advancing noninvasive interfaces is
+    slower from s0, competitive from s1, and is the modality that sustains s2 through
+    consumer adoption and better AI decoding.
   prior: >-
     D starts mostly in the fortress-closed state, reflecting the essay's premise that
     the brain has been hard to access and treat.
   key_tradeoff: >-
     Concentrating investment in one modality (delivery medicine, invasive implants, or
     noninvasive interfaces) versus the long, risky path from early human evidence to
-    scaled translation and discovery.
+    scaled translation and discovery; each stage of that path favors a different modality,
+    so sequencing matters more than picking a single winner in advance.
   horizon: 12
 active_inference:
   inference_problem: >-
@@ -104,11 +106,11 @@ active_inference:
     actions achieve it by using brain-delivery medicine to seed early evidence, invasive
     implants to generate high-resolution data, and noninvasive decoding to widen access.
   policy_reading: >-
-    The policy should begin with delivery medicine to open the fortress, concentrate on
-    invasive implants once early human evidence appears, and keep noninvasive interfaces
-    as a secondary parallel route. A policy that only advances one modality forever, or
-    scales before human evidence exists, would show the model is not inferring
-    translation maturity from observations.
+    The expected policy begins with delivery medicine to open the fortress, concentrates on
+    invasive implants once early human evidence appears, then scales through noninvasive
+    interfaces and returns to delivery or implant work when the cycle decays. A policy
+    that advances one modality forever, or scales before human evidence exists, would show
+    the model is not inferring translation maturity from observations.
 interoperability:
   consumes:
   - port: brain_access_evidence
@@ -141,9 +143,9 @@ assumptions_and_limits:
   - >-
     This is a coarse 3x3x3 categorical POMDP that formalizes the essay's
     translation-cycle logic; it is not an empirical forecast of neurotechnology adoption
-    or a test of the thesis. Its v2 refinement makes action suitability state-contingent
-    so the simulated policy switches between delivery, implant, and noninvasive bets as
-    beliefs change.
+    or a test of the thesis. Its v2 refinement makes action suitability state-contingent,
+    so the simulated policy switches among delivery, implant, and noninvasive bets as
+    beliefs about translation maturity change.
   - >-
     The model collapses drug delivery, chemogenetics, invasive BCIs, noninvasive
     decoding, and neuroscience discovery into three states and three actions.

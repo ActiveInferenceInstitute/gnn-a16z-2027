@@ -75,18 +75,21 @@ gnn_model:
     preferred, o1 (partial progress or small-team gain) next, and o2 (repeated
     single-agent failure) least preferred.
   dynamics: >-
-    B encodes action-conditioned progress: a single agent holds routine tasks in s0 but
-    barely moves s1 or s2; a small swarm converts s1 to s0 and makes partial progress on
-    s2; a large swarm resolves s2 toward s0 and s1 while adding coordination overhead
-    on routine s0 tasks and confusing near-frontier s1 tasks.
+    B encodes action-conditioned progress with a built-in frontier ladder: a single agent
+    mostly sustains routine work in s0 but barely moves s1 or s2, so clearing routine work
+    can expose the next, harder slice; a small swarm pulls near-frontier work back to s0
+    and makes partial progress on s2; a large swarm converts frontier work toward s1 and
+    s0 but adds churn on routine s0 work and can confuse near-frontier s1 work. Each
+    action is right-sized only for one inferred position.
   prior: >-
-    D spreads prior mass across near-frontier and frontier tasks with routine work still
-    a substantial share, reflecting the essay's claim that the frontier is where swarms
-    matter while routine tasks remain plentiful.
+    D spreads mass across all three positions (0.45 routine, 0.35 near-frontier, 0.20
+    frontier), with routine work the largest single share but enough near-frontier and
+    frontier mass that the orchestrator must infer the position rather than assume it.
   key_tradeoff: >-
     Paying swarm coordination cost and latency to crack tasks a single agent cannot
-    finish versus defaulting to a single agent and leaving frontier problems unsolved,
-    or over-provisioning swarms on routine work.
+    finish versus defaulting to a single agent and leaving frontier problems unsolved, or
+    over-provisioning swarms on routine work; the right allocation depends on the inferred
+    position, not on a fixed preference for larger teams.
   horizon: 12
 active_inference:
   inference_problem: >-
@@ -96,21 +99,21 @@ active_inference:
     progress, or a frontier task causing repeated failures, under noisy readouts and
     shifting model generations.
   epistemic_value: >-
-    Allocating a small or large swarm produces outcomes that separate the three task
-    states: the information-gain term rewards allocations whose success or failure most
-    sharply distinguishes routine, near-frontier, and frontier work, so the orchestrator
-    probes with the smallest informative allocation before committing.
+    Allocating a small or large team produces progress readouts that separate the three
+    positions: the information-gain term rewards the allocation whose success or failure
+    most sharply distinguishes routine, near-frontier, and frontier work, so a small team
+    is tried before a large one while the belief is still spread.
   pragmatic_value: >-
     C ranks clean single-agent success above partial progress and above repeated
     failure; actions achieve this by matching allocation size to the inferred task state
     so that routine work stays on a single agent and coordinated swarms resolve
     near-frontier and frontier tasks.
   policy_reading: >-
-    A genuine Active Inference policy switches allocation as belief moves down the
-    frontier ladder: a large or small swarm on frontier tasks, a small swarm when
-    near-frontier progress appears, and a return to a single agent once work becomes
-    routine. Persistent single-agent lock-in on frontier failures would indicate the
-    model is not adapting to its observations.
+    A genuine Active Inference policy re-sizes as belief moves along the ladder: a single
+    agent while work looks routine, a small swarm when near-frontier progress appears, and
+    a large swarm when repeated failure marks frontier work, then back down as work is
+    resolved. A fixed allocation that ignores progress signals, or persistent single-agent
+    lock-in on frontier failures, would indicate the model is not adapting.
 interoperability:
   consumes:
   - port: task_difficulty_signal
@@ -144,8 +147,9 @@ assumptions_and_limits:
   - >-
     This is a coarse 3x3x3 categorical POMDP that formalizes the essay's allocation
     logic; it is not an empirical forecast of agent performance or swarm economics. Its
-    v2 refinement makes allocation suitability state-contingent so the simulated policy
-    switches as beliefs about task difficulty change.
+    v2 refinement makes allocation suitability state-contingent, so the simulated policy
+    switches among single-agent, small-swarm, and large-swarm allocations as beliefs
+    about task difficulty change.
   - >-
     The model reduces task difficulty to three states and collapses swarm size,
     coordination protocol, and model generation into three actions and a fixed

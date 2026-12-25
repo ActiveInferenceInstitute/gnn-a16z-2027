@@ -75,16 +75,18 @@ gnn_model:
     (partial automation value) next, and o0 (staffing constraint) least preferred.
   dynamics: >-
     B encodes action-conditioned automation progress: keeping tasks human-only holds s0
-    and lets readiness decay; deploying partial physical AI moves s0 to s1; scaling
-    across tasks moves s1 strongly to s2 but premature scaling from s0 delivers little
-    value.
+    but collapses partial and scaled coverage; deploying partial physical AI moves s0 to
+    s1 and is also what sustains s2 with a human in the loop; scaling across tasks moves
+    s1 strongly to s2 but delivers little value from a human-only start and degrades s2
+    when it outruns oversight.
   prior: >-
     D starts mostly in the human-only bottleneck state, reflecting the essay's starting
     point that care still depends on scarce hands-on staff.
   key_tradeoff: >-
     Deploying physical AI into varied hands-on tasks before it is fully reliable versus
     staying with human-only staffing that is expensive and hard to staff and caps care
-    supply.
+    supply; partial deployment is both the entry move and the maintenance move, while
+    human-only routing remains a dominated fallback.
   horizon: 12
 active_inference:
   inference_problem: >-
@@ -103,10 +105,11 @@ active_inference:
     hours and then scaling tasks once reliability is demonstrated.
   policy_reading: >-
     The expected policy deploys partial physical AI from the human-only bottleneck,
-    scales across tasks once partial automation value is observed, and avoids premature
-    scaling before reliability is evident. A trajectory that keeps every task human-only
-    despite staffing pressure or scales immediately without partial evidence would
-    indicate poor state inference.
+    scales across tasks once partial automation value is observed, then returns to partial
+    deployment to sustain coverage and reliability; keeping every task human-only is a
+    dominated fallback. A trajectory that never leaves human-only staffing despite
+    staffing pressure, or scales immediately without partial evidence, would indicate poor
+    state inference.
 interoperability:
   consumes:
   - port: task_automation_readiness
@@ -139,8 +142,9 @@ assumptions_and_limits:
   - >-
     This is a coarse 3x3x3 categorical POMDP that formalizes the essay's task-automation
     logic; it is not an empirical forecast of hospital robotics adoption or a test of
-    the thesis. Its v2 refinement makes action suitability state-contingent so the
-    simulated policy switches between partial deployment and scaling as beliefs change.
+    the thesis. Its v2 refinement makes action suitability state-contingent, so the
+    simulated policy switches between partial deployment and scaling as beliefs change,
+    while human-only routing remains a deliberately dominated fallback.
   - >-
     The model collapses many clinical and behind-the-scenes tasks, robot capability,
     hardware cost, and staffing constraints into three states and three actions.
