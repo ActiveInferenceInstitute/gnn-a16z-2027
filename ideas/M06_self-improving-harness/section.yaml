@@ -79,10 +79,11 @@ gnn_model:
       feasible to automate and the served market expands.
   actions:
   - index: 0
-    name: Execute with fixed harness
+    name: Execute workflow with current harness
     meaning: >-
-      Complete the workflow using current prompts, skill files, and fixed logic
-      without capturing new learning.
+      Complete the workflow using the current harness (prompts, tools, reusable
+      methods) without changing it; in a compounding harness this maintains reliable,
+      low-cost execution.
   - index: 1
     name: Capture failures and successes
     meaning: >-
@@ -94,23 +95,52 @@ gnn_model:
       Test a proposed harness change against the live eval set and adopt it only if it
       passes.
   preference: >-
-    C favors a compounding self-improving application: o2 (compounding improvement)
-    is preferred to o1 (eval-gated improvement), which is preferred to o0 (repeated
-    failure and stagnation).
+    C = (-1.30, 0.10, 1.15) favors a compounding self-improving application: o2
+    (compounding improvement) is preferred to o1 (eval-gated improvement), which is
+    preferred to o0 (repeated failure and stagnation).
   dynamics: >-
-    B makes fixed execution keep a fixed-logic application stuck and lets an
-    improving harness drift back without maintenance, makes capturing failures and
-    successes move fixed-logic applications strongly into eval-gated learning, and
-    makes eval-gated adoption move learning harnesses strongly into compounding
-    improvement; compounding systems tend to persist under every action.
+    B makes executing with the current harness keep a fixed-logic application stuck
+    (0.88 on s0) while harvesting a compounding system at maturity (0.76 on s2);
+    capturing failures and successes moves a fixed-logic application into eval-gated
+    learning (0.65) and is only maintenance once evals exist; eval-gated adoption stalls
+    from fixed logic (0.86 on s0), converts a learning harness into compounding
+    improvement (0.54 from s1), and at s2 still carries regression risk (0.35 back to
+    eval-gated learning) because changes adopted without fresh evidence destabilize.
   prior: >-
-    D starts mostly in the fixed-logic application state because today most AI
-    applications rely on prompts, skill files, and fixed logic that cannot learn from
-    experience.
+    D = (0.75, 0.18, 0.07) starts mostly in the fixed-logic application state because
+    today most AI applications rely on prompts, skill files, and fixed logic, with
+    residual uncertainty about informal learning so observation can still redirect the
+    policy.
   key_tradeoff: >-
-    Spending effort on evals, regression tests, reusable methods, and eval-gated
-    adoption versus simply executing the workflow with fixed prompts and logic.
+    Spending effort capturing failures and successes as regression tests, new evals,
+    and reusable methods and eval-gating each change, versus simply executing the
+    workflow with the current harness; improvement compounds only when capture and
+    eval-gated adoption precede execution at maturity.
   horizon: 20
+active_inference:
+  inference_problem: >-
+    The harness controller cannot directly observe whether an application is still a
+    fixed-logic script, an eval-gated learning harness, or a compounding system;
+    observations are repeated failure and stagnation, eval-gated improvement, or
+    compounding improvement, and noisy workflow outcomes make the true maturity stage
+    uncertain.
+  epistemic_value: >-
+    Capturing failures and successes as regression tests, new evals, and reusable
+    methods generates the evidence that distinguishes stagnation from genuine
+    learning, so capture actions carry high expected state information gain I(S';O)
+    when harness maturity is ambiguous; eval-gated changes resolve whether
+    improvements hold on the live eval set.
+  pragmatic_value: >-
+    C = (-1.30, 0.10, 1.15) prefers compounding improvement over eval-gated improvement
+    over repeated failure. Eval-gated adoption converts an eval-gated harness into a
+    compounding system, and executing with the current harness harvests that compounding
+    state; fixed execution in an early state yields the least preferred observation.
+  policy_reading: >-
+    Expect feedback capture to dominate while the application is fixed-logic or its
+    maturity is ambiguous, eval-gated adoption once a live eval harness exists, and
+    plain harness execution at maturity with a residual adoption share, because
+    adoption stays within a small expected-free-energy margin of execution; capture and
+    adoption should return when observations show stagnation or regression.
 interoperability:
   consumes:
   - port: workflow_execution_outcome
@@ -164,3 +194,8 @@ assumptions_and_limits:
     Accuracy, speed, and cost are combined into one preferred observation class rather
     than tracked as separate outcomes; matrix entries and the 20-step horizon are
     illustrative priors, not fitted telemetry.
+  - >-
+    This v2 Active Inference refinement makes execution, feedback capture, and
+    eval-gated adoption state-contingent and adds an explicit pragmatic/epistemic
+    decomposition; probabilities remain illustrative priors designed to show
+    belief-contingent switching, not fitted application telemetry.

@@ -14,22 +14,22 @@ Machine-Ergonomic Factory Retrofitter
 
 ## ModelAnnotation
 
-A compact categorical Active Inference model of Will Bitsky's "Machine ergonomics" thesis, in which physical manufacturing infrastructure is retrofitted for intelligent machines after the digital world was retrofitted for agents. The decision maker is a factory operations lead choosing which retrofit lever to apply next. Hidden state s tracks the plant's machine-ergonomic readiness: a human-ergonomic legacy plant (s0), an instrumented human-machine teaming plant (s1), or a machine-ergonomic cellular plant (s2). Observations o are noisy readouts of readiness: human-centric friction (o0), partial instrumentation and teaming (o1), and machine-ergonomic readiness (o2). Actions u are instrumenting for data collection (u0), redesigning for human-machine teaming (u1), and encoding production logic into the factory (u2). The preference vector C favors machine-ergonomic readiness (o2 over o1 over o0), and D starts the plant mostly in the human-ergonomic legacy state. The model is an illustrative decision architecture, not an empirical forecast.
+A factory operations lead chooses which retrofit lever to apply next: instrument the plant for machine-readable data collection (u0), redesign layouts and tools into human-machine teaming cells (u1), or encode production logic into the factory for model training and fleet management (u2). The hidden state s is the plant's machine-ergonomic readiness: s0 a human-ergonomic legacy plant, s1 an instrumented plant whose cells and technician workflows are being rebuilt for teaming, s2 a machine-ergonomic cellular plant. Observations o are noisy readiness readouts - o0 human-centric friction, o1 partial instrumentation and teaming, o2 machine-ergonomic readiness - so the lead must infer how much of the retrofit has actually landed before funding the next phase. C prefers o2 to o1 to o0, so pragmatic value rewards a plant that machines can actually work in, while expected information gain rewards instrumentation while the plant's data readiness is still uncertain. B encodes the sequencing argument of the essay: from s0 instrumentation is the lever that makes the plant legible, whereas redesigning cells or encoding production logic before data exists mostly leaves the plant as it was; teaming redesign is what carries an instrumented plant into a cellular machine-ergonomic state, and encoded production logic is what holds that state while fleet and training infrastructure mature. At s2 redesign still carries meaningful risk of disturbing working cells, so the mature policy keeps sampling it alongside teaming and instrumentation. This is an illustrative 3x3x3 categorical POMDP formalizing the retrofit decision structure of the essay, not an empirical factory model.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]      # Likelihood P(o | s): rows observations, columns hidden states
-B[3,3,3,type=float]    # Transition tensor: action, next state, previous state
-C[3,type=float]        # Log-preference vector over observations
-D[3,1,type=float]      # Prior over initial hidden states
-E[3,type=float]        # Habit prior over actions
-s[3,1,type=float]      # Current hidden-state belief
-s_prime[3,1,type=float] # Next hidden-state belief
-o[3,1,type=int]        # Observation
-u[1,type=int]          # Chosen action index
-π[3,type=float]        # Policy over the three actions
-G[π,type=float]        # Expected free energy per policy
-t[1,type=int]          # Discrete time step
+A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2], columns s[0..2]
+B[3,3,3,type=float]     # Transition tensor: u[action], next state, previous state
+C[3,type=float]         # Log-preference over observations o[0..2]
+D[3,1,type=float]       # Prior over initial hidden states s[0..2]
+E[3,type=float]         # Habit prior over actions u[0..2]
+s[3,1,type=float]       # Belief over s[0]=legacy plant, s[1]=instrumented teaming plant, s[2]=machine-ergonomic cellular plant
+s_prime[3,1,type=float] # Predicted next-state belief over the same three readiness stages
+o[3,1,type=int]         # Observation: o[0]=human-centric friction, o[1]=partial instrumentation, o[2]=machine-ergonomic readiness
+u[1,type=int]           # Action: u[0]=instrument, u[1]=redesign for teaming, u[2]=encode production logic
+π[3,type=float]         # Policy over u[0..2]
+G[π,type=float]         # Expected free energy per policy
+t[1,type=int]           # Discrete time step
 
 ## Connections
 
@@ -47,48 +47,80 @@ u>s_prime
 
 ## InitialParameterization
 
-# A: noisy readout of the plant's machine-ergonomic readiness; columns sum to 1.
+# A: noisy readout of the plant's machine-ergonomic readiness; rows are
+# observations, columns are hidden states, and every column sums to 1.
+# Rows: o[0]=human-centric friction, o[1]=partial instrumentation and teaming, o[2]=readiness.
+# Columns: s[0]=legacy plant, s[1]=instrumented teaming plant, s[2]=machine-ergonomic cellular plant.
 A={
-  (0.72, 0.18, 0.06),
-  (0.22, 0.62, 0.22),
-  (0.06, 0.20, 0.72)
+  (0.76, 0.12, 0.12),
+  (0.12, 0.76, 0.12),
+  (0.12, 0.12, 0.76)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
 # rows are next states and columns are previous states; every column sums to 1.
-# Action 0 = instrument for data collection, action 1 = redesign for human-machine
-# teaming, action 2 = encode production logic.
+# Action u[0] = instrument for data collection: the first lever that can move a
+#   legacy plant, but low-value once data pipelines already exist.
+# Action u[1] = redesign for human-machine teaming: premature in a legacy plant,
+#   and the action that turns instrumentation into cellular machine ergonomics.
+# Action u[2] = encode production logic: premature before data and teaming exist,
+#   and what holds a machine-ergonomic plant while fleet tooling matures.
+# Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
 B={
-  ( (0.50, 0.15, 0.08),
-    (0.42, 0.70, 0.27),
-    (0.08, 0.15, 0.65) ),
-  ( (0.45, 0.10, 0.05),
-    (0.45, 0.60, 0.25),
-    (0.10, 0.30, 0.70) ),
-  ( (0.40, 0.05, 0.03),
-    (0.42, 0.40, 0.17),
-    (0.18, 0.55, 0.80) )
+  ( (0.34, 0.27, 0.19),
+    (0.63, 0.20, 0.46),
+    (0.03, 0.53, 0.35) ),
+  ( (0.85, 0.05, 0.11),
+    (0.13, 0.42, 0.36),
+    (0.02, 0.53, 0.53) ),
+  ( (0.88, 0.14, 0.03),
+    (0.10, 0.48, 0.19),
+    (0.02, 0.38, 0.78) )
 }
 
-# C: log preferences that favor machine-ergonomic readiness: o0 < o1 < o2.
-C={(-2.0, 0.5, 2.5)}
+# C: log preferences over observations, ordered o[0] < o[1] < o[2]:
+# human-centric friction is least preferred, machine-ergonomic readiness most.
+C={(-1.20, 0.08, 1.08)}
 
-# D: start mostly in the human-ergonomic legacy plant.
-D={(0.65, 0.25, 0.10)}
+# D: start mostly in the human-ergonomic legacy plant, because existing factories
+# and tools were built around human operators rather than production logic.
+D={(0.75, 0.19, 0.06)}
 
-# E: habit prior slightly tilted toward human-machine teaming as the familiar retrofit.
-E={(0.30, 0.45, 0.25)}
+# E: habit prior tilted toward human-machine teaming, the familiar retrofit story.
+E={(0.34, 0.40, 0.26)}
 
 ## Equations
 
-# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t)
-# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).
-# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).
-# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.
-# Action selection: u_t ~ q(pi).
-# Here B encodes that sensor instrumentation first makes plant data machine-readable,
-# teaming redesign builds cellular human-machine cells, and encoding production logic
-# embodies process knowledge into the factory for training and fleet management.
+# Generative model over the factory retrofit:
+#   s_t in {s0 legacy plant, s1 instrumented teaming plant, s2 machine-ergonomic plant}
+#   o_t in {o0 human-centric friction, o1 partial instrumentation, o2 machine-ergonomic readiness}
+#   u_t in {u0 instrument, u1 redesign for teaming, u2 encode production logic}
+# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
+# with A[o,s] = P(o | s) and B[u, s_next, s_prev] = P(s_next | s_prev, u).
+#
+# 1. Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s').
+#
+# 2. Bayesian belief update after observing o_t, having taken u_{t-1}:
+#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).
+#    A technician-productivity readout that still looks human-centric pulls belief
+#    back toward s0 and delays the redesign and encoding phases.
+#
+# 3. Pragmatic term, expected utility of machine-ergonomic readiness:
+#    EU(u) = sum_o q(o | u) C[o] = -1.20 q(o0|u) + 0.08 q(o1|u) + 1.08 q(o2|u).
+#
+# 4. Epistemic term, expected state information gain about plant readiness:
+#    IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).
+#    Instrumentation is informative in a legacy plant because its outcome reveals how
+#    much of the process is already machine-readable.
+#
+# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):
+#    neg-EFE(u) = EU(u) + IG(u), and with gamma = 16
+#    q(pi = u) ∝ E[u] exp( gamma * neg-EFE(u) ),  u_t ~ q(pi).
+#
+# Reading: instrument while the plant looks legacy, redesign cells once data exists,
+# encode production logic once cells are cellular and teaming is established; at the
+# machine-ergonomic stage teaming redesign and encoding stay within a small margin,
+# so the retrofit policy keeps both levers in play.
 
 ## Time
 
@@ -124,8 +156,10 @@ num_timesteps: 16
 
 ## Footer
 
-Machine-Ergonomic Factory Retrofitter v1 - GNN representation of a16z Big Ideas 2027 idea M03 (Will Bitsky, American Dynamism: "Machine ergonomics").
-Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
+Machine-Ergonomic Factory Retrofitter v2 - GNN representation of a16z Big Ideas 2027 idea M03 (Will Bitsky, American Dynamism: "Machine ergonomics").
+v2 Active Inference refinement: state-contingent instrument/redesign/encode policy with an
+explicit expected-utility plus expected-information-gain decomposition (gamma = 16).
+Illustrative 3x3x3 categorical POMDP; not an empirical factory model.
 
 ## Signature
 

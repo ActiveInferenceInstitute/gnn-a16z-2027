@@ -58,7 +58,8 @@ gnn_model:
     name: Physically validated prototype
     meaning: >-
       Real-world build, measurement, and test confirm a working prototype robust to
-      physical non-determinism.
+      physical non-determinism, and a calibrated physical baseline exists for further
+      iteration.
   observations:
   - index: 0
     name: Verification failures
@@ -91,22 +92,50 @@ gnn_model:
       Commit to the slow, costly physical loop with real parts, measurements, and
       human expertise.
   preference: >-
-    C favors a verified, working design: o2 (physical test confirms) is preferred to
-    o1 (digital checks pass), which is preferred to o0 (verification failures).
+    C = (-1.15, 0.14, 1.15) ranks o2 (physical test confirms) above o1 (digital checks
+    pass) above o0 (verification failures), so pragmatic value rewards a design that
+    survives real-world test rather than one that only passes digital checks.
   dynamics: >-
-    B makes the AI edit-and-check loop move unverified designs strongly to digitally
-    verified and rarely straight to physical validation, makes simulation improve
-    digital verification and some robustness, and makes physical build-measure-test
-    move digitally verified designs strongly to physically validated while wasting
-    iterations if started from an unverified design; validated prototypes persist.
+    B makes the AI edit-and-check CAD loop the lever that resolves rule failures and
+    moves an unverified design to digitally verified (0.66), while simulation (0.89 on
+    s0) or physical build-measure-test (0.86 on s0) before the rules are right mostly
+    burns effort in place. From s1 physical build-measure-test converts digital
+    verification into physical validation (0.53) and simulation only partially does
+    (0.37); at s2 the calibrated world model holds the validated frontier (0.69), while
+    repeated builds mostly re-verify (0.60) with drift back to digital checks, and the
+    CAD loop adds little (0.38 on s2).
   prior: >-
-    D starts mostly unverified with some digitally verified designs and few validated
-    prototypes, reflecting an early design before the loop has run.
+    D = (0.66, 0.26, 0.08) starts mostly unverified before the edit-check-test loop has
+    run, with meaningful mass on digitally verified designs so the first observations
+    decide whether to edit, simulate, or build.
   key_tradeoff: >-
-    Spending fast, cheap digital edit-and-check and simulation iterations to filter
-    defects versus committing to slow, costly, and nondeterministic physical builds
-    and tests with human expertise.
-  horizon: 10
+    Spending fast, cheap AI edit-and-check and simulation cycles to filter defects and
+    avoid wasteful physical builds (high expected information gain while failure modes
+    are unclear) versus committing to slow, costly, non-deterministic build-measure-test
+    loops that are the only route to physical validation.
+  horizon: 14
+active_inference:
+  inference_problem: >-
+    The design agent cannot directly know whether a design is truly verified or merely
+    passing digital checks: observations are verification failures, digital checks pass,
+    or physical test confirmation, and physical non-determinism keeps the stage uncertain
+    until the relevant evidence actually arrives.
+  epistemic_value: >-
+    The AI edit-and-check loop is the informative action while failure modes are
+    unknown, because its outcome separates a design with rule-level errors from one that
+    only lacks physics; expected state information gain is what keeps cheap digital
+    iteration ahead of premature fabrication in s0.
+  pragmatic_value: >-
+    C ranks o2 above o1 above o0, so expected utility rewards physical confirmation:
+    build-measure-test converts a digitally verified design into a validated prototype,
+    and once validated the calibrated world model preserves that state at lower
+    information cost than another build.
+  policy_reading: >-
+    Expect edit-and-check CAD loops while the design is unverified or failures dominate,
+    build-measure-test once digital checks pass and fabrication is warranted, and
+    simulation-led iteration at the validated frontier with a soft tail of re-verification
+    builds; the visible signature is a switch in action when the inferred verification
+    stage changes.
 interoperability:
   consumes:
   - port: cad_rule_check_result
@@ -161,5 +190,10 @@ assumptions_and_limits:
     Physical non-determinism and expensive human expertise appear only as noisy
     observation and transition probabilities, not as explicit physical-process models.
   - >-
-    Matrix entries and the 10-step horizon are illustrative priors chosen to encode the
+    Matrix entries and the 14-step horizon are illustrative priors chosen to encode the
     essay's qualitative claims, not estimates fitted to engineering workflow data.
+  - >-
+    The v2 Active Inference refinement makes edit-and-check, simulation, and physical
+    build-test actions state-contingent and adds an explicit pragmatic/epistemic
+    decomposition; probabilities remain illustrative priors designed to show
+    belief-contingent switching, not fitted engineering data.
