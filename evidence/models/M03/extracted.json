@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.72,
-        0.18,
-        0.06
+        0.76,
+        0.12,
+        0.12
       ],
       [
-        0.22,
-        0.62,
-        0.22
+        0.12,
+        0.76,
+        0.12
       ],
       [
-        0.06,
-        0.2,
-        0.72
+        0.12,
+        0.12,
+        0.76
       ]
     ],
     "B_matrix": [
       [
         [
-          0.5,
-          0.15,
-          0.08
+          0.34,
+          0.27,
+          0.19
         ],
         [
-          0.42,
-          0.7,
-          0.27
+          0.63,
+          0.2,
+          0.46
         ],
         [
-          0.08,
-          0.15,
-          0.65
+          0.03,
+          0.53,
+          0.35
         ]
       ],
       [
         [
-          0.45,
-          0.1,
-          0.05
-        ],
-        [
-          0.45,
-          0.6,
-          0.25
-        ],
-        [
-          0.1,
-          0.3,
-          0.7
-        ]
-      ],
-      [
-        [
-          0.4,
+          0.85,
           0.05,
+          0.11
+        ],
+        [
+          0.13,
+          0.42,
+          0.36
+        ],
+        [
+          0.02,
+          0.53,
+          0.53
+        ]
+      ],
+      [
+        [
+          0.88,
+          0.14,
           0.03
         ],
         [
-          0.42,
-          0.4,
-          0.17
+          0.1,
+          0.48,
+          0.19
         ],
         [
-          0.18,
-          0.55,
-          0.8
+          0.02,
+          0.38,
+          0.78
         ]
       ]
     ],
     "C_vector": [
-      -2.0,
-      0.5,
-      2.5
+      -1.2,
+      0.08,
+      1.08
     ],
     "D_vector": [
-      0.65,
-      0.25,
-      0.1
+      0.75,
+      0.19,
+      0.06
     ],
     "E_vector": [
-      0.3,
-      0.45,
-      0.25
+      0.34,
+      0.4,
+      0.26
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Belief over s[0]=legacy plant, s[1]=instrumented teaming plant, s[2]=machine-ergonomic cellular plant"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Predicted next-state belief over the same three readiness stages"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=human-centric friction, o[1]=partial instrumentation, o[2]=machine-ergonomic readiness"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Action: u[0]=instrument, u[1]=redesign for teaming, u[2]=encode production logic"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Belief over s[0]=legacy plant, s[1]=instrumented teaming plant, s[2]=machine-ergonomic cellular plant",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Predicted next-state belief over the same three readiness stages",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=human-centric friction, o[1]=partial instrumentation, o[2]=machine-ergonomic readiness",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Action: u[0]=instrument, u[1]=redesign for teaming, u[2]=encode production logic",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Machine-Ergonomic Factory Retrofitter",
-    "model_annotation": "A compact categorical Active Inference model of Will Bitsky's \"Machine ergonomics\" thesis, in which physical manufacturing infrastructure is retrofitted for intelligent machines after the digital world was retrofitted for agents. The decision maker is a factory operations lead choosing which retrofit lever to apply next. Hidden state s tracks the plant's machine-ergonomic readiness: a human-ergonomic legacy plant (s0), an instrumented human-machine teaming plant (s1), or a machine-ergonomic cellular plant (s2). Observations o are noisy readouts of readiness: human-centric friction (o0), partial instrumentation and teaming (o1), and machine-ergonomic readiness (o2). Actions u are instrumenting for data collection (u0), redesigning for human-machine teaming (u1), and encoding production logic into the factory (u2). The preference vector C favors machine-ergonomic readiness (o2 over o1 over o0), and D starts the plant mostly in the human-ergonomic legacy state. The model is an illustrative decision architecture, not an empirical forecast.",
+    "model_annotation": "A factory operations lead chooses which retrofit lever to apply next: instrument the plant for machine-readable data collection (u0), redesign layouts and tools into human-machine teaming cells (u1), or encode production logic into the factory for model training and fleet management (u2). The hidden state s is the plant's machine-ergonomic readiness: s0 a human-ergonomic legacy plant, s1 an instrumented plant whose cells and technician workflows are being rebuilt for teaming, s2 a machine-ergonomic cellular plant. Observations o are noisy readiness readouts - o0 human-centric friction, o1 partial instrumentation and teaming, o2 machine-ergonomic readiness - so the lead must infer how much of the retrofit has actually landed before funding the next phase. C prefers o2 to o1 to o0, so pragmatic value rewards a plant that machines can actually work in, while expected information gain rewards instrumentation while the plant's data readiness is still uncertain. B encodes the sequencing argument of the essay: from s0 instrumentation is the lever that makes the plant legible, whereas redesigning cells or encoding production logic before data exists mostly leaves the plant as it was; teaming redesign is what carries an instrumented plant into a cellular machine-ergonomic state, and encoded production logic is what holds that state while fleet and training infrastructure mature. At s2 redesign still carries meaningful risk of disturbing working cells, so the mature policy keeps sampling it alongside teaming and instrumentation. This is an illustrative 3x3x3 categorical POMDP formalizing the retrofit decision structure of the essay, not an empirical factory model.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,88 +294,88 @@
     "matrices": {
       "A": [
         [
-          0.72,
-          0.18,
-          0.06
+          0.76,
+          0.12,
+          0.12
         ],
         [
-          0.22,
-          0.62,
-          0.22
+          0.12,
+          0.76,
+          0.12
         ],
         [
-          0.06,
-          0.2,
-          0.72
+          0.12,
+          0.12,
+          0.76
         ]
       ],
       "B": [
         [
           [
-            0.5,
-            0.15,
-            0.08
+            0.34,
+            0.27,
+            0.19
           ],
           [
-            0.42,
-            0.7,
-            0.27
+            0.63,
+            0.2,
+            0.46
           ],
           [
-            0.08,
-            0.15,
-            0.65
+            0.03,
+            0.53,
+            0.35
           ]
         ],
         [
           [
-            0.45,
-            0.1,
-            0.05
-          ],
-          [
-            0.45,
-            0.6,
-            0.25
-          ],
-          [
-            0.1,
-            0.3,
-            0.7
-          ]
-        ],
-        [
-          [
-            0.4,
+            0.85,
             0.05,
+            0.11
+          ],
+          [
+            0.13,
+            0.42,
+            0.36
+          ],
+          [
+            0.02,
+            0.53,
+            0.53
+          ]
+        ],
+        [
+          [
+            0.88,
+            0.14,
             0.03
           ],
           [
-            0.42,
-            0.4,
-            0.17
+            0.1,
+            0.48,
+            0.19
           ],
           [
-            0.18,
-            0.55,
-            0.8
+            0.02,
+            0.38,
+            0.78
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.5,
-        2.5
+        -1.2,
+        0.08,
+        1.08
       ],
       "D": [
-        0.65,
-        0.25,
-        0.1
+        0.75,
+        0.19,
+        0.06
       ],
       "E": [
-        0.3,
-        0.45,
-        0.25
+        0.34,
+        0.4,
+        0.26
       ]
     },
     "matrix_provenance": {
@@ -442,88 +442,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.72,
-          0.18,
-          0.06
+          0.76,
+          0.12,
+          0.12
         ],
         [
-          0.22,
-          0.62,
-          0.22
+          0.12,
+          0.76,
+          0.12
         ],
         [
-          0.06,
-          0.2,
-          0.72
+          0.12,
+          0.12,
+          0.76
         ]
       ],
       "B": [
         [
           [
-            0.5,
-            0.15,
-            0.08
+            0.34,
+            0.27,
+            0.19
           ],
           [
-            0.42,
-            0.7,
-            0.27
+            0.63,
+            0.2,
+            0.46
           ],
           [
-            0.08,
-            0.15,
-            0.65
+            0.03,
+            0.53,
+            0.35
           ]
         ],
         [
           [
-            0.45,
-            0.1,
-            0.05
-          ],
-          [
-            0.45,
-            0.6,
-            0.25
-          ],
-          [
-            0.1,
-            0.3,
-            0.7
-          ]
-        ],
-        [
-          [
-            0.4,
+            0.85,
             0.05,
+            0.11
+          ],
+          [
+            0.13,
+            0.42,
+            0.36
+          ],
+          [
+            0.02,
+            0.53,
+            0.53
+          ]
+        ],
+        [
+          [
+            0.88,
+            0.14,
             0.03
           ],
           [
-            0.42,
-            0.4,
-            0.17
+            0.1,
+            0.48,
+            0.19
           ],
           [
-            0.18,
-            0.55,
-            0.8
+            0.02,
+            0.38,
+            0.78
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.5,
-        2.5
+        -1.2,
+        0.08,
+        1.08
       ],
       "D": [
-        0.65,
-        0.25,
-        0.1
+        0.75,
+        0.19,
+        0.06
       ],
       "E": [
-        0.3,
-        0.45,
-        0.25
+        0.34,
+        0.4,
+        0.26
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=16",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t)\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi).\n# Here B encodes that sensor instrumentation first makes plant data machine-readable,\n# teaming redesign builds cellular human-machine cells, and encoding production logic\n# embodies process knowledge into the factory for training and fleet management."
+    "equations": "# Generative model over the factory retrofit:\n#   s_t in {s0 legacy plant, s1 instrumented teaming plant, s2 machine-ergonomic plant}\n#   o_t in {o0 human-centric friction, o1 partial instrumentation, o2 machine-ergonomic readiness}\n#   u_t in {u0 instrument, u1 redesign for teaming, u2 encode production logic}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) and B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s').\n#\n# 2. Bayesian belief update after observing o_t, having taken u_{t-1}:\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).\n#    A technician-productivity readout that still looks human-centric pulls belief\n#    back toward s0 and delays the redesign and encoding phases.\n#\n# 3. Pragmatic term, expected utility of machine-ergonomic readiness:\n#    EU(u) = sum_o q(o | u) C[o] = -1.20 q(o0|u) + 0.08 q(o1|u) + 1.08 q(o2|u).\n#\n# 4. Epistemic term, expected state information gain about plant readiness:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).\n#    Instrumentation is informative in a legacy plant because its outcome reveals how\n#    much of the process is already machine-readable.\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), and with gamma = 16\n#    q(pi = u) ∝ E[u] exp( gamma * neg-EFE(u) ),  u_t ~ q(pi).\n#\n# Reading: instrument while the plant looks legacy, redesign cells once data exists,\n# encode production logic once cells are cellular and teaming is established; at the\n# machine-ergonomic stage teaming redesign and encoding stay within a small margin,\n# so the retrofit policy keeps both levers in play."
   },
   "error": null,
   "meta": {

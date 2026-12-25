@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.82,
-        0.16,
-        0.07
+        0.72,
+        0.15,
+        0.03
       ],
       [
-        0.14,
-        0.7,
-        0.17
+        0.23,
+        0.65,
+        0.12
       ],
       [
-        0.04,
-        0.14,
-        0.76
+        0.05,
+        0.2,
+        0.85
       ]
     ],
     "B_matrix": [
       [
         [
-          0.88,
-          0.54,
-          0.36
+          0.82,
+          0.55,
+          0.45
         ],
         [
-          0.09,
-          0.34,
-          0.39
+          0.15,
+          0.35,
+          0.35
         ],
         [
           0.03,
-          0.12,
-          0.25
-        ]
-      ],
-      [
-        [
-          0.26,
           0.1,
-          0.08
-        ],
-        [
-          0.66,
-          0.58,
-          0.34
-        ],
-        [
-          0.08,
-          0.32,
-          0.58
+          0.2
         ]
       ],
       [
         [
-          0.35,
-          0.07,
+          0.32,
+          0.08,
           0.04
         ],
         [
-          0.38,
-          0.25,
-          0.12
+          0.56,
+          0.62,
+          0.3
         ],
         [
-          0.27,
-          0.68,
-          0.84
+          0.12,
+          0.3,
+          0.66
+        ]
+      ],
+      [
+        [
+          0.55,
+          0.3,
+          0.02
+        ],
+        [
+          0.32,
+          0.5,
+          0.08
+        ],
+        [
+          0.13,
+          0.2,
+          0.9
         ]
       ]
     ],
     "C_vector": [
       -2.4,
-      0.4,
-      2.2
+      0.3,
+      2.5
     ],
     "D_vector": [
-      0.55,
-      0.33,
-      0.12
+      0.74,
+      0.19,
+      0.07
     ],
     "E_vector": [
-      0.55,
-      0.3,
-      0.15
+      0.5,
+      0.32,
+      0.18
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current belief q(s); s[0]=vague, s[1]=refined design, s[2]=realized product"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Predicted next-state belief q(s')"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation o[0]=generic/stalled, o[1]=fitting preview, o[2]=custom delivered"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action u[0]=in-stock, u[1]=customize, u[2]=order custom"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy posterior over u[0], u[1], u[2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current belief q(s); s[0]=vague, s[1]=refined design, s[2]=realized product",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Predicted next-state belief q(s')",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation o[0]=generic/stalled, o[1]=fitting preview, o[2]=custom delivered",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action u[0]=in-stock, u[1]=customize, u[2]=order custom",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy posterior over u[0], u[1], u[2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Imagine-to-Make Custom Product",
-    "model_annotation": "A compact categorical Active Inference model of the imagine-to-make thesis in \"From your imagination to real products almost instantly with AI\", whose decision maker is a shopper-creator deciding between an in-stock mass-produced item, AI visualization and customization, and ordering a one-of-a-kind custom product. Hidden state s tracks product realization: vague or generic product (s0), refined custom design (s1), or realized one-of-a-kind product (s2), while observations o are noisy readouts: generic or stalled outcome (o0), fitting design preview (o1), or custom product delivered (o2). Actions u are pick an in-stock mass-produced item (u0), visualize and customize with AI (u1), and order custom make (u2). The preference vector C favors delivered one-of-a-kind products (o2 > o1 > o0), and D starts mostly in the vague or generic state because most products today are designed by someone else, made in bulk, and held in inventory. This is a coarse illustrative decision architecture, not an empirical forecast.",
+    "model_annotation": "A shopper-creator decides whether to take an in-stock mass-produced item, iterate on a custom design with AI, or order a one-of-a-kind product, while the true realization of the product is hidden. State s[0] is a vague or generic product, s[1] is a refined custom design close to a buildable specification, and s[2] is a realized one-of-a-kind product that has been made and shipped. Observations o[0] (generic or stalled outcome), o[1] (fitting design preview), and o[2] (custom product delivered) are noisy because a preview can look right while production is still infeasible, and an order can be misrouted. Actions u[0] pick an in-stock mass-produced item, u[1] visualize and customize with AI, and u[2] order a custom make; C prefers o[2] over o[1] over o[0], and D starts mostly vague while retaining uncertainty about how close a design already is to production. B is state-contingent: in-stock purchasing keeps the product generic, AI visualization is the informative route from vague to refined, and ordering is attempted once the preview makes a refined design credible, though remakes and stalls can follow. The intended policy is to customize while the design is uncertain, order once the preview is credible, and return to customization if an order stalls. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of custom manufacturing adoption.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,93 +289,94 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 10
+      "num_timesteps": 10,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.82,
-          0.16,
-          0.07
+          0.72,
+          0.15,
+          0.03
         ],
         [
-          0.14,
-          0.7,
-          0.17
+          0.23,
+          0.65,
+          0.12
         ],
         [
-          0.04,
-          0.14,
-          0.76
+          0.05,
+          0.2,
+          0.85
         ]
       ],
       "B": [
         [
           [
-            0.88,
-            0.54,
-            0.36
+            0.82,
+            0.55,
+            0.45
           ],
           [
-            0.09,
-            0.34,
-            0.39
+            0.15,
+            0.35,
+            0.35
           ],
           [
             0.03,
-            0.12,
-            0.25
-          ]
-        ],
-        [
-          [
-            0.26,
             0.1,
-            0.08
-          ],
-          [
-            0.66,
-            0.58,
-            0.34
-          ],
-          [
-            0.08,
-            0.32,
-            0.58
+            0.2
           ]
         ],
         [
           [
-            0.35,
-            0.07,
+            0.32,
+            0.08,
             0.04
           ],
           [
-            0.38,
-            0.25,
-            0.12
+            0.56,
+            0.62,
+            0.3
           ],
           [
-            0.27,
-            0.68,
-            0.84
+            0.12,
+            0.3,
+            0.66
+          ]
+        ],
+        [
+          [
+            0.55,
+            0.3,
+            0.02
+          ],
+          [
+            0.32,
+            0.5,
+            0.08
+          ],
+          [
+            0.13,
+            0.2,
+            0.9
           ]
         ]
       ],
       "C": [
         -2.4,
-        0.4,
-        2.2
+        0.3,
+        2.5
       ],
       "D": [
-        0.55,
-        0.33,
-        0.12
+        0.74,
+        0.19,
+        0.07
       ],
       "E": [
-        0.55,
-        0.3,
-        0.15
+        0.5,
+        0.32,
+        0.18
       ]
     },
     "matrix_provenance": {
@@ -442,88 +443,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.82,
-          0.16,
-          0.07
+          0.72,
+          0.15,
+          0.03
         ],
         [
-          0.14,
-          0.7,
-          0.17
+          0.23,
+          0.65,
+          0.12
         ],
         [
-          0.04,
-          0.14,
-          0.76
+          0.05,
+          0.2,
+          0.85
         ]
       ],
       "B": [
         [
           [
-            0.88,
-            0.54,
-            0.36
+            0.82,
+            0.55,
+            0.45
           ],
           [
-            0.09,
-            0.34,
-            0.39
+            0.15,
+            0.35,
+            0.35
           ],
           [
             0.03,
-            0.12,
-            0.25
-          ]
-        ],
-        [
-          [
-            0.26,
             0.1,
-            0.08
-          ],
-          [
-            0.66,
-            0.58,
-            0.34
-          ],
-          [
-            0.08,
-            0.32,
-            0.58
+            0.2
           ]
         ],
         [
           [
-            0.35,
-            0.07,
+            0.32,
+            0.08,
             0.04
           ],
           [
-            0.38,
-            0.25,
-            0.12
+            0.56,
+            0.62,
+            0.3
           ],
           [
-            0.27,
-            0.68,
-            0.84
+            0.12,
+            0.3,
+            0.66
+          ]
+        ],
+        [
+          [
+            0.55,
+            0.3,
+            0.02
+          ],
+          [
+            0.32,
+            0.5,
+            0.08
+          ],
+          [
+            0.13,
+            0.2,
+            0.9
           ]
         ]
       ],
       "C": [
         -2.4,
-        0.4,
-        2.2
+        0.3,
+        2.5
       ],
       "D": [
-        0.55,
-        0.33,
-        0.12
+        0.74,
+        0.19,
+        0.07
       ],
       "E": [
-        0.55,
-        0.3,
-        0.15
+        0.5,
+        0.32,
+        0.18
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=10",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi).\n# B for this idea separates picking in-stock goods, AI visualization and customization, and ordering a custom make routed to a factory."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# Prediction from the current belief q(s):\n#   q(s') = B[u] q(s)          for u in {pick in-stock, customize, order custom}\n#   q(o)  = A q(s')\n#\n# Bayesian belief update after observing o_t following u_{t-1}:\n#   q(s_t) proportional to A[o_t, :] .* (B[u_{t-1}] q(s_{t-1}))\n#\n# Pragmatic value, expected utility of action u:\n#   EU(u) = sum_o q(o | u) C[o]\n#\n# Epistemic value, expected state information gain:\n#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u))\n#\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u)\n#\n# Policy posterior and action selection with gamma = 16:\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u));  u_t ~ q(pi)\n#\n# Interpretation for this idea: AI visualization is the epistemically useful action\n# that resolves whether an imagined design can become buildable, while C makes a\n# delivered custom product the pragmatic target. Ordering is pragmatic mainly from\n# a refined design; ordering from a vague idea risks a stalled or misrouted outcome."
   },
   "error": null,
   "meta": {

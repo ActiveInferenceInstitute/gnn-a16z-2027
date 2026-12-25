@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.79,
-        0.14,
+        0.84,
+        0.12,
         0.04
       ],
       [
-        0.16,
-        0.74,
-        0.15
+        0.11,
+        0.78,
+        0.11
       ],
       [
         0.05,
-        0.12,
-        0.81
+        0.1,
+        0.85
       ]
     ],
     "B_matrix": [
       [
         [
-          0.36,
-          0.06,
-          0.03
+          0.25,
+          0.1,
+          0.2
         ],
         [
-          0.56,
-          0.48,
-          0.11
+          0.7,
+          0.35,
+          0.55
         ],
         [
-          0.08,
-          0.46,
-          0.86
-        ]
-      ],
-      [
-        [
-          0.46,
           0.05,
-          0.02
-        ],
-        [
-          0.46,
-          0.37,
-          0.09
-        ],
-        [
-          0.08,
-          0.58,
-          0.89
+          0.55,
+          0.25
         ]
       ],
       [
         [
-          0.42,
-          0.09,
-          0.03
+          0.65,
+          0.05,
+          0.15
         ],
+        [
+          0.3,
+          0.25,
+          0.5
+        ],
+        [
+          0.05,
+          0.7,
+          0.35
+        ]
+      ],
+      [
         [
           0.5,
-          0.49,
-          0.14
+          0.05,
+          0.05
         ],
         [
-          0.08,
-          0.42,
-          0.83
+          0.45,
+          0.45,
+          0.25
+        ],
+        [
+          0.05,
+          0.5,
+          0.7
         ]
       ]
     ],
@@ -80,14 +80,14 @@
       1.6
     ],
     "D_vector": [
-      0.66,
-      0.24,
-      0.1
+      0.55,
+      0.3,
+      0.15
     ],
     "E_vector": [
-      0.4,
+      0.38,
       0.34,
-      0.26
+      0.28
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief: s[0]=fortress closed, s[1]=early evidence, s[2]=scaled translation"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s[0..2]"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=access barrier, o[1]=early human evidence, o[2]=scaled translation"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index: u[0]=delivery medicine, u[1]=invasive implants, u[2]=noninvasive interfaces"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy posterior over u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief: s[0]=fortress closed, s[1]=early evidence, s[2]=scaled translation",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=access barrier, o[1]=early human evidence, o[2]=scaled translation",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index: u[0]=delivery medicine, u[1]=invasive implants, u[2]=noninvasive interfaces",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy posterior over u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Brain-Interface Translation Cycle",
-    "model_annotation": "A compact categorical Active Inference model of the brain-interface thesis in \"The brain’s breakout year\". The decision maker is a neurotechnology company or brain-interface developer deciding which modality of the brain translation cycle to advance. Hidden state s tracks translation maturity: fortress closed (s0), early human evidence (s1), or scaled translation (s2). Observations o are noisy readouts of progress: access barrier (o0), early human evidence (o1), and scaled translation (o2). Actions u are advance brain-delivery medicine (u0), advance invasive BCI implants (u1), and advance noninvasive interfaces (u2). The preference vector C favors scaled translation with o2 preferred to o1 preferred to o0, and D starts mostly in the fortress-closed state. The model is an illustrative decision architecture, not an empirical forecast of neurotechnology adoption.",
+    "model_annotation": "A compact categorical Active Inference model of the brain-interface thesis in \"The brain’s breakout year\". The decision maker is a neurotechnology company or brain-interface developer choosing which modality to advance, and the hidden state s is the stage of the brain translation cycle: s[0] fortress closed, where access is risky and noninvasive decoding is doubted, s[1] early human evidence, from target engagement, chronic implants in human studies, or better AI decoding, and s[2] scaled translation, where a growing wave of products and high-volume brain data unlock discoveries and restored function. Observations o are noisy progress readouts: o[0] an access barrier, o[1] early human evidence, and o[2] scaled translation. Actions u are u[0] advance brain-delivery medicine, u[1] advance invasive BCI implants, and u[2] advance noninvasive interfaces. C prefers scaled translation (o[2] > o[1] > o[0]), D starts mostly at the closed fortress, and B is state-contingent: delivery medicine opens the fortress but cannot hold it alone, invasive implants convert early human evidence into high-resolution scaled data but are risky from a closed start, and noninvasive interfaces are what sustain scaled translation through consumer adoption and better AI decoding. Because translation maturity is never directly observed, the developer must infer it from access, evidence, and adoption signals and change modality as the belief shifts. The intended adaptive policy advances delivery medicine while the fortress is closed, shifts to invasive implants once human evidence appears, then scales through noninvasive interfaces while returning to delivery and implant work when the cycle decays. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,71 +294,71 @@
     "matrices": {
       "A": [
         [
-          0.79,
-          0.14,
+          0.84,
+          0.12,
           0.04
         ],
         [
-          0.16,
-          0.74,
-          0.15
+          0.11,
+          0.78,
+          0.11
         ],
         [
           0.05,
-          0.12,
-          0.81
+          0.1,
+          0.85
         ]
       ],
       "B": [
         [
           [
-            0.36,
-            0.06,
-            0.03
+            0.25,
+            0.1,
+            0.2
           ],
           [
-            0.56,
-            0.48,
-            0.11
+            0.7,
+            0.35,
+            0.55
           ],
           [
-            0.08,
-            0.46,
-            0.86
-          ]
-        ],
-        [
-          [
-            0.46,
             0.05,
-            0.02
-          ],
-          [
-            0.46,
-            0.37,
-            0.09
-          ],
-          [
-            0.08,
-            0.58,
-            0.89
+            0.55,
+            0.25
           ]
         ],
         [
           [
-            0.42,
-            0.09,
-            0.03
+            0.65,
+            0.05,
+            0.15
           ],
+          [
+            0.3,
+            0.25,
+            0.5
+          ],
+          [
+            0.05,
+            0.7,
+            0.35
+          ]
+        ],
+        [
           [
             0.5,
-            0.49,
-            0.14
+            0.05,
+            0.05
           ],
           [
-            0.08,
-            0.42,
-            0.83
+            0.45,
+            0.45,
+            0.25
+          ],
+          [
+            0.05,
+            0.5,
+            0.7
           ]
         ]
       ],
@@ -368,14 +368,14 @@
         1.6
       ],
       "D": [
-        0.66,
-        0.24,
-        0.1
+        0.55,
+        0.3,
+        0.15
       ],
       "E": [
-        0.4,
+        0.38,
         0.34,
-        0.26
+        0.28
       ]
     },
     "matrix_provenance": {
@@ -442,71 +442,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.79,
-          0.14,
+          0.84,
+          0.12,
           0.04
         ],
         [
-          0.16,
-          0.74,
-          0.15
+          0.11,
+          0.78,
+          0.11
         ],
         [
           0.05,
-          0.12,
-          0.81
+          0.1,
+          0.85
         ]
       ],
       "B": [
         [
           [
-            0.36,
-            0.06,
-            0.03
+            0.25,
+            0.1,
+            0.2
           ],
           [
-            0.56,
-            0.48,
-            0.11
+            0.7,
+            0.35,
+            0.55
           ],
           [
-            0.08,
-            0.46,
-            0.86
-          ]
-        ],
-        [
-          [
-            0.46,
             0.05,
-            0.02
-          ],
-          [
-            0.46,
-            0.37,
-            0.09
-          ],
-          [
-            0.08,
-            0.58,
-            0.89
+            0.55,
+            0.25
           ]
         ],
         [
           [
-            0.42,
-            0.09,
-            0.03
+            0.65,
+            0.05,
+            0.15
           ],
+          [
+            0.3,
+            0.25,
+            0.5
+          ],
+          [
+            0.05,
+            0.7,
+            0.35
+          ]
+        ],
+        [
           [
             0.5,
-            0.49,
-            0.14
+            0.05,
+            0.05
           ],
           [
-            0.08,
-            0.42,
-            0.83
+            0.45,
+            0.45,
+            0.25
+          ],
+          [
+            0.05,
+            0.5,
+            0.7
           ]
         ]
       ],
@@ -516,14 +516,14 @@
         1.6
       ],
       "D": [
-        0.66,
-        0.24,
-        0.1
+        0.55,
+        0.3,
+        0.15
       ],
       "E": [
-        0.4,
+        0.38,
         0.34,
-        0.26
+        0.28
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi).\n# Here B encodes how advancing delivery medicine, invasive BCI implants, or noninvasive\n# interfaces moves the brain translation cycle from a closed fortress to scaled translation."
+    "equations": "# Generative model for the brain-interface translation cycle:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) maps s[0]=fortress closed, s[1]=early evidence, s[2]=scaled translation to\n# o[0]=access barrier, o[1]=early human evidence, o[2]=scaled translation.\n# B[u, s', s] = P(s' | s, u) for u[0]=delivery medicine, u[1]=invasive implants, u[2]=noninvasive interfaces.\n# Prediction: q(s') = B[u] q(s); predictive observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t: q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})).\n# Pragmatic term (expected utility): EU(u) = sum_o q(o | u) C[o] = sum_o [A B[u] q(s)]_o C[o].\n# Epistemic term (expected state information gain): IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log(A[o,s'] / q(o | u)).\n# One-step negative expected free energy: neg-EFE(u) = EU(u) + IG(u)  (PyMDP 1.0 sign convention).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.\n# Pragmatic work: a modality is preferred when it is likely to yield early human evidence (o[1]) or\n# scaled translation (o[2]) rather than another access barrier (o[0]).\n# Epistemic work: delivery medicine and implants are preferred when their human readouts most sharply\n# separate a closed fortress from genuine target engagement, so scaling is not attempted blind."
   },
   "error": null,
   "meta": {

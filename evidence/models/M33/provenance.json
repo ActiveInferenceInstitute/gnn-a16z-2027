@@ -1,7 +1,7 @@
 {
   "code": "M33",
   "model_file": "ideas/M33_fundraise-function-call/model.gnn.md",
-  "model_file_sha256": "640552516f81e07dd6e6d69de6d408177a7c7e4fdf39614f353a737195b587f3",
+  "model_file_sha256": "1e89d4ba9489b9ce093f0edecb35eb81a541c46c3126ca431746f3a89fb4be87",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Permissioned_Seed-Round_Matching_pymdp.py",
-    "artifact_sha256": "960cc3f99dfd5e077ccd67cdaa59e35d90f92c26b69ac1a4a240d67aca91ec75",
+    "artifact_sha256": "46322587bc319eabe8c8e1d0c6b889c54a6ac16682dc547d1a1bd3e59710e3c3",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0325,
-    "artifact_sha256": "960cc3f99dfd5e077ccd67cdaa59e35d90f92c26b69ac1a4a240d67aca91ec75",
+    "runtime_seconds": 3.4237,
+    "artifact_sha256": "46322587bc319eabe8c8e1d0c6b889c54a6ac16682dc547d1a1bd3e59710e3c3",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

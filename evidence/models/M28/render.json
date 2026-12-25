@@ -3,9 +3,9 @@
   "data": {
     "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M28_make-agentic-hacking-costly/model.gnn.md",
     "framework": "pymdp",
-    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M28-l6mp_afh/render",
-    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M28-l6mp_afh/gnn-render-7ue30s1g",
-    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M28-l6mp_afh/gnn-render-7ue30s1g/model.gnn/pymdp/Deception-Defense_Cost_Raiser_pymdp.py"
+    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M28-c_6k1bmc/render",
+    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M28-c_6k1bmc/gnn-render-3jc1zkqe",
+    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M28-c_6k1bmc/gnn-render-3jc1zkqe/model.gnn/pymdp/Deception-Defense_Cost_Raiser_pymdp.py"
   },
   "error": null,
   "meta": {

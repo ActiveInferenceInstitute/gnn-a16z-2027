@@ -1,7 +1,7 @@
 {
   "code": "M26",
   "model_file": "ideas/M26_cryptography-built-for-change/model.gnn.md",
-  "model_file_sha256": "455f6f1c49302fd042d3758a15cb15e816112a26a44483ca1a6b0db4e8a0456a",
+  "model_file_sha256": "787f5f93b583a08d5abeed4399f154018645a8b90e55c8137d379c70cb4e1a02",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Crypto-Agility_Upgrade_Planner_pymdp.py",
-    "artifact_sha256": "0e40443c0348af759643f14f3219403c0706deb2cd15721483b98e09f5565582",
+    "artifact_sha256": "4d177be5192c84f4497c13f859a096b7767d568505a41fed687d50d7362035fc",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.5635,
-    "artifact_sha256": "0e40443c0348af759643f14f3219403c0706deb2cd15721483b98e09f5565582",
+    "runtime_seconds": 3.2585,
+    "artifact_sha256": "4d177be5192c84f4497c13f859a096b7767d568505a41fed687d50d7362035fc",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

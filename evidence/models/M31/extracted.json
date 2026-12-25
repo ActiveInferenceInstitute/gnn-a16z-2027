@@ -8,69 +8,69 @@
       [
         0.78,
         0.16,
-        0.04
+        0.05
       ],
       [
         0.17,
-        0.7,
-        0.16
+        0.68,
+        0.17
       ],
       [
         0.05,
-        0.14,
-        0.8
+        0.16,
+        0.78
       ]
     ],
     "B_matrix": [
       [
         [
-          0.82,
-          0.35,
-          0.15
-        ],
-        [
-          0.13,
-          0.55,
-          0.3
-        ],
-        [
-          0.05,
-          0.1,
-          0.55
-        ]
-      ],
-      [
-        [
-          0.18,
-          0.05,
-          0.02
-        ],
-        [
-          0.72,
-          0.6,
-          0.28
-        ],
-        [
-          0.1,
-          0.35,
-          0.7
-        ]
-      ],
-      [
-        [
+          0.78,
           0.45,
+          0.25
+        ],
+        [
+          0.17,
+          0.42,
+          0.45
+        ],
+        [
+          0.05,
+          0.13,
+          0.3
+        ]
+      ],
+      [
+        [
+          0.14,
+          0.06,
+          0.04
+        ],
+        [
+          0.78,
+          0.68,
+          0.42
+        ],
+        [
           0.08,
-          0.03
+          0.26,
+          0.54
+        ]
+      ],
+      [
+        [
+          0.7,
+          0.04,
+          0.1
         ],
         [
-          0.35,
-          0.32,
-          0.17
+          0.22,
+          0.16,
+          0.55
         ],
         [
-          0.2,
-          0.6,
-          0.8
+          0.08,
+          0.8,
+          0.35
         ]
       ]
     ],
@@ -80,8 +80,8 @@
       2.1
     ],
     "D_vector": [
-      0.65,
-      0.25,
+      0.68,
+      0.22,
       0.1
     ],
     "E_vector": [
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief over s[0..2]"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s[0..2]"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation index over o[0..2]"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index over u[0..2]"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over the three actions u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief over s[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation index over o[0..2]",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index over u[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over the three actions u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Design-Partner Discovery Loop",
-    "model_annotation": "A compact categorical Active Inference model of the design-partner-first playbook in \"Build with them, not for them\". The decision maker is a founder of a pre-seed or seed-stage startup choosing how to run the next cycle of the discovery loop. Hidden state s tracks the evidence position of the product: speculative build on founder assumptions (s0), partner-shaped learning with a committed design partner (s1), or validated pull with paid contracts and expansion (s2). Observations o are noisy readouts of the loop: thin or no sign-up (o0), partner engagement with real documents and fast fixes (o1), and paid pull and expansion (o2). Actions u are build from the whiteboard (u0), co-build with a design partner (u1), and test paid pull with many prospects and agreed success metrics (u2). The preference vector C favors validated pull over partner engagement over thin sign-up, and D starts skeptically near the speculative-build state. The model is an illustrative decision architecture, not an empirical forecast for any startup or market.",
+    "model_annotation": "A compact illustrative categorical Active Inference model of the design-partner-first playbook in \"Build with them, not for them\", where the decision maker is the founder of a pre-seed or seed-stage startup choosing how to run the next cycle of the discovery loop. Hidden state s tracks the product's evidence position: speculative build on whiteboard assumptions (s0), partner-shaped learning with a committed design partner (s1), or validated pull with paid contracts and expansion (s2). Observations o are noisy readouts of the loop: thin or no sign-up (o0), partner engagement with real documents and fast fixes (o1), and paid pull and expansion (o2). Actions u are build from the whiteboard (u0), co-build with a design partner (u1), and test paid pull with prospects and agreed success metrics (u2). C=(-2.4, 0.3, 2.1) orders o0 < o1 < o2, and D=(0.68, 0.22, 0.10) starts near the speculative-build state with meaningful uncertainty because the founder begins without a committed partner or real workflow evidence. Because the evidence position is only observed through noisy partner and prospect signals, the founder must infer it and act accordingly: co-build to escape speculative building, test paid pull to convert partner engagement into validated pull, and keep co-building to sustain validated pull rather than repeatedly pressing conversion or falling back to whiteboard building. This is an illustrative 3x3x3 categorical POMDP and not an empirical forecast of startup or product-discovery outcomes.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -296,69 +296,69 @@
         [
           0.78,
           0.16,
-          0.04
+          0.05
         ],
         [
           0.17,
-          0.7,
-          0.16
+          0.68,
+          0.17
         ],
         [
           0.05,
-          0.14,
-          0.8
+          0.16,
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.82,
-            0.35,
-            0.15
-          ],
-          [
-            0.13,
-            0.55,
-            0.3
-          ],
-          [
-            0.05,
-            0.1,
-            0.55
-          ]
-        ],
-        [
-          [
-            0.18,
-            0.05,
-            0.02
-          ],
-          [
-            0.72,
-            0.6,
-            0.28
-          ],
-          [
-            0.1,
-            0.35,
-            0.7
-          ]
-        ],
-        [
-          [
+            0.78,
             0.45,
+            0.25
+          ],
+          [
+            0.17,
+            0.42,
+            0.45
+          ],
+          [
+            0.05,
+            0.13,
+            0.3
+          ]
+        ],
+        [
+          [
+            0.14,
+            0.06,
+            0.04
+          ],
+          [
+            0.78,
+            0.68,
+            0.42
+          ],
+          [
             0.08,
-            0.03
+            0.26,
+            0.54
+          ]
+        ],
+        [
+          [
+            0.7,
+            0.04,
+            0.1
           ],
           [
-            0.35,
-            0.32,
-            0.17
+            0.22,
+            0.16,
+            0.55
           ],
           [
-            0.2,
-            0.6,
-            0.8
+            0.08,
+            0.8,
+            0.35
           ]
         ]
       ],
@@ -368,8 +368,8 @@
         2.1
       ],
       "D": [
-        0.65,
-        0.25,
+        0.68,
+        0.22,
         0.1
       ],
       "E": [
@@ -444,69 +444,69 @@
         [
           0.78,
           0.16,
-          0.04
+          0.05
         ],
         [
           0.17,
-          0.7,
-          0.16
+          0.68,
+          0.17
         ],
         [
           0.05,
-          0.14,
-          0.8
+          0.16,
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.82,
-            0.35,
-            0.15
-          ],
-          [
-            0.13,
-            0.55,
-            0.3
-          ],
-          [
-            0.05,
-            0.1,
-            0.55
-          ]
-        ],
-        [
-          [
-            0.18,
-            0.05,
-            0.02
-          ],
-          [
-            0.72,
-            0.6,
-            0.28
-          ],
-          [
-            0.1,
-            0.35,
-            0.7
-          ]
-        ],
-        [
-          [
+            0.78,
             0.45,
+            0.25
+          ],
+          [
+            0.17,
+            0.42,
+            0.45
+          ],
+          [
+            0.05,
+            0.13,
+            0.3
+          ]
+        ],
+        [
+          [
+            0.14,
+            0.06,
+            0.04
+          ],
+          [
+            0.78,
+            0.68,
+            0.42
+          ],
+          [
             0.08,
-            0.03
+            0.26,
+            0.54
+          ]
+        ],
+        [
+          [
+            0.7,
+            0.04,
+            0.1
           ],
           [
-            0.35,
-            0.32,
-            0.17
+            0.22,
+            0.16,
+            0.55
           ],
           [
-            0.2,
-            0.6,
-            0.8
+            0.08,
+            0.8,
+            0.35
           ]
         ]
       ],
@@ -516,8 +516,8 @@
         2.1
       ],
       "D": [
-        0.65,
-        0.25,
+        0.68,
+        0.22,
         0.1
       ],
       "E": [
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t)\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Here B encodes the design-partner loop: co-building (u1) moves mass toward partner-shaped learning, and testing paid pull (u2) converts engagement into validated pull.\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi)."
+    "equations": "# Generative model for the Design-Partner Discovery Loop:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with s in {s0=speculative build, s1=partner-shaped learning, s2=validated pull},\n# o in {o0=thin or no sign-up, o1=partner engagement, o2=paid pull and expansion},\n# u in {u0=build from whiteboard, u1=co-build with design partner, u2=test paid pull}.\n# A[o, s] = P(o | s) is the noisy readout of the evidence position; B[u, s', s] = P(s' | s, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o], with C = (C[o0], C[o1], C[o2]) = (-2.4, 0.3, 2.1).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0.\n# The pragmatic term EU(u) rewards moving beliefs toward o2 (paid pull) and away from o0;\n# the epistemic term IG(u) rewards actions whose outcomes sharpen belief about whether the\n# loop is in speculative build, partner-shaped learning, or validated pull.\n# Action selection: u_t ~ q(pi = u). At high belief in s0 the policy selects u1 (co-build);\n# at high belief in s1 it selects u2 (test paid pull); at high belief in s2 it returns to\n# u1 to sustain validated pull, switching back to u2 when evidence decays to s1."
   },
   "error": null,
   "meta": {

@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.7,
-        0.18,
+        0.76,
+        0.1,
         0.08
       ],
       [
-        0.2,
-        0.64,
-        0.2
+        0.16,
+        0.68,
+        0.16
       ],
       [
-        0.1,
-        0.18,
-        0.72
+        0.08,
+        0.22,
+        0.76
       ]
     ],
     "B_matrix": [
       [
         [
-          0.72,
-          0.28,
-          0.18
+          0.8,
+          0.34,
+          0.42
         ],
         [
-          0.2,
-          0.6,
-          0.24
+          0.12,
+          0.56,
+          0.38
         ],
         [
           0.08,
-          0.12,
-          0.58
+          0.1,
+          0.2
         ]
       ],
       [
         [
-          0.26,
           0.12,
+          0.16,
           0.05
         ],
         [
+          0.8,
           0.62,
-          0.68,
-          0.16
+          0.3
         ],
         [
-          0.12,
-          0.2,
-          0.79
+          0.08,
+          0.22,
+          0.65
         ]
       ],
       [
         [
-          0.64,
-          0.04,
-          0.03
+          0.48,
+          0.05,
+          0.06
         ],
         [
-          0.24,
-          0.24,
-          0.08
+          0.38,
+          0.13,
+          0.4
         ],
         [
-          0.12,
-          0.72,
-          0.89
+          0.14,
+          0.82,
+          0.54
         ]
       ]
     ],
     "C_vector": [
       -2.4,
-      0.2,
-      2.8
+      0.3,
+      2.6
     ],
     "D_vector": [
-      0.56,
-      0.28,
+      0.58,
+      0.26,
       0.16
     ],
     "E_vector": [
-      0.48,
-      0.32,
-      0.2
+      0.42,
+      0.34,
+      0.24
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief over s[0..2]"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s'[0..2]"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation index o[0..2]"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index u[0..2]"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy posterior over u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief over s[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s'[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation index o[0..2]",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index u[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy posterior over u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Spiky-Specialist Team Assembly",
-    "model_annotation": "A compact categorical Active Inference model of the specialist-hiring thesis in \"Why specialists will win in AI-native startups\". The decision maker is an AI-native startup founder deciding whom to hire and how to support a spiky specialist with AI leverage. Hidden state s tracks the team configuration in three states: a consensus generalist team (s0), a spiky specialist hired (s1), and an AI-leveraged specialist team (s2). Observations o are noisy readouts of team output: consensus output (o0), a visible specialist edge (o1), and specialist-as-generalist outperformance (o2). Actions u are hire a consensus generalist (u0), hire a spiky specialist (u1), and equip the specialist with AI leverage (u2). The preference vector C favors specialist-as-generalist outperformance over a visible specialist edge and that over consensus output, while D starts mostly in the consensus generalist state. This is an illustrative 3x3x3 decision architecture, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the specialist-hiring thesis in \"Why specialists will win in AI-native startups\". The decision maker is an AI-native startup founder deciding whom to hire and how to support a spiky specialist with AI leverage. Hidden state s tracks team configuration: a consensus generalist team (s[0]), a spiky specialist hired (s[1]), and an AI-leveraged specialist team (s[2]). Observations o are noisy readouts of team output: consensus output (o[0]), a visible specialist edge (o[1]), and specialist-as-generalist outperformance (o[2]). Actions u are hire a consensus generalist (u[0]), hire a spiky specialist (u[1]), and equip the specialist with AI leverage (u[2]). The preference vector C ranks specialist-as-generalist outperformance above a visible specialist edge above consensus output (o[0] < o[1] < o[2]), and the prior D starts mostly in a consensus generalist team before founders deliberately hire spiky specialists. Inference is required because consensus-sounding output, a visible spike, and broad outperformance are noisy indicators of the team's real configuration. The designed adaptive policy hires a spiky specialist when the team looks like consensus generalists, equips a new specialist with AI leverage when only a spike is visible, and keeps hiring spiky specialists to sustain an AI-leveraged team while re-equipping leverage whenever a new hire lacks support. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,93 +289,94 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 16
+      "num_timesteps": 16,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.7,
-          0.18,
+          0.76,
+          0.1,
           0.08
         ],
         [
-          0.2,
-          0.64,
-          0.2
+          0.16,
+          0.68,
+          0.16
         ],
         [
-          0.1,
-          0.18,
-          0.72
+          0.08,
+          0.22,
+          0.76
         ]
       ],
       "B": [
         [
           [
-            0.72,
-            0.28,
-            0.18
+            0.8,
+            0.34,
+            0.42
           ],
           [
-            0.2,
-            0.6,
-            0.24
+            0.12,
+            0.56,
+            0.38
           ],
           [
             0.08,
-            0.12,
-            0.58
+            0.1,
+            0.2
           ]
         ],
         [
           [
-            0.26,
             0.12,
+            0.16,
             0.05
           ],
           [
+            0.8,
             0.62,
-            0.68,
-            0.16
+            0.3
           ],
           [
-            0.12,
-            0.2,
-            0.79
+            0.08,
+            0.22,
+            0.65
           ]
         ],
         [
           [
-            0.64,
-            0.04,
-            0.03
+            0.48,
+            0.05,
+            0.06
           ],
           [
-            0.24,
-            0.24,
-            0.08
+            0.38,
+            0.13,
+            0.4
           ],
           [
-            0.12,
-            0.72,
-            0.89
+            0.14,
+            0.82,
+            0.54
           ]
         ]
       ],
       "C": [
         -2.4,
-        0.2,
-        2.8
+        0.3,
+        2.6
       ],
       "D": [
-        0.56,
-        0.28,
+        0.58,
+        0.26,
         0.16
       ],
       "E": [
-        0.48,
-        0.32,
-        0.2
+        0.42,
+        0.34,
+        0.24
       ]
     },
     "matrix_provenance": {
@@ -442,88 +443,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.7,
-          0.18,
+          0.76,
+          0.1,
           0.08
         ],
         [
-          0.2,
-          0.64,
-          0.2
+          0.16,
+          0.68,
+          0.16
         ],
         [
-          0.1,
-          0.18,
-          0.72
+          0.08,
+          0.22,
+          0.76
         ]
       ],
       "B": [
         [
           [
-            0.72,
-            0.28,
-            0.18
+            0.8,
+            0.34,
+            0.42
           ],
           [
-            0.2,
-            0.6,
-            0.24
+            0.12,
+            0.56,
+            0.38
           ],
           [
             0.08,
-            0.12,
-            0.58
+            0.1,
+            0.2
           ]
         ],
         [
           [
-            0.26,
             0.12,
+            0.16,
             0.05
           ],
           [
+            0.8,
             0.62,
-            0.68,
-            0.16
+            0.3
           ],
           [
-            0.12,
-            0.2,
-            0.79
+            0.08,
+            0.22,
+            0.65
           ]
         ],
         [
           [
-            0.64,
-            0.04,
-            0.03
+            0.48,
+            0.05,
+            0.06
           ],
           [
-            0.24,
-            0.24,
-            0.08
+            0.38,
+            0.13,
+            0.4
           ],
           [
-            0.12,
-            0.72,
-            0.89
+            0.14,
+            0.82,
+            0.54
           ]
         ]
       ],
       "C": [
         -2.4,
-        0.2,
-        2.8
+        0.3,
+        2.6
       ],
       "D": [
-        0.56,
-        0.28,
+        0.58,
+        0.26,
         0.16
       ],
       "E": [
-        0.48,
-        0.32,
-        0.2
+        0.42,
+        0.34,
+        0.24
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=16",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi).\n# In this model B encodes how consensus hiring, a spiky specialist hire, and AI\n# leverage move a startup team among consensus, spiky-specialist, and AI-leveraged\n# specialist configurations."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), C[o] log-preference over\n# o[0]=consensus output, o[1]=specialist edge visible,\n# o[2]=specialist-as-generalist outperformance, and s[0]=consensus generalist team,\n# s[1]=spiky specialist hired, s[2]=AI-leveraged specialist team.\n# Prediction: q(s') = B[u] q(s) for u in {hire consensus generalist, hire spiky\n# specialist, equip specialist with AI leverage}; q(o) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) proportional to A[:, s_t] * o_t * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# Pragmatic value of action u (expected utility of observed team output):\n#   EU(u) = sum_o q(o | u) C[o], where q(o | u) = A B[u] q(s).\n# Epistemic value of action u (expected state information gain about team configuration s'):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log( A[o,s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior with gamma = 16:\n#   q(π = u) proportional to E[u] exp(gamma * neg-EFE(u)).\n# Action selection: u_t ~ q(π). Hiring a spiky specialist is pragmatic in the\n# consensus state, AI leverage is pragmatic in the specialist-hired state, and\n# further spiky hiring sustains the AI-leveraged team; IG rewards actions that reveal\n# whether output is consensus, a visible spike, or genuine specialist breadth."
   },
   "error": null,
   "meta": {

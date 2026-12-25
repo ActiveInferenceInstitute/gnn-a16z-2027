@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T00:48:06Z",
-  "label": "unlabeled",
+  "generated_at": "2026-12-25T01:03:03Z",
+  "label": "v2_refined",
   "source": {
-    "evidence_summary_sha256": "f438afb4f1a0f89240179c2a6a3545abf93bf0ec75adb44da69a289a039e948b",
-    "evidence_generated_at": "2026-12-24T22:57:43Z",
+    "evidence_summary_sha256": "13871bb2d3ece5257c42b914b553ee59fb9e69c06795b0f6029f71092859a009",
+    "evidence_generated_at": "2026-12-25T01:02:36Z",
     "gnn_version": "2026.12.16",
     "gnn_commit": "e218900b5a9950947a1a50b26655b19c6347f6e9",
     "pymdp_version": "1.0.5"
@@ -18,23 +18,23 @@
   "counts": {
     "models": 46,
     "complete": 46,
-    "thresholds_passed": 7,
-    "distinct_actions_1": 30,
-    "distinct_actions_2": 16,
-    "distinct_actions_3": 0,
-    "mean_distinct_actions": 1.3478260869565217,
-    "mean_action_entropy_normalized": 0.15372365176171163,
-    "mean_max_action_share": 0.919211525189786,
-    "mean_preference_gain": 1.1282153692201518,
-    "mean_chosen_expected_utility": 1.0971067308465976,
-    "mean_chosen_info_gain": 0.21830748837899486,
-    "mean_belief_entropy_reduction": 0.1701694137973102,
-    "mean_belief_entropy_final": 0.3188191779112298,
-    "mean_policy_entropy_normalized": 0.34819010429978764,
-    "max_efe_recomputation_error": 3.824289774856382e-07,
+    "thresholds_passed": 46,
+    "distinct_actions_1": 0,
+    "distinct_actions_2": 26,
+    "distinct_actions_3": 20,
+    "mean_distinct_actions": 2.4347826086956523,
+    "mean_action_entropy_normalized": 0.7427745714780234,
+    "mean_max_action_share": 0.556771911663216,
+    "mean_preference_gain": 0.8414759109730849,
+    "mean_chosen_expected_utility": 0.661766497196847,
+    "mean_chosen_info_gain": 0.29315567886084826,
+    "mean_belief_entropy_reduction": -0.023191457407084594,
+    "mean_belief_entropy_final": 0.4349877253531117,
+    "mean_policy_entropy_normalized": 0.2866917472693894,
+    "max_efe_recomputation_error": 4.945270615230868e-07,
     "checks_failed": {
-      "distinct_actions": 30,
-      "max_action_share": 39,
+      "distinct_actions": 0,
+      "max_action_share": 0,
       "preference_gain": 0,
       "efe_recomputed": 0
     }
@@ -50,18 +50,18 @@
         "M05"
       ],
       "models": 5,
-      "thresholds_passed": 0,
+      "thresholds_passed": 5,
       "distinct_actions_counts": {
-        "1": 4,
-        "2": 1,
-        "3": 0
+        "1": 0,
+        "2": 0,
+        "3": 5
       },
-      "mean_distinct_actions": 1.2,
-      "mean_action_entropy_normalized": 0.03906003189469571,
-      "mean_preference_gain": 1.3157838095238095,
-      "mean_chosen_expected_utility": 1.1477720767201125,
-      "mean_chosen_info_gain": 0.16834844214761768,
-      "mean_belief_entropy_reduction": 0.3495859660467638
+      "mean_distinct_actions": 3.0,
+      "mean_action_entropy_normalized": 0.9393841194642896,
+      "mean_preference_gain": 0.5015844603174604,
+      "mean_chosen_expected_utility": 0.22300502533687078,
+      "mean_chosen_info_gain": 0.3376472640838239,
+      "mean_belief_entropy_reduction": -0.17060382979291008
     },
     "The Company That Learns": {
       "part": 1,
@@ -76,18 +76,18 @@
         "M13"
       ],
       "models": 8,
-      "thresholds_passed": 2,
+      "thresholds_passed": 8,
       "distinct_actions_counts": {
-        "1": 4,
+        "1": 0,
         "2": 4,
-        "3": 0
+        "3": 4
       },
-      "mean_distinct_actions": 1.5,
-      "mean_action_entropy_normalized": 0.20653332338509667,
-      "mean_preference_gain": 1.1972570833333334,
-      "mean_chosen_expected_utility": 1.1906644221371152,
-      "mean_chosen_info_gain": 0.2267849422517843,
-      "mean_belief_entropy_reduction": 0.21007509564213975
+      "mean_distinct_actions": 2.5,
+      "mean_action_entropy_normalized": 0.73971712463731,
+      "mean_preference_gain": 0.8040122916666668,
+      "mean_chosen_expected_utility": 0.5146312076787153,
+      "mean_chosen_info_gain": 0.309146335886427,
+      "mean_belief_entropy_reduction": -0.18631025545870256
     },
     "Life, Reengineered": {
       "part": 1,
@@ -102,18 +102,18 @@
         "M21"
       ],
       "models": 8,
-      "thresholds_passed": 4,
+      "thresholds_passed": 8,
       "distinct_actions_counts": {
-        "1": 4,
+        "1": 0,
         "2": 4,
-        "3": 0
+        "3": 4
       },
-      "mean_distinct_actions": 1.5,
-      "mean_action_entropy_normalized": 0.28410964012794615,
-      "mean_preference_gain": 0.9004237500000001,
-      "mean_chosen_expected_utility": 0.9347365415416526,
-      "mean_chosen_info_gain": 0.24596752106406292,
-      "mean_belief_entropy_reduction": 0.0203339357907859
+      "mean_distinct_actions": 2.5,
+      "mean_action_entropy_normalized": 0.7851142906257748,
+      "mean_preference_gain": 0.8645912499999999,
+      "mean_chosen_expected_utility": 0.8134670591269422,
+      "mean_chosen_info_gain": 0.3566242995264341,
+      "mean_belief_entropy_reduction": 0.22226473732453614
     },
     "Trust Under Fire": {
       "part": 2,
@@ -127,18 +127,18 @@
         "M28"
       ],
       "models": 7,
-      "thresholds_passed": 0,
+      "thresholds_passed": 7,
       "distinct_actions_counts": {
-        "1": 7,
-        "2": 0,
-        "3": 0
+        "1": 0,
+        "2": 4,
+        "3": 3
       },
-      "mean_distinct_actions": 1.0,
-      "mean_action_entropy_normalized": 0.0,
-      "mean_preference_gain": 1.0651779591836736,
-      "mean_chosen_expected_utility": 1.206446752045321,
-      "mean_chosen_info_gain": 0.1566101347673233,
-      "mean_belief_entropy_reduction": 0.41423198648496434
+      "mean_distinct_actions": 2.4285714285714284,
+      "mean_action_entropy_normalized": 0.7408110189018106,
+      "mean_preference_gain": 0.9329701360544218,
+      "mean_chosen_expected_utility": 0.932815390753912,
+      "mean_chosen_info_gain": 0.23887246399629308,
+      "mean_belief_entropy_reduction": 0.1911696396775952
     },
     "The New Founder Class": {
       "part": 2,
@@ -153,18 +153,18 @@
         "M36"
       ],
       "models": 8,
-      "thresholds_passed": 0,
+      "thresholds_passed": 8,
       "distinct_actions_counts": {
-        "1": 5,
-        "2": 3,
+        "1": 0,
+        "2": 8,
         "3": 0
       },
-      "mean_distinct_actions": 1.375,
-      "mean_action_entropy_normalized": 0.14079667836131662,
-      "mean_preference_gain": 1.5800227777777778,
-      "mean_chosen_expected_utility": 1.2139009603423467,
-      "mean_chosen_info_gain": 0.24335938402684498,
-      "mean_belief_entropy_reduction": 0.019399447737244703
+      "mean_distinct_actions": 2.0,
+      "mean_action_entropy_normalized": 0.6005462397983646,
+      "mean_preference_gain": 1.0826870634920636,
+      "mean_chosen_expected_utility": 0.8119282523404369,
+      "mean_chosen_info_gain": 0.2577203200850683,
+      "mean_belief_entropy_reduction": -0.1256443670502724
     },
     "What We Buy, Watch, and Play": {
       "part": 2,
@@ -181,18 +181,18 @@
         "M46"
       ],
       "models": 10,
-      "thresholds_passed": 1,
+      "thresholds_passed": 10,
       "distinct_actions_counts": {
-        "1": 6,
-        "2": 4,
-        "3": 0
+        "1": 0,
+        "2": 6,
+        "3": 4
       },
-      "mean_distinct_actions": 1.4,
-      "mean_action_entropy_normalized": 0.18244706865703808,
-      "mean_preference_gain": 0.8441113333333334,
-      "mean_chosen_expected_utility": 0.9568506578856761,
-      "mean_chosen_info_gain": 0.23752365325828734,
-      "mean_belief_entropy_reduction": 0.11817714656863379
+      "mean_distinct_actions": 2.4,
+      "mean_action_entropy_normalized": 0.7282011317863362,
+      "mean_preference_gain": 0.7658853809523809,
+      "mean_chosen_expected_utility": 0.5676313855924466,
+      "mean_chosen_info_gain": 0.27368900152224146,
+      "mean_belief_entropy_reduction": -0.08344562880289967
     }
   },
   "models": {
@@ -209,39 +209,39 @@
       "idea_kind": "prescription",
       "timesteps": 12,
       "action_counts": [
-        0,
-        0,
-        12
-      ],
-      "observation_counts": [
-        5,
-        1,
+        4,
+        2,
         6
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.16666666666666666,
-      "prior_expected_preference": -0.9099999999999999,
-      "preference_gain": 1.0766666666666667,
-      "mean_chosen_expected_utility": 1.0376543110976792,
-      "mean_chosen_info_gain": 0.12349283767410314,
-      "mean_chosen_neg_efe": 1.1611471487717824,
-      "policy_entropy_normalized_mean": 0.5470296351034685,
-      "max_policy_prob_mean": 0.7365372727314631,
-      "belief_entropy_initial": 0.22559600719390988,
-      "belief_entropy_final": 0.10377370179553666,
-      "belief_entropy_mean": 0.3216420298831359,
-      "belief_entropy_reduction": 0.12182230539837322,
-      "efe_recomputation_max_abs_error": 2.297244994231562e-07,
+      "observation_counts": [
+        6,
+        2,
+        4
+      ],
+      "distinct_actions": 3,
+      "max_action_share": 0.5,
+      "action_entropy_normalized": 0.920619835714305,
+      "action_switch_rate": 0.6363636363636364,
+      "mean_observed_preference": -0.3,
+      "prior_expected_preference": -0.6690250000000001,
+      "preference_gain": 0.3690250000000001,
+      "mean_chosen_expected_utility": 0.10155268915442371,
+      "mean_chosen_info_gain": 0.33399957261386143,
+      "mean_chosen_neg_efe": 0.43555226176828515,
+      "policy_entropy_normalized_mean": 0.5038589102933427,
+      "max_policy_prob_mean": 0.7564776043097178,
+      "belief_entropy_initial": 0.15955319785558658,
+      "belief_entropy_final": 0.7031206247589256,
+      "belief_entropy_mean": 0.5547976599663146,
+      "belief_entropy_reduction": -0.543567426903339,
+      "efe_recomputation_max_abs_error": 1.3200069060026465e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M02": {
@@ -257,39 +257,39 @@
       "idea_kind": "prediction_and_prescription",
       "timesteps": 14,
       "action_counts": [
-        0,
-        0,
-        14
+        4,
+        3,
+        7
       ],
       "observation_counts": [
-        4,
-        2,
-        8
+        6,
+        3,
+        5
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.7142857142857143,
-      "prior_expected_preference": -0.8749999999999996,
-      "preference_gain": 1.589285714285714,
-      "mean_chosen_expected_utility": 1.1082710353549918,
-      "mean_chosen_info_gain": 0.17450777279244,
-      "mean_chosen_neg_efe": 1.282778808147432,
-      "policy_entropy_normalized_mean": 0.2793122325040586,
-      "max_policy_prob_mean": 0.9172390231064388,
-      "belief_entropy_initial": 0.7871203409965892,
-      "belief_entropy_final": 0.12023710401221105,
-      "belief_entropy_mean": 0.5118543824319908,
-      "belief_entropy_reduction": 0.6668832369843782,
-      "efe_recomputation_max_abs_error": 1.8265027612596185e-07,
+      "distinct_actions": 3,
+      "max_action_share": 0.5,
+      "action_entropy_normalized": 0.9417346261113357,
+      "action_switch_rate": 0.6923076923076923,
+      "mean_observed_preference": -0.09999999999999995,
+      "prior_expected_preference": -0.4783800000000001,
+      "preference_gain": 0.37838000000000016,
+      "mean_chosen_expected_utility": 0.21149680089872533,
+      "mean_chosen_info_gain": 0.33550130437925574,
+      "mean_chosen_neg_efe": 0.5469981052779811,
+      "policy_entropy_normalized_mean": 0.4819276676176411,
+      "max_policy_prob_mean": 0.7853665138993945,
+      "belief_entropy_initial": 0.24191074854602665,
+      "belief_entropy_final": 0.38134157470157043,
+      "belief_entropy_mean": 0.53728075538475,
+      "belief_entropy_reduction": -0.13943082615554378,
+      "efe_recomputation_max_abs_error": 2.126153449411028e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M03": {
@@ -305,39 +305,39 @@
       "idea_kind": "prediction_and_prescription",
       "timesteps": 16,
       "action_counts": [
-        0,
-        0,
-        16
-      ],
-      "observation_counts": [
-        5,
-        2,
+        4,
+        3,
         9
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.84375,
-      "prior_expected_preference": -0.47550000000000003,
-      "preference_gain": 1.31925,
-      "mean_chosen_expected_utility": 1.1347774691728876,
-      "mean_chosen_info_gain": 0.1806894569868767,
-      "mean_chosen_neg_efe": 1.3154669261597642,
-      "policy_entropy_normalized_mean": 0.30925296889855636,
-      "max_policy_prob_mean": 0.895928043872118,
-      "belief_entropy_initial": 0.32481784739061675,
-      "belief_entropy_final": 0.22983558014631897,
-      "belief_entropy_mean": 0.5306582304942081,
-      "belief_entropy_reduction": 0.09498226724429779,
-      "efe_recomputation_max_abs_error": 1.8585811600857483e-07,
+      "observation_counts": [
+        6,
+        3,
+        7
+      ],
+      "distinct_actions": 3,
+      "max_action_share": 0.5625,
+      "action_entropy_normalized": 0.8957541375001009,
+      "action_switch_rate": 0.6,
+      "mean_observed_preference": 0.03750000000000005,
+      "prior_expected_preference": -0.5296000000000001,
+      "preference_gain": 0.5671000000000002,
+      "mean_chosen_expected_utility": 0.2180563137497306,
+      "mean_chosen_info_gain": 0.2947398363603613,
+      "mean_chosen_neg_efe": 0.5127961501100918,
+      "policy_entropy_normalized_mean": 0.5375449879517387,
+      "max_policy_prob_mean": 0.7566920761018991,
+      "belief_entropy_initial": 0.20577709326119523,
+      "belief_entropy_final": 0.2020636314046624,
+      "belief_entropy_mean": 0.5204106021256334,
+      "belief_entropy_reduction": 0.003713461856532818,
+      "efe_recomputation_max_abs_error": 2.736058973829003e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M04": {
@@ -351,41 +351,41 @@
         "Shangda Xu"
       ],
       "idea_kind": "prediction",
-      "timesteps": 10,
+      "timesteps": 14,
       "action_counts": [
-        0,
-        0,
-        10
+        5,
+        5,
+        4
       ],
       "observation_counts": [
+        5,
         3,
-        2,
-        5
+        6
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.5800000000000001,
-      "prior_expected_preference": -0.3749000000000002,
-      "preference_gain": 0.9549000000000003,
-      "mean_chosen_expected_utility": 1.1351690843740236,
-      "mean_chosen_info_gain": 0.22056985742851293,
-      "mean_chosen_neg_efe": 1.3557389418025365,
-      "policy_entropy_normalized_mean": 0.5562120142066412,
-      "max_policy_prob_mean": 0.7581102252006531,
-      "belief_entropy_initial": 0.7930415468903226,
-      "belief_entropy_final": 0.1543094349974582,
-      "belief_entropy_mean": 0.552559359050332,
-      "belief_entropy_reduction": 0.6387321118928644,
-      "efe_recomputation_max_abs_error": 1.8023992942595157e-07,
+      "distinct_actions": 3,
+      "max_action_share": 0.35714285714285715,
+      "action_entropy_normalized": 0.9952325573220987,
+      "action_switch_rate": 0.6923076923076923,
+      "mean_observed_preference": 0.11214285714285713,
+      "prior_expected_preference": -0.42742,
+      "preference_gain": 0.5395628571428571,
+      "mean_chosen_expected_utility": 0.2817006581235118,
+      "mean_chosen_info_gain": 0.37434846018857637,
+      "mean_chosen_neg_efe": 0.6560491183120882,
+      "policy_entropy_normalized_mean": 0.593392668537878,
+      "max_policy_prob_mean": 0.7043847633259637,
+      "belief_entropy_initial": 0.2378852874009765,
+      "belief_entropy_final": 0.24650468573591863,
+      "belief_entropy_mean": 0.5177154778639856,
+      "belief_entropy_reduction": -0.00861939833494213,
+      "efe_recomputation_max_abs_error": 2.190380580247009e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M05": {
@@ -401,39 +401,39 @@
       "idea_kind": "prediction",
       "timesteps": 18,
       "action_counts": [
-        0,
-        1,
-        17
+        5,
+        4,
+        9
       ],
       "observation_counts": [
-        5,
-        1,
-        12
+        6,
+        4,
+        8
       ],
-      "distinct_actions": 2,
-      "max_action_share": 0.9444444444444444,
-      "action_entropy_normalized": 0.19530015947347854,
-      "action_switch_rate": 0.058823529411764705,
-      "mean_observed_preference": 1.1166666666666665,
-      "prior_expected_preference": -0.5221500000000002,
-      "preference_gain": 1.6388166666666666,
-      "mean_chosen_expected_utility": 1.3229884836009802,
-      "mean_chosen_info_gain": 0.14248228585615566,
-      "mean_chosen_neg_efe": 1.4654707694571358,
-      "policy_entropy_normalized_mean": 0.5566025659900137,
-      "max_policy_prob_mean": 0.7792836229006449,
-      "belief_entropy_initial": 0.2781203866436447,
-      "belief_entropy_final": 0.05261047792973942,
-      "belief_entropy_mean": 0.3222351278867708,
-      "belief_entropy_reduction": 0.22550990871390528,
-      "efe_recomputation_max_abs_error": 2.283808019365452e-07,
+      "distinct_actions": 3,
+      "max_action_share": 0.5,
+      "action_entropy_normalized": 0.9435794406736077,
+      "action_switch_rate": 0.6470588235294118,
+      "mean_observed_preference": 0.1344444444444445,
+      "prior_expected_preference": -0.51941,
+      "preference_gain": 0.6538544444444445,
+      "mean_chosen_expected_utility": 0.30221866475796233,
+      "mean_chosen_info_gain": 0.3496471468770648,
+      "mean_chosen_neg_efe": 0.6518658116350271,
+      "policy_entropy_normalized_mean": 0.5582606937777261,
+      "max_policy_prob_mean": 0.7419465002086427,
+      "belief_entropy_initial": 0.17445851600086992,
+      "belief_entropy_final": 0.3395734754281282,
+      "belief_entropy_mean": 0.4803971040913595,
+      "belief_entropy_reduction": -0.1651149594272583,
+      "efe_recomputation_max_abs_error": 1.812336877238252e-07,
       "checks": {
         "distinct_actions": true,
-        "max_action_share": false,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M06": {
@@ -449,39 +449,39 @@
       "idea_kind": "prediction",
       "timesteps": 20,
       "action_counts": [
-        0,
-        0,
-        20
+        12,
+        4,
+        4
       ],
       "observation_counts": [
-        5,
-        2,
-        13
+        6,
+        4,
+        10
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 1.0799999999999998,
-      "prior_expected_preference": -0.7143200000000001,
-      "preference_gain": 1.79432,
-      "mean_chosen_expected_utility": 1.2018288206298136,
-      "mean_chosen_info_gain": 0.17371028213461853,
-      "mean_chosen_neg_efe": 1.3755391027644321,
-      "policy_entropy_normalized_mean": 0.35241068408606546,
-      "max_policy_prob_mean": 0.8807177364826202,
-      "belief_entropy_initial": 0.25280247680149476,
-      "belief_entropy_final": 0.16090691189686623,
-      "belief_entropy_mean": 0.41179127089509715,
-      "belief_entropy_reduction": 0.09189556490462852,
-      "efe_recomputation_max_abs_error": 2.5880932019717307e-07,
+      "distinct_actions": 3,
+      "max_action_share": 0.6,
+      "action_entropy_normalized": 0.8649735207179272,
+      "action_switch_rate": 0.5789473684210527,
+      "mean_observed_preference": 0.20499999999999993,
+      "prior_expected_preference": -0.5927549999999999,
+      "preference_gain": 0.7977549999999999,
+      "mean_chosen_expected_utility": 0.2926480448823282,
+      "mean_chosen_info_gain": 0.3143718667373771,
+      "mean_chosen_neg_efe": 0.6070199116197054,
+      "policy_entropy_normalized_mean": 0.4458284481181387,
+      "max_policy_prob_mean": 0.8187601536512374,
+      "belief_entropy_initial": 0.19099700469115546,
+      "belief_entropy_final": 0.19599623505018557,
+      "belief_entropy_mean": 0.46631139018573053,
+      "belief_entropy_reduction": -0.004999230359030105,
+      "efe_recomputation_max_abs_error": 2.3584142461174906e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M07": {
@@ -497,32 +497,32 @@
       "idea_kind": "prediction_and_prescription",
       "timesteps": 12,
       "action_counts": [
-        0,
-        7,
-        5
+        3,
+        5,
+        4
       ],
       "observation_counts": [
-        4,
-        2,
-        6
+        5,
+        3,
+        4
       ],
-      "distinct_actions": 2,
-      "max_action_share": 0.5833333333333334,
-      "action_entropy_normalized": 0.6182283531662821,
-      "action_switch_rate": 0.45454545454545453,
-      "mean_observed_preference": 0.20000000000000007,
-      "prior_expected_preference": -0.9887999999999999,
-      "preference_gain": 1.1888,
-      "mean_chosen_expected_utility": 0.811606057625997,
-      "mean_chosen_info_gain": 0.2316509864186588,
-      "mean_chosen_neg_efe": 1.0432570440446558,
-      "policy_entropy_normalized_mean": 0.40731486159490743,
-      "max_policy_prob_mean": 0.7625926981369654,
-      "belief_entropy_initial": 0.7686871288125595,
-      "belief_entropy_final": 0.30795716946154933,
-      "belief_entropy_mean": 0.5596032142324593,
-      "belief_entropy_reduction": 0.4607299593510102,
-      "efe_recomputation_max_abs_error": 1.6362112381651528e-07,
+      "distinct_actions": 3,
+      "max_action_share": 0.4166666666666667,
+      "action_entropy_normalized": 0.9808340377961401,
+      "action_switch_rate": 0.8181818181818182,
+      "mean_observed_preference": -0.20833333333333334,
+      "prior_expected_preference": -0.8987600000000003,
+      "preference_gain": 0.690426666666667,
+      "mean_chosen_expected_utility": 0.585697164577007,
+      "mean_chosen_info_gain": 0.27719693648808963,
+      "mean_chosen_neg_efe": 0.8628941010650967,
+      "policy_entropy_normalized_mean": 0.10942774947187726,
+      "max_policy_prob_mean": 0.9545457710822424,
+      "belief_entropy_initial": 0.24567169431832878,
+      "belief_entropy_final": 0.354742244357313,
+      "belief_entropy_mean": 0.5859119778559787,
+      "belief_entropy_reduction": -0.10907055003898422,
+      "efe_recomputation_max_abs_error": 2.7683275360956827e-07,
       "checks": {
         "distinct_actions": true,
         "max_action_share": true,
@@ -547,38 +547,38 @@
       "timesteps": 12,
       "action_counts": [
         0,
-        0,
-        12
+        4,
+        8
       ],
       "observation_counts": [
-        5,
+        6,
         1,
-        6
+        5
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.09166666666666658,
-      "prior_expected_preference": -0.92031,
-      "preference_gain": 1.0119766666666665,
-      "mean_chosen_expected_utility": 1.0495682354035203,
-      "mean_chosen_info_gain": 0.21915491044283994,
-      "mean_chosen_neg_efe": 1.2687231458463601,
-      "policy_entropy_normalized_mean": 0.3559411767986646,
-      "max_policy_prob_mean": 0.8511243412892023,
-      "belief_entropy_initial": 0.2890734701325431,
-      "belief_entropy_final": 0.23491243750080076,
-      "belief_entropy_mean": 0.48035015038810186,
-      "belief_entropy_reduction": 0.05416103263174232,
-      "efe_recomputation_max_abs_error": 1.8462588347034625e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.6666666666666666,
+      "action_entropy_normalized": 0.5793801642856949,
+      "action_switch_rate": 0.36363636363636365,
+      "mean_observed_preference": -0.2416666666666665,
+      "prior_expected_preference": -0.9787499999999998,
+      "preference_gain": 0.7370833333333333,
+      "mean_chosen_expected_utility": 0.22927887761318522,
+      "mean_chosen_info_gain": 0.3067515452525717,
+      "mean_chosen_neg_efe": 0.536030422865757,
+      "policy_entropy_normalized_mean": 0.03579659600660983,
+      "max_policy_prob_mean": 0.9888415386279424,
+      "belief_entropy_initial": 0.2460297805296761,
+      "belief_entropy_final": 0.46410132485272776,
+      "belief_entropy_mean": 0.5126915304627413,
+      "belief_entropy_reduction": -0.21807154432305165,
+      "efe_recomputation_max_abs_error": 3.208090779693862e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M09": {
@@ -595,38 +595,38 @@
       "timesteps": 12,
       "action_counts": [
         0,
-        1,
-        11
+        4,
+        8
       ],
       "observation_counts": [
         5,
-        1,
-        6
+        2,
+        5
       ],
       "distinct_actions": 2,
-      "max_action_share": 0.9166666666666666,
-      "action_entropy_normalized": 0.2610893633857883,
-      "action_switch_rate": 0.09090909090909091,
-      "mean_observed_preference": 0.14166666666666683,
-      "prior_expected_preference": -0.8102999999999998,
-      "preference_gain": 0.9519666666666666,
-      "mean_chosen_expected_utility": 1.1033696037984237,
-      "mean_chosen_info_gain": 0.2109711106803631,
-      "mean_chosen_neg_efe": 1.3143407144787869,
-      "policy_entropy_normalized_mean": 0.6257738167553676,
-      "max_policy_prob_mean": 0.6601071506738663,
-      "belief_entropy_initial": 0.2783534366265961,
-      "belief_entropy_final": 0.25171509002824,
-      "belief_entropy_mean": 0.4878585527943848,
-      "belief_entropy_reduction": 0.026638346598356122,
-      "efe_recomputation_max_abs_error": 1.2994735565374782e-07,
+      "max_action_share": 0.6666666666666666,
+      "action_entropy_normalized": 0.5793801642856949,
+      "action_switch_rate": 0.2727272727272727,
+      "mean_observed_preference": 0.0,
+      "prior_expected_preference": -0.8943000000000003,
+      "preference_gain": 0.8943000000000003,
+      "mean_chosen_expected_utility": 0.5622041221034421,
+      "mean_chosen_info_gain": 0.30704016780651955,
+      "mean_chosen_neg_efe": 0.8692442899099615,
+      "policy_entropy_normalized_mean": 0.07839518909809491,
+      "max_policy_prob_mean": 0.9679851531982422,
+      "belief_entropy_initial": 0.22972773952893416,
+      "belief_entropy_final": 0.818949445861744,
+      "belief_entropy_mean": 0.5318602373692072,
+      "belief_entropy_reduction": -0.5892217063328098,
+      "efe_recomputation_max_abs_error": 1.4315631124972583e-07,
       "checks": {
         "distinct_actions": true,
-        "max_action_share": false,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M10": {
@@ -642,39 +642,39 @@
       "idea_kind": "prediction_and_prescription",
       "timesteps": 12,
       "action_counts": [
-        1,
+        4,
         0,
-        11
+        8
       ],
       "observation_counts": [
-        3,
-        2,
-        7
+        6,
+        0,
+        6
       ],
       "distinct_actions": 2,
-      "max_action_share": 0.9166666666666666,
-      "action_entropy_normalized": 0.2610893633857883,
-      "action_switch_rate": 0.18181818181818182,
-      "mean_observed_preference": 0.8500000000000001,
-      "prior_expected_preference": -0.4984999999999998,
-      "preference_gain": 1.3484999999999998,
-      "mean_chosen_expected_utility": 1.4162489314776223,
-      "mean_chosen_info_gain": 0.24182182445835484,
-      "mean_chosen_neg_efe": 1.6580707559359773,
-      "policy_entropy_normalized_mean": 0.13265535528554034,
-      "max_policy_prob_mean": 0.9507676313320795,
-      "belief_entropy_initial": 0.6250821075469477,
-      "belief_entropy_final": 0.16387637092097523,
-      "belief_entropy_mean": 0.43729922499759616,
-      "belief_entropy_reduction": 0.4612057366259725,
-      "efe_recomputation_max_abs_error": 2.7422155657319536e-07,
+      "max_action_share": 0.6666666666666666,
+      "action_entropy_normalized": 0.5793801642856949,
+      "action_switch_rate": 0.36363636363636365,
+      "mean_observed_preference": 0.050000000000000044,
+      "prior_expected_preference": -1.00752,
+      "preference_gain": 1.05752,
+      "mean_chosen_expected_utility": 0.45766287199040884,
+      "mean_chosen_info_gain": 0.33233412470170404,
+      "mean_chosen_neg_efe": 0.7899969966921129,
+      "policy_entropy_normalized_mean": 0.1743969426423364,
+      "max_policy_prob_mean": 0.9255366424719492,
+      "belief_entropy_initial": 0.2102033921118501,
+      "belief_entropy_final": 0.3132146885241294,
+      "belief_entropy_mean": 0.46032387153844184,
+      "belief_entropy_reduction": -0.10301129641227932,
+      "efe_recomputation_max_abs_error": 3.257411067547622e-07,
       "checks": {
         "distinct_actions": true,
-        "max_action_share": false,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M11": {
@@ -691,38 +691,38 @@
       "timesteps": 12,
       "action_counts": [
         0,
-        0,
-        12
+        4,
+        8
       ],
       "observation_counts": [
-        5,
+        6,
         1,
-        6
+        5
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.4583333333333333,
-      "prior_expected_preference": -0.7046800000000003,
-      "preference_gain": 1.1630133333333337,
-      "mean_chosen_expected_utility": 1.3881365451611896,
-      "mean_chosen_info_gain": 0.24065911500017786,
-      "mean_chosen_neg_efe": 1.6287956601613676,
-      "policy_entropy_normalized_mean": 0.3277180423635867,
-      "max_policy_prob_mean": 0.8764367153247198,
-      "belief_entropy_initial": 0.22642889864761065,
-      "belief_entropy_final": 0.3166495890517432,
-      "belief_entropy_mean": 0.5071761007788463,
-      "belief_entropy_reduction": -0.09022069040413253,
-      "efe_recomputation_max_abs_error": 1.8345664964947161e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.6666666666666666,
+      "action_entropy_normalized": 0.5793801642856949,
+      "action_switch_rate": 0.36363636363636365,
+      "mean_observed_preference": -0.07500000000000012,
+      "prior_expected_preference": -0.7755200000000001,
+      "preference_gain": 0.70052,
+      "mean_chosen_expected_utility": 0.47438789194730163,
+      "mean_chosen_info_gain": 0.3025739029619747,
+      "mean_chosen_neg_efe": 0.7769617949092762,
+      "policy_entropy_normalized_mean": 0.14594570539841015,
+      "max_policy_prob_mean": 0.923075462381045,
+      "belief_entropy_initial": 0.22021218898719627,
+      "belief_entropy_final": 0.5138060580373841,
+      "belief_entropy_mean": 0.5208207069552547,
+      "belief_entropy_reduction": -0.2935938690501878,
+      "efe_recomputation_max_abs_error": 2.056385566273633e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M12": {
@@ -738,39 +738,39 @@
       "idea_kind": "prediction_and_prescription",
       "timesteps": 12,
       "action_counts": [
-        0,
-        12,
-        0
-      ],
-      "observation_counts": [
         3,
         3,
         6
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.5500000000000002,
-      "prior_expected_preference": -0.81088,
-      "preference_gain": 1.3608800000000003,
-      "mean_chosen_expected_utility": 1.1549644360752886,
-      "mean_chosen_info_gain": 0.27769246248831664,
-      "mean_chosen_neg_efe": 1.4326568985636052,
-      "policy_entropy_normalized_mean": 0.2916109965020071,
-      "max_policy_prob_mean": 0.8076244791348776,
-      "belief_entropy_initial": 0.7361617052526305,
-      "belief_entropy_final": 0.638110365719763,
-      "belief_entropy_mean": 0.5174102699731887,
-      "belief_entropy_reduction": 0.09805133953286749,
-      "efe_recomputation_max_abs_error": 1.6830421278868357e-07,
+      "observation_counts": [
+        5,
+        1,
+        6
+      ],
+      "distinct_actions": 3,
+      "max_action_share": 0.5,
+      "action_entropy_normalized": 0.946394630357186,
+      "action_switch_rate": 0.5454545454545454,
+      "mean_observed_preference": 0.19999999999999998,
+      "prior_expected_preference": -0.9151599999999999,
+      "preference_gain": 1.11516,
+      "mean_chosen_expected_utility": 0.5784416021185367,
+      "mean_chosen_info_gain": 0.3282092192322961,
+      "mean_chosen_neg_efe": 0.906650821350833,
+      "policy_entropy_normalized_mean": 0.2686283282293039,
+      "max_policy_prob_mean": 0.8538402368625005,
+      "belief_entropy_initial": 0.23309585939080912,
+      "belief_entropy_final": 0.8142644122748081,
+      "belief_entropy_mean": 0.5618739946558226,
+      "belief_entropy_reduction": -0.5811685528839989,
+      "efe_recomputation_max_abs_error": 2.540004023776632e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M13": {
@@ -786,32 +786,32 @@
       "idea_kind": "prediction_and_prescription",
       "timesteps": 12,
       "action_counts": [
-        9,
-        3,
-        0
+        7,
+        4,
+        1
       ],
       "observation_counts": [
-        9,
-        3,
-        0
+        7,
+        4,
+        1
       ],
-      "distinct_actions": 2,
-      "max_action_share": 0.75,
-      "action_entropy_normalized": 0.5118595071429147,
-      "action_switch_rate": 0.45454545454545453,
-      "mean_observed_preference": 1.6500000000000001,
-      "prior_expected_preference": 0.8914000000000002,
-      "preference_gain": 0.7585999999999999,
-      "mean_chosen_expected_utility": 1.3995927469250669,
-      "mean_chosen_info_gain": 0.21861884639094484,
-      "mean_chosen_neg_efe": 1.6182115933160117,
-      "policy_entropy_normalized_mean": 0.7821497189325711,
-      "max_policy_prob_mean": 0.587327150007089,
-      "belief_entropy_initial": 0.6950251485262214,
-      "belief_entropy_final": 0.11688567262954794,
-      "belief_entropy_mean": 0.3155820074818871,
-      "belief_entropy_reduction": 0.5781394758966735,
-      "efe_recomputation_max_abs_error": 2.622641146476923e-07,
+      "distinct_actions": 3,
+      "max_action_share": 0.5833333333333334,
+      "action_entropy_normalized": 0.8080141510844469,
+      "action_switch_rate": 0.7272727272727273,
+      "mean_observed_preference": 0.8833333333333334,
+      "prior_expected_preference": 0.44400000000000006,
+      "preference_gain": 0.43933333333333335,
+      "mean_chosen_expected_utility": 0.9367290861975123,
+      "mean_chosen_info_gain": 0.30469292391088293,
+      "mean_chosen_neg_efe": 1.2414220101083953,
+      "policy_entropy_normalized_mean": 0.21850743151575994,
+      "max_policy_prob_mean": 0.9282777309417725,
+      "belief_entropy_initial": 0.5533446859837238,
+      "belief_entropy_final": 0.14468998025300234,
+      "belief_entropy_mean": 0.3609527304168143,
+      "belief_entropy_reduction": 0.40865470573072143,
+      "efe_recomputation_max_abs_error": 1.5382401619135067e-07,
       "checks": {
         "distinct_actions": true,
         "max_action_share": true,
@@ -834,32 +834,32 @@
       "idea_kind": "prediction_and_prescription",
       "timesteps": 12,
       "action_counts": [
+        5,
         3,
-        0,
-        9
+        4
       ],
       "observation_counts": [
         4,
-        3,
-        5
+        2,
+        6
       ],
-      "distinct_actions": 2,
-      "max_action_share": 0.75,
-      "action_entropy_normalized": 0.5118595071429147,
-      "action_switch_rate": 0.36363636363636365,
-      "mean_observed_preference": 0.1583333333333333,
-      "prior_expected_preference": -0.5840000000000001,
-      "preference_gain": 0.7423333333333334,
-      "mean_chosen_expected_utility": 0.7052969438984243,
-      "mean_chosen_info_gain": 0.25651870725986003,
-      "mean_chosen_neg_efe": 0.9618156511582843,
-      "policy_entropy_normalized_mean": 0.7482701093672598,
-      "max_policy_prob_mean": 0.5684782763322195,
-      "belief_entropy_initial": 0.764789752776115,
-      "belief_entropy_final": 0.8101288178414896,
-      "belief_entropy_mean": 0.5884091492829799,
-      "belief_entropy_reduction": -0.04533906506537455,
-      "efe_recomputation_max_abs_error": 9.491188945887075e-08,
+      "distinct_actions": 3,
+      "max_action_share": 0.4166666666666667,
+      "action_entropy_normalized": 0.9808340377961401,
+      "action_switch_rate": 0.7272727272727273,
+      "mean_observed_preference": 0.39999999999999997,
+      "prior_expected_preference": -0.3043199999999999,
+      "preference_gain": 0.7043199999999998,
+      "mean_chosen_expected_utility": 0.654514797614192,
+      "mean_chosen_info_gain": 0.4009234158920287,
+      "mean_chosen_neg_efe": 1.0554382135062206,
+      "policy_entropy_normalized_mean": 0.3021488484755494,
+      "max_policy_prob_mean": 0.8509924560785294,
+      "belief_entropy_initial": 0.5981659537144992,
+      "belief_entropy_final": 0.30386471603983434,
+      "belief_entropy_mean": 0.521745625475358,
+      "belief_entropy_reduction": 0.2943012376746649,
+      "efe_recomputation_max_abs_error": 1.8798300360778342e-07,
       "checks": {
         "distinct_actions": true,
         "max_action_share": true,
@@ -882,32 +882,32 @@
       "idea_kind": "prediction",
       "timesteps": 12,
       "action_counts": [
-        0,
         3,
-        9
+        5,
+        4
       ],
       "observation_counts": [
-        5,
-        2,
+        3,
+        4,
         5
       ],
-      "distinct_actions": 2,
-      "max_action_share": 0.75,
-      "action_entropy_normalized": 0.5118595071429147,
-      "action_switch_rate": 0.2727272727272727,
-      "mean_observed_preference": 0.14166666666666658,
-      "prior_expected_preference": -0.6324000000000002,
-      "preference_gain": 0.7740666666666668,
-      "mean_chosen_expected_utility": 0.4798228392571677,
-      "mean_chosen_info_gain": 0.3125429877371016,
-      "mean_chosen_neg_efe": 0.7923658269942693,
-      "policy_entropy_normalized_mean": 0.5576072305002364,
-      "max_policy_prob_mean": 0.694149469335874,
-      "belief_entropy_initial": 0.27366925566541833,
-      "belief_entropy_final": 0.8539211364163459,
-      "belief_entropy_mean": 0.5520317185893523,
-      "belief_entropy_reduction": -0.5802518807509276,
-      "efe_recomputation_max_abs_error": 1.9954962970913925e-07,
+      "distinct_actions": 3,
+      "max_action_share": 0.4166666666666667,
+      "action_entropy_normalized": 0.9808340377961401,
+      "action_switch_rate": 0.7272727272727273,
+      "mean_observed_preference": 0.425,
+      "prior_expected_preference": -0.4743500000000002,
+      "preference_gain": 0.8993500000000002,
+      "mean_chosen_expected_utility": 0.7921468946559362,
+      "mean_chosen_info_gain": 0.48206011798639437,
+      "mean_chosen_neg_efe": 1.2742070126423306,
+      "policy_entropy_normalized_mean": 0.2365069189255533,
+      "max_policy_prob_mean": 0.9024651398261389,
+      "belief_entropy_initial": 0.475100091694839,
+      "belief_entropy_final": 0.20132154437426478,
+      "belief_entropy_mean": 0.3426686337789784,
+      "belief_entropy_reduction": 0.2737785473205743,
+      "efe_recomputation_max_abs_error": 1.6825149873334055e-07,
       "checks": {
         "distinct_actions": true,
         "max_action_share": true,
@@ -931,38 +931,38 @@
       "timesteps": 12,
       "action_counts": [
         0,
-        0,
-        12
-      ],
-      "observation_counts": [
-        4,
-        2,
+        6,
         6
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.38333333333333336,
-      "prior_expected_preference": -0.5241,
-      "preference_gain": 0.9074333333333333,
-      "mean_chosen_expected_utility": 0.8816321957762878,
-      "mean_chosen_info_gain": 0.2593230114759579,
-      "mean_chosen_neg_efe": 1.1409552072522458,
-      "policy_entropy_normalized_mean": 0.5932687557392236,
-      "max_policy_prob_mean": 0.6698365956544876,
-      "belief_entropy_initial": 0.7553106370861812,
-      "belief_entropy_final": 0.26305685095545905,
-      "belief_entropy_mean": 0.5262611688618198,
-      "belief_entropy_reduction": 0.4922537861307221,
-      "efe_recomputation_max_abs_error": 1.8453364347692514e-07,
+      "observation_counts": [
+        3,
+        5,
+        4
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.5,
+      "action_entropy_normalized": 0.6309297535714574,
+      "action_switch_rate": 0.7272727272727273,
+      "mean_observed_preference": 0.3,
+      "prior_expected_preference": -0.44675000000000004,
+      "preference_gain": 0.74675,
+      "mean_chosen_expected_utility": 0.704466035257505,
+      "mean_chosen_info_gain": 0.411248030336606,
+      "mean_chosen_neg_efe": 1.115714065594111,
+      "policy_entropy_normalized_mean": 0.20199609347024783,
+      "max_policy_prob_mean": 0.915668194492658,
+      "belief_entropy_initial": 0.6361687791225707,
+      "belief_entropy_final": 0.3551638216102084,
+      "belief_entropy_mean": 0.542961333510689,
+      "belief_entropy_reduction": 0.2810049575123624,
+      "efe_recomputation_max_abs_error": 2.0003535583512644e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M17": {
@@ -980,31 +980,31 @@
       "timesteps": 12,
       "action_counts": [
         0,
-        5,
-        7
+        7,
+        5
       ],
       "observation_counts": [
+        3,
         5,
-        2,
-        5
+        4
       ],
       "distinct_actions": 2,
       "max_action_share": 0.5833333333333334,
       "action_entropy_normalized": 0.6182283531662821,
-      "action_switch_rate": 0.36363636363636365,
-      "mean_observed_preference": 0.05833333333333329,
-      "prior_expected_preference": -0.5676200000000001,
-      "preference_gain": 0.6259533333333334,
-      "mean_chosen_expected_utility": 0.6310900638190916,
-      "mean_chosen_info_gain": 0.297860121362648,
-      "mean_chosen_neg_efe": 0.9289501851817397,
-      "policy_entropy_normalized_mean": 0.7340058304268976,
-      "max_policy_prob_mean": 0.5641746297478676,
-      "belief_entropy_initial": 0.22764919784618962,
-      "belief_entropy_final": 0.7663211621904434,
-      "belief_entropy_mean": 0.5247057226960391,
-      "belief_entropy_reduction": -0.5386719643442538,
-      "efe_recomputation_max_abs_error": 2.259996878528625e-07,
+      "action_switch_rate": 0.7272727272727273,
+      "mean_observed_preference": 0.3416666666666666,
+      "prior_expected_preference": -0.42495999999999995,
+      "preference_gain": 0.7666266666666666,
+      "mean_chosen_expected_utility": 0.6609293224548045,
+      "mean_chosen_info_gain": 0.4091244951493958,
+      "mean_chosen_neg_efe": 1.0700538176042003,
+      "policy_entropy_normalized_mean": 0.19080706062014044,
+      "max_policy_prob_mean": 0.9227342108885447,
+      "belief_entropy_initial": 0.6365102657378288,
+      "belief_entropy_final": 0.3206468940589919,
+      "belief_entropy_mean": 0.5020151831322816,
+      "belief_entropy_reduction": 0.3158633716788369,
+      "efe_recomputation_max_abs_error": 1.5683101084462692e-07,
       "checks": {
         "distinct_actions": true,
         "max_action_share": true,
@@ -1027,32 +1027,32 @@
       "idea_kind": "prediction",
       "timesteps": 12,
       "action_counts": [
-        6,
-        6,
-        0
-      ],
-      "observation_counts": [
-        5,
-        2,
+        3,
+        4,
         5
       ],
-      "distinct_actions": 2,
-      "max_action_share": 0.5,
-      "action_entropy_normalized": 0.6309297535714574,
-      "action_switch_rate": 0.6363636363636364,
-      "mean_observed_preference": 0.16666666666666674,
-      "prior_expected_preference": -0.40502000000000005,
-      "preference_gain": 0.5716866666666668,
-      "mean_chosen_expected_utility": 0.7435018744727387,
-      "mean_chosen_info_gain": 0.28950632834992457,
-      "mean_chosen_neg_efe": 1.0330082028226635,
-      "policy_entropy_normalized_mean": 0.8748611985984399,
-      "max_policy_prob_mean": 0.5146179323395094,
-      "belief_entropy_initial": 0.24512314537251836,
-      "belief_entropy_final": 0.7718723435092327,
-      "belief_entropy_mean": 0.5174534658718997,
-      "belief_entropy_reduction": -0.5267491981367144,
-      "efe_recomputation_max_abs_error": 1.7749808511879905e-07,
+      "observation_counts": [
+        4,
+        4,
+        4
+      ],
+      "distinct_actions": 3,
+      "max_action_share": 0.4166666666666667,
+      "action_entropy_normalized": 0.9808340377961401,
+      "action_switch_rate": 0.7272727272727273,
+      "mean_observed_preference": 0.2333333333333334,
+      "prior_expected_preference": -0.2541,
+      "preference_gain": 0.4874333333333334,
+      "mean_chosen_expected_utility": 0.689601683156592,
+      "mean_chosen_info_gain": 0.3941916222024358,
+      "mean_chosen_neg_efe": 1.0837933053590278,
+      "policy_entropy_normalized_mean": 0.4430677580656159,
+      "max_policy_prob_mean": 0.8118015428384145,
+      "belief_entropy_initial": 0.6265287477366606,
+      "belief_entropy_final": 0.3427854710143302,
+      "belief_entropy_mean": 0.5361986105225066,
+      "belief_entropy_reduction": 0.28374327672233035,
+      "efe_recomputation_max_abs_error": 2.210945709846257e-07,
       "checks": {
         "distinct_actions": true,
         "max_action_share": true,
@@ -1075,39 +1075,39 @@
       "idea_kind": "prediction",
       "timesteps": 12,
       "action_counts": [
-        0,
-        0,
-        12
-      ],
-      "observation_counts": [
         4,
         2,
         6
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.6666666666666666,
-      "prior_expected_preference": -0.42099999999999993,
-      "preference_gain": 1.0876666666666666,
-      "mean_chosen_expected_utility": 1.6144187724434957,
-      "mean_chosen_info_gain": 0.17632090972103007,
-      "mean_chosen_neg_efe": 1.7907396821645258,
-      "policy_entropy_normalized_mean": 0.32802243282126,
-      "max_policy_prob_mean": 0.8805628617604574,
-      "belief_entropy_initial": 0.7526302770929775,
-      "belief_entropy_final": 0.1678353587994688,
-      "belief_entropy_mean": 0.5127552426765233,
-      "belief_entropy_reduction": 0.5847949182935087,
-      "efe_recomputation_max_abs_error": 1.6031581595576938e-07,
+      "observation_counts": [
+        4,
+        3,
+        5
+      ],
+      "distinct_actions": 3,
+      "max_action_share": 0.5,
+      "action_entropy_normalized": 0.920619835714305,
+      "action_switch_rate": 0.7272727272727273,
+      "mean_observed_preference": 0.5,
+      "prior_expected_preference": -0.29500000000000004,
+      "preference_gain": 0.795,
+      "mean_chosen_expected_utility": 1.1215717627871007,
+      "mean_chosen_info_gain": 0.26348613402080645,
+      "mean_chosen_neg_efe": 1.385057896807907,
+      "policy_entropy_normalized_mean": 0.22560530471777504,
+      "max_policy_prob_mean": 0.9043839275836945,
+      "belief_entropy_initial": 0.7906385133614907,
+      "belief_entropy_final": 0.927989427204235,
+      "belief_entropy_mean": 0.5594862891839226,
+      "belief_entropy_reduction": -0.13735091384274434,
+      "efe_recomputation_max_abs_error": 2.1580221676309463e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M20": {
@@ -1123,39 +1123,39 @@
       "idea_kind": "prediction",
       "timesteps": 10,
       "action_counts": [
+        4,
         0,
-        0,
-        10
+        6
       ],
       "observation_counts": [
         3,
         2,
         5
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
+      "distinct_actions": 2,
+      "max_action_share": 0.6,
+      "action_entropy_normalized": 0.6126016192893442,
+      "action_switch_rate": 0.3333333333333333,
       "mean_observed_preference": 0.5,
-      "prior_expected_preference": -0.6075,
-      "preference_gain": 1.1075,
-      "mean_chosen_expected_utility": 1.275716357607057,
-      "mean_chosen_info_gain": 0.18379969714666927,
-      "mean_chosen_neg_efe": 1.4595160547537263,
-      "policy_entropy_normalized_mean": 0.23420992687624928,
-      "max_policy_prob_mean": 0.9338180422782898,
-      "belief_entropy_initial": 0.8026488532491071,
-      "belief_entropy_final": 0.09785978301914035,
-      "belief_entropy_mean": 0.528261900024199,
-      "belief_entropy_reduction": 0.7047890702299667,
-      "efe_recomputation_max_abs_error": 1.8279171132284944e-07,
+      "prior_expected_preference": -0.6900000000000001,
+      "preference_gain": 1.19,
+      "mean_chosen_expected_utility": 0.9319051324213856,
+      "mean_chosen_info_gain": 0.269566131912115,
+      "mean_chosen_neg_efe": 1.2014712643335004,
+      "policy_entropy_normalized_mean": 0.31366356043100774,
+      "max_policy_prob_mean": 0.8227762758731842,
+      "belief_entropy_initial": 0.7915105226509828,
+      "belief_entropy_final": 0.2273667757449737,
+      "belief_entropy_mean": 0.5665363625445645,
+      "belief_entropy_reduction": 0.5641437469060091,
+      "efe_recomputation_max_abs_error": 1.5348199278175656e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M21": {
@@ -1172,38 +1172,38 @@
       "timesteps": 20,
       "action_counts": [
         0,
-        20,
-        0
+        14,
+        6
       ],
       "observation_counts": [
         5,
-        3,
-        12
+        4,
+        11
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.775,
-      "prior_expected_preference": -0.61175,
-      "preference_gain": 1.3867500000000001,
-      "mean_chosen_expected_utility": 1.1464132850589581,
-      "mean_chosen_info_gain": 0.191868405459312,
-      "mean_chosen_neg_efe": 1.33828169051827,
-      "policy_entropy_normalized_mean": 0.39888029348489457,
-      "max_policy_prob_mean": 0.8025179415941238,
-      "belief_entropy_initial": 0.23438012519199203,
-      "belief_entropy_final": 0.16253430522263207,
-      "belief_entropy_mean": 0.4360659735921062,
-      "belief_entropy_reduction": 0.07184581996935996,
-      "efe_recomputation_max_abs_error": 2.70243481592658e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.7,
+      "action_entropy_normalized": 0.556032649876389,
+      "action_switch_rate": 0.631578947368421,
+      "mean_observed_preference": 0.7,
+      "prior_expected_preference": -0.62725,
+      "preference_gain": 1.3272499999999998,
+      "mean_chosen_expected_utility": 0.9526008446680219,
+      "mean_chosen_info_gain": 0.22239444871169062,
+      "mean_chosen_neg_efe": 1.1749952933797125,
+      "policy_entropy_normalized_mean": 0.41951736199039324,
+      "max_policy_prob_mean": 0.797501876950264,
+      "belief_entropy_initial": 0.25572141966610484,
+      "belief_entropy_final": 0.3530877450418493,
+      "belief_entropy_mean": 0.49499951324291314,
+      "belief_entropy_reduction": -0.09736632537574447,
+      "efe_recomputation_max_abs_error": 2.50973862470083e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M22": {
@@ -1220,38 +1220,38 @@
       "timesteps": 12,
       "action_counts": [
         0,
-        0,
-        12
+        5,
+        7
       ],
       "observation_counts": [
         4,
-        2,
-        6
+        3,
+        5
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.4166666666666667,
-      "prior_expected_preference": -0.67625,
-      "preference_gain": 1.0929166666666668,
-      "mean_chosen_expected_utility": 1.4414309049357545,
-      "mean_chosen_info_gain": 0.17303999655220423,
-      "mean_chosen_neg_efe": 1.6144709014879588,
-      "policy_entropy_normalized_mean": 0.08638292529213704,
-      "max_policy_prob_mean": 0.9792427023251852,
-      "belief_entropy_initial": 0.8185313010160761,
-      "belief_entropy_final": 0.21500321176011505,
-      "belief_entropy_mean": 0.5296692970851572,
-      "belief_entropy_reduction": 0.603528089255961,
-      "efe_recomputation_max_abs_error": 1.8000733170708827e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.5833333333333334,
+      "action_entropy_normalized": 0.6182283531662821,
+      "action_switch_rate": 0.5454545454545454,
+      "mean_observed_preference": 0.20833333333333334,
+      "prior_expected_preference": -0.73875,
+      "preference_gain": 0.9470833333333334,
+      "mean_chosen_expected_utility": 1.0015977290300653,
+      "mean_chosen_info_gain": 0.24864081115537273,
+      "mean_chosen_neg_efe": 1.250238540185438,
+      "policy_entropy_normalized_mean": 0.3995539344147832,
+      "max_policy_prob_mean": 0.7829253822565079,
+      "belief_entropy_initial": 0.8324881512311425,
+      "belief_entropy_final": 0.7718929805208689,
+      "belief_entropy_mean": 0.6269041060735278,
+      "belief_entropy_reduction": 0.06059517071027365,
+      "efe_recomputation_max_abs_error": 1.9353467028970783e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M23": {
@@ -1267,39 +1267,39 @@
       "idea_kind": "prediction",
       "timesteps": 12,
       "action_counts": [
-        0,
-        0,
-        12
+        4,
+        3,
+        5
       ],
       "observation_counts": [
         4,
-        2,
-        6
+        3,
+        5
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.4166666666666667,
-      "prior_expected_preference": -0.3345,
-      "preference_gain": 0.7511666666666668,
-      "mean_chosen_expected_utility": 1.2418322145662388,
-      "mean_chosen_info_gain": 0.15591843409618625,
-      "mean_chosen_neg_efe": 1.3977506486624252,
-      "policy_entropy_normalized_mean": 0.2737951453648256,
-      "max_policy_prob_mean": 0.9007444183031718,
-      "belief_entropy_initial": 0.7969563590676947,
-      "belief_entropy_final": 0.21701491370964807,
-      "belief_entropy_mean": 0.527645740521106,
-      "belief_entropy_reduction": 0.5799414453580466,
-      "efe_recomputation_max_abs_error": 1.7420184511562908e-07,
+      "distinct_actions": 3,
+      "max_action_share": 0.4166666666666667,
+      "action_entropy_normalized": 0.9808340377961401,
+      "action_switch_rate": 0.7272727272727273,
+      "mean_observed_preference": 0.2916666666666667,
+      "prior_expected_preference": -0.35825000000000007,
+      "preference_gain": 0.6499166666666667,
+      "mean_chosen_expected_utility": 1.0213540468642555,
+      "mean_chosen_info_gain": 0.22574271042317015,
+      "mean_chosen_neg_efe": 1.2470967572874256,
+      "policy_entropy_normalized_mean": 0.5310353539291893,
+      "max_policy_prob_mean": 0.7238717153668404,
+      "belief_entropy_initial": 0.7966924483481858,
+      "belief_entropy_final": 0.5542643144741649,
+      "belief_entropy_mean": 0.6131643088035831,
+      "belief_entropy_reduction": 0.24242813387402085,
+      "efe_recomputation_max_abs_error": 2.296571284254867e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M24": {
@@ -1316,38 +1316,38 @@
       "timesteps": 16,
       "action_counts": [
         0,
-        16,
-        0
+        7,
+        9
       ],
       "observation_counts": [
         4,
         3,
         9
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
+      "distinct_actions": 2,
+      "max_action_share": 0.5625,
+      "action_entropy_normalized": 0.6237998740277074,
+      "action_switch_rate": 0.3333333333333333,
       "mean_observed_preference": 0.78125,
-      "prior_expected_preference": -0.475,
-      "preference_gain": 1.25625,
-      "mean_chosen_expected_utility": 1.2271896335285128,
-      "mean_chosen_info_gain": 0.19980137798679914,
-      "mean_chosen_neg_efe": 1.426991011515312,
-      "policy_entropy_normalized_mean": 1.0758217921826666e-05,
-      "max_policy_prob_mean": 0.9999991878867149,
-      "belief_entropy_initial": 0.8562106419828297,
-      "belief_entropy_final": 0.16077701383618265,
-      "belief_entropy_mean": 0.5287708123668307,
-      "belief_entropy_reduction": 0.6954336281466471,
-      "efe_recomputation_max_abs_error": 1.860533641595552e-07,
+      "prior_expected_preference": -0.495,
+      "preference_gain": 1.27625,
+      "mean_chosen_expected_utility": 1.2254187096727511,
+      "mean_chosen_info_gain": 0.1999621445710929,
+      "mean_chosen_neg_efe": 1.425380854243844,
+      "policy_entropy_normalized_mean": 0.30370837079249763,
+      "max_policy_prob_mean": 0.845827866345644,
+      "belief_entropy_initial": 0.865773259105522,
+      "belief_entropy_final": 0.25757295591927315,
+      "belief_entropy_mean": 0.5427308744308239,
+      "belief_entropy_reduction": 0.6082003031862488,
+      "efe_recomputation_max_abs_error": 2.151326636834483e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M25": {
@@ -1364,39 +1364,39 @@
       "idea_kind": "prediction",
       "timesteps": 12,
       "action_counts": [
-        0,
-        12,
-        0
+        3,
+        4,
+        5
       ],
       "observation_counts": [
         5,
-        1,
-        6
+        3,
+        4
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.11666666666666659,
-      "prior_expected_preference": -1.1464000000000003,
-      "preference_gain": 1.263066666666667,
-      "mean_chosen_expected_utility": 1.2767793416905528,
-      "mean_chosen_info_gain": 0.2013318535445234,
-      "mean_chosen_neg_efe": 1.4781111952350763,
-      "policy_entropy_normalized_mean": 0.43692440701666135,
-      "max_policy_prob_mean": 0.8088777512311935,
-      "belief_entropy_initial": 0.17835234933900823,
-      "belief_entropy_final": 0.20183883125975463,
-      "belief_entropy_mean": 0.4500972249069233,
-      "belief_entropy_reduction": -0.0234864819207464,
-      "efe_recomputation_max_abs_error": 2.917860901785474e-07,
+      "distinct_actions": 3,
+      "max_action_share": 0.4166666666666667,
+      "action_entropy_normalized": 0.9808340377961401,
+      "action_switch_rate": 0.6363636363636364,
+      "mean_observed_preference": -0.18333333333333332,
+      "prior_expected_preference": -0.7430399999999998,
+      "preference_gain": 0.5597066666666665,
+      "mean_chosen_expected_utility": 0.5487879794331204,
+      "mean_chosen_info_gain": 0.31107454774022025,
+      "mean_chosen_neg_efe": 0.8598625271733407,
+      "policy_entropy_normalized_mean": 0.09015032658360574,
+      "max_policy_prob_mean": 0.9659900764624277,
+      "belief_entropy_initial": 0.23979282597365414,
+      "belief_entropy_final": 0.2945498936113859,
+      "belief_entropy_mean": 0.4941483549566705,
+      "belief_entropy_reduction": -0.05475706763773175,
+      "efe_recomputation_max_abs_error": 1.5212276394116486e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M26": {
@@ -1413,39 +1413,39 @@
       "idea_kind": "prediction",
       "timesteps": 14,
       "action_counts": [
-        0,
-        0,
-        14
+        2,
+        8,
+        4
       ],
       "observation_counts": [
-        5,
-        1,
-        8
+        4,
+        3,
+        7
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.7642857142857143,
-      "prior_expected_preference": -0.45703999999999995,
-      "preference_gain": 1.2213257142857143,
-      "mean_chosen_expected_utility": 1.4149319777307663,
-      "mean_chosen_info_gain": 0.08187436611963995,
-      "mean_chosen_neg_efe": 1.496806343850406,
-      "policy_entropy_normalized_mean": 0.5306544197551032,
-      "max_policy_prob_mean": 0.7482082375458309,
-      "belief_entropy_initial": 0.3872365494857869,
-      "belief_entropy_final": 0.09930810739888431,
-      "belief_entropy_mean": 0.3899810576122259,
-      "belief_entropy_reduction": 0.2879284420869026,
-      "efe_recomputation_max_abs_error": 1.9646162097153308e-07,
+      "distinct_actions": 3,
+      "max_action_share": 0.5714285714285714,
+      "action_entropy_normalized": 0.8699155297736259,
+      "action_switch_rate": 0.6153846153846154,
+      "mean_observed_preference": 0.6357142857142856,
+      "prior_expected_preference": -0.5686000000000001,
+      "preference_gain": 1.2043142857142857,
+      "mean_chosen_expected_utility": 1.1629954532487023,
+      "mean_chosen_info_gain": 0.19438766519605105,
+      "mean_chosen_neg_efe": 1.3573831184447533,
+      "policy_entropy_normalized_mean": 0.4979622244256331,
+      "max_policy_prob_mean": 0.8038643385682788,
+      "belief_entropy_initial": 0.7922488291465115,
+      "belief_entropy_final": 0.1801180037253224,
+      "belief_entropy_mean": 0.5132073644293272,
+      "belief_entropy_reduction": 0.6121308254211891,
+      "efe_recomputation_max_abs_error": 1.6793571377959893e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M27": {
@@ -1462,38 +1462,38 @@
       "timesteps": 10,
       "action_counts": [
         0,
-        0,
-        10
+        7,
+        3
       ],
       "observation_counts": [
-        3,
-        2,
+        4,
+        1,
         5
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.30000000000000016,
-      "prior_expected_preference": -0.768,
-      "preference_gain": 1.068,
-      "mean_chosen_expected_utility": 1.0496102087990569,
-      "mean_chosen_info_gain": 0.11868017694813289,
-      "mean_chosen_neg_efe": 1.1682903857471898,
-      "policy_entropy_normalized_mean": 0.3162802100179442,
-      "max_policy_prob_mean": 0.8556406497955322,
-      "belief_entropy_initial": 0.8373278440303206,
-      "belief_entropy_final": 0.11818657456804502,
-      "belief_entropy_mean": 0.48444536593376525,
-      "belief_entropy_reduction": 0.7191412694622755,
-      "efe_recomputation_max_abs_error": 1.555243089867986e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.7,
+      "action_entropy_normalized": 0.556032649876389,
+      "action_switch_rate": 0.4444444444444444,
+      "mean_observed_preference": 0.09000000000000005,
+      "prior_expected_preference": -0.8460800000000002,
+      "preference_gain": 0.9360800000000002,
+      "mean_chosen_expected_utility": 0.7547589143493735,
+      "mean_chosen_info_gain": 0.25611178295626236,
+      "mean_chosen_neg_efe": 1.0108706973056358,
+      "policy_entropy_normalized_mean": 0.2216318040109284,
+      "max_policy_prob_mean": 0.9157596111297608,
+      "belief_entropy_initial": 0.24825196577782738,
+      "belief_entropy_final": 0.3085382226970163,
+      "belief_entropy_mean": 0.547757361990014,
+      "belief_entropy_reduction": -0.06028625691918893,
+      "efe_recomputation_max_abs_error": 1.768075661434665e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M28": {
@@ -1510,38 +1510,38 @@
       "timesteps": 10,
       "action_counts": [
         0,
-        0,
-        10
+        7,
+        3
       ],
       "observation_counts": [
         4,
         1,
         5
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 5.551115123125783e-17,
-      "prior_expected_preference": -0.80352,
-      "preference_gain": 0.80352,
-      "mean_chosen_expected_utility": 0.793352983066365,
-      "mean_chosen_info_gain": 0.16562473812377732,
-      "mean_chosen_neg_efe": 0.9589777211901425,
-      "policy_entropy_normalized_mean": 0.3741145763500699,
-      "max_policy_prob_mean": 0.8408970355987548,
-      "belief_entropy_initial": 0.26898078906398626,
-      "belief_entropy_final": 0.23184327605832242,
-      "belief_entropy_mean": 0.539037428708079,
-      "belief_entropy_reduction": 0.03713751300566384,
-      "efe_recomputation_max_abs_error": 1.2189833276110562e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.7,
+      "action_entropy_normalized": 0.556032649876389,
+      "action_switch_rate": 0.4444444444444444,
+      "mean_observed_preference": 0.08000000000000004,
+      "prior_expected_preference": -0.87744,
+      "preference_gain": 0.9574400000000001,
+      "mean_chosen_expected_utility": 0.8147949026791157,
+      "mean_chosen_info_gain": 0.2361875859318821,
+      "mean_chosen_neg_efe": 1.0509824886109977,
+      "policy_entropy_normalized_mean": 0.481637018192216,
+      "max_policy_prob_mean": 0.802150022983551,
+      "belief_entropy_initial": 0.21859217127203034,
+      "belief_entropy_final": 0.28871580216367565,
+      "belief_entropy_mean": 0.5308147801812806,
+      "belief_entropy_reduction": -0.0701236308916453,
+      "efe_recomputation_max_abs_error": 1.5335564773621968e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M29": {
@@ -1558,38 +1558,38 @@
       "timesteps": 18,
       "action_counts": [
         0,
-        0,
-        18
+        12,
+        6
       ],
       "observation_counts": [
         5,
-        1,
-        12
+        4,
+        9
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 1.4722222222222223,
-      "prior_expected_preference": -0.367,
-      "preference_gain": 1.8392222222222223,
-      "mean_chosen_expected_utility": 1.6712341384347722,
-      "mean_chosen_info_gain": 0.15303317675145361,
-      "mean_chosen_neg_efe": 1.8242673151862259,
-      "policy_entropy_normalized_mean": 0.3630533811217658,
-      "max_policy_prob_mean": 0.8441208170519935,
-      "belief_entropy_initial": 0.31764000866932196,
-      "belief_entropy_final": 0.10737294910216691,
-      "belief_entropy_mean": 0.38087158963830525,
-      "belief_entropy_reduction": 0.21026705956715505,
-      "efe_recomputation_max_abs_error": 3.096440339689366e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.6666666666666666,
+      "action_entropy_normalized": 0.5793801642856949,
+      "action_switch_rate": 0.7058823529411765,
+      "mean_observed_preference": 0.8555555555555556,
+      "prior_expected_preference": -0.47119999999999995,
+      "preference_gain": 1.3267555555555557,
+      "mean_chosen_expected_utility": 1.2579861949200701,
+      "mean_chosen_info_gain": 0.2207279395346341,
+      "mean_chosen_neg_efe": 1.4787141344547043,
+      "policy_entropy_normalized_mean": 0.49652136726901475,
+      "max_policy_prob_mean": 0.7606740891933441,
+      "belief_entropy_initial": 0.23345389847843867,
+      "belief_entropy_final": 0.2723011220762044,
+      "belief_entropy_mean": 0.49540056018268935,
+      "belief_entropy_reduction": -0.03884722359776571,
+      "efe_recomputation_max_abs_error": 2.6030827093848075e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M30": {
@@ -1606,38 +1606,38 @@
       "timesteps": 16,
       "action_counts": [
         0,
-        2,
-        14
+        10,
+        6
       ],
       "observation_counts": [
         4,
-        3,
-        9
+        4,
+        8
       ],
       "distinct_actions": 2,
-      "max_action_share": 0.875,
-      "action_entropy_normalized": 0.34295098019812775,
-      "action_switch_rate": 0.26666666666666666,
-      "mean_observed_preference": 1.0125,
-      "prior_expected_preference": -0.40735999999999983,
-      "preference_gain": 1.41986,
-      "mean_chosen_expected_utility": 1.269393056714991,
-      "mean_chosen_info_gain": 0.15050889439385537,
-      "mean_chosen_neg_efe": 1.4199019511088464,
-      "policy_entropy_normalized_mean": 0.23972987780154642,
-      "max_policy_prob_mean": 0.9164724238216877,
-      "belief_entropy_initial": 0.8403440543376348,
-      "belief_entropy_final": 0.12978071334047356,
-      "belief_entropy_mean": 0.4923541128386236,
-      "belief_entropy_reduction": 0.7105633409971612,
-      "efe_recomputation_max_abs_error": 2.466536936918118e-07,
+      "max_action_share": 0.625,
+      "action_entropy_normalized": 0.6021808102656678,
+      "action_switch_rate": 0.7333333333333333,
+      "mean_observed_preference": 0.775,
+      "prior_expected_preference": -0.47695999999999983,
+      "preference_gain": 1.25196,
+      "mean_chosen_expected_utility": 1.0694626710689814,
+      "mean_chosen_info_gain": 0.22601352200623742,
+      "mean_chosen_neg_efe": 1.2954761930752188,
+      "policy_entropy_normalized_mean": 0.3107812892072091,
+      "max_policy_prob_mean": 0.8235595859587193,
+      "belief_entropy_initial": 0.8036005819045043,
+      "belief_entropy_final": 0.4300292014226926,
+      "belief_entropy_mean": 0.5598294149179609,
+      "belief_entropy_reduction": 0.37357138048181177,
+      "efe_recomputation_max_abs_error": 2.523935684894951e-07,
       "checks": {
         "distinct_actions": true,
-        "max_action_share": false,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M31": {
@@ -1654,38 +1654,38 @@
       "timesteps": 12,
       "action_counts": [
         0,
-        2,
-        10
+        6,
+        6
       ],
       "observation_counts": [
         5,
-        2,
-        5
+        4,
+        3
       ],
       "distinct_actions": 2,
-      "max_action_share": 0.8333333333333334,
-      "action_entropy_normalized": 0.41011848630651804,
-      "action_switch_rate": 0.2727272727272727,
-      "mean_observed_preference": -0.07499999999999993,
-      "prior_expected_preference": -0.9221999999999999,
-      "preference_gain": 0.8472,
-      "mean_chosen_expected_utility": 0.7968337879747386,
-      "mean_chosen_info_gain": 0.27567323893148793,
-      "mean_chosen_neg_efe": 1.0725070269062265,
-      "policy_entropy_normalized_mean": 0.4133936922391283,
-      "max_policy_prob_mean": 0.8083702226479849,
-      "belief_entropy_initial": 0.27556697882551057,
-      "belief_entropy_final": 0.7998237539359515,
-      "belief_entropy_mean": 0.5197162433543567,
-      "belief_entropy_reduction": -0.524256775110441,
-      "efe_recomputation_max_abs_error": 2.853037601724395e-07,
+      "max_action_share": 0.5,
+      "action_entropy_normalized": 0.6309297535714574,
+      "action_switch_rate": 1.0,
+      "mean_observed_preference": -0.37499999999999994,
+      "prior_expected_preference": -0.9756600000000002,
+      "preference_gain": 0.6006600000000002,
+      "mean_chosen_expected_utility": 0.6526459057172714,
+      "mean_chosen_info_gain": 0.25715306791763876,
+      "mean_chosen_neg_efe": 0.9097989736349102,
+      "policy_entropy_normalized_mean": 0.08055850218725084,
+      "max_policy_prob_mean": 0.9729351798693339,
+      "belief_entropy_initial": 0.2560192051531109,
+      "belief_entropy_final": 0.3923454191251718,
+      "belief_entropy_mean": 0.5218800195208076,
+      "belief_entropy_reduction": -0.1363262139720609,
+      "efe_recomputation_max_abs_error": 2.969198006352869e-07,
       "checks": {
         "distinct_actions": true,
-        "max_action_share": false,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M32": {
@@ -1702,38 +1702,38 @@
       "timesteps": 10,
       "action_counts": [
         0,
-        0,
-        10
+        5,
+        5
       ],
       "observation_counts": [
         4,
-        1,
-        5
+        3,
+        3
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.10000000000000005,
-      "prior_expected_preference": -1.27406,
-      "preference_gain": 1.37406,
-      "mean_chosen_expected_utility": 1.1224100884106984,
-      "mean_chosen_info_gain": 0.26635152129756545,
-      "mean_chosen_neg_efe": 1.3887616097082638,
-      "policy_entropy_normalized_mean": 0.02740769717143201,
-      "max_policy_prob_mean": 0.9947393834590912,
-      "belief_entropy_initial": 0.1899118418627164,
-      "belief_entropy_final": 0.15807565976155305,
-      "belief_entropy_mean": 0.45679755909069775,
-      "belief_entropy_reduction": 0.031836182101163346,
-      "efe_recomputation_max_abs_error": 2.97238047286541e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.5,
+      "action_entropy_normalized": 0.6309297535714574,
+      "action_switch_rate": 1.0,
+      "mean_observed_preference": -0.25999999999999995,
+      "prior_expected_preference": -1.14362,
+      "preference_gain": 0.8836200000000001,
+      "mean_chosen_expected_utility": 0.6851428523572033,
+      "mean_chosen_info_gain": 0.26169662993084153,
+      "mean_chosen_neg_efe": 0.946839482288045,
+      "policy_entropy_normalized_mean": 0.09039105662559636,
+      "max_policy_prob_mean": 0.9588959217071533,
+      "belief_entropy_initial": 0.22330961934496174,
+      "belief_entropy_final": 0.5661653918841661,
+      "belief_entropy_mean": 0.48491619287237375,
+      "belief_entropy_reduction": -0.3428557725392044,
+      "efe_recomputation_max_abs_error": 4.39073186919714e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M33": {
@@ -1750,38 +1750,38 @@
       "timesteps": 8,
       "action_counts": [
         0,
-        8,
-        0
+        6,
+        2
       ],
       "observation_counts": [
-        3,
+        4,
         1,
-        4
+        3
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.16249999999999998,
-      "prior_expected_preference": -1.4131299999999998,
-      "preference_gain": 1.5756299999999999,
-      "mean_chosen_expected_utility": 0.9494574898137338,
-      "mean_chosen_info_gain": 0.3006560954379793,
-      "mean_chosen_neg_efe": 1.2501135852517131,
-      "policy_entropy_normalized_mean": 0.04372583835269204,
-      "max_policy_prob_mean": 0.9904701113700867,
-      "belief_entropy_initial": 0.14992054047170433,
-      "belief_entropy_final": 0.4316004624281658,
-      "belief_entropy_mean": 0.47648339863022743,
-      "belief_entropy_reduction": -0.28167992195646147,
-      "efe_recomputation_max_abs_error": 2.0229776653835074e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.75,
+      "action_entropy_normalized": 0.5118595071429147,
+      "action_switch_rate": 0.42857142857142855,
+      "mean_observed_preference": -0.425,
+      "prior_expected_preference": -1.5040400000000003,
+      "preference_gain": 1.0790400000000002,
+      "mean_chosen_expected_utility": 0.2258324209032464,
+      "mean_chosen_info_gain": 0.3206919051891657,
+      "mean_chosen_neg_efe": 0.5465243260924121,
+      "policy_entropy_normalized_mean": 0.03268578175324716,
+      "max_policy_prob_mean": 0.9933431074023247,
+      "belief_entropy_initial": 0.1184634271297297,
+      "belief_entropy_final": 0.5934380751495371,
+      "belief_entropy_mean": 0.5622366595048481,
+      "belief_entropy_reduction": -0.4749746480198074,
+      "efe_recomputation_max_abs_error": 4.945270615230868e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M34": {
@@ -1798,38 +1798,38 @@
       "timesteps": 14,
       "action_counts": [
         0,
-        2,
-        12
+        8,
+        6
       ],
       "observation_counts": [
         5,
-        0,
-        9
+        4,
+        5
       ],
       "distinct_actions": 2,
-      "max_action_share": 0.8571428571428571,
-      "action_entropy_normalized": 0.37330396038588726,
-      "action_switch_rate": 0.23076923076923078,
-      "mean_observed_preference": 0.65,
-      "prior_expected_preference": -1.3578400000000002,
-      "preference_gain": 2.0078400000000003,
-      "mean_chosen_expected_utility": 1.1823006215851464,
-      "mean_chosen_info_gain": 0.26674190380472745,
-      "mean_chosen_neg_efe": 1.449042525389874,
-      "policy_entropy_normalized_mean": 0.10762811587534134,
-      "max_policy_prob_mean": 0.9490258949143546,
-      "belief_entropy_initial": 0.16939943141268546,
-      "belief_entropy_final": 0.15392894549050745,
-      "belief_entropy_mean": 0.4215358637379846,
-      "belief_entropy_reduction": 0.015470485922178007,
-      "efe_recomputation_max_abs_error": 3.824289774856382e-07,
+      "max_action_share": 0.5714285714285714,
+      "action_entropy_normalized": 0.6216097450797566,
+      "action_switch_rate": 0.9230769230769231,
+      "mean_observed_preference": 0.13571428571428568,
+      "prior_expected_preference": -1.1172099999999998,
+      "preference_gain": 1.2529242857142855,
+      "mean_chosen_expected_utility": 0.905680418492233,
+      "mean_chosen_info_gain": 0.2560442999383889,
+      "mean_chosen_neg_efe": 1.1617247184306219,
+      "policy_entropy_normalized_mean": 0.08347844630352508,
+      "max_policy_prob_mean": 0.9655090357576098,
+      "belief_entropy_initial": 0.19455104908065213,
+      "belief_entropy_final": 0.4018206618931374,
+      "belief_entropy_mean": 0.4868168627494313,
+      "belief_entropy_reduction": -0.2072696128124853,
+      "efe_recomputation_max_abs_error": 1.9271860862701828e-07,
       "checks": {
         "distinct_actions": true,
-        "max_action_share": false,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M35": {
@@ -1846,38 +1846,38 @@
       "timesteps": 16,
       "action_counts": [
         0,
-        0,
-        16
+        10,
+        6
       ],
       "observation_counts": [
+        5,
         4,
-        1,
-        11
+        7
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 1.225,
-      "prior_expected_preference": -1.2208999999999999,
-      "preference_gain": 2.4459,
-      "mean_chosen_expected_utility": 1.5083146777252836,
-      "mean_chosen_info_gain": 0.24928075834882799,
-      "mean_chosen_neg_efe": 1.7575954360741115,
-      "policy_entropy_normalized_mean": 0.01887394180041434,
-      "max_policy_prob_mean": 0.9968205504119396,
-      "belief_entropy_initial": 0.1498022249588028,
-      "belief_entropy_final": 0.1469474267101386,
-      "belief_entropy_mean": 0.34174539033618356,
-      "belief_entropy_reduction": 0.002854798248664192,
-      "efe_recomputation_max_abs_error": 3.225856763933166e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.625,
+      "action_entropy_normalized": 0.6021808102656678,
+      "action_switch_rate": 0.8,
+      "mean_observed_preference": 0.4687500000000001,
+      "prior_expected_preference": -1.01732,
+      "preference_gain": 1.4860700000000002,
+      "mean_chosen_expected_utility": 0.8914239567005077,
+      "mean_chosen_info_gain": 0.25554815932740615,
+      "mean_chosen_neg_efe": 1.1469721160279138,
+      "policy_entropy_normalized_mean": 0.057647701202530766,
+      "max_policy_prob_mean": 0.9840522669255733,
+      "belief_entropy_initial": 0.20881691051053625,
+      "belief_entropy_final": 0.42771632176577323,
+      "belief_entropy_mean": 0.480138388448372,
+      "belief_entropy_reduction": -0.218899411255237,
+      "efe_recomputation_max_abs_error": 2.27143536757346e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M36": {
@@ -1894,38 +1894,38 @@
       "timesteps": 9,
       "action_counts": [
         0,
-        0,
-        9
+        5,
+        4
       ],
       "observation_counts": [
         4,
-        1,
-        4
+        2,
+        3
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.15000000000000002,
-      "prior_expected_preference": -0.9804700000000001,
-      "preference_gain": 1.13047,
-      "mean_chosen_expected_utility": 1.2112638220794107,
-      "mean_chosen_info_gain": 0.2846294832488629,
-      "mean_chosen_neg_efe": 1.495893305328274,
-      "policy_entropy_normalized_mean": 0.021848154287555228,
-      "max_policy_prob_mean": 0.996232251326243,
-      "belief_entropy_initial": 0.21731240597029378,
-      "belief_entropy_final": 0.22717199384175552,
-      "belief_entropy_mean": 0.49318518703036546,
-      "belief_entropy_reduction": -0.009859587871461739,
-      "efe_recomputation_max_abs_error": 2.305289317217074e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.5555555555555556,
+      "action_entropy_normalized": 0.6252993742043005,
+      "action_switch_rate": 1.0,
+      "mean_observed_preference": -0.08333333333333336,
+      "prior_expected_preference": -0.8637999999999999,
+      "preference_gain": 0.7804666666666665,
+      "mean_chosen_expected_utility": 0.8072515985639813,
+      "mean_chosen_info_gain": 0.2638870368362338,
+      "mean_chosen_neg_efe": 1.0711386354002153,
+      "policy_entropy_normalized_mean": 0.05263106891502557,
+      "max_policy_prob_mean": 0.9851918088065253,
+      "belief_entropy_initial": 0.24380371577053173,
+      "belief_entropy_final": 0.20335715045796213,
+      "belief_entropy_mean": 0.4782042243628081,
+      "belief_entropy_reduction": 0.0404465653125696,
+      "efe_recomputation_max_abs_error": 2.2580433101104802e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M37": {
@@ -1942,38 +1942,38 @@
       "timesteps": 12,
       "action_counts": [
         0,
-        0,
-        12
+        9,
+        3
       ],
       "observation_counts": [
-        4,
+        5,
         3,
-        5
+        4
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.5,
-      "prior_expected_preference": -0.4243999999999999,
-      "preference_gain": 0.9243999999999999,
-      "mean_chosen_expected_utility": 1.27255834558397,
-      "mean_chosen_info_gain": 0.2831947545224403,
-      "mean_chosen_neg_efe": 1.5557531001064102,
-      "policy_entropy_normalized_mean": 0.10199555430644537,
-      "max_policy_prob_mean": 0.972170020143191,
-      "belief_entropy_initial": 0.7517582556159402,
-      "belief_entropy_final": 0.7298924635953087,
-      "belief_entropy_mean": 0.5895424928877726,
-      "belief_entropy_reduction": 0.021865792020631547,
-      "efe_recomputation_max_abs_error": 2.2137982369496711e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.75,
+      "action_entropy_normalized": 0.5118595071429147,
+      "action_switch_rate": 0.36363636363636365,
+      "mean_observed_preference": 0.02083333333333327,
+      "prior_expected_preference": -0.7588999999999998,
+      "preference_gain": 0.7797333333333331,
+      "mean_chosen_expected_utility": 0.6147367796255034,
+      "mean_chosen_info_gain": 0.23154680171386396,
+      "mean_chosen_neg_efe": 0.8462835813393674,
+      "policy_entropy_normalized_mean": 0.25302255676916136,
+      "max_policy_prob_mean": 0.8812642047802607,
+      "belief_entropy_initial": 0.1952990709939216,
+      "belief_entropy_final": 0.7160875075063339,
+      "belief_entropy_mean": 0.6496947147830503,
+      "belief_entropy_reduction": -0.5207884365124122,
+      "efe_recomputation_max_abs_error": 1.4819830362888808e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M38": {
@@ -1990,38 +1990,38 @@
       "timesteps": 10,
       "action_counts": [
         0,
-        0,
-        10
+        5,
+        5
       ],
       "observation_counts": [
         3,
         2,
         5
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.46000000000000013,
-      "prior_expected_preference": -0.7472399999999999,
-      "preference_gain": 1.20724,
-      "mean_chosen_expected_utility": 0.9541731312179158,
-      "mean_chosen_info_gain": 0.2468361925919706,
-      "mean_chosen_neg_efe": 1.2010093238098862,
-      "policy_entropy_normalized_mean": 0.0505829549418896,
-      "max_policy_prob_mean": 0.9897955417633056,
-      "belief_entropy_initial": 0.6919300570729521,
-      "belief_entropy_final": 0.13291360987339473,
-      "belief_entropy_mean": 0.5192370770081649,
-      "belief_entropy_reduction": 0.5590164471995573,
-      "efe_recomputation_max_abs_error": 2.6760269355996513e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.5,
+      "action_entropy_normalized": 0.6309297535714574,
+      "action_switch_rate": 0.5555555555555556,
+      "mean_observed_preference": 0.5900000000000001,
+      "prior_expected_preference": -0.9252799999999998,
+      "preference_gain": 1.5152799999999997,
+      "mean_chosen_expected_utility": 0.9326947607063835,
+      "mean_chosen_info_gain": 0.271689851474865,
+      "mean_chosen_neg_efe": 1.2043846121812485,
+      "policy_entropy_normalized_mean": 0.15695242535550455,
+      "max_policy_prob_mean": 0.923929238319397,
+      "belief_entropy_initial": 0.20444560555147676,
+      "belief_entropy_final": 0.14057347765465042,
+      "belief_entropy_mean": 0.5429171918010868,
+      "belief_entropy_reduction": 0.06387212789682634,
+      "efe_recomputation_max_abs_error": 2.231046541956161e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M39": {
@@ -2038,38 +2038,38 @@
       "timesteps": 12,
       "action_counts": [
         0,
-        0,
-        12
+        8,
+        4
       ],
       "observation_counts": [
         4,
-        3,
-        5
+        4,
+        4
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.5333333333333333,
-      "prior_expected_preference": -0.20880000000000007,
-      "preference_gain": 0.7421333333333334,
-      "mean_chosen_expected_utility": 1.1237896623228056,
-      "mean_chosen_info_gain": 0.300162643618649,
-      "mean_chosen_neg_efe": 1.4239523059414545,
-      "policy_entropy_normalized_mean": 0.13680904601836838,
-      "max_policy_prob_mean": 0.9580189834038416,
-      "belief_entropy_initial": 0.7059222742087691,
-      "belief_entropy_final": 0.7957106741182806,
-      "belief_entropy_mean": 0.6065986876330132,
-      "belief_entropy_reduction": -0.08978839990951148,
-      "efe_recomputation_max_abs_error": 1.4966843853159162e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.6666666666666666,
+      "action_entropy_normalized": 0.5793801642856949,
+      "action_switch_rate": 0.5454545454545454,
+      "mean_observed_preference": 0.31666666666666665,
+      "prior_expected_preference": -0.27723,
+      "preference_gain": 0.5938966666666666,
+      "mean_chosen_expected_utility": 0.8660619328929702,
+      "mean_chosen_info_gain": 0.26217318946510926,
+      "mean_chosen_neg_efe": 1.1282351223580793,
+      "policy_entropy_normalized_mean": 0.21938551120721747,
+      "max_policy_prob_mean": 0.9014094074567159,
+      "belief_entropy_initial": 0.7961923347265887,
+      "belief_entropy_final": 0.6691258527261935,
+      "belief_entropy_mean": 0.6986004709461553,
+      "belief_entropy_reduction": 0.12706648200039516,
+      "efe_recomputation_max_abs_error": 3.137785628548606e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M40": {
@@ -2085,39 +2085,39 @@
       "idea_kind": "prediction_and_prescription",
       "timesteps": 15,
       "action_counts": [
+        5,
         0,
-        0,
-        15
+        10
       ],
       "observation_counts": [
         5,
-        2,
-        8
+        3,
+        7
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.4133333333333333,
-      "prior_expected_preference": -0.6773600000000002,
-      "preference_gain": 1.0906933333333335,
-      "mean_chosen_expected_utility": 1.0110854552047575,
-      "mean_chosen_info_gain": 0.18631859019036315,
-      "mean_chosen_neg_efe": 1.1974040453951207,
-      "policy_entropy_normalized_mean": 0.023835523483363326,
-      "max_policy_prob_mean": 0.9954234719276428,
-      "belief_entropy_initial": 0.30582455131861264,
-      "belief_entropy_final": 0.14716265114239627,
-      "belief_entropy_mean": 0.48864301369917823,
-      "belief_entropy_reduction": 0.15866190017621637,
-      "efe_recomputation_max_abs_error": 1.9126340722319668e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.6666666666666666,
+      "action_entropy_normalized": 0.5793801642856949,
+      "action_switch_rate": 0.35714285714285715,
+      "mean_observed_preference": 0.3266666666666666,
+      "prior_expected_preference": -0.83704,
+      "preference_gain": 1.1637066666666667,
+      "mean_chosen_expected_utility": 0.45459333813930675,
+      "mean_chosen_info_gain": 0.28769451929917966,
+      "mean_chosen_neg_efe": 0.7422878574384864,
+      "policy_entropy_normalized_mean": 0.3746614222911243,
+      "max_policy_prob_mean": 0.8045093218485514,
+      "belief_entropy_initial": 0.24383636536915984,
+      "belief_entropy_final": 0.2921511564110209,
+      "belief_entropy_mean": 0.5292150381138204,
+      "belief_entropy_reduction": -0.048314791041861066,
+      "efe_recomputation_max_abs_error": 3.4848714980384443e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M41": {
@@ -2134,38 +2134,38 @@
       "timesteps": 12,
       "action_counts": [
         0,
-        0,
-        12
+        8,
+        4
       ],
       "observation_counts": [
         4,
-        3,
-        5
+        4,
+        4
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.16666666666666655,
-      "prior_expected_preference": -0.54112,
-      "preference_gain": 0.7077866666666666,
-      "mean_chosen_expected_utility": 0.8533950599547505,
-      "mean_chosen_info_gain": 0.2565525837892958,
-      "mean_chosen_neg_efe": 1.1099476437440463,
-      "policy_entropy_normalized_mean": 1.6667118060033102e-05,
-      "max_policy_prob_mean": 0.9999986588954926,
-      "belief_entropy_initial": 0.7409603623994326,
-      "belief_entropy_final": 0.7294532593755287,
-      "belief_entropy_mean": 0.6306261786036766,
-      "belief_entropy_reduction": 0.011507103023903897,
-      "efe_recomputation_max_abs_error": 1.7095052173843328e-07,
+      "distinct_actions": 2,
+      "max_action_share": 0.6666666666666666,
+      "action_entropy_normalized": 0.5793801642856949,
+      "action_switch_rate": 0.5454545454545454,
+      "mean_observed_preference": 0.04999999999999997,
+      "prior_expected_preference": -0.51002,
+      "preference_gain": 0.56002,
+      "mean_chosen_expected_utility": 0.6391214520031059,
+      "mean_chosen_info_gain": 0.26756841566031336,
+      "mean_chosen_neg_efe": 0.9066898676634193,
+      "policy_entropy_normalized_mean": 0.17113241076701977,
+      "max_policy_prob_mean": 0.9221833248933157,
+      "belief_entropy_initial": 0.795025538338488,
+      "belief_entropy_final": 0.659196256173036,
+      "belief_entropy_mean": 0.7057903431782294,
+      "belief_entropy_reduction": 0.13582928216545198,
+      "efe_recomputation_max_abs_error": 2.6535764674484597e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M42": {
@@ -2182,38 +2182,38 @@
       "timesteps": 14,
       "action_counts": [
         0,
-        2,
-        12
+        10,
+        4
       ],
       "observation_counts": [
         5,
-        2,
-        7
+        4,
+        5
       ],
       "distinct_actions": 2,
-      "max_action_share": 0.8571428571428571,
-      "action_entropy_normalized": 0.37330396038588726,
-      "action_switch_rate": 0.23076923076923078,
-      "mean_observed_preference": 0.39999999999999997,
-      "prior_expected_preference": -0.81536,
-      "preference_gain": 1.21536,
-      "mean_chosen_expected_utility": 1.102914576110202,
-      "mean_chosen_info_gain": 0.22953748009873912,
-      "mean_chosen_neg_efe": 1.332452056208941,
-      "policy_entropy_normalized_mean": 0.4102569257102802,
-      "max_policy_prob_mean": 0.805530479976109,
-      "belief_entropy_initial": 0.2288334868545884,
-      "belief_entropy_final": 0.13960166681986197,
-      "belief_entropy_mean": 0.46812382854782386,
-      "belief_entropy_reduction": 0.08923182003472643,
-      "efe_recomputation_max_abs_error": 2.0556722923892323e-07,
+      "max_action_share": 0.7142857142857143,
+      "action_entropy_normalized": 0.5445684476282007,
+      "action_switch_rate": 0.38461538461538464,
+      "mean_observed_preference": 0.14285714285714285,
+      "prior_expected_preference": -0.8760599999999998,
+      "preference_gain": 1.0189171428571426,
+      "mean_chosen_expected_utility": 0.7328862785976661,
+      "mean_chosen_info_gain": 0.26987147052763266,
+      "mean_chosen_neg_efe": 1.0027577491252988,
+      "policy_entropy_normalized_mean": 0.20465662738373838,
+      "max_policy_prob_mean": 0.8992044414792743,
+      "belief_entropy_initial": 0.1945187051329799,
+      "belief_entropy_final": 0.5742241922562505,
+      "belief_entropy_mean": 0.6006563723782017,
+      "belief_entropy_reduction": -0.3797054871232707,
+      "efe_recomputation_max_abs_error": 2.4115669705615517e-07,
       "checks": {
         "distinct_actions": true,
-        "max_action_share": false,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M43": {
@@ -2229,32 +2229,32 @@
       "idea_kind": "prescription",
       "timesteps": 12,
       "action_counts": [
-        6,
-        0,
+        4,
+        2,
         6
       ],
       "observation_counts": [
-        5,
+        6,
         1,
-        6
+        5
       ],
-      "distinct_actions": 2,
+      "distinct_actions": 3,
       "max_action_share": 0.5,
-      "action_entropy_normalized": 0.6309297535714574,
-      "action_switch_rate": 0.45454545454545453,
-      "mean_observed_preference": 0.008333333333333276,
+      "action_entropy_normalized": 0.920619835714305,
+      "action_switch_rate": 0.5454545454545454,
+      "mean_observed_preference": -0.3083333333333334,
       "prior_expected_preference": -0.7566000000000002,
-      "preference_gain": 0.7649333333333335,
-      "mean_chosen_expected_utility": 0.8989433507164778,
-      "mean_chosen_info_gain": 0.15838124555611818,
-      "mean_chosen_neg_efe": 1.057324596272596,
-      "policy_entropy_normalized_mean": 0.835255064146863,
-      "max_policy_prob_mean": 0.5216988325119019,
+      "preference_gain": 0.44826666666666676,
+      "mean_chosen_expected_utility": 0.34981228165962025,
+      "mean_chosen_info_gain": 0.2669870485773071,
+      "mean_chosen_neg_efe": 0.6167993302369273,
+      "policy_entropy_normalized_mean": 0.5599459827681134,
+      "max_policy_prob_mean": 0.7739807367324829,
       "belief_entropy_initial": 0.28387426891697337,
-      "belief_entropy_final": 0.19603713457173247,
-      "belief_entropy_mean": 0.44873111221969436,
-      "belief_entropy_reduction": 0.0878371343452409,
-      "efe_recomputation_max_abs_error": 1.1679345535142716e-07,
+      "belief_entropy_final": 0.811317152811606,
+      "belief_entropy_mean": 0.5952196352698633,
+      "belief_entropy_reduction": -0.5274428838946326,
+      "efe_recomputation_max_abs_error": 2.069529349002508e-07,
       "checks": {
         "distinct_actions": true,
         "max_action_share": true,
@@ -2277,39 +2277,39 @@
       "idea_kind": "prediction",
       "timesteps": 12,
       "action_counts": [
-        0,
-        10,
-        2
+        2,
+        5,
+        5
       ],
       "observation_counts": [
         4,
-        4,
-        4
+        3,
+        5
       ],
-      "distinct_actions": 2,
-      "max_action_share": 0.8333333333333334,
-      "action_entropy_normalized": 0.41011848630651804,
-      "action_switch_rate": 0.2727272727272727,
-      "mean_observed_preference": 0.16666666666666663,
+      "distinct_actions": 3,
+      "max_action_share": 0.4166666666666667,
+      "action_entropy_normalized": 0.9358932809493993,
+      "action_switch_rate": 0.5454545454545454,
+      "mean_observed_preference": 0.3166666666666666,
       "prior_expected_preference": 0.09960000000000002,
-      "preference_gain": 0.06706666666666661,
-      "mean_chosen_expected_utility": 0.5827496007830758,
-      "mean_chosen_info_gain": 0.3240626673796398,
-      "mean_chosen_neg_efe": 0.9068122681627157,
-      "policy_entropy_normalized_mean": 0.4686184470737061,
-      "max_policy_prob_mean": 0.766714965303739,
+      "preference_gain": 0.21706666666666657,
+      "mean_chosen_expected_utility": 0.4960623737602123,
+      "mean_chosen_info_gain": 0.3101852985618089,
+      "mean_chosen_neg_efe": 0.8062476723220211,
+      "policy_entropy_normalized_mean": 0.3677666286868531,
+      "max_policy_prob_mean": 0.8687814821799597,
       "belief_entropy_initial": 0.4229723529086538,
-      "belief_entropy_final": 0.5850894755037414,
-      "belief_entropy_mean": 0.6207194379873169,
-      "belief_entropy_reduction": -0.16211712259508754,
-      "efe_recomputation_max_abs_error": 1.7528576279346453e-07,
+      "belief_entropy_final": 0.5401928966813571,
+      "belief_entropy_mean": 0.5201811870204244,
+      "belief_entropy_reduction": -0.11722054377270325,
+      "efe_recomputation_max_abs_error": 1.6972542815629765e-07,
       "checks": {
         "distinct_actions": true,
-        "max_action_share": false,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M45": {
@@ -2325,39 +2325,39 @@
       "idea_kind": "prediction",
       "timesteps": 12,
       "action_counts": [
-        0,
-        2,
-        10
+        4,
+        4,
+        4
       ],
       "observation_counts": [
         4,
         3,
         5
       ],
-      "distinct_actions": 2,
-      "max_action_share": 0.8333333333333334,
-      "action_entropy_normalized": 0.41011848630651804,
-      "action_switch_rate": 0.36363636363636365,
-      "mean_observed_preference": 0.22500000000000006,
-      "prior_expected_preference": -0.8647999999999998,
-      "preference_gain": 1.0897999999999999,
-      "mean_chosen_expected_utility": 0.9703315281995176,
-      "mean_chosen_info_gain": 0.20985245370176542,
-      "mean_chosen_neg_efe": 1.180183981901283,
-      "policy_entropy_normalized_mean": 0.3613773168554182,
-      "max_policy_prob_mean": 0.8247692833344141,
+      "distinct_actions": 3,
+      "max_action_share": 0.3333333333333333,
+      "action_entropy_normalized": 0.9999999999999998,
+      "action_switch_rate": 0.7272727272727273,
+      "mean_observed_preference": 0.09166666666666672,
+      "prior_expected_preference": -0.7385999999999999,
+      "preference_gain": 0.8302666666666666,
+      "mean_chosen_expected_utility": 0.19021230734810235,
+      "mean_chosen_info_gain": 0.2921635442031499,
+      "mean_chosen_neg_efe": 0.48237585155125223,
+      "policy_entropy_normalized_mean": 0.24999295517202758,
+      "max_policy_prob_mean": 0.9127232829729716,
       "belief_entropy_initial": 0.7343406069354541,
-      "belief_entropy_final": 0.8426602748392112,
-      "belief_entropy_mean": 0.5522956332191343,
-      "belief_entropy_reduction": -0.10831966790375713,
-      "efe_recomputation_max_abs_error": 2.108949705981189e-07,
+      "belief_entropy_final": 0.5725683014032035,
+      "belief_entropy_mean": 0.5546364679859653,
+      "belief_entropy_reduction": 0.16177230553225064,
+      "efe_recomputation_max_abs_error": 1.9280629159901252e-07,
       "checks": {
         "distinct_actions": true,
-        "max_action_share": false,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     },
     "M46": {
@@ -2373,599 +2373,599 @@
       "idea_kind": "prediction",
       "timesteps": 12,
       "action_counts": [
-        0,
-        0,
-        12
+        4,
+        4,
+        4
       ],
       "observation_counts": [
         4,
-        2,
-        6
+        3,
+        5
       ],
-      "distinct_actions": 1,
-      "max_action_share": 1.0,
-      "action_entropy_normalized": 0.0,
-      "action_switch_rate": 0.0,
-      "mean_observed_preference": 0.19999999999999998,
+      "distinct_actions": 3,
+      "max_action_share": 0.3333333333333333,
+      "action_entropy_normalized": 0.9999999999999998,
+      "action_switch_rate": 0.7272727272727273,
+      "mean_observed_preference": 0.09999999999999998,
       "prior_expected_preference": -0.43170000000000003,
-      "preference_gain": 0.6317,
-      "mean_chosen_expected_utility": 0.798565868763288,
-      "mean_chosen_info_gain": 0.18033792113389222,
-      "mean_chosen_neg_efe": 0.9789037898971803,
-      "policy_entropy_normalized_mean": 0.3810643106353893,
-      "max_policy_prob_mean": 0.8587128818035126,
+      "preference_gain": 0.5317000000000001,
+      "mean_chosen_expected_utility": 0.4001323511915957,
+      "mean_chosen_info_gain": 0.27700987573918473,
+      "mean_chosen_neg_efe": 0.6771422269307803,
+      "policy_entropy_normalized_mean": 0.41470538282375774,
+      "max_policy_prob_mean": 0.8429563542207082,
       "belief_entropy_initial": 0.8370539361249064,
-      "belief_entropy_final": 0.22317747683048894,
-      "belief_entropy_mean": 0.5314271536364975,
-      "belief_entropy_reduction": 0.6138764592944175,
-      "efe_recomputation_max_abs_error": 1.6706473326966176e-07,
+      "belief_entropy_final": 0.5665782794039474,
+      "belief_entropy_mean": 0.6120810582897858,
+      "belief_entropy_reduction": 0.27047565672095897,
+      "efe_recomputation_max_abs_error": 1.8220008157765477e-07,
       "checks": {
-        "distinct_actions": false,
-        "max_action_share": false,
+        "distinct_actions": true,
+        "max_action_share": true,
         "preference_gain": true,
         "efe_recomputed": true
       },
-      "thresholds_passed": false,
+      "thresholds_passed": true,
       "gamma": 16.0
     }
   },
   "rankings": {
     "by_preference_gain": [
       {
+        "code": "M38",
+        "value": 1.5152799999999997
+      },
+      {
         "code": "M35",
-        "value": 2.4459
-      },
-      {
-        "code": "M34",
-        "value": 2.0078400000000003
-      },
-      {
-        "code": "M29",
-        "value": 1.8392222222222223
-      },
-      {
-        "code": "M06",
-        "value": 1.79432
-      },
-      {
-        "code": "M05",
-        "value": 1.6388166666666666
-      },
-      {
-        "code": "M02",
-        "value": 1.589285714285714
-      },
-      {
-        "code": "M33",
-        "value": 1.5756299999999999
-      },
-      {
-        "code": "M30",
-        "value": 1.41986
+        "value": 1.4860700000000002
       },
       {
         "code": "M21",
-        "value": 1.3867500000000001
+        "value": 1.3272499999999998
       },
       {
-        "code": "M32",
-        "value": 1.37406
-      },
-      {
-        "code": "M12",
-        "value": 1.3608800000000003
-      },
-      {
-        "code": "M10",
-        "value": 1.3484999999999998
-      },
-      {
-        "code": "M03",
-        "value": 1.31925
-      },
-      {
-        "code": "M25",
-        "value": 1.263066666666667
+        "code": "M29",
+        "value": 1.3267555555555557
       },
       {
         "code": "M24",
-        "value": 1.25625
+        "value": 1.27625
+      },
+      {
+        "code": "M34",
+        "value": 1.2529242857142855
+      },
+      {
+        "code": "M30",
+        "value": 1.25196
       },
       {
         "code": "M26",
-        "value": 1.2213257142857143
-      },
-      {
-        "code": "M42",
-        "value": 1.21536
-      },
-      {
-        "code": "M38",
-        "value": 1.20724
-      },
-      {
-        "code": "M07",
-        "value": 1.1888
-      },
-      {
-        "code": "M11",
-        "value": 1.1630133333333337
-      },
-      {
-        "code": "M36",
-        "value": 1.13047
+        "value": 1.2043142857142857
       },
       {
         "code": "M20",
-        "value": 1.1075
-      },
-      {
-        "code": "M22",
-        "value": 1.0929166666666668
+        "value": 1.19
       },
       {
         "code": "M40",
-        "value": 1.0906933333333335
+        "value": 1.1637066666666667
       },
       {
-        "code": "M45",
-        "value": 1.0897999999999999
+        "code": "M12",
+        "value": 1.11516
       },
       {
-        "code": "M19",
-        "value": 1.0876666666666666
+        "code": "M33",
+        "value": 1.0790400000000002
       },
       {
-        "code": "M01",
-        "value": 1.0766666666666667
+        "code": "M10",
+        "value": 1.05752
       },
       {
-        "code": "M27",
-        "value": 1.068
-      },
-      {
-        "code": "M08",
-        "value": 1.0119766666666665
-      },
-      {
-        "code": "M04",
-        "value": 0.9549000000000003
-      },
-      {
-        "code": "M09",
-        "value": 0.9519666666666666
-      },
-      {
-        "code": "M37",
-        "value": 0.9243999999999999
-      },
-      {
-        "code": "M16",
-        "value": 0.9074333333333333
-      },
-      {
-        "code": "M31",
-        "value": 0.8472
+        "code": "M42",
+        "value": 1.0189171428571426
       },
       {
         "code": "M28",
-        "value": 0.80352
+        "value": 0.9574400000000001
+      },
+      {
+        "code": "M22",
+        "value": 0.9470833333333334
+      },
+      {
+        "code": "M27",
+        "value": 0.9360800000000002
       },
       {
         "code": "M15",
-        "value": 0.7740666666666668
+        "value": 0.8993500000000002
       },
       {
-        "code": "M43",
-        "value": 0.7649333333333335
+        "code": "M09",
+        "value": 0.8943000000000003
       },
       {
-        "code": "M13",
-        "value": 0.7585999999999999
+        "code": "M32",
+        "value": 0.8836200000000001
       },
       {
-        "code": "M23",
-        "value": 0.7511666666666668
+        "code": "M45",
+        "value": 0.8302666666666666
       },
       {
-        "code": "M14",
-        "value": 0.7423333333333334
+        "code": "M06",
+        "value": 0.7977549999999999
       },
       {
-        "code": "M39",
-        "value": 0.7421333333333334
+        "code": "M19",
+        "value": 0.795
       },
       {
-        "code": "M41",
-        "value": 0.7077866666666666
+        "code": "M36",
+        "value": 0.7804666666666665
       },
       {
-        "code": "M46",
-        "value": 0.6317
+        "code": "M37",
+        "value": 0.7797333333333331
       },
       {
         "code": "M17",
-        "value": 0.6259533333333334
+        "value": 0.7666266666666666
+      },
+      {
+        "code": "M16",
+        "value": 0.74675
+      },
+      {
+        "code": "M08",
+        "value": 0.7370833333333333
+      },
+      {
+        "code": "M14",
+        "value": 0.7043199999999998
+      },
+      {
+        "code": "M11",
+        "value": 0.70052
+      },
+      {
+        "code": "M07",
+        "value": 0.690426666666667
+      },
+      {
+        "code": "M05",
+        "value": 0.6538544444444445
+      },
+      {
+        "code": "M23",
+        "value": 0.6499166666666667
+      },
+      {
+        "code": "M31",
+        "value": 0.6006600000000002
+      },
+      {
+        "code": "M39",
+        "value": 0.5938966666666666
+      },
+      {
+        "code": "M03",
+        "value": 0.5671000000000002
+      },
+      {
+        "code": "M41",
+        "value": 0.56002
+      },
+      {
+        "code": "M25",
+        "value": 0.5597066666666665
+      },
+      {
+        "code": "M04",
+        "value": 0.5395628571428571
+      },
+      {
+        "code": "M46",
+        "value": 0.5317000000000001
       },
       {
         "code": "M18",
-        "value": 0.5716866666666668
+        "value": 0.4874333333333334
+      },
+      {
+        "code": "M43",
+        "value": 0.44826666666666676
+      },
+      {
+        "code": "M13",
+        "value": 0.43933333333333335
+      },
+      {
+        "code": "M02",
+        "value": 0.37838000000000016
+      },
+      {
+        "code": "M01",
+        "value": 0.3690250000000001
       },
       {
         "code": "M44",
-        "value": 0.06706666666666661
+        "value": 0.21706666666666657
       }
     ],
     "by_chosen_info_gain": [
       {
-        "code": "M44",
-        "value": 0.3240626673796398
-      },
-      {
         "code": "M15",
-        "value": 0.3125429877371016
-      },
-      {
-        "code": "M33",
-        "value": 0.3006560954379793
-      },
-      {
-        "code": "M39",
-        "value": 0.300162643618649
-      },
-      {
-        "code": "M17",
-        "value": 0.297860121362648
-      },
-      {
-        "code": "M18",
-        "value": 0.28950632834992457
-      },
-      {
-        "code": "M36",
-        "value": 0.2846294832488629
-      },
-      {
-        "code": "M37",
-        "value": 0.2831947545224403
-      },
-      {
-        "code": "M12",
-        "value": 0.27769246248831664
-      },
-      {
-        "code": "M31",
-        "value": 0.27567323893148793
-      },
-      {
-        "code": "M34",
-        "value": 0.26674190380472745
-      },
-      {
-        "code": "M32",
-        "value": 0.26635152129756545
+        "value": 0.48206011798639437
       },
       {
         "code": "M16",
-        "value": 0.2593230114759579
+        "value": 0.411248030336606
       },
       {
-        "code": "M41",
-        "value": 0.2565525837892958
+        "code": "M17",
+        "value": 0.4091244951493958
       },
       {
         "code": "M14",
-        "value": 0.25651870725986003
+        "value": 0.4009234158920287
       },
       {
-        "code": "M35",
-        "value": 0.24928075834882799
-      },
-      {
-        "code": "M38",
-        "value": 0.2468361925919706
-      },
-      {
-        "code": "M10",
-        "value": 0.24182182445835484
-      },
-      {
-        "code": "M11",
-        "value": 0.24065911500017786
-      },
-      {
-        "code": "M07",
-        "value": 0.2316509864186588
-      },
-      {
-        "code": "M42",
-        "value": 0.22953748009873912
+        "code": "M18",
+        "value": 0.3941916222024358
       },
       {
         "code": "M04",
-        "value": 0.22056985742851293
-      },
-      {
-        "code": "M08",
-        "value": 0.21915491044283994
-      },
-      {
-        "code": "M13",
-        "value": 0.21861884639094484
-      },
-      {
-        "code": "M09",
-        "value": 0.2109711106803631
-      },
-      {
-        "code": "M45",
-        "value": 0.20985245370176542
-      },
-      {
-        "code": "M25",
-        "value": 0.2013318535445234
-      },
-      {
-        "code": "M24",
-        "value": 0.19980137798679914
-      },
-      {
-        "code": "M21",
-        "value": 0.191868405459312
-      },
-      {
-        "code": "M40",
-        "value": 0.18631859019036315
-      },
-      {
-        "code": "M20",
-        "value": 0.18379969714666927
-      },
-      {
-        "code": "M03",
-        "value": 0.1806894569868767
-      },
-      {
-        "code": "M46",
-        "value": 0.18033792113389222
-      },
-      {
-        "code": "M19",
-        "value": 0.17632090972103007
-      },
-      {
-        "code": "M02",
-        "value": 0.17450777279244
-      },
-      {
-        "code": "M06",
-        "value": 0.17371028213461853
-      },
-      {
-        "code": "M22",
-        "value": 0.17303999655220423
-      },
-      {
-        "code": "M28",
-        "value": 0.16562473812377732
-      },
-      {
-        "code": "M43",
-        "value": 0.15838124555611818
-      },
-      {
-        "code": "M23",
-        "value": 0.15591843409618625
-      },
-      {
-        "code": "M29",
-        "value": 0.15303317675145361
-      },
-      {
-        "code": "M30",
-        "value": 0.15050889439385537
+        "value": 0.37434846018857637
       },
       {
         "code": "M05",
-        "value": 0.14248228585615566
+        "value": 0.3496471468770648
+      },
+      {
+        "code": "M02",
+        "value": 0.33550130437925574
       },
       {
         "code": "M01",
-        "value": 0.12349283767410314
+        "value": 0.33399957261386143
+      },
+      {
+        "code": "M10",
+        "value": 0.33233412470170404
+      },
+      {
+        "code": "M12",
+        "value": 0.3282092192322961
+      },
+      {
+        "code": "M33",
+        "value": 0.3206919051891657
+      },
+      {
+        "code": "M06",
+        "value": 0.3143718667373771
+      },
+      {
+        "code": "M25",
+        "value": 0.31107454774022025
+      },
+      {
+        "code": "M44",
+        "value": 0.3101852985618089
+      },
+      {
+        "code": "M09",
+        "value": 0.30704016780651955
+      },
+      {
+        "code": "M08",
+        "value": 0.3067515452525717
+      },
+      {
+        "code": "M13",
+        "value": 0.30469292391088293
+      },
+      {
+        "code": "M11",
+        "value": 0.3025739029619747
+      },
+      {
+        "code": "M03",
+        "value": 0.2947398363603613
+      },
+      {
+        "code": "M45",
+        "value": 0.2921635442031499
+      },
+      {
+        "code": "M40",
+        "value": 0.28769451929917966
+      },
+      {
+        "code": "M07",
+        "value": 0.27719693648808963
+      },
+      {
+        "code": "M46",
+        "value": 0.27700987573918473
+      },
+      {
+        "code": "M38",
+        "value": 0.271689851474865
+      },
+      {
+        "code": "M42",
+        "value": 0.26987147052763266
+      },
+      {
+        "code": "M20",
+        "value": 0.269566131912115
+      },
+      {
+        "code": "M41",
+        "value": 0.26756841566031336
+      },
+      {
+        "code": "M43",
+        "value": 0.2669870485773071
+      },
+      {
+        "code": "M36",
+        "value": 0.2638870368362338
+      },
+      {
+        "code": "M19",
+        "value": 0.26348613402080645
+      },
+      {
+        "code": "M39",
+        "value": 0.26217318946510926
+      },
+      {
+        "code": "M32",
+        "value": 0.26169662993084153
+      },
+      {
+        "code": "M31",
+        "value": 0.25715306791763876
       },
       {
         "code": "M27",
-        "value": 0.11868017694813289
+        "value": 0.25611178295626236
+      },
+      {
+        "code": "M34",
+        "value": 0.2560442999383889
+      },
+      {
+        "code": "M35",
+        "value": 0.25554815932740615
+      },
+      {
+        "code": "M22",
+        "value": 0.24864081115537273
+      },
+      {
+        "code": "M28",
+        "value": 0.2361875859318821
+      },
+      {
+        "code": "M37",
+        "value": 0.23154680171386396
+      },
+      {
+        "code": "M30",
+        "value": 0.22601352200623742
+      },
+      {
+        "code": "M23",
+        "value": 0.22574271042317015
+      },
+      {
+        "code": "M21",
+        "value": 0.22239444871169062
+      },
+      {
+        "code": "M29",
+        "value": 0.2207279395346341
+      },
+      {
+        "code": "M24",
+        "value": 0.1999621445710929
       },
       {
         "code": "M26",
-        "value": 0.08187436611963995
+        "value": 0.19438766519605105
       }
     ],
     "by_action_entropy": [
       {
-        "code": "M18",
-        "value": 0.6309297535714574
+        "code": "M45",
+        "value": 0.9999999999999998
       },
       {
-        "code": "M43",
-        "value": 0.6309297535714574
+        "code": "M46",
+        "value": 0.9999999999999998
+      },
+      {
+        "code": "M04",
+        "value": 0.9952325573220987
       },
       {
         "code": "M07",
-        "value": 0.6182283531662821
+        "value": 0.9808340377961401
+      },
+      {
+        "code": "M14",
+        "value": 0.9808340377961401
+      },
+      {
+        "code": "M15",
+        "value": 0.9808340377961401
+      },
+      {
+        "code": "M18",
+        "value": 0.9808340377961401
+      },
+      {
+        "code": "M23",
+        "value": 0.9808340377961401
+      },
+      {
+        "code": "M25",
+        "value": 0.9808340377961401
+      },
+      {
+        "code": "M12",
+        "value": 0.946394630357186
+      },
+      {
+        "code": "M05",
+        "value": 0.9435794406736077
+      },
+      {
+        "code": "M02",
+        "value": 0.9417346261113357
+      },
+      {
+        "code": "M44",
+        "value": 0.9358932809493993
+      },
+      {
+        "code": "M01",
+        "value": 0.920619835714305
+      },
+      {
+        "code": "M19",
+        "value": 0.920619835714305
+      },
+      {
+        "code": "M43",
+        "value": 0.920619835714305
+      },
+      {
+        "code": "M03",
+        "value": 0.8957541375001009
+      },
+      {
+        "code": "M26",
+        "value": 0.8699155297736259
+      },
+      {
+        "code": "M06",
+        "value": 0.8649735207179272
+      },
+      {
+        "code": "M13",
+        "value": 0.8080141510844469
+      },
+      {
+        "code": "M16",
+        "value": 0.6309297535714574
+      },
+      {
+        "code": "M31",
+        "value": 0.6309297535714574
+      },
+      {
+        "code": "M32",
+        "value": 0.6309297535714574
+      },
+      {
+        "code": "M38",
+        "value": 0.6309297535714574
+      },
+      {
+        "code": "M36",
+        "value": 0.6252993742043005
+      },
+      {
+        "code": "M24",
+        "value": 0.6237998740277074
+      },
+      {
+        "code": "M34",
+        "value": 0.6216097450797566
       },
       {
         "code": "M17",
         "value": 0.6182283531662821
       },
       {
-        "code": "M13",
-        "value": 0.5118595071429147
-      },
-      {
-        "code": "M14",
-        "value": 0.5118595071429147
-      },
-      {
-        "code": "M15",
-        "value": 0.5118595071429147
-      },
-      {
-        "code": "M31",
-        "value": 0.41011848630651804
-      },
-      {
-        "code": "M44",
-        "value": 0.41011848630651804
-      },
-      {
-        "code": "M45",
-        "value": 0.41011848630651804
-      },
-      {
-        "code": "M34",
-        "value": 0.37330396038588726
-      },
-      {
-        "code": "M42",
-        "value": 0.37330396038588726
-      },
-      {
-        "code": "M30",
-        "value": 0.34295098019812775
-      },
-      {
-        "code": "M09",
-        "value": 0.2610893633857883
-      },
-      {
-        "code": "M10",
-        "value": 0.2610893633857883
-      },
-      {
-        "code": "M05",
-        "value": 0.19530015947347854
-      },
-      {
-        "code": "M01",
-        "value": 0.0
-      },
-      {
-        "code": "M02",
-        "value": 0.0
-      },
-      {
-        "code": "M03",
-        "value": 0.0
-      },
-      {
-        "code": "M04",
-        "value": 0.0
-      },
-      {
-        "code": "M06",
-        "value": 0.0
-      },
-      {
-        "code": "M08",
-        "value": 0.0
-      },
-      {
-        "code": "M11",
-        "value": 0.0
-      },
-      {
-        "code": "M12",
-        "value": 0.0
-      },
-      {
-        "code": "M16",
-        "value": 0.0
-      },
-      {
-        "code": "M19",
-        "value": 0.0
+        "code": "M22",
+        "value": 0.6182283531662821
       },
       {
         "code": "M20",
-        "value": 0.0
+        "value": 0.6126016192893442
       },
       {
-        "code": "M21",
-        "value": 0.0
-      },
-      {
-        "code": "M22",
-        "value": 0.0
-      },
-      {
-        "code": "M23",
-        "value": 0.0
-      },
-      {
-        "code": "M24",
-        "value": 0.0
-      },
-      {
-        "code": "M25",
-        "value": 0.0
-      },
-      {
-        "code": "M26",
-        "value": 0.0
-      },
-      {
-        "code": "M27",
-        "value": 0.0
-      },
-      {
-        "code": "M28",
-        "value": 0.0
-      },
-      {
-        "code": "M29",
-        "value": 0.0
-      },
-      {
-        "code": "M32",
-        "value": 0.0
-      },
-      {
-        "code": "M33",
-        "value": 0.0
+        "code": "M30",
+        "value": 0.6021808102656678
       },
       {
         "code": "M35",
-        "value": 0.0
+        "value": 0.6021808102656678
       },
       {
-        "code": "M36",
-        "value": 0.0
+        "code": "M08",
+        "value": 0.5793801642856949
       },
       {
-        "code": "M37",
-        "value": 0.0
+        "code": "M09",
+        "value": 0.5793801642856949
       },
       {
-        "code": "M38",
-        "value": 0.0
+        "code": "M10",
+        "value": 0.5793801642856949
+      },
+      {
+        "code": "M11",
+        "value": 0.5793801642856949
+      },
+      {
+        "code": "M29",
+        "value": 0.5793801642856949
       },
       {
         "code": "M39",
-        "value": 0.0
+        "value": 0.5793801642856949
       },
       {
         "code": "M40",
-        "value": 0.0
+        "value": 0.5793801642856949
       },
       {
         "code": "M41",
-        "value": 0.0
+        "value": 0.5793801642856949
       },
       {
-        "code": "M46",
-        "value": 0.0
+        "code": "M21",
+        "value": 0.556032649876389
+      },
+      {
+        "code": "M27",
+        "value": 0.556032649876389
+      },
+      {
+        "code": "M28",
+        "value": 0.556032649876389
+      },
+      {
+        "code": "M42",
+        "value": 0.5445684476282007
+      },
+      {
+        "code": "M33",
+        "value": 0.5118595071429147
+      },
+      {
+        "code": "M37",
+        "value": 0.5118595071429147
       }
     ]
   }

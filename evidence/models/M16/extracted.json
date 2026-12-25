@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.8,
-        0.13,
-        0.04
+        0.85,
+        0.12,
+        0.03
       ],
       [
-        0.15,
-        0.73,
-        0.16
+        0.11,
+        0.78,
+        0.12
       ],
       [
-        0.05,
-        0.14,
-        0.8
+        0.04,
+        0.1,
+        0.85
       ]
     ],
     "B_matrix": [
       [
         [
-          0.86,
-          0.28,
-          0.1
+          0.8,
+          0.35,
+          0.2
         ],
         [
-          0.1,
-          0.62,
-          0.22
+          0.15,
+          0.55,
+          0.5
         ],
         [
-          0.04,
+          0.05,
           0.1,
-          0.68
+          0.3
         ]
       ],
       [
         [
-          0.4,
+          0.3,
           0.08,
           0.03
         ],
         [
-          0.52,
-          0.5,
-          0.12
+          0.62,
+          0.62,
+          0.27
         ],
         [
           0.08,
-          0.42,
-          0.85
+          0.3,
+          0.7
         ]
       ],
       [
         [
-          0.44,
-          0.05,
-          0.02
-        ],
-        [
-          0.44,
-          0.37,
+          0.55,
+          0.1,
           0.08
         ],
         [
-          0.12,
-          0.58,
-          0.9
+          0.35,
+          0.25,
+          0.42
+        ],
+        [
+          0.1,
+          0.65,
+          0.5
         ]
       ]
     ],
@@ -80,14 +80,14 @@
       1.8
     ],
     "D_vector": [
-      0.62,
-      0.26,
-      0.12
+      0.55,
+      0.3,
+      0.15
     ],
     "E_vector": [
-      0.46,
-      0.3,
-      0.24
+      0.42,
+      0.33,
+      0.25
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief: s[0]=siloed, s[1]=signal captured, s[2]=perpetual evidence"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s[0..2]"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=blind handoff, o[1]=real-world signal, o[2]=validated evidence"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index: u[0]=keep siloed, u[1]=mine data, u[2]=build bridge"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy posterior over u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief: s[0]=siloed, s[1]=signal captured, s[2]=perpetual evidence",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=blind handoff, o[1]=real-world signal, o[2]=validated evidence",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index: u[0]=keep siloed, u[1]=mine data, u[2]=build bridge",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy posterior over u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Phase-Infinity Evidence Loop",
-    "model_annotation": "A compact categorical Active Inference model of the science-services convergence in \"Phase ∞: The science + services convergence\". The decision maker is a healthcare product or services company leader deciding whether to stay siloed, mine real-world data, or productize the Phase ∞ bridge between science and services. Hidden state s tracks the state of the evidence loop: siloed handoff (s0), real-world signal captured (s1), or perpetual evidence-generation machine (s2). Observations o are noisy readouts of evidence quality: blind handoff (o0), real-world signal (o1), and validated real-world evidence (o2). Actions u are keep siloed handoff (u0), mine real-world data (u1), and build the Phase ∞ bridge (u2). The preference vector C favors validated real-world evidence with o2 preferred to o1 preferred to o0, and D starts mostly in the siloed-handoff state. The model is an illustrative decision architecture, not an empirical forecast of healthcare market structure.",
+    "model_annotation": "A compact categorical Active Inference model of the science-services convergence in \"Phase ∞: The science + services convergence\". The decision maker is a healthcare product or services company leader choosing how to connect product development to real-world care, and the hidden state s is the state of the evidence loop: s[0] a siloed handoff with no visibility into real-world performance, s[1] real-world signal captured from continuous health data and direct-to-patient channels, and s[2] a perpetual evidence-generation machine with research participation built into everyday care. Observations o are noisy evidence readouts: o[0] a blind handoff, o[1] real-world signal, and o[2] validated real-world evidence. Actions u are u[0] keep the siloed handoff, u[1] mine real-world data, and u[2] build the Phase ∞ bridge. C prefers validated evidence (o[2] > o[1] > o[0]), D starts mostly at the siloed handoff described as today's default, and B is state-contingent: staying siloed erodes visibility, mining real-world data moves s[0] to s[1] and keeps a running loop fed with fresh signal, and building the Phase ∞ bridge moves s[1] strongly to s[2] but yields little validated evidence from a siloed start. Because real-world performance is never directly observed, the leader must infer evidence quality from the stream and change the operating posture as the belief shifts. The intended adaptive policy mines data while siloed, builds the bridge once signal is captured, then keeps mining fresh data to sustain validation, while the siloed handoff remains a dominated status quo. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,71 +294,71 @@
     "matrices": {
       "A": [
         [
-          0.8,
-          0.13,
-          0.04
+          0.85,
+          0.12,
+          0.03
         ],
         [
-          0.15,
-          0.73,
-          0.16
+          0.11,
+          0.78,
+          0.12
         ],
         [
-          0.05,
-          0.14,
-          0.8
+          0.04,
+          0.1,
+          0.85
         ]
       ],
       "B": [
         [
           [
-            0.86,
-            0.28,
-            0.1
+            0.8,
+            0.35,
+            0.2
           ],
           [
-            0.1,
-            0.62,
-            0.22
+            0.15,
+            0.55,
+            0.5
           ],
           [
-            0.04,
+            0.05,
             0.1,
-            0.68
+            0.3
           ]
         ],
         [
           [
-            0.4,
+            0.3,
             0.08,
             0.03
           ],
           [
-            0.52,
-            0.5,
-            0.12
+            0.62,
+            0.62,
+            0.27
           ],
           [
             0.08,
-            0.42,
-            0.85
+            0.3,
+            0.7
           ]
         ],
         [
           [
-            0.44,
-            0.05,
-            0.02
-          ],
-          [
-            0.44,
-            0.37,
+            0.55,
+            0.1,
             0.08
           ],
           [
-            0.12,
-            0.58,
-            0.9
+            0.35,
+            0.25,
+            0.42
+          ],
+          [
+            0.1,
+            0.65,
+            0.5
           ]
         ]
       ],
@@ -368,14 +368,14 @@
         1.8
       ],
       "D": [
-        0.62,
-        0.26,
-        0.12
+        0.55,
+        0.3,
+        0.15
       ],
       "E": [
-        0.46,
-        0.3,
-        0.24
+        0.42,
+        0.33,
+        0.25
       ]
     },
     "matrix_provenance": {
@@ -442,71 +442,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.8,
-          0.13,
-          0.04
+          0.85,
+          0.12,
+          0.03
         ],
         [
-          0.15,
-          0.73,
-          0.16
+          0.11,
+          0.78,
+          0.12
         ],
         [
-          0.05,
-          0.14,
-          0.8
+          0.04,
+          0.1,
+          0.85
         ]
       ],
       "B": [
         [
           [
-            0.86,
-            0.28,
-            0.1
+            0.8,
+            0.35,
+            0.2
           ],
           [
-            0.1,
-            0.62,
-            0.22
+            0.15,
+            0.55,
+            0.5
           ],
           [
-            0.04,
+            0.05,
             0.1,
-            0.68
+            0.3
           ]
         ],
         [
           [
-            0.4,
+            0.3,
             0.08,
             0.03
           ],
           [
-            0.52,
-            0.5,
-            0.12
+            0.62,
+            0.62,
+            0.27
           ],
           [
             0.08,
-            0.42,
-            0.85
+            0.3,
+            0.7
           ]
         ],
         [
           [
-            0.44,
-            0.05,
-            0.02
-          ],
-          [
-            0.44,
-            0.37,
+            0.55,
+            0.1,
             0.08
           ],
           [
-            0.12,
-            0.58,
-            0.9
+            0.35,
+            0.25,
+            0.42
+          ],
+          [
+            0.1,
+            0.65,
+            0.5
           ]
         ]
       ],
@@ -516,14 +516,14 @@
         1.8
       ],
       "D": [
-        0.62,
-        0.26,
-        0.12
+        0.55,
+        0.3,
+        0.15
       ],
       "E": [
-        0.46,
-        0.3,
-        0.24
+        0.42,
+        0.33,
+        0.25
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi).\n# Here B encodes how staying siloed, mining real-world data, or building the Phase infinity\n# bridge moves a company around the science-services evidence loop."
+    "equations": "# Generative model for the Phase ∞ evidence loop:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) maps s[0]=siloed handoff, s[1]=signal captured, s[2]=perpetual evidence to\n# o[0]=blind handoff, o[1]=real-world signal, o[2]=validated real-world evidence.\n# B[u, s', s] = P(s' | s, u) for u[0]=keep siloed, u[1]=mine real-world data, u[2]=build the bridge.\n# Prediction: q(s') = B[u] q(s); predictive observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t: q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})).\n# Pragmatic term (expected utility): EU(u) = sum_o q(o | u) C[o] = sum_o [A B[u] q(s)]_o C[o].\n# Epistemic term (expected state information gain): IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log(A[o,s'] / q(o | u)).\n# One-step negative expected free energy: neg-EFE(u) = EU(u) + IG(u)  (PyMDP 1.0 sign convention).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.\n# Pragmatic work: data mining and bridge-building are preferred when they are likely to produce\n# real-world signal (o[1]) or validated evidence (o[2]) rather than another blind handoff (o[0]).\n# Epistemic work: mining is preferred when its stream most sharply reveals whether the company has\n# signal at all, so costly bridge construction is not attempted on an unvalidated base."
   },
   "error": null,
   "meta": {

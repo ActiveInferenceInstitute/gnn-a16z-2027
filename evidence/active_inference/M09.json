@@ -18,13 +18,13 @@
     "timesteps": 12,
     "actions": [
       1,
+      1,
       2,
       2,
       2,
       2,
-      2,
-      2,
-      2,
+      1,
+      1,
       2,
       2,
       2,
@@ -42,45 +42,45 @@
       2,
       2,
       0,
-      2
+      1
     ],
     "action_counts": [
       0,
-      1,
-      11
+      4,
+      8
     ],
     "observation_counts": [
       5,
-      1,
-      6
+      2,
+      5
     ],
     "distinct_actions": 2,
-    "max_action_share": 0.9166666666666666,
-    "action_entropy_normalized": 0.2610893633857883,
-    "action_switch_rate": 0.09090909090909091,
-    "mean_observed_preference": 0.14166666666666683,
-    "prior_expected_preference": -0.8102999999999998,
-    "preference_gain": 0.9519666666666666,
-    "mean_chosen_expected_utility": 1.1033696037984237,
-    "mean_chosen_info_gain": 0.2109711106803631,
-    "mean_chosen_neg_efe": 1.3143407144787869,
-    "policy_entropy_normalized_mean": 0.6257738167553676,
-    "max_policy_prob_mean": 0.6601071506738663,
-    "belief_entropy_initial": 0.2783534366265961,
-    "belief_entropy_final": 0.25171509002824,
-    "belief_entropy_mean": 0.4878585527943848,
-    "belief_entropy_reduction": 0.026638346598356122,
-    "efe_recomputation_max_abs_error": 1.2994735565374782e-07,
+    "max_action_share": 0.6666666666666666,
+    "action_entropy_normalized": 0.5793801642856949,
+    "action_switch_rate": 0.2727272727272727,
+    "mean_observed_preference": 0.0,
+    "prior_expected_preference": -0.8943000000000003,
+    "preference_gain": 0.8943000000000003,
+    "mean_chosen_expected_utility": 0.5622041221034421,
+    "mean_chosen_info_gain": 0.30704016780651955,
+    "mean_chosen_neg_efe": 0.8692442899099615,
+    "policy_entropy_normalized_mean": 0.07839518909809491,
+    "max_policy_prob_mean": 0.9679851531982422,
+    "belief_entropy_initial": 0.22972773952893416,
+    "belief_entropy_final": 0.818949445861744,
+    "belief_entropy_mean": 0.5318602373692072,
+    "belief_entropy_reduction": -0.5892217063328098,
+    "efe_recomputation_max_abs_error": 1.4315631124972583e-07,
     "gamma": 16.0,
     "checks": {
       "distinct_actions": true,
-      "max_action_share": false,
+      "max_action_share": true,
       "preference_gain": true,
       "efe_recomputed": true
     },
-    "thresholds_passed": false
+    "thresholds_passed": true
   },
-  "thresholds_passed": false,
+  "thresholds_passed": true,
   "source": {
     "extracted": "models/M09/extracted.json",
     "simulation": "models/M09/simulation.json"

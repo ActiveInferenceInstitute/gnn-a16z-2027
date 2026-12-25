@@ -1,7 +1,7 @@
 {
   "code": "M18",
   "model_file": "ideas/M18_brain-breakout-year/model.gnn.md",
-  "model_file_sha256": "dadc2fff627314cd47842946fb07827028d5287af77b4a2002a35d7ed77e24ed",
+  "model_file_sha256": "144317b2e092a9243e464535c0b7fc51722bcabb1a5708c63c15d93abb262663",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Brain-Interface_Translation_Cycle_pymdp.py",
-    "artifact_sha256": "6fee5973982efa369311adfa7bf9f393d89e205888631a9b310473031cf61be7",
+    "artifact_sha256": "e9c06db075a301f9cb16dbf13a3792f873b6e218c3dcb0d1142f33887f0641dd",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.1694,
-    "artifact_sha256": "6fee5973982efa369311adfa7bf9f393d89e205888631a9b310473031cf61be7",
+    "runtime_seconds": 3.7124,
+    "artifact_sha256": "e9c06db075a301f9cb16dbf13a3792f873b6e218c3dcb0d1142f33887f0641dd",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

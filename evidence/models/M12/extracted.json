@@ -6,87 +6,87 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.78,
-        0.16,
-        0.03
+        0.82,
+        0.14,
+        0.04
       ],
       [
-        0.16,
-        0.68,
-        0.11
+        0.13,
+        0.7,
+        0.13
       ],
       [
-        0.06,
+        0.05,
         0.16,
-        0.86
+        0.83
       ]
     ],
     "B_matrix": [
       [
         [
-          0.52,
-          0.16,
-          0.14
-        ],
-        [
-          0.4,
-          0.7,
-          0.24
-        ],
-        [
-          0.08,
-          0.14,
-          0.62
-        ]
-      ],
-      [
-        [
-          0.24,
-          0.07,
-          0.03
-        ],
-        [
-          0.58,
-          0.33,
-          0.12
-        ],
-        [
-          0.18,
-          0.6,
-          0.85
-        ]
-      ],
-      [
-        [
-          0.62,
-          0.3,
-          0.02
-        ],
-        [
-          0.26,
-          0.42,
+          0.36,
+          0.15,
           0.1
         ],
         [
-          0.12,
+          0.58,
+          0.6,
+          0.45
+        ],
+        [
+          0.06,
+          0.25,
+          0.45
+        ]
+      ],
+      [
+        [
+          0.55,
+          0.06,
+          0.15
+        ],
+        [
+          0.4,
+          0.32,
+          0.5
+        ],
+        [
+          0.05,
+          0.62,
+          0.35
+        ]
+      ],
+      [
+        [
+          0.65,
+          0.4,
+          0.03
+        ],
+        [
           0.28,
-          0.88
+          0.52,
+          0.1
+        ],
+        [
+          0.07,
+          0.08,
+          0.87
         ]
       ]
     ],
     "C_vector": [
-      -2.4,
-      0.2,
-      2.2
+      -2.3,
+      0.1,
+      2.3
     ],
     "D_vector": [
-      0.62,
-      0.26,
+      0.66,
+      0.22,
       0.12
     ],
     "E_vector": [
-      0.42,
-      0.36,
+      0.44,
+      0.34,
       0.22
     ],
     "state_variables": [
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief over s[0]=overlap unsurfaced, s[1]=overlap identified/consent unconfirmed, s[2]=mutual consent confirmed"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s'[0]=overlap unsurfaced, s'[1]=overlap identified/consent unconfirmed, s'[2]=mutual consent confirmed"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=no overlap or decline, o[1]=one-sided or uncertain signal, o[2]=mutual yes"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index: u[0]=scan for overlaps, u[1]=compare privately agent-to-agent, u[2]=make the introduction"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over the three actions u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief over s[0]=overlap unsurfaced, s[1]=overlap identified/consent unconfirmed, s[2]=mutual consent confirmed",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s'[0]=overlap unsurfaced, s'[1]=overlap identified/consent unconfirmed, s'[2]=mutual consent confirmed",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=no overlap or decline, o[1]=one-sided or uncertain signal, o[2]=mutual yes",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index: u[0]=scan for overlaps, u[1]=compare privately agent-to-agent, u[2]=make the introduction",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over the three actions u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Mutual-Consent Introduction Agent",
-    "model_annotation": "A compact categorical Active Inference model of the mutual-consent introduction thesis in \"Agents close the gap between people who should know each other\", in which the decision maker is a personal introduction agent, for one side of a potential match or the brokering layer coordinating both, deciding how to advance a potential introduction. Hidden state s tracks progress toward a warm introduction: overlap unsurfaced (s0), overlap identified with consent unconfirmed (s1), or mutual consent confirmed (s2). Observations o are noisy readouts of the agent-to-agent comparison—no overlap or a decline (o0), a one-sided or uncertain signal (o1), and a mutual yes (o2)—and actions u are scan for overlaps as a standing background job (u0), compare privately agent-to-agent (u1), and make the introduction (u2). The preference vector C favors mutual consent (o2 > o1 > o0), and D starts most mass on the unsurfaced-overlap state. This is a coarse illustrative decision architecture, not an empirical forecast of introduction or consent rates.",
+    "model_annotation": "A compact categorical Active Inference model of the mutual-consent introduction thesis in \"Agents close the gap between people who should know each other\", in which the decision maker is a personal introduction agent, for one side of a potential match or the brokering layer coordinating both, deciding how to advance a potential introduction. Hidden state s[0] is overlap unsurfaced, s[1] is overlap identified with consent unconfirmed, and s[2] is mutual consent confirmed; observations o[0] are no overlap or a decline, o[1] are a one-sided or uncertain signal, and o[2] are a mutual yes; actions u[0] scan for overlaps as a standing background job, u[1] compare privately agent-to-agent, and u[2] make the introduction. The preference vector C favors mutual consent o[2] > o[1] > o[0], and the prior D starts mostly in the unsurfaced-overlap state reflecting how most useful connections are left to luck. Because the agent cannot directly observe whether the other person would say yes—only noisy comparison and consent signals arrive—it must infer whether an overlap exists, whether consent is one-sided, or whether both sides agree. The redesigned transitions make action suitability belief-contingent: scanning is favored while overlap is unsurfaced, private agent-to-agent comparison is strongly favored once overlap is identified, and making the introduction is favored only once mutual consent is confirmed while premature introductions regress toward decline. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,92 +289,93 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 12
+      "num_timesteps": 12,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.78,
-          0.16,
-          0.03
+          0.82,
+          0.14,
+          0.04
         ],
         [
-          0.16,
-          0.68,
-          0.11
+          0.13,
+          0.7,
+          0.13
         ],
         [
-          0.06,
+          0.05,
           0.16,
-          0.86
+          0.83
         ]
       ],
       "B": [
         [
           [
-            0.52,
-            0.16,
-            0.14
-          ],
-          [
-            0.4,
-            0.7,
-            0.24
-          ],
-          [
-            0.08,
-            0.14,
-            0.62
-          ]
-        ],
-        [
-          [
-            0.24,
-            0.07,
-            0.03
-          ],
-          [
-            0.58,
-            0.33,
-            0.12
-          ],
-          [
-            0.18,
-            0.6,
-            0.85
-          ]
-        ],
-        [
-          [
-            0.62,
-            0.3,
-            0.02
-          ],
-          [
-            0.26,
-            0.42,
+            0.36,
+            0.15,
             0.1
           ],
           [
-            0.12,
+            0.58,
+            0.6,
+            0.45
+          ],
+          [
+            0.06,
+            0.25,
+            0.45
+          ]
+        ],
+        [
+          [
+            0.55,
+            0.06,
+            0.15
+          ],
+          [
+            0.4,
+            0.32,
+            0.5
+          ],
+          [
+            0.05,
+            0.62,
+            0.35
+          ]
+        ],
+        [
+          [
+            0.65,
+            0.4,
+            0.03
+          ],
+          [
             0.28,
-            0.88
+            0.52,
+            0.1
+          ],
+          [
+            0.07,
+            0.08,
+            0.87
           ]
         ]
       ],
       "C": [
-        -2.4,
-        0.2,
-        2.2
+        -2.3,
+        0.1,
+        2.3
       ],
       "D": [
-        0.62,
-        0.26,
+        0.66,
+        0.22,
         0.12
       ],
       "E": [
-        0.42,
-        0.36,
+        0.44,
+        0.34,
         0.22
       ]
     },
@@ -442,87 +443,87 @@
     "initial_parameterization": {
       "A": [
         [
-          0.78,
-          0.16,
-          0.03
+          0.82,
+          0.14,
+          0.04
         ],
         [
-          0.16,
-          0.68,
-          0.11
+          0.13,
+          0.7,
+          0.13
         ],
         [
-          0.06,
+          0.05,
           0.16,
-          0.86
+          0.83
         ]
       ],
       "B": [
         [
           [
-            0.52,
-            0.16,
-            0.14
-          ],
-          [
-            0.4,
-            0.7,
-            0.24
-          ],
-          [
-            0.08,
-            0.14,
-            0.62
-          ]
-        ],
-        [
-          [
-            0.24,
-            0.07,
-            0.03
-          ],
-          [
-            0.58,
-            0.33,
-            0.12
-          ],
-          [
-            0.18,
-            0.6,
-            0.85
-          ]
-        ],
-        [
-          [
-            0.62,
-            0.3,
-            0.02
-          ],
-          [
-            0.26,
-            0.42,
+            0.36,
+            0.15,
             0.1
           ],
           [
-            0.12,
+            0.58,
+            0.6,
+            0.45
+          ],
+          [
+            0.06,
+            0.25,
+            0.45
+          ]
+        ],
+        [
+          [
+            0.55,
+            0.06,
+            0.15
+          ],
+          [
+            0.4,
+            0.32,
+            0.5
+          ],
+          [
+            0.05,
+            0.62,
+            0.35
+          ]
+        ],
+        [
+          [
+            0.65,
+            0.4,
+            0.03
+          ],
+          [
             0.28,
-            0.88
+            0.52,
+            0.1
+          ],
+          [
+            0.07,
+            0.08,
+            0.87
           ]
         ]
       ],
       "C": [
-        -2.4,
-        0.2,
-        2.2
+        -2.3,
+        0.1,
+        2.3
       ],
       "D": [
-        0.62,
-        0.26,
+        0.66,
+        0.22,
         0.12
       ],
       "E": [
-        0.42,
-        0.36,
+        0.44,
+        0.34,
         0.22
       ]
     },
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t)\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi).\n# Here B makes scanning the main route to identify overlap, private agent-to-agent comparison the strongest route to confirmed mutual consent, and premature introductions likely to be declined and regress."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=no overlap or decline, o[1]=one-sided or uncertain signal,\n# o[2]=mutual yes, and s[0]=overlap unsurfaced, s[1]=overlap identified with consent unconfirmed,\n# s[2]=mutual consent confirmed; B[u, s_next, s_prev] = P(s_next | s_prev, u) for\n# u[0]=scan for overlaps, u[1]=compare privately agent-to-agent, u[2]=make the introduction.\n# Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s').\n# Bayesian belief update after observation o_t:\n#   q(s_t) = sigma( log A[:, o_t] + log E_{q(s_{t-1})}[ B[u_{t-1}, :, s_{t-1}] ] ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o],\n#   which rewards moves whose predicted observations approach o[2]=mutual yes.\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ),\n#   which rewards scanning and private comparison that distinguish real overlap from a one-sided signal.\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u),\n#   where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)), with gamma = 16.\n# Model-specific reading: while belief favors s[0], scanning u[0] beats early comparison u[1] and\n# premature introduction u[2]; once s[1] is credible, private comparison u[1] is strongly preferred;\n# once s[2] is credible, making the introduction u[2] maintains mutual consent."
   },
   "error": null,
   "meta": {

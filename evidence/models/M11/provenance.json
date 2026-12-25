@@ -1,7 +1,7 @@
 {
   "code": "M11",
   "model_file": "ideas/M11_agentic-watercooler/model.gnn.md",
-  "model_file_sha256": "635eae42b3b7961180e6915de3e42ba241245099fdb0123c1209dace2e592ff6",
+  "model_file_sha256": "5611636d200010279db4373b42baae490d2b6d3c510e00ce463422f3dad3e0e6",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Engineered_Serendipity_Broker_pymdp.py",
-    "artifact_sha256": "5e0e8803e85e8c52c3025a422bf6de370bef0ab9dcbf9144ccceb03967714459",
+    "artifact_sha256": "5cda129c1033998056b66b2116f4540611b65eb506b2b87db00fd2e587e0c340",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.3407,
-    "artifact_sha256": "5e0e8803e85e8c52c3025a422bf6de370bef0ab9dcbf9144ccceb03967714459",
+    "runtime_seconds": 3.8358,
+    "artifact_sha256": "5cda129c1033998056b66b2116f4540611b65eb506b2b87db00fd2e587e0c340",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

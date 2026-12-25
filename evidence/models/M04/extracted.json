@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.78,
-        0.12,
-        0.04
+        0.8,
+        0.1,
+        0.1
       ],
       [
-        0.17,
-        0.7,
-        0.21
+        0.1,
+        0.8,
+        0.1
       ],
       [
-        0.05,
-        0.18,
-        0.75
+        0.1,
+        0.1,
+        0.8
       ]
     ],
     "B_matrix": [
       [
         [
-          0.4,
-          0.15,
-          0.03
-        ],
-        [
-          0.52,
-          0.75,
-          0.12
-        ],
-        [
-          0.08,
-          0.1,
-          0.85
-        ]
-      ],
-      [
-        [
-          0.35,
-          0.12,
-          0.03
-        ],
-        [
-          0.5,
-          0.63,
-          0.17
-        ],
-        [
-          0.15,
+          0.31,
           0.25,
-          0.8
+          0.18
+        ],
+        [
+          0.66,
+          0.21,
+          0.44
+        ],
+        [
+          0.03,
+          0.54,
+          0.38
         ]
       ],
       [
         [
-          0.35,
-          0.08,
-          0.02
+          0.89,
+          0.16,
+          0.05
         ],
         [
-          0.45,
-          0.42,
+          0.09,
+          0.47,
+          0.26
+        ],
+        [
+          0.02,
+          0.37,
+          0.69
+        ]
+      ],
+      [
+        [
+          0.86,
+          0.05,
           0.08
         ],
         [
-          0.2,
-          0.5,
-          0.9
+          0.12,
+          0.42,
+          0.32
+        ],
+        [
+          0.02,
+          0.53,
+          0.6
         ]
       ]
     ],
     "C_vector": [
-      -2.2,
-      0.7,
-      2.2
+      -1.15,
+      0.14,
+      1.15
     ],
     "D_vector": [
-      0.55,
-      0.3,
-      0.15
+      0.66,
+      0.26,
+      0.08
     ],
     "E_vector": [
-      0.35,
-      0.35,
-      0.3
+      0.36,
+      0.33,
+      0.31
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Belief over s[0]=unverified, s[1]=digitally verified, s[2]=physically validated"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Predicted next-state belief over the same three verification stages"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=verification failures, o[1]=digital checks pass, o[2]=physical test confirms"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Action: u[0]=AI edit-and-check CAD loop, u[1]=simulation and world models, u[2]=build/measure/test"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Belief over s[0]=unverified, s[1]=digitally verified, s[2]=physically validated",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Predicted next-state belief over the same three verification stages",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=verification failures, o[1]=digital checks pass, o[2]=physical test confirms",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Action: u[0]=AI edit-and-check CAD loop, u[1]=simulation and world models, u[2]=build/measure/test",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Physical Design Verification Loop",
-    "model_annotation": "A compact categorical Active Inference model of Shangda Xu's \"The next killer model use case is physical design\", in which electrical and mechanical engineering gets the fast edit-check-retry loop that LLMs first brought to coding, tempered by a slower and less deterministic physical world. The decision maker is a physical-design engineer or AI design agent choosing the next verification step. Hidden state s tracks design verification: an unverified design (s0), a digitally verified design (s1), or a physically validated prototype (s2). Observations o are noisy readouts of verification: verification failures (o0), digital checks pass (o1), and physical test confirms (o2). Actions u are running the AI edit-and-check CAD loop (u0), running simulation and world models (u1), and building, measuring, and testing physically (u2). The preference vector C favors a confirmed working design (o2 over o1 over o0), and D starts the design mostly unverified. The model is an illustrative decision architecture, not an empirical forecast.",
+    "model_annotation": "A physical-design engineer or AI design agent chooses the next verification step for a hardware design: run the AI edit-and-check CAD loop (u0), run simulation and world models (u1), or build, measure, and test a prototype (u2). The hidden state s is the design's verification stage: s0 unverified, s1 digitally verified, s2 physically validated at the frontier. Observations o are noisy readouts of verification - o0 verification failures, o1 digital checks pass, o2 physical test confirms - and the stage is never observed directly, because a design can pass every digital check and still fail in the physical world. C prefers o2 to o1 to o0, so pragmatic value rewards a design that survives physical test, while expected information gain rewards the cheap CAD loop while failure modes are still unclear. B encodes the essay's loop: the CAD edit-check cycle is what resolves rule-level failures and carries an unverified design into digital verification; simulation and world models become the fast iteration lever once the design has a physically validated baseline to calibrate against, but simulating before the rules are right validates the wrong design; and build-measure-test is what converts digital verification into physical validation, adding little once the prototype is already validated. At the validated frontier the policy stays soft, because simulation, re-verification builds, and the CAD loop remain within a small expected-free-energy margin. This is an illustrative 3x3x3 categorical POMDP formalizing the verification-loop decision structure of the essay, not an empirical model of engineering cycle time.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -283,99 +283,99 @@
       "u": "Action",
       "t": "Time"
     },
-    "num_timesteps": 10,
+    "num_timesteps": 14,
     "model_parameters": {
       "b_tensor_order": "action_next_state_previous_state",
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 10
+      "num_timesteps": 14
     },
     "matrices": {
       "A": [
         [
-          0.78,
-          0.12,
-          0.04
+          0.8,
+          0.1,
+          0.1
         ],
         [
-          0.17,
-          0.7,
-          0.21
+          0.1,
+          0.8,
+          0.1
         ],
         [
-          0.05,
-          0.18,
-          0.75
+          0.1,
+          0.1,
+          0.8
         ]
       ],
       "B": [
         [
           [
-            0.4,
-            0.15,
-            0.03
-          ],
-          [
-            0.52,
-            0.75,
-            0.12
-          ],
-          [
-            0.08,
-            0.1,
-            0.85
-          ]
-        ],
-        [
-          [
-            0.35,
-            0.12,
-            0.03
-          ],
-          [
-            0.5,
-            0.63,
-            0.17
-          ],
-          [
-            0.15,
+            0.31,
             0.25,
-            0.8
+            0.18
+          ],
+          [
+            0.66,
+            0.21,
+            0.44
+          ],
+          [
+            0.03,
+            0.54,
+            0.38
           ]
         ],
         [
           [
-            0.35,
-            0.08,
-            0.02
+            0.89,
+            0.16,
+            0.05
           ],
           [
-            0.45,
-            0.42,
+            0.09,
+            0.47,
+            0.26
+          ],
+          [
+            0.02,
+            0.37,
+            0.69
+          ]
+        ],
+        [
+          [
+            0.86,
+            0.05,
             0.08
           ],
           [
-            0.2,
-            0.5,
-            0.9
+            0.12,
+            0.42,
+            0.32
+          ],
+          [
+            0.02,
+            0.53,
+            0.6
           ]
         ]
       ],
       "C": [
-        -2.2,
-        0.7,
-        2.2
+        -1.15,
+        0.14,
+        1.15
       ],
       "D": [
-        0.55,
-        0.3,
-        0.15
+        0.66,
+        0.26,
+        0.08
       ],
       "E": [
-        0.35,
-        0.35,
-        0.3
+        0.36,
+        0.33,
+        0.31
       ]
     },
     "matrix_provenance": {
@@ -442,88 +442,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.78,
-          0.12,
-          0.04
+          0.8,
+          0.1,
+          0.1
         ],
         [
-          0.17,
-          0.7,
-          0.21
+          0.1,
+          0.8,
+          0.1
         ],
         [
-          0.05,
-          0.18,
-          0.75
+          0.1,
+          0.1,
+          0.8
         ]
       ],
       "B": [
         [
           [
-            0.4,
-            0.15,
-            0.03
-          ],
-          [
-            0.52,
-            0.75,
-            0.12
-          ],
-          [
-            0.08,
-            0.1,
-            0.85
-          ]
-        ],
-        [
-          [
-            0.35,
-            0.12,
-            0.03
-          ],
-          [
-            0.5,
-            0.63,
-            0.17
-          ],
-          [
-            0.15,
+            0.31,
             0.25,
-            0.8
+            0.18
+          ],
+          [
+            0.66,
+            0.21,
+            0.44
+          ],
+          [
+            0.03,
+            0.54,
+            0.38
           ]
         ],
         [
           [
-            0.35,
-            0.08,
-            0.02
+            0.89,
+            0.16,
+            0.05
           ],
           [
-            0.45,
-            0.42,
+            0.09,
+            0.47,
+            0.26
+          ],
+          [
+            0.02,
+            0.37,
+            0.69
+          ]
+        ],
+        [
+          [
+            0.86,
+            0.05,
             0.08
           ],
           [
-            0.2,
-            0.5,
-            0.9
+            0.12,
+            0.42,
+            0.32
+          ],
+          [
+            0.02,
+            0.53,
+            0.6
           ]
         ]
       ],
       "C": [
-        -2.2,
-        0.7,
-        2.2
+        -1.15,
+        0.14,
+        1.15
       ],
       "D": [
-        0.55,
-        0.3,
-        0.15
+        0.66,
+        0.26,
+        0.08
       ],
       "E": [
-        0.35,
-        0.35,
-        0.3
+        0.36,
+        0.33,
+        0.31
       ]
     },
     "model_kind": "discrete",
@@ -547,12 +547,12 @@
         "source": "ModelParameters"
       },
       "num_timesteps": {
-        "value": 10,
+        "value": 14,
         "source": "ModelParameters"
       }
     },
-    "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=10",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t)\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi).\n# Here B encodes that AI edit-and-check iterations quickly verify digital rules, simulation\n# adds robustness before fabrication, and physical build-measure-test confirms a prototype\n# slowly and less deterministically."
+    "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=14",
+    "equations": "# Generative model over the physical-design verification loop:\n#   s_t in {s0 unverified, s1 digitally verified, s2 physically validated}\n#   o_t in {o0 verification failures, o1 digital checks pass, o2 physical test confirms}\n#   u_t in {u0 AI CAD loop, u1 simulation/world models, u2 build, measure, test}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) and B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s').\n#\n# 2. Bayesian belief update after observing o_t, having taken u_{t-1}:\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).\n#    A physical test that fails after digital checks pass moves belief back to s1 and\n#    re-opens the CAD and simulation phases instead of repeating expensive builds.\n#\n# 3. Pragmatic term, expected utility of a confirmed design:\n#    EU(u) = sum_o q(o | u) C[o] = -1.15 q(o0|u) + 0.14 q(o1|u) + 1.15 q(o2|u).\n#\n# 4. Epistemic term, expected state information gain about verification stage:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).\n#    The CAD loop is informative while failure modes are unknown because its outcome\n#    distinguishes a design with rule-level errors from one that only lacks physics.\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), and with gamma = 16\n#    q(pi = u) ∝ E[u] exp( gamma * neg-EFE(u) ),  u_t ~ q(pi).\n#\n# Reading: run the CAD loop while s0 is believed, build and measure once the design is\n# digitally verified, and simulate at the physically validated frontier where the world\n# model is calibrated; at s2 the policy is deliberately soft because re-verification\n# builds and CAD checks stay within a small margin of simulation."
   },
   "error": null,
   "meta": {

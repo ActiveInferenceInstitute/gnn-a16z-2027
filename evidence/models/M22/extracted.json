@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.72,
-        0.13,
+        0.74,
+        0.15,
         0.04
       ],
       [
-        0.23,
+        0.21,
         0.67,
-        0.16
+        0.18
       ],
       [
         0.05,
-        0.2,
-        0.8
+        0.18,
+        0.78
       ]
     ],
     "B_matrix": [
       [
         [
-          0.7,
+          0.75,
           0.35,
-          0.25
+          0.55
         ],
         [
-          0.2,
-          0.45,
-          0.35
+          0.18,
+          0.5,
+          0.3
         ],
         [
-          0.1,
-          0.2,
-          0.4
+          0.07,
+          0.15,
+          0.15
         ]
       ],
       [
         [
-          0.15,
+          0.12,
+          0.08,
+          0.05
+        ],
+        [
+          0.68,
+          0.52,
+          0.17
+        ],
+        [
+          0.2,
+          0.4,
+          0.78
+        ]
+      ],
+      [
+        [
+          0.3,
           0.05,
           0.05
         ],
         [
-          0.65,
-          0.45,
-          0.2
+          0.55,
+          0.15,
+          0.25
         ],
         [
-          0.2,
-          0.5,
-          0.75
-        ]
-      ],
-      [
-        [
-          0.2,
-          0.05,
-          0.02
-        ],
-        [
-          0.35,
-          0.2,
-          0.08
-        ],
-        [
-          0.45,
-          0.75,
-          0.9
+          0.15,
+          0.8,
+          0.7
         ]
       ]
     ],
@@ -85,9 +85,9 @@
       0.15
     ],
     "E_vector": [
-      0.45,
-      0.3,
-      0.25
+      0.42,
+      0.32,
+      0.26
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief: s[0]=bloated unproven stack, s[1]=continuously tested stack, s[2]=lean efficacy-proven stack"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief: s'[0]=bloated unproven, s'[1]=continuously tested, s'[2]=lean efficacy-proven"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=unproven coverage or expanding exposure, o[1]=gaps exposed by testing, o[2]=efficacy demonstrated and exposure contained"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index: u[0]=buy another tool, u[1]=deploy defensive swarm to test, u[2]=subtract and narrow"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over the three actions (u0, u1, u2)"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief: s[0]=bloated unproven stack, s[1]=continuously tested stack, s[2]=lean efficacy-proven stack",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief: s'[0]=bloated unproven, s'[1]=continuously tested, s'[2]=lean efficacy-proven",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=unproven coverage or expanding exposure, o[1]=gaps exposed by testing, o[2]=efficacy demonstrated and exposure contained",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index: u[0]=buy another tool, u[1]=deploy defensive swarm to test, u[2]=subtract and narrow",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over the three actions (u0, u1, u2)",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Continuous-Efficacy Defense Stack",
-    "model_annotation": "A compact categorical Active Inference model of the cyber-stack rebuild thesis in \"The cyber stack (finally) gets rebuilt for efficacy\". The decision maker is a CISO or security engineering lead who can buy another tool (u0), deploy a defensive swarm to test the stack continuously (u1), or subtract and narrow by retiring products and connections (u2). Hidden state s tracks the stack's posture: bloated and unproven (s0), continuously tested (s1), or lean and efficacy-proven (s2). Observations o are noisy readouts of efficacy and exposure: unproven coverage or expanding exposure (o0), gaps exposed by testing (o1), and efficacy demonstrated with exposure contained (o2). The preference vector C favors demonstrated efficacy with contained exposure over exposed gaps over unproven coverage, and D starts mostly on the bloated unproven stack described in the essay. The model is an illustrative decision architecture, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the cyber-stack rebuild thesis in \"The cyber stack (finally) gets rebuilt for efficacy\". The decision maker is a CISO or security engineering lead choosing among buying another tool (u0), deploying a defensive swarm to test the stack continuously (u1), or subtracting and narrowing by retiring products and connections (u2). Hidden state s[0..2] tracks the stack's posture: bloated and unproven (s0), continuously tested (s1), or lean and efficacy-proven (s2), while noisy observations o[0..2] read out unproven coverage or expanding exposure (o0), gaps exposed by testing (o1), or efficacy demonstrated with exposure contained (o2). The log-preference vector C ranks demonstrated efficacy with contained exposure above exposed gaps above unproven coverage, and the prior D starts mostly on the bloated unproven stack left by legacy procurement. Because whether products actually stop attacks is not directly observed until agents probe the stack, the agent must infer posture from continuous efficacy telemetry and decide when to test and when to subtract. The intended adaptive policy deploys defensive swarms when the stack looks bloated or unproven, subtracts and narrows once testing has exposed what fails or over-exposes the enterprise, and returns to continuous testing to keep a lean proven stack validated against agentic offense. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of the cyber stack in 2027.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,76 +289,77 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 12
+      "num_timesteps": 12,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.72,
-          0.13,
+          0.74,
+          0.15,
           0.04
         ],
         [
-          0.23,
+          0.21,
           0.67,
-          0.16
+          0.18
         ],
         [
           0.05,
-          0.2,
-          0.8
+          0.18,
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.7,
+            0.75,
             0.35,
-            0.25
+            0.55
           ],
           [
-            0.2,
-            0.45,
-            0.35
+            0.18,
+            0.5,
+            0.3
           ],
           [
-            0.1,
-            0.2,
-            0.4
+            0.07,
+            0.15,
+            0.15
           ]
         ],
         [
           [
-            0.15,
+            0.12,
+            0.08,
+            0.05
+          ],
+          [
+            0.68,
+            0.52,
+            0.17
+          ],
+          [
+            0.2,
+            0.4,
+            0.78
+          ]
+        ],
+        [
+          [
+            0.3,
             0.05,
             0.05
           ],
           [
-            0.65,
-            0.45,
-            0.2
+            0.55,
+            0.15,
+            0.25
           ],
           [
-            0.2,
-            0.5,
-            0.75
-          ]
-        ],
-        [
-          [
-            0.2,
-            0.05,
-            0.02
-          ],
-          [
-            0.35,
-            0.2,
-            0.08
-          ],
-          [
-            0.45,
-            0.75,
-            0.9
+            0.15,
+            0.8,
+            0.7
           ]
         ]
       ],
@@ -373,9 +374,9 @@
         0.15
       ],
       "E": [
-        0.45,
-        0.3,
-        0.25
+        0.42,
+        0.32,
+        0.26
       ]
     },
     "matrix_provenance": {
@@ -442,71 +443,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.72,
-          0.13,
+          0.74,
+          0.15,
           0.04
         ],
         [
-          0.23,
+          0.21,
           0.67,
-          0.16
+          0.18
         ],
         [
           0.05,
-          0.2,
-          0.8
+          0.18,
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.7,
+            0.75,
             0.35,
-            0.25
+            0.55
           ],
           [
-            0.2,
-            0.45,
-            0.35
+            0.18,
+            0.5,
+            0.3
           ],
           [
-            0.1,
-            0.2,
-            0.4
+            0.07,
+            0.15,
+            0.15
           ]
         ],
         [
           [
-            0.15,
+            0.12,
+            0.08,
+            0.05
+          ],
+          [
+            0.68,
+            0.52,
+            0.17
+          ],
+          [
+            0.2,
+            0.4,
+            0.78
+          ]
+        ],
+        [
+          [
+            0.3,
             0.05,
             0.05
           ],
           [
-            0.65,
-            0.45,
-            0.2
+            0.55,
+            0.15,
+            0.25
           ],
           [
-            0.2,
-            0.5,
-            0.75
-          ]
-        ],
-        [
-          [
-            0.2,
-            0.05,
-            0.02
-          ],
-          [
-            0.35,
-            0.2,
-            0.08
-          ],
-          [
-            0.45,
-            0.75,
-            0.9
+            0.15,
+            0.8,
+            0.7
           ]
         ]
       ],
@@ -521,9 +522,9 @@
         0.15
       ],
       "E": [
-        0.45,
-        0.3,
-        0.25
+        0.42,
+        0.32,
+        0.26
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi).\n# In this idea, B encodes that buying another tool bloats the stack, defensive swarms move it into continuous testing, and subtraction moves a tested stack toward lean proven efficacy."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) ∝ exp( log A[o_t, s_t] + log sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}) ),\n#   with q(s_0) initialized from D.\n# Pragmatic value (expected utility): EU(u) = sum_o q(o | u) C[o].\n# Epistemic value (expected state information gain): IG(u) = I(S'; O)\n#   = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0; action u_t ~ q(pi).\n# The pragmatic term rewards demonstrated efficacy with contained exposure (o2); the epistemic\n# term rewards probing actions that make stack efficacy measurable and resolve exposure uncertainty."
   },
   "error": null,
   "meta": {

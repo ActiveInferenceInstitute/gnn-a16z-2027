@@ -6,87 +6,87 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.81,
+        0.73,
         0.15,
-        0.05
+        0.04
       ],
       [
-        0.15,
-        0.69,
-        0.17
+        0.22,
+        0.67,
+        0.16
       ],
       [
-        0.04,
-        0.16,
-        0.78
+        0.05,
+        0.18,
+        0.8
       ]
     ],
     "B_matrix": [
       [
         [
           0.78,
-          0.38,
-          0.25
+          0.55,
+          0.45
         ],
         [
-          0.15,
-          0.45,
+          0.17,
+          0.35,
           0.35
         ],
         [
-          0.07,
-          0.17,
-          0.4
+          0.05,
+          0.1,
+          0.2
         ]
       ],
       [
         [
-          0.18,
-          0.06,
+          0.3,
+          0.08,
           0.04
         ],
         [
-          0.64,
           0.58,
-          0.26
+          0.6,
+          0.3
         ],
         [
-          0.18,
-          0.36,
-          0.7
+          0.12,
+          0.32,
+          0.66
         ]
       ],
       [
         [
-          0.36,
-          0.06,
+          0.55,
+          0.32,
           0.03
         ],
         [
-          0.42,
-          0.28,
-          0.12
+          0.32,
+          0.48,
+          0.1
         ],
         [
-          0.22,
-          0.66,
-          0.85
+          0.13,
+          0.2,
+          0.87
         ]
       ]
     ],
     "C_vector": [
-      -2.1,
-      0.7,
-      2.1
+      -2.2,
+      0.5,
+      2.2
     ],
     "D_vector": [
-      0.7,
-      0.22,
-      0.08
+      0.76,
+      0.18,
+      0.06
     ],
     "E_vector": [
-      0.46,
-      0.34,
+      0.48,
+      0.32,
       0.2
     ],
     "state_variables": [
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current belief q(s); s[0]=unlisted, s[1]=quote in progress, s[2]=coordinated purchase"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Predicted next-state belief q(s')"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation o[0]=unlisted/stalled, o[1]=quote gathered, o[2]=purchase completed"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action u[0]=require onboarding, u[1]=contact, u[2]=coordinate"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy posterior over u[0], u[1], u[2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current belief q(s); s[0]=unlisted, s[1]=quote in progress, s[2]=coordinated purchase",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Predicted next-state belief q(s')",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation o[0]=unlisted/stalled, o[1]=quote gathered, o[2]=purchase completed",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action u[0]=require onboarding, u[1]=contact, u[2]=coordinate",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy posterior over u[0], u[1], u[2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Conversational Offline Marketplace",
-    "model_annotation": "A compact categorical Active Inference model of the offline-world-online thesis in \"AI will bring the rest of the offline world online\", whose decision maker is an AI procurement agent choosing between requiring formal vendor onboarding, contacting vendors on existing channels, and coordinating a purchase with existing tools. Hidden state s tracks the transaction state: offline unlisted supply (s0), conversational quote in progress (s1), or coordinated offline purchase (s2), while observations o are noisy readouts: unlisted or stalled response (o0), quote and availability gathered (o1), or purchase completed with offline vendor (o2). Actions u are require formal onboarding (u0), contact on existing channels (u1), and coordinate purchase (u2). The preference vector C favors completed offline purchases (o2 > o1 > o0), and D starts mostly offline unlisted because a huge part of the economy never moved onto online platforms. This is a coarse illustrative decision architecture, not an empirical forecast.",
+    "model_annotation": "An AI procurement agent acting for a customer chooses whether to require formal vendor onboarding, contact vendors on their existing channels, or coordinate a purchase, while the true state of an offline transaction is hidden. State s[0] is offline unlisted supply with prices and availability locked in conversations, s[1] is a conversational quote in progress across email, SMS, or phone, and s[2] is a coordinated offline purchase using the tools the vendor already has. Observations o[0] (unlisted or stalled response), o[1] (quote and availability gathered), and o[2] (purchase completed with an offline vendor) are noisy because a slow vendor can look unwilling and a promising quote can still fail to close. Actions u[0] require formal onboarding, u[1] contact on existing channels, and u[2] coordinate the purchase; C prefers o[2] over o[1] over o[0], and D starts mostly unlisted while allowing that some vendor conversations may already be underway. B is state-contingent: demanding onboarding leaves offline vendors stuck, contacting existing channels is the informative route into conversational quoting, and coordinating can close a gathered quote, though follow-up is often needed, while coordinating an uncontacted vendor stalls. The intended policy is to contact vendors while availability is unknown, coordinate once a quote is in hand, and return to contacting if a purchase stalls. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of offline-commerce adoption.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,92 +289,93 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 14
+      "num_timesteps": 14,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.81,
+          0.73,
           0.15,
-          0.05
+          0.04
         ],
         [
-          0.15,
-          0.69,
-          0.17
+          0.22,
+          0.67,
+          0.16
         ],
         [
-          0.04,
-          0.16,
-          0.78
+          0.05,
+          0.18,
+          0.8
         ]
       ],
       "B": [
         [
           [
             0.78,
-            0.38,
-            0.25
+            0.55,
+            0.45
           ],
           [
-            0.15,
-            0.45,
+            0.17,
+            0.35,
             0.35
           ],
           [
-            0.07,
-            0.17,
-            0.4
+            0.05,
+            0.1,
+            0.2
           ]
         ],
         [
           [
-            0.18,
-            0.06,
+            0.3,
+            0.08,
             0.04
           ],
           [
-            0.64,
             0.58,
-            0.26
+            0.6,
+            0.3
           ],
           [
-            0.18,
-            0.36,
-            0.7
+            0.12,
+            0.32,
+            0.66
           ]
         ],
         [
           [
-            0.36,
-            0.06,
+            0.55,
+            0.32,
             0.03
           ],
           [
-            0.42,
-            0.28,
-            0.12
+            0.32,
+            0.48,
+            0.1
           ],
           [
-            0.22,
-            0.66,
-            0.85
+            0.13,
+            0.2,
+            0.87
           ]
         ]
       ],
       "C": [
-        -2.1,
-        0.7,
-        2.1
+        -2.2,
+        0.5,
+        2.2
       ],
       "D": [
-        0.7,
-        0.22,
-        0.08
+        0.76,
+        0.18,
+        0.06
       ],
       "E": [
-        0.46,
-        0.34,
+        0.48,
+        0.32,
         0.2
       ]
     },
@@ -442,87 +443,87 @@
     "initial_parameterization": {
       "A": [
         [
-          0.81,
+          0.73,
           0.15,
-          0.05
+          0.04
         ],
         [
-          0.15,
-          0.69,
-          0.17
+          0.22,
+          0.67,
+          0.16
         ],
         [
-          0.04,
-          0.16,
-          0.78
+          0.05,
+          0.18,
+          0.8
         ]
       ],
       "B": [
         [
           [
             0.78,
-            0.38,
-            0.25
+            0.55,
+            0.45
           ],
           [
-            0.15,
-            0.45,
+            0.17,
+            0.35,
             0.35
           ],
           [
-            0.07,
-            0.17,
-            0.4
+            0.05,
+            0.1,
+            0.2
           ]
         ],
         [
           [
-            0.18,
-            0.06,
+            0.3,
+            0.08,
             0.04
           ],
           [
-            0.64,
             0.58,
-            0.26
+            0.6,
+            0.3
           ],
           [
-            0.18,
-            0.36,
-            0.7
+            0.12,
+            0.32,
+            0.66
           ]
         ],
         [
           [
-            0.36,
-            0.06,
+            0.55,
+            0.32,
             0.03
           ],
           [
-            0.42,
-            0.28,
-            0.12
+            0.32,
+            0.48,
+            0.1
           ],
           [
-            0.22,
-            0.66,
-            0.85
+            0.13,
+            0.2,
+            0.87
           ]
         ]
       ],
       "C": [
-        -2.1,
-        0.7,
-        2.1
+        -2.2,
+        0.5,
+        2.2
       ],
       "D": [
-        0.7,
-        0.22,
-        0.08
+        0.76,
+        0.18,
+        0.06
       ],
       "E": [
-        0.46,
-        0.34,
+        0.48,
+        0.32,
         0.2
       ]
     },
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=14",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi).\n# B for this idea separates requiring onboarding, contacting vendors on existing channels, and coordinating a conversational purchase."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# Prediction from the current belief q(s):\n#   q(s') = B[u] q(s)          for u in {require onboarding, contact, coordinate}\n#   q(o)  = A q(s')\n#\n# Bayesian belief update after observing o_t following u_{t-1}:\n#   q(s_t) proportional to A[o_t, :] .* (B[u_{t-1}] q(s_{t-1}))\n#\n# Pragmatic value, expected utility of action u:\n#   EU(u) = sum_o q(o | u) C[o]\n#\n# Epistemic value, expected state information gain:\n#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u))\n#\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u)\n#\n# Policy posterior and action selection with gamma = 16:\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u));  u_t ~ q(pi)\n#\n# Interpretation for this idea: contacting vendors on their existing channels is the\n# epistemically useful action that turns unlisted supply into comparable quotes,\n# while C makes a completed offline purchase the pragmatic target. Coordinating is\n# pragmatic mainly once a quote exists; coordinating an uncontacted vendor stalls."
   },
   "error": null,
   "meta": {

@@ -6,12 +6,12 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.68,
+        0.74,
         0.17,
         0.05
       ],
       [
-        0.27,
+        0.21,
         0.68,
         0.17
       ],
@@ -24,53 +24,53 @@
     "B_matrix": [
       [
         [
-          0.6,
-          0.15,
+          0.78,
+          0.25,
           0.05
         ],
         [
-          0.3,
-          0.65,
-          0.15
-        ],
-        [
-          0.1,
-          0.2,
-          0.8
-        ]
-      ],
-      [
-        [
-          0.2,
-          0.05,
-          0.05
-        ],
-        [
+          0.18,
           0.6,
-          0.45,
           0.2
         ],
         [
-          0.2,
-          0.5,
+          0.04,
+          0.15,
           0.75
         ]
       ],
       [
         [
-          0.25,
-          0.05,
-          0.02
+          0.12,
+          0.1,
+          0.15
         ],
         [
-          0.45,
-          0.25,
-          0.08
+          0.68,
+          0.55,
+          0.45
         ],
+        [
+          0.2,
+          0.35,
+          0.4
+        ]
+      ],
+      [
         [
           0.3,
-          0.7,
-          0.9
+          0.05,
+          0.05
+        ],
+        [
+          0.55,
+          0.15,
+          0.25
+        ],
+        [
+          0.15,
+          0.8,
+          0.7
         ]
       ]
     ],
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief: s[0]=ill-posed or bloated formulation, s[1]=promising candidate formulation, s[2]=balanced model"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief: s'[0]=ill-posed, s'[1]=promising candidate, s'[2]=balanced"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=intractable or uninformative, o[1]=partial promise, o[2]=tractable and sharp"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index: u[0]=hand-formulate from experience, u[1]=AI-generate alternatives, u[2]=stress-test against the problem"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over the three actions (u0, u1, u2)"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief: s[0]=ill-posed or bloated formulation, s[1]=promising candidate formulation, s[2]=balanced model",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief: s'[0]=ill-posed, s'[1]=promising candidate, s'[2]=balanced",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=intractable or uninformative, o[1]=partial promise, o[2]=tractable and sharp",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index: u[0]=hand-formulate from experience, u[1]=AI-generate alternatives, u[2]=stress-test against the problem",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over the three actions (u0, u1, u2)",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Model-Formulation Search Loop",
-    "model_annotation": "A compact categorical Active Inference model of the AI-assisted mathematical modeling thesis in \"AI-assisted mathematical modeling\". The decision maker is an applied mathematician or modeling lead who can hand-formulate a model from experience (u0), use AI tools to generate alternative formalizations (u1), or stress-test a candidate against the real-world problem (u2). Hidden state s tracks the quality of the current formulation: ill-posed or bloated (s0), a promising candidate (s1), or a balanced model that is both tractable and sharp (s2). Observations o are noisy readouts of evaluation feedback: intractable or uninformative (o0), partial promise (o1), and tractable and sharp (o2). The preference vector C favors tractable, sharp formulations over partial promise over intractable ones, and D starts mostly on the ill-posed state because formulation begins with trial and error. The model is an illustrative decision architecture, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the AI-assisted mathematical modeling thesis in \"AI-assisted mathematical modeling\". The decision maker is an applied mathematician or modeling lead choosing among hand-formulating a model from experience (u0), using AI tools to generate alternative formalizations (u1), or stress-testing a candidate against the real-world problem (u2). Hidden state s[0..2] tracks the quality of the current formulation: ill-posed or bloated (s0), a promising candidate (s1), or a balanced model that is both tractable and sharp (s2), and noisy observations o[0..2] read out an intractable or uninformative formulation (o0), partial promise (o1), or a tractable and sharp formulation (o2). The log-preference vector C ranks tractable sharp models above partial promise above intractable bloated ones, and the prior D starts mostly on the ill-posed state because formulation begins with trial and error. The formulation's true quality is not directly observed, so the agent must infer it from tractability and sharpness feedback and decide whether the next iterate should explore or commit. The intended adaptive policy is to generate alternatives when the formulation looks ill-posed, stress-test once a promising candidate emerges, and consolidate with human experience when a balanced model is already in hand. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI's effect on mathematical modeling productivity.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,17 +289,18 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 10
+      "num_timesteps": 10,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.68,
+          0.74,
           0.17,
           0.05
         ],
         [
-          0.27,
+          0.21,
           0.68,
           0.17
         ],
@@ -312,53 +313,53 @@
       "B": [
         [
           [
-            0.6,
-            0.15,
+            0.78,
+            0.25,
             0.05
           ],
           [
-            0.3,
-            0.65,
-            0.15
-          ],
-          [
-            0.1,
-            0.2,
-            0.8
-          ]
-        ],
-        [
-          [
-            0.2,
-            0.05,
-            0.05
-          ],
-          [
+            0.18,
             0.6,
-            0.45,
             0.2
           ],
           [
-            0.2,
-            0.5,
+            0.04,
+            0.15,
             0.75
           ]
         ],
         [
           [
-            0.25,
-            0.05,
-            0.02
+            0.12,
+            0.1,
+            0.15
           ],
           [
-            0.45,
-            0.25,
-            0.08
+            0.68,
+            0.55,
+            0.45
           ],
+          [
+            0.2,
+            0.35,
+            0.4
+          ]
+        ],
+        [
           [
             0.3,
-            0.7,
-            0.9
+            0.05,
+            0.05
+          ],
+          [
+            0.55,
+            0.15,
+            0.25
+          ],
+          [
+            0.15,
+            0.8,
+            0.7
           ]
         ]
       ],
@@ -442,12 +443,12 @@
     "initial_parameterization": {
       "A": [
         [
-          0.68,
+          0.74,
           0.17,
           0.05
         ],
         [
-          0.27,
+          0.21,
           0.68,
           0.17
         ],
@@ -460,53 +461,53 @@
       "B": [
         [
           [
-            0.6,
-            0.15,
+            0.78,
+            0.25,
             0.05
           ],
           [
-            0.3,
-            0.65,
-            0.15
-          ],
-          [
-            0.1,
-            0.2,
-            0.8
-          ]
-        ],
-        [
-          [
-            0.2,
-            0.05,
-            0.05
-          ],
-          [
+            0.18,
             0.6,
-            0.45,
             0.2
           ],
           [
-            0.2,
-            0.5,
+            0.04,
+            0.15,
             0.75
           ]
         ],
         [
           [
-            0.25,
-            0.05,
-            0.02
+            0.12,
+            0.1,
+            0.15
           ],
           [
-            0.45,
-            0.25,
-            0.08
+            0.68,
+            0.55,
+            0.45
           ],
+          [
+            0.2,
+            0.35,
+            0.4
+          ]
+        ],
+        [
           [
             0.3,
-            0.7,
-            0.9
+            0.05,
+            0.05
+          ],
+          [
+            0.55,
+            0.15,
+            0.25
+          ],
+          [
+            0.15,
+            0.8,
+            0.7
           ]
         ]
       ],
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=10",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi).\n# In this idea, B encodes that AI-generated alternatives rapidly move a formulation from ill-posed to promising, while stress-testing turns promising candidates into balanced models."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) ∝ exp( log A[o_t, s_t] + log sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}) ),\n#   with q(s_0) initialized from D.\n# Pragmatic value (expected utility): EU(u) = sum_o q(o | u) C[o].\n# Epistemic value (expected state information gain): IG(u) = I(S'; O)\n#   = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0; action u_t ~ q(pi).\n# The pragmatic term drives toward tractable, sharp formulations (o2); the epistemic\n# term rewards iterations that make the next tractability/sharpness feedback diagnostic."
   },
   "error": null,
   "meta": {

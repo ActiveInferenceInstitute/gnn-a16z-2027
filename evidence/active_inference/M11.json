@@ -17,18 +17,18 @@
     "source": "gnn_pymdp_inprocess",
     "timesteps": 12,
     "actions": [
+      1,
+      1,
       2,
       2,
       2,
       2,
+      1,
       2,
       2,
       2,
       2,
-      2,
-      2,
-      2,
-      2
+      1
     ],
     "observations": [
       0,
@@ -42,45 +42,45 @@
       2,
       2,
       0,
-      2
+      0
     ],
     "action_counts": [
       0,
-      0,
-      12
+      4,
+      8
     ],
     "observation_counts": [
-      5,
+      6,
       1,
-      6
+      5
     ],
-    "distinct_actions": 1,
-    "max_action_share": 1.0,
-    "action_entropy_normalized": 0.0,
-    "action_switch_rate": 0.0,
-    "mean_observed_preference": 0.4583333333333333,
-    "prior_expected_preference": -0.7046800000000003,
-    "preference_gain": 1.1630133333333337,
-    "mean_chosen_expected_utility": 1.3881365451611896,
-    "mean_chosen_info_gain": 0.24065911500017786,
-    "mean_chosen_neg_efe": 1.6287956601613676,
-    "policy_entropy_normalized_mean": 0.3277180423635867,
-    "max_policy_prob_mean": 0.8764367153247198,
-    "belief_entropy_initial": 0.22642889864761065,
-    "belief_entropy_final": 0.3166495890517432,
-    "belief_entropy_mean": 0.5071761007788463,
-    "belief_entropy_reduction": -0.09022069040413253,
-    "efe_recomputation_max_abs_error": 1.8345664964947161e-07,
+    "distinct_actions": 2,
+    "max_action_share": 0.6666666666666666,
+    "action_entropy_normalized": 0.5793801642856949,
+    "action_switch_rate": 0.36363636363636365,
+    "mean_observed_preference": -0.07500000000000012,
+    "prior_expected_preference": -0.7755200000000001,
+    "preference_gain": 0.70052,
+    "mean_chosen_expected_utility": 0.47438789194730163,
+    "mean_chosen_info_gain": 0.3025739029619747,
+    "mean_chosen_neg_efe": 0.7769617949092762,
+    "policy_entropy_normalized_mean": 0.14594570539841015,
+    "max_policy_prob_mean": 0.923075462381045,
+    "belief_entropy_initial": 0.22021218898719627,
+    "belief_entropy_final": 0.5138060580373841,
+    "belief_entropy_mean": 0.5208207069552547,
+    "belief_entropy_reduction": -0.2935938690501878,
+    "efe_recomputation_max_abs_error": 2.056385566273633e-07,
     "gamma": 16.0,
     "checks": {
-      "distinct_actions": false,
-      "max_action_share": false,
+      "distinct_actions": true,
+      "max_action_share": true,
       "preference_gain": true,
       "efe_recomputed": true
     },
-    "thresholds_passed": false
+    "thresholds_passed": true
   },
-  "thresholds_passed": false,
+  "thresholds_passed": true,
   "source": {
     "extracted": "models/M11/extracted.json",
     "simulation": "models/M11/simulation.json"

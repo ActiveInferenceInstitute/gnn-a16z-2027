@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.6,
-        0.2,
+        0.78,
+        0.1,
         0.08
       ],
       [
-        0.28,
-        0.64,
-        0.24
+        0.14,
+        0.7,
+        0.16
       ],
       [
-        0.12,
-        0.16,
-        0.68
+        0.08,
+        0.2,
+        0.76
       ]
     ],
     "B_matrix": [
       [
         [
-          0.52,
-          0.16,
-          0.04
+          0.12,
+          0.06,
+          0.08
         ],
         [
-          0.42,
-          0.78,
-          0.1
+          0.8,
+          0.84,
+          0.22
         ],
         [
-          0.06,
-          0.06,
-          0.86
+          0.08,
+          0.1,
+          0.7
         ]
       ],
       [
         [
-          0.24,
+          0.4,
           0.08,
           0.03
         ],
         [
-          0.66,
-          0.78,
+          0.44,
+          0.42,
           0.11
         ],
         [
-          0.1,
-          0.14,
+          0.16,
+          0.5,
           0.86
         ]
       ],
       [
         [
-          0.12,
-          0.06,
-          0.02
+          0.52,
+          0.05,
+          0.05
         ],
         [
-          0.24,
-          0.28,
-          0.06
+          0.34,
+          0.15,
+          0.23
         ],
         [
-          0.64,
-          0.66,
-          0.92
+          0.14,
+          0.8,
+          0.72
         ]
       ]
     ],
     "C_vector": [
       -2.2,
-      0.1,
-      2.7
+      0.3,
+      2.4
     ],
     "D_vector": [
-      0.66,
+      0.62,
       0.24,
-      0.1
+      0.14
     ],
     "E_vector": [
-      0.54,
-      0.26,
-      0.2
+      0.4,
+      0.3,
+      0.3
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief over s[0..2]"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s'[0..2]"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation index o[0..2]"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index u[0..2]"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy posterior over u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief over s[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s'[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation index o[0..2]",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index u[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy posterior over u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Crypto-Agility Upgrade Planner",
-    "model_annotation": "A compact categorical Active Inference model of the cryptography-for-change thesis in \"Cryptography gets built for change\". The decision maker is a cryptography platform owner or security architect deciding how to harden a deployed cryptographic system against assumption failure. Hidden state s tracks the deployment's design posture across three states: a rigid assumption-bound design (s0), a hardened but not agile design (s1), and an agile and resilient design with flexible hardware (s2). Observations o are noisy readouts of assumption risk: assumption under stress (o0), a hedge absorbing pressure (o1), and an upgrade absorbed cleanly (o2). Actions u are widen security margins (u0), layer defense in depth (u1), and build agility and flexible hardware (u2). The preference vector C favors cleanly absorbed changes over hedges and hedges over stress, and D starts mostly in the rigid assumption-bound state. This is an illustrative 3x3x3 decision architecture, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the cryptography-for-change thesis in \"Cryptography gets built for change\". The decision maker is a cryptography platform owner or security architect deciding how to harden a deployed cryptographic system whose true posture is only partially visible. Hidden state s tracks the design posture: a rigid assumption-bound design (s[0]), a hardened but not agile design (s[1]), and an agile, layered, resilient design with flexible hardware (s[2]). Observations o are noisy readouts of assumption risk: an assumption under stress (o[0]), a hedge absorbing pressure (o[1]), and an upgrade absorbed cleanly (o[2]). Actions u are widen security margins (u[0]), layer defense in depth (u[1]), and build algorithm agility and flexible hardware (u[2]). The preference vector C ranks cleanly absorbed upgrades above hedges holding and above assumptions under stress (o[0] < o[1] < o[2]), while the prior D starts mostly in the rigid design that was chosen once and left alone for decades. Inference is needed because stress, hedge absorption, and clean absorption are noisy signals of whether margins, layering, or agility are actually in place. The designed adaptive policy widens margins first, invests in algorithm agility and flexible hardware once hardened, and sustains layered defense in depth once the system is agile so that a weakened assumption becomes a scheduled upgrade. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,93 +289,94 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 14
+      "num_timesteps": 14,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.6,
-          0.2,
+          0.78,
+          0.1,
           0.08
         ],
         [
-          0.28,
-          0.64,
-          0.24
+          0.14,
+          0.7,
+          0.16
         ],
         [
-          0.12,
-          0.16,
-          0.68
+          0.08,
+          0.2,
+          0.76
         ]
       ],
       "B": [
         [
           [
-            0.52,
-            0.16,
-            0.04
+            0.12,
+            0.06,
+            0.08
           ],
           [
-            0.42,
-            0.78,
-            0.1
+            0.8,
+            0.84,
+            0.22
           ],
           [
-            0.06,
-            0.06,
-            0.86
+            0.08,
+            0.1,
+            0.7
           ]
         ],
         [
           [
-            0.24,
+            0.4,
             0.08,
             0.03
           ],
           [
-            0.66,
-            0.78,
+            0.44,
+            0.42,
             0.11
           ],
           [
-            0.1,
-            0.14,
+            0.16,
+            0.5,
             0.86
           ]
         ],
         [
           [
-            0.12,
-            0.06,
-            0.02
+            0.52,
+            0.05,
+            0.05
           ],
           [
-            0.24,
-            0.28,
-            0.06
+            0.34,
+            0.15,
+            0.23
           ],
           [
-            0.64,
-            0.66,
-            0.92
+            0.14,
+            0.8,
+            0.72
           ]
         ]
       ],
       "C": [
         -2.2,
-        0.1,
-        2.7
+        0.3,
+        2.4
       ],
       "D": [
-        0.66,
+        0.62,
         0.24,
-        0.1
+        0.14
       ],
       "E": [
-        0.54,
-        0.26,
-        0.2
+        0.4,
+        0.3,
+        0.3
       ]
     },
     "matrix_provenance": {
@@ -442,88 +443,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.6,
-          0.2,
+          0.78,
+          0.1,
           0.08
         ],
         [
-          0.28,
-          0.64,
-          0.24
+          0.14,
+          0.7,
+          0.16
         ],
         [
-          0.12,
-          0.16,
-          0.68
+          0.08,
+          0.2,
+          0.76
         ]
       ],
       "B": [
         [
           [
-            0.52,
-            0.16,
-            0.04
+            0.12,
+            0.06,
+            0.08
           ],
           [
-            0.42,
-            0.78,
-            0.1
+            0.8,
+            0.84,
+            0.22
           ],
           [
-            0.06,
-            0.06,
-            0.86
+            0.08,
+            0.1,
+            0.7
           ]
         ],
         [
           [
-            0.24,
+            0.4,
             0.08,
             0.03
           ],
           [
-            0.66,
-            0.78,
+            0.44,
+            0.42,
             0.11
           ],
           [
-            0.1,
-            0.14,
+            0.16,
+            0.5,
             0.86
           ]
         ],
         [
           [
-            0.12,
-            0.06,
-            0.02
+            0.52,
+            0.05,
+            0.05
           ],
           [
-            0.24,
-            0.28,
-            0.06
+            0.34,
+            0.15,
+            0.23
           ],
           [
-            0.64,
-            0.66,
-            0.92
+            0.14,
+            0.8,
+            0.72
           ]
         ]
       ],
       "C": [
         -2.2,
-        0.1,
-        2.7
+        0.3,
+        2.4
       ],
       "D": [
-        0.66,
+        0.62,
         0.24,
-        0.1
+        0.14
       ],
       "E": [
-        0.54,
-        0.26,
-        0.2
+        0.4,
+        0.3,
+        0.3
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=14",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi).\n# In this model B encodes how margins, layered defenses, and algorithm agility with\n# flexible hardware move a cryptosystem from rigid to hardened to agile postures."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), C[o] log-preference over\n# o[0]=assumption under stress, o[1]=hedge absorbing pressure,\n# o[2]=upgrade absorbed cleanly, and s[0]=rigid design, s[1]=hardened but not agile,\n# s[2]=agile and resilient design.\n# Prediction: q(s') = B[u] q(s) for u in {widen margins, layer defense in depth,\n# build agility and flexible hardware}; q(o) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) proportional to A[:, s_t] * o_t * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# Pragmatic value of action u (expected utility of observed assumption risk):\n#   EU(u) = sum_o q(o | u) C[o], where q(o | u) = A B[u] q(s).\n# Epistemic value of action u (expected state information gain about design posture s'):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log( A[o,s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior with gamma = 16:\n#   q(π = u) proportional to E[u] exp(gamma * neg-EFE(u)).\n# Action selection: u_t ~ q(π). Widening margins is pragmatic in the rigid state,\n# building agility is pragmatic in the hardened state, and layering is pragmatic in\n# the agile state; IG rewards moves that clarify which posture the system is in."
   },
   "error": null,
   "meta": {

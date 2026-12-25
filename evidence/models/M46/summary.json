@@ -13,16 +13,16 @@
   "num_timesteps": 12,
   "observation_counts": [
     4,
-    2,
-    6
+    3,
+    5
   ],
   "action_counts": [
-    0,
-    0,
-    12
+    4,
+    4,
+    4
   ],
-  "mean_variational_free_energy": 1.1780481214324634,
-  "mean_neg_efe": 0.7690740020738708,
+  "mean_variational_free_energy": 1.1774813532829285,
+  "mean_neg_efe": 0.5298127825889323,
   "all_beliefs_valid": true,
-  "runtime_seconds": 2.2496
+  "runtime_seconds": 2.2455
 }

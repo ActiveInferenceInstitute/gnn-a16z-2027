@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.78,
-        0.06,
+        0.82,
+        0.08,
         0.1
       ],
       [
-        0.14,
-        0.14,
-        0.72
+        0.1,
+        0.1,
+        0.78
       ],
       [
         0.08,
-        0.8,
-        0.18
+        0.82,
+        0.12
       ]
     ],
     "B_matrix": [
       [
         [
-          0.68,
-          0.08,
-          0.12
+          0.84,
+          0.05,
+          0.6
         ],
         [
-          0.24,
-          0.86,
-          0.1
-        ],
-        [
-          0.08,
-          0.06,
-          0.78
-        ]
-      ],
-      [
-        [
-          0.18,
-          0.04,
+          0.1,
+          0.9,
           0.06
         ],
         [
-          0.74,
-          0.9,
-          0.16
-        ],
-        [
-          0.08,
           0.06,
-          0.78
+          0.05,
+          0.34
         ]
       ],
       [
         [
-          0.26,
-          0.05,
-          0.05
+          0.76,
+          0.28,
+          0.1
         ],
         [
-          0.12,
-          0.83,
-          0.05
-        ],
-        [
+          0.14,
           0.62,
+          0.58
+        ],
+        [
+          0.1,
+          0.1,
+          0.32
+        ]
+      ],
+      [
+        [
+          0.1,
+          0.16,
+          0.04
+        ],
+        [
           0.12,
-          0.9
+          0.5,
+          0.08
+        ],
+        [
+          0.78,
+          0.34,
+          0.88
         ]
       ]
     ],
     "C_vector": [
-      -2.6,
-      0.0,
-      2.4
+      -2.0,
+      0.2,
+      1.8
     ],
     "D_vector": [
-      0.72,
-      0.08,
-      0.2
+      0.64,
+      0.12,
+      0.24
     ],
     "E_vector": [
-      0.5,
-      0.26,
-      0.24
+      0.34,
+      0.34,
+      0.32
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief over s[0..2]"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s'[0..2]"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation index o[0]=exposure, o[1]=containment, o[2]=proof"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index u[0]=patch, u[1]=rebuild, u[2]=isolate"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy posterior over u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief over s[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s'[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation index o[0]=exposure, o[1]=containment, o[2]=proof",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index u[0]=patch, u[1]=rebuild, u[2]=isolate",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy posterior over u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Specification-First Software Rebuild",
-    "model_annotation": "A compact categorical Active Inference model of the software-rebuild thesis in \"The models that broke our software will rebuild it\". The decision maker is a security engineering lead choosing how to remediate a vulnerable component in the computing stack. Hidden state s tracks the remediation posture with three states: vulnerable legacy code (s0), a spec-proven rebuild (s1), and isolated legacy infrastructure that cannot be patched (s2). Observations o are noisy readouts of security status: vulnerability or attack exposure (o0), a containment boundary holding around legacy infrastructure (o1), and a security proof passing for rebuilt code (o2). Actions u are patch vulnerabilities (u0), rebuild from a formal specification with proofs (u1), and design an isolation mechanism (u2). The preference vector C favors a passing security proof over containment, and containment over exposure, while D starts mostly in vulnerable legacy code. This is an illustrative 3x3x3 decision architecture, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the software-rebuild thesis in \"The models that broke our software will rebuild it\". The decision maker is a security engineering lead choosing how to remediate a component whose true posture is only partially observed. Hidden state s tracks the remediation posture: vulnerable legacy code (s[0]), a formally specified rebuild whose security properties are machine-checked (s[1]), and critical legacy infrastructure protected by designed isolation (s[2]). Observations o are noisy readouts of security status: vulnerability or attack exposure (o[0]), a containment boundary holding (o[1]), and a security proof passing (o[2]). Actions u are patch discovered vulnerabilities (u[0]), rebuild the component from a formal specification with proofs (u[1]), and design an isolation mechanism for infrastructure that cannot be patched (u[2]). The preference vector C ranks proofs above containment above exposure (o[0] < o[1] < o[2]), the prior D starts mostly in vulnerable legacy code with a minority already isolated, and inference is required because the lead sees noisy exposure, containment, or proof signals rather than the posture itself. The designed adaptive policy contains vulnerable legacy code with isolation first, rebuilds the contained system from a formal specification once containment is believed, and sustains the resulting proof with incremental patching, returning to isolation whenever new exposure evidence revives the vulnerable posture. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,93 +289,94 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 12
+      "num_timesteps": 12,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.78,
-          0.06,
+          0.82,
+          0.08,
           0.1
         ],
         [
-          0.14,
-          0.14,
-          0.72
+          0.1,
+          0.1,
+          0.78
         ],
         [
           0.08,
-          0.8,
-          0.18
+          0.82,
+          0.12
         ]
       ],
       "B": [
         [
           [
-            0.68,
-            0.08,
-            0.12
+            0.84,
+            0.05,
+            0.6
           ],
           [
-            0.24,
-            0.86,
-            0.1
-          ],
-          [
-            0.08,
-            0.06,
-            0.78
-          ]
-        ],
-        [
-          [
-            0.18,
-            0.04,
+            0.1,
+            0.9,
             0.06
           ],
           [
-            0.74,
-            0.9,
-            0.16
-          ],
-          [
-            0.08,
             0.06,
-            0.78
+            0.05,
+            0.34
           ]
         ],
         [
           [
-            0.26,
-            0.05,
-            0.05
+            0.76,
+            0.28,
+            0.1
           ],
           [
-            0.12,
-            0.83,
-            0.05
-          ],
-          [
+            0.14,
             0.62,
+            0.58
+          ],
+          [
+            0.1,
+            0.1,
+            0.32
+          ]
+        ],
+        [
+          [
+            0.1,
+            0.16,
+            0.04
+          ],
+          [
             0.12,
-            0.9
+            0.5,
+            0.08
+          ],
+          [
+            0.78,
+            0.34,
+            0.88
           ]
         ]
       ],
       "C": [
-        -2.6,
-        0.0,
-        2.4
+        -2.0,
+        0.2,
+        1.8
       ],
       "D": [
-        0.72,
-        0.08,
-        0.2
+        0.64,
+        0.12,
+        0.24
       ],
       "E": [
-        0.5,
-        0.26,
-        0.24
+        0.34,
+        0.34,
+        0.32
       ]
     },
     "matrix_provenance": {
@@ -442,88 +443,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.78,
-          0.06,
+          0.82,
+          0.08,
           0.1
         ],
         [
-          0.14,
-          0.14,
-          0.72
+          0.1,
+          0.1,
+          0.78
         ],
         [
           0.08,
-          0.8,
-          0.18
+          0.82,
+          0.12
         ]
       ],
       "B": [
         [
           [
-            0.68,
-            0.08,
-            0.12
+            0.84,
+            0.05,
+            0.6
           ],
           [
-            0.24,
-            0.86,
-            0.1
-          ],
-          [
-            0.08,
-            0.06,
-            0.78
-          ]
-        ],
-        [
-          [
-            0.18,
-            0.04,
+            0.1,
+            0.9,
             0.06
           ],
           [
-            0.74,
-            0.9,
-            0.16
-          ],
-          [
-            0.08,
             0.06,
-            0.78
+            0.05,
+            0.34
           ]
         ],
         [
           [
-            0.26,
-            0.05,
-            0.05
+            0.76,
+            0.28,
+            0.1
           ],
           [
-            0.12,
-            0.83,
-            0.05
-          ],
-          [
+            0.14,
             0.62,
+            0.58
+          ],
+          [
+            0.1,
+            0.1,
+            0.32
+          ]
+        ],
+        [
+          [
+            0.1,
+            0.16,
+            0.04
+          ],
+          [
             0.12,
-            0.9
+            0.5,
+            0.08
+          ],
+          [
+            0.78,
+            0.34,
+            0.88
           ]
         ]
       ],
       "C": [
-        -2.6,
-        0.0,
-        2.4
+        -2.0,
+        0.2,
+        1.8
       ],
       "D": [
-        0.72,
-        0.08,
-        0.2
+        0.64,
+        0.12,
+        0.24
       ],
       "E": [
-        0.5,
-        0.26,
-        0.24
+        0.34,
+        0.34,
+        0.32
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi).\n# In this model B encodes how patching, spec-first rebuilding, and isolation move a\n# component among the vulnerable, spec-proven, and isolated remediation postures."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), C[o] log-preference over\n# o[0]=exposure, o[1]=containment, o[2]=proof, and s[0]=vulnerable legacy,\n# s[1]=spec-proven rebuild, s[2]=isolated legacy infrastructure.\n# Prediction: q(s') = B[u] q(s) for u in {patch, rebuild from spec, design isolation};\n# q(o) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) proportional to A[:, s_t] * o_t * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# Pragmatic value of action u (expected utility of the noisy security readout):\n#   EU(u) = sum_o q(o | u) C[o], where q(o | u) = A B[u] q(s).\n# Epistemic value of action u (expected state information gain about posture s'):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log( A[o,s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior with gamma = 16:\n#   q(π = u) proportional to E[u] exp(gamma * neg-EFE(u)).\n# Action selection: u_t ~ q(π). Isolation is pragmatic from s[0], rebuilding is pragmatic\n# from s[2], patching is pragmatic maintenance in s[1], and IG rewards actions that resolve\n# whether the component is exposed, proven, or un-upgradable critical infrastructure."
   },
   "error": null,
   "meta": {

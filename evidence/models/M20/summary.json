@@ -17,12 +17,12 @@
     5
   ],
   "action_counts": [
+    4,
     0,
-    0,
-    10
+    6
   ],
-  "mean_variational_free_energy": 1.0973975837230683,
-  "mean_neg_efe": 1.225339853266875,
+  "mean_variational_free_energy": 1.0551450669765472,
+  "mean_neg_efe": 0.84678835272789,
   "all_beliefs_valid": true,
-  "runtime_seconds": 2.1922
+  "runtime_seconds": 2.6053
 }

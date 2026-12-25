@@ -24,53 +24,53 @@
     "B_matrix": [
       [
         [
-          0.2,
-          0.05,
-          0.02
-        ],
-        [
-          0.65,
-          0.25,
-          0.08
-        ],
-        [
-          0.15,
-          0.7,
-          0.9
-        ]
-      ],
-      [
-        [
-          0.35,
+          0.47,
           0.05,
           0.04
         ],
         [
-          0.5,
-          0.3,
-          0.1
+          0.48,
+          0.85,
+          0.31
         ],
         [
-          0.15,
-          0.65,
-          0.86
+          0.05,
+          0.1,
+          0.65
         ]
       ],
       [
         [
-          0.15,
-          0.03,
-          0.02
-        ],
-        [
-          0.55,
-          0.22,
-          0.08
+          0.65,
+          0.04,
+          0.03
         ],
         [
           0.3,
-          0.75,
-          0.9
+          0.44,
+          0.42
+        ],
+        [
+          0.05,
+          0.52,
+          0.55
+        ]
+      ],
+      [
+        [
+          0.7,
+          0.05,
+          0.03
+        ],
+        [
+          0.25,
+          0.68,
+          0.15
+        ],
+        [
+          0.05,
+          0.27,
+          0.82
         ]
       ]
     ],
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current belief: s[0]=unmediated research, s[1]=access in progress, s[2]=distribution access realized"
       },
       {
         "name": "s_prime",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=weak demand, o[1]=early engagement, o[2]=strong demand proof"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Action: u[0]=pitch labs directly, u[1]=extend originals format, u[2]=collaborate with MTS"
       },
       {
         "name": "π",
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current belief: s[0]=unmediated research, s[1]=access in progress, s[2]=distribution access realized",
         "index": 0,
         "role": "factor"
       },
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=weak demand, o[1]=early engagement, o[2]=strong demand proof",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Action: u[0]=pitch labs directly, u[1]=extend originals format, u[2]=collaborate with MTS",
         "index": 0,
         "role": "factor"
       },
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Lab-to-Media Distribution Funnel",
-    "model_annotation": "A compact categorical Active Inference model of the research-media-as-access proposal in \"Research media as access\". The decision maker is a research-media editor or platform lead choosing whether to pitch labs directly (u0), extend the originals format (u1), or collaborate with MTS (u2). Hidden states s track whether a lab's research is unmediated (s0), has access in progress (s1), or has realized distribution access (s2), while observations o are noisy demand signals: weak demand (o0), early engagement (o1), and strong proof (o2). Preference C favors o2 over o1 over o0, and D starts with most mass on unmediated research. The model is an illustrative decision architecture, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the research-media-as-access proposal in \"Research media as access\". The decision maker is a research-media editor or platform lead choosing whether to pitch a lab directly (u0), extend the originals format to package the lab's research (u1), or collaborate with MTS to sustain distribution (u2). Hidden states s[0..2] track whether a lab's research is unmediated (s0), has access in progress (s1), or has realized distribution access (s2); these states are not directly observed, so the editor must infer them from noisy demand signals o[0..2]: weak demand (o0), early engagement (o1), and strong proof (o2). Preference C favors o2 over o1 over o0, and prior D starts with most mass on unmediated research. The matrices are designed so action suitability is state-contingent: a direct pitch is best from s0, originals-format packaging from s1, and MTS collaboration from s2, while information gain rewards actions that resolve which funnel stage the lab is actually in. The resulting adaptive policy should pitch, then package, then sustain with MTS, falling back to earlier actions when access drifts. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,7 +289,8 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 12
+      "num_timesteps": 12,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
@@ -312,53 +313,53 @@
       "B": [
         [
           [
-            0.2,
-            0.05,
-            0.02
-          ],
-          [
-            0.65,
-            0.25,
-            0.08
-          ],
-          [
-            0.15,
-            0.7,
-            0.9
-          ]
-        ],
-        [
-          [
-            0.35,
+            0.47,
             0.05,
             0.04
           ],
           [
-            0.5,
-            0.3,
-            0.1
+            0.48,
+            0.85,
+            0.31
           ],
           [
-            0.15,
-            0.65,
-            0.86
+            0.05,
+            0.1,
+            0.65
           ]
         ],
         [
           [
-            0.15,
-            0.03,
-            0.02
-          ],
-          [
-            0.55,
-            0.22,
-            0.08
+            0.65,
+            0.04,
+            0.03
           ],
           [
             0.3,
-            0.75,
-            0.9
+            0.44,
+            0.42
+          ],
+          [
+            0.05,
+            0.52,
+            0.55
+          ]
+        ],
+        [
+          [
+            0.7,
+            0.05,
+            0.03
+          ],
+          [
+            0.25,
+            0.68,
+            0.15
+          ],
+          [
+            0.05,
+            0.27,
+            0.82
           ]
         ]
       ],
@@ -460,53 +461,53 @@
       "B": [
         [
           [
-            0.2,
-            0.05,
-            0.02
-          ],
-          [
-            0.65,
-            0.25,
-            0.08
-          ],
-          [
-            0.15,
-            0.7,
-            0.9
-          ]
-        ],
-        [
-          [
-            0.35,
+            0.47,
             0.05,
             0.04
           ],
           [
-            0.5,
-            0.3,
-            0.1
+            0.48,
+            0.85,
+            0.31
           ],
           [
-            0.15,
-            0.65,
-            0.86
+            0.05,
+            0.1,
+            0.65
           ]
         ],
         [
           [
-            0.15,
-            0.03,
-            0.02
-          ],
-          [
-            0.55,
-            0.22,
-            0.08
+            0.65,
+            0.04,
+            0.03
           ],
           [
             0.3,
-            0.75,
-            0.9
+            0.44,
+            0.42
+          ],
+          [
+            0.05,
+            0.52,
+            0.55
+          ]
+        ],
+        [
+          [
+            0.7,
+            0.05,
+            0.03
+          ],
+          [
+            0.25,
+            0.68,
+            0.15
+          ],
+          [
+            0.05,
+            0.27,
+            0.82
           ]
         ]
       ],
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# B encodes how direct lab pitches, originals-format extensions, and MTS collaboration move research from unmediated to realized distribution access.\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi)."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# where A[o,s] = P(o | s) maps s[0]=unmediated, s[1]=in progress, s[2]=realized access to\n# o[0]=weak demand, o[1]=early engagement, o[2]=strong proof, and B[u,s',s] = P(s_next | s_prev, u)\n# for u[0]=direct pitch, u[1]=originals extension, u[2]=MTS collaboration.\n# Prediction after action u: q(s') = B[u] q(s), and q(o | u) = A q(s') = A B[u] q(s).\n# Bayesian belief update after observing o_t at time t (with u_{t-1} the previous action):\n#   q(s_t) ∝ exp( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).\n# Pragmatic value (expected utility over demand observations):\n#   EU(u) = sum_o q(o | u) C[o], with C ordering o[2] > o[1] > o[0].\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log( A[o,s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.\n# Policy posterior with policy precision gamma = 16:\n#   q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) / sum_v E[v] exp(gamma * neg-EFE(v)).\n# Reading: EU pulls the editor toward realized distribution access (s2, o2), while IG makes\n# probing actions attractive when the lab's funnel stage is uncertain, so the selected policy\n# should pitch directly when s0 is believed, extend originals when s1 is believed, and use MTS\n# when s2 is believed, switching when demand signals move the belief."
   },
   "error": null,
   "meta": {

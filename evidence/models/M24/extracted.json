@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.69,
-        0.16,
+        0.71,
+        0.15,
         0.04
       ],
       [
-        0.26,
+        0.24,
         0.64,
-        0.16
+        0.17
       ],
       [
         0.05,
-        0.2,
-        0.8
+        0.21,
+        0.79
       ]
     ],
     "B_matrix": [
       [
         [
-          0.8,
-          0.55,
-          0.4
+          0.78,
+          0.4,
+          0.25
         ],
         [
-          0.15,
-          0.35,
-          0.35
+          0.17,
+          0.45,
+          0.45
         ],
         [
           0.05,
-          0.1,
-          0.25
+          0.15,
+          0.3
         ]
       ],
       [
         [
-          0.25,
+          0.1,
           0.05,
+          0.05
+        ],
+        [
+          0.7,
+          0.2,
+          0.25
+        ],
+        [
+          0.2,
+          0.75,
+          0.7
+        ]
+      ],
+      [
+        [
+          0.3,
+          0.1,
           0.03
         ],
         [
           0.55,
-          0.4,
-          0.12
-        ],
-        [
-          0.2,
-          0.55,
-          0.85
-        ]
-      ],
-      [
-        [
-          0.55,
-          0.3,
-          0.25
-        ],
-        [
-          0.3,
-          0.45,
-          0.35
+          0.5,
+          0.2
         ],
         [
           0.15,
-          0.25,
-          0.4
+          0.4,
+          0.77
         ]
       ]
     ],
@@ -85,9 +85,9 @@
       0.2
     ],
     "E_vector": [
-      0.4,
+      0.38,
       0.3,
-      0.3
+      0.32
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief: s[0]=exposed and distrusted, s[1]=investing in security, s[2]=trust moat established"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief: s'[0]=exposed and distrusted, s'[1]=investing in security, s'[2]=trust moat established"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=breach or trust loss, o[1]=hardening visible but unproven, o[2]=trusted protector"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index: u[0]=rely on obscurity, u[1]=invest in security hardening, u[2]=compete on features"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over the three actions (u0, u1, u2)"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief: s[0]=exposed and distrusted, s[1]=investing in security, s[2]=trust moat established",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief: s'[0]=exposed and distrusted, s'[1]=investing in security, s'[2]=trust moat established",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=breach or trust loss, o[1]=hardening visible but unproven, o[2]=trusted protector",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index: u[0]=rely on obscurity, u[1]=invest in security hardening, u[2]=compete on features",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over the three actions (u0, u1, u2)",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Trust-Moat Investment Game",
-    "model_annotation": "A compact categorical Active Inference model of the security-as-moat thesis in \"Security is the New Moat\". The decision maker is an enterprise software vendor's CEO or leadership team who can rely on obscurity (u0), invest in security hardening (u1), or compete on features (u2). Hidden state s tracks the vendor's position: exposed and distrusted (s0), investing in security (s1), or trust moat established (s2). Observations o are noisy market and security signals: breach or trust loss (o0), hardening visible but unproven (o1), and trusted protector (o2). The preference vector C favors a trusted protector over visible but unproven hardening over a breach or trust loss, and D starts mostly on the exposed state because most systems were protected by obscurity before capable AI attackers. The model is an illustrative decision architecture, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the security-as-moat thesis in \"Security is the New Moat\". The decision maker is an enterprise software vendor's CEO or leadership team choosing among relying on obscurity (u0), investing in security hardening (u1), or competing on features (u2). Hidden state s[0..2] tracks the vendor's position: exposed and distrusted (s0), investing in security (s1), or trust moat established (s2), while noisy market and security signals o[0..2] read out a breach or trust loss (o0), hardening visible but unproven (o1), or a trusted protector (o2). The log-preference vector C ranks a trusted protector above visible but unproven hardening above a breach or trust loss, and the prior D starts mostly on the exposed state because most systems were historically protected by obscurity. Because customer trust is only inferred indirectly from market signals and attack outcomes, the agent must update its belief about its position and decide when to keep investing versus when to capitalize on an established moat. The intended adaptive policy invests in security hardening while exposed or still hardening, then shifts to competing on features once a trust moat is established, falling back to security investment when attacks erode the moat. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of the security market.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,76 +289,77 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 16
+      "num_timesteps": 16,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.69,
-          0.16,
+          0.71,
+          0.15,
           0.04
         ],
         [
-          0.26,
+          0.24,
           0.64,
-          0.16
+          0.17
         ],
         [
           0.05,
-          0.2,
-          0.8
+          0.21,
+          0.79
         ]
       ],
       "B": [
         [
           [
-            0.8,
-            0.55,
-            0.4
+            0.78,
+            0.4,
+            0.25
           ],
           [
-            0.15,
-            0.35,
-            0.35
+            0.17,
+            0.45,
+            0.45
           ],
           [
             0.05,
-            0.1,
-            0.25
+            0.15,
+            0.3
           ]
         ],
         [
           [
-            0.25,
+            0.1,
             0.05,
+            0.05
+          ],
+          [
+            0.7,
+            0.2,
+            0.25
+          ],
+          [
+            0.2,
+            0.75,
+            0.7
+          ]
+        ],
+        [
+          [
+            0.3,
+            0.1,
             0.03
           ],
           [
             0.55,
-            0.4,
-            0.12
-          ],
-          [
-            0.2,
-            0.55,
-            0.85
-          ]
-        ],
-        [
-          [
-            0.55,
-            0.3,
-            0.25
-          ],
-          [
-            0.3,
-            0.45,
-            0.35
+            0.5,
+            0.2
           ],
           [
             0.15,
-            0.25,
-            0.4
+            0.4,
+            0.77
           ]
         ]
       ],
@@ -373,9 +374,9 @@
         0.2
       ],
       "E": [
-        0.4,
+        0.38,
         0.3,
-        0.3
+        0.32
       ]
     },
     "matrix_provenance": {
@@ -442,71 +443,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.69,
-          0.16,
+          0.71,
+          0.15,
           0.04
         ],
         [
-          0.26,
+          0.24,
           0.64,
-          0.16
+          0.17
         ],
         [
           0.05,
-          0.2,
-          0.8
+          0.21,
+          0.79
         ]
       ],
       "B": [
         [
           [
-            0.8,
-            0.55,
-            0.4
+            0.78,
+            0.4,
+            0.25
           ],
           [
-            0.15,
-            0.35,
-            0.35
+            0.17,
+            0.45,
+            0.45
           ],
           [
             0.05,
-            0.1,
-            0.25
+            0.15,
+            0.3
           ]
         ],
         [
           [
-            0.25,
+            0.1,
             0.05,
+            0.05
+          ],
+          [
+            0.7,
+            0.2,
+            0.25
+          ],
+          [
+            0.2,
+            0.75,
+            0.7
+          ]
+        ],
+        [
+          [
+            0.3,
+            0.1,
             0.03
           ],
           [
             0.55,
-            0.4,
-            0.12
-          ],
-          [
-            0.2,
-            0.55,
-            0.85
-          ]
-        ],
-        [
-          [
-            0.55,
-            0.3,
-            0.25
-          ],
-          [
-            0.3,
-            0.45,
-            0.35
+            0.5,
+            0.2
           ],
           [
             0.15,
-            0.25,
-            0.4
+            0.4,
+            0.77
           ]
         ]
       ],
@@ -521,9 +522,9 @@
         0.2
       ],
       "E": [
-        0.4,
+        0.38,
         0.3,
-        0.3
+        0.32
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=16",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi).\n# In this idea, B encodes that obscurity and feature competition erode trust under cheap autonomous attacks, while security investment builds a durable trust moat."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) ∝ exp( log A[o_t, s_t] + log sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}) ),\n#   with q(s_0) initialized from D.\n# Pragmatic value (expected utility): EU(u) = sum_o q(o | u) C[o].\n# Epistemic value (expected state information gain): IG(u) = I(S'; O)\n#   = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0; action u_t ~ q(pi).\n# The pragmatic term rewards a trusted-protector position (o2); the epistemic term rewards\n# security investments that reveal hardening progress and resolve trust uncertainty."
   },
   "error": null,
   "meta": {

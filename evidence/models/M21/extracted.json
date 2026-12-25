@@ -7,70 +7,70 @@
     "A_matrix": [
       [
         0.78,
-        0.12,
+        0.14,
         0.04
       ],
       [
         0.17,
-        0.68,
-        0.18
+        0.66,
+        0.2
       ],
       [
         0.05,
         0.2,
-        0.78
+        0.76
       ]
     ],
     "B_matrix": [
       [
         [
-          0.85,
-          0.55,
-          0.3
+          0.82,
+          0.45,
+          0.25
         ],
         [
-          0.12,
-          0.35,
-          0.35
+          0.15,
+          0.45,
+          0.45
         ],
         [
           0.03,
           0.1,
-          0.35
+          0.3
         ]
       ],
       [
         [
-          0.2,
+          0.15,
           0.05,
-          0.03
+          0.04
         ],
         [
-          0.6,
-          0.35,
-          0.12
+          0.7,
+          0.5,
+          0.3
         ],
         [
-          0.2,
-          0.6,
-          0.85
+          0.15,
+          0.45,
+          0.66
         ]
       ],
       [
         [
-          0.45,
-          0.1,
-          0.05
-        ],
-        [
           0.35,
-          0.45,
-          0.15
+          0.05,
+          0.08
         ],
         [
-          0.2,
-          0.45,
-          0.8
+          0.55,
+          0.15,
+          0.35
+        ],
+        [
+          0.1,
+          0.8,
+          0.57
         ]
       ]
     ],
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief: s[0]=dismissed fringe anomaly, s[1]=independently replicated result, s[2]=paradigm-crack anomaly"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief: s'[0]=dismissed fringe, s'[1]=replicated result, s'[2]=paradigm crack"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=dismissible anomaly, o[1]=replication in progress, o[2]=firm replicated result"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index: u[0]=dismiss as fringe, u[1]=attempt independent replication, u[2]=seek theoretical reconciliation"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over the three actions (u0, u1, u2)"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief: s[0]=dismissed fringe anomaly, s[1]=independently replicated result, s[2]=paradigm-crack anomaly",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief: s'[0]=dismissed fringe, s'[1]=replicated result, s'[2]=paradigm crack",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=dismissible anomaly, o[1]=replication in progress, o[2]=firm replicated result",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index: u[0]=dismiss as fringe, u[1]=attempt independent replication, u[2]=seek theoretical reconciliation",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over the three actions (u0, u1, u2)",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Anomaly-Replication Paradigm Probe",
-    "model_annotation": "A compact categorical Active Inference model of the paradigm-crack thesis in \"Cracks in the scientific paradigm begin to show\". The decision maker is a scientific community lead or research program director who can dismiss an anomalous claim as fringe (u0), attempt independent replication (u1), or seek theoretical reconciliation (u2). Hidden state s tracks the epistemic status of the anomaly: dismissed fringe anomaly (s0), independently replicated result (s1), or paradigm-crack anomaly that forces theory revision (s2). Observations o are noisy readouts of the evidence: dismissible anomaly (o0), replication in progress (o1), and firm replicated result (o2). The preference vector C favors firm replicated anomalies over replication in progress over dismissible anomalies, and D starts mostly on the dismissed-fringe state because the essay's clues are currently treated as fringe. The model is an illustrative decision architecture, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the paradigm-crack thesis in \"Cracks in the scientific paradigm begin to show\". The decision maker is a scientific community lead or research program director choosing how to treat an anomalous observation: dismiss it as fringe (u0), attempt independent replication (u1), or seek theoretical reconciliation (u2). Hidden state s[0..2] tracks the epistemic status of the anomaly: dismissed fringe anomaly (s0), independently replicated result (s1), or paradigm-crack anomaly that forces theory revision (s2), while noisy observations o[0..2] read out a dismissible anomaly (o0), replication in progress (o1), or a firm replicated result (o2). The log-preference vector C ranks firm replicated results above replication in progress above dismissible anomalies, and the prior D starts mostly on the dismissed-fringe state, matching the essay's claim that the candidate clues are currently dismissed. Because the true status of an anomaly is only partly visible, the agent must infer whether a claim is noise, a replicated result, or a paradigm crack before spending resources on replication or theory. The intended adaptive policy replicates claimed anomalies while they look dismissible, turns to theoretical reconciliation once a result is replicated, and keeps confirming a paradigm crack with replication while returning to reconciliation if the evidence slips. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast that a paradigm shift will occur in 2027.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,76 +289,77 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 20
+      "num_timesteps": 20,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
           0.78,
-          0.12,
+          0.14,
           0.04
         ],
         [
           0.17,
-          0.68,
-          0.18
+          0.66,
+          0.2
         ],
         [
           0.05,
           0.2,
-          0.78
+          0.76
         ]
       ],
       "B": [
         [
           [
-            0.85,
-            0.55,
-            0.3
+            0.82,
+            0.45,
+            0.25
           ],
           [
-            0.12,
-            0.35,
-            0.35
+            0.15,
+            0.45,
+            0.45
           ],
           [
             0.03,
             0.1,
-            0.35
+            0.3
           ]
         ],
         [
           [
-            0.2,
+            0.15,
             0.05,
-            0.03
+            0.04
           ],
           [
-            0.6,
-            0.35,
-            0.12
+            0.7,
+            0.5,
+            0.3
           ],
           [
-            0.2,
-            0.6,
-            0.85
+            0.15,
+            0.45,
+            0.66
           ]
         ],
         [
           [
-            0.45,
-            0.1,
-            0.05
-          ],
-          [
             0.35,
-            0.45,
-            0.15
+            0.05,
+            0.08
           ],
           [
-            0.2,
-            0.45,
-            0.8
+            0.55,
+            0.15,
+            0.35
+          ],
+          [
+            0.1,
+            0.8,
+            0.57
           ]
         ]
       ],
@@ -443,70 +444,70 @@
       "A": [
         [
           0.78,
-          0.12,
+          0.14,
           0.04
         ],
         [
           0.17,
-          0.68,
-          0.18
+          0.66,
+          0.2
         ],
         [
           0.05,
           0.2,
-          0.78
+          0.76
         ]
       ],
       "B": [
         [
           [
-            0.85,
-            0.55,
-            0.3
+            0.82,
+            0.45,
+            0.25
           ],
           [
-            0.12,
-            0.35,
-            0.35
+            0.15,
+            0.45,
+            0.45
           ],
           [
             0.03,
             0.1,
-            0.35
+            0.3
           ]
         ],
         [
           [
-            0.2,
+            0.15,
             0.05,
-            0.03
+            0.04
           ],
           [
-            0.6,
-            0.35,
-            0.12
+            0.7,
+            0.5,
+            0.3
           ],
           [
-            0.2,
-            0.6,
-            0.85
+            0.15,
+            0.45,
+            0.66
           ]
         ],
         [
           [
-            0.45,
-            0.1,
-            0.05
-          ],
-          [
             0.35,
-            0.45,
-            0.15
+            0.05,
+            0.08
           ],
           [
-            0.2,
-            0.45,
-            0.8
+            0.55,
+            0.15,
+            0.35
+          ],
+          [
+            0.1,
+            0.8,
+            0.57
           ]
         ]
       ],
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=20",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi).\n# In this idea, B encodes that independent replication moves fringe claims toward firm replicated results and paradigm cracks, while dismissal pushes them back toward the fringe."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) ∝ exp( log A[o_t, s_t] + log sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}) ),\n#   with q(s_0) initialized from D.\n# Pragmatic value (expected utility): EU(u) = sum_o q(o | u) C[o].\n# Epistemic value (expected state information gain): IG(u) = I(S'; O)\n#   = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0; action u_t ~ q(pi).\n# The pragmatic term favors firm replicated results (o2); the epistemic term favors\n# replications that make the anomaly's epistemic status informative and reduce dismissive uncertainty."
   },
   "error": null,
   "meta": {

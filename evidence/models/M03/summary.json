@@ -12,17 +12,17 @@
   "simulation_success": true,
   "num_timesteps": 16,
   "observation_counts": [
-    5,
-    2,
-    9
+    6,
+    3,
+    7
   ],
   "action_counts": [
-    0,
-    0,
-    16
+    4,
+    3,
+    9
   ],
-  "mean_variational_free_energy": 0.9895271807909012,
-  "mean_neg_efe": 1.1388513389974833,
+  "mean_variational_free_energy": 1.0033755265176296,
+  "mean_neg_efe": 0.39114217553287745,
   "all_beliefs_valid": true,
-  "runtime_seconds": 3.1309
+  "runtime_seconds": 4.0186
 }

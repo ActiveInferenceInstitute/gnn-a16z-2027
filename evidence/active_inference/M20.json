@@ -20,13 +20,13 @@
       2,
       2,
       2,
+      0,
+      0,
       2,
       2,
       2,
-      2,
-      2,
-      2,
-      2
+      0,
+      0
     ],
     "observations": [
       1,
@@ -41,42 +41,42 @@
       2
     ],
     "action_counts": [
+      4,
       0,
-      0,
-      10
+      6
     ],
     "observation_counts": [
       3,
       2,
       5
     ],
-    "distinct_actions": 1,
-    "max_action_share": 1.0,
-    "action_entropy_normalized": 0.0,
-    "action_switch_rate": 0.0,
+    "distinct_actions": 2,
+    "max_action_share": 0.6,
+    "action_entropy_normalized": 0.6126016192893442,
+    "action_switch_rate": 0.3333333333333333,
     "mean_observed_preference": 0.5,
-    "prior_expected_preference": -0.6075,
-    "preference_gain": 1.1075,
-    "mean_chosen_expected_utility": 1.275716357607057,
-    "mean_chosen_info_gain": 0.18379969714666927,
-    "mean_chosen_neg_efe": 1.4595160547537263,
-    "policy_entropy_normalized_mean": 0.23420992687624928,
-    "max_policy_prob_mean": 0.9338180422782898,
-    "belief_entropy_initial": 0.8026488532491071,
-    "belief_entropy_final": 0.09785978301914035,
-    "belief_entropy_mean": 0.528261900024199,
-    "belief_entropy_reduction": 0.7047890702299667,
-    "efe_recomputation_max_abs_error": 1.8279171132284944e-07,
+    "prior_expected_preference": -0.6900000000000001,
+    "preference_gain": 1.19,
+    "mean_chosen_expected_utility": 0.9319051324213856,
+    "mean_chosen_info_gain": 0.269566131912115,
+    "mean_chosen_neg_efe": 1.2014712643335004,
+    "policy_entropy_normalized_mean": 0.31366356043100774,
+    "max_policy_prob_mean": 0.8227762758731842,
+    "belief_entropy_initial": 0.7915105226509828,
+    "belief_entropy_final": 0.2273667757449737,
+    "belief_entropy_mean": 0.5665363625445645,
+    "belief_entropy_reduction": 0.5641437469060091,
+    "efe_recomputation_max_abs_error": 1.5348199278175656e-07,
     "gamma": 16.0,
     "checks": {
-      "distinct_actions": false,
-      "max_action_share": false,
+      "distinct_actions": true,
+      "max_action_share": true,
       "preference_gain": true,
       "efe_recomputed": true
     },
-    "thresholds_passed": false
+    "thresholds_passed": true
   },
-  "thresholds_passed": false,
+  "thresholds_passed": true,
   "source": {
     "extracted": "models/M20/extracted.json",
     "simulation": "models/M20/simulation.json"

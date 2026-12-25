@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.85,
+        0.78,
         0.16,
         0.05
       ],
       [
-        0.11,
-        0.7,
-        0.12
+        0.17,
+        0.68,
+        0.17
       ],
       [
-        0.04,
-        0.14,
-        0.83
+        0.05,
+        0.16,
+        0.78
       ]
     ],
     "B_matrix": [
       [
         [
           0.78,
-          0.4,
-          0.18
+          0.45,
+          0.25
         ],
         [
-          0.12,
-          0.5,
-          0.37
-        ],
-        [
-          0.1,
-          0.1,
+          0.17,
+          0.42,
           0.45
+        ],
+        [
+          0.05,
+          0.13,
+          0.3
         ]
       ],
       [
         [
-          0.22,
-          0.05,
+          0.14,
+          0.06,
           0.04
         ],
         [
+          0.78,
           0.68,
-          0.7,
-          0.41
+          0.42
         ],
         [
-          0.1,
-          0.25,
-          0.55
+          0.08,
+          0.26,
+          0.54
         ]
       ],
       [
         [
-          0.55,
-          0.03,
-          0.02
-        ],
-        [
-          0.25,
-          0.27,
-          0.18
-        ],
-        [
-          0.2,
           0.7,
-          0.8
+          0.04,
+          0.1
+        ],
+        [
+          0.22,
+          0.16,
+          0.55
+        ],
+        [
+          0.08,
+          0.8,
+          0.35
         ]
       ]
     ],
@@ -80,9 +80,9 @@
       2.4
     ],
     "D_vector": [
-      0.78,
-      0.16,
-      0.06
+      0.76,
+      0.17,
+      0.07
     ],
     "E_vector": [
       0.62,
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief over s[0..2]"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s[0..2]"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation index over o[0..2]"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index over u[0..2]"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over the three actions u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief over s[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation index over o[0..2]",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index over u[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over the three actions u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Traction-First Seed Screen",
-    "model_annotation": "A compact categorical Active Inference model of the traction-first screening thesis in \"Revenue is the new pre-seed\". The decision maker is a seed investor's screening agent choosing how to evaluate a company at the first screen. Hidden state s tracks the basis of the screening relationship: an unverified proxy match built on name, school, last employer, or warm introduction (s0), verified traction measured from billing, bank, cap table, and product usage (s1), or a traction-backed commitment to a meeting or early check (s2). Observations o are noisy readouts of what the screen sees: proxy signals only (o0), verified traction numbers (o1), and a traction-backed meeting or check (o2). Actions u are screen on proxies (u0), verify traction numbers (u1), and commit to a meeting or early check (u2). The preference vector C favors traction-backed advancement over verified numbers over proxy signals, and D starts with most mass on the unverified proxy state. The model is an illustrative decision architecture, not an empirical forecast for any company or fund.",
+    "model_annotation": "A compact illustrative categorical Active Inference model of the traction-first screening thesis in \"Revenue is the new pre-seed\", where the decision maker is a seed investor's screening agent choosing how to evaluate a company at the first screen. Hidden state s tracks the basis of the screening relationship: an unverified proxy match built on name, school, last employer, or warm introduction (s0), verified traction measured from billing, bank, cap table, and product usage (s1), or a traction-backed commitment to a meeting or early check (s2). Observations o are noisy readouts of what the screen sees: proxy signals only (o0), verified traction numbers (o1), and a traction-backed meeting or check (o2). Actions u are screen on proxies (u0), verify traction numbers (u1), and commit to a meeting or early check (u2). C=(-2.5, 0.6, 2.4) orders o0 < o1 < o2, and D=(0.76, 0.17, 0.07) starts with most mass on the unverified proxy state with meaningful uncertainty, reflecting today's name-, school-, employer-, and intro-driven seed screen. Because a company cannot be directly measured without reading its systems, the screening agent must infer whether the basis of the relationship is proxy, verified traction, or commitment and act accordingly: verify numbers to escape proxies, commit once traction is verified, and keep verifying to sustain the commitment. This is an illustrative 3x3x3 categorical POMDP and not an empirical forecasting model or an investment model.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,71 +294,71 @@
     "matrices": {
       "A": [
         [
-          0.85,
+          0.78,
           0.16,
           0.05
         ],
         [
-          0.11,
-          0.7,
-          0.12
+          0.17,
+          0.68,
+          0.17
         ],
         [
-          0.04,
-          0.14,
-          0.83
+          0.05,
+          0.16,
+          0.78
         ]
       ],
       "B": [
         [
           [
             0.78,
-            0.4,
-            0.18
+            0.45,
+            0.25
           ],
           [
-            0.12,
-            0.5,
-            0.37
-          ],
-          [
-            0.1,
-            0.1,
+            0.17,
+            0.42,
             0.45
+          ],
+          [
+            0.05,
+            0.13,
+            0.3
           ]
         ],
         [
           [
-            0.22,
-            0.05,
+            0.14,
+            0.06,
             0.04
           ],
           [
+            0.78,
             0.68,
-            0.7,
-            0.41
+            0.42
           ],
           [
-            0.1,
-            0.25,
-            0.55
+            0.08,
+            0.26,
+            0.54
           ]
         ],
         [
           [
-            0.55,
-            0.03,
-            0.02
-          ],
-          [
-            0.25,
-            0.27,
-            0.18
-          ],
-          [
-            0.2,
             0.7,
-            0.8
+            0.04,
+            0.1
+          ],
+          [
+            0.22,
+            0.16,
+            0.55
+          ],
+          [
+            0.08,
+            0.8,
+            0.35
           ]
         ]
       ],
@@ -368,9 +368,9 @@
         2.4
       ],
       "D": [
-        0.78,
-        0.16,
-        0.06
+        0.76,
+        0.17,
+        0.07
       ],
       "E": [
         0.62,
@@ -442,71 +442,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.85,
+          0.78,
           0.16,
           0.05
         ],
         [
-          0.11,
-          0.7,
-          0.12
+          0.17,
+          0.68,
+          0.17
         ],
         [
-          0.04,
-          0.14,
-          0.83
+          0.05,
+          0.16,
+          0.78
         ]
       ],
       "B": [
         [
           [
             0.78,
-            0.4,
-            0.18
+            0.45,
+            0.25
           ],
           [
-            0.12,
-            0.5,
-            0.37
-          ],
-          [
-            0.1,
-            0.1,
+            0.17,
+            0.42,
             0.45
+          ],
+          [
+            0.05,
+            0.13,
+            0.3
           ]
         ],
         [
           [
-            0.22,
-            0.05,
+            0.14,
+            0.06,
             0.04
           ],
           [
+            0.78,
             0.68,
-            0.7,
-            0.41
+            0.42
           ],
           [
-            0.1,
-            0.25,
-            0.55
+            0.08,
+            0.26,
+            0.54
           ]
         ],
         [
           [
-            0.55,
-            0.03,
-            0.02
-          ],
-          [
-            0.25,
-            0.27,
-            0.18
-          ],
-          [
-            0.2,
             0.7,
-            0.8
+            0.04,
+            0.1
+          ],
+          [
+            0.22,
+            0.16,
+            0.55
+          ],
+          [
+            0.08,
+            0.8,
+            0.35
           ]
         ]
       ],
@@ -516,9 +516,9 @@
         2.4
       ],
       "D": [
-        0.78,
-        0.16,
-        0.06
+        0.76,
+        0.17,
+        0.07
       ],
       "E": [
         0.62,
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=14",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t)\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Here B encodes the screening path: verifying numbers (u1) moves mass into verified traction and committing to a meeting or check (u2) converts verified traction into a traction-backed commitment.\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi)."
+    "equations": "# Generative model for Traction-First Seed Screen:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with s in {s0=unverified proxy match, s1=verified traction, s2=traction-backed commitment},\n# o in {o0=proxy signals only, o1=verified traction numbers, o2=traction-backed meeting or check},\n# u in {u0=screen on proxies, u1=verify traction numbers, u2=commit to a meeting or early check}.\n# A[o, s] = P(o | s) is the noisy readout of screening basis; B[u, s', s] = P(s' | s, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o], with C = (C[o0], C[o1], C[o2]) = (-2.5, 0.6, 2.4).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0.\n# The pragmatic term EU(u) rewards moving beliefs toward o2 (traction-backed meeting or check)\n# and away from o0; the epistemic term IG(u) rewards verification whose outcomes sharpen belief\n# about whether the company is proxy-only, verifiably traction-backed, or committed.\n# Action selection: u_t ~ q(pi = u). At high belief in s0 the policy selects u1 (verify);\n# at high belief in s1 it selects u2 (commit); at high belief in s2 it returns to u1 to\n# re-verify traction, switching back to u2 when verification decays toward s1."
   },
   "error": null,
   "meta": {

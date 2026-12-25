@@ -1,7 +1,7 @@
 {
   "code": "M21",
   "model_file": "ideas/M21_scientific-paradigm-cracks/model.gnn.md",
-  "model_file_sha256": "af630839d911ae30d435dcbf714d7ffe6d0df0fde0b03888262b0334344dde72",
+  "model_file_sha256": "b5d689c8a8c2473996030650a77a0cb6b247cfddf3cdbdfc94faaece84b9f904",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Anomaly-Replication_Paradigm_Probe_pymdp.py",
-    "artifact_sha256": "ec9d830b9a73b7c9a85b7473ca9de77ef9e94688321807a61275af5698aa01c5",
+    "artifact_sha256": "764dc4942d51aa444cf56798e3aefba30e6d5088af55472b56e97fe145289fc6",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.7039,
-    "artifact_sha256": "ec9d830b9a73b7c9a85b7473ca9de77ef9e94688321807a61275af5698aa01c5",
+    "runtime_seconds": 3.141,
+    "artifact_sha256": "764dc4942d51aa444cf56798e3aefba30e6d5088af55472b56e97fe145289fc6",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

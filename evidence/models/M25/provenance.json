@@ -1,7 +1,7 @@
 {
   "code": "M25",
   "model_file": "ideas/M25_models-rebuild-software/model.gnn.md",
-  "model_file_sha256": "927cf6102021a915a4efd1863f29f11fc204a197d9bb8ae23a97f3b210d280e3",
+  "model_file_sha256": "7d1a2ece32f97049612017e0162020f16b5fe189670d9830a554e4b08f2d9f7f",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Specification-First_Software_Rebuild_pymdp.py",
-    "artifact_sha256": "2c06b00ed3c7f05e1dd613e227a0b576ae395638ecbc4a992cdeaae16023d058",
+    "artifact_sha256": "bfab6d95bef392f9273c9b3705a948173eb4bab3cda59ea9e8726d8ee644b8cb",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.3825,
-    "artifact_sha256": "2c06b00ed3c7f05e1dd613e227a0b576ae395638ecbc4a992cdeaae16023d058",
+    "runtime_seconds": 3.2727,
+    "artifact_sha256": "bfab6d95bef392f9273c9b3705a948173eb4bab3cda59ea9e8726d8ee644b8cb",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

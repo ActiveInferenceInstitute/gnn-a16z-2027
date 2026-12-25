@@ -1,7 +1,7 @@
 {
   "code": "M34",
   "model_file": "ideas/M34_revenue-new-pre-seed/model.gnn.md",
-  "model_file_sha256": "3512563b43af5f7e28ef845398d00b41d87cbabfcfb853bd58b47452777d3b3a",
+  "model_file_sha256": "d6f6aeff998ea5cbb1104fe939629448e40b0664dc6a01212bd639cd158f2350",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Traction-First_Seed_Screen_pymdp.py",
-    "artifact_sha256": "2f070a8f8592511fd4664e2b45fbe8cef732095592c1383640eabfcd1c9a6ec5",
+    "artifact_sha256": "76011b44a901cc1fa1bdeb272cb22238fef1c57de151b0be82df1084a7aba487",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.3994,
-    "artifact_sha256": "2f070a8f8592511fd4664e2b45fbe8cef732095592c1383640eabfcd1c9a6ec5",
+    "runtime_seconds": 3.7076,
+    "artifact_sha256": "76011b44a901cc1fa1bdeb272cb22238fef1c57de151b0be82df1084a7aba487",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

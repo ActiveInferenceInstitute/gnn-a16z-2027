@@ -6,87 +6,87 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.78,
-        0.18,
-        0.04
+        0.8,
+        0.14,
+        0.05
       ],
       [
-        0.17,
-        0.66,
-        0.16
+        0.14,
+        0.7,
+        0.17
       ],
       [
-        0.05,
+        0.06,
         0.16,
-        0.8
+        0.78
       ]
     ],
     "B_matrix": [
       [
         [
-          0.62,
-          0.2,
-          0.06
-        ],
-        [
-          0.33,
-          0.68,
-          0.24
-        ],
-        [
-          0.05,
           0.12,
-          0.7
-        ]
-      ],
-      [
-        [
-          0.3,
-          0.08,
-          0.02
+          0.12,
+          0.1
         ],
         [
-          0.52,
-          0.42,
-          0.13
+          0.78,
+          0.7,
+          0.55
         ],
         [
+          0.1,
           0.18,
-          0.5,
-          0.85
+          0.35
         ]
       ],
       [
         [
           0.55,
-          0.22,
-          0.01
+          0.05,
+          0.2
         ],
         [
-          0.28,
-          0.38,
-          0.09
+          0.42,
+          0.18,
+          0.55
         ],
         [
-          0.17,
-          0.4,
-          0.9
+          0.03,
+          0.77,
+          0.25
+        ]
+      ],
+      [
+        [
+          0.75,
+          0.35,
+          0.03
+        ],
+        [
+          0.2,
+          0.55,
+          0.12
+        ],
+        [
+          0.05,
+          0.1,
+          0.85
         ]
       ]
     ],
     "C_vector": [
-      -2.4,
-      -0.3,
-      2.1
+      -2.2,
+      -0.1,
+      2.2
     ],
     "D_vector": [
-      0.6,
-      0.28,
+      0.66,
+      0.22,
       0.12
     ],
     "E_vector": [
-      0.45,
-      0.33,
+      0.46,
+      0.32,
       0.22
     ],
     "state_variables": [
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief over s[0]=off-target/uncalibrated, s[1]=promising under live test, s[2]=validated outcome"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s'[0]=off-target/uncalibrated, s'[1]=promising under live test, s'[2]=validated outcome"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=prediction-reality gap, o[1]=promising unconfirmed signal, o[2]=validated goal progress"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index: u[0]=simulate candidates, u[1]=small live pilot, u[2]=scale validated move"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over the three actions u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief over s[0]=off-target/uncalibrated, s[1]=promising under live test, s[2]=validated outcome",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s'[0]=off-target/uncalibrated, s'[1]=promising under live test, s'[2]=validated outcome",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=prediction-reality gap, o[1]=promising unconfirmed signal, o[2]=validated goal progress",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index: u[0]=simulate candidates, u[1]=small live pilot, u[2]=scale validated move",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over the three actions u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Goal-to-Experiment Business Loop",
-    "model_annotation": "A compact categorical Active Inference model of the goal-to-experiment loop in \"Every team operates like engineering\", in which the decision maker is an experiment-orchestrating agent (or the business experiment system guiding it) pursuing a measurable business goal such as more qualified leads on the same budget. Hidden state s tracks how far the loop has progressed: off-target and uncalibrated (s0), a promising candidate under live test (s1), or a validated outcome (s2). Observations o are noisy readouts of experiment evidence—a prediction-reality gap (o0), a promising but unconfirmed signal (o1), and validated goal progress (o2)—and actions u are simulate candidates cheaply (u0), run a small live pilot (u1), and scale a validated move while recording the decision (u2). The preference vector C favors validated goal progress (o2 > o1 > o0), and D starts most mass on the uncalibrated state. This is a coarse illustrative decision architecture, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the goal-to-experiment loop in \"Every team operates like engineering\", in which the decision maker is an experiment-orchestrating agent (or the business experiment system guiding it) pursuing a measurable business goal such as more qualified leads on the same budget. Hidden state s[0] is off-target and uncalibrated, s[1] is a promising candidate under live test, and s[2] is a validated outcome; observations o[0] are a prediction-reality gap, o[1] is a promising but unconfirmed signal, and o[2] is validated goal progress; actions u[0] simulate candidates cheaply, u[1] run a small live pilot, and u[2] scale a validated move while recording the decision. The preference vector C orders observations o[2] > o[1] > o[0], and the prior D starts mostly in the uncalibrated state s[0] with residual uncertainty over s[1] and s[2]. Because the true progress of an experiment is not directly observed—only noisy evidence arrives—the agent must infer whether a result reflects validation, a promising signal, or still-uncalibrated simulation. The redesigned transitions make action suitability belief-contingent: simulation is favored while uncalibrated, piloting once a candidate is live, and scaling only once validation is credible, while premature scaling or unnecessary simulation disturbs a validated state. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,92 +289,93 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 12
+      "num_timesteps": 12,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.78,
-          0.18,
-          0.04
+          0.8,
+          0.14,
+          0.05
         ],
         [
-          0.17,
-          0.66,
-          0.16
+          0.14,
+          0.7,
+          0.17
         ],
         [
-          0.05,
+          0.06,
           0.16,
-          0.8
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.62,
-            0.2,
-            0.06
-          ],
-          [
-            0.33,
-            0.68,
-            0.24
-          ],
-          [
-            0.05,
             0.12,
-            0.7
-          ]
-        ],
-        [
-          [
-            0.3,
-            0.08,
-            0.02
+            0.12,
+            0.1
           ],
           [
-            0.52,
-            0.42,
-            0.13
+            0.78,
+            0.7,
+            0.55
           ],
           [
+            0.1,
             0.18,
-            0.5,
-            0.85
+            0.35
           ]
         ],
         [
           [
             0.55,
-            0.22,
-            0.01
+            0.05,
+            0.2
           ],
           [
-            0.28,
-            0.38,
-            0.09
+            0.42,
+            0.18,
+            0.55
           ],
           [
-            0.17,
-            0.4,
-            0.9
+            0.03,
+            0.77,
+            0.25
+          ]
+        ],
+        [
+          [
+            0.75,
+            0.35,
+            0.03
+          ],
+          [
+            0.2,
+            0.55,
+            0.12
+          ],
+          [
+            0.05,
+            0.1,
+            0.85
           ]
         ]
       ],
       "C": [
-        -2.4,
-        -0.3,
-        2.1
+        -2.2,
+        -0.1,
+        2.2
       ],
       "D": [
-        0.6,
-        0.28,
+        0.66,
+        0.22,
         0.12
       ],
       "E": [
-        0.45,
-        0.33,
+        0.46,
+        0.32,
         0.22
       ]
     },
@@ -442,87 +443,87 @@
     "initial_parameterization": {
       "A": [
         [
-          0.78,
-          0.18,
-          0.04
+          0.8,
+          0.14,
+          0.05
         ],
         [
-          0.17,
-          0.66,
-          0.16
+          0.14,
+          0.7,
+          0.17
         ],
         [
-          0.05,
+          0.06,
           0.16,
-          0.8
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.62,
-            0.2,
-            0.06
-          ],
-          [
-            0.33,
-            0.68,
-            0.24
-          ],
-          [
-            0.05,
             0.12,
-            0.7
-          ]
-        ],
-        [
-          [
-            0.3,
-            0.08,
-            0.02
+            0.12,
+            0.1
           ],
           [
-            0.52,
-            0.42,
-            0.13
+            0.78,
+            0.7,
+            0.55
           ],
           [
+            0.1,
             0.18,
-            0.5,
-            0.85
+            0.35
           ]
         ],
         [
           [
             0.55,
-            0.22,
-            0.01
+            0.05,
+            0.2
           ],
           [
-            0.28,
-            0.38,
-            0.09
+            0.42,
+            0.18,
+            0.55
           ],
           [
-            0.17,
-            0.4,
-            0.9
+            0.03,
+            0.77,
+            0.25
+          ]
+        ],
+        [
+          [
+            0.75,
+            0.35,
+            0.03
+          ],
+          [
+            0.2,
+            0.55,
+            0.12
+          ],
+          [
+            0.05,
+            0.1,
+            0.85
           ]
         ]
       ],
       "C": [
-        -2.4,
-        -0.3,
-        2.1
+        -2.2,
+        -0.1,
+        2.2
       ],
       "D": [
-        0.6,
-        0.28,
+        0.66,
+        0.22,
         0.12
       ],
       "E": [
-        0.45,
-        0.33,
+        0.46,
+        0.32,
         0.22
       ]
     },
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t)\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi).\n# Here B makes cheap simulated experiments strong for exploration, small live pilots the main route to validation, and premature scaling likely to regress."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=prediction-reality gap, o[1]=promising unconfirmed signal,\n# o[2]=validated goal progress, and s[0]=off-target/uncalibrated, s[1]=promising under live test,\n# s[2]=validated outcome; B[u, s_next, s_prev] = P(s_next | s_prev, u) for\n# u[0]=simulate candidates, u[1]=small live pilot, u[2]=scale validated move.\n# Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s').\n# Bayesian belief update after observation o_t:\n#   q(s_t) = sigma( log A[:, o_t] + log E_{q(s_{t-1})}[ B[u_{t-1}, :, s_{t-1}] ] ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o],\n#   which rewards actions whose predicted observations move toward o[2]=validated goal progress.\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ),\n#   which rewards probes that distinguish uncalibrated simulation from live validation.\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u),\n#   where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)), with gamma = 16.\n# Model-specific reading: while belief favors s[0], simulation u[0] has the best EU+IG;\n# once belief shifts to s[1], the pilot u[1] becomes preferred; once s[2] is credible,\n# scaling u[2] is preferred while u[0]/u[1] disturb the validated state."
   },
   "error": null,
   "meta": {

@@ -6,87 +6,87 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.74,
-        0.17,
-        0.04
+        0.82,
+        0.13,
+        0.05
       ],
       [
-        0.18,
-        0.67,
-        0.14
+        0.13,
+        0.72,
+        0.15
       ],
       [
-        0.08,
-        0.16,
-        0.82
+        0.05,
+        0.15,
+        0.8
       ]
     ],
     "B_matrix": [
       [
         [
-          0.76,
-          0.46,
-          0.08
-        ],
-        [
-          0.14,
-          0.3,
-          0.14
+          0.88,
+          0.48,
+          0.25
         ],
         [
           0.1,
-          0.24,
-          0.78
+          0.47,
+          0.45
+        ],
+        [
+          0.02,
+          0.05,
+          0.3
         ]
       ],
       [
         [
-          0.2,
+          0.42,
+          0.1,
+          0.18
+        ],
+        [
+          0.52,
+          0.44,
+          0.52
+        ],
+        [
           0.06,
+          0.46,
+          0.3
+        ]
+      ],
+      [
+        [
+          0.62,
+          0.12,
           0.03
         ],
         [
-          0.58,
-          0.36,
-          0.12
+          0.34,
+          0.45,
+          0.1
         ],
         [
-          0.22,
-          0.58,
-          0.85
-        ]
-      ],
-      [
-        [
-          0.28,
-          0.05,
-          0.02
-        ],
-        [
-          0.48,
-          0.25,
-          0.08
-        ],
-        [
-          0.24,
-          0.7,
-          0.9
+          0.04,
+          0.43,
+          0.87
         ]
       ]
     ],
     "C_vector": [
-      -2.3,
+      -2.2,
       0.0,
       2.2
     ],
     "D_vector": [
       0.66,
-      0.22,
-      0.12
+      0.21,
+      0.13
     ],
     "E_vector": [
-      0.44,
-      0.34,
+      0.46,
+      0.32,
       0.22
     ],
     "state_variables": [
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief over s[0]=blocked, s[1]=coordination in progress, s[2]=unlocked and diffusing"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s'[0]=blocked, s'[1]=coordination in progress, s'[2]=unlocked and diffusing"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=stalled and misaligned, o[1]=responsive engagement, o[2]=aligned adoption"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index: u[0]=push autonomously, u[1]=call the right human, u[2]=parallelize stakeholder outreach"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over the three actions u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief over s[0]=blocked, s[1]=coordination in progress, s[2]=unlocked and diffusing",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s'[0]=blocked, s'[1]=coordination in progress, s'[2]=unlocked and diffusing",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=stalled and misaligned, o[1]=responsive engagement, o[2]=aligned adoption",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index: u[0]=push autonomously, u[1]=call the right human, u[2]=parallelize stakeholder outreach",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over the three actions u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Coordination-Aware Change Agent",
-    "model_annotation": "A compact categorical Active Inference model of the coordination capability thesis in \"Human coordination becomes a model capability\", in which the decision maker is an enterprise change agent, a model pursuing a long-horizon reorganization or diffusion objective, choosing how to handle an organizational coordination bottleneck. Hidden state s tracks coordination progress: coordination blocked (s0), human coordination in progress (s1), or coordination unlocked and diffusing (s2). Observations o are noisy readouts of organizational response—stalled and misaligned (o0), responsive engagement (o1), and aligned adoption (o2)—and actions u are push autonomously through tools (u0), call the right human who can change incentives or authority (u1), and parallelize stakeholder outreach (u2). The preference vector C favors aligned adoption (o2 > o1 > o0), and D starts most mass on the blocked state. This is a coarse illustrative decision architecture, not an empirical forecast of enterprise diffusion.",
+    "model_annotation": "A compact categorical Active Inference model of the coordination capability thesis in \"Human coordination becomes a model capability\", in which the decision maker is an enterprise change agent—a model pursuing a long-horizon reorganization or diffusion objective—choosing how to handle an organizational coordination bottleneck. Hidden state s[0] is coordination blocked, s[1] is human coordination in progress, and s[2] is coordination unlocked and diffusing; observations o[0] are stalled and misaligned, o[1] is responsive engagement, and o[2] is aligned adoption; actions u[0] push autonomously through tools, u[1] call the right human who can change incentives or authority, and u[2] parallelize stakeholder outreach. The preference vector C favors aligned adoption o[2] > o[1] > o[0], and the prior D starts mostly in the coordination-blocked state s[0] with residual uncertainty. Because the agent cannot directly observe whether stakeholders are actually aligned or merely responsive—only noisy signals of refusal, engagement, or adoption arrive—it must infer the coordination state. The redesigned transitions make action suitability belief-contingent: autonomous pushing stalls in blockage, calling the right human is the strongest route out of blockage into engagement and remains strong into adoption, and parallel stakeholder outreach becomes the strongest route once engagement exists and sustains diffusion. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,92 +289,93 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 12
+      "num_timesteps": 12,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.74,
-          0.17,
-          0.04
+          0.82,
+          0.13,
+          0.05
         ],
         [
-          0.18,
-          0.67,
-          0.14
+          0.13,
+          0.72,
+          0.15
         ],
         [
-          0.08,
-          0.16,
-          0.82
+          0.05,
+          0.15,
+          0.8
         ]
       ],
       "B": [
         [
           [
-            0.76,
-            0.46,
-            0.08
-          ],
-          [
-            0.14,
-            0.3,
-            0.14
+            0.88,
+            0.48,
+            0.25
           ],
           [
             0.1,
-            0.24,
-            0.78
+            0.47,
+            0.45
+          ],
+          [
+            0.02,
+            0.05,
+            0.3
           ]
         ],
         [
           [
-            0.2,
+            0.42,
+            0.1,
+            0.18
+          ],
+          [
+            0.52,
+            0.44,
+            0.52
+          ],
+          [
             0.06,
+            0.46,
+            0.3
+          ]
+        ],
+        [
+          [
+            0.62,
+            0.12,
             0.03
           ],
           [
-            0.58,
-            0.36,
-            0.12
+            0.34,
+            0.45,
+            0.1
           ],
           [
-            0.22,
-            0.58,
-            0.85
-          ]
-        ],
-        [
-          [
-            0.28,
-            0.05,
-            0.02
-          ],
-          [
-            0.48,
-            0.25,
-            0.08
-          ],
-          [
-            0.24,
-            0.7,
-            0.9
+            0.04,
+            0.43,
+            0.87
           ]
         ]
       ],
       "C": [
-        -2.3,
+        -2.2,
         0.0,
         2.2
       ],
       "D": [
         0.66,
-        0.22,
-        0.12
+        0.21,
+        0.13
       ],
       "E": [
-        0.44,
-        0.34,
+        0.46,
+        0.32,
         0.22
       ]
     },
@@ -442,87 +443,87 @@
     "initial_parameterization": {
       "A": [
         [
-          0.74,
-          0.17,
-          0.04
+          0.82,
+          0.13,
+          0.05
         ],
         [
-          0.18,
-          0.67,
-          0.14
+          0.13,
+          0.72,
+          0.15
         ],
         [
-          0.08,
-          0.16,
-          0.82
+          0.05,
+          0.15,
+          0.8
         ]
       ],
       "B": [
         [
           [
-            0.76,
-            0.46,
-            0.08
-          ],
-          [
-            0.14,
-            0.3,
-            0.14
+            0.88,
+            0.48,
+            0.25
           ],
           [
             0.1,
-            0.24,
-            0.78
+            0.47,
+            0.45
+          ],
+          [
+            0.02,
+            0.05,
+            0.3
           ]
         ],
         [
           [
-            0.2,
+            0.42,
+            0.1,
+            0.18
+          ],
+          [
+            0.52,
+            0.44,
+            0.52
+          ],
+          [
             0.06,
+            0.46,
+            0.3
+          ]
+        ],
+        [
+          [
+            0.62,
+            0.12,
             0.03
           ],
           [
-            0.58,
-            0.36,
-            0.12
+            0.34,
+            0.45,
+            0.1
           ],
           [
-            0.22,
-            0.58,
-            0.85
-          ]
-        ],
-        [
-          [
-            0.28,
-            0.05,
-            0.02
-          ],
-          [
-            0.48,
-            0.25,
-            0.08
-          ],
-          [
-            0.24,
-            0.7,
-            0.9
+            0.04,
+            0.43,
+            0.87
           ]
         ]
       ],
       "C": [
-        -2.3,
+        -2.2,
         0.0,
         2.2
       ],
       "D": [
         0.66,
-        0.22,
-        0.12
+        0.21,
+        0.13
       ],
       "E": [
-        0.44,
-        0.34,
+        0.46,
+        0.32,
         0.22
       ]
     },
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t)\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi).\n# Here B makes autonomous tool use stall against coordination blocks, calling the right human the strongest route out of blockage, and parallel outreach the strongest route from engagement to diffusion."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=stalled and misaligned, o[1]=responsive engagement, o[2]=aligned adoption,\n# and s[0]=coordination blocked, s[1]=human coordination in progress, s[2]=coordination unlocked\n# and diffusing; B[u, s_next, s_prev] = P(s_next | s_prev, u) for u[0]=push autonomously,\n# u[1]=call the right human, u[2]=parallelize stakeholder outreach.\n# Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s').\n# Bayesian belief update after observation o_t:\n#   q(s_t) = sigma( log A[:, o_t] + log E_{q(s_{t-1})}[ B[u_{t-1}, :, s_{t-1}] ] ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o],\n#   which rewards actions whose predicted observations move toward o[2]=aligned adoption.\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ),\n#   which rewards outreach that distinguishes a stalled from a responsive or aligned organization.\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u),\n#   where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)), with gamma = 16.\n# Model-specific reading: while belief favors s[0], calling the right human u[1] beats autonomous\n# pushing u[0] and parallel outreach u[2]; once belief shifts to s[1], u[1] and u[2] both advance\n# adoption with u[1] slightly favored; once s[2] is credible, parallel outreach u[2] sustains diffusion."
   },
   "error": null,
   "meta": {

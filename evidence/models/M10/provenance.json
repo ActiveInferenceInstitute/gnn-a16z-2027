@@ -1,7 +1,7 @@
 {
   "code": "M10",
   "model_file": "ideas/M10_multi-enterprise-agents/model.gnn.md",
-  "model_file_sha256": "e8e611160ae2afb6c1c5ee32faffd9c9837810019406f1f087496e2d85f1a59c",
+  "model_file_sha256": "29d9997466fcccf62d6420a06ba580bd44f398e2fd57882822d9eba38eeb21e7",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Verifiable_Cross-Enterprise_Delegation_pymdp.py",
-    "artifact_sha256": "fea3707ee9c638b61d0f31ae91b2ff34ce87c0e8d2696f789ea163ed71b5d8af",
+    "artifact_sha256": "4520f22fbe1445e38cb44aeb314bdffc310e18284fdadd6c11b60a7775b206bf",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.325,
-    "artifact_sha256": "fea3707ee9c638b61d0f31ae91b2ff34ce87c0e8d2696f789ea163ed71b5d8af",
+    "runtime_seconds": 3.8757,
+    "artifact_sha256": "4520f22fbe1445e38cb44aeb314bdffc310e18284fdadd6c11b60a7775b206bf",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

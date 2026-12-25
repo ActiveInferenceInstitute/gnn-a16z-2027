@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.84,
-        0.14,
-        0.04
+        0.78,
+        0.16,
+        0.05
       ],
       [
-        0.12,
-        0.72,
-        0.15
+        0.17,
+        0.68,
+        0.17
       ],
       [
-        0.04,
-        0.14,
-        0.81
+        0.05,
+        0.16,
+        0.78
       ]
     ],
     "B_matrix": [
       [
         [
-          0.85,
+          0.78,
           0.45,
-          0.18
+          0.25
         ],
         [
-          0.11,
-          0.45,
-          0.37
-        ],
-        [
-          0.04,
-          0.1,
+          0.17,
+          0.42,
           0.45
+        ],
+        [
+          0.05,
+          0.13,
+          0.3
         ]
       ],
       [
         [
-          0.22,
+          0.14,
           0.06,
           0.04
         ],
         [
-          0.65,
-          0.64,
-          0.41
+          0.78,
+          0.68,
+          0.42
         ],
         [
-          0.13,
-          0.3,
-          0.55
+          0.08,
+          0.26,
+          0.54
         ]
       ],
       [
         [
-          0.2,
-          0.03,
-          0.02
-        ],
-        [
-          0.38,
-          0.27,
-          0.18
-        ],
-        [
-          0.42,
           0.7,
-          0.8
+          0.04,
+          0.1
+        ],
+        [
+          0.22,
+          0.16,
+          0.55
+        ],
+        [
+          0.08,
+          0.8,
+          0.35
         ]
       ]
     ],
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief over s[0..2]"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s[0..2]"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation index over o[0..2]"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index over u[0..2]"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over the three actions u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief over s[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation index over o[0..2]",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index over u[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over the three actions u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Accountable-Cofounder Escalation",
-    "model_annotation": "A compact categorical Active Inference model of the accountability thesis in \"Your agents don’t have skin in the game\". The decision maker is a solo founder deciding how to pressure-test a consequential assumption or avoidant decision when AI agents can execute but have no stake in the outcome. Hidden state s tracks the accountability status of the decision: unchecked assumption or avoidance (s0), accountable challenge engaged by a trusted human counterpart (s1), or shared-consequence commitment (s2). Observations o are noisy readouts of that status: stake-free agreement or avoidance (o0), a trusted objection raised (o1), and a shared decision with stakes (o2). Actions u are ask the agent (u0), consult an accountable counterpart such as an involved investor, founder peer, or equity-holding early hire (u1), and bind a counterpart into the outcome with real stakes and room to disagree (u2). The preference vector C favors shared-consequence commitment over trusted objection over stake-free agreement, and D starts with most mass on the unchecked-assumption state. The model is an illustrative decision architecture, not an empirical forecast for any founder or company.",
+    "model_annotation": "A compact illustrative categorical Active Inference model of the accountability thesis in \"Your agents don’t have skin in the game\", where the decision maker is a solo founder deciding how to pressure-test a consequential assumption or avoidant decision when AI agents can execute but have no stake in the outcome. Hidden state s tracks the accountability status of the decision: an unchecked assumption or avoidance pattern (s0), an accountable challenge engaged by a trusted human counterpart (s1), or a shared-consequence commitment with real stakes (s2). Observations o are noisy readouts of that status: stake-free agreement or avoidance (o0), a trusted objection raised (o1), and a shared decision with stakes (o2). Actions u are ask the agent (u0), consult an accountable counterpart such as an involved investor, founder peer, or early hire with equity (u1), and bind a counterpart into the outcome through meaningful equity or shared commitments (u2). C=(-2.6, 0.4, 2.2) orders o0 < o1 < o2, and D=(0.72, 0.19, 0.09) starts with most mass on the unchecked-assumption state with meaningful uncertainty because execution agents are the default and no accountable counterpart has yet been engaged. Because accountability status is not directly observed and agent agreement is easy to mistake for judgment, the founder must infer it and act accordingly: consult a counterpart to surface a trusted objection, bind that counterpart into shared consequences once a challenge is real, and keep consulting to sustain the commitment. This is an illustrative 3x3x3 categorical POMDP and not an empirical forecast or evidence that cofounders outperform solo founders.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,71 +294,71 @@
     "matrices": {
       "A": [
         [
-          0.84,
-          0.14,
-          0.04
+          0.78,
+          0.16,
+          0.05
         ],
         [
-          0.12,
-          0.72,
-          0.15
+          0.17,
+          0.68,
+          0.17
         ],
         [
-          0.04,
-          0.14,
-          0.81
+          0.05,
+          0.16,
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.85,
+            0.78,
             0.45,
-            0.18
+            0.25
           ],
           [
-            0.11,
-            0.45,
-            0.37
-          ],
-          [
-            0.04,
-            0.1,
+            0.17,
+            0.42,
             0.45
+          ],
+          [
+            0.05,
+            0.13,
+            0.3
           ]
         ],
         [
           [
-            0.22,
+            0.14,
             0.06,
             0.04
           ],
           [
-            0.65,
-            0.64,
-            0.41
+            0.78,
+            0.68,
+            0.42
           ],
           [
-            0.13,
-            0.3,
-            0.55
+            0.08,
+            0.26,
+            0.54
           ]
         ],
         [
           [
-            0.2,
-            0.03,
-            0.02
-          ],
-          [
-            0.38,
-            0.27,
-            0.18
-          ],
-          [
-            0.42,
             0.7,
-            0.8
+            0.04,
+            0.1
+          ],
+          [
+            0.22,
+            0.16,
+            0.55
+          ],
+          [
+            0.08,
+            0.8,
+            0.35
           ]
         ]
       ],
@@ -442,71 +442,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.84,
-          0.14,
-          0.04
+          0.78,
+          0.16,
+          0.05
         ],
         [
-          0.12,
-          0.72,
-          0.15
+          0.17,
+          0.68,
+          0.17
         ],
         [
-          0.04,
-          0.14,
-          0.81
+          0.05,
+          0.16,
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.85,
+            0.78,
             0.45,
-            0.18
+            0.25
           ],
           [
-            0.11,
-            0.45,
-            0.37
-          ],
-          [
-            0.04,
-            0.1,
+            0.17,
+            0.42,
             0.45
+          ],
+          [
+            0.05,
+            0.13,
+            0.3
           ]
         ],
         [
           [
-            0.22,
+            0.14,
             0.06,
             0.04
           ],
           [
-            0.65,
-            0.64,
-            0.41
+            0.78,
+            0.68,
+            0.42
           ],
           [
-            0.13,
-            0.3,
-            0.55
+            0.08,
+            0.26,
+            0.54
           ]
         ],
         [
           [
-            0.2,
-            0.03,
-            0.02
-          ],
-          [
-            0.38,
-            0.27,
-            0.18
-          ],
-          [
-            0.42,
             0.7,
-            0.8
+            0.04,
+            0.1
+          ],
+          [
+            0.22,
+            0.16,
+            0.55
+          ],
+          [
+            0.08,
+            0.8,
+            0.35
           ]
         ]
       ],
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=10",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t)\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Here B encodes the accountability escalation ladder: asking the agent alone (u0) stays with or regresses to unchecked assumptions, consulting a counterpart (u1) moves toward accountable challenge, and binding a counterpart into the outcome (u2) reaches shared-consequence commitment.\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi)."
+    "equations": "# Generative model for Accountable-Cofounder Escalation:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with s in {s0=unchecked assumption, s1=accountable challenge engaged, s2=shared-consequence commitment},\n# o in {o0=stake-free agreement or avoidance, o1=trusted objection raised, o2=shared decision with stakes},\n# u in {u0=ask the agent, u1=consult an accountable counterpart, u2=bind a counterpart into the outcome}.\n# A[o, s] = P(o | s) is the noisy readout of accountability status; B[u, s', s] = P(s' | s, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o], with C = (C[o0], C[o1], C[o2]) = (-2.6, 0.4, 2.2).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0.\n# The pragmatic term EU(u) rewards moving beliefs toward o2 (shared decision with stakes) and\n# away from o0; the epistemic term IG(u) rewards actions whose outcomes sharpen belief about\n# whether an assumption is unchecked, challenged, or jointly owned.\n# Action selection: u_t ~ q(pi = u). At high belief in s0 the policy selects u1 (consult);\n# at high belief in s1 it selects u2 (bind into the outcome); at high belief in s2 it returns\n# to u1 to keep accountable judgment in the loop, switching back to u2 when commitment decays."
   },
   "error": null,
   "meta": {

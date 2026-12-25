@@ -26,51 +26,51 @@
         [
           0.75,
           0.35,
-          0.15
+          0.04
         ],
         [
           0.2,
           0.55,
-          0.2
+          0.11
         ],
         [
           0.05,
           0.1,
-          0.65
+          0.85
         ]
       ],
       [
         [
-          0.2,
+          0.4,
           0.1,
-          0.05
-        ],
-        [
-          0.65,
-          0.6,
-          0.3
-        ],
-        [
-          0.15,
-          0.3,
-          0.65
-        ]
-      ],
-      [
-        [
-          0.2,
-          0.05,
-          0.03
-        ],
-        [
-          0.3,
-          0.25,
           0.1
         ],
         [
-          0.5,
-          0.7,
-          0.87
+          0.55,
+          0.65,
+          0.38
+        ],
+        [
+          0.05,
+          0.25,
+          0.52
+        ]
+      ],
+      [
+        [
+          0.65,
+          0.05,
+          0.05
+        ],
+        [
+          0.28,
+          0.4,
+          0.38
+        ],
+        [
+          0.07,
+          0.55,
+          0.57
         ]
       ]
     ],
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current belief: s[0]=spoken thought, s[1]=machine-mediated writing, s[2]=analytically distanced writing"
       },
       {
         "name": "s_prime",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=oral signal, o[1]=machine-mediated signal, o[2]=analytical signal"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Action: u[0]=dictate freely, u[1]=let the machine compose, u[2]=step back and edit"
       },
       {
         "name": "π",
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current belief: s[0]=spoken thought, s[1]=machine-mediated writing, s[2]=analytically distanced writing",
         "index": 0,
         "role": "factor"
       },
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=oral signal, o[1]=machine-mediated signal, o[2]=analytical signal",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Action: u[0]=dictate freely, u[1]=let the machine compose, u[2]=step back and edit",
         "index": 0,
         "role": "factor"
       },
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Voice-to-Writing Thought Loop",
-    "model_annotation": "A compact categorical Active Inference model of the fourth age of orality in \"We're entering the fourth age of orality\". The decision maker is a thinker or writer choosing among dictating freely (u0), letting the machine compose (u1), and stepping back and editing (u2). Hidden states s track whether thought is spoken (s0), machine-mediated writing (s1), or analytically distanced writing (s2). Observations o are noisy signals of raw oral output (o0), machine-mediated output (o1), and analytical distance (o2). Preference C favors o2 over o1 over o0, and the model is an illustrative decision architecture, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the fourth age of orality in \"We're entering the fourth age of orality\". The decision maker is a thinker or writer choosing among dictating freely (u0), letting the machine compose (u1), and stepping back and editing (u2). Hidden states track whether thought is raw spoken thought (s0), machine-mediated writing (s1), or analytically distanced writing (s2), inferred from noisy oral (o0), machine-mediated (o1), and analytical (o2) signals. Preference C favors o2 over o1 over o0, and prior D starts mostly in spoken thought as voice-first writing spreads. The transition tensor makes the thought-loop move state-contingent: letting the machine compose turns spoken thought into machine-mediated writing, stepping back and editing turns machine-mediated writing into analytical distance, and dictating freely best sustains analytical distance once a literate mind has it (as the essay notes, Milton dictated Paradise Lost) while slipping back when thought is still raw. The expected policy therefore composes, edits, and then dictates from analytical distance, switching back to composition or editing when speech regresses; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,7 +289,8 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 12
+      "num_timesteps": 12,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
@@ -314,51 +315,51 @@
           [
             0.75,
             0.35,
-            0.15
+            0.04
           ],
           [
             0.2,
             0.55,
-            0.2
+            0.11
           ],
           [
             0.05,
             0.1,
-            0.65
+            0.85
           ]
         ],
         [
           [
-            0.2,
+            0.4,
             0.1,
-            0.05
-          ],
-          [
-            0.65,
-            0.6,
-            0.3
-          ],
-          [
-            0.15,
-            0.3,
-            0.65
-          ]
-        ],
-        [
-          [
-            0.2,
-            0.05,
-            0.03
-          ],
-          [
-            0.3,
-            0.25,
             0.1
           ],
           [
-            0.5,
-            0.7,
-            0.87
+            0.55,
+            0.65,
+            0.38
+          ],
+          [
+            0.05,
+            0.25,
+            0.52
+          ]
+        ],
+        [
+          [
+            0.65,
+            0.05,
+            0.05
+          ],
+          [
+            0.28,
+            0.4,
+            0.38
+          ],
+          [
+            0.07,
+            0.55,
+            0.57
           ]
         ]
       ],
@@ -462,51 +463,51 @@
           [
             0.75,
             0.35,
-            0.15
+            0.04
           ],
           [
             0.2,
             0.55,
-            0.2
+            0.11
           ],
           [
             0.05,
             0.1,
-            0.65
+            0.85
           ]
         ],
         [
           [
-            0.2,
+            0.4,
             0.1,
-            0.05
-          ],
-          [
-            0.65,
-            0.6,
-            0.3
-          ],
-          [
-            0.15,
-            0.3,
-            0.65
-          ]
-        ],
-        [
-          [
-            0.2,
-            0.05,
-            0.03
-          ],
-          [
-            0.3,
-            0.25,
             0.1
           ],
           [
-            0.5,
-            0.7,
-            0.87
+            0.55,
+            0.65,
+            0.38
+          ],
+          [
+            0.05,
+            0.25,
+            0.52
+          ]
+        ],
+        [
+          [
+            0.65,
+            0.05,
+            0.05
+          ],
+          [
+            0.28,
+            0.4,
+            0.38
+          ],
+          [
+            0.07,
+            0.55,
+            0.57
           ]
         ]
       ],
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# B encodes how free dictation stays oral, machine mediation forms machine-mediated writing, and stepping back and editing yields analytical distance.\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi)."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# where A[o,s] = P(o | s) maps s[0]=spoken thought, s[1]=machine-mediated writing, s[2]=analytically\n# distanced writing to o[0]=oral, o[1]=machine-mediated, o[2]=analytical signals, and B[u,s',s] =\n# P(s_next | s_prev, u) for u[0]=dictate freely, u[1]=let the machine compose, u[2]=step back and edit.\n# Prediction after action u: q(s') = B[u] q(s), and q(o | u) = A q(s') = A B[u] q(s).\n# Bayesian belief update after observing o_t at time t (with u_{t-1} the previous action):\n#   q(s_t) ∝ exp( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).\n# Pragmatic value (expected utility over thought-form signals):\n#   EU(u) = sum_o q(o | u) C[o], with C ordering o[2] > o[1] > o[0].\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log( A[o,s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.\n# Policy posterior with policy precision gamma = 16:\n#   q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) / sum_v E[v] exp(gamma * neg-EFE(v)).\n# Reading: EU pulls the thinker toward analytically distanced writing (s2, o2), while IG makes\n# composing and editing informative when the current thought form is uncertain; the selected\n# policy should let the machine compose from spoken thought, step back and edit from machine-\n# mediated writing, and dictate freely once analytical distance is established, switching back\n# when dictation or composition slips toward oral or machine-mediated output."
   },
   "error": null,
   "meta": {

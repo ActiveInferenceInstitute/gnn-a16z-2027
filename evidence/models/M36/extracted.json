@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.84,
-        0.15,
-        0.04
+        0.78,
+        0.16,
+        0.05
       ],
       [
-        0.12,
-        0.71,
-        0.14
+        0.17,
+        0.68,
+        0.17
       ],
       [
-        0.04,
-        0.14,
-        0.82
+        0.05,
+        0.16,
+        0.78
       ]
     ],
     "B_matrix": [
       [
         [
-          0.84,
+          0.78,
+          0.45,
+          0.25
+        ],
+        [
+          0.17,
           0.42,
-          0.17
+          0.45
         ],
         [
-          0.12,
-          0.48,
-          0.35
-        ],
-        [
-          0.04,
-          0.1,
-          0.48
+          0.05,
+          0.13,
+          0.3
         ]
       ],
       [
         [
-          0.19,
-          0.05,
+          0.14,
+          0.06,
           0.04
         ],
         [
+          0.78,
           0.68,
-          0.64,
-          0.4
+          0.42
         ],
         [
-          0.13,
-          0.31,
-          0.56
+          0.08,
+          0.26,
+          0.54
         ]
       ],
       [
         [
-          0.22,
+          0.7,
           0.04,
-          0.02
+          0.1
         ],
         [
-          0.48,
-          0.28,
-          0.17
+          0.22,
+          0.16,
+          0.55
         ],
         [
-          0.3,
-          0.68,
-          0.81
+          0.08,
+          0.8,
+          0.35
         ]
       ]
     ],
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief over s[0..2]"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s[0..2]"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation index over o[0..2]"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index over u[0..2]"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy over the three actions u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief over s[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation index over o[0..2]",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index over u[0..2]",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy over the three actions u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Revision-History Talent Signal",
-    "model_annotation": "A compact categorical Active Inference model of the revision-history thesis in \"The hiring signal is in the edit history\". The decision maker is a recruiter or hiring manager choosing how to evaluate a candidate when AI can produce a polished memo or prototype for anyone. Hidden state s tracks what the evaluation has revealed about process: a polished output with opaque process (s0), revision behavior observed under a flawed-answer exercise (s1), or verified intervention judgment where edit history shows where to intervene and what to interrogate (s2). Observations o are noisy readouts of evaluation: the finished product only (o0), revision moves and rationale (o1), and confirmed intervention judgment (o2). Actions u are judge the finished artifact (u0), run a revision interview around a plausible AI-generated answer with a consequential flaw (u1), and center the candidate's revision history in the hiring decision (u2). The preference vector C favors verified intervention judgment over observed revisions over the finished product alone, and D starts with most mass on the opaque-process state. The model is an illustrative decision architecture, not an empirical forecast or a validated hiring test.",
+    "model_annotation": "A compact illustrative categorical Active Inference model of the revision-history thesis in \"The hiring signal is in the edit history\", where the decision maker is a recruiter or hiring manager choosing how to evaluate a candidate when AI can produce a polished memo or prototype for anyone. Hidden state s tracks what the evaluation has revealed about process: a polished output with opaque process (s0), revision behavior observed under a flawed-answer exercise (s1), or verified intervention judgment where edit history shows where to intervene and what to interrogate (s2). Observations o are noisy readouts of evaluation: the finished product only (o0), revision moves and rationale (o1), and confirmed intervention judgment (o2). Actions u are judge the finished artifact (u0), run a revision interview with a plausible AI-generated answer containing a consequential flaw (u1), and center revision history in the hiring decision (u2). C=(-2.2, 0.35, 2.45) orders o0 < o1 < o2, and D=(0.70, 0.22, 0.08) starts with most mass on the opaque-process state with meaningful uncertainty, reflecting that candidates present finished products that look the same on paper. Because process quality is hidden behind a polished artifact, the evaluator must infer whether revision behavior has been surfaced and whether intervention judgment is verified before choosing an evaluation action: run a revision interview to surface moves, center revision history once behavior is observed, and keep interviewing to sustain verification. This is an illustrative 3x3x3 categorical POMDP and not an empirical forecast or a validated selection instrument.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,71 +294,71 @@
     "matrices": {
       "A": [
         [
-          0.84,
-          0.15,
-          0.04
+          0.78,
+          0.16,
+          0.05
         ],
         [
-          0.12,
-          0.71,
-          0.14
+          0.17,
+          0.68,
+          0.17
         ],
         [
-          0.04,
-          0.14,
-          0.82
+          0.05,
+          0.16,
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.84,
+            0.78,
+            0.45,
+            0.25
+          ],
+          [
+            0.17,
             0.42,
-            0.17
+            0.45
           ],
           [
-            0.12,
-            0.48,
-            0.35
-          ],
-          [
-            0.04,
-            0.1,
-            0.48
+            0.05,
+            0.13,
+            0.3
           ]
         ],
         [
           [
-            0.19,
-            0.05,
+            0.14,
+            0.06,
             0.04
           ],
           [
+            0.78,
             0.68,
-            0.64,
-            0.4
+            0.42
           ],
           [
-            0.13,
-            0.31,
-            0.56
+            0.08,
+            0.26,
+            0.54
           ]
         ],
         [
           [
-            0.22,
+            0.7,
             0.04,
-            0.02
+            0.1
           ],
           [
-            0.48,
-            0.28,
-            0.17
+            0.22,
+            0.16,
+            0.55
           ],
           [
-            0.3,
-            0.68,
-            0.81
+            0.08,
+            0.8,
+            0.35
           ]
         ]
       ],
@@ -442,71 +442,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.84,
-          0.15,
-          0.04
+          0.78,
+          0.16,
+          0.05
         ],
         [
-          0.12,
-          0.71,
-          0.14
+          0.17,
+          0.68,
+          0.17
         ],
         [
-          0.04,
-          0.14,
-          0.82
+          0.05,
+          0.16,
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.84,
+            0.78,
+            0.45,
+            0.25
+          ],
+          [
+            0.17,
             0.42,
-            0.17
+            0.45
           ],
           [
-            0.12,
-            0.48,
-            0.35
-          ],
-          [
-            0.04,
-            0.1,
-            0.48
+            0.05,
+            0.13,
+            0.3
           ]
         ],
         [
           [
-            0.19,
-            0.05,
+            0.14,
+            0.06,
             0.04
           ],
           [
+            0.78,
             0.68,
-            0.64,
-            0.4
+            0.42
           ],
           [
-            0.13,
-            0.31,
-            0.56
+            0.08,
+            0.26,
+            0.54
           ]
         ],
         [
           [
-            0.22,
+            0.7,
             0.04,
-            0.02
+            0.1
           ],
           [
-            0.48,
-            0.28,
-            0.17
+            0.22,
+            0.16,
+            0.55
           ],
           [
-            0.3,
-            0.68,
-            0.81
+            0.08,
+            0.8,
+            0.35
           ]
         ]
       ],
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=9",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t)\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Here B encodes the evaluation path: the revision interview (u1) surfaces revision moves, and centering revision history (u2) converts them into verified intervention judgment.\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.\n# Action selection: u_t ~ q(pi)."
+    "equations": "# Generative model for Revision-History Talent Signal:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with s in {s0=polished output with opaque process, s1=revision behavior observed, s2=verified intervention judgment},\n# o in {o0=finished product only, o1=revision moves and rationale, o2=intervention judgment confirmed},\n# u in {u0=judge the finished artifact, u1=run a revision interview, u2=center revision history in hiring}.\n# A[o, s] = P(o | s) is the noisy readout of process evidence; B[u, s', s] = P(s' | s, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o], with C = (C[o0], C[o1], C[o2]) = (-2.2, 0.35, 2.45).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0.\n# The pragmatic term EU(u) rewards moving beliefs toward o2 (intervention judgment confirmed)\n# and away from o0; the epistemic term IG(u) rewards revision interviews and edit-history\n# review whose outcomes distinguish polished output from verified intervention judgment.\n# Action selection: u_t ~ q(pi = u). At high belief in s0 the policy selects u1 (revision\n# interview); at high belief in s1 it selects u2 (center revision history); at high belief\n# in s2 it returns to u1 to sustain verification, switching back to u2 when verification\n# decays toward observed revisions."
   },
   "error": null,
   "meta": {

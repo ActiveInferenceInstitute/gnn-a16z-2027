@@ -1,7 +1,7 @@
 {
   "code": "M31",
   "model_file": "ideas/M31_build-with-them/model.gnn.md",
-  "model_file_sha256": "77a526eb3f7babf4b880237bb27c6f9cb8668fb3f80a2754194ea5884f6fded2",
+  "model_file_sha256": "df63246b41957dedda146e871ab9046c4d5d2217e4bc60a703b885304d090ac6",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Design-Partner_Discovery_Loop_pymdp.py",
-    "artifact_sha256": "bc6bca0ac96d3927468d7f2440294b9ad32c2f6a825f4e3ce5c3cbd17a52a257",
+    "artifact_sha256": "00f15bfbccc3bdde99c6b06650f6e2d3eb8e5b6c24132066165599b7e083aba9",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.232,
-    "artifact_sha256": "bc6bca0ac96d3927468d7f2440294b9ad32c2f6a825f4e3ce5c3cbd17a52a257",
+    "runtime_seconds": 3.6513,
+    "artifact_sha256": "00f15bfbccc3bdde99c6b06650f6e2d3eb8e5b6c24132066165599b7e083aba9",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

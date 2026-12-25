@@ -1,7 +1,7 @@
 {
   "code": "M01",
   "model_file": "ideas/M01_cost-down-everything/model.gnn.md",
-  "model_file_sha256": "b55ac4e98bf44124aa2b56e4511beded117760f0f310da2a84c28c9dd1e73235",
+  "model_file_sha256": "3a9a391ea0ffe44b0537bb466e96d2c4371dfe52835f0f3d8331446f35b9f564",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Cost-Down_Learning_Curve_pymdp.py",
-    "artifact_sha256": "8d7a7f2b7f090e36228c03eaa51ade7003d663b9e217d68d9968ccdfdaa1180d",
+    "artifact_sha256": "77465b68c5444b2a05b7177dec830c2e45fd5393470305a4f1c90ba776cddd15",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.9343,
-    "artifact_sha256": "8d7a7f2b7f090e36228c03eaa51ade7003d663b9e217d68d9968ccdfdaa1180d",
+    "runtime_seconds": 3.7477,
+    "artifact_sha256": "77465b68c5444b2a05b7177dec830c2e45fd5393470305a4f1c90ba776cddd15",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

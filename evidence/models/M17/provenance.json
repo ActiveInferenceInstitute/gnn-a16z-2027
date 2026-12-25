@@ -1,7 +1,7 @@
 {
   "code": "M17",
   "model_file": "ideas/M17_physical-ai-healthcare/model.gnn.md",
-  "model_file_sha256": "c41e85aa244b794794e9c78d3f03bd764ce077712224baa268326340b2ca9818",
+  "model_file_sha256": "0297114f549dde58f9bac3efb9eec0a727245e13932b8c482bf77625869b0963",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Hospital_Physical-AI_Task_Router_pymdp.py",
-    "artifact_sha256": "e63e049e424ca39679169101c936f9c14f62c0910ad991f7675ef9f2f2dbf46e",
+    "artifact_sha256": "d4d1fa1cd3ed51d3ff8111f909c62622dff726f6b496116da89f56265f6226e2",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.1789,
-    "artifact_sha256": "e63e049e424ca39679169101c936f9c14f62c0910ad991f7675ef9f2f2dbf46e",
+    "runtime_seconds": 3.8298,
+    "artifact_sha256": "d4d1fa1cd3ed51d3ff8111f909c62622dff726f6b496116da89f56265f6226e2",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

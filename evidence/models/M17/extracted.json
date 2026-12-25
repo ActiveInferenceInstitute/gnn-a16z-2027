@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.84,
-        0.15,
-        0.04
+        0.85,
+        0.12,
+        0.03
       ],
       [
-        0.12,
-        0.71,
-        0.17
+        0.11,
+        0.78,
+        0.11
       ],
       [
         0.04,
-        0.14,
-        0.79
+        0.1,
+        0.86
       ]
     ],
     "B_matrix": [
       [
         [
-          0.88,
-          0.25,
-          0.06
+          0.78,
+          0.45,
+          0.3
         ],
         [
-          0.09,
-          0.65,
-          0.24
+          0.17,
+          0.45,
+          0.55
         ],
         [
-          0.03,
-          0.1,
-          0.7
-        ]
-      ],
-      [
-        [
-          0.38,
-          0.07,
-          0.03
-        ],
-        [
-          0.54,
-          0.47,
-          0.12
-        ],
-        [
-          0.08,
-          0.46,
-          0.85
-        ]
-      ],
-      [
-        [
-          0.42,
           0.05,
-          0.02
+          0.1,
+          0.15
+        ]
+      ],
+      [
+        [
+          0.25,
+          0.1,
+          0.05
         ],
         [
-          0.42,
+          0.65,
+          0.65,
+          0.3
+        ],
+        [
+          0.1,
+          0.25,
+          0.65
+        ]
+      ],
+      [
+        [
+          0.55,
+          0.08,
+          0.1
+        ],
+        [
           0.35,
-          0.08
+          0.22,
+          0.5
         ],
         [
-          0.16,
-          0.6,
-          0.9
+          0.1,
+          0.7,
+          0.4
         ]
       ]
     ],
@@ -80,14 +80,14 @@
       1.4
     ],
     "D_vector": [
-      0.68,
-      0.22,
-      0.1
+      0.6,
+      0.28,
+      0.12
     ],
     "E_vector": [
-      0.5,
-      0.3,
-      0.2
+      0.44,
+      0.33,
+      0.23
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief"
+        "comment": "Current hidden-state belief: s[0]=human-only, s[1]=partial AI, s[2]=scaled coverage"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief"
+        "comment": "Next hidden-state belief over s[0..2]"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation"
+        "comment": "Observation: o[0]=staffing constraint, o[1]=partial automation value, o[2]=expanded care supply"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index"
+        "comment": "Chosen action index: u[0]=human-only, u[1]=partial AI, u[2]=scale"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions"
+        "comment": "Policy posterior over u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief",
+        "comment": "Current hidden-state belief: s[0]=human-only, s[1]=partial AI, s[2]=scaled coverage",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief",
+        "comment": "Next hidden-state belief over s[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation",
+        "comment": "Observation: o[0]=staffing constraint, o[1]=partial automation value, o[2]=expanded care supply",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index",
+        "comment": "Chosen action index: u[0]=human-only, u[1]=partial AI, u[2]=scale",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy over the three actions",
+        "comment": "Policy posterior over u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Hospital Physical-AI Task Router",
-    "model_annotation": "A compact categorical Active Inference model of the physical-AI thesis in \"The physical AI revolution\". The decision maker is a hospital operations leader or task router deciding whether to keep a hands-on care task human-only, deploy partial physical AI, or scale physical AI across tasks. Hidden state s tracks the automation state of hands-on tasks: human-only bottleneck (s0), partial physical-AI assistance (s1), or scaled physical-AI task coverage (s2). Observations o are noisy readouts of automation value: staffing constraint (o0), partial automation value (o1), and expanded care supply (o2). Actions u are keep human-only (u0), deploy partial physical AI (u1), and scale across tasks (u2). The preference vector C favors expanded care supply with o2 preferred to o1 preferred to o0, and D starts mostly in the human-only bottleneck state. The model is an illustrative decision architecture, not an empirical forecast of hospital robotics adoption.",
+    "model_annotation": "A compact categorical Active Inference model of the physical-AI thesis in \"The physical AI revolution\". The decision maker is a hospital operations leader routing a hands-on care task, and the hidden state s is the task's automation readiness: s[0] human-only, where scarce and expensive staff cap how many patients the system can see, s[1] partial physical-AI assistance, where general-purpose robot models and cheaper hardware automate part of the task and return physician hours, and s[2] scaled physical-AI task coverage that expands the supply of care. Observations o are noisy value readouts: o[0] a staffing constraint, o[1] partial automation value, and o[2] expanded care supply. Actions u are u[0] keep the task human-only, u[1] deploy partial physical AI, and u[2] scale physical AI across tasks. C prefers expanded care supply (o[2] > o[1] > o[0]), D starts mostly at the human-only bottleneck, and B is state-contingent: keeping tasks human-only holds s[0] and lets readiness decay elsewhere, partial deployment moves s[0] to s[1] and is what sustains s[2] with a human in the loop, and scaling moves s[1] strongly to s[2] but delivers little value from a human-only start and degrades coverage when it outruns oversight. Because readiness is never directly observed, the leader must infer it from staffing pressure and automation results and change routing as the belief shifts. The intended adaptive policy deploys partial physical AI while the task is human-only, scales once partial automation value is evident, then returns to partial deployment to sustain coverage and reliability, while human-only routing remains a dominated fallback. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,71 +294,71 @@
     "matrices": {
       "A": [
         [
-          0.84,
-          0.15,
-          0.04
+          0.85,
+          0.12,
+          0.03
         ],
         [
-          0.12,
-          0.71,
-          0.17
+          0.11,
+          0.78,
+          0.11
         ],
         [
           0.04,
-          0.14,
-          0.79
+          0.1,
+          0.86
         ]
       ],
       "B": [
         [
           [
-            0.88,
-            0.25,
-            0.06
+            0.78,
+            0.45,
+            0.3
           ],
           [
-            0.09,
-            0.65,
-            0.24
+            0.17,
+            0.45,
+            0.55
           ],
           [
-            0.03,
-            0.1,
-            0.7
-          ]
-        ],
-        [
-          [
-            0.38,
-            0.07,
-            0.03
-          ],
-          [
-            0.54,
-            0.47,
-            0.12
-          ],
-          [
-            0.08,
-            0.46,
-            0.85
-          ]
-        ],
-        [
-          [
-            0.42,
             0.05,
-            0.02
+            0.1,
+            0.15
+          ]
+        ],
+        [
+          [
+            0.25,
+            0.1,
+            0.05
           ],
           [
-            0.42,
+            0.65,
+            0.65,
+            0.3
+          ],
+          [
+            0.1,
+            0.25,
+            0.65
+          ]
+        ],
+        [
+          [
+            0.55,
+            0.08,
+            0.1
+          ],
+          [
             0.35,
-            0.08
+            0.22,
+            0.5
           ],
           [
-            0.16,
-            0.6,
-            0.9
+            0.1,
+            0.7,
+            0.4
           ]
         ]
       ],
@@ -368,14 +368,14 @@
         1.4
       ],
       "D": [
-        0.68,
-        0.22,
-        0.1
+        0.6,
+        0.28,
+        0.12
       ],
       "E": [
-        0.5,
-        0.3,
-        0.2
+        0.44,
+        0.33,
+        0.23
       ]
     },
     "matrix_provenance": {
@@ -442,71 +442,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.84,
-          0.15,
-          0.04
+          0.85,
+          0.12,
+          0.03
         ],
         [
-          0.12,
-          0.71,
-          0.17
+          0.11,
+          0.78,
+          0.11
         ],
         [
           0.04,
-          0.14,
-          0.79
+          0.1,
+          0.86
         ]
       ],
       "B": [
         [
           [
-            0.88,
-            0.25,
-            0.06
+            0.78,
+            0.45,
+            0.3
           ],
           [
-            0.09,
-            0.65,
-            0.24
+            0.17,
+            0.45,
+            0.55
           ],
           [
-            0.03,
-            0.1,
-            0.7
-          ]
-        ],
-        [
-          [
-            0.38,
-            0.07,
-            0.03
-          ],
-          [
-            0.54,
-            0.47,
-            0.12
-          ],
-          [
-            0.08,
-            0.46,
-            0.85
-          ]
-        ],
-        [
-          [
-            0.42,
             0.05,
-            0.02
+            0.1,
+            0.15
+          ]
+        ],
+        [
+          [
+            0.25,
+            0.1,
+            0.05
           ],
           [
-            0.42,
+            0.65,
+            0.65,
+            0.3
+          ],
+          [
+            0.1,
+            0.25,
+            0.65
+          ]
+        ],
+        [
+          [
+            0.55,
+            0.08,
+            0.1
+          ],
+          [
             0.35,
-            0.08
+            0.22,
+            0.5
           ],
           [
-            0.16,
-            0.6,
-            0.9
+            0.1,
+            0.7,
+            0.4
           ]
         ]
       ],
@@ -516,14 +516,14 @@
         1.4
       ],
       "D": [
-        0.68,
-        0.22,
-        0.1
+        0.6,
+        0.28,
+        0.12
       ],
       "E": [
-        0.5,
-        0.3,
-        0.2
+        0.44,
+        0.33,
+        0.23
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).\n# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi).\n# Here B encodes how keeping tasks human-only, deploying partial physical AI, or scaling\n# across tasks moves a hospital from staffing bottlenecks to expanded care supply."
+    "equations": "# Generative model for the hospital physical-AI task router:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) maps s[0]=human-only, s[1]=partial AI, s[2]=scaled coverage to\n# o[0]=staffing constraint, o[1]=partial automation value, o[2]=expanded care supply.\n# B[u, s', s] = P(s' | s, u) for u[0]=human-only, u[1]=partial physical AI, u[2]=scale across tasks.\n# Prediction: q(s') = B[u] q(s); predictive observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t: q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})).\n# Pragmatic term (expected utility): EU(u) = sum_o q(o | u) C[o] = sum_o [A B[u] q(s)]_o C[o].\n# Epistemic term (expected state information gain): IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log(A[o,s'] / q(o | u)).\n# One-step negative expected free energy: neg-EFE(u) = EU(u) + IG(u)  (PyMDP 1.0 sign convention).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.\n# Pragmatic work: partial deployment and scaling are preferred when they are likely to return physician\n# hours (o[1]) or expand care supply (o[2]) rather than reproduce the staffing constraint (o[0]).\n# Epistemic work: a partial deployment is preferred when its reliability readout most clearly reveals\n# whether the task is ready to scale, so scaling is not attempted on an unverified base."
   },
   "error": null,
   "meta": {
