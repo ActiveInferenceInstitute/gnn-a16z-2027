@@ -128,6 +128,20 @@ def test_load_cover_and_idea_evidence() -> None:
     tiles = {tile["code"]: tile for tile in cover["tiles"]}
     assert sum(sum(t["action_counts"]) for t in tiles.values()) > 0
     assert tiles["M01"]["distinct_actions"] in (2, 3)
+    example = cover["example"]
+    assert example["code"] == "M01"
+    assert len(example["A"]) == 3 and all(len(row) == 3 for row in example["A"])
+    assert len(example["B"]) == 3 and all(len(matrix) == 3 for matrix in example["B"])
+    assert example["decision_maker"]
+    assert all(
+        math.isclose(sum(example["A"][row][col] for row in range(3)), 1.0, abs_tol=1e-6)
+        for col in range(3)
+    )
+    assert all(
+        math.isclose(sum(matrix[row][col] for row in range(3)), 1.0, abs_tol=1e-6)
+        for matrix in example["B"]
+        for col in range(3)
+    )
 
     data = ga.load_idea_abstract_data("M01", ROOT)
     assert data["code"] == "M01"
@@ -146,6 +160,20 @@ def test_load_cover_and_idea_evidence() -> None:
     assert sum(facts["grid_counts"]) == ga.load_idea_abstract_data("M01", ROOT)["state"]["grid_points"]
     assert facts["distinct_actions"] == 3
     assert facts["selected_idx"] == 1
+    # v3.2 dense-plate evidence: situation excerpt, ranks, sensitivity details, and state-space stats.
+    situation = data["situation"]
+    assert situation["decision_maker"] and situation["tension"]
+    assert situation["tension_label"] in ("BOTTLENECK", "KEY TRADEOFF")
+    assert "\u2026" not in situation["decision_maker"] and "\u2026" not in situation["tension"]
+    assert set(data["corpus_ranks"]) == {"H", "IG", "PG", "EU", "share"}
+    assert all(1 <= rank["rank"] <= 46 for rank in data["corpus_ranks"].values())
+    assert set(data["sensitivity_details"]) == set(ga.SENSITIVITY_ORDER)
+    assert len(data["seeds_detail"]) == 5
+    assert data["matrix_stats"]["c_range"] > 0
+    assert 0.0 <= data["matrix_stats"]["obs_mutual_info"] <= math.log(3.0)
+    assert 0.0 <= data["matrix_stats"]["mean_self_transition"] <= 1.0
+    assert isinstance(data["interop_chains"], list)
+    assert data["ports_consumed"] >= 0 and data["ports_exposed"] >= 0
 
 
 def test_print_constants_and_kpi_rows() -> None:
@@ -192,8 +220,13 @@ def test_build_idea_abstract_m01_outputs_fonts_and_extents(tmp_path: Path, monke
         assert "IDEA GRAPHICAL ABSTRACT" in joined and "M01" in joined
         assert "Cost-Down Learning Curve" in joined
         assert "IDEA IN BRIEF" in joined
+        assert "DECISION SITUATION" in joined and "WHO DECIDES" in joined
         assert "HIDDEN STATES" in joined and "ACTIONS" in joined
         assert "Decision at a glance" in joined
+        assert "PERFORMANCE BENCHMARK" in joined
+        assert "SENSITIVITY SCREEN (8)" in joined
+        assert "STATE SPACE & CONTEXT" in joined
+        assert "Rank/46" in joined and "Simplex 231" in joined and "Seeds 0-4" in joined
     # The PNG plot is a print-size vector-derived plate, not a blank canvas.
     assert png.stat().st_size > 100_000
 
@@ -204,10 +237,10 @@ def test_build_cover_and_edge_models_without_clipping(tmp_path: Path, monkeypatc
     cover_paths = ga.build_cover_abstract(tmp_path, root=ROOT, formats="png")
     assert cover_paths == [tmp_path / "graphical_abstract_cover.png"]
     assert _png_size(cover_paths[0]) == (1860, round(ga.COVER_FIGSIZE[1] * 300))
-    for code in ("M08", "M21", "M32"):  # long labels, T=20, longest thesis
+    for code in ("M08", "M21", "M31", "M32", "M43", "M44"):  # long labels, T=20, longest thesis/situation/vocab
         paths = ga.build_idea_abstract(code, tmp_path, root=ROOT, formats="png")
         assert paths[0].exists() and _png_size(paths[0])[0] == 1860
-    assert len(spy) == 4
+    assert len(spy) == 7
     for capture in spy:
         sizes = [size for _, size in capture["texts"]]
         assert sizes and min(sizes) >= ga.MIN_FONT_SIZE - 1e-9
@@ -215,6 +248,8 @@ def test_build_cover_and_edge_models_without_clipping(tmp_path: Path, monkeypatc
     cover_text = "\n".join(text for text, _ in spy[0]["texts"])
     assert "46-MODEL ATLAS" in cover_text
     assert "MODEL ANATOMY" in cover_text
+    assert "WORKED EXAMPLE M01" in cover_text
+    assert "A[o,s] likelihood" in cover_text and "B[u0,s\u2032,s] dynamics" in cover_text
     assert "KEY VERIFIED RESULTS" in cover_text
     assert "46/46" in cover_text and "230/230" in cover_text
 

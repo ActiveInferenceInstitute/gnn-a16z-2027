@@ -18,7 +18,7 @@ methods and per-model analyses.
 
 | File(s) | Role |
 | --- | --- |
-| `manuscript/figures/graphical_abstract_cover.png` / `.pdf` | Cover plate: PDF page 1. Title/subtitle/author/date, pipeline, model anatomy, six verified headline results, 46-model atlas (seed-0 action shares, action diversity, section colour), provenance/caveat. |
+| `manuscript/figures/graphical_abstract_cover.png` / `.pdf` | Cover plate: PDF page 1. Title/subtitle/author/date, pipeline, worked example M01 decision situation with annotated `A`/`B[u0]` state-space matrices and equations, six verified benchmark headline results, 46-model atlas (seed-0 action shares, action diversity, section colour), provenance/caveat. |
 | `manuscript/figures/abstracts/M01.png` … `M46.png` / `.pdf` | 46 idea plates: PDF pages 2–47 in idea order. Each is one full page. |
 | `manuscript/gnn-a16z-2027.pdf` | Embeds the 47 vector PDFs full-width in the text block; page 1 cover, pages 2–47 idea plates, page 48 onward table of contents and body. |
 | `manuscript/gnn-a16z-2027.html` / `.md` | A front `# Graphical Abstracts` section with the cover and all 46 idea PNGs, short alt text, prose captions, and a PDF-style page break per plate in print CSS. |
@@ -43,11 +43,14 @@ The cover is composed from the committed corpus and evidence files:
   3×3×3 POMDPs → live GNN→PyMDP evidence (46 worked t=0 examples) → analysis
   (EU+IG policy, robustness screen, 231-point simplex, 11 interoperability
   chains).
-- **Model anatomy:** a schematic of one model (hidden state `s`, observation
-  `o`, action `u`, policy `q(π)`) and the exact equations used by the paper:
-  `q(s′|u)=B[u]q(s)`, `q(o|u)=Aq(s′)`, `EU(u)=Σ_o q(o|u)C[o]`,
-  `IG(u)=I(S′;O)`, and `q(π=u) ∝ E[u] exp(γ[EU(u)+IG(u)])` with `γ=16`.
-- **Key verified results:** six KPI tiles computed from
+- **Worked-example anatomy and state-space matrices:** the M01 decision maker
+  ("who decides"), two annotated 3×3 heatmaps — likelihood `A[o,s]` (rows `o0–o2`,
+  columns `s0–s2`) and dynamics `B[u0,s′,s]` (rows next state `s′`, columns
+  previous state `s`) with numeric cell values — plus the exact equations used
+  by the paper: `q(s′|u)=B[u]q(s)`, `q(o|u)=Aq(s′)`,
+  `EU(u)=Σ_o q(o|u)C[o]`, `IG(u)=I(S′;O)`, and
+  `q(π=u) ∝ E[u] exp(γ[EU(u)+IG(u)])` with `γ=16`.
+- **Key verified results · benchmarks:** six KPI tiles computed from
   `evidence/validation.json`, `evidence/robustness_summary.json`,
   `evidence/active_inference_summary.json`,
   `evidence/baseline_v1_active_inference.json`,
@@ -76,11 +79,12 @@ layout is identical across the 46 plates so readers can compare ideas visually:
 | --- | --- |
 | Top rule + label | Section-group colour rule, `IDEA GRAPHICAL ABSTRACT · Mxx`, part and section group. |
 | Title + source | `Model K (Mxx) — Model name`; source essay title, contributors and team (wrapped, never truncated or ellipsised). |
-| Idea in brief | The authored `thesis` (or `request_or_prediction` fallback) in a highlighted box; font auto-fits from 8.2 to 7.0 pt and the box height adapts so no text is cut off. |
+| Idea in brief + decision situation | A two-column front panel: the authored `thesis` (or `request_or_prediction` fallback) on the left; **Decision situation** on the right with **Who decides** (the authored decision maker) and the whole leading sentence(s) of the shorter of **Bottleneck** / **Key tradeoff**, wrapped by measured text width so no sentence is cut off or ellipsised. The thesis font auto-fits from 8.0 to 7.0 pt and the box height adapts. |
 | Panels A–E | Reused print-first panels from `visualize.py`: **(A)** likelihood `A[o,s]`; **(B)** dynamics `B[u,s′,s]` (action slices, rows next state, columns previous state); **(C)** log-preference `C`, prior `D`, habit `E`; **(D)** closed-loop beliefs `q(s_t)` with true-state markers and aligned `s_t`/`o_t`/`u_t` strips; **(E)** per-timestep chosen EU/IG and maximum policy probability. |
 | Panel F | **Decision at a glance**: horizontal `t=0` policy-probability bars (`q(π)`) with the selected action outlined, plus four evidence-derived lines: selected action/`q(π)`/max share; `t=0` EU, IG, neg-EFE; seed-0 action counts and 231-point grid-optimal counts; seeds met (`0–4`), sensitivity conditions met, and preference gain. |
-| Vocabulary | Full hidden-state, observation and action labels in three colour-swatched columns (names wrap at a fixed width without truncation). |
-| Reading + provenance | A fixed "How to read" key, a machine-generated "Reading (evidence-derived)" sentence (distinct actions, counts, max share, PG, recorded criteria met, grid-optimal counts, seeds passed, sensitivity conditions passed), and the illustrative-model caveat plus evidence/model paths and GNN/PyMDP versions. |
+| Benchmark band | Full-width three-box band directly below the six panels: **(1) Performance benchmark** — seed-0 criteria/4, actions/3, action entropy `H`, max share, preference gain `PG`, chosen `EU`, `IG`; seeds 0–4 pass count, per-seed distinct actions, minimum seed `PG`; 231-point simplex optimal counts and entropy; v1→v3 deltas for `H`, share, `IG`, scale-free `PGn` and `EUq`; corpus ranks `/46` (1 = best) for `H`, share, `IG`, `PG`, `EU`; worked `t=0` max policy probability, EFE recomputation error and `|Δq|` error. **(2) Sensitivity screen (8)** — eight pass/fail cells (`base`, `C×0.5`, `C×1.5`, `B mix`, `A mix`, `D mix`, `γ=8`, `γ=32`) showing gates passed `/4` and pass/fail mark, plus pass count and minimum-condition `PG`. **(3) State space & context** — `3×3×3 POMDP`, horizon `T`, `γ`, column-stochastic `A,B` note, `C` range, priors `D` and habit `E` vectors, observation–state mutual information `I(O;S)`, mean self-transition, best-IG action counts, tie points, interoperability chain/port counts, and a stacked 231-point grid-optimal action-share bar. |
+| Vocabulary | Full hidden-state, observation and action labels in three colour-swatched columns, wrapped by measured width (bold first line) so names never collide across columns or truncate. |
+| Reading + provenance | A compact fixed "Reading" key (panel and abbreviation legend) and the illustrative-model caveat plus evidence/model path, GNN version/commit, PyMDP version, and model-section cross-reference. |
 
 ### Why this content and these design rules
 
@@ -89,12 +93,16 @@ abstract to be useful rather than decorative: (1) a reader should be able to
 recover the **idea** and the **decision structure** without reading the prose;
 (2) the **numbers shown must be the recorded evidence**, never artist's
 impressions; and (3) the plate must be legible when printed on a single page.
-The design therefore pairs the authored thesis and full vocabulary with the
-real matrices, rollout, t=0 worked policy, and v3 evidence summaries, and
-enforces a ≥7.0 pt font floor (title 13 pt, panel titles 8 pt, body/ticks 7.0–7.2
-pt) at final print size. There is no in-plate footer duplicating the paper's
-caption system; the caption in Markdown/HTML and the PDF bookmark carry
-attribution and provenance, while the plate itself stays self-contained.
+The design therefore pairs the authored thesis and decision situation with the
+full vocabulary, the real `A–E` matrices, the rollout and t=0 worked policy,
+and two information-dense evidence bands (benchmark/performance, sensitivity
+screen, and state-space/context), and enforces a ≥7.0 pt font floor (title 13
+pt, panel titles 8 pt, body/ticks/band text 7.0–7.6 pt) at final print size.
+Text wrapping for the front panel, vocabulary, and footer is width-measured
+(DejaVu Sans advance width) rather than character-count based, so dense text
+never spills outside its column. The caption in Markdown/HTML and the PDF
+bookmark carry attribution and provenance, while the plate itself stays
+self-contained.
 
 The palette is the same colour-blind-safe palette used in the main figures
 (`STATE_COLORS`, `OBS_COLORS`, `ACTION_COLORS`, `SECTION_PALETTE`), with
@@ -136,14 +144,17 @@ hash coverage, cover + 46 idea references in Markdown/HTML/TeX, the PDF page
 order (cover = page 1, idea plates = pages 2–47, Contents = page 48), and PDF
 bookmark anchors. `tests/test_abstracts.py` checks pure helpers, evidence
 loading, rendered dimensions, the ≥7 pt font floor and text-extents containment
-for representative long-label/long-thesis/horizon-20 pages, build/check CLI
-behaviour, and the committed 94-file set. `tests/test_paper.py` verifies the
+for representative long-label/long-thesis/long-situation/long-vocabulary/horizon-20
+pages (M01, M08, M21, M31, M32, M43, M44, cover), the presence of the decision
+situation, benchmark band, sensitivity screen, and state-space block, build/check
+CLI behaviour, and the committed 94-file set. `tests/test_paper.py` verifies the
 Markdown/HTML/TeX embedding and manifest round-trip.
 
-Visual QA is performed on rendered plates (cover, M01, M08, M21, M32, M37, M46,
-and the pages as embedded in the PDF) for label wrapping, collision-free layout,
-legibility at 100%, and page placement; layout constants are versioned in
-`abstracts.py`.
+Visual QA is performed on rendered plates (cover, M01, M08, M21, M31, M32, M34,
+M37, M43, M44, M46, and the pages as embedded in the PDF) for label wrapping,
+collision-free layout, legibility at 100%, and page placement, supplemented by a
+programmatic full-corpus check of text extents against every column, band, and
+page boundary; layout constants are versioned in `abstracts.py`.
 
 ## 5. Accessibility and limitations
 
@@ -157,8 +168,9 @@ legibility at 100%, and page placement; layout constants are versioned in
   the structured accessible edition.
 - Plates are **illustrative-model communication devices**: they summarize
   hand-authored 3×3×3 POMDPs, seeded rollouts, and descriptive robustness/
-  sensitivity summaries. They are not empirical forecasts, and the evidence-
-  derived reading sentence is generated only from the same committed JSON files
+  sensitivity summaries. They are not empirical forecasts, and the benchmark
+  band (seed, simplex, baseline, rank, sensitivity, worked-example, and
+  state-space figures) is generated only from the same committed JSON files
   used by the paper and catalog.
 - Two residual corpus facts are still visible in the plates and are not hidden:
   20/46 models use two actions at seed 0 with a documented dominated foil (their
