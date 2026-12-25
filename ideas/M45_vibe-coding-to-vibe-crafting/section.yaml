@@ -84,9 +84,10 @@ gnn_model:
       standard.
   actions:
   - index: 0
-    name: Accept default output
+    name: Accept and ship current draft
     meaning: >-
-      Ship the model's first-pass output as-is.
+      Accept the draft as it stands and ship it; on default output this locks in
+      slop, while on crafted work it ships the piece and can start the next draft.
   - index: 1
     name: Push model out of default
     meaning: >-
@@ -99,21 +100,56 @@ gnn_model:
       lapidary.
   preference: >-
     C favors o2 (finished craft) over o1 (iteration) over o0 (slop), with
-    log-preference values (-2.3, -0.2, 2.5), matching the move from vibe-coding to
+    log-preference values (-1.9, -0.1, 1.8), matching the move from vibe-coding to
     vibe-crafting.
   dynamics: >-
-    B makes accepting the default output nearly absorbing in the default state,
-    while pushing the model moves a default draft toward details in progress and
-    carving and finishing moves a detailed draft to crafted work; crafted work is
-    sticky under every action.
+    B is stage-matched to the craft loop. Pushing the model (u1) is best from
+    default output (s0), moving a draft into details in progress (s1) with
+    probability 0.50; carving and finishing (u2) is best from details in progress,
+    moving the draft to crafted work (s2) with 0.52; accepting and shipping (u0) is
+    best on crafted work, sustaining s2 with 0.82 while sometimes starting a new
+    default draft (0.15 to s0). At the wrong stage the moves are mostly ineffective
+    or regressive: u0 stays in default output with 0.85 from s0, and further pushing
+    or carving on crafted work risks dropping back to details in progress (0.40
+    under u1, 0.37 under u2).
   prior: >-
     D starts with most mass on the default output state, because AI-assisted
     creation begins from the model's averaged-out register and crafting is what
     pushes beyond it.
   key_tradeoff: >-
-    The effort of repeatedly pushing and hand-finishing drafts versus accepting the
-    model's first-pass output, which is faster but leaves the generic slop register.
+    The effort of repeatedly pushing and hand-finishing drafts versus accepting and
+    shipping the current draft, plus knowing when a crafted piece should ship rather
+    than be over-carved; the model also trades immediate craft gains against the
+    information gained by probing an uncertain draft stage.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The maker cannot directly observe whether a draft is still default AI output
+    (s0), has details in progress (s1), or is genuinely crafted work (s2), and must
+    infer it from noisy slop, iteration, and finished-craft signals (o0/o1/o2).
+    The stage is uncertain because machine tells, aesthetic sameness, and partial
+    refinement can look alike, especially when a draft sits near the default
+    register.
+  epistemic_value: >-
+    Observations o0/o1/o2 and the state-contingent transitions B[u] resolve the
+    draft stage. Expected state information gain IG(u) = I(S';O) makes iterative
+    pushing and carving attractive when the maker is unsure whether a draft is
+    still generic or already has deliberate details, and sharpens the belief before
+    committing the work to shipping.
+  pragmatic_value: >-
+    C prefers o2 (finished craft) over o1 (iteration) over o0 (slop), with
+    log-preference values (-1.9, -0.1, 1.8). Pushing the model (u1) moves default
+    output into details in progress, carving and finishing (u2) moves details into
+    crafted work, and accepting and shipping (u0) sustains crafted work while
+    occasionally starting the next default draft.
+  policy_reading: >-
+    The policy should read as a state-contingent craft loop: push the model out of
+    its default register (u1) when belief favors default output s0, carve and
+    finish details (u2) when belief favors details in progress s1, and accept and
+    ship (u0) when belief favors crafted work s2 rather than over-carving. When a
+    shipped work starts a new draft, the policy should switch back to pushing; when
+    the draft stage is ambiguous, information gain should keep iterative probing in
+    play instead of collapsing onto one action.
 interoperability:
   consumes:
   - port: model_output_draft_signal
@@ -130,8 +166,8 @@ interoperability:
   - port: craft_iteration_action
     semantic_type: option
     description: >-
-      The chosen craft-loop move (accept, push, or carve and finish) that can be
-      passed downstream as a signal of revision effort.
+      The chosen craft-loop move (accept and ship, push, or carve and finish) that
+      can be passed downstream as a signal of revision effort.
   - port: work_taste_signal
     semantic_type: outcome
     description: >-
@@ -152,8 +188,9 @@ evaluation:
   - audience detection of machine tells versus discernment
 assumptions_and_limits:
   - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure
-    of the essay; it is not an empirical forecast or a test of the thesis.
+    This is a coarse 3x3x3 categorical POMDP, refined in the v2 Active Inference
+    pass to make the craft loop state-contingent and to include an explicit
+    accept-and-ship move; it is not an empirical forecast or a test of the thesis.
   - >-
     The model compresses vibe-crafting into one three-state draft loop and folds
     the essay's two enabling trends (better models and better tool use) into the

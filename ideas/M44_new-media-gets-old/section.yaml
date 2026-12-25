@@ -101,17 +101,51 @@ gnn_model:
     (novelty), with log-preference values (-1.5, 0.1, 1.9), consistent with the
     essay's claim that getting old is a good thing.
   dynamics: >-
-    B lets riding the current format hold the apex, while explaining and
-    democratizing and recycling and pioneering both move an apex format toward the
-    democratized-and-renewed state; recycling and pioneering moves renewal back
-    toward an emerging format.
+    B is stage-matched to the cycle. Riding (u0) is best from the emerging state
+    (s0), moving a format toward the apex (s1) with probability 0.55 and holding
+    apex saturation with 0.82 from s1. Explaining and democratizing (u1) is the
+    strongest route from the apex to democratized-and-renewed (s2) at 0.55, while
+    staying emerging with 0.70 from s0. Recycling and pioneering (u2) best sustains
+    democratization and renewal (0.80 at s2) and occasionally turns the cycle into a
+    new emerging format (0.17 to s0), but is mostly ineffective at s0 and s1.
+    Democratized formats can drift back to saturation under u0 (0.30) or u1 (0.45).
   prior: >-
     D places most mass on the apex state because the essay predicts that 2027 marks
     the apex of the current new media cycle.
   key_tradeoff: >-
-    Exploiting the current format at its apex versus spending effort explaining it
-    or recycling and pioneering the next cycle before the turn is clear.
+    Exploiting the current format at its apex versus spending effort explaining and
+    democratizing it or recycling and pioneering the next cycle; the model also
+    trades immediate cycle gains against information gained by probing whether the
+    apex has already turned.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The cycle position of a format is hidden: it may be emerging (s0), at its apex
+    (s1), or democratized and renewed (s2), and the operator only sees noisy
+    novelty, saturation, and renewal signals (o0/o1/o2). The position is uncertain
+    because timeline ubiquity, explainers, and familiarity arrive after the cycle
+    has already turned, so observation is a lagging and noisy likelihood.
+  epistemic_value: >-
+    Observations o0/o1/o2 and the state-contingent transitions B[u] resolve which
+    cycle position holds. Expected state information gain IG(u) = I(S';O) makes
+    probing moves such as explaining and democratizing attractive when the belief
+    is split between apex saturation and renewal, and reduces uncertainty as the
+    cycle turn becomes observable.
+  pragmatic_value: >-
+    C favors o2 (democratization and renewal) over o1 (apex saturation) over o0
+    (novelty), with log-preference values (-1.5, 0.1, 1.9). Riding (u0) moves an
+    emerging format toward the apex, explaining and democratizing (u1) turns apex
+    saturation into renewed accessibility, and recycling and pioneering (u2)
+    sustains the democratized-and-renewed state and occasionally starts the next
+    cycle.
+  policy_reading: >-
+    The policy should read as a state-contingent cycle: ride the current format
+    (u0) when belief favors the emerging state s0, explain and democratize (u1)
+    when belief favors apex saturation s1, and recycle and pioneer (u2) when belief
+    favors democratized renewal s2. When the cycle turns back to a new emerging
+    format, the policy should switch to riding again; when the position is
+    ambiguous, information gain should keep the explanatory probe in play rather
+    than collapsing onto a single action.
 interoperability:
   consumes:
   - port: media_format_saturation_signal
@@ -147,8 +181,9 @@ evaluation:
   - audience familiarity or access with the format
 assumptions_and_limits:
   - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure
-    of the essay; it is not an empirical forecast or a test of the thesis.
+    This is a coarse 3x3x3 categorical POMDP, refined in the v2 Active Inference
+    pass to make cycle moves state-contingent; it is not an empirical forecast or a
+    test of the thesis.
   - >-
     The media cycle is compressed to three states and three actions; historical
     examples such as New Journalism and repeated pivots to video are not modeled
