@@ -63,7 +63,7 @@ gnn_model:
   actions:
   - index: 0
     name: Keep human-only
-    meaning: Continue staffing the task entirely with humans.
+    meaning: Continue staffing the task entirely with humans; an illustrative dominated status-quo foil.
   - index: 1
     name: Deploy partial physical AI
     meaning: Automate part of a hands-on task with general-purpose robot models and cheaper hardware.
@@ -71,45 +71,55 @@ gnn_model:
     name: Scale across tasks
     meaning: Expand physical AI across clinical and behind-the-scenes tasks.
   preference: >-
-    C favors expanded care supply: o2 (expanded care supply) is most preferred, o1
-    (partial automation value) next, and o0 (staffing constraint) least preferred.
+    C = (-1.55, 0.45, 1.65) favors expanded care supply: o2 (expanded care supply) is
+    most preferred, o1 (partial automation value) next, and o0 (staffing constraint) least
+    preferred.
   dynamics: >-
-    B encodes action-conditioned automation progress: keeping tasks human-only holds s0
-    but collapses partial and scaled coverage; deploying partial physical AI moves s0 to
-    s1 and is also what sustains s2 with a human in the loop; scaling across tasks moves
-    s1 strongly to s2 but delivers little value from a human-only start and degrades s2
-    when it outruns oversight.
+    B encodes action-conditioned automation progress. u0 keep human-only is a deliberately
+    dominated status-quo foil that holds s0 (next s0 0.88) and collapses s1/s2 toward
+    staffing-constraint outcomes. u1 deploy partial physical AI moves s0 to s1 (next s1
+    0.74), sustains s1 (0.70), and sustains scaled coverage s2 with a human in the loop
+    (next s2 0.71). u2 scale across tasks is weak from s0 (next s0 0.46, s1 0.40, s2 0.14),
+    converts s1 strongly to s2 (0.82), and degrades coverage when it outruns oversight
+    (next s1 0.54, s0 0.30, s2 0.16).
   prior: >-
-    D starts mostly in the human-only bottleneck state, reflecting the essay's starting
-    point that care still depends on scarce hands-on staff.
+    D = (0.58, 0.29, 0.13) starts mostly in the human-only bottleneck state, reflecting the
+    essay's starting point that care still depends on scarce hands-on staff.
   key_tradeoff: >-
     Deploying physical AI into varied hands-on tasks before it is fully reliable versus
     staying with human-only staffing that is expensive and hard to staff and caps care
     supply; partial deployment is both the entry move and the maintenance move, while
-    human-only routing remains a dominated fallback.
+    human-only routing is modeled as a dominated illustrative foil.
   horizon: 12
 active_inference:
   inference_problem: >-
-    The hospital operations leader cannot directly observe how automatable each
-    hands-on task currently is; staffing constraints, partial automation value, and
-    expanded care supply are noisy signals of whether a task is human-only, partially
-    assisted, or scaled across tasks.
+    Hospital operations must route varied hands-on tasks without observing their true
+    automation readiness. Staffing pressure, partial automation value, and expanded care
+    supply are noisy readouts of whether a task remains human-only, has partial physical-AI
+    assistance, or is already scaled, and the prior starts at the human-only bottleneck.
   epistemic_value: >-
-    Deploying partial physical AI generates observations about robot reliability and
-    staffing relief, and the information-gain term rewards partial deployments that most
-    clearly reveal whether a task is ready to scale across clinical and behind-the-scenes
-    settings.
+    Scaling across tasks carries the epistemic edge on the simplex: it is IG-maximal at
+    217/231 points with grid-mean IG 0.404, compared with 0.289 for partial deployment and
+    0.276 for human-only staffing, because its outcomes span all three automation states.
+    Partial deployment never tops IG on the grid (0/231); its value is pragmatic. The
+    human-only foil reaches high IG at 14 mid/high-belief points but is never EFE-optimal,
+    so informational value does not rescue it.
   pragmatic_value: >-
-    C ranks expanded care supply above partial automation value and above staffing
-    constraints; actions achieve it by deploying partial physical AI to return physician
-    hours and then scaling tasks once reliability is demonstrated.
+    Preferences C = (-1.55, 0.45, 1.65) reward expanded care supply, then partial
+    automation value, then staffing constraints. Partial deployment is the best move at
+    pure human-only s0 (EU 0.071, policy 0.953) and at scaled s2 (EU 0.991) where human
+    oversight sustains coverage; scaling is best at partial s1 (EU 1.086) where it converts
+    assistance into coverage. At D the two viable options are close (u1 0.484, u2 0.516)
+    and the opening observation resolves the route; the human-only action is dominated
+    everywhere.
   policy_reading: >-
-    The expected policy deploys partial physical AI from the human-only bottleneck,
-    scales across tasks once partial automation value is observed, then returns to partial
-    deployment to sustain coverage and reliability; keeping every task human-only is a
-    dominated fallback. A trajectory that never leaves human-only staffing despite
-    staffing pressure, or scales immediately without partial evidence, would indicate poor
-    state inference.
+    The intended route deploys partial physical AI from the human-only bottleneck, scales
+    once partial value appears, and returns to partial deployment to hold coverage with
+    human oversight; keeping tasks human-only is a foil. In seed 0 the real rollout trace
+    2-1-1-1-1-2-1-2-1-1-2-2 gives u1=7 and u2=5 (u0=0), with mean chosen EU 0.692 and IG
+    0.303 and all exercised actions falling on the two viable levers. The absent human-only
+    action is EFE-dominated on the entire grid, not a near tie; refusing to move off
+    human-only staffing under pressure would be the diagnostic failure.
 interoperability:
   consumes:
   - port: task_automation_readiness
@@ -140,17 +150,19 @@ evaluation:
   - cost and staffing gap for automated roles
 assumptions_and_limits:
   - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the essay's task-automation
-    logic; it is not an empirical forecast of hospital robotics adoption or a test of
-    the thesis. Its v2 refinement makes action suitability state-contingent, so the
-    simulated policy switches between partial deployment and scaling as beliefs change,
-    while human-only routing remains a deliberately dominated fallback.
+    Compact 3x3x3 illustrative POMDP of physical-AI task routing, not a forecast of
+    hospital robotics adoption or a test of the thesis; seeds 0-4 pass the recorded
+    behavioral, preference-gain, and EFE-consistency checks.
   - >-
-    The model collapses many clinical and behind-the-scenes tasks, robot capability,
-    hardware cost, and staffing constraints into three states and three actions.
+    Action u0 (keep human-only) is a deliberately dominated illustrative foil
+    (0/231 EFE-optimal, never selected on seeds 0-4) representing the essay's starting
+    point; the essay's real levers are partial deployment and scaling, and u0 is not a
+    recommended option.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative
-    claims, not estimates fitted to hospital operations or robotics data.
+    Hands-on clinical and back-office tasks, robot capability, hardware cost, and
+    staffing constraints collapse into three states and actions; all probabilities are
+    illustrative priors, not fitted to hospital operations or robotics data.
   - >-
-    The essay's invitation to builders is represented as a call to action, not as an
-    additional modeled agent.
+    The essay's builder call is represented as a call to action rather than another
+    agent; partial deployment u1 is never IG-maximal on the grid, and active_inference
+    reports the computed scaling IG edge instead.

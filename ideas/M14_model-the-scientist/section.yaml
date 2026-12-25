@@ -69,19 +69,19 @@ gnn_model:
     name: Run closed-loop R&D
     meaning: Deploy the model in iterative R&D programs and feed experimental outcomes back into training.
   preference: >-
-    C favors R&D outcome gains: o2 (R&D outcome gains) is most preferred, o1
-    (trace-trained progress) next, and o0 (physical bottleneck) least preferred.
+    C = (-2.0, 0.15, 2.25) favors R&D outcome gains: o2 (R&D outcome gains) is most
+    preferred, o1 (trace-trained progress) next, and o0 (physical bottleneck) least preferred.
   dynamics: >-
-    B encodes action-conditioned movement along the R&D learning path with one deliberate
-    reversal: modeling nature alone holds s0 and lets trace-trained capability decay, but
-    it consolidates s2 because it turns fresh closed-loop outcomes into better physical
-    models; collecting and training on expert traces moves s0 to s1 and sustains s1 as
-    expert grading arrives; closed-loop R&D moves s1 strongly to s2, barely advances
-    from s0, and erodes s2 when repeated without new modeling.
+    B has one deliberate reversal. u0 model nature only traps s0 (stays s0 0.86) and lets
+    trace-trained s1 decay toward s0 (0.28), but consolidates s2 (stays s2 0.81) by turning
+    fresh loop outcomes into better physical-world models. u1 collect traces moves s0 into
+    s1 (0.62) and sustains s1 (0.72), with weaker support at s2 (0.42 to s1). u2 closed-loop
+    R&D stalls from s0 (stays s0 0.76), converts s1 strongly to s2 (0.78), and erodes s2 when
+    repeated without new modeling (s1 0.48, s2 0.34).
   prior: >-
-    D starts mostly in the nature-only state with some trace activity, reflecting the
-    essay's observation that modeling nature is the natural default and R&D-trace
-    collection has only begun.
+    D = (0.50, 0.32, 0.18) starts mostly in nature-only modeling with a substantial
+    trace-trained tail, reflecting the essay's observation that modeling nature is the default
+    and expert R&D-trace collection has begun but remains a minority stage.
   key_tradeoff: >-
     Paying the higher cost of collecting expert R&D traces and running feedback-rich
     programs versus staying with cheaper nature-modeling data that remains bottlenecked
@@ -90,25 +90,34 @@ gnn_model:
   horizon: 12
 active_inference:
   inference_problem: >-
-    The platform cannot directly observe whether its model is merely modeling nature,
-    has become a trace-trained R&D apprentice, or is genuinely running closed-loop R&D;
-    it must infer capability stage from noisy progress signals such as physical
-    bottlenecks, expert-trace gains, and R&D outcomes.
+    An R&D platform lead sees only noisy signs of how far the platform has climbed from
+    modeling nature to a trace-trained apprentice to a closed-loop R&D runner. A
+    physical-experiment bottleneck, trace-trained progress, and concrete outcome gains such
+    as fab yields or shorter drug cycles are imperfect clues to capability stage, and the
+    prior starts in nature-only modeling.
   epistemic_value: >-
-    Trace collection and closed-loop runs produce observations that distinguish nature-only
-    behavior from real R&D judgment, and the information-gain term rewards the investment
-    whose readout most reduces uncertainty about the capability stage, so the platform
-    explores before committing to a costly loop.
+    Trace collection is the informative probe at a pure nature-only belief, where its IG
+    is 0.376 against 0.300 for closed-loop R&D and 0.199 for nature modeling, but that
+    advantage is local: it wins on only 6 of 231 grid points, all near s0. Elsewhere the
+    epistemic term favors closed-loop R&D (115 points, grid mean IG 0.469) and nature
+    modeling (110 points, mean 0.455) because their predicted-outcome spreads separate
+    more capability stages; at prior D closed-loop R&D actually has the higher IG (0.536)
+    even though trace collection wins pragmatically.
   pragmatic_value: >-
-    C ranks R&D outcome gains above trace-trained progress and above the physical
-    bottleneck; actions reach them by investing in expert-trace data early and then
-    closing the loop with experiments so outcomes compound.
+    R&D outcome gains dominate C = (-2.0, 0.15, 2.25). Trace collection is the pragmatic
+    entry move at D, with EU 0.094 (against -0.140 for closed-loop R&D and -0.548 for
+    nature modeling) and 0.831 policy mass, because it opens the route from s0 to s1.
+    Closed-loop R&D pays off at pure s1 (EU 1.309) and nature modeling consolidates pure
+    s2 (EU 1.377), giving each investment a region of EFE optimality.
   policy_reading: >-
-    The expected policy collects expert traces while the platform is near nature-only,
-    shifts into closed-loop R&D once trace-trained capability is evident, then alternates
-    nature modeling and loop runs to consolidate the closed-loop state, returning to trace
-    collection when capability decays. A trajectory stuck in nature-only modeling, or one
-    that runs the loop before traces exist, would show the inference is failing.
+    The intended investment path is traces first, then closed-loop runs, then
+    nature-modeling consolidation at s2, with a fallback to trace collection if capability
+    decays. Seed 0 does not simply follow the prior mode: its first action is u2 after the
+    opening observation shifts the belief, and its 12-step trace
+    2-1-0-2-0-1-1-2-0-0-1-2 splits evenly as u0=4, u1=4, u2=4 with mean chosen EU 0.770 and
+    IG 0.336. All three investments are exercised; a platform frozen in nature-only
+    modeling, or running closed-loop R&D before any trace capability exists, would be the
+    diagnostic failure.
 interoperability:
   consumes:
   - port: expert_rnd_trace_stream
@@ -140,19 +149,20 @@ evaluation:
   - model performance on expert-graded R&D tasks
 assumptions_and_limits:
   - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the essay's R&D-learning
-    logic; it is not an empirical forecast of AI R&D performance or a test of the
-    thesis. Its v2 refinement makes action suitability state-contingent, so the simulated
-    policy moves among trace collection, closed-loop R&D, and nature-modeling consolidation
-    as beliefs about capability change.
+    Platform stages, readouts, and investments here are illustrative 3x3x3 POMDP
+    parameters designed from the essay's R&D-trace argument, not empirical estimates of
+    lab productivity or a forecast of fab yields and drug timelines; all seeds 0-4 pass the
+    recorded checks.
   - >-
-    The model compresses a rich data-collection and training pipeline into three states
-    and three actions and does not represent scaling laws, data cost, or experiment
-    design explicitly.
+    Scaling laws, data-collection costs, and experiment design are omitted; the
+    scientist-science feedback loop appears only as the s2-consolidating u0 slice, not as
+    a separate physical-world model.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative
-    claims, not estimates fitted to lab, fab, or clinical data.
+    Priors and likelihoods encode qualitative claims about trace collection, closed-loop
+    feedback, and bottlenecked nature modeling; they are not fitted to semiconductor,
+    clinical, or laboratory data.
   - >-
-    The feedback loop between modeling the scientist and modeling the science is
-    represented only as a sticky high-capability state, not as a separate physical-world
-    model.
+    Trace collection is not claimed as a global IG leader: it is IG-maximal only at pure
+    s0 and 6 grid points near s0, while closed-loop runs and nature modeling lead across
+    most of the simplex; a seed starting at high capability can skip trace collection
+    entirely, which is a state-contingent outcome rather than a defect.
