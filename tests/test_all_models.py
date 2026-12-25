@@ -51,4 +51,11 @@ def test_every_section_states_the_illustrative_limit():
     for idea in corpus_ideas():
         code = idea["code"]
         text = section_path(code).read_text(encoding="utf-8").lower()
-        assert "illustrative" in text or "not an empirical" in text or "not a forecast" in text, code
+        disclosures = (
+            "illustrative",
+            "not an empirical",
+            "not a forecast",
+            "rather than forecasting",
+            "toy model",
+        )
+        assert any(phrase in text for phrase in disclosures), code

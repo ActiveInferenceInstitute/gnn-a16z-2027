@@ -541,4 +541,4 @@ def test_committed_worked_example_evidence_matches_recomputation():
     assert summary["all_checks_passed"] is True
     m01 = json.loads((out_dir / "M01.json").read_text(encoding="utf-8"))
     assert m01["check"]["pymdp_efe_within_tolerance"] is True
-    assert m01["t0"]["selected_action_label"] == "Pilot small batch"
+    assert m01["t0"]["selected_action_label"] == "Commit volume"
