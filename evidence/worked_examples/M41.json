@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M41",
   "number": 41,
   "model_name": "Tiny-Network Trust Filter",
@@ -53,7 +53,34 @@
           0.09833656076220795
         ],
         "expected_utility": -0.7718611244199329,
+        "expected_utility_terms": [
+          -1.0620285162125898,
+          0.09349427026824093,
+          0.1966731215244159
+        ],
         "info_gain": 0.11855590438063121,
+        "info_gain_terms": [
+          [
+            0.0930296046224354,
+            -0.04284279143952697,
+            -0.0262941192499212
+          ],
+          [
+            -0.03773030191391704,
+            0.0686914936558166,
+            0.01361205445641985
+          ],
+          [
+            -0.007628662242136709,
+            -0.0022482623554014414,
+            0.05996688884686272
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.04767064046638165,
+          0.02360043986088819,
+          0.047284824053361374
+        ],
         "neg_efe": -0.6533052200393017,
         "policy_probability": 2.6132638015935337e-06,
         "pymdp_neg_efe": -0.6533052325248718,
@@ -73,7 +100,34 @@
           0.2101621081869118
         ],
         "expected_utility": -0.0034306615205760282,
+        "expected_utility_terms": [
+          -0.5663196314034238,
+          0.14256475350902414,
+          0.4203242163738236
+        ],
         "info_gain": 0.1619013218425301,
+        "info_gain_terms": [
+          [
+            0.11948887366004564,
+            -0.03427529973057176,
+            -0.015324232551781378
+          ],
+          [
+            -0.041536889041652716,
+            0.08943093227890872,
+            -0.02789299231351033
+          ],
+          [
+            -0.016134547221086017,
+            -0.023094441737286805,
+            0.11123991849946474
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.061817437397306906,
+          0.03206119081105016,
+          0.06802269363417303
+        ],
         "neg_efe": 0.15847066032195406,
         "policy_probability": 0.9999720743883815,
         "pymdp_neg_efe": 0.1584707796573639,
@@ -93,7 +147,34 @@
           0.12593567810086534
         ],
         "expected_utility": -0.64286315764769,
+        "expected_utility_terms": [
+          -0.9916746871012824,
+          0.0969401732518617,
+          0.2518713562017307
+        ],
         "info_gain": 0.16085143905268331,
+        "info_gain_terms": [
+          [
+            0.11839475516750288,
+            -0.04530921606894015,
+            -0.032621471089683336
+          ],
+          [
+            -0.041175087835016916,
+            0.07666265317912874,
+            0.007908368761799203
+          ],
+          [
+            -0.013469103821386571,
+            -0.004931611066050632,
+            0.09539215182533009
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.0637505635110994,
+          0.026421826044137953,
+          0.07067904949744595
+        ],
         "neg_efe": -0.4820117185950067,
         "policy_probability": 2.531234781673068e-05,
         "pymdp_neg_efe": -0.48201149702072144,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 3.0637863579485725e-08,
     "interpretation": "At t=0 the observation o_0='Attention-grabbing noise' (C=-1.8000) updates the prior D=(0.6800, 0.2700, 0.0500) to q_0=(0.8737, 0.1189, 0.0073). Action u_1='Scroll the global feed' has the highest computed policy probability (0.999972), combining EU=-0.003431 and IG=+0.161901 (neg-EFE=+0.158471). The sampled action was the same, u_1='Scroll the global feed' (policy probability 0.999972). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Scroll the global feed",
+    "observation_index": 0,
+    "observation_label": "Attention-grabbing noise",
+    "predicted_next_state": [
+      0.2134508018102497,
+      0.6392657666932792,
+      0.1472834021598101
+    ],
+    "predicted_observation": [
+      0.31462201744634655,
+      0.4752158450300805,
+      0.2101621081869118
+    ],
+    "unnormalized_posterior": [
+      0.14941556126717478,
+      0.15342378400638698,
+      0.011782672172784808
+    ],
+    "posterior_q1": [
+      0.4749049748009294,
+      0.4876447784921817,
+      0.037450246706888984
+    ],
+    "pymdp_q1": [
+      0.47490501403808594,
+      0.4876447916030884,
+      0.037450242787599564
+    ],
+    "max_abs_belief_error": 3.9237156523874717e-08,
+    "interpretation": "At t=1, action u_1='Scroll the global feed' predicts p_1=(0.2135, 0.6393, 0.1473); observation o_0='Attention-grabbing noise' gives unnormalized q_1=(0.1494, 0.1534, 0.0118)/ 0.314622 = (0.4749, 0.4876, 0.0375), matching PyMDP beliefs[1] to max |Δ| = 3.924e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

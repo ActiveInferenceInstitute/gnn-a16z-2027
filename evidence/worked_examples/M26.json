@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M26",
   "number": 26,
   "model_name": "Crypto-Agility Upgrade Planner",
@@ -53,7 +53,34 @@
           0.20398960080742837
         ],
         "expected_utility": 0.0038630727362632677,
+        "expected_utility_terms": [
+          -0.6458846431887151,
+          0.2009705941486359,
+          0.44877712177634244
+        ],
         "info_gain": 0.14864641427743563,
+        "info_gain_terms": [
+          [
+            0.09537757798383494,
+            -0.03055498569815383,
+            -0.01335863055461986
+          ],
+          [
+            -0.03328672463613451,
+            0.08972242212408256,
+            -0.03626937029391352
+          ],
+          [
+            -0.013873045082973406,
+            -0.024232696050609587,
+            0.11512186648592285
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.04821780826472702,
+          0.03493474037531914,
+          0.06549386563738946
+        ],
         "neg_efe": 0.1525094870136989,
         "policy_probability": 0.056350634788917955,
         "pymdp_neg_efe": 0.15250955522060394,
@@ -73,7 +100,34 @@
           0.2986817987084389
         ],
         "expected_utility": 0.07840036925554289,
+        "expected_utility_terms": [
+          -0.7270381244754791,
+          0.14833853657245638,
+          0.6570999571585656
+        ],
         "info_gain": 0.2513963943417904,
+        "info_gain_terms": [
+          [
+            0.1539048680709361,
+            -0.031125098743736878,
+            -0.0355280230786606
+          ],
+          [
+            -0.02636377419590109,
+            0.10942152269723257,
+            -0.0364293854940041
+          ],
+          [
+            -0.036254449975430834,
+            -0.036700336150427004,
+            0.19047107121178225
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.09128664389960417,
+          0.041596087803068685,
+          0.11851366263911756
+        ],
         "neg_efe": 0.3297967635973333,
         "policy_probability": 0.9078067422625625,
         "pymdp_neg_efe": 0.32979685068130493,
@@ -93,7 +147,34 @@
           0.2806458656847477
         ],
         "expected_utility": -0.12054052754640596,
+        "expected_utility_terms": [
+          -0.8679026160871984,
+          0.12994118403434754,
+          0.6174209045064449
+        ],
         "info_gain": 0.2561666284125132,
+        "info_gain_terms": [
+          [
+            0.16413895472241605,
+            -0.0279807321591113,
+            -0.04852213636289889
+          ],
+          [
+            -0.025501937102376644,
+            0.08567961471509188,
+            -0.020816843722475758
+          ],
+          [
+            -0.03866848443445869,
+            -0.02597453034168075,
+            0.19381272309800732
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.09996853318558072,
+          0.031724352214299825,
+          0.12447374301263267
+        ],
         "neg_efe": 0.13562610086610724,
         "policy_probability": 0.03584262294851943,
         "pymdp_neg_efe": 0.13562598824501038,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 1.9066361545139188e-07,
     "interpretation": "At t=0 the observation o_1='Hedge absorbing pressure' (C=+0.4000) updates the prior D=(0.5600, 0.2400, 0.2000) to q_0=(0.4303, 0.4397, 0.1300). Action u_1='Layer defense in depth' has the highest computed policy probability (0.907807), combining EU=+0.078400 and IG=+0.251396 (neg-EFE=+0.329797). The sampled action was the same, u_1='Layer defense in depth' (policy probability 0.907807). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Layer defense in depth",
+    "observation_index": 0,
+    "observation_label": "Assumption under stress",
+    "predicted_next_state": [
+      0.3371158480644226,
+      0.34340426057577134,
+      0.3194799062609673
+    ],
+    "predicted_observation": [
+      0.3304718747615814,
+      0.3708463414311409,
+      0.2986817987084389
+    ],
+    "unnormalized_posterior": [
+      0.2224964597225189,
+      0.08241702253818511,
+      0.025558392500877384
+    ],
+    "posterior_q1": [
+      0.6732689729891197,
+      0.249391941742833,
+      0.07733908526804727
+    ],
+    "pymdp_q1": [
+      0.6732689738273621,
+      0.24939191341400146,
+      0.07733908295631409
+    ],
+    "max_abs_belief_error": 2.8328831530588516e-08,
+    "interpretation": "At t=1, action u_1='Layer defense in depth' predicts p_1=(0.3371, 0.3434, 0.3195); observation o_0='Assumption under stress' gives unnormalized q_1=(0.2225, 0.0824, 0.0256)/ 0.330472 = (0.6733, 0.2494, 0.0773), matching PyMDP beliefs[1] to max |Δ| = 2.833e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

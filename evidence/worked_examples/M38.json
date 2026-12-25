@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M38",
   "number": 38,
   "model_name": "Imagine-to-Make Custom Product",
@@ -53,7 +53,34 @@
           0.08022222115769982
         ],
         "expected_utility": -1.1034275550436972,
+        "expected_utility_terms": [
+          -1.4173724402907488,
+          0.12141155446857213,
+          0.19253333077847956
+        ],
         "info_gain": 0.12496892216130276,
+        "info_gain_terms": [
+          [
+            0.08897847119096527,
+            -0.04476322711979557,
+            -0.02210863988328542
+          ],
+          [
+            -0.03530636836872085,
+            0.07997552212507213,
+            0.003437766273760766
+          ],
+          [
+            -0.01032795233288449,
+            -0.004153053658219268,
+            0.0692364039344102
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.04334415048935993,
+          0.031059241347057287,
+          0.050565530324885546
+        ],
         "neg_efe": -0.9784586328823944,
         "policy_probability": 2.468425623034777e-05,
         "pymdp_neg_efe": -0.9784588813781738,
@@ -73,7 +100,34 @@
           0.113697776632756
         ],
         "expected_utility": -0.46057244587153184,
+        "expected_utility_terms": [
+          -0.9267875529164075,
+          0.19334044312626125,
+          0.27287466391861437
+        ],
         "info_gain": 0.1654076050916756,
+        "info_gain_terms": [
+          [
+            0.1472914324987297,
+            -0.05921949733669021,
+            -0.014727446455455857
+          ],
+          [
+            -0.07279340828346927,
+            0.12033733237321087,
+            -0.007514138164926936
+          ],
+          [
+            -0.009209149718438092,
+            -0.010981300583621423,
+            0.07222378076233682
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.06528887449682234,
+          0.050136534452899235,
+          0.049982196141954024
+        ],
         "neg_efe": -0.2951648407798563,
         "policy_probability": 0.9912603363273352,
         "pymdp_neg_efe": -0.29516491293907166,
@@ -93,7 +147,34 @@
           0.12551110753417016
         ],
         "expected_utility": -0.765193784642294,
+        "expected_utility_terms": [
+          -1.2064062200716883,
+          0.1399857773473859,
+          0.3012266580820084
+        ],
         "info_gain": 0.20240714638706742,
+        "info_gain_terms": [
+          [
+            0.14048903225172854,
+            -0.055764159222213415,
+            -0.028176204826351074
+          ],
+          [
+            -0.05112276850203184,
+            0.11407506686320673,
+            -0.006190593688094873
+          ],
+          [
+            -0.020628734646981443,
+            -0.01248338270835636,
+            0.12220889086616117
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.06873752910271526,
+          0.045827524932636955,
+          0.08784209235171522
+        ],
         "neg_efe": -0.5627866382552267,
         "policy_probability": 0.008714979416434314,
         "pymdp_neg_efe": -0.5627867579460144,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 1.3423183564675867e-08,
     "interpretation": "At t=0 the observation o_0='Generic or stalled outcome' (C=-2.3000) updates the prior D=(0.7000, 0.2100, 0.0900) to q_0=(0.8889, 0.0889, 0.0222). Action u_1='Visualize and customize with AI' has the highest computed policy probability (0.991260), combining EU=-0.460572 and IG=+0.165408 (neg-EFE=-0.295165). The sampled action was the same, u_1='Visualize and customize with AI' (policy probability 0.991260). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Visualize and customize with AI",
+    "observation_index": 0,
+    "observation_label": "Generic or stalled outcome",
+    "predicted_next_state": [
+      0.35244444463402036,
+      0.5853333285823464,
+      0.062222221195697786
+    ],
+    "predicted_observation": [
+      0.40295110996365546,
+      0.4833511078156531,
+      0.113697776632756
+    ],
+    "unnormalized_posterior": [
+      0.25376000013649463,
+      0.14047999885976314,
+      0.00871111096739769
+    ],
+    "posterior_q1": [
+      0.6297538184207576,
+      0.3486278989836605,
+      0.021618282595581875
+    ],
+    "pymdp_q1": [
+      0.6297538876533508,
+      0.3486279249191284,
+      0.021618280559778214
+    ],
+    "max_abs_belief_error": 6.923259321389708e-08,
+    "interpretation": "At t=1, action u_1='Visualize and customize with AI' predicts p_1=(0.3524, 0.5853, 0.0622); observation o_0='Generic or stalled outcome' gives unnormalized q_1=(0.2538, 0.1405, 0.0087)/ 0.402951 = (0.6298, 0.3486, 0.0216), matching PyMDP beliefs[1] to max |Δ| = 6.923e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

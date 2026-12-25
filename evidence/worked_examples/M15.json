@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M15",
   "number": 15,
   "model_name": "Bio-Computing Validation Gate",
@@ -53,7 +53,34 @@
           0.20790588888973
         ],
         "expected_utility": 0.18780259857885537,
+        "expected_utility_terms": [
+          -0.4364465425944329,
+          0.1460655967269093,
+          0.47818354444637895
+        ],
         "info_gain": 0.37870249142889145,
+        "info_gain_terms": [
+          [
+            0.21126490745250578,
+            -0.03177265664511795,
+            -0.010045689376090542
+          ],
+          [
+            -0.05233924384710649,
+            0.1722863619820602,
+            -0.04519524176064633
+          ],
+          [
+            -0.008230524984058726,
+            -0.02692337080412366,
+            0.16965794941146914
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.15069513862134057,
+          0.11359033453281861,
+          0.11441701827473227
+        ],
         "neg_efe": 0.5665050900077468,
         "policy_probability": 2.767869464387248e-06,
         "pymdp_neg_efe": 0.5665050745010376,
@@ -73,7 +100,34 @@
           0.25479826797693966
         ],
         "expected_utility": 0.1665965133243799,
+        "expected_utility_terms": [
+          -0.5412995089794695,
+          0.12186000595688821,
+          0.5860360163469612
+        ],
         "info_gain": 0.4805385217879524,
+        "info_gain_terms": [
+          [
+            0.2503965442727835,
+            -0.03957090745972834,
+            -0.015508428065031455
+          ],
+          [
+            -0.05091003955626147,
+            0.21558041628153954,
+            -0.04914612031738059
+          ],
+          [
+            -0.013837233435224874,
+            -0.03607024067367054,
+            0.2196045307409266
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.18564927128129716,
+          0.13993926814814067,
+          0.15494998235851454
+        ],
         "neg_efe": 0.6471350351123324,
         "policy_probability": 8.732733191762497e-06,
         "pymdp_neg_efe": 0.6471350193023682,
@@ -93,7 +147,34 @@
           0.5332346119984984
         ],
         "expected_utility": 0.9053484538603572,
+        "expected_utility_terms": [
+          -0.39120988595277073,
+          0.0701187322165817,
+          1.2264396075965462
+        ],
         "info_gain": 0.47788860547311607,
+        "info_gain_terms": [
+          [
+            0.2288026729109686,
+            -0.017908033514341722,
+            -0.01501598992337933
+          ],
+          [
+            -0.016131352303717553,
+            0.20002493316296638,
+            -0.04269487786906318
+          ],
+          [
+            -0.03218618714547035,
+            -0.05985585182122429,
+            0.2328532919763775
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1804851334617807,
+          0.12226104782740037,
+          0.175142424183935
+        ],
         "neg_efe": 1.3832370593334733,
         "policy_probability": 0.9999884993973439,
         "pymdp_neg_efe": 1.3832371234893799,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 5.651085921432042e-08,
     "interpretation": "At t=0 the observation o_1='Validation signal' (C=+0.2500) updates the prior D=(0.5200, 0.3100, 0.1700) to q_0=(0.1757, 0.7617, 0.0627). Action u_2='Scale toward new architecture' has the highest computed policy probability (0.999988), combining EU=+0.905348 and IG=+0.477889 (neg-EFE=+1.383237). The sampled action was the same, u_2='Scale toward new architecture' (policy probability 0.999988). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 2,
+    "action_label": "Scale toward new architecture",
+    "observation_index": 0,
+    "observation_label": "Viability failure",
+    "predicted_next_state": [
+      0.1739312107861042,
+      0.23855036094784737,
+      0.5875183910131454
+    ],
+    "predicted_observation": [
+      0.18629042188227177,
+      0.2804749288663268,
+      0.5332346119984984
+    ],
+    "unnormalized_posterior": [
+      0.14958084127604962,
+      0.01908402887582779,
+      0.017625551730394363
+    ],
+    "posterior_q1": [
+      0.8029443476733272,
+      0.10244235148003555,
+      0.0946133008466373
+    ],
+    "pymdp_q1": [
+      0.8029443025588989,
+      0.10244233906269073,
+      0.09461331367492676
+    ],
+    "max_abs_belief_error": 4.5114428304238174e-08,
+    "interpretation": "At t=1, action u_2='Scale toward new architecture' predicts p_1=(0.1739, 0.2386, 0.5875); observation o_0='Viability failure' gives unnormalized q_1=(0.1496, 0.0191, 0.0176)/ 0.186290 = (0.8029, 0.1024, 0.0946), matching PyMDP beliefs[1] to max |Δ| = 4.511e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

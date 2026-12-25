@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M09",
   "number": 9,
   "model_name": "Coordination-Aware Change Agent",
@@ -53,7 +53,34 @@
           0.2933311171576381
         ],
         "expected_utility": 0.11267926175370811,
+        "expected_utility_terms": [
+          -0.6318922049465776,
+          0.0405767855219543,
+          0.7039946811783314
+        ],
         "info_gain": 0.27081545759593617,
+        "info_gain_terms": [
+          [
+            0.175518419175362,
+            -0.03526431572300561,
+            -0.023694258226406743
+          ],
+          [
+            -0.04131712524388638,
+            0.132935358621772,
+            -0.0444575618643411
+          ],
+          [
+            -0.024960120744042,
+            -0.03474528151744239,
+            0.1668003431179264
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.10924117318743364,
+          0.062925761381324,
+          0.09864852302717857
+        ],
         "neg_efe": 0.3834947193496443,
         "policy_probability": 0.012273940303533942,
         "pymdp_neg_efe": 0.38349470496177673,
@@ -73,7 +100,34 @@
           0.3769499138191342
         ],
         "expected_utility": 0.33967708782300327,
+        "expected_utility_terms": [
+          -0.5987937290963531,
+          0.03379102375343442,
+          0.904679793165922
+        ],
         "info_gain": 0.3082881618428394,
+        "info_gain_terms": [
+          [
+            0.1938551622751272,
+            -0.030086664898672406,
+            -0.029106539857382402
+          ],
+          [
+            -0.023974887144182437,
+            0.12718860713503244,
+            -0.04496966425897585
+          ],
+          [
+            -0.03881294914122265,
+            -0.039184604472736195,
+            0.19337970220585174
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1310673259897221,
+          0.05791733776362384,
+          0.11930349808949349
+        ],
         "neg_efe": 0.6479652496658427,
         "policy_probability": 0.9441003471776286,
         "pymdp_neg_efe": 0.6479653716087341,
@@ -93,7 +147,34 @@
           0.33629521499127146
         ],
         "expected_utility": 0.15854605968549834,
+        "expected_utility_terms": [
+          -0.6824359853464366,
+          0.033873529052883385,
+          0.8071085159790515
+        ],
         "info_gain": 0.3163439338727232,
+        "info_gain_terms": [
+          [
+            0.20493865863437277,
+            -0.03666646706987261,
+            -0.03296855077256359
+          ],
+          [
+            -0.033916151771308564,
+            0.13093406054158932,
+            -0.03930423916777281
+          ],
+          [
+            -0.035534261301673684,
+            -0.03328606097516825,
+            0.1921469457551206
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.13548824556139052,
+          0.06098153249654846,
+          0.1198741558147842
+        ],
         "neg_efe": 0.47488999355822153,
         "policy_probability": 0.04362571251883747,
         "pymdp_neg_efe": 0.47489017248153687,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 3.340348957159289e-08,
     "interpretation": "At t=0 the observation o_1='Responsive engagement' (C=+0.1000) updates the prior D=(0.5800, 0.2700, 0.1500) to q_0=(0.3027, 0.5825, 0.1148). Action u_1='Request access and set up meetings' has the highest computed policy probability (0.944100), combining EU=+0.339677 and IG=+0.308288 (neg-EFE=+0.647965). The sampled action was the same, u_1='Request access and set up meetings' (policy probability 0.944100). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Request access and set up meetings",
+    "observation_index": 0,
+    "observation_label": "Stalled and misaligned",
+    "predicted_next_state": [
+      0.2469728519022465,
+      0.33799583062529565,
+      0.41503133982419965
+    ],
+    "predicted_observation": [
+      0.2851398709982634,
+      0.3379102375343442,
+      0.3769499138191342
+    ],
+    "unnormalized_posterior": [
+      0.19263882448375227,
+      0.06759916612505913,
+      0.02490188038945198
+    ],
+    "posterior_q1": [
+      0.675594134939219,
+      0.23707370662824925,
+      0.08733215843253167
+    ],
+    "pymdp_q1": [
+      0.67559415102005,
+      0.23707367479801178,
+      0.08733216673135757
+    ],
+    "max_abs_belief_error": 3.183023747355129e-08,
+    "interpretation": "At t=1, action u_1='Request access and set up meetings' predicts p_1=(0.2470, 0.3380, 0.4150); observation o_0='Stalled and misaligned' gives unnormalized q_1=(0.1926, 0.0676, 0.0249)/ 0.285140 = (0.6756, 0.2371, 0.0873), matching PyMDP beliefs[1] to max |Δ| = 3.183e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

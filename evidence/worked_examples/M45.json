@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M45",
   "number": 45,
   "model_name": "Taste-Details Craft Loop",
@@ -53,7 +53,34 @@
           0.13387091929465533
         ],
         "expected_utility": -0.910376442682445,
+        "expected_utility_terms": [
+          -1.141537005277276,
+          -0.023194184065014126,
+          0.25435474665984514
+        ],
         "info_gain": 0.17569265910552434,
+        "info_gain_terms": [
+          [
+            0.11122238683121659,
+            -0.04271059495099544,
+            -0.03670203179312838
+          ],
+          [
+            -0.02528979064474402,
+            0.07767415962581432,
+            0.013067735050297893
+          ],
+          [
+            -0.007933691498331612,
+            0.0013452828589918928,
+            0.0850192036264031
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07799890468814095,
+          0.03630884753381078,
+          0.061384906883572614
+        ],
         "neg_efe": -0.7346837835769207,
         "policy_probability": 1.6843653703500936e-06,
         "pymdp_neg_efe": -0.7346835732460022,
@@ -73,7 +100,34 @@
           0.24182410969510676
         ],
         "expected_utility": -0.13926694886699328,
+        "expected_utility_terms": [
+          -0.5536748856148125,
+          -0.04505787167288364,
+          0.45946580842070284
+        ],
         "info_gain": 0.2524576876056478,
+        "info_gain_terms": [
+          [
+            0.2006742194044965,
+            -0.04837171023240434,
+            -0.02533239688322119
+          ],
+          [
+            -0.06327557950721956,
+            0.12896103563246883,
+            -0.011947790188453617
+          ],
+          [
+            -0.010925823924433191,
+            -0.019719285149975393,
+            0.10239501845438975
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.12647281597284377,
+          0.0608700402500891,
+          0.06511483138271494
+        ],
         "neg_efe": 0.11319073873865451,
         "policy_probability": 0.9999369436419787,
         "pymdp_neg_efe": 0.11319072544574738,
@@ -93,7 +147,34 @@
           0.16904822421520949
         ],
         "expected_utility": -0.7205154513719679,
+        "expected_utility_terms": [
+          -1.0150008366626502,
+          -0.02670624071821571,
+          0.321191626008898
+        ],
         "info_gain": 0.2405277807665851,
+        "info_gain_terms": [
+          [
+            0.15913484018617904,
+            -0.05387019513269461,
+            -0.043299047661223763
+          ],
+          [
+            -0.036603034657808536,
+            0.1049675536244078,
+            0.010876293638811443
+          ],
+          [
+            -0.011724875168870372,
+            -0.00182846631183588,
+            0.11287471224962002
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.11080693035950014,
+          0.04926889217987731,
+          0.0804519582272077
+        ],
         "neg_efe": -0.47998767060538283,
         "policy_probability": 6.137199265084566e-05,
         "pymdp_neg_efe": -0.4799876809120178,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 5.356151078217408e-09,
     "interpretation": "At t=0 the observation o_0='Slop signal' (C=-1.8000) updates the prior D=(0.7000, 0.2000, 0.1000) to q_0=(0.9433, 0.0496, 0.0071). Action u_1='Push model out of default' has the highest computed policy probability (0.999937), combining EU=-0.139267 and IG=+0.252458 (neg-EFE=+0.113191). The sampled action was the same, u_1='Push model out of default' (policy probability 0.999937). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Push model out of default",
+    "observation_index": 0,
+    "observation_label": "Slop signal",
+    "predicted_next_state": [
+      0.29191488943994043,
+      0.5741843887418508,
+      0.1339007069170475
+    ],
+    "predicted_observation": [
+      0.3075971586748958,
+      0.4505787167288363,
+      0.24182410969510676
+    ],
+    "unnormalized_posterior": [
+      0.22185531597435473,
+      0.08038581442385913,
+      0.0053560282766819
+    ],
+    "posterior_q1": [
+      0.7212528130301654,
+      0.2613347105355422,
+      0.017412476434292327
+    ],
+    "pymdp_q1": [
+      0.7212527990341187,
+      0.26133468747138977,
+      0.01741247996687889
+    ],
+    "max_abs_belief_error": 2.3064152421259365e-08,
+    "interpretation": "At t=1, action u_1='Push model out of default' predicts p_1=(0.2919, 0.5742, 0.1339); observation o_0='Slop signal' gives unnormalized q_1=(0.2219, 0.0804, 0.0054)/ 0.307597 = (0.7213, 0.2613, 0.0174), matching PyMDP beliefs[1] to max |Δ| = 2.306e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

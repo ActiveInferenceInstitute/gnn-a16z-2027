@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M10",
   "number": 10,
   "model_name": "Verifiable Cross-Enterprise Delegation",
@@ -53,7 +53,34 @@
           0.3082083548158407
         ],
         "expected_utility": -0.10253045585878191,
+        "expected_utility_terms": [
+          -0.8320802653562277,
+          -0.07179191302374006,
+          0.8013417225211859
+        ],
         "info_gain": 0.476002545794723,
+        "info_gain_terms": [
+          [
+            0.23141113290488535,
+            -0.03367432224894229,
+            -0.01890197523325641
+          ],
+          [
+            -0.04855708417462013,
+            0.19804562639463366,
+            -0.051157661266094626
+          ],
+          [
+            -0.01975733084256439,
+            -0.03407392334392449,
+            0.2526680836046063
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.16309671788770083,
+          0.1302973808017669,
+          0.18260844710525526
+        ],
         "neg_efe": 0.3734720899359411,
         "policy_probability": 4.904708037753897e-05,
         "pymdp_neg_efe": 0.37347203493118286,
@@ -73,7 +100,34 @@
           0.470700121589005
         ],
         "expected_utility": 0.5126124620854109,
+        "expected_utility_terms": [
+          -0.6579868186395615,
+          -0.0532210354064405,
+          1.223820316131413
+        ],
         "info_gain": 0.5019345854090436,
+        "info_gain_terms": [
+          [
+            0.23172788971932914,
+            -0.021285458573145226,
+            -0.01801812550362439
+          ],
+          [
+            -0.018480691336305848,
+            0.1904254482288291,
+            -0.04992709402895871
+          ],
+          [
+            -0.031491017755324105,
+            -0.047159683481668574,
+            0.26614331813991216
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1817561806276992,
+          0.12198030617401528,
+          0.19819809860732907
+        ],
         "neg_efe": 1.0145470474944545,
         "policy_probability": 0.9979991914880758,
         "pymdp_neg_efe": 1.0145468711853027,
@@ -93,7 +147,34 @@
           0.375713142003864
         ],
         "expected_utility": 0.11795603089831763,
+        "expected_utility_terms": [
+          -0.7978703929316253,
+          -0.06102774538010358,
+          0.9768541692100465
+        ],
         "info_gain": 0.5110893083701568,
+        "info_gain_terms": [
+          [
+            0.24236052095306765,
+            -0.029838017204540754,
+            -0.020590251127173456
+          ],
+          [
+            -0.03593179862118843,
+            0.1986940572815412,
+            -0.0503088753286699
+          ],
+          [
+            -0.025807276678407678,
+            -0.03997901891843152,
+            0.27248996801395964
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.18062144565347155,
+          0.12887702115856892,
+          0.2015908415581163
+        ],
         "neg_efe": 0.6290453392684744,
         "policy_probability": 0.0019517614315465292,
         "pymdp_neg_efe": 0.6290454268455505,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 5.9400748653182234e-08,
     "interpretation": "At t=0 the observation o_1='Partial or ambiguous credential' (C=-0.2000) updates the prior D=(0.5600, 0.2900, 0.1500) to q_0=(0.1930, 0.7553, 0.0517). Action u_1='Challenge and request fresh signed proof' has the highest computed policy probability (0.997999), combining EU=+0.512612 and IG=+0.501935 (neg-EFE=+1.014547). The sampled action was the same, u_1='Challenge and request fresh signed proof' (policy probability 0.997999). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Challenge and request fresh signed proof",
+    "observation_index": 0,
+    "observation_label": "Verification failure",
+    "predicted_next_state": [
+      0.21816163666546345,
+      0.29848334692418577,
+      0.48335504248738287
+    ],
+    "predicted_observation": [
+      0.2631947274558246,
+      0.2661051770322025,
+      0.470700121589005
+    ],
+    "unnormalized_posterior": [
+      0.19198224026560784,
+      0.056711835915595296,
+      0.014500651274621485
+    ],
+    "posterior_q1": [
+      0.729430418767909,
+      0.21547481769031251,
+      0.05509476354177846
+    ],
+    "pymdp_q1": [
+      0.7294304370880127,
+      0.21547478437423706,
+      0.055094774812459946
+    ],
+    "max_abs_belief_error": 3.331607545398185e-08,
+    "interpretation": "At t=1, action u_1='Challenge and request fresh signed proof' predicts p_1=(0.2182, 0.2985, 0.4834); observation o_0='Verification failure' gives unnormalized q_1=(0.1920, 0.0567, 0.0145)/ 0.263195 = (0.7294, 0.2155, 0.0551), matching PyMDP beliefs[1] to max |Δ| = 3.332e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

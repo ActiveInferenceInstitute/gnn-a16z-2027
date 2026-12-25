@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M46",
   "number": 46,
   "model_name": "Voice-to-Writing Thought Loop",
@@ -53,7 +53,34 @@
           0.131009021371603
         ],
         "expected_utility": -0.777054071599245,
+        "expected_utility_terms": [
+          -1.0572268058896064,
+          0.031255593684315686,
+          0.2489171406060457
+        ],
         "info_gain": 0.1843009661549665,
+        "info_gain_terms": [
+          [
+            0.116985306282425,
+            -0.03485185102853483,
+            -0.034552596736449226
+          ],
+          [
+            -0.04069865392881879,
+            0.06510527307272672,
+            0.02273529938073136
+          ],
+          [
+            -0.007638017804029083,
+            -0.007770799976358307,
+            0.10498700689327367
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.06864863454957712,
+          0.02248262206783358,
+          0.09316970953755581
+        ],
         "neg_efe": -0.5927531054442785,
         "policy_probability": 5.409398995708314e-05,
         "pymdp_neg_efe": -0.5927527546882629,
@@ -73,7 +100,34 @@
           0.22842487103939058
         ],
         "expected_utility": -0.15897629579544054,
+        "expected_utility_terms": [
+          -0.6366340218079088,
+          0.04365047103762627,
+          0.43400725497484205
+        ],
         "info_gain": 0.1866371219177281,
+        "info_gain_terms": [
+          [
+            0.143095603993857,
+            -0.03737800129418829,
+            -0.019337677836581964
+          ],
+          [
+            -0.05756067232660986,
+            0.08676489350349309,
+            -0.0051415499272751426
+          ],
+          [
+            -0.008555974054972987,
+            -0.01616024001727083,
+            0.10091073987727708
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07697895761227416,
+          0.03322665219203397,
+          0.07643151211341997
+        ],
         "neg_efe": 0.02766082612228757,
         "policy_probability": 0.9964811255592214,
         "pymdp_neg_efe": 0.02766081690788269,
@@ -93,7 +147,34 @@
           0.1856857335805893
         ],
         "expected_utility": -0.5495838028478623,
+        "expected_utility_terms": [
+          -0.9346272284531594,
+          0.03224053180217743,
+          0.35280289380311963
+        ],
         "info_gain": 0.2487373900980345,
+        "info_gain_terms": [
+          [
+            0.1521161712393906,
+            -0.034453668807817805,
+            -0.037825411072682516
+          ],
+          [
+            -0.04461400518997686,
+            0.07792197183069935,
+            0.009401762697616832
+          ],
+          [
+            -0.013250021109405792,
+            -0.01479777529124454,
+            0.15423836580145522
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.09425214494000796,
+          0.028670527731637002,
+          0.12581471742638953
+        ],
         "neg_efe": -0.3008464127498278,
         "policy_probability": 0.0034647804508214303,
         "pymdp_neg_efe": -0.3008463978767395,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 5.4631818624528705e-08,
     "interpretation": "At t=0 the observation o_0='Oral signal' (C=-1.9000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.8967, 0.0939, 0.0093). Action u_1='Let the machine compose' has the highest computed policy probability (0.996481), combining EU=-0.158976 and IG=+0.186637 (neg-EFE=+0.027661). The sampled action was the same, u_1='Let the machine compose' (policy probability 0.996481). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Let the machine compose",
+    "observation_index": 0,
+    "observation_label": "Oral signal",
+    "predicted_next_state": [
+      0.2774689787626266,
+      0.6218944835662842,
+      0.10063665688037873
+    ],
+    "predicted_observation": [
+      0.33507053779363627,
+      0.4365047103762627,
+      0.22842487103939058
+    ],
+    "unnormalized_posterior": [
+      0.1942282851338386,
+      0.13681678638458253,
+      0.004025466275215149
+    ],
+    "posterior_q1": [
+      0.5796638714128313,
+      0.40832234097778375,
+      0.012013787609384981
+    ],
+    "pymdp_q1": [
+      0.579663872718811,
+      0.4083223044872284,
+      0.012013783678412437
+    ],
+    "max_abs_belief_error": 3.649055535515089e-08,
+    "interpretation": "At t=1, action u_1='Let the machine compose' predicts p_1=(0.2775, 0.6219, 0.1006); observation o_0='Oral signal' gives unnormalized q_1=(0.1942, 0.1368, 0.0040)/ 0.335071 = (0.5797, 0.4083, 0.0120), matching PyMDP beliefs[1] to max |Δ| = 3.649e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

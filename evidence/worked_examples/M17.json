@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M17",
   "number": 17,
   "model_name": "Hospital Physical-AI Task Router",
@@ -53,7 +53,34 @@
           0.10760681819319726
         ],
         "expected_utility": -0.6440008574199676,
+        "expected_utility_terms": [
+          -0.9479250158137082,
+          0.1263729083749652,
+          0.17755125001877547
+        ],
         "info_gain": 0.30378595335782954,
+        "info_gain_terms": [
+          [
+            0.1916913150861523,
+            -0.06740880592814712,
+            -0.025053674005427132
+          ],
+          [
+            -0.06333745031904547,
+            0.1775389224249789,
+            0.018738399807415092
+          ],
+          [
+            -0.005557251713881359,
+            -0.004585532871096201,
+            0.08176003087688054
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.12279661305322548,
+          0.10554458362573559,
+          0.07544475667886849
+        ],
         "neg_efe": -0.34021490406213806,
         "policy_probability": 2.6606726771137124e-10,
         "pymdp_neg_efe": -0.34021490812301636,
@@ -73,7 +100,34 @@
           0.298088297739625
         ],
         "expected_utility": 0.41857665118575094,
+        "expected_utility_terms": [
+          -0.3015752226224542,
+          0.22830618253782395,
+          0.4918456912703812
+        ],
         "info_gain": 0.2661426057042091,
+        "info_gain_terms": [
+          [
+            0.11436720732872098,
+            -0.015047155459390067,
+            -0.006164029785451212
+          ],
+          [
+            -0.02117321823210775,
+            0.13475445934001687,
+            -0.0673565327320721
+          ],
+          [
+            -0.014802582729126709,
+            -0.043195296558436666,
+            0.1847597545320558
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07839140636748652,
+          0.07651200732219013,
+          0.11123919201453249
+        ],
         "neg_efe": 0.68471925688996,
         "policy_probability": 0.002852286084242587,
         "pymdp_neg_efe": 0.6847193241119385,
@@ -93,7 +147,34 @@
           0.5350358032047748
         ],
         "expected_utility": 0.7042110523176193,
+        "expected_utility_terms": [
+          -0.3005697418278456,
+          0.12197171885758641,
+          0.8828090752878784
+        ],
         "info_gain": 0.3683260048108078,
+        "info_gain_terms": [
+          [
+            0.1976285640077219,
+            -0.015304510608770068,
+            -0.013335018546467715
+          ],
+          [
+            -0.007025282286742069,
+            0.1428484127069347,
+            -0.04411231032605646
+          ],
+          [
+            -0.03897943162380845,
+            -0.052065548275263926,
+            0.19867112976325982
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1516238500971714,
+          0.07547835382290072,
+          0.14122380089073563
+        ],
         "neg_efe": 1.072537057128427,
         "policy_probability": 0.9971477136496901,
         "pymdp_neg_efe": 1.0725370645523071,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 2.528387310629654e-08,
     "interpretation": "At t=0 the observation o_1='Partial automation value' (C=+0.4500) updates the prior D=(0.5800, 0.2900, 0.1300) to q_0=(0.2264, 0.6998, 0.0738). Action u_2='Scale across tasks' has the highest computed policy probability (0.997148), combining EU=+0.704211 and IG=+0.368326 (neg-EFE=+1.072537). The sampled action was the same, u_2='Scale across tasks' (policy probability 0.997148). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 2,
+    "action_label": "Scale across tasks",
+    "observation_index": 0,
+    "observation_label": "Staffing constraint",
+    "predicted_next_state": [
+      0.15427962243556978,
+      0.2283889240026474,
+      0.6173314833641053
+    ],
+    "predicted_observation": [
+      0.19391596246957782,
+      0.2710482641279698,
+      0.5350358032047748
+    ],
+    "unnormalized_posterior": [
+      0.13268047529459,
+      0.03654222784042359,
+      0.024693259334564212
+    ],
+    "posterior_q1": [
+      0.6842163667439465,
+      0.18844362978192913,
+      0.12734000347412439
+    ],
+    "pymdp_q1": [
+      0.684216320514679,
+      0.1884436309337616,
+      0.12734000384807587
+    ],
+    "max_abs_belief_error": 4.622926752517742e-08,
+    "interpretation": "At t=1, action u_2='Scale across tasks' predicts p_1=(0.1543, 0.2284, 0.6173); observation o_0='Staffing constraint' gives unnormalized q_1=(0.1327, 0.0365, 0.0247)/ 0.193916 = (0.6842, 0.1884, 0.1273), matching PyMDP beliefs[1] to max |Δ| = 4.623e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

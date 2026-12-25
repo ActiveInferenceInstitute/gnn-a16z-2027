@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M05",
   "number": 5,
   "model_name": "Bits-to-Atoms Crossing",
@@ -53,7 +53,34 @@
           0.12245160762220621
         ],
         "expected_utility": -0.4622799914866686,
+        "expected_utility_terms": [
+          -0.6509457903689146,
+          0.051519998345375066,
+          0.13714580053687098
+        ],
         "info_gain": 0.14645265675375377,
+        "info_gain_terms": [
+          [
+            0.10052452558991698,
+            -0.03884532342874152,
+            -0.032847298118096356
+          ],
+          [
+            -0.037224459452508185,
+            0.07273319312433615,
+            0.007157518278235915
+          ],
+          [
+            -0.010700410636267444,
+            -0.00497741464861034,
+            0.09063232604548856
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.05259965550114135,
+          0.028910455046984293,
+          0.06494254620562812
+        ],
         "neg_efe": -0.3158273347329148,
         "policy_probability": 0.006782319010154182,
         "pymdp_neg_efe": -0.31582728028297424,
@@ -73,7 +100,34 @@
           0.17316665999218822
         ],
         "expected_utility": -0.16254822428662324,
+        "expected_utility_terms": [
+          -0.43836369839239864,
+          0.08186881491452457,
+          0.19394665919125081
+        ],
         "info_gain": 0.16726817448173414,
+        "info_gain_terms": [
+          [
+            0.1408482925670048,
+            -0.04763372276964169,
+            -0.02114691195904578
+          ],
+          [
+            -0.0660043304558427,
+            0.10355985833101766,
+            -0.007466575389563891
+          ],
+          [
+            -0.010226072634810393,
+            -0.011628137361251633,
+            0.08696577415386776
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.0646178894763517,
+          0.04429799820012434,
+          0.058352286805258086
+        ],
         "neg_efe": 0.0047199501951109,
         "policy_probability": 0.9731679810868601,
         "pymdp_neg_efe": 0.004719972610473633,
@@ -93,7 +147,34 @@
           0.147795691809617
         ],
         "expected_utility": -0.4052349409265351,
+        "expected_utility_terms": [
+          -0.6226138561584336,
+          0.05184774040512741,
+          0.16553117482677104
+        ],
         "info_gain": 0.18407498256449323,
+        "info_gain_terms": [
+          [
+            0.11867472566961876,
+            -0.0375646224729567,
+            -0.03915940066847949
+          ],
+          [
+            -0.03691383133698677,
+            0.07577982382937883,
+            0.0022304754508302065
+          ],
+          [
+            -0.016076569772265212,
+            -0.007746113815736793,
+            0.12485049568109043
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.06568432456036677,
+          0.030469087540685332,
+          0.08792157046344114
+        ],
         "neg_efe": -0.2211599583620419,
         "policy_probability": 0.02004969990298569,
         "pymdp_neg_efe": -0.2211599051952362,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 3.439318141396086e-08,
     "interpretation": "At t=0 the observation o_0='Bits-only traction' (C=-1.0500) updates the prior D=(0.7200, 0.2000, 0.0800) to q_0=(0.8952, 0.0941, 0.0108). Action u_1='Deploy glasses and teleoperation' has the highest computed policy probability (0.973168), combining EU=-0.162548 and IG=+0.167268 (neg-EFE=+0.004720). The sampled action was the same, u_1='Deploy glasses and teleoperation' (policy probability 0.973168). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Deploy glasses and teleoperation",
+    "observation_index": 0,
+    "observation_label": "Bits-only traction",
+    "predicted_next_state": [
+      0.33252687387168406,
+      0.5901075105927884,
+      0.07736558666452766
+    ],
+    "predicted_observation": [
+      0.4174892365641892,
+      0.4093440745726228,
+      0.17316665999218822
+    ],
+    "unnormalized_posterior": [
+      0.2460698866650462,
+      0.16523010296598079,
+      0.006189246933162212
+    ],
+    "posterior_q1": [
+      0.5894041453382782,
+      0.3957709289125028,
+      0.014824925749218955
+    ],
+    "pymdp_q1": [
+      0.5894041061401367,
+      0.39577093720436096,
+      0.014824924059212208
+    ],
+    "max_abs_belief_error": 3.919814151043255e-08,
+    "interpretation": "At t=1, action u_1='Deploy glasses and teleoperation' predicts p_1=(0.3325, 0.5901, 0.0774); observation o_0='Bits-only traction' gives unnormalized q_1=(0.2461, 0.1652, 0.0062)/ 0.417489 = (0.5894, 0.3958, 0.0148), matching PyMDP beliefs[1] to max |Δ| = 3.920e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

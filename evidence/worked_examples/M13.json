@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M13",
   "number": 13,
   "model_name": "Frontier-Task Swarm Allocator",
@@ -53,7 +53,34 @@
           0.8109879024391996
         ],
         "expected_utility": -1.0378799146559092,
+        "expected_utility_terms": [
+          0.1058409984908998,
+          0.11331033563395032,
+          -1.2570312487807593
+        ],
         "info_gain": 0.29522062692673084,
+        "info_gain_terms": [
+          [
+            0.09456532569265756,
+            -0.0017142207595243037,
+            -0.002636275555153447
+          ],
+          [
+            -0.0005318021108655423,
+            0.16917212835695472,
+            -0.013711905437960425
+          ],
+          [
+            -0.01774121286147349,
+            -0.04245977854614741,
+            0.11027836814824311
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07629231072031853,
+          0.124998129051283,
+          0.09393018715512924
+        ],
         "neg_efe": -0.7426592877291784,
         "policy_probability": 5.553808199346956e-19,
         "pymdp_neg_efe": -0.7426593899726868,
@@ -73,7 +100,34 @@
           0.15435108806453646
         ],
         "expected_utility": 0.5944116916904412,
+        "expected_utility_terms": [
+          0.2078316446905211,
+          0.6258242334999516,
+          -0.2392441865000315
+        ],
         "info_gain": 0.38260141808370285,
+        "info_gain_terms": [
+          [
+            0.14316033149940596,
+            -0.008249173398278051,
+            -0.0028937262980377825
+          ],
+          [
+            -0.03163511215211873,
+            0.14606286232926602,
+            -0.04555054847905056
+          ],
+          [
+            -0.004111738274230216,
+            -0.016271135772702883,
+            0.20208965862944908
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.10741348107305702,
+          0.12154255315828508,
+          0.15364538385236073
+        ],
         "neg_efe": 0.977013109774144,
         "policy_probability": 4.6695498948935055e-07,
         "pymdp_neg_efe": 0.977013111114502,
@@ -93,7 +147,34 @@
           0.057450214206986136
         ],
         "expected_utility": 1.5410602117608023,
+        "expected_utility_terms": [
+          1.4999880288269558,
+          0.130120014954675,
+          -0.08904783202082851
+        ],
         "info_gain": 0.3548401256490464,
+        "info_gain_terms": [
+          [
+            0.1365066904050868,
+            -0.04467055047704671,
+            -0.017560493322628216
+          ],
+          [
+            -0.018082316828816822,
+            0.20895043211360315,
+            -0.0009102033936777584
+          ],
+          [
+            -0.002707711047592829,
+            -0.0020607384819101757,
+            0.09537501668202891
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.11571666252867716,
+          0.16221914315464625,
+          0.07690431996572294
+        ],
         "neg_efe": 1.8959003374098486,
         "policy_probability": 0.9999995330450104,
         "pymdp_neg_efe": 1.8959002494812012,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 9.882168638952749e-09,
     "interpretation": "At t=0 the observation o_2='Repeated single-agent failure' (C=-1.5500) updates the prior D=(0.3200, 0.3100, 0.3700) to q_0=(0.0175, 0.0423, 0.9402). Action u_2='Large coordinated swarm' has the highest computed policy probability (1.000000), combining EU=+1.541060 and IG=+0.354840 (neg-EFE=+1.895900). The sampled action was the same, u_2='Large coordinated swarm' (policy probability 1.000000). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 2,
+    "action_label": "Large coordinated swarm",
+    "observation_index": 0,
+    "observation_label": "Clean single-agent success",
+    "predicted_next_state": [
+      0.8321038034372032,
+      0.13106283547356726,
+      0.03683332942426205
+    ],
+    "predicted_observation": [
+      0.7894673835931346,
+      0.15308237053491178,
+      0.057450214206986136
+    ],
+    "unnormalized_posterior": [
+      0.782177575230971,
+      0.006553141773678363,
+      0.000736666588485241
+    ],
+    "posterior_q1": [
+      0.9907661690480672,
+      0.008300712492836355,
+      0.000933118459096335
+    ],
+    "pymdp_q1": [
+      0.990766167640686,
+      0.00830071046948433,
+      0.0009331186884082854
+    ],
+    "max_abs_belief_error": 2.023352025856684e-09,
+    "interpretation": "At t=1, action u_2='Large coordinated swarm' predicts p_1=(0.8321, 0.1311, 0.0368); observation o_0='Clean single-agent success' gives unnormalized q_1=(0.7822, 0.0066, 0.0007)/ 0.789467 = (0.9908, 0.0083, 0.0009), matching PyMDP beliefs[1] to max |Δ| = 2.023e-09. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

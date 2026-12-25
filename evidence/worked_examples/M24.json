@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M24",
   "number": 24,
   "model_name": "Trust-Moat Investment Game",
@@ -53,7 +53,34 @@
           0.14515120470523835
         ],
         "expected_utility": -0.9197722897505758,
+        "expected_utility_terms": [
+          -1.32840456284523,
+          0.06026938180208207,
+          0.34836289129257203
+        ],
         "info_gain": 0.17336796600204507,
+        "info_gain_terms": [
+          [
+            0.11821384266419033,
+            -0.04978211144083248,
+            -0.03427660129839392
+          ],
+          [
+            -0.04214342958441341,
+            0.10008518624202928,
+            -0.0010503037210593351
+          ],
+          [
+            -0.009756788110443747,
+            -0.00785479931856962,
+            0.09993297056953798
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.06631362496933317,
+          0.04244827548262718,
+          0.06460606555008473
+        ],
         "neg_efe": -0.7464043237485307,
         "policy_probability": 4.2961670798068895e-10,
         "pymdp_neg_efe": -0.7464044094085693,
@@ -73,7 +100,34 @@
           0.36855980442762376
         ],
         "expected_utility": 0.29251105958938595,
+        "expected_utility_terms": [
+          -0.663065089044571,
+          0.07103261800765992,
+          0.884543530626297
+        ],
         "info_gain": 0.32303905656934406,
+        "info_gain_terms": [
+          [
+            0.15615264557130845,
+            -0.025283207808498562,
+            -0.029323286378271585
+          ],
+          [
+            -0.019640183759379176,
+            0.1477162208597863,
+            -0.053112768121992955
+          ],
+          [
+            -0.033728138946942016,
+            -0.047976913706618385,
+            0.228234688859952
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.10278432286498726,
+          0.07445609934466936,
+          0.14579863435968746
+        ],
         "neg_efe": 0.61555011615873,
         "policy_probability": 0.9999998056594162,
         "pymdp_neg_efe": 0.61555016040802,
@@ -93,7 +147,34 @@
           0.19156966846585274
         ],
         "expected_utility": -0.5830455366170404,
+        "expected_utility_terms": [
+          -1.1118450555896757,
+          0.0690323146545887,
+          0.4597672043180466
+        ],
         "info_gain": 0.2409497072326542,
+        "info_gain_terms": [
+          [
+            0.15877512146179917,
+            -0.054447741997944235,
+            -0.03838745256788671
+          ],
+          [
+            -0.05281898455747001,
+            0.12740410883743067,
+            -0.014155150564970577
+          ],
+          [
+            -0.015708798882166575,
+            -0.01618197487968257,
+            0.14647058038354502
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.09024733802216259,
+          0.05677439195980386,
+          0.09392797725068773
+        ],
         "neg_efe": -0.3420958293843862,
         "policy_probability": 1.9391096710854447e-07,
         "pymdp_neg_efe": -0.34209585189819336,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 4.407799525374401e-08,
     "interpretation": "At t=0 the observation o_1='Hardening visible but unproven' (C=+0.2000) updates the prior D=(0.5800, 0.2600, 0.1600) to q_0=(0.4033, 0.5259, 0.0708). Action u_1='Invest in security hardening' has the highest computed policy probability (1.000000), combining EU=+0.292511 and IG=+0.323039 (neg-EFE=+0.615550). The sampled action was the same, u_1='Invest in security hardening' (policy probability 1.000000). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Invest in security hardening",
+    "observation_index": 0,
+    "observation_label": "Breach or trust loss",
+    "predicted_next_state": [
+      0.23994943261146545,
+      0.39193426668643955,
+      0.36811631560325625
+    ],
+    "predicted_observation": [
+      0.2762771204352379,
+      0.3551630900382996,
+      0.36855980442762376
+    ],
+    "unnormalized_posterior": [
+      0.1679646028280258,
+      0.0862255386710167,
+      0.022086978936195375
+    ],
+    "posterior_q1": [
+      0.6079569765437685,
+      0.312098007012596,
+      0.07994501644363555
+    ],
+    "pymdp_q1": [
+      0.6079570055007935,
+      0.31209796667099,
+      0.07994502037763596
+    ],
+    "max_abs_belief_error": 4.0341606000193764e-08,
+    "interpretation": "At t=1, action u_1='Invest in security hardening' predicts p_1=(0.2399, 0.3919, 0.3681); observation o_0='Breach or trust loss' gives unnormalized q_1=(0.1680, 0.0862, 0.0221)/ 0.276277 = (0.6080, 0.3121, 0.0799), matching PyMDP beliefs[1] to max |Δ| = 4.034e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

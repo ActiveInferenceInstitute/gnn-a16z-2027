@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M42",
   "number": 42,
   "model_name": "Conversational Offline Marketplace",
@@ -53,7 +53,34 @@
           0.0885916589088738
         ],
         "expected_utility": -0.9273993254973366,
+        "expected_utility_terms": [
+          -1.2389897900480031,
+          0.11668881495114415,
+          0.1949016495995224
+        ],
         "info_gain": 0.09767963730761023,
+        "info_gain_terms": [
+          [
+            0.07672897108989414,
+            -0.036317730325694526,
+            -0.02345188027901998
+          ],
+          [
+            -0.030569361429055354,
+            0.06029634961960472,
+            0.00827333154044456
+          ],
+          [
+            -0.011790215808228314,
+            -0.0009449881694904169,
+            0.0554551610691554
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.03436939385261047,
+          0.02303363112441978,
+          0.04027661233057998
+        ],
         "neg_efe": -0.8297196881897264,
         "policy_probability": 1.2077887733425654e-05,
         "pymdp_neg_efe": -0.8297197818756104,
@@ -73,7 +100,34 @@
           0.15451542806699872
         ],
         "expected_utility": -0.24908798810835928,
+        "expected_utility_terms": [
+          -0.7838429778827727,
+          0.1948210480270162,
+          0.3399339417473972
+        ],
         "info_gain": 0.1431868569567084,
+        "info_gain_terms": [
+          [
+            0.1336328568899431,
+            -0.04695651796885372,
+            -0.01743542378060164
+          ],
+          [
+            -0.06453887245937437,
+            0.10087458942028006,
+            -0.008213918394745348
+          ],
+          [
+            -0.01436295062938909,
+            -0.013621809089986255,
+            0.07380890296943567
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.054731033801179656,
+          0.040296262361440086,
+          0.048159560794088674
+        ],
         "neg_efe": -0.10590113115165087,
         "policy_probability": 0.9991339413013312,
         "pymdp_neg_efe": -0.10590122640132904,
@@ -93,7 +147,34 @@
           0.12481492243632675
         ],
         "expected_utility": -0.6741434628007932,
+        "expected_utility_terms": [
+          -1.0854817951992153,
+          0.13674550303850322,
+          0.27459282935991886
+        ],
         "info_gain": 0.1539037485955876,
+        "info_gain_terms": [
+          [
+            0.1253833657899937,
+            -0.050819375156803466,
+            -0.029955080642627634
+          ],
+          [
+            -0.049053642018948886,
+            0.09210211426006266,
+            0.003948665156646899
+          ],
+          [
+            -0.02067379085613842,
+            -0.005632263029436289,
+            0.08860375509283902
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.0556559329149064,
+          0.035650476073822907,
+          0.06259733960685829
+        ],
         "neg_efe": -0.5202397142052055,
         "policy_probability": 0.0008539808109353428,
         "pymdp_neg_efe": -0.5202396512031555,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 6.281472719749104e-08,
     "interpretation": "At t=0 the observation o_0='Unlisted or stalled response' (C=-1.9000) updates the prior D=(0.7800, 0.1600, 0.0600) to q_0=(0.9121, 0.0708, 0.0171). Action u_1='Contact on existing channels' has the highest computed policy probability (0.999134), combining EU=-0.249088 and IG=+0.143187 (neg-EFE=-0.105901). The sampled action was the same, u_1='Contact on existing channels' (policy probability 0.999134). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Contact on existing channels",
+    "observation_index": 0,
+    "observation_label": "Unlisted or stalled response",
+    "predicted_next_state": [
+      0.30906448267400266,
+      0.5947282073646784,
+      0.09620733603835106
+    ],
+    "predicted_observation": [
+      0.4125489357277751,
+      0.4329356622822582,
+      0.15451542806699872
+    ],
+    "unnormalized_posterior": [
+      0.22870771717876195,
+      0.16652389806210996,
+      0.017317320486903192
+    ],
+    "posterior_q1": [
+      0.5543771838249929,
+      0.4036464129239508,
+      0.04197640325105629
+    ],
+    "pymdp_q1": [
+      0.5543771386146545,
+      0.40364643931388855,
+      0.04197639226913452
+    ],
+    "max_abs_belief_error": 4.5210338361911795e-08,
+    "interpretation": "At t=1, action u_1='Contact on existing channels' predicts p_1=(0.3091, 0.5947, 0.0962); observation o_0='Unlisted or stalled response' gives unnormalized q_1=(0.2287, 0.1665, 0.0173)/ 0.412549 = (0.5544, 0.4036, 0.0420), matching PyMDP beliefs[1] to max |Δ| = 4.521e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

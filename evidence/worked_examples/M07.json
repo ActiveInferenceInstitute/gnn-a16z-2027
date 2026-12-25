@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M07",
   "number": 7,
   "model_name": "Goal-to-Experiment Business Loop",
@@ -53,7 +53,34 @@
           0.2898291306555271
         ],
         "expected_utility": 0.01116863428607573,
+        "expected_utility_terms": [
+          -0.6426139134564997,
+          -0.04180736583068967,
+          0.695589913573265
+        ],
         "info_gain": 0.2810482771792642,
+        "info_gain_terms": [
+          [
+            0.18034344542950073,
+            -0.03796182790996619,
+            -0.024680473857221056
+          ],
+          [
+            -0.04417964003562606,
+            0.13816058344159882,
+            -0.043468283767466004
+          ],
+          [
+            -0.021610402527498934,
+            -0.03540685093196498,
+            0.1698517273379079
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.11455340286637575,
+          0.06479190459966765,
+          0.10170296971322085
+        ],
         "neg_efe": 0.29221691146533996,
         "policy_probability": 0.09215019161028068,
         "pymdp_neg_efe": 0.292216956615448,
@@ -73,7 +100,34 @@
           0.3404719852641225
         ],
         "expected_utility": 0.12960003263682118,
+        "expected_utility_terms": [
+          -0.6511789724925161,
+          -0.03635375950455666,
+          0.817132764633894
+        ],
         "info_gain": 0.318351040085527,
+        "info_gain_terms": [
+          [
+            0.19807421431153965,
+            -0.035712261197905035,
+            -0.03060318398944093
+          ],
+          [
+            -0.03426847049228718,
+            0.13855447800426035,
+            -0.04391476524180455
+          ],
+          [
+            -0.03030639704693931,
+            -0.03928004899292042,
+            0.19580747473102442
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.13349934677231318,
+          0.0635621678134349,
+          0.12128952549977894
+        ],
         "neg_efe": 0.4479510727223482,
         "policy_probability": 0.9013172008675719,
         "pymdp_neg_efe": 0.44795095920562744,
@@ -93,7 +147,34 @@
           0.2841030545219779
         ],
         "expected_utility": -0.15953540176719438,
+        "expected_utility_terms": [
+          -0.8064498470672966,
+          -0.034932885552644725,
+          0.681847330852747
+        ],
         "info_gain": 0.32131495087876427,
+        "info_gain_terms": [
+          [
+            0.210612360362889,
+            -0.046534402298450565,
+            -0.03726919349363788
+          ],
+          [
+            -0.0460076405581622,
+            0.13925485447029673,
+            -0.029522165215531283
+          ],
+          [
+            -0.0259533586794732,
+            -0.027845570209748188,
+            0.18458006650058184
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.13865136112525359,
+          0.06487488196209798,
+          0.11778870779141268
+        ],
         "neg_efe": 0.1617795491115699,
         "policy_probability": 0.006532607522147449,
         "pymdp_neg_efe": 0.16177944839000702,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 2.283402045499816e-07,
     "interpretation": "At t=0 the observation o_1='Promising but unconfirmed signal' (C=-0.1000) updates the prior D=(0.6200, 0.2400, 0.1400) to q_0=(0.3655, 0.5326, 0.1019). Action u_1='Run small live pilot' has the highest computed policy probability (0.901317), combining EU=+0.129600 and IG=+0.318351 (neg-EFE=+0.447951). The sampled action was the same, u_1='Run small live pilot' (policy probability 0.901317). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Run small live pilot",
+    "observation_index": 0,
+    "observation_label": "Prediction-reality gap",
+    "predicted_next_state": [
+      0.27638004139065747,
+      0.38277393490076067,
+      0.3408460460603237
+    ],
+    "predicted_observation": [
+      0.29599044204205277,
+      0.3635375950455666,
+      0.3404719852641225
+    ],
+    "unnormalized_posterior": [
+      0.21004883145689968,
+      0.06889930828213692,
+      0.017042302303016187
+    ],
+    "posterior_q1": [
+      0.7096473453931902,
+      0.23277544979762577,
+      0.057577204809184025
+    ],
+    "pymdp_q1": [
+      0.7096474170684814,
+      0.23277543485164642,
+      0.05757720395922661
+    ],
+    "max_abs_belief_error": 7.167529125773342e-08,
+    "interpretation": "At t=1, action u_1='Run small live pilot' predicts p_1=(0.2764, 0.3828, 0.3408); observation o_0='Prediction-reality gap' gives unnormalized q_1=(0.2100, 0.0689, 0.0170)/ 0.295990 = (0.7096, 0.2328, 0.0576), matching PyMDP beliefs[1] to max |Δ| = 7.168e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

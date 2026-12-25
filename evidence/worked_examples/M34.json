@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M34",
   "number": 34,
   "model_name": "Traction-First Seed Screen",
@@ -53,7 +53,34 @@
           0.2067759810339659
         ],
         "expected_utility": -0.5245252507304771,
+        "expected_utility_terms": [
+          -1.2070339077813548,
+          0.1862463025693595,
+          0.4962623544815182
+        ],
         "info_gain": 0.16278940624163746,
+        "info_gain_terms": [
+          [
+            0.08580349071943114,
+            -0.04980368122653907,
+            -0.020135718982166543
+          ],
+          [
+            -0.009177243941964295,
+            0.11467070975051041,
+            -0.006376293669859862
+          ],
+          [
+            -0.014429123503296077,
+            -0.008827681847074552,
+            0.0710649489425963
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.06219712327417076,
+          0.05603934667689679,
+          0.04455293629056989
+        ],
         "neg_efe": -0.3617358444888396,
         "policy_probability": 9.658330528398084e-08,
         "pymdp_neg_efe": -0.36173582077026367,
@@ -73,7 +100,34 @@
           0.21112902061622588
         ],
         "expected_utility": 0.3166882202387786,
+        "expected_utility_terms": [
+          -0.5349548757481388,
+          0.34493344650797536,
+          0.506709649478942
+        ],
         "info_gain": 0.390445151144969,
+        "info_gain_terms": [
+          [
+            0.16979464133908087,
+            -0.06155091856408217,
+            -0.008429635804214948
+          ],
+          [
+            -0.02957634622355579,
+            0.23193099226445782,
+            -0.029374288800542474
+          ],
+          [
+            -0.012152949304407466,
+            -0.04187204963574326,
+            0.1716757058739765
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.12806534581111761,
+          0.12850802406463238,
+          0.13387178126921906
+        ],
         "neg_efe": 0.7071333713837475,
         "policy_probability": 0.9999669659991066,
         "pymdp_neg_efe": 0.7071332931518555,
@@ -93,7 +147,34 @@
           0.20011866268776357
         ],
         "expected_utility": -0.20225657051932067,
+        "expected_utility_terms": [
+          -0.9374759616246446,
+          0.2549346006546914,
+          0.48028479045063255
+        ],
         "info_gain": 0.29802296074963985,
+        "info_gain_terms": [
+          [
+            0.15265671037253098,
+            -0.08273111936249643,
+            -0.011509664288104524
+          ],
+          [
+            -0.02104214981205781,
+            0.20728159851430733,
+            -0.015810237297637295
+          ],
+          [
+            -0.01638646017747678,
+            -0.0185639346835576,
+            0.10412821748413202
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.11522810038299638,
+          0.1059865444682533,
+          0.0768083158983902
+        ],
         "neg_efe": 0.09576639023031919,
         "policy_probability": 3.2937417588127183e-05,
         "pymdp_neg_efe": 0.09576642513275146,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 1.3027687817412925e-08,
     "interpretation": "At t=0 the observation o_0='Proxy signals only' (C=-2.5000) updates the prior D=(0.7600, 0.1700, 0.0700) to q_0=(0.9673, 0.0112, 0.0215). Action u_1='Verify traction numbers' has the highest computed policy probability (0.999967), combining EU=+0.316688 and IG=+0.390445 (neg-EFE=+0.707133). The sampled action was the same, u_1='Verify traction numbers' (policy probability 0.999967). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Verify traction numbers",
+    "observation_index": 0,
+    "observation_label": "Proxy signals only",
+    "predicted_next_state": [
+      0.29359009550884363,
+      0.5017972591333091,
+      0.20461269378662109
+    ],
+    "predicted_observation": [
+      0.2139819502992555,
+      0.5748890775132923,
+      0.21112902061622588
+    ],
+    "unnormalized_posterior": [
+      0.17028225539512928,
+      0.015053917773999273,
+      0.028645777130126955
+    ],
+    "posterior_q1": [
+      0.7957785932738166,
+      0.07035134390048434,
+      0.13387006282569908
+    ],
+    "pymdp_q1": [
+      0.7957785725593567,
+      0.07035135477781296,
+      0.13387006521224976
+    ],
+    "max_abs_belief_error": 2.0714459925130768e-08,
+    "interpretation": "At t=1, action u_1='Verify traction numbers' predicts p_1=(0.2936, 0.5018, 0.2046); observation o_0='Proxy signals only' gives unnormalized q_1=(0.1703, 0.0151, 0.0286)/ 0.213982 = (0.7958, 0.0704, 0.1339), matching PyMDP beliefs[1] to max |Δ| = 2.071e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

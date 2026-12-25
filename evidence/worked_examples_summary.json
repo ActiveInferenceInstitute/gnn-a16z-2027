@@ -1,10 +1,11 @@
 {
-  "schema_version": "1.0",
-  "generated_at": "2026-12-25T02:40:36Z",
+  "schema_version": "1.1",
+  "generated_at": "2026-12-25T23:11:51Z",
   "models": 46,
   "all_checks_passed": true,
   "max_abs_efe_error": 4.821402843635525e-07,
   "max_abs_policy_probability_error": 7.207475022918963e-07,
+  "max_abs_t1_belief_error": 9.408821899370423e-08,
   "tolerance": 1e-05,
   "per_model": {
     "M01": {
@@ -17,6 +18,9 @@
       "highest_policy_probability_action_label": "Commit volume",
       "max_abs_efe_error": 1.3179922486727946e-07,
       "max_abs_policy_probability_error": 2.732120821247186e-07,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 9.101512421505475e-08,
       "all_checks": true
     },
     "M02": {
@@ -29,6 +33,9 @@
       "highest_policy_probability_action_label": "Build physical test pipeline",
       "max_abs_efe_error": 1.1648757791693498e-07,
       "max_abs_policy_probability_error": 7.838129707782304e-09,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 6.59436883432285e-08,
       "all_checks": true
     },
     "M03": {
@@ -41,6 +48,9 @@
       "highest_policy_probability_action_label": "Instrument for data collection",
       "max_abs_efe_error": 3.4056207542931816e-07,
       "max_abs_policy_probability_error": 8.334395740217104e-08,
+      "t1_action": 0,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 2.8465090812224147e-08,
       "all_checks": true
     },
     "M04": {
@@ -53,6 +63,9 @@
       "highest_policy_probability_action_label": "Run AI edit-and-check CAD loop",
       "max_abs_efe_error": 1.8342800595094744e-07,
       "max_abs_policy_probability_error": 2.415054689980378e-07,
+      "t1_action": 0,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 7.0082183500908e-08,
       "all_checks": true
     },
     "M05": {
@@ -65,6 +78,9 @@
       "highest_policy_probability_action_label": "Deploy glasses and teleoperation",
       "max_abs_efe_error": 5.444994055636698e-08,
       "max_abs_policy_probability_error": 3.439318141396086e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 3.919814151043255e-08,
       "all_checks": true
     },
     "M06": {
@@ -77,6 +93,9 @@
       "highest_policy_probability_action_label": "Capture failures and successes",
       "max_abs_efe_error": 1.780867085465765e-07,
       "max_abs_policy_probability_error": 5.1729195149619045e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 6.87876287042144e-08,
       "all_checks": true
     },
     "M07": {
@@ -89,6 +108,9 @@
       "highest_policy_probability_action_label": "Run small live pilot",
       "max_abs_efe_error": 1.1351672074555452e-07,
       "max_abs_policy_probability_error": 2.283402045499816e-07,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 7.167529125773342e-08,
       "all_checks": true
     },
     "M08": {
@@ -101,6 +123,9 @@
       "highest_policy_probability_action_label": "Make data and rubrics AI-ready",
       "max_abs_efe_error": 2.511186703024748e-07,
       "max_abs_policy_probability_error": 4.358207683630155e-09,
+      "t1_action": 0,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 5.393526908425983e-08,
       "all_checks": true
     },
     "M09": {
@@ -113,6 +138,9 @@
       "highest_policy_probability_action_label": "Request access and set up meetings",
       "max_abs_efe_error": 1.7892331533042594e-07,
       "max_abs_policy_probability_error": 3.340348957159289e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 3.183023747355129e-08,
       "all_checks": true
     },
     "M10": {
@@ -125,6 +153,9 @@
       "highest_policy_probability_action_label": "Challenge and request fresh signed proof",
       "max_abs_efe_error": 1.7630915172262007e-07,
       "max_abs_policy_probability_error": 5.9400748653182234e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 3.331607545398185e-08,
       "all_checks": true
     },
     "M11": {
@@ -137,6 +168,9 @@
       "highest_policy_probability_action_label": "Release into watercooler space",
       "max_abs_efe_error": 9.466558120729829e-08,
       "max_abs_policy_probability_error": 1.7870279411802414e-07,
+      "t1_action": 2,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 5.5873201953993146e-08,
       "all_checks": true
     },
     "M12": {
@@ -149,6 +183,9 @@
       "highest_policy_probability_action_label": "Scan for overlaps",
       "max_abs_efe_error": 4.821402843635525e-07,
       "max_abs_policy_probability_error": 6.068899638389524e-08,
+      "t1_action": 0,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 3.4651556068965306e-08,
       "all_checks": true
     },
     "M13": {
@@ -161,6 +198,9 @@
       "highest_policy_probability_action_label": "Large coordinated swarm",
       "max_abs_efe_error": 1.0224350832643836e-07,
       "max_abs_policy_probability_error": 9.882168638952749e-09,
+      "t1_action": 2,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 2.023352025856684e-09,
       "all_checks": true
     },
     "M14": {
@@ -173,6 +213,9 @@
       "highest_policy_probability_action_label": "Run closed-loop R&D",
       "max_abs_efe_error": 7.25846307503275e-08,
       "max_abs_policy_probability_error": 2.093825468563182e-08,
+      "t1_action": 2,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 5.5842153678931084e-08,
       "all_checks": true
     },
     "M15": {
@@ -185,6 +228,9 @@
       "highest_policy_probability_action_label": "Scale toward new architecture",
       "max_abs_efe_error": 6.415590658725989e-08,
       "max_abs_policy_probability_error": 5.651085921432042e-08,
+      "t1_action": 2,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 4.5114428304238174e-08,
       "all_checks": true
     },
     "M16": {
@@ -197,6 +243,9 @@
       "highest_policy_probability_action_label": "Build Phase ∞ bridge",
       "max_abs_efe_error": 4.825032307032018e-08,
       "max_abs_policy_probability_error": 3.8001903734929954e-08,
+      "t1_action": 2,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 1.5890249366323772e-08,
       "all_checks": true
     },
     "M17": {
@@ -209,6 +258,9 @@
       "highest_policy_probability_action_label": "Scale across tasks",
       "max_abs_efe_error": 6.72219784281225e-08,
       "max_abs_policy_probability_error": 2.528387310629654e-08,
+      "t1_action": 2,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 4.622926752517742e-08,
       "all_checks": true
     },
     "M18": {
@@ -221,6 +273,9 @@
       "highest_policy_probability_action_label": "Advance brain-delivery medicine",
       "max_abs_efe_error": 2.0116850107942952e-07,
       "max_abs_policy_probability_error": 4.3701680829677514e-08,
+      "t1_action": 0,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 1.4662957736888416e-08,
       "all_checks": true
     },
     "M19": {
@@ -233,6 +288,9 @@
       "highest_policy_probability_action_label": "Run fast physical check",
       "max_abs_efe_error": 1.5408681064421614e-07,
       "max_abs_policy_probability_error": 2.8312353322901274e-07,
+      "t1_action": 2,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 1.395489801492289e-08,
       "all_checks": true
     },
     "M20": {
@@ -245,6 +303,9 @@
       "highest_policy_probability_action_label": "AI-generate alternatives",
       "max_abs_efe_error": 1.569414798674451e-07,
       "max_abs_policy_probability_error": 1.2306668573103252e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 4.340067583097351e-08,
       "all_checks": true
     },
     "M21": {
@@ -257,6 +318,9 @@
       "highest_policy_probability_action_label": "Attempt independent replication",
       "max_abs_efe_error": 1.8742662999393644e-07,
       "max_abs_policy_probability_error": 6.271556007853007e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 4.008508719399728e-08,
       "all_checks": true
     },
     "M22": {
@@ -269,6 +333,9 @@
       "highest_policy_probability_action_label": "Subtract and narrow",
       "max_abs_efe_error": 1.5770223804612016e-07,
       "max_abs_policy_probability_error": 1.0307997388991907e-07,
+      "t1_action": 2,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 4.094297090251331e-08,
       "all_checks": true
     },
     "M23": {
@@ -281,6 +348,9 @@
       "highest_policy_probability_action_label": "Contain and monitor",
       "max_abs_efe_error": 1.3263281350983647e-07,
       "max_abs_policy_probability_error": 5.2522552973499614e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 7.548810976309994e-08,
       "all_checks": true
     },
     "M24": {
@@ -293,6 +363,9 @@
       "highest_policy_probability_action_label": "Invest in security hardening",
       "max_abs_efe_error": 8.566003861787408e-08,
       "max_abs_policy_probability_error": 4.407799525374401e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 4.0341606000193764e-08,
       "all_checks": true
     },
     "M25": {
@@ -305,6 +378,9 @@
       "highest_policy_probability_action_label": "Rebuild from formal specification",
       "max_abs_efe_error": 1.7467680341054503e-07,
       "max_abs_policy_probability_error": 5.1585830940226174e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 9.608469353494797e-09,
       "all_checks": true
     },
     "M26": {
@@ -317,6 +393,9 @@
       "highest_policy_probability_action_label": "Layer defense in depth",
       "max_abs_efe_error": 1.1262109686493993e-07,
       "max_abs_policy_probability_error": 1.9066361545139188e-07,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 2.8328831530588516e-08,
       "all_checks": true
     },
     "M27": {
@@ -329,6 +408,9 @@
       "highest_policy_probability_action_label": "Generate implementation and proof",
       "max_abs_efe_error": 1.5105796985492859e-07,
       "max_abs_policy_probability_error": 7.521769873619633e-09,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 3.1135923839187285e-08,
       "all_checks": true
     },
     "M28": {
@@ -341,6 +423,9 @@
       "highest_policy_probability_action_label": "Deploy agent challenges",
       "max_abs_efe_error": 5.051891494023408e-08,
       "max_abs_policy_probability_error": 5.6991243335691166e-08,
+      "t1_action": 2,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 2.1404481548303878e-08,
       "all_checks": true
     },
     "M29": {
@@ -353,6 +438,9 @@
       "highest_policy_probability_action_label": "Scale the niche product globally",
       "max_abs_efe_error": 1.188051640399479e-07,
       "max_abs_policy_probability_error": 7.207475022918963e-07,
+      "t1_action": 2,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 9.408821899370423e-08,
       "all_checks": true
     },
     "M30": {
@@ -365,6 +453,9 @@
       "highest_policy_probability_action_label": "Hire a spiky specialist",
       "max_abs_efe_error": 2.1851045084453347e-07,
       "max_abs_policy_probability_error": 2.4245107921316844e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 2.1070715394699846e-08,
       "all_checks": true
     },
     "M31": {
@@ -377,6 +468,9 @@
       "highest_policy_probability_action_label": "Co-build with a design partner",
       "max_abs_efe_error": 1.0988135323852788e-07,
       "max_abs_policy_probability_error": 7.191892681390755e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 3.740559872955629e-08,
       "all_checks": true
     },
     "M32": {
@@ -389,6 +483,9 @@
       "highest_policy_probability_action_label": "Consult an accountable counterpart",
       "max_abs_efe_error": 1.1158241142172898e-07,
       "max_abs_policy_probability_error": 1.867039889358324e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 1.4108590629113849e-08,
       "all_checks": true
     },
     "M33": {
@@ -401,6 +498,9 @@
       "highest_policy_probability_action_label": "Work the manual list",
       "max_abs_efe_error": 7.961880221785123e-08,
       "max_abs_policy_probability_error": 3.692992225218239e-08,
+      "t1_action": 0,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 5.211122566795012e-08,
       "all_checks": true
     },
     "M34": {
@@ -413,6 +513,9 @@
       "highest_policy_probability_action_label": "Verify traction numbers",
       "max_abs_efe_error": 7.823189207556425e-08,
       "max_abs_policy_probability_error": 1.3027687817412925e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 2.0714459925130768e-08,
       "all_checks": true
     },
     "M35": {
@@ -425,6 +528,9 @@
       "highest_policy_probability_action_label": "Become the public honeypot",
       "max_abs_efe_error": 5.67554484520727e-08,
       "max_abs_policy_probability_error": 1.0871314626292872e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 4.8451762713064284e-08,
       "all_checks": true
     },
     "M36": {
@@ -437,6 +543,9 @@
       "highest_policy_probability_action_label": "Run a revision interview",
       "max_abs_efe_error": 2.2214380621110585e-07,
       "max_abs_policy_probability_error": 3.4975769280798374e-08,
+      "t1_action": 1,
+      "t1_observation": 1,
+      "max_abs_t1_belief_error": 6.491430060151515e-09,
       "all_checks": true
     },
     "M37": {
@@ -449,6 +558,9 @@
       "highest_policy_probability_action_label": "Engage solo AI experience",
       "max_abs_efe_error": 6.184931833352891e-08,
       "max_abs_policy_probability_error": 1.0629611058021737e-07,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 3.6933759328672267e-08,
       "all_checks": true
     },
     "M38": {
@@ -461,6 +573,9 @@
       "highest_policy_probability_action_label": "Visualize and customize with AI",
       "max_abs_efe_error": 2.484957793980058e-07,
       "max_abs_policy_probability_error": 1.3423183564675867e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 6.923259321389708e-08,
       "all_checks": true
     },
     "M39": {
@@ -473,6 +588,9 @@
       "highest_policy_probability_action_label": "Wait for explicit request",
       "max_abs_efe_error": 6.282115208589012e-08,
       "max_abs_policy_probability_error": 1.0527776572732961e-07,
+      "t1_action": 0,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 3.742299525821835e-08,
       "all_checks": true
     },
     "M40": {
@@ -485,6 +603,9 @@
       "highest_policy_probability_action_label": "Treat agents as humans",
       "max_abs_efe_error": 1.3237414717148788e-07,
       "max_abs_policy_probability_error": 3.221631172944939e-08,
+      "t1_action": 0,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 4.55634256990578e-08,
       "all_checks": true
     },
     "M41": {
@@ -497,6 +618,9 @@
       "highest_policy_probability_action_label": "Scroll the global feed",
       "max_abs_efe_error": 2.2157428525293454e-07,
       "max_abs_policy_probability_error": 3.0637863579485725e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 3.9237156523874717e-08,
       "all_checks": true
     },
     "M42": {
@@ -509,6 +633,9 @@
       "highest_policy_probability_action_label": "Contact on existing channels",
       "max_abs_efe_error": 9.52496781725376e-08,
       "max_abs_policy_probability_error": 6.281472719749104e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 4.5210338361911795e-08,
       "all_checks": true
     },
     "M43": {
@@ -521,6 +648,9 @@
       "highest_policy_probability_action_label": "Extend originals format",
       "max_abs_efe_error": 2.734459314535087e-08,
       "max_abs_policy_probability_error": 3.824728600498872e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 3.3004627586485924e-08,
       "all_checks": true
     },
     "M44": {
@@ -533,6 +663,9 @@
       "highest_policy_probability_action_label": "Explain and democratize",
       "max_abs_efe_error": 1.0869941668989469e-07,
       "max_abs_policy_probability_error": 4.325685698525206e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 2.3249924263613053e-08,
       "all_checks": true
     },
     "M45": {
@@ -545,6 +678,9 @@
       "highest_policy_probability_action_label": "Push model out of default",
       "max_abs_efe_error": 2.1033091845978902e-07,
       "max_abs_policy_probability_error": 5.356151078217408e-09,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 2.3064152421259365e-08,
       "all_checks": true
     },
     "M46": {
@@ -557,6 +693,9 @@
       "highest_policy_probability_action_label": "Let the machine compose",
       "max_abs_efe_error": 3.507560155657785e-07,
       "max_abs_policy_probability_error": 5.4631818624528705e-08,
+      "t1_action": 1,
+      "t1_observation": 0,
+      "max_abs_t1_belief_error": 3.649055535515089e-08,
       "all_checks": true
     }
   }

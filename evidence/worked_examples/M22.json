@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M22",
   "number": 22,
   "model_name": "Continuous-Efficacy Defense Stack",
@@ -53,7 +53,34 @@
           0.18049386510848997
         ],
         "expected_utility": -0.7108736089766028,
+        "expected_utility_terms": [
+          -1.1621082717478277,
+          0.0,
+          0.4512346627712249
+        ],
         "info_gain": 0.2868909676256487,
+        "info_gain_terms": [
+          [
+            0.19454931137181433,
+            -0.0707521634347655,
+            -0.040198241863546424
+          ],
+          [
+            -0.029490523593866783,
+            0.15324056025360253,
+            0.020555335263031473
+          ],
+          [
+            -0.012580688008072936,
+            -0.009995405648956688,
+            0.08156278328640869
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.15247809976987461,
+          0.07249299116988034,
+          0.061919876685893736
+        ],
         "neg_efe": -0.4239826413509541,
         "policy_probability": 1.415735570550913e-09,
         "pymdp_neg_efe": -0.42398279905319214,
@@ -73,7 +100,34 @@
           0.3638064966201782
         ],
         "expected_utility": 0.3426137223839759,
+        "expected_utility_terms": [
+          -0.5669025191664696,
+          0.0,
+          0.9095162415504455
+        ],
         "info_gain": 0.32630746370510433,
+        "info_gain_terms": [
+          [
+            0.20354928180845022,
+            -0.03506230757335613,
+            -0.029648889676670245
+          ],
+          [
+            -0.0288576574066451,
+            0.16899650846927564,
+            -0.04151302070480594
+          ],
+          [
+            -0.02779531945294871,
+            -0.050220324157998215,
+            0.16685919239980285
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.14689630494885642,
+          0.0837138767379213,
+          0.09569728201832667
+        ],
         "neg_efe": 0.6689211860890802,
         "policy_probability": 0.047279697992973796,
         "pymdp_neg_efe": 0.668921172618866,
@@ -93,7 +147,34 @@
           0.4472144501686096
         ],
         "expected_utility": 0.5677762221843005,
+        "expected_utility_terms": [
+          -0.5502599032372236,
+          0.0,
+          1.118036125421524
+        ],
         "info_gain": 0.3056139869118373,
+        "info_gain_terms": [
+          [
+            0.18797438381813825,
+            -0.022419603461800115,
+            -0.030329565433574342
+          ],
+          [
+            -0.01872910738898819,
+            0.15263815838368833,
+            -0.04101633767729626
+          ],
+          [
+            -0.0398509248135095,
+            -0.05584738515770334,
+            0.17319436864288248
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.12939435161564056,
+          0.07437116976418487,
+          0.10184846553201188
+        ],
         "neg_efe": 0.8733902090961377,
         "policy_probability": 0.9527203005912908,
         "pymdp_neg_efe": 0.8733903169631958,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 1.0307997388991907e-07,
     "interpretation": "At t=0 the observation o_1='Gaps exposed by testing' (C=+0.0000) updates the prior D=(0.6000, 0.2600, 0.1400) to q_0=(0.3610, 0.5632, 0.0758). Action u_2='Subtract and narrow' has the highest computed policy probability (0.952720), combining EU=+0.567776 and IG=+0.305614 (neg-EFE=+0.873390). The sampled action was the same, u_2='Subtract and narrow' (policy probability 0.952720). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 2,
+    "action_label": "Subtract and narrow",
+    "observation_index": 0,
+    "observation_label": "Unproven coverage or expanding exposure",
+    "predicted_next_state": [
+      0.22028879299759865,
+      0.27458482697606085,
+      0.5051263725757599
+    ],
+    "predicted_observation": [
+      0.22010396129488946,
+      0.33268158108592033,
+      0.4472144501686096
+    ],
+    "unnormalized_posterior": [
+      0.15860793095827103,
+      0.010983393079042433,
+      0.05051263725757599
+    ],
+    "posterior_q1": [
+      0.7206046180412552,
+      0.04990093324275602,
+      0.22949444871598879
+    ],
+    "pymdp_q1": [
+      0.720604658126831,
+      0.04990094155073166,
+      0.22949440777301788
+    ],
+    "max_abs_belief_error": 4.094297090251331e-08,
+    "interpretation": "At t=1, action u_2='Subtract and narrow' predicts p_1=(0.2203, 0.2746, 0.5051); observation o_0='Unproven coverage or expanding exposure' gives unnormalized q_1=(0.1586, 0.0110, 0.0505)/ 0.220104 = (0.7206, 0.0499, 0.2295), matching PyMDP beliefs[1] to max |Δ| = 4.094e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

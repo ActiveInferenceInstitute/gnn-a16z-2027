@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M33",
   "number": 33,
   "model_name": "Permissioned Seed-Round Matching",
@@ -53,7 +53,34 @@
           0.2726572437454015
         ],
         "expected_utility": 0.09380991453621534,
+        "expected_utility_terms": [
+          -0.6907100803668426,
+          0.18467405866317455,
+          0.5998459362398834
+        ],
         "info_gain": 0.18929786304630147,
+        "info_gain_terms": [
+          [
+            0.13134750818439636,
+            -0.037624523046559576,
+            -0.026463053794005775
+          ],
+          [
+            -0.03658205202654348,
+            0.10912922662290478,
+            -0.03902617841382841
+          ],
+          [
+            -0.01746934003322953,
+            -0.03208050927849133,
+            0.13806678483165843
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07729611612462335,
+          0.039424194297853876,
+          0.07257755262382425
+        ],
         "neg_efe": 0.2831077775825168,
         "policy_probability": 0.9524334405650281,
         "pymdp_neg_efe": 0.2831076979637146,
@@ -73,7 +100,34 @@
           0.24166018432714043
         ],
         "expected_utility": -0.029892734828889544,
+        "expected_utility_terms": [
+          -0.7495636304574461,
+          0.18801849010884764,
+          0.5316524055197089
+        ],
         "info_gain": 0.1734190174218267,
+        "info_gain_terms": [
+          [
+            0.1343293273054453,
+            -0.04430654016486572,
+            -0.025659601315622393
+          ],
+          [
+            -0.04584486055482407,
+            0.10680811920082643,
+            -0.028671177263993528
+          ],
+          [
+            -0.013474464926464806,
+            -0.024279636283262705,
+            0.11451785142458817
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07501000182415643,
+          0.03822194275269801,
+          0.06018707284497225
+        ],
         "neg_efe": 0.14352628259293715,
         "policy_probability": 0.04751807483546242,
         "pymdp_neg_efe": 0.14352624118328094,
@@ -93,7 +147,34 @@
           0.20595609490424394
         ],
         "expected_utility": -0.41605682700209307,
+        "expected_utility_terms": [
+          -1.0285407975078373,
+          0.15938056171640758,
+          0.4531034087893367
+        ],
         "info_gain": 0.1658435743474338,
+        "info_gain_terms": [
+          [
+            0.13704729515434744,
+            -0.05416754968128293,
+            -0.0355443280312871
+          ],
+          [
+            -0.047972863472803155,
+            0.10265095767286736,
+            -0.008206769058574101
+          ],
+          [
+            -0.011705547086425013,
+            -0.013189770359932082,
+            0.09693214921052341
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07736888459511927,
+          0.03529363763165235,
+          0.053181052120662216
+        ],
         "neg_efe": -0.25021325265465927,
         "policy_probability": 4.848459950944217e-05,
         "pymdp_neg_efe": -0.2502132058143616,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 3.692992225218239e-08,
     "interpretation": "At t=0 the observation o_0='Silence or slow pipeline' (C=-2.6000) updates the prior D=(0.7400, 0.1900, 0.0700) to q_0=(0.9217, 0.0710, 0.0073). Action u_0='Work the manual list' has the highest computed policy probability (0.952433), combining EU=+0.093810 and IG=+0.189298 (neg-EFE=+0.283108). The sampled action was the same, u_0='Work the manual list' (policy probability 0.952433). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 0,
+    "action_label": "Work the manual list",
+    "observation_index": 0,
+    "observation_label": "Silence or slow pipeline",
+    "predicted_next_state": [
+      0.26869631750509143,
+      0.5221134069934488,
+      0.20919038912281396
+    ],
+    "predicted_observation": [
+      0.26565772321801634,
+      0.4616851466579363,
+      0.2726572437454015
+    ],
+    "unnormalized_posterior": [
+      0.16121779050305485,
+      0.09398041325882077,
+      0.010459519456140699
+    ],
+    "posterior_q1": [
+      0.6068628028207139,
+      0.3537650331426435,
+      0.039372164036642454
+    ],
+    "pymdp_q1": [
+      0.6068628430366516,
+      0.35376498103141785,
+      0.03937216103076935
+    ],
+    "max_abs_belief_error": 5.211122566795012e-08,
+    "interpretation": "At t=1, action u_0='Work the manual list' predicts p_1=(0.2687, 0.5221, 0.2092); observation o_0='Silence or slow pipeline' gives unnormalized q_1=(0.1612, 0.0940, 0.0105)/ 0.265658 = (0.6069, 0.3538, 0.0394), matching PyMDP beliefs[1] to max |Δ| = 5.211e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

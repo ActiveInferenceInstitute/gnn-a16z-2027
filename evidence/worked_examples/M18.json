@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M18",
   "number": 18,
   "model_name": "Brain-Interface Translation Cycle",
@@ -53,7 +53,34 @@
           0.2704123720826581
         ],
         "expected_utility": 0.4256391287071072,
+        "expected_utility_terms": [
+          -0.42724951002821326,
+          0.25798142015347253,
+          0.5949072185818479
+        ],
         "info_gain": 0.27460186164565714,
+        "info_gain_terms": [
+          [
+            0.19595765444057014,
+            -0.024720131602942716,
+            -0.010375410700165925
+          ],
+          [
+            -0.05536630017060291,
+            0.11852654175846049,
+            -0.020886214713100267
+          ],
+          [
+            -0.005366640796188585,
+            -0.021475051489206646,
+            0.09830741491883352
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.13522471347377865,
+          0.07233135866631113,
+          0.06704578950556733
+        ],
         "neg_efe": 0.7002409903527643,
         "policy_probability": 0.9998654882197059,
         "pymdp_neg_efe": 0.7002408504486084,
@@ -73,7 +100,34 @@
           0.15259428076632323
         ],
         "expected_utility": -0.7469080569637939,
+        "expected_utility_terms": [
+          -1.2050546543747187,
+          0.1224391797250137,
+          0.3357074176859111
+        ],
         "info_gain": 0.3842952954095167,
+        "info_gain_terms": [
+          [
+            0.2177964908130914,
+            -0.05886087387309918,
+            -0.03188372565776319
+          ],
+          [
+            -0.04627719596882652,
+            0.16861523559929434,
+            0.02800537105024238
+          ],
+          [
+            -0.006057443253444946,
+            -0.004927639709077611,
+            0.11788507640909993
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.16546185159081994,
+          0.10482672201711755,
+          0.11400672180157911
+        ],
         "neg_efe": -0.36261276155427724,
         "policy_probability": 3.893530546271047e-08,
         "pymdp_neg_efe": -0.3626129627227783,
@@ -93,7 +147,34 @@
           0.20130285075698048
         ],
         "expected_utility": -0.25527901144610715,
+        "expected_utility_terms": [
+          -0.8779950731478632,
+          0.17984979003639895,
+          0.4428662716653571
+        ],
         "info_gain": 0.41581372979856124,
+        "info_gain_terms": [
+          [
+            0.2721006664083102,
+            -0.05544099843874702,
+            -0.02539186713129504
+          ],
+          [
+            -0.06771477835345258,
+            0.18337152596657158,
+            0.01931615174907293
+          ],
+          [
+            -0.006031279472504145,
+            -0.012166611791778649,
+            0.10777092086238392
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1983546085823535,
+          0.11576391573604591,
+          0.10169520548016181
+        ],
         "neg_efe": 0.1605347183524541,
         "policy_probability": 0.00013447284498858118,
         "pymdp_neg_efe": 0.1605345904827118,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 4.3701680829677514e-08,
     "interpretation": "At t=0 the observation o_0='Access barrier' (C=-2.0000) updates the prior D=(0.6400, 0.2200, 0.1400) to q_0=(0.9578, 0.0374, 0.0048). Action u_0='Advance brain-delivery medicine' has the highest computed policy probability (0.999865), combining EU=+0.425639 and IG=+0.274602 (neg-EFE=+0.700241). The sampled action was the same, u_0='Advance brain-delivery medicine' (policy probability 0.999865). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 0,
+    "action_label": "Advance brain-delivery medicine",
+    "observation_index": 0,
+    "observation_label": "Access barrier",
+    "predicted_next_state": [
+      0.1572925119660795,
+      0.729414942190051,
+      0.11329251324757934
+    ],
+    "predicted_observation": [
+      0.21362475501410663,
+      0.5159628403069451,
+      0.2704123720826581
+    ],
+    "unnormalized_posterior": [
+      0.13841741053014994,
+      0.0729414942190051,
+      0.002265850264951587
+    ],
+    "posterior_q1": [
+      0.6479464915992981,
+      0.3414468244290716,
+      0.010606683971630358
+    ],
+    "pymdp_q1": [
+      0.6479464769363403,
+      0.34144681692123413,
+      0.010606683790683746
+    ],
+    "max_abs_belief_error": 1.4662957736888416e-08,
+    "interpretation": "At t=1, action u_0='Advance brain-delivery medicine' predicts p_1=(0.1573, 0.7294, 0.1133); observation o_0='Access barrier' gives unnormalized q_1=(0.1384, 0.0729, 0.0023)/ 0.213625 = (0.6479, 0.3414, 0.0106), matching PyMDP beliefs[1] to max |Δ| = 1.466e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

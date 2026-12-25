@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M43",
   "number": 43,
   "model_name": "Lab-to-Media Distribution Funnel",
@@ -53,7 +53,34 @@
           0.23868696839213374
         ],
         "expected_utility": 0.06986832514643669,
+        "expected_utility_terms": [
+          -0.4654825648188592,
+          0.10571434685945512,
+          0.42963654310584076
+        ],
         "info_gain": 0.285340640467039,
+        "info_gain_terms": [
+          [
+            0.15889979671151738,
+            -0.032207752485099425,
+            -0.013955823954530771
+          ],
+          [
+            -0.04726032821379674,
+            0.14779321336642343,
+            -0.04960579234423804
+          ],
+          [
+            -0.01287283004966544,
+            -0.031136950304826543,
+            0.16568710774125517
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.0987666384480552,
+          0.08444851057649747,
+          0.10212549144248637
+        ],
         "neg_efe": 0.3552089656134757,
         "policy_probability": 0.0024855742198782,
         "pymdp_neg_efe": 0.35520899295806885,
@@ -73,7 +100,34 @@
           0.41568710783272983
         ],
         "expected_utility": 0.31276268541485075,
+        "expected_utility_terms": [
+          -0.5021242583066226,
+          0.06665014962255954,
+          0.7482367940989137
+        ],
         "info_gain": 0.40601862534893063,
+        "info_gain_terms": [
+          [
+            0.20809696344369946,
+            -0.027628986946877244,
+            -0.027332416575036305
+          ],
+          [
+            -0.026580808062725902,
+            0.18030514855702892,
+            -0.04952870757868617
+          ],
+          [
+            -0.035466593830010246,
+            -0.05337114123574137,
+            0.2375251675772794
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.14604956155096332,
+          0.0993050203744103,
+          0.16066404342355692
+        ],
         "neg_efe": 0.7187813107637814,
         "policy_probability": 0.9917900944759237,
         "pymdp_neg_efe": 0.7187812924385071,
@@ -93,7 +147,34 @@
           0.3240880680888891
         ],
         "expected_utility": -0.004561340382695192,
+        "expected_utility_terms": [
+          -0.6573656784951687,
+          0.06944581555247308,
+          0.5833585225600004
+        ],
         "info_gain": 0.41594284060511144,
+        "info_gain_terms": [
+          [
+            0.22861271116150667,
+            -0.04204427765574731,
+            -0.03432201231401594
+          ],
+          [
+            -0.04129297235654866,
+            0.1814631083132848,
+            -0.04061182998847117
+          ],
+          [
+            -0.0296822506478343,
+            -0.040090167938314075,
+            0.23391053203125145
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1576374881571237,
+          0.09932866271922342,
+          0.15897668972876433
+        ],
         "neg_efe": 0.41138150022241626,
         "policy_probability": 0.0057243313041980244,
         "pymdp_neg_efe": 0.4113815128803253,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 3.824728600498872e-08,
     "interpretation": "At t=0 the observation o_1='Early engagement signal' (C=+0.2000) updates the prior D=(0.6200, 0.2400, 0.1400) to q_0=(0.3402, 0.5926, 0.0672). Action u_1='Extend originals format' has the highest computed policy probability (0.991790), combining EU=+0.312763 and IG=+0.406019 (neg-EFE=+0.718781). The sampled action was the same, u_1='Extend originals format' (policy probability 0.991790). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Extend originals format",
+    "observation_index": 0,
+    "observation_label": "Weak demand signal",
+    "predicted_next_state": [
+      0.23534978136420254,
+      0.32507543891668317,
+      0.4395747648179531
+    ],
+    "predicted_observation": [
+      0.2510621291533113,
+      0.3332507481127977,
+      0.41568710783272983
+    ],
+    "unnormalized_posterior": [
+      0.183572829464078,
+      0.04551056144833565,
+      0.021978738240897657
+    ],
+    "posterior_q1": [
+      0.7311848668023487,
+      0.18127210823000944,
+      0.08754302496764187
+    ],
+    "pymdp_q1": [
+      0.7311848998069763,
+      0.18127211928367615,
+      0.08754300326108932
+    ],
+    "max_abs_belief_error": 3.3004627586485924e-08,
+    "interpretation": "At t=1, action u_1='Extend originals format' predicts p_1=(0.2353, 0.3251, 0.4396); observation o_0='Weak demand signal' gives unnormalized q_1=(0.1836, 0.0455, 0.0220)/ 0.251062 = (0.7312, 0.1813, 0.0875), matching PyMDP beliefs[1] to max |Δ| = 3.300e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

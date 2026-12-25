@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M03",
   "number": 3,
   "model_name": "Machine-Ergonomic Factory Retrofitter",
@@ -53,7 +53,34 @@
           0.18174747299253943
         ],
         "expected_utility": -0.3793336992087366,
+        "expected_utility_terms": [
+          -0.6921968793083729,
+          0.04932934426045418,
+          0.26353383583918216
+        ],
         "info_gain": 0.2726594503801658,
+        "info_gain_terms": [
+          [
+            0.20626292511854574,
+            -0.057637042850302606,
+            -0.02311535821036294
+          ],
+          [
+            -0.07685669316314747,
+            0.14819805073548495,
+            -0.0009096578004811204
+          ],
+          [
+            -0.01238788842183997,
+            -0.014367268253147677,
+            0.10347238322541691
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1170183435335583,
+          0.07619373963203467,
+          0.07944736721457285
+        ],
         "neg_efe": -0.1066742488285708,
         "policy_probability": 0.9997482537197814,
         "pymdp_neg_efe": -0.1066741943359375,
@@ -73,7 +100,34 @@
           0.12544010039642453
         ],
         "expected_utility": -0.8723732637000162,
+        "expected_utility_terms": [
+          -1.0827772585365925,
+          0.028515849261760713,
+          0.18188814557481556
+        ],
         "info_gain": 0.23078968473694522,
+        "info_gain_terms": [
+          [
+            0.13696434437403857,
+            -0.0475322883612935,
+            -0.03433637257019825
+          ],
+          [
+            -0.036788856819488486,
+            0.10255141920268995,
+            0.010513183672048336
+          ],
+          [
+            -0.01447570801651919,
+            -0.005519889196504594,
+            0.11941385245217237
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.08569977953803089,
+          0.04949924164489186,
+          0.09559066355402246
+        ],
         "neg_efe": -0.641583578963071,
         "policy_probability": 0.00022570490756422022,
         "pymdp_neg_efe": -0.6415839195251465,
@@ -93,7 +147,34 @@
           0.10601396878808737
         ],
         "expected_utility": -0.9465622143478544,
+        "expected_utility_terms": [
+          -1.127941397292018,
+          0.027658928201436995,
+          0.1537202547427267
+        ],
         "info_gain": 0.19693119901015604,
+        "info_gain_terms": [
+          [
+            0.11824313005713744,
+            -0.046141595320960384,
+            -0.030800752297877605
+          ],
+          [
+            -0.03448505304352609,
+            0.0959859130528773,
+            0.013993869593393141
+          ],
+          [
+            -0.010684205233787393,
+            -0.0036872172607266334,
+            0.09450710946362627
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07307387177982395,
+          0.04615710047119029,
+          0.0777002267591418
+        ],
         "neg_efe": -0.7496310153376984,
         "policy_probability": 2.6041372654302002e-05,
         "pymdp_neg_efe": -0.7496309876441956,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 8.334395740217104e-08,
     "interpretation": "At t=0 the observation o_0='Human-centric friction' (C=-1.7000) updates the prior D=(0.7200, 0.2000, 0.0800) to q_0=(0.9314, 0.0582, 0.0103). Action u_0='Instrument for data collection' has the highest computed policy probability (0.999748), combining EU=-0.379334 and IG=+0.272659 (neg-EFE=-0.106674). The sampled action was the same, u_0='Instrument for data collection' (policy probability 0.999748). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 0,
+    "action_label": "Instrument for data collection",
+    "observation_index": 0,
+    "observation_label": "Human-centric friction",
+    "predicted_next_state": [
+      0.3817593703232706,
+      0.5230789011716843,
+      0.09516170522198081
+    ],
+    "predicted_observation": [
+      0.4071746348872782,
+      0.4110778688371182,
+      0.18174747299253943
+    ],
+    "unnormalized_posterior": [
+      0.3054074962586165,
+      0.09415420221090318,
+      0.007612936417758465
+    ],
+    "posterior_q1": [
+      0.7500651319873234,
+      0.23123788699895007,
+      0.01869698101372651
+    ],
+    "pymdp_q1": [
+      0.7500651478767395,
+      0.23123785853385925,
+      0.01869698241353035
+    ],
+    "max_abs_belief_error": 2.8465090812224147e-08,
+    "interpretation": "At t=1, action u_0='Instrument for data collection' predicts p_1=(0.3818, 0.5231, 0.0952); observation o_0='Human-centric friction' gives unnormalized q_1=(0.3054, 0.0942, 0.0076)/ 0.407175 = (0.7501, 0.2312, 0.0187), matching PyMDP beliefs[1] to max |Δ| = 2.847e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

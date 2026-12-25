@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M29",
   "number": 29,
   "model_name": "AI-Native Student Venture Launch",
@@ -53,7 +53,34 @@
           0.19118378217220305
         ],
         "expected_utility": -0.203399469883442,
+        "expected_utility_terms": [
+          -0.8533189248085022,
+          0.1910783777117729,
+          0.4588410772132873
+        ],
         "info_gain": 0.22028898595116408,
+        "info_gain_terms": [
+          [
+            0.16201753353048848,
+            -0.049006655111511144,
+            -0.03912665320728502
+          ],
+          [
+            -0.04941173594508571,
+            0.0944629001575323,
+            0.009725017329497753
+          ],
+          [
+            -0.011592425249063888,
+            -0.013669099679557107,
+            0.11689010412614842
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.10101337233633888,
+          0.03178714536646404,
+          0.08748846824836115
+        ],
         "neg_efe": 0.01688951606772207,
         "policy_probability": 1.8802407266588987e-05,
         "pymdp_neg_efe": 0.016889452934265137,
@@ -73,7 +100,34 @@
           0.29846486356258395
         ],
         "expected_utility": 0.4340832404708863,
+        "expected_utility_terms": [
+          -0.5064000002384186,
+          0.2241675681591034,
+          0.7163156725502015
+        ],
         "info_gain": 0.225947889748716,
+        "info_gain_terms": [
+          [
+            0.1534656987383075,
+            -0.03199073980338592,
+            -0.023362188170482842
+          ],
+          [
+            -0.03838777810131411,
+            0.10505835187927826,
+            -0.035076188427424486
+          ],
+          [
+            -0.017315898234530877,
+            -0.03518367683087761,
+            0.14874030869914606
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.09776202240246253,
+          0.03788393524501473,
+          0.09030193210123874
+        ],
         "neg_efe": 0.6600311302196022,
         "policy_probability": 0.4705849642834978,
         "pymdp_neg_efe": 0.6600310802459717,
@@ -93,7 +147,34 @@
           0.33876756286621096
         ],
         "expected_utility": 0.3888745740294456,
+        "expected_utility_terms": [
+          -0.6038270363330842,
+          0.17965945948362352,
+          0.8130421508789063
+        ],
         "info_gain": 0.2952830959188999,
+        "info_gain_terms": [
+          [
+            0.19057010526449994,
+            -0.02578336442739033,
+            -0.03834331779343742
+          ],
+          [
+            -0.027952268030642543,
+            0.09305501129512225,
+            -0.026129877434912678
+          ],
+          [
+            -0.028756536568913017,
+            -0.03444972870496521,
+            0.19307307231953888
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1338613006649444,
+          0.03282191816276671,
+          0.12859987709118878
+        ],
         "neg_efe": 0.6841576699483455,
         "policy_probability": 0.5293962333092356,
         "pymdp_neg_efe": 0.6841577887535095,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 7.207475022918963e-07,
     "interpretation": "At t=0 the observation o_1='Niche traction' (C=+0.5000) updates the prior D=(0.6000, 0.2400, 0.1600) to q_0=(0.4730, 0.4189, 0.1081). Action u_2='Scale the niche product globally' has the highest computed policy probability (0.529396), combining EU=+0.388875 and IG=+0.295283 (neg-EFE=+0.684158). The sampled action was the same, u_2='Scale the niche product globally' (policy probability 0.529396). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 2,
+    "action_label": "Scale the niche product globally",
+    "observation_index": 0,
+    "observation_label": "Lemonade-stand traction",
+    "predicted_next_state": [
+      0.3691891968250275,
+      0.2751351344585419,
+      0.35567566871643064
+    ],
+    "predicted_observation": [
+      0.3019135181665421,
+      0.35931891896724705,
+      0.33876756286621096
+    ],
+    "unnormalized_posterior": [
+      0.24366486990451816,
+      0.0440216215133667,
+      0.014227026748657225
+    ],
+    "posterior_q1": [
+      0.8070684326566235,
+      0.14580871297416836,
+      0.04712285436920809
+    ],
+    "pymdp_q1": [
+      0.8070685267448425,
+      0.14580869674682617,
+      0.04712284728884697
+    ],
+    "max_abs_belief_error": 9.408821899370423e-08,
+    "interpretation": "At t=1, action u_2='Scale the niche product globally' predicts p_1=(0.3692, 0.2751, 0.3557); observation o_0='Lemonade-stand traction' gives unnormalized q_1=(0.2437, 0.0440, 0.0142)/ 0.301914 = (0.8071, 0.1458, 0.0471), matching PyMDP beliefs[1] to max |Δ| = 9.409e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

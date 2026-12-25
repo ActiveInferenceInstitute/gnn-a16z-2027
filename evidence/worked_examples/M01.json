@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M01",
   "number": 1,
   "model_name": "Cost-Down Learning Curve",
@@ -53,7 +53,34 @@
           0.17422472849190235
         ],
         "expected_utility": -0.45459480026438837,
+        "expected_utility_terms": [
+          -0.8015646190404893,
+          0.059499016764462,
+          0.2874708020116389
+        ],
         "info_gain": 0.3798797534071253,
+        "info_gain_terms": [
+          [
+            0.23614078180492157,
+            -0.06671229596405885,
+            -0.02665498591650756
+          ],
+          [
+            -0.06552206826741395,
+            0.20001329511206592,
+            -0.020258431402085362
+          ],
+          [
+            -0.011077380980557041,
+            -0.018681526306216778,
+            0.1526323653269774
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.15954133255695058,
+          0.11461947284179029,
+          0.1057189480083845
+        ],
         "neg_efe": -0.07471504685726305,
         "policy_probability": 0.00010277553216339258,
         "pymdp_neg_efe": -0.07471510767936707,
@@ -73,7 +100,34 @@
           0.3368788720965385
         ],
         "expected_utility": 0.034033457244038424,
+        "expected_utility_terms": [
+          -0.5744426558017731,
+          0.052625974086523065,
+          0.5558501389592885
+        ],
         "info_gain": 0.45607365332873123,
+        "info_gain_terms": [
+          [
+            0.23414824081633331,
+            -0.03937385004025825,
+            -0.02725392540260646
+          ],
+          [
+            -0.0393659107334099,
+            0.2011070036778763,
+            -0.04655882222142132
+          ],
+          [
+            -0.026684474160657726,
+            -0.04679226965417959,
+            0.24684766104705486
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1680978559222657,
+          0.11494088398343845,
+          0.17303491342302707
+        ],
         "neg_efe": 0.4901071105727697,
         "policy_probability": 0.8643230078479943,
         "pymdp_neg_efe": 0.49010708928108215,
@@ -93,7 +147,34 @@
           0.3245047671407461
         ],
         "expected_utility": -0.07637654630097757,
+        "expected_utility_terms": [
+          -0.6601670530557633,
+          0.04835764097255469,
+          0.535432865782231
+        ],
         "info_gain": 0.4664141001344584,
+        "info_gain_terms": [
+          [
+            0.2460359685124626,
+            -0.043465547433937775,
+            -0.03248709077087184
+          ],
+          [
+            -0.03954802186359289,
+            0.19520267079289189,
+            -0.03888180315547411
+          ],
+          [
+            -0.027595618471914985,
+            -0.041329775068476016,
+            0.24848331759337147
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.17889232817695472,
+          0.1104073482904781,
+          0.1771144236670255
+        ],
         "neg_efe": 0.3900375538334808,
         "policy_probability": 0.1355742166198423,
         "pymdp_neg_efe": 0.3900376856327057,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 2.732120821247186e-07,
     "interpretation": "At t=0 the observation o_1='Emerging cost decline' (C=+0.1400) updates the prior D=(0.6200, 0.2600, 0.1200) to q_0=(0.3025, 0.6428, 0.0547). Action u_1='Commit volume' has the highest computed policy probability (0.864323), combining EU=+0.034033 and IG=+0.456074 (neg-EFE=+0.490107). The sampled action was the same, u_1='Commit volume' (policy probability 0.864323). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Commit volume",
+    "observation_index": 0,
+    "observation_label": "High cost pressure",
+    "predicted_next_state": [
+      0.2857254207134247,
+      0.37587509453296664,
+      0.3383994996547699
+    ],
+    "predicted_observation": [
+      0.28722132790088656,
+      0.37589981490373614,
+      0.3368788720965385
+    ],
+    "unnormalized_posterior": [
+      0.22858033657073978,
+      0.045105011343955996,
+      0.013535979986190796
+    ],
+    "posterior_q1": [
+      0.7958334370267154,
+      0.15703921318656633,
+      0.04712734978671831
+    ],
+    "pymdp_q1": [
+      0.7958335280418396,
+      0.15703921020030975,
+      0.047127362340688705
+    ],
+    "max_abs_belief_error": 9.101512421505475e-08,
+    "interpretation": "At t=1, action u_1='Commit volume' predicts p_1=(0.2857, 0.3759, 0.3384); observation o_0='High cost pressure' gives unnormalized q_1=(0.2286, 0.0451, 0.0135)/ 0.287221 = (0.7958, 0.1570, 0.0471), matching PyMDP beliefs[1] to max |Δ| = 9.102e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

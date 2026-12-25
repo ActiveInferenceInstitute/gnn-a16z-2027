@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M44",
   "number": 44,
   "model_name": "Media-Cycle Position Tracker",
@@ -53,7 +53,34 @@
           0.15526996028423312
         ],
         "expected_utility": -0.6273116338622569,
+        "expected_utility_terms": [
+          -0.19356606986999514,
+          -0.8685014527881144,
+          0.4347558887958527
+        ],
         "info_gain": 0.2473010780986303,
+        "info_gain_terms": [
+          [
+            0.08836570065641608,
+            -0.016514979643266207,
+            -0.003497997606830748
+          ],
+          [
+            -0.0267046719652162,
+            0.11972301915847147,
+            -0.046044583584262354
+          ],
+          [
+            -0.0053420472062410814,
+            -0.02920013753292382,
+            0.16651677582248317
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.0563189814849588,
+          0.07400790198228144,
+          0.11697419463139007
+        ],
         "neg_efe": -0.3800105557636265,
         "policy_probability": 1.662284452272508e-12,
         "pymdp_neg_efe": -0.3800106644630432,
@@ -73,7 +100,34 @@
           0.5555079920180142
         ],
         "expected_utility": 0.975065370200574,
+        "expected_utility_terms": [
+          -0.18786656135916713,
+          -0.3924904460906982,
+          1.5554223776504394
+        ],
         "info_gain": 0.34367323787594006,
+        "info_gain_terms": [
+          [
+            0.1047866087515232,
+            -0.008269049272995335,
+            -0.011924777239649124
+          ],
+          [
+            -0.007844506903936614,
+            0.21246671471454495,
+            -0.034124659433643345
+          ],
+          [
+            -0.026889985507628056,
+            -0.07929997671061899,
+            0.1947728694783434
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07005211633995853,
+          0.12489768873093063,
+          0.14872343280505093
+        ],
         "neg_efe": 1.3187386080765142,
         "policy_probability": 0.9999999240475674,
         "pymdp_neg_efe": 1.3187386989593506,
@@ -93,7 +147,34 @@
           0.2848353275045753
         ],
         "expected_utility": -0.15462952658951284,
+        "expected_utility_terms": [
+          -0.37588351630449296,
+          -0.5762849272978307,
+          0.7975389170128108
+        ],
         "info_gain": 0.4566170567147154,
+        "info_gain_terms": [
+          [
+            0.20695391783087883,
+            -0.04305479917959978,
+            -0.024762299345565744
+          ],
+          [
+            -0.03955749679872042,
+            0.23000125289142784,
+            -0.04289637487355324
+          ],
+          [
+            -0.02434303922413207,
+            -0.05129517122874688,
+            0.24557106664272685
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.14305338180802635,
+          0.13565128248308117,
+          0.17791239242360787
+        ],
         "neg_efe": 0.3019875301252026,
         "policy_probability": 7.595077027188458e-08,
         "pymdp_neg_efe": 0.30198752880096436,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 4.325685698525206e-08,
     "interpretation": "At t=0 the observation o_1='Apex saturation signal' (C=-1.2000) updates the prior D=(0.1600, 0.7400, 0.1000) to q_0=(0.0424, 0.9370, 0.0206). Action u_1='Explain and democratize' has the highest computed policy probability (1.000000), combining EU=+0.975065 and IG=+0.343673 (neg-EFE=+1.318739). The sampled action was the same, u_1='Explain and democratize' (policy probability 1.000000). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Explain and democratize",
+    "observation_index": 0,
+    "observation_label": "Novelty signal",
+    "predicted_next_state": [
+      0.07691989894956351,
+      0.25555358435958625,
+      0.6675264813005923
+    ],
+    "predicted_observation": [
+      0.11741660084947944,
+      0.32707537174224854,
+      0.5555079920180142
+    ],
+    "unnormalized_posterior": [
+      0.056920725222677,
+      0.0204442867487669,
+      0.04005158887803554
+    ],
+    "posterior_q1": [
+      0.48477578818386785,
+      0.17411751490724184,
+      0.34110669690889034
+    ],
+    "pymdp_q1": [
+      0.4847758114337921,
+      0.17411750555038452,
+      0.34110668301582336
+    ],
+    "max_abs_belief_error": 2.3249924263613053e-08,
+    "interpretation": "At t=1, action u_1='Explain and democratize' predicts p_1=(0.0769, 0.2556, 0.6675); observation o_0='Novelty signal' gives unnormalized q_1=(0.0569, 0.0204, 0.0401)/ 0.117417 = (0.4848, 0.1741, 0.3411), matching PyMDP beliefs[1] to max |Δ| = 2.325e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

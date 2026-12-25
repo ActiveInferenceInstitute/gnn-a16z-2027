@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M30",
   "number": 30,
   "model_name": "Spiky-Specialist Team Assembly",
@@ -53,7 +53,34 @@
           0.11623257774114608
         ],
         "expected_utility": -1.194452919435501,
+        "expected_utility_terms": [
+          -1.5660336389064786,
+          0.06937601734399795,
+          0.3022047021269798
+        ],
         "info_gain": 0.15181749851721324,
+        "info_gain_terms": [
+          [
+            0.10766255099647663,
+            -0.04558218541668668,
+            -0.030686123491526024
+          ],
+          [
+            -0.03837436738455204,
+            0.08023034904615375,
+            0.00828306772381783
+          ],
+          [
+            -0.009245751345578878,
+            0.001967037048555446,
+            0.0775629213405532
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.060042432266345716,
+          0.03661520067802252,
+          0.05515986557284501
+        ],
         "neg_efe": -1.0426354209182878,
         "policy_probability": 4.030174304565309e-08,
         "pymdp_neg_efe": -1.042635202407837,
@@ -73,7 +100,34 @@
           0.22173574278950692
         ],
         "expected_utility": -0.16312443522810946,
+        "expected_utility_terms": [
+          -0.8649925681543351,
+          0.1253552016735077,
+          0.576512931252718
+        ],
         "info_gain": 0.19778454775899046,
+        "info_gain_terms": [
+          [
+            0.14016644759246122,
+            -0.035750112919842245,
+            -0.018255033021644912
+          ],
+          [
+            -0.04267919740205525,
+            0.09900088573597067,
+            -0.03152208325969938
+          ],
+          [
+            -0.017586719698129583,
+            -0.020166596450567002,
+            0.12457695718249696
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07990053049227638,
+          0.04308417636556142,
+          0.07479984090115267
+        ],
         "neg_efe": 0.034660112530881,
         "policy_probability": 0.9985493775149934,
         "pymdp_neg_efe": 0.034659966826438904,
@@ -93,7 +147,34 @@
           0.20888506746292115
         ],
         "expected_utility": -0.6191343651264907,
+        "expected_utility_terms": [
+          -1.2440622362852098,
+          0.0818266957551241,
+          0.543101175403595
+        ],
         "info_gain": 0.2671674821881287,
+        "info_gain_terms": [
+          [
+            0.18039126474233702,
+            -0.04830261528642658,
+            -0.04236101657256559
+          ],
+          [
+            -0.039865482266484197,
+            0.09312755426784079,
+            -0.009861446918555908
+          ],
+          [
+            -0.026244707408865673,
+            -0.002526023772125575,
+            0.16280995540297435
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.11428107506698715,
+          0.04229891520928864,
+          0.11058749191185285
+        ],
         "neg_efe": -0.351966882938362,
         "policy_probability": 0.0014505821832635,
         "pymdp_neg_efe": -0.3519666790962219,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 2.4245107921316844e-08,
     "interpretation": "At t=0 the observation o_0='Consensus output' (C=-2.4000) updates the prior D=(0.5800, 0.2400, 0.1800) to q_0=(0.8529, 0.1267, 0.0204). Action u_1='Hire a spiky specialist' has the highest computed policy probability (0.998549), combining EU=-0.163124 and IG=+0.197785 (neg-EFE=+0.034660). The sampled action was the same, u_1='Hire a spiky specialist' (policy probability 0.998549). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Hire a spiky specialist",
+    "observation_index": 0,
+    "observation_label": "Consensus output",
+    "predicted_next_state": [
+      0.23276017874479293,
+      0.6037556466460228,
+      0.16348415970802307
+    ],
+    "predicted_observation": [
+      0.3604135700643063,
+      0.41785067224502564,
+      0.22173574278950692
+    ],
+    "unnormalized_posterior": [
+      0.1815529394209385,
+      0.16905158106088639,
+      0.009809049582481385
+    ],
+    "posterior_q1": [
+      0.5037350269262757,
+      0.4690488791271749,
+      0.027216093946549287
+    ],
+    "pymdp_q1": [
+      0.5037350058555603,
+      0.4690488874912262,
+      0.027216097339987755
+    ],
+    "max_abs_belief_error": 2.1070715394699846e-08,
+    "interpretation": "At t=1, action u_1='Hire a spiky specialist' predicts p_1=(0.2328, 0.6038, 0.1635); observation o_0='Consensus output' gives unnormalized q_1=(0.1816, 0.1691, 0.0098)/ 0.360414 = (0.5037, 0.4690, 0.0272), matching PyMDP beliefs[1] to max |Δ| = 2.107e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

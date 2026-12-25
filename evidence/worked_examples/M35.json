@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M35",
   "number": 35,
   "model_name": "Hiring-Manager Honeypot",
@@ -53,7 +53,34 @@
           0.12091036006994546
         ],
         "expected_utility": -0.9965318773893638,
+        "expected_utility_terms": [
+          -1.3677793952067567,
+          0.05688058163553477,
+          0.3143669361818582
+        ],
         "info_gain": 0.20857421193411674,
+        "info_gain_terms": [
+          [
+            0.11141094196476255,
+            -0.05698159454733086,
+            -0.02673831193987522
+          ],
+          [
+            -0.01265647628386161,
+            0.1266117832176496,
+            -0.005186887368478738
+          ],
+          [
+            -0.0131125124437673,
+            -0.005178836607788098,
+            0.09040610594280643
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.08564195323713364,
+          0.06445135206253064,
+          0.058480906634452476
+        ],
         "neg_efe": -0.787957665455247,
         "policy_probability": 2.6908924418732324e-08,
         "pymdp_neg_efe": -0.7879576086997986,
@@ -73,7 +100,34 @@
           0.1620391174789518
         ],
         "expected_utility": -0.0700345688798651,
+        "expected_utility_terms": [
+          -0.606214167737104,
+          0.11487789341196418,
+          0.42130170544527473
+        ],
         "info_gain": 0.4191361014559398,
+        "info_gain_terms": [
+          [
+            0.2272995152185718,
+            -0.06628419196958278,
+            -0.01773821818544802
+          ],
+          [
+            -0.03921614848757855,
+            0.22535163413941214,
+            -0.029097514986514243
+          ],
+          [
+            -0.016075222754425758,
+            -0.03499795456165495,
+            0.1698942030431602
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1720081439765675,
+          0.1240694876081744,
+          0.12305846987119792
+        ],
         "neg_efe": 0.34910153257607474,
         "policy_probability": 0.9999992738729481,
         "pymdp_neg_efe": 0.34910154342651367,
@@ -93,7 +147,34 @@
           0.08809838990103454
         ],
         "expected_utility": -0.7882185737596638,
+        "expected_utility_terms": [
+          -1.1036823257344774,
+          0.08640793823212385,
+          0.2290558137426898
+        ],
         "info_gain": 0.30444482505780684,
+        "info_gain_terms": [
+          [
+            0.18810111348709868,
+            -0.09918152994221456,
+            -0.004966937380294289
+          ],
+          [
+            -0.03202945621609222,
+            0.2241077155034567,
+            -0.010178483301743499
+          ],
+          [
+            -0.005309419899824283,
+            -0.005214872626321837,
+            0.04911669543374213
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1507622373711822,
+          0.11971131293492031,
+          0.03397127475170434
+        ],
         "neg_efe": -0.4837737487018569,
         "policy_probability": 6.992181274450284e-07,
         "pymdp_neg_efe": -0.48377376794815063,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 1.0871314626292872e-08,
     "interpretation": "At t=0 the observation o_0='AI slop and silence' (C=-2.3000) updates the prior D=(0.7400, 0.1800, 0.0800) to q_0=(0.9723, 0.0131, 0.0146). Action u_1='Become the public honeypot' has the highest computed policy probability (0.999999), combining EU=-0.070035 and IG=+0.419136 (neg-EFE=+0.349102). The sampled action was the same, u_1='Become the public honeypot' (policy probability 0.999999). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Become the public honeypot",
+    "observation_index": 0,
+    "observation_label": "AI slop and silence",
+    "predicted_next_state": [
+      0.31414597417227924,
+      0.5199853815231472,
+      0.16586860612034798
+    ],
+    "predicted_observation": [
+      0.26357137727700175,
+      0.5743894670598209,
+      0.1620391174789518
+    ],
+    "unnormalized_posterior": [
+      0.22618510140404105,
+      0.02079941526092589,
+      0.0165868606120348
+    ],
+    "posterior_q1": [
+      0.8581550232836194,
+      0.07891378599530796,
+      0.06293119072107269
+    ],
+    "pymdp_q1": [
+      0.8581550717353821,
+      0.07891378551721573,
+      0.06293118745088577
+    ],
+    "max_abs_belief_error": 4.8451762713064284e-08,
+    "interpretation": "At t=1, action u_1='Become the public honeypot' predicts p_1=(0.3141, 0.5200, 0.1659); observation o_0='AI slop and silence' gives unnormalized q_1=(0.2262, 0.0208, 0.0166)/ 0.263571 = (0.8582, 0.0789, 0.0629), matching PyMDP beliefs[1] to max |Δ| = 4.845e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M21",
   "number": 21,
   "model_name": "Anomaly-Replication Paradigm Probe",
@@ -53,7 +53,34 @@
           0.10794069675700739
         ],
         "expected_utility": -1.193090662032403,
+        "expected_utility_terms": [
+          -1.512401767991949,
+          0.08184157309412957,
+          0.23746953286541628
+        ],
         "info_gain": 0.13219789266607582,
+        "info_gain_terms": [
+          [
+            0.08410785722395352,
+            -0.039757477642048365,
+            -0.025883423267342297
+          ],
+          [
+            -0.026332225081652918,
+            0.07967672163576714,
+            0.010048683701591617
+          ],
+          [
+            -0.004854823347506862,
+            -0.0008543337044873156,
+            0.0560469131478013
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.05292080879479374,
+          0.03906491028923146,
+          0.04021217358205062
+        ],
         "neg_efe": -1.0608927693663273,
         "policy_probability": 4.2582392359877625e-11,
         "pymdp_neg_efe": -1.0608925819396973,
@@ -73,7 +100,34 @@
           0.32349583484157923
         ],
         "expected_utility": 0.10259246640753009,
+        "expected_utility_terms": [
+          -0.7443615619331226,
+          0.13526319168917836,
+          0.7116908366514744
+        ],
         "info_gain": 0.3482349019914794,
+        "info_gain_terms": [
+          [
+            0.21494398877762136,
+            -0.040229450442106414,
+            -0.035351927626248364
+          ],
+          [
+            -0.04150263146403358,
+            0.14916476304365447,
+            -0.038551059359148813
+          ],
+          [
+            -0.029132559312383816,
+            -0.034586496759077726,
+            0.20348027513320227
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.14430879800120397,
+          0.07434881584247033,
+          0.1295772881478051
+        ],
         "neg_efe": 0.4508273683990095,
         "policy_probability": 0.989543256032914,
         "pymdp_neg_efe": 0.45082736015319824,
@@ -93,7 +147,34 @@
           0.2592778882097453
         ],
         "expected_utility": -0.1411804118131847,
+        "expected_utility_terms": [
+          -0.852822047865242,
+          0.14123028199061755,
+          0.5704113540614397
+        ],
         "info_gain": 0.3256131374129405,
+        "info_gain_terms": [
+          [
+            0.21323377446219968,
+            -0.05020520110897283,
+            -0.03583701530346594
+          ],
+          [
+            -0.0554755649332961,
+            0.1529315004619325,
+            -0.02639092935368442
+          ],
+          [
+            -0.021224642179010492,
+            -0.025135124804518162,
+            0.17371634017175624
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.13653356734989308,
+          0.0775911745484415,
+          0.11148839551460589
+        ],
         "neg_efe": 0.18443272559975582,
         "policy_probability": 0.010456743924503634,
         "pymdp_neg_efe": 0.18443265557289124,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 6.271556007853007e-08,
     "interpretation": "At t=0 the observation o_0='Dismissible anomaly' (C=-2.2000) updates the prior D=(0.6400, 0.2400, 0.1200) to q_0=(0.9103, 0.0788, 0.0109). Action u_1='Attempt independent replication' has the highest computed policy probability (0.989543), combining EU=+0.102592 and IG=+0.348235 (neg-EFE=+0.450827). The sampled action was the same, u_1='Attempt independent replication' (policy probability 0.989543). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Attempt independent replication",
+    "observation_index": 0,
+    "observation_label": "Dismissible anomaly",
+    "predicted_next_state": [
+      0.3299343490414322,
+      0.36533915989100935,
+      0.30472646964713934
+    ],
+    "predicted_observation": [
+      0.3383461645150557,
+      0.3381579792229459,
+      0.32349583484157923
+    ],
+    "unnormalized_posterior": [
+      0.2573487922523171,
+      0.06576104878038168,
+      0.015236323482356968
+    ],
+    "posterior_q1": [
+      0.7606079785806633,
+      0.19436026081346475,
+      0.04503176060587199
+    ],
+    "pymdp_q1": [
+      0.7606080174446106,
+      0.19436030089855194,
+      0.04503176361322403
+    ],
+    "max_abs_belief_error": 4.008508719399728e-08,
+    "interpretation": "At t=1, action u_1='Attempt independent replication' predicts p_1=(0.3299, 0.3653, 0.3047); observation o_0='Dismissible anomaly' gives unnormalized q_1=(0.2573, 0.0658, 0.0152)/ 0.338346 = (0.7606, 0.1944, 0.0450), matching PyMDP beliefs[1] to max |Δ| = 4.009e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

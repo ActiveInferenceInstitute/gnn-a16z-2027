@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M36",
   "number": 36,
   "model_name": "Revision-History Talent Signal",
@@ -53,7 +53,34 @@
           0.18145511993765834
         ],
         "expected_utility": -0.24306386793586407,
+        "expected_utility_terms": [
+          -0.8404169392643496,
+          0.15278802748122253,
+          0.444565043847263
+        ],
         "info_gain": 0.1565404109478501,
+        "info_gain_terms": [
+          [
+            0.0851727360503226,
+            -0.053927251295697406,
+            -0.01564541329243332
+          ],
+          [
+            -0.005376737309207355,
+            0.10903105113486475,
+            -0.008927413638183057
+          ],
+          [
+            -0.010095001968158006,
+            -0.011354896386007639,
+            0.06766333765234954
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.06970099677295724,
+          0.0437489034531597,
+          0.04309051072173316
+        ],
         "neg_efe": -0.08652345698801397,
         "policy_probability": 2.3041271306883102e-08,
         "pymdp_neg_efe": -0.08652323484420776,
@@ -73,7 +100,34 @@
           0.25007996378839015
         ],
         "expected_utility": 0.7381619277791585,
+        "expected_utility_terms": [
+          -0.11820126397702843,
+          0.24366728047463107,
+          0.6126959112815559
+        ],
         "info_gain": 0.31344792335914085,
+        "info_gain_terms": [
+          [
+            0.03290626787445244,
+            -0.007432822188519788,
+            -0.002237007891273278
+          ],
+          [
+            -0.010866781797355566,
+            0.19085296741184155,
+            -0.04738521171646235
+          ],
+          [
+            0.020027503449297428,
+            -0.08170389985058567,
+            0.21928690806774606
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.0420669895263943,
+          0.10171624537273609,
+          0.16966468846001043
+        ],
         "neg_efe": 1.0516098511382994,
         "policy_probability": 0.9999997965571902,
         "pymdp_neg_efe": 1.0516098737716675,
@@ -93,7 +147,34 @@
           0.1663087292209268
         ],
         "expected_utility": -0.10294824904977334,
+        "expected_utility_terms": [
+          -0.6920911797895655,
+          0.18168654414852148,
+          0.40745638659127065
+        ],
         "info_gain": 0.23168682233062018,
+        "info_gain_terms": [
+          [
+            0.12837870782564034,
+            -0.08340332440473838,
+            -0.003916659980933861
+          ],
+          [
+            -0.009943780333711114,
+            0.1655451042372407,
+            -0.016434778023972453
+          ],
+          [
+            -0.0090164391302134,
+            -0.014858256991874944,
+            0.07533624913318329
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.10941848836171583,
+          0.06728352284062737,
+          0.05498481112827698
+        ],
         "neg_efe": 0.12873857328084684,
         "policy_probability": 1.8040153847740907e-07,
         "pymdp_neg_efe": 0.1287384331226349,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 3.4975769280798374e-08,
     "interpretation": "At t=0 the observation o_0='Finished product only' (C=-2.2000) updates the prior D=(0.7000, 0.2200, 0.0800) to q_0=(0.9705, 0.0064, 0.0231). Action u_1='Run a revision interview' has the highest computed policy probability (1.000000), combining EU=+0.738162 and IG=+0.313448 (neg-EFE=+1.051610). The sampled action was the same, u_1='Run a revision interview' (policy probability 1.000000). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Run a revision interview",
+    "observation_index": 1,
+    "observation_label": "Revision moves and rationale",
+    "predicted_next_state": [
+      0.03130560480058193,
+      0.6463142962194979,
+      0.32238013995811343
+    ],
+    "predicted_observation": [
+      0.05372784726228565,
+      0.6961922299275174,
+      0.25007996378839015
+    ],
+    "unnormalized_posterior": [
+      0.011270017728209493,
+      0.6139985814085229,
+      0.07092363079078495
+    ],
+    "posterior_q1": [
+      0.016188083181254188,
+      0.8819382851665094,
+      0.10187363165223637
+    ],
+    "pymdp_q1": [
+      0.016188081353902817,
+      0.8819382786750793,
+      0.10187363624572754
+    ],
+    "max_abs_belief_error": 6.491430060151515e-09,
+    "interpretation": "At t=1, action u_1='Run a revision interview' predicts p_1=(0.0313, 0.6463, 0.3224); observation o_1='Revision moves and rationale' gives unnormalized q_1=(0.0113, 0.6140, 0.0709)/ 0.696192 = (0.0162, 0.8819, 0.1019), matching PyMDP beliefs[1] to max |Δ| = 6.491e-09. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

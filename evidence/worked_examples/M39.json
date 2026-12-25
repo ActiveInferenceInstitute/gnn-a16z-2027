@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M39",
   "number": 39,
   "model_name": "Pre-Intent Proactive Commerce",
@@ -53,7 +53,34 @@
           0.19271519309021531
         ],
         "expected_utility": -0.10244905652215701,
+        "expected_utility_terms": [
+          -0.6901974843782186,
+          0.10596044513052329,
+          0.4817879827255383
+        ],
         "info_gain": 0.21518185776400875,
+        "info_gain_terms": [
+          [
+            0.1661290516488075,
+            -0.052038176828432495,
+            -0.026599545782780704
+          ],
+          [
+            -0.06397512203825118,
+            0.11589642903134352,
+            -0.006038114061447394
+          ],
+          [
+            -0.014322693154997478,
+            -0.017610472170917633,
+            0.1137405011206846
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.08783123645555885,
+          0.046247780031993396,
+          0.08110284127645649
+        ],
         "neg_efe": 0.11273280124185174,
         "policy_probability": 0.9711937447626701,
         "pymdp_neg_efe": 0.11273278295993805,
@@ -73,7 +100,34 @@
           0.1785917738219723
         ],
         "expected_utility": -0.3300277050188092,
+        "expected_utility_terms": [
+          -0.8621202742599697,
+          0.08561313468622975,
+          0.4464794345549308
+        ],
         "info_gain": 0.23305577916198275,
+        "info_gain_terms": [
+          [
+            0.1567724628353301,
+            -0.04642908135886586,
+            -0.037567935448452064
+          ],
+          [
+            -0.04808626423114862,
+            0.1013229468191272,
+            0.00038923241654402984
+          ],
+          [
+            -0.01925499071244993,
+            -0.015570563647589712,
+            0.1414799724894876
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.08943120789173156,
+          0.03932330181267162,
+          0.10430126945757956
+        ],
         "neg_efe": -0.09697192585682643,
         "policy_probability": 0.02743833854322016,
         "pymdp_neg_efe": -0.09697198867797852,
@@ -93,7 +147,34 @@
           0.1561151916667819
         ],
         "expected_utility": -0.47311210443124185,
+        "expected_utility_terms": [
+          -0.9433504016813636,
+          0.07995031808316708,
+          0.39028797916695473
+        ],
         "info_gain": 0.21049357627364634,
+        "info_gain_terms": [
+          [
+            0.13687070773124174,
+            -0.04158787446538083,
+            -0.038459204474264194
+          ],
+          [
+            -0.04050879521846444,
+            0.08629887834822453,
+            0.005387797875309661
+          ],
+          [
+            -0.017168823302630264,
+            -0.01181205849574864,
+            0.1314729482753588
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07919308921014703,
+          0.03289894538709506,
+          0.09840154167640426
+        ],
         "neg_efe": -0.2626185281575955,
         "policy_probability": 0.0013679166941098018,
         "pymdp_neg_efe": -0.2626185715198517,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 1.0527776572732961e-07,
     "interpretation": "At t=0 the observation o_0='Mismatched or uncertain need' (C=-1.8000) updates the prior D=(0.6400, 0.2400, 0.1200) to q_0=(0.8861, 0.0949, 0.0190). Action u_0='Wait for explicit request' has the highest computed policy probability (0.971194), combining EU=-0.102449 and IG=+0.215182 (neg-EFE=+0.112733). The sampled action was the same, u_0='Wait for explicit request' (policy probability 0.971194). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 0,
+    "action_label": "Wait for explicit request",
+    "observation_index": 0,
+    "observation_label": "Mismatched or uncertain need",
+    "predicted_next_state": [
+      0.3943038074299693,
+      0.49145570525899523,
+      0.11424050780013204
+    ],
+    "predicted_observation": [
+      0.3834430468767881,
+      0.42384178052209315,
+      0.19271519309021531
+    ],
+    "unnormalized_posterior": [
+      0.2760126652009785,
+      0.09829114105179905,
+      0.009139240624010564
+    ],
+    "posterior_q1": [
+      0.719827018508096,
+      0.256338305916349,
+      0.02383467557555498
+    ],
+    "pymdp_q1": [
+      0.7198270559310913,
+      0.25633829832077026,
+      0.023834671825170517
+    ],
+    "max_abs_belief_error": 3.742299525821835e-08,
+    "interpretation": "At t=1, action u_0='Wait for explicit request' predicts p_1=(0.3943, 0.4915, 0.1142); observation o_0='Mismatched or uncertain need' gives unnormalized q_1=(0.2760, 0.0983, 0.0091)/ 0.383443 = (0.7198, 0.2563, 0.0238), matching PyMDP beliefs[1] to max |Δ| = 3.742e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

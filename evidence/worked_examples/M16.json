@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M16",
   "number": 16,
   "model_name": "Phase-Infinity Evidence Loop",
@@ -53,7 +53,34 @@
           0.12312012235969305
         ],
         "expected_utility": -0.5794571832993627,
+        "expected_utility_terms": [
+          -0.9090059412123264,
+          0.11408854378350078,
+          0.21546021412946284
+        ],
         "info_gain": 0.45338218504254363,
+        "info_gain_terms": [
+          [
+            0.25186300134912676,
+            -0.06139607092889791,
+            -0.024151583647724666
+          ],
+          [
+            -0.060622803285587196,
+            0.2417754080894538,
+            -0.0010943075923427646
+          ],
+          [
+            -0.006510679177993493,
+            -0.008942004916536694,
+            0.12246122515304575
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.18472951888554606,
+          0.1714373322440192,
+          0.09721533391297832
+        ],
         "neg_efe": -0.12607499825681906,
         "policy_probability": 3.845427620038143e-10,
         "pymdp_neg_efe": -0.12607502937316895,
@@ -73,7 +100,34 @@
           0.26283390513509514
         ],
         "expected_utility": 0.33394548300534493,
+        "expected_utility_terms": [
+          -0.31681816061653195,
+          0.1908043096354604,
+          0.4599593339864165
+        ],
         "info_gain": 0.39769492685132657,
+        "info_gain_terms": [
+          [
+            0.18571734943718413,
+            -0.019192122340912672,
+            -0.00869704846450859
+          ],
+          [
+            -0.04268498443647689,
+            0.18281904346360908,
+            -0.061558361275090526
+          ],
+          [
+            -0.011813717912411925,
+            -0.03852924489820851,
+            0.21163401327814244
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.1312186470882953,
+          0.1250976762244879,
+          0.1413786035385433
+        ],
         "neg_efe": 0.7316404098566716,
         "policy_probability": 0.0002470988699549805,
         "pymdp_neg_efe": 0.7316404581069946,
@@ -93,7 +147,34 @@
           0.5846831040307879
         ],
         "expected_utility": 0.8186961093083024,
+        "expected_utility_terms": [
+          -0.2886347186411173,
+          0.08413539589554071,
+          1.023195432053879
+        ],
         "info_gain": 0.44548094230075075,
+        "info_gain_terms": [
+          [
+            0.22259026519708683,
+            -0.013039901393993294,
+            -0.013452614152708951
+          ],
+          [
+            -0.010840015118791606,
+            0.17796614779588527,
+            -0.036835851494507486
+          ],
+          [
+            -0.034655522015858975,
+            -0.054621911615147956,
+            0.20837034509878688
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.17709472806243626,
+          0.11030433478674402,
+          0.15808187945157043
+        ],
         "neg_efe": 1.2641770516090531,
         "policy_probability": 0.9997529007455023,
         "pymdp_neg_efe": 1.2641770839691162,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 3.8001903734929954e-08,
     "interpretation": "At t=0 the observation o_1='Real-world signal' (C=+0.3500) updates the prior D=(0.5500, 0.2900, 0.1600) to q_0=(0.1356, 0.7968, 0.0676). Action u_2='Build Phase ∞ bridge' has the highest computed policy probability (0.999753), combining EU=+0.818696 and IG=+0.445481 (neg-EFE=+1.264177). The sampled action was the same, u_2='Build Phase ∞ bridge' (policy probability 0.999753). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 2,
+    "action_label": "Build Phase ∞ bridge",
+    "observation_index": 0,
+    "observation_label": "Blind handoff",
+    "predicted_next_state": [
+      0.15098979979753496,
+      0.19384291753172875,
+      0.6551673646271229
+    ],
+    "predicted_observation": [
+      0.17493013250976805,
+      0.2403868454158306,
+      0.5846831040307879
+    ],
+    "unnormalized_posterior": [
+      0.13589081981778148,
+      0.019384291753172876,
+      0.019655020938813685
+    ],
+    "posterior_q1": [
+      0.776829113818875,
+      0.11081162218916436,
+      0.11235926399196064
+    ],
+    "pymdp_q1": [
+      0.7768291234970093,
+      0.11081163585186005,
+      0.11235924810171127
+    ],
+    "max_abs_belief_error": 1.5890249366323772e-08,
+    "interpretation": "At t=1, action u_2='Build Phase ∞ bridge' predicts p_1=(0.1510, 0.1938, 0.6552); observation o_0='Blind handoff' gives unnormalized q_1=(0.1359, 0.0194, 0.0197)/ 0.174930 = (0.7768, 0.1108, 0.1124), matching PyMDP beliefs[1] to max |Δ| = 1.589e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

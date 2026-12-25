@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M19",
   "number": 19,
   "model_name": "Inverse-Question World Model",
@@ -53,7 +53,34 @@
           0.2003270577907562
         ],
         "expected_utility": -0.3164427579283715,
+        "expected_utility_terms": [
+          -0.9452358311772348,
+          0.1480081345510483,
+          0.4807849386978149
+        ],
         "info_gain": 0.2742844770105062,
+        "info_gain_terms": [
+          [
+            0.18516094117845233,
+            -0.05416693679588318,
+            -0.029233091689097747
+          ],
+          [
+            -0.06419872610675575,
+            0.16650779368747765,
+            -0.026809679124127715
+          ],
+          [
+            -0.026051839028052706,
+            -0.02226066546718749,
+            0.14533668035568076
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.09491037604364387,
+          0.09008019142440699,
+          0.0892939095424553
+        ],
         "neg_efe": -0.04215828091786533,
         "policy_probability": 6.680416393230636e-05,
         "pymdp_neg_efe": -0.04215812683105469,
@@ -73,7 +100,34 @@
           0.318743809890747
         ],
         "expected_utility": 0.1699472650742529,
+        "expected_utility_terms": [
+          -0.7340726229596138,
+          0.13903474429607393,
+          0.7649851437377928
+        ],
         "info_gain": 0.3004396171878544,
+        "info_gain_terms": [
+          [
+            0.1685233527699618,
+            -0.032393225038599635,
+            -0.02813817757421359
+          ],
+          [
+            -0.03531169318304819,
+            0.1630840014404598,
+            -0.04517377254111741
+          ],
+          [
+            -0.04379825922131296,
+            -0.044714407910634975,
+            0.1983617984463595
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.08941340036560065,
+          0.0859763684912252,
+          0.1250498483310285
+        ],
         "neg_efe": 0.4703868822621073,
         "policy_probability": 0.19704332947878073,
         "pymdp_neg_efe": 0.4703868627548218,
@@ -93,7 +147,34 @@
           0.3985243659436702
         ],
         "expected_utility": 0.28071383845329256,
+        "expected_utility_terms": [
+          -0.7753603095746041,
+          0.09961566976308822,
+          0.9564584782648085
+        ],
         "info_gain": 0.2992418309920617,
+        "info_gain_terms": [
+          [
+            0.1909338206785309,
+            -0.024846340938730296,
+            -0.03958238552208646
+          ],
+          [
+            -0.019739796840327797,
+            0.1224781712795038,
+            -0.027424444740867283
+          ],
+          [
+            -0.06481530084982169,
+            -0.035498609444910977,
+            0.19773671737077153
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.10637872298838141,
+          0.06213322089586253,
+          0.1307298871078178
+        ],
         "neg_efe": 0.5799556694453543,
         "policy_probability": 0.802889866357287,
         "pymdp_neg_efe": 0.5799557566642761,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 2.8312353322901274e-07,
     "interpretation": "At t=0 the observation o_1='Testable lead' (C=+0.4000) updates the prior D=(0.6200, 0.2400, 0.1400) to q_0=(0.3244, 0.5919, 0.0837). Action u_2='Run fast physical check' has the highest computed policy probability (0.802890), combining EU=+0.280714 and IG=+0.299242 (neg-EFE=+0.579956). The sampled action was the same, u_2='Run fast physical check' (policy probability 0.802890). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 2,
+    "action_label": "Run fast physical check",
+    "observation_index": 0,
+    "observation_label": "Ungrounded answer",
+    "predicted_next_state": [
+      0.30813157856464385,
+      0.19040359765291215,
+      0.5014648684859275
+    ],
+    "predicted_observation": [
+      0.3524365043520927,
+      0.24903917440772055,
+      0.3985243659436702
+    ],
+    "unnormalized_posterior": [
+      0.24034263128042221,
+      0.04188879148364067,
+      0.07020508158802986
+    ],
+    "posterior_q1": [
+      0.6819459060356415,
+      0.11885486028369166,
+      0.1991992336806668
+    ],
+    "pymdp_q1": [
+      0.6819459199905396,
+      0.11885485053062439,
+      0.19919924437999725
+    ],
+    "max_abs_belief_error": 1.395489801492289e-08,
+    "interpretation": "At t=1, action u_2='Run fast physical check' predicts p_1=(0.3081, 0.1904, 0.5015); observation o_0='Ungrounded answer' gives unnormalized q_1=(0.2403, 0.0419, 0.0702)/ 0.352437 = (0.6819, 0.1189, 0.1992), matching PyMDP beliefs[1] to max |Δ| = 1.395e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

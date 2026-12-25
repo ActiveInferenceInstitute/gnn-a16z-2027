@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M12",
   "number": 12,
   "model_name": "Mutual-Consent Introduction Agent",
@@ -53,7 +53,34 @@
           0.2141816268503666
         ],
         "expected_utility": -0.09770224960148327,
+        "expected_utility_terms": [
+          -0.6615566655242442,
+          0.04981851148188115,
+          0.5140359044408798
+        ],
         "info_gain": 0.2744635629979561,
+        "info_gain_terms": [
+          [
+            0.19298099051311338,
+            -0.0374774520459927,
+            -0.015959201336261334
+          ],
+          [
+            -0.06494334066960643,
+            0.14069107468047393,
+            -0.026117877211226277
+          ],
+          [
+            -0.010112146449247362,
+            -0.021127406972118835,
+            0.11652892248882174
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.11792550339425958,
+          0.08208621566236239,
+          0.07445184394133413
+        ],
         "neg_efe": 0.17676131339647283,
         "policy_probability": 0.9997836362238169,
         "pymdp_neg_efe": 0.17676126956939697,
@@ -73,7 +100,34 @@
           0.17187409420162442
         ],
         "expected_utility": -0.6817276979841292,
+        "expected_utility_terms": [
+          -1.1279948670110107,
+          0.033769342942982915,
+          0.41249782608389857
+        ],
         "info_gain": 0.3411167302341173,
+        "info_gain_terms": [
+          [
+            0.2253413586247331,
+            -0.06406731576876294,
+            -0.031857260894178924
+          ],
+          [
+            -0.06741864782442385,
+            0.1805828206921197,
+            -0.0007071414714415558
+          ],
+          [
+            -0.01193960411877851,
+            -0.012202586731681205,
+            0.12338510772653152
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.14598310668153072,
+          0.10431291819167555,
+          0.09082070536091104
+        ],
         "neg_efe": -0.34061096775001193,
         "policy_probability": 0.00021590073523051884,
         "pymdp_neg_efe": -0.34061092138290405,
@@ -93,7 +147,34 @@
           0.1357068706765771
         ],
         "expected_utility": -1.002279204610735,
+        "expected_utility_terms": [
+          -1.355471472341716,
+          0.027495778107196098,
+          0.32569648962378506
+        ],
         "info_gain": 0.2943873284479493,
+        "info_gain_terms": [
+          [
+            0.18667817723021723,
+            -0.0653499236374458,
+            -0.03279066669585547
+          ],
+          [
+            -0.05545824817843574,
+            0.16636422527232506,
+            0.010348727604505998
+          ],
+          [
+            -0.00900338173807413,
+            -0.005966257705158944,
+            0.09956467629587107
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.12221654731370736,
+          0.09504804392972031,
+          0.0771227372045216
+        ],
         "neg_efe": -0.7078918761627857,
         "policy_probability": 4.630409526022895e-07,
         "pymdp_neg_efe": -0.7078923583030701,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 6.068899638389524e-08,
     "interpretation": "At t=0 the observation o_0='No overlap or decline' (C=-2.3000) updates the prior D=(0.6800, 0.2000, 0.1200) to q_0=(0.9400, 0.0500, 0.0100). Action u_0='Scan for overlaps' has the highest computed policy probability (0.999784), combining EU=-0.097702 and IG=+0.274464 (neg-EFE=+0.176761). The sampled action was the same, u_0='Scan for overlaps' (policy probability 0.999784). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 0,
+    "action_label": "Scan for overlaps",
+    "observation_index": 0,
+    "observation_label": "No overlap or decline",
+    "predicted_next_state": [
+      0.21940041616559028,
+      0.6650100450217724,
+      0.1155896133184433
+    ],
+    "predicted_observation": [
+      0.28763333283662795,
+      0.49818511481881145,
+      0.2141816268503666
+    ],
+    "unnormalized_posterior": [
+      0.18210234541743991,
+      0.09975150675326586,
+      0.005779480665922165
+    ],
+    "posterior_q1": [
+      0.6331058491084958,
+      0.34680092800622464,
+      0.020093222885279555
+    ],
+    "pymdp_q1": [
+      0.6331058144569397,
+      0.34680095314979553,
+      0.020093224942684174
+    ],
+    "max_abs_belief_error": 3.4651556068965306e-08,
+    "interpretation": "At t=1, action u_0='Scan for overlaps' predicts p_1=(0.2194, 0.6650, 0.1156); observation o_0='No overlap or decline' gives unnormalized q_1=(0.1821, 0.0998, 0.0058)/ 0.287633 = (0.6331, 0.3468, 0.0201), matching PyMDP beliefs[1] to max |Δ| = 3.465e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

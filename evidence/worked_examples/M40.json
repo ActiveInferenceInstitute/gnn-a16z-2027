@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M40",
   "number": 40,
   "model_name": "Agentic Marketplace Mechanism",
@@ -53,7 +53,34 @@
           0.20070996596962215
         ],
         "expected_utility": -0.08943994699232274,
+        "expected_utility_terms": [
+          -0.6900028866887092,
+          0.15900101456321772,
+          0.4415619251331688
+        ],
         "info_gain": 0.1444131452195888,
+        "info_gain_terms": [
+          [
+            0.1347290196243931,
+            -0.04102047241583873,
+            -0.020291224329338428
+          ],
+          [
+            -0.059834647080779,
+            0.08565190213192979,
+            -0.0004284119443729943
+          ],
+          [
+            -0.013133473842952263,
+            -0.015851702131227573,
+            0.07459215520777492
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.061760898700661836,
+          0.02877972758486349,
+          0.053872518934063494
+        ],
         "neg_efe": 0.05497319822726607,
         "policy_probability": 0.9996893728077424,
         "pymdp_neg_efe": 0.054973065853118896,
@@ -73,7 +100,34 @@
           0.09381981392055751
         ],
         "expected_utility": -0.8867545204786957,
+        "expected_utility_terms": [
+          -1.200273348131776,
+          0.10711523702785372,
+          0.20640359062522654
+        ],
         "info_gain": 0.0945743832701964,
+        "info_gain_terms": [
+          [
+            0.07094386298502586,
+            -0.028252315040387953,
+            -0.026277547960839833
+          ],
+          [
+            -0.026617581590707776,
+            0.04470424972813504,
+            0.018251888363008357
+          ],
+          [
+            -0.008823257471804999,
+            -0.002588670341482688,
+            0.0532337545992504
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.03550302392251309,
+          0.0138632643462644,
+          0.045208095001418924
+        ],
         "neg_efe": -0.7921801372084993,
         "policy_probability": 9.270704475760882e-07,
         "pymdp_neg_efe": -0.792180061340332,
@@ -93,7 +147,34 @@
           0.14024128421247006
         ],
         "expected_utility": -0.5785079374670237,
+        "expected_utility_terms": [
+          -1.0110249541133642,
+          0.12398619137890637,
+          0.30853082526743414
+        ],
         "info_gain": 0.15384799231216426,
+        "info_gain_terms": [
+          [
+            0.12843295451774375,
+            -0.04670459345239943,
+            -0.03284625864976795
+          ],
+          [
+            -0.051214123377821226,
+            0.08001635908582626,
+            0.019864295359187593
+          ],
+          [
+            -0.014692468933933465,
+            -0.0077766872579977985,
+            0.07876851502132654
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.06252636220598906,
+          0.025535078375429027,
+          0.06578655173074618
+        ],
         "neg_efe": -0.4246599451548594,
         "policy_probability": 0.00030970012181001037,
         "pymdp_neg_efe": -0.42465996742248535,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 3.221631172944939e-08,
     "interpretation": "At t=0 the observation o_0='Strained agent interaction' (C=-2.0000) updates the prior D=(0.7200, 0.1900, 0.0900) to q_0=(0.9015, 0.0770, 0.0215). Action u_0='Treat agents as humans' has the highest computed policy probability (0.999689), combining EU=-0.089440 and IG=+0.144413 (neg-EFE=+0.054973). The sampled action was the same, u_0='Treat agents as humans' (policy probability 0.999689). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 0,
+    "action_label": "Treat agents as humans",
+    "observation_index": 0,
+    "observation_label": "Strained agent interaction",
+    "predicted_next_state": [
+      0.29199411317706103,
+      0.6044964243471622,
+      0.10350948482751847
+    ],
+    "predicted_observation": [
+      0.3450014433443546,
+      0.45428861303776497,
+      0.20070996596962215
+    ],
+    "unnormalized_posterior": [
+      0.19855599696040152,
+      0.1329892133563757,
+      0.013456233027577402
+    ],
+    "posterior_q1": [
+      0.5755222211120369,
+      0.38547436806992086,
+      0.03900341081804228
+    ],
+    "pymdp_q1": [
+      0.5755221843719482,
+      0.38547441363334656,
+      0.0390034019947052
+    ],
+    "max_abs_belief_error": 4.55634256990578e-08,
+    "interpretation": "At t=1, action u_0='Treat agents as humans' predicts p_1=(0.2920, 0.6045, 0.1035); observation o_0='Strained agent interaction' gives unnormalized q_1=(0.1986, 0.1330, 0.0135)/ 0.345001 = (0.5755, 0.3855, 0.0390), matching PyMDP beliefs[1] to max |Δ| = 4.556e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

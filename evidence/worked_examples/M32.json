@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M32",
   "number": 32,
   "model_name": "Accountable-Cofounder Escalation",
@@ -53,7 +53,34 @@
           0.14953080681040884
         ],
         "expected_utility": -0.8594375214213131,
+        "expected_utility_terms": [
+          -1.3247806017266213,
+          0.13637530532240866,
+          0.3289677749828995
+        ],
         "info_gain": 0.10362834388838232,
+        "info_gain_terms": [
+          [
+            0.07773004379430026,
+            -0.030418527129122457,
+            -0.03189091070417859
+          ],
+          [
+            -0.025620937390014063,
+            0.0514126275048318,
+            0.0015013737240480213
+          ],
+          [
+            -0.007972492315318831,
+            -0.005327211720950441,
+            0.07421437812478662
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.044136614088967366,
+          0.0156668886547589,
+          0.043824841144656054
+        ],
         "neg_efe": -0.7558091775329308,
         "policy_probability": 1.2487250969403024e-07,
         "pymdp_neg_efe": -0.7558091878890991,
@@ -73,7 +100,34 @@
           0.27523915752619504
         ],
         "expected_utility": 0.08230369186840955,
+        "expected_utility_terms": [
+          -0.7047099106588215,
+          0.1814874559696019,
+          0.6055261465576292
+        ],
         "info_gain": 0.19322705438225693,
+        "info_gain_terms": [
+          [
+            0.1152945758242135,
+            -0.030010995073672764,
+            -0.024482813936754947
+          ],
+          [
+            -0.023773469452968574,
+            0.10026295822351751,
+            -0.044952119762045446
+          ],
+          [
+            -0.020306169745772748,
+            -0.03580179375139677,
+            0.15699688205713716
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07121493662547218,
+          0.03445016939844797,
+          0.08756194835833676
+        ],
         "neg_efe": 0.2755307462506665,
         "policy_probability": 0.9993306585095713,
         "pymdp_neg_efe": 0.2755306661128998,
@@ -93,7 +147,34 @@
           0.23929020973369478
         ],
         "expected_utility": -0.34252041646480536,
+        "expected_utility_terms": [
+          -1.0168104459913072,
+          0.14785156811237332,
+          0.5264384614141285
+        ],
         "info_gain": 0.2045770370601283,
+        "info_gain_terms": [
+          [
+            0.13941839243806367,
+            -0.03399296358026197,
+            -0.047367295699602956
+          ],
+          [
+            -0.03163549512599482,
+            0.08015568019355801,
+            -0.016097438912991174
+          ],
+          [
+            -0.02130471875166562,
+            -0.020251356560522665,
+            0.1556522330595458
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.08647817856040324,
+          0.025911360052773374,
+          0.09218749844695168
+        ],
         "neg_efe": -0.13794337940467705,
         "policy_probability": 0.0006692166179190592,
         "pymdp_neg_efe": -0.13794326782226562,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 1.867039889358324e-08,
     "interpretation": "At t=0 the observation o_0='Stake-free agreement or avoidance' (C=-2.6000) updates the prior D=(0.7200, 0.1900, 0.0900) to q_0=(0.9032, 0.0874, 0.0094). Action u_1='Consult an accountable counterpart' has the highest computed policy probability (0.999331), combining EU=+0.082304 and IG=+0.193227 (neg-EFE=+0.275531). The sampled action was the same, u_1='Consult an accountable counterpart' (policy probability 0.999331). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "Consult an accountable counterpart",
+    "observation_index": 0,
+    "observation_label": "Stake-free agreement or avoidance",
+    "predicted_next_state": [
+      0.24181268740445375,
+      0.5179134806990624,
+      0.24027390267699955
+    ],
+    "predicted_observation": [
+      0.27104227333031594,
+      0.4537186399240047,
+      0.27523915752619504
+    ],
+    "unnormalized_posterior": [
+      0.14508761244267224,
+      0.11394096575379373,
+      0.012013695133849978
+    ],
+    "posterior_q1": [
+      0.5352951429309173,
+      0.4203807928327669,
+      0.04432406423631576
+    ],
+    "pymdp_q1": [
+      0.5352951288223267,
+      0.4203808009624481,
+      0.04432406276464462
+    ],
+    "max_abs_belief_error": 1.4108590629113849e-08,
+    "interpretation": "At t=1, action u_1='Consult an accountable counterpart' predicts p_1=(0.2418, 0.5179, 0.2403); observation o_0='Stake-free agreement or avoidance' gives unnormalized q_1=(0.1451, 0.1139, 0.0120)/ 0.271042 = (0.5353, 0.4204, 0.0443), matching PyMDP beliefs[1] to max |Δ| = 1.411e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

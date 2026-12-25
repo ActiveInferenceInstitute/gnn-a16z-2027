@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M20",
   "number": 20,
   "model_name": "Model-Formulation Search Loop",
@@ -53,7 +53,34 @@
           0.17121095218509436
         ],
         "expected_utility": -0.936392728663981,
+        "expected_utility_terms": [
+          -1.364420109126717,
+          0.0,
+          0.4280273804627359
+        ],
         "info_gain": 0.2088797127249648,
+        "info_gain_terms": [
+          [
+            0.14851700527424194,
+            -0.0536997500915932,
+            -0.04012546477275702
+          ],
+          [
+            -0.047940291752389445,
+            0.11609354328198314,
+            0.0021515788562276243
+          ],
+          [
+            -0.01731308328932662,
+            -0.009309913559392122,
+            0.11050608877797052
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.08326363023252588,
+          0.05308387963099781,
+          0.07253220286144113
+        ],
         "neg_efe": -0.7275130159390162,
         "policy_probability": 1.7826130941983725e-08,
         "pymdp_neg_efe": -0.7275131344795227,
@@ -73,7 +100,34 @@
           0.34814237100183965
         ],
         "expected_utility": 0.11342845536768442,
+        "expected_utility_terms": [
+          -0.7569274721369147,
+          0.0,
+          0.8703559275045991
+        ],
         "info_gain": 0.2811712426369722,
+        "info_gain_terms": [
+          [
+            0.1681928942033207,
+            -0.0303225473680617,
+            -0.02992107107859048
+          ],
+          [
+            -0.03317274491846865,
+            0.142451075054946,
+            -0.04749513196350902
+          ],
+          [
+            -0.03829357815313438,
+            -0.043147731765005325,
+            0.19288007862547504
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.09672657113171768,
+          0.06898079592187897,
+          0.11546387558337555
+        ],
         "neg_efe": 0.3945996980046566,
         "policy_probability": 0.9999773625416539,
         "pymdp_neg_efe": 0.3945998549461365,
@@ -93,7 +147,34 @@
           0.24135304198265078
         ],
         "expected_utility": -0.5328764238879083,
+        "expected_utility_terms": [
+          -1.1362590288445353,
+          0.0,
+          0.603382604956627
+        ],
         "info_gain": 0.27106901598397826,
+        "info_gain_terms": [
+          [
+            0.1833858052726122,
+            -0.04800227095982036,
+            -0.04491176583806164
+          ],
+          [
+            -0.047816828465468496,
+            0.12860943064180289,
+            -0.01537648146383544
+          ],
+          [
+            -0.030333017153008835,
+            -0.020589905941515455,
+            0.16610404989127342
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.10523595965413486,
+          0.06001725374046707,
+          0.10581580258937634
+        ],
         "neg_efe": -0.2618074079039301,
         "policy_probability": 2.2619632214986005e-05,
         "pymdp_neg_efe": -0.2618074417114258,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 1.2306668573103252e-08,
     "interpretation": "At t=0 the observation o_0='Intractable or uninformative' (C=-2.5000) updates the prior D=(0.6400, 0.2300, 0.1300) to q_0=(0.8892, 0.0864, 0.0244). Action u_1='AI-generate alternatives' has the highest computed policy probability (0.999977), combining EU=+0.113428 and IG=+0.281171 (neg-EFE=+0.394600). The sampled action was the same, u_1='AI-generate alternatives' (policy probability 0.999977). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 1,
+    "action_label": "AI-generate alternatives",
+    "observation_index": 0,
+    "observation_label": "Intractable or uninformative",
+    "predicted_next_state": [
+      0.2543296855688095,
+      0.3999999716877937,
+      0.3456702719628811
+    ],
+    "predicted_observation": [
+      0.3027709888547659,
+      0.3490865693628788,
+      0.34814237100183965
+    ],
+    "unnormalized_posterior": [
+      0.18820396732091904,
+      0.07999999433755875,
+      0.03456702719628811
+    ],
+    "posterior_q1": [
+      0.6216050224389144,
+      0.26422608929659835,
+      0.11416888826448734
+    ],
+    "pymdp_q1": [
+      0.6216049790382385,
+      0.2642260789871216,
+      0.11416890472173691
+    ],
+    "max_abs_belief_error": 4.340067583097351e-08,
+    "interpretation": "At t=1, action u_1='AI-generate alternatives' predicts p_1=(0.2543, 0.4000, 0.3457); observation o_0='Intractable or uninformative' gives unnormalized q_1=(0.1882, 0.0800, 0.0346)/ 0.302771 = (0.6216, 0.2642, 0.1142), matching PyMDP beliefs[1] to max |Δ| = 4.340e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },

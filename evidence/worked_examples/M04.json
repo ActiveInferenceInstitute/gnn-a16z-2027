@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "code": "M04",
   "number": 4,
   "model_name": "Physical Design Verification Loop",
@@ -53,7 +53,34 @@
           0.15560153197944165
         ],
         "expected_utility": -0.38798184132626656,
+        "expected_utility_terms": [
+          -0.6260246874052287,
+          0.043540931104660036,
+          0.19450191497430208
+        ],
         "info_gain": 0.18762461643495393,
+        "info_gain_terms": [
+          [
+            0.15822583030363815,
+            -0.044952266676926575,
+            -0.018395990495695867
+          ],
+          [
+            -0.07861051833709297,
+            0.11247675014359208,
+            0.0026807829168717574
+          ],
+          [
+            -0.008670595970340847,
+            -0.00791020798376868,
+            0.07278083253467686
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07094471599620433,
+          0.05961427548289683,
+          0.05706562495585275
+        ],
         "neg_efe": -0.20035722489131264,
         "policy_probability": 0.9088501176004777,
         "pymdp_neg_efe": -0.20035728812217712,
@@ -73,7 +100,34 @@
           0.12791939959004522
         ],
         "expected_utility": -0.6400591711391582,
+        "expected_utility_terms": [
+          -0.8281623467550426,
+          0.028203926128327846,
+          0.15989924948755652
+        ],
         "info_gain": 0.2167267607769754,
+        "info_gain_terms": [
+          [
+            0.14972815502414433,
+            -0.05199249696623891,
+            -0.029970940977118585
+          ],
+          [
+            -0.06170012788920976,
+            0.11563726447266486,
+            0.010026412277351803
+          ],
+          [
+            -0.012521489556658518,
+            -0.004641515098252717,
+            0.10216149949029289
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.07550653757827605,
+          0.05900325240817323,
+          0.08221697079052612
+        ],
         "neg_efe": -0.42333241036218283,
         "policy_probability": 0.023513291310119724,
         "pymdp_neg_efe": -0.4233323335647583,
@@ -93,7 +147,34 @@
           0.15765476381629706
         ],
         "expected_utility": -0.6107970383405238,
+        "expected_utility_terms": [
+          -0.8321345139452815,
+          0.024269020834386347,
+          0.19706845477037133
+        ],
         "info_gain": 0.25740860503840285,
+        "info_gain_terms": [
+          [
+            0.1543681917712058,
+            -0.04235479437165893,
+            -0.037096971155724974
+          ],
+          [
+            -0.04270150110216572,
+            0.09451689966474058,
+            0.00045473198959353883
+          ],
+          [
+            -0.021849277378150123,
+            -0.004923127471510153,
+            0.15699445309207283
+          ]
+        ],
+        "info_gain_by_observation": [
+          0.08981741329088996,
+          0.04723897782157151,
+          0.12035221392594139
+        ],
         "neg_efe": -0.35338843330212094,
         "policy_probability": 0.06763659108940252,
         "pymdp_neg_efe": -0.353388249874115,
@@ -109,9 +190,43 @@
     "max_abs_policy_probability_error": 2.415054689980378e-07,
     "interpretation": "At t=0 the observation o_0='Verification failures' (C=-1.3000) updates the prior D=(0.6400, 0.2700, 0.0900) to q_0=(0.8517, 0.1369, 0.0114). Action u_0='Run AI edit-and-check CAD loop' has the highest computed policy probability (0.908850), combining EU=-0.387982 and IG=+0.187625 (neg-EFE=-0.200357). The sampled action was the same, u_0='Run AI edit-and-check CAD loop' (policy probability 0.908850). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
+  "t1": {
+    "action_index": 0,
+    "action_label": "Run AI edit-and-check CAD loop",
+    "observation_index": 0,
+    "observation_label": "Verification failures",
+    "predicted_next_state": [
+      0.3385551595687866,
+      0.6010646852850914,
+      0.0603802315145731
+    ],
+    "predicted_observation": [
+      0.48155745185017584,
+      0.3628410925388336,
+      0.15560153197944165
+    ],
+    "unnormalized_posterior": [
+      0.28438633403778074,
+      0.19234069929122924,
+      0.004830418521165848
+    ],
+    "posterior_q1": [
+      0.5905553593764347,
+      0.3994138156355871,
+      0.01003082498797819
+    ],
+    "pymdp_q1": [
+      0.5905554294586182,
+      0.3994137644767761,
+      0.010030822828412056
+    ],
+    "max_abs_belief_error": 7.0082183500908e-08,
+    "interpretation": "At t=1, action u_0='Run AI edit-and-check CAD loop' predicts p_1=(0.3386, 0.6011, 0.0604); observation o_0='Verification failures' gives unnormalized q_1=(0.2844, 0.1923, 0.0048)/ 0.481557 = (0.5906, 0.3994, 0.0100), matching PyMDP beliefs[1] to max |Δ| = 7.008e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+  },
   "check": {
     "pymdp_efe_within_tolerance": true,
     "pymdp_policy_within_tolerance": true,
+    "pymdp_t1_belief_within_tolerance": true,
     "tolerance": 1e-05,
     "all_finite": true
   },
