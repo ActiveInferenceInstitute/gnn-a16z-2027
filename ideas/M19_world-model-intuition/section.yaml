@@ -71,23 +71,26 @@ gnn_model:
     name: Run fast physical check
     meaning: Test the candidate quickly in the physical world, for example through a self-driving lab.
   preference: >-
-    C favors verified answers over testable leads over ungrounded answers: o2
-    (verified answer) is preferred to o1 (testable lead), which is preferred to o0
-    (ungrounded answer).
+    C=(-2.2, 0.4, 2.4) favors verified answers over testable leads over ungrounded
+    answers: o2 (verified answer) is preferred to o1 (testable lead), which is
+    preferred to o0 (ungrounded answer).
   dynamics: >-
-    B makes forward simulation preserve a verified insight while leaving unverified
-    guesses stuck, inverse questions cheaply convert unverified guesses into
-    checkable candidates, and fast physical checks convert checkable candidates
-    into verified insights while mostly failing on ungrounded guesses; from a
-    verified insight, grounded forward simulation maintains verification best while
-    inverse questions and repeated checks branch back toward checkable candidates.
+    B makes forward simulation preserve the current grounding state, with column s2
+    keeping s2 at 0.76. Inverse questioning spreads its answer across all three
+    statuses from every starting belief (columns s0=(0.30,0.36,0.34),
+    s1=(0.24,0.40,0.36), s2=(0.18,0.38,0.44)) and can disturb a verified insight, so
+    it is a broad information probe as well as a candidate generator. Fast physical
+    checks cannot ground an unverified guess on their own (column s0 keeps s0 at
+    0.70), convert a checkable candidate into a verified insight (column s1 has
+    s2=0.71), and reconfirm a verified insight less strongly than simulation (column
+    s2 has s2=0.66 with 0.22 leak to s1).
   prior: >-
-    D starts mostly on the unverified-guess state with some mass on checkable
-    candidates, reflecting that a world model's intuition must still be grounded
-    before it can be trusted.
+    D=(0.62, 0.24, 0.14) starts mostly on the unverified-guess state with a smaller
+    share on checkable candidates and verified insights, reflecting that a world
+    model's intuition must still be grounded before it can be trusted.
   key_tradeoff: >-
     Using cheap inverse questions to generate and search over candidates when
-    grounding is uncertain versus paying for fast physical checks to turn
+    grounding is uncertain versus paying for fast physical checks to turn testable
     candidates into verified insights, then maintaining verified insights through
     grounded forward simulation.
   horizon: 12
@@ -99,20 +102,28 @@ active_inference:
     because observations are noisy readouts of the answer and cannot directly
     distinguish a plausible artifact from a real lead.
   epistemic_value: >-
-    Inverse questions cheaply surface whether a vague intuition can be turned into
-    a concrete testable lead, and fast physical checks resolve whether a candidate
-    is real; expected state information gain rewards actions whose observations
-    would sharply separate unverified guesses from verified insights.
+    Inverse questioning (u1) has the highest mean expected state information gain
+    over a 21x21 belief-simplex grid (0.298 versus 0.274 for u0 and 0.278 for u2),
+    is IG-maximal at every pure grounding state, and wins IG on 126 of 231 grid
+    beliefs because its answer can land across all three statuses. At the prior D it
+    is essentially tied with u2 on IG (0.303 versus 0.305), and on some mixed beliefs
+    a fast check is slightly more diagnostic; the epistemic term therefore supports
+    u1 near the ungrounded corner rather than being the sole reason for choosing it.
   pragmatic_value: >-
-    C prefers verified answers (o2) over testable leads (o1) over ungrounded
-    answers (o0). Inverse questions move unverified guesses toward checkable
-    candidates, physical checks move candidates to verified insights, and grounded
-    forward simulation keeps verified insights stable.
+    C=(-2.2, 0.4, 2.4) prefers verified answers (o2) over testable leads (o1) over
+    ungrounded answers (o0). Inverse questions spread an unverified guess across all
+    three statuses (s2=0.34 from s0), fast physical checks convert a checkable
+    candidate to a verified insight with probability 0.71, and forward simulation
+    preserves a verified insight with probability 0.76.
   policy_reading: >-
-    The policy should switch with belief rather than lock onto one tool: ask an
-    inverse question when grounding is uncertain, pay for a fast physical check
-    once a candidate is testable, and refine with forward simulation when an
-    insight is already verified, returning to checks if verification slips.
+    Design intent: choose u1 at pure s0 (p=1.000), u2 at pure s1 (p=1.000), and u0
+    at pure s2 (p=0.924). On the seed-0 12-step rollout all three actions are
+    exercised (u0=6, u1=4, u2=2; max share 0.50), with switches following the noisy
+    observations as the belief moves among grounding states; the top-versus-second
+    policy margin is at least 0.20 at every step. Across seeds 0-4 every run uses all
+    three actions (maximum share <=0.583) and passes the recorded criteria. None of
+    the three tools is a foil: forward simulation is the conservative choice when
+    the belief favors verified insight.
 interoperability:
   consumes:
   - port: physical_world_verification_signal
@@ -152,11 +163,14 @@ assumptions_and_limits:
     verification into three actions and represents trust in a world model with only
     three hidden states.
   - >-
-    Matrix entries are illustrative priors chosen in the v2 Active Inference
-    refinement to encode state-contingent verification: inverse questions generate
-    checkable candidates, fast physical checks verify them, and grounded forward
-    simulation maintains verified insights; they are not estimates fitted to
-    scientific discovery data.
+    Matrix entries are illustrative priors authored for the v2/v3 Active Inference
+    refinement, with observation noise and transition geometry specific to this
+    idea; they are not estimates fitted to scientific discovery data.
+  - >-
+    All three actions are retained as genuine alternatives (none is an intentionally
+    dominated foil); seeds 0-4 were checked for robustness and all pass, but the
+    policy margins are consequences of the illustrative priors rather than empirical
+    behavior.
   - >-
     The model does not represent the specific domains Kominers names (preference
     simulation, self-driving labs, drug discovery, dark matter); it stays at the
