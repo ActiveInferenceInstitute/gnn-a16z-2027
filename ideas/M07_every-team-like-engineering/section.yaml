@@ -78,10 +78,12 @@ gnn_model:
     progress) is preferred to o1 (promising but unconfirmed signal), which is preferred
     to o0 (prediction-reality gap).
   dynamics: >-
-    B makes simulated experiments strong at exploring from the off-target state but
-    weak at final validation, makes a small live pilot the main path from promising
-    candidate to validated outcome, and makes premature scaling from an unvalidated
-    state likely to waste budget and regress.
+    B makes simulating candidates the best route out of the off-target state into a
+    promising candidate under live test while weak at final validation, makes a
+    small live pilot the strongest route from promising candidate to validated
+    outcome, and makes scaling the validated move the best path once validation is
+    credible; validated outcomes persist while drifting back toward live testing as
+    results age, and premature scaling wastes budget and regresses.
   prior: >-
     D places most mass on the off-target and uncalibrated state because a new business
     goal begins with untested hypotheses and simulations that are not yet trusted.
@@ -89,6 +91,28 @@ gnn_model:
     Spending cheap simulated iterations to search broadly versus paying for live pilots
     and full rollouts that can actually validate a move against real customer outcomes.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The experiment agent must infer how far the business goal loop has progressed-
+    off-target and uncalibrated, a promising candidate under live test, or a
+    validated outcome-because real buyer response and simulation calibration are
+    observed only through noisy prediction-reality gaps and partial signals.
+  epistemic_value: >-
+    Simulating candidates cheaply and running a small live pilot expose whether
+    predictions match real behavior. Expected state information gain rewards the
+    action that best distinguishes a truly validated move from an uncalibrated
+    candidate before budget is committed at scale.
+  pragmatic_value: >-
+    C prefers validated goal progress (o2) over a promising unconfirmed signal (o1)
+    and a prediction-reality gap (o0). Piloting and scaling move the system from
+    uncalibrated hypotheses toward measurable validated outcomes, while simulation
+    is cheap but never completes validation.
+  policy_reading: >-
+    The policy should simulate while the belief remains off-target, switch to a
+    live pilot once a candidate looks promising, and scale once validation is
+    credible, with occasional drift back to testing as results age. A rollout that
+    sticks to one action at every step would mean the state-contingent transitions
+    are not doing the work.
 interoperability:
   consumes:
   - port: business_goal_signal
@@ -130,3 +154,8 @@ assumptions_and_limits:
     Matrix entries are hand-set illustrative priors, not fitted parameters, and the
     model collapses diverse business functions and experiment types into three hidden
     states, three observation classes, and three actions.
+  - >-
+    In the v2 Active Inference refinement the transitions were reshaped so that each
+    action is appropriate in a different hidden state, making the policy adapt to
+    inferred progress rather than scale unconditionally; the values remain
+    illustrative rather than fitted to any experiment platform.

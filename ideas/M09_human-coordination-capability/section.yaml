@@ -77,10 +77,11 @@ gnn_model:
     engagement), which is preferred to o0 (stalled and misaligned).
   dynamics: >-
     B makes autonomous pushing mostly stall in the blocked state, makes calling the
-    right human the strongest single route from blocked to engagement and from
-    engagement to aligned adoption, and makes parallel stakeholder outreach especially
-    effective at turning engagement into diffusion while remaining modest when no
-    human has engaged yet.
+    right human the strongest route from blocked coordination into responsive
+    engagement, and makes parallel stakeholder outreach especially effective at
+    turning engagement into aligned adoption and diffusion. Aligned adoption can
+    drift back toward engagement as new stakeholders must be brought in, so the
+    policy must keep re-engaging rather than assuming diffusion is permanent.
   prior: >-
     D starts with most mass on the coordination-blocked state, matching the premise
     that enterprises face coordination-bound work that existing model intelligence
@@ -90,6 +91,29 @@ gnn_model:
     capability on persuading and coordinating the humans who hold authority and can
     change incentives.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The change agent must infer whether coordination is blocked, whether human
+    engagement is under way, or whether the change is aligned and diffusing, because
+    human responses are noisy and the model cannot directly observe whether a
+    bottleneck is an authority conflict, an incentive conflict, or simple inertia.
+  epistemic_value: >-
+    Escalating to the right human and convening stakeholders produce observations
+    that reveal whether authority or incentives are the real constraint. Expected
+    state information gain favors calling the right human while coordination is
+    blocked, because that action best distinguishes a genuine coordination block
+    from a problem software tools could solve.
+  pragmatic_value: >-
+    C prefers aligned adoption (o2) over responsive engagement (o1) and stalled
+    misalignment (o0). Calling the right human moves blocked coordination into
+    engagement, and parallel outreach turns engagement into aligned adoption and
+    diffusion.
+  policy_reading: >-
+    The policy should call the right human while the belief is blocked, then
+    parallelize stakeholder outreach once responsiveness is inferred, with renewed
+    engagement when adoption drifts back. Autonomous pushing should rarely win; the
+    expected pattern is state-contingent switching driven by inferred coordination
+    progress.
 interoperability:
   consumes:
   - port: organizational_alignment_signal
@@ -132,3 +156,8 @@ assumptions_and_limits:
   - >-
     Matrix entries are hand-set illustrative priors, not estimates from enterprise
     change programs or diffusion studies.
+  - >-
+    The v2 Active Inference refinement reshaped the transitions so that calling the
+    right human and parallel stakeholder outreach each dominate in a different
+    inferred coordination state, making the policy adaptive rather than converged
+    on one action; values remain illustrative.

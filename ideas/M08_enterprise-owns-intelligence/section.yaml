@@ -77,11 +77,14 @@ gnn_model:
     preferred to o1 (specialization gains emerging), which is preferred to o0 (data
     and rubric gap).
   dynamics: >-
-    B makes sharing data or renting generic AI likely to keep or return the enterprise
-    to the generic moat-exposed state, makes building a proprietary reward model the
-    main path into calibration, and makes production deployment the strongest path
-    from calibration to sovereign specialized intelligence; premature deployment from
-    the generic state yields only modest gains.
+    B makes sharing data or renting generic AI keep or return the enterprise to the
+    generic moat-exposed state, makes building a proprietary reward model the main
+    route from generic into calibration and on into sovereign specialized
+    intelligence, and makes production deployment the strongest path once the
+    specialized model has reached sovereign operation. Calibration and sovereignty
+    can drift back toward earlier stages, so deployment with in-house feedback must
+    be sustained; premature deployment from the generic state yields only modest
+    gains.
   prior: >-
     D starts heavily on the generic and moat-exposed state, reflecting the premise
     that enterprises have abundant intelligence available yet still struggle because
@@ -91,6 +94,30 @@ gnn_model:
     investing in proprietary data preparation, employee-defined rubrics, and a
     specialized model that keeps the moat and lowers cost.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The enterprise AI lead must infer whether the company is generic and
+    moat-exposed, has a proprietary reward model in calibration, or has reached
+    sovereign specialized intelligence, because the data and rubric gap and
+    emerging specialization gains are visible only through noisy internal
+    evaluations.
+  epistemic_value: >-
+    Building past decisions into training tasks and testing against employee-defined
+    rubrics generates evidence about whether specialization is real. Expected state
+    information gain favors building the reward model while generic, because that
+    action best reveals whether the enterprise's data and judgment support a
+    defensible specialized model.
+  pragmatic_value: >-
+    C prefers defensible specialized performance (o2) over emerging specialization
+    gains (o1) and a data and rubric gap (o0). Building the reward model moves the
+    enterprise from generic exposure into calibration, and production deployment
+    with in-house feedback moves it toward sovereign performance.
+  policy_reading: >-
+    The policy should build the proprietary reward model while the enterprise looks
+    generic, switch to deploying and refining in production once calibration is
+    credible, and resist renting generic intelligence that erodes the moat. The
+    rollout should alternate between building and deploying as belief about
+    calibration and sovereignty shifts, not collapse onto one action.
 interoperability:
   consumes:
   - port: proprietary_data_readiness
@@ -132,3 +159,8 @@ assumptions_and_limits:
     Matrix entries are hand-set illustrative priors designed around the essay's claims
     about data moats, rubrics, and specialization, not fitted to any enterprise
     dataset or benchmark.
+  - >-
+    The v2 Active Inference refinement reshaped the transitions so building,
+    deploying, and renting have different state-contingent consequences, making the
+    policy depend on inferred calibration and sovereignty; the parameters remain
+    illustrative.
