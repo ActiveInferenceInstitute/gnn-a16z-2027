@@ -39,7 +39,7 @@ bottleneck: >-
 gnn_model:
   name: Bio-Computing Validation Gate
   model_class: categorical_pomdp_3x3x3
-  decision_maker: A bio-computing platform or venture lead deciding whether to defer, validate in drug discovery, or scale toward a new computing architecture.
+  decision_maker: A bio-computing platform or venture lead deciding whether to sustain and stabilize cultures, validate in drug discovery, or scale toward a new computing architecture.
   hidden_states:
   - index: 0
     name: Fragile tissue demo
@@ -62,8 +62,8 @@ gnn_model:
     meaning: Demonstrated commercial deployment or credible progress toward a transistor-supplanting architecture.
   actions:
   - index: 0
-    name: Defer and stay silicon
-    meaning: Keep investing in silicon-based compute and wait for viability to improve.
+    name: Sustain and stabilize cultures
+    meaning: Invest in microfluidics and bio-manufacturing to keep neuron cultures alive and mature fragile demos into viable assays, with silicon as the outside option.
   - index: 1
     name: Validate in drug discovery and testing
     meaning: Advance neuron-on-chip tissue assays into drug discovery and testing applications.
@@ -74,17 +74,22 @@ gnn_model:
     C favors commercial validation: o2 (commercial traction) is most preferred, o1
     (validation signal) next, and o0 (viability failure) least preferred.
   dynamics: >-
-    B encodes action-conditioned viability: deferring lets tissue decay toward the
-    fragile state; validating in drug discovery moves s0 to s1 and can reach s2; scaling
-    toward a new architecture moves s1 strongly to s2 but mostly fails from a fragile s0
-    base.
+    B encodes action-conditioned viability and traction: sustaining and stabilizing
+    cultures moves a fragile s0 demo toward a viable s1 assay and can hold s1, but
+    maintenance alone cannot keep a commercial architecture alive; validating in drug
+    discovery and testing is premature from s0, sustains s1, and is what keeps s2 alive
+    through contracts and revenue; scaling toward a new architecture moves s1 strongly to
+    s2, mostly fails from a fragile s0 base, and erodes s2 when repeated without culture
+    maintenance.
   prior: >-
     D starts mostly in the fragile tissue-demo state, reflecting the essay's warning
     that living things die and that bio-computing is only now approaching first
     commercial traction.
   key_tradeoff: >-
-    Investing early in validation or architecture-scale ambition while tissue viability
-    is fragile versus deferring to silicon and risking missing the inflection point.
+    Investing in microfluidics and bio-manufacturing to keep fragile tissue alive, and in
+    drug-discovery validation, versus scaling toward a transistor-supplanting architecture
+    before viability is proven; the silicon fallback is an outside option rather than a
+    modeled action because it is dominated once cultures can be sustained.
   horizon: 12
 active_inference:
   inference_problem: >-
@@ -93,20 +98,20 @@ active_inference:
     failures, validation signals, and commercial traction are noisy indicators that must
     be integrated to estimate maturity.
   epistemic_value: >-
-    Validation assays in drug discovery and testing generate the observations that
+    Sustaining cultures and running validation assays generate the observations that
     separate fragile tissue from genuinely viable cultures, and the information-gain term
-    rewards validation steps that clarify whether tissue viability and microfluidics are
-    mature enough to merit scaling.
+    rewards the step that most clearly reveals whether microfluidics, bio-manufacturing,
+    and tissue viability are mature enough to merit scaling.
   pragmatic_value: >-
     C ranks commercial traction above validation signal and above viability failure;
-    actions pursue it by using validation to build a viable assay and then scaling toward
-    a new architecture only from a viable base.
+    sustaining cultures builds the viable assay, scaling converts it into a commercial
+    architecture, and validation contracts are what keep commercial traction alive.
   policy_reading: >-
-    The expected policy validates early when the platform is mostly fragile, scales once
-    validation signals a viable large-scale assay, and avoids indefinite deferral because
-    deferral decays viability. Repeated premature scaling from a fragile state or
-    permanent deferral would indicate the model is ignoring its belief about tissue
-    maturity.
+    The expected policy sustains and stabilizes cultures while the platform is fragile,
+    scales once a viable large-scale assay is evident, then validates in drug discovery and
+    testing to keep commercial traction, returning to culture work when viability decays.
+    Repeated premature scaling from a fragile state, or permanent maintenance without any
+    scale-up, would indicate the model is ignoring its belief about tissue maturity.
 interoperability:
   consumes:
   - port: tissue_viability_signal
@@ -118,7 +123,7 @@ interoperability:
   exposes:
   - port: biocompute_gate_decision
     semantic_type: option
-    description: The chosen gate decision (defer, validate, or scale) that downstream venture and lab models can treat as an observation.
+    description: The chosen gate decision (sustain cultures, validate, or scale) that downstream venture and lab models can treat as an observation.
   - port: biocompute_maturity_stage
     semantic_type: capability
     description: The inferred maturity stage of the bio-computing platform for downstream discovery and hardware models.
@@ -139,8 +144,9 @@ assumptions_and_limits:
   - >-
     This is a coarse 3x3x3 categorical POMDP that formalizes the essay's validation-gate
     decision; it is not an empirical forecast of bio-computing viability or market
-    adoption. Its v2 refinement makes action suitability state-contingent so the
-    simulated policy switches between validation and scaling as beliefs change.
+    adoption. Its v2 refinement makes action suitability state-contingent, so the simulated
+    policy switches among sustaining cultures, validation, and scaling as beliefs about
+    maturity change.
   - >-
     The model collapses microfluidics, bio-manufacturing, tissue viability, and
     commercial adoption into three states and three actions and does not model the
