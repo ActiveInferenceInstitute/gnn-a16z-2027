@@ -14,158 +14,87 @@ source:
   anchor: https://www.a16z.news/i/229501557/christian-crowley-frontier-unlocking-multi-enterprise-agents
   published: '2026-12-16'
   heading: 'Christian Crowley, Frontier: Unlocking multi-enterprise agents'
-  excerpt: "Whoever makes delegation verifiable across company boundaries will unlock the work businesses are still unwilling to hand over."
+  excerpt: Whoever makes delegation verifiable across company boundaries will unlock the work businesses are still unwilling to hand over.
 idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: >-
-  As agents act across company boundaries, enterprises will need a shared way to
-  verify who authorized an action, what limits apply, and whether authority is still
-  valid; whoever makes cross-enterprise delegation verifiable will unlock work
-  businesses are still unwilling to hand over to agents.
-request_or_prediction: >-
-  Christian Crowley predicts that in 2027 enterprises will need verifiable delegation
-  for multi-enterprise agents, and that products fitting existing enterprise systems
-  by using signing, delegated authority, and shared permission records will make
-  verifiable delegation a foundational layer of enterprise AI.
+thesis: As agents act across company boundaries, enterprises will need a shared way to verify who authorized an action, what limits apply, and whether authority is still valid; whoever makes cross-enterprise delegation verifiable will unlock work businesses are still unwilling to hand over to agents.
+request_or_prediction: Christian Crowley predicts that in 2027 enterprises will need verifiable delegation for multi-enterprise agents, and that products fitting existing enterprise systems by using signing, delegated authority, and shared permission records will make verifiable delegation a foundational layer of enterprise AI.
 mechanism:
-  - "Agents abstract who does the work, so a request may come from a customer, a provider, or software acting on its own across company boundaries."
-  - "Existing identity systems were built for one organization vouching for its own people and break down when authority passes between companies and on to software."
-  - "The customer grants a precise level of authority, the provider operates the agent, and the receiving system enforces the limits."
-  - "Cryptographic signing, delegated authority, and shared permission records let independent organizations verify permissions and validity without one company controlling the record."
-  - "With verifiable delegation, receiving systems can let agents ship authorized fixes within preapproved limits, even at 3 a.m., instead of waiting for a human approval."
-bottleneck: >-
-  A consistent cross-company way to verify agent permissions, scope limits, and
-  validity that fits existing enterprise systems, especially before the first
-  enterprise agents act on authority that should have been revoked.
+- Agents abstract who does the work, so a request may come from a customer, a provider, or software acting on its own across company boundaries.
+- Existing identity systems were built for one organization vouching for its own people and break down when authority passes between companies and on to software.
+- The customer grants a precise level of authority, the provider operates the agent, and the receiving system enforces the limits.
+- Cryptographic signing, delegated authority, and shared permission records let independent organizations verify permissions and validity without one company controlling the record.
+- With verifiable delegation, receiving systems can let agents ship authorized fixes within preapproved limits, even at 3 a.m., instead of waiting for a human approval.
+bottleneck: A consistent cross-company way to verify agent permissions, scope limits, and validity that fits existing enterprise systems, especially before the first enterprise agents act on authority that should have been revoked.
 gnn_model:
   name: Verifiable Cross-Enterprise Delegation
   model_class: categorical_pomdp_3x3x3
-  decision_maker: "The receiving enterprise's authorization gate, enforcing customer-granted policy, deciding how to handle an inbound cross-enterprise agent action request."
+  decision_maker: The receiving enterprise's authorization gate, enforcing customer-granted policy and shared permission records, deciding how to handle an inbound cross-enterprise agent action request.
   hidden_states:
   - index: 0
     name: Invalid or revoked authority
-    meaning: "The presented authority is absent, out of scope, expired, or revoked, so the requested action must not be executed."
+    meaning: The presented authority is absent, out of scope, expired, or revoked, so the requested action must not be executed.
   - index: 1
     name: Ambiguous or partial authority
-    meaning: "A credential or permission claim is present but its scope, validity, or delegation chain is uncertain or not yet verified."
+    meaning: A credential or permission claim is present but its scope, validity, or delegation chain is uncertain or not yet verified.
   - index: 2
     name: Verifiably authorized within limits
-    meaning: "A signed delegation chain and shared permission record verify that the agent holds valid authority inside preapproved limits."
+    meaning: A signed delegation chain and shared permission record verify that the agent holds valid authority inside preapproved limits.
   observations:
   - index: 0
     name: Verification failure
-    meaning: "Signature, scope, expiry, or revocation checks show the authority is invalid or stale."
+    meaning: Signature, scope, expiry, or revocation checks show the authority is invalid or stale.
   - index: 1
     name: Partial or ambiguous credential
-    meaning: "Some authority evidence exists but scope, validity, or the cross-company record is incomplete."
+    meaning: Some authority evidence exists but scope, validity, or the cross-company record is incomplete.
   - index: 2
     name: Valid delegation
-    meaning: "Authority chain, limits, and current validity are verified and consistent across organizations."
+    meaning: Authority chain, limits, and current validity are verified and consistent across organizations.
   actions:
   - index: 0
     name: Deny or require manual approval
-    meaning: "Block the action and wait for a human to approve it or for a complete credential, which is safe but slow and prevents autonomous overnight work."
+    meaning: Block the action and wait for a human to approve it or for a complete credential, which is safe but slow and prevents autonomous overnight work.
   - index: 1
-    name: Accept self-reported authority
-    meaning: "Allow the action based on the provider agent's unverified claim, which is fast but risky when authority is revoked or overbroad."
+    name: Challenge and request fresh signed proof
+    meaning: Ask the provider or issuer for a complete signed delegation chain, current scope, and revocation status before deciding, resolving ambiguity at the cost of delay.
   - index: 2
     name: Verify signed delegation and enforce limits
-    meaning: "Check cryptographic delegation, scope, validity, and the shared permission record, then allow only if authority verifies."
-  preference: >-
-    C = (-2.3, -0.2, 2.4) favors valid verifiable delegation: o[2] (valid delegation)
-    is most preferred, o[1] (partial or ambiguous credential) is intermediate, and
-    o[0] (verification failure) is least preferred.
-  dynamics: >-
-    B makes denying or requiring manual approval u[0] the favored response to invalid
-    authority s[0], prompting a fuller credential or review that moves s[0] toward
-    ambiguous s[1] (0.52) while being slow on s[1] and blocking verified s[2].
-    Accepting self-reported authority u[1] leaves invalid and ambiguous claims largely
-    unresolved while risking superficial acceptance. Verifying signed delegation and
-    enforcing limits u[2] keeps invalid s[0] blocked (0.88 stay), is the strongest
-    route from ambiguous s[1] to verified s[2] (0.52), and maintains verified s[2]
-    (0.88).
-  prior: >-
-    D = (0.66, 0.22, 0.12) starts with substantial mass on invalid and ambiguous
-    authority, reflecting that existing identity systems were built for a single
-    organization and break down across company boundaries, while allowing a small
-    chance that authority is already valid.
-  key_tradeoff: >-
-    Blocking and escalating to manual approval when authority looks invalid or
-    questionable versus running cryptographic verification that resolves ambiguity
-    and enables safe autonomous action without waiting for a human, while never
-    trusting an unverified self-report.
+    meaning: Check cryptographic delegation, scope, validity, and the shared permission record, then allow only if authority verifies.
+  preference: 'C = (-2.5, -0.2, 2.6) favors valid verifiable delegation: o[2] (valid delegation) is most preferred, o[1] (partial or ambiguous credential) is intermediate, and o[0] (verification failure) is least preferred.'
+  dynamics: Denying or requiring manual approval u[0] triggers a review that can resolve invalid or ambiguous authority toward a fuller credential (0.46 to s[1] from both s[0] and s[1]) but stalls or lets credentials expire from verified s[2] (0.38 to s[1], 0.30 to s[0]). Challenging and requesting fresh signed proof u[1] mostly stays invalid from s[0] (0.68 stays s[0]) but is the strongest route from ambiguous s[1] to verified s[2] (0.60), while re-challenging verified authority disturbs it (0.42 to s[1]). Verifying signed delegation and enforcing limits u[2] keeps invalid s[0] blocked (0.80 stays s[0]), gives partial progress from ambiguous s[1] (0.44 to s[2]), and maintains verified s[2] best (0.46) with expiry and revocation drift (0.32 to s[1], 0.22 to s[0]).
+  prior: D = (0.56, 0.29, 0.15) starts with substantial mass on invalid and ambiguous authority, reflecting that existing identity systems were built for a single organization and break down across company boundaries, while allowing a small chance that authority is already valid.
+  key_tradeoff: Blocking and escalating to manual approval when authority looks invalid, challenging for fresh signed proof while authority is ambiguous, and verifying signed delegation to enable safe autonomous action without waiting for a human, while expiry and revocation force periodic re-verification.
   horizon: 12
 active_inference:
-  inference_problem: >-
-    The authorization gate must infer whether the presented authority is invalid or
-    revoked (s[0]), ambiguous or partial (s[1]), or verifiably authorized within
-    limits (s[2]), observing only noisy verification outcomes: verification failure
-    (o[0]), a partial or ambiguous credential (o[1]), or valid delegation (o[2]).
-    Evidence can be missing, stale, or only partially presented across company
-    boundaries, so the true authority status is uncertain.
-  epistemic_value: >-
-    Verification checks and requests for complete credentials produce observations
-    that separate stale or out-of-scope authority from genuinely delegated authority.
-    Information gain IG(u)=I(S';O) rewards clarification that reduces ambiguity, while
-    accepting self-reported authority produces little resolving evidence and risks
-    treating an unverified claim as authorized.
-  pragmatic_value: >-
-    C prefers valid delegation o[2] over ambiguous credentials o[1] and verification
-    failure o[0]. Denying or requesting proof u[0] moves invalid s[0] toward
-    resolvable ambiguity s[1], and cryptographic verification u[2] moves ambiguous
-    s[1] to verified s[2] and maintains s[2], while accepting self-report u[1] cannot
-    reach preferred observations reliably.
-  policy_reading: >-
-    A reader should expect the gate to deny or require manual approval while belief
-    is concentrated on invalid s[0], then switch to verifying signed delegation and
-    enforcing limits as soon as ambiguity s[1] or valid delegation s[2] becomes
-    credible, with occasional returns to denial if verification indicates stale
-    authority. The risky shortcut u[1] should not be selected, showing that the policy
-    is driven by inferred authority status rather than speed alone.
+  inference_problem: 'The authorization gate must infer whether the presented authority is invalid or revoked (s[0]), ambiguous or partial (s[1]), or verifiably authorized within limits (s[2]), observing only noisy verification outcomes: verification failure (o[0]), a partial or ambiguous credential (o[1]), or valid delegation (o[2]). Evidence can be missing, stale, or only partially presented across company boundaries, so the true authority status is uncertain.'
+  epistemic_value: 'Verification evidence reduces ambiguity between invalid, partial, and valid authority, and in these matrices all three responses are informative: denial and manual review u[0] has the highest IG at the three pure states (0.37/0.47/0.51), while over the 21x21 belief simplex verifying and enforcing u[2] is IG-maximal on most grid beliefs (125 of 231, with challenge u[1] on 73 and denial u[0] on 33) and mean IG is nearly equal (0.471/0.492/0.491 for u0/u1/u2). The fresh-proof challenge u[1] is therefore not chosen because alternatives lack resolving evidence; it is chosen from ambiguous s[1] because its pragmatic EU (+1.02) dominates.'
+  pragmatic_value: C = (-2.5, -0.2, 2.6) prefers valid delegation o[2] to partial credentials o[1] and verification failure o[0]. Denying or requiring manual approval u[0] has the highest expected utility from invalid s[0] (-0.93 vs -1.39 for challenge and -1.67 for verification), the fresh-proof challenge u[1] from ambiguous s[1] (+1.02 vs +0.55 for verification), and verifying and enforcing u[2] from verified s[2] (+0.45 vs +0.20 for challenge), while premature verification from stale or incomplete authority is costly.
+  policy_reading: 'Design intent: at prior D the policy favors the fresh-proof challenge u[1] (0.78 vs 0.21 for denial/manual review) because ambiguity is already plausible; it moves to denial/manual u[0] when belief returns to invalid s[0], and to verification u[2] once s[2] is credible, with expiry and revocation drift (0.32 to s[1], 0.22 to s[0]) causing returns. Observed seed-0 rollout: the trace opens with u[1] and exercises all three actions (counts [3,4,5], maximum share 0.42) as observations move belief between invalid, ambiguous, and verified authority. Across seeds 0-4 every rollout passes with maximum share between 0.33 and 0.67; actions follow the sharp policy argmax.'
 interoperability:
   consumes:
   - port: delegation_credential_signal
     semantic_type: trust
-    description: "Signed credential or shared permission record describing who authorized the action, scope limits, and validity."
+    description: Signed credential or shared permission record describing who authorized the action, scope limits, and validity.
   - port: action_request_scope
     semantic_type: state
-    description: "Description of the requested cross-enterprise action and the preapproved limits the provider agent claims."
+    description: Description of the requested cross-enterprise action and the preapproved limits the provider agent claims.
   exposes:
   - port: authorization_gate_decision
     semantic_type: option
-    description: "Three-level gate outcome (deny or escalate to manual approval, accept self-reported, verify and enforce) passed to requesting agents and enterprise systems."
+    description: Three-level gate outcome (deny or require manual approval, challenge and request fresh signed proof, verify signed delegation and enforce limits) passed to requesting agents and enterprise systems.
   - port: enforcement_receipt
     semantic_type: evidence
-    description: "Record of the verification result and applied limits that supports auditability and shared permission records across organizations."
+    description: Record of the verification result and applied limits that supports auditability and shared permission records across organizations.
 evaluation:
-  success_signal: >-
-    Cross-enterprise agent actions are verified and executed inside preapproved limits
-    without manual approval, including in emergencies, and revoked or out-of-scope
-    authority is reliably blocked.
-  failure_signal: >-
-    Agents act on expired or revoked authority, or enterprises keep routing every
-    cross-company agent action through slow manual approval because verification
-    cannot fit existing systems.
+  success_signal: Cross-enterprise agent actions are verified and executed inside preapproved limits without manual approval, including in emergencies, and revoked or out-of-scope authority is reliably blocked.
+  failure_signal: Agents act on expired or revoked authority, or enterprises keep routing every cross-company agent action through slow manual approval because verification cannot fit existing systems.
   observable_metrics:
-  - "share of cross-enterprise agent actions resolved without manual approval"
-  - "rate of actions taken on revoked or out-of-scope authority"
-  - "time to authorize a cross-company action"
-  - "share of delegations with verifiable scope and validity"
+  - share of cross-enterprise agent actions resolved without manual approval
+  - rate of actions taken on revoked or out-of-scope authority
+  - time to authorize a cross-company action
+  - share of delegations with verifiable scope and validity
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision
-    structure of the essay; it is not an empirical forecast or a test of the thesis.
-  - >-
-    The model compresses cryptographic signing, delegated credentials, and shared
-    permission records into a single verifiable-authority observation and does not
-    represent any specific technical standard.
-  - >-
-    The receiving gate is treated as a single decision maker, whereas real delegation
-    involves customers, providers, and receiving systems as distinct parties with
-    different information.
-  - >-
-    In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so
-    denying, self-report acceptance, and cryptographic verification are
-    state-contingent; the matrix entries remain hand-set illustrative priors chosen to
-    encode the contrast between unverified self-report and verifiable delegation, not
-    measured security outcomes.
+- This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
+- The model compresses cryptographic signing, delegated credentials, and shared permission records into a single verifiable-authority observation and does not represent any specific technical standard.
+- The receiving gate is treated as a single decision maker, whereas real delegation involves customers, providers, and receiving systems as distinct parties with different information; the fresh-proof challenge action is an illustrative gate response consistent with that split.
+- In this v3 remediation, A, B, C, D, and E are hand-set illustrative priors chosen to encode the contrast between denial, fresh-proof challenge, and verifiable enforcement; accepting unreviewed self-reported authority is not modeled as a source action, and the robustness checks cover seeds 0-4 at horizon 12 under a sharp gamma=16 horizon-1 policy, not measured security outcomes.

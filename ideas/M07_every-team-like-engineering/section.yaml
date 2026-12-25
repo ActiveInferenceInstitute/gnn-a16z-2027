@@ -14,152 +14,88 @@ source:
   anchor: https://www.a16z.news/i/229501557/seema-amble-apps-every-team-operates-like-engineering
   published: '2026-12-16'
   heading: 'Seema Amble, Apps: Every team operates like engineering'
-  excerpt: "A system needs to exist that connects a business goal to experiments, live rollouts, and a record of which decisions worked."
+  excerpt: A system needs to exist that connects a business goal to experiments, live rollouts, and a record of which decisions worked.
 idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: >-
-  Companies will reorganize work so agents take a messy business goal and run the
-  change-measure-decide loop that coding agents already demonstrate across marketing,
-  onboarding, pricing, claims, and other measurable teams, and a system connecting a
-  business goal to experiments, live rollouts, and a decision record will be needed.
-request_or_prediction: >-
-  Seema Amble predicts that every team will increasingly operate like engineering as
-  agents act across a team's tools to pursue measurable goals, and points builders to
-  the missing system that connects a business goal to simulations, live rollouts, and
-  a record of which decisions worked.
+thesis: Companies will reorganize work so agents take a messy business goal and run the change-measure-decide loop that coding agents already demonstrate across marketing, onboarding, pricing, claims, and other measurable teams, and a system connecting a business goal to experiments, live rollouts, and a decision record will be needed.
+request_or_prediction: Seema Amble predicts that every team will increasingly operate like engineering as agents act across a team's tools to pursue measurable goals, and points builders to the missing system that connects a business goal to simulations, live rollouts, and a record of which decisions worked.
 mechanism:
-  - "Coding agents established the template: an agent makes a change, runs it, measures the result, and uses that result to decide what to try next."
-  - "Agents act across the tools a team uses and observe how a decision turned out, while falling model costs unlock simulations at scale."
-  - "An agent given a measurable goal tests campaigns or options against simulated buyers, then runs the most promising ones with a small live audience."
-  - "The gap between predicted and actual outcomes shapes where the next dollar goes, while environments calibrated against real outcomes keep the loop honest."
-  - "Because pilots that once took months can be tried far more often, the contribution expects teams to try roughly 1000x more ideas."
-bottleneck: >-
-  Turning a business goal into an operational loop requires places for agents to
-  experiment, environments kept calibrated against real outcomes, control over which
-  experiments reach customers, and an audit trail of what the agent tried and why;
-  the approach starts where outcomes are measurable and enough history exists to build
-  a believable simulation.
+- 'Coding agents established the template: an agent makes a change, runs it, measures the result, and uses that result to decide what to try next.'
+- Agents act across the tools a team uses and observe how a decision turned out, while falling model costs unlock simulations at scale.
+- An agent given a measurable goal tests campaigns or options against simulated buyers, then runs the most promising ones with a small live audience.
+- The gap between predicted and actual outcomes shapes where the next dollar goes, while environments calibrated against real outcomes keep the loop honest.
+- Because pilots that once took months can be tried far more often, the contribution expects teams to try roughly 1000x more ideas.
+bottleneck: Turning a business goal into an operational loop requires places for agents to experiment, environments kept calibrated against real outcomes, control over which experiments reach customers, and an audit trail of what the agent tried and why; the approach starts where outcomes are measurable and enough history exists to build a believable simulation.
 gnn_model:
   name: Goal-to-Experiment Business Loop
   model_class: categorical_pomdp_3x3x3
-  decision_maker: "An experiment-orchestrating agent, or the business experiment system guiding it, that pursues a measurable business goal and chooses how to spend the next unit of effort."
+  decision_maker: An experiment-orchestrating agent, or the business experiment system guiding it, that pursues a measurable business goal and chooses how to spend the next unit of effort.
   hidden_states:
   - index: 0
     name: Off-target and uncalibrated
-    meaning: "The agent's hypotheses are unvalidated and the simulation may diverge from real buyer or customer outcomes."
+    meaning: The agent's hypotheses are unvalidated and the simulation may diverge from real buyer or customer outcomes.
   - index: 1
     name: Promising candidate under live test
-    meaning: "A candidate move has emerged from simulation and is being tested with a small live audience while predicted and actual results remain uncertain."
+    meaning: A candidate move has emerged from simulation and is being tested with a small live audience while predicted and actual results remain uncertain.
   - index: 2
     name: Validated outcome
-    meaning: "A decision has been shown to move the business goal under calibrated real-world measurement and is ready to scale."
+    meaning: A decision has been shown to move the business goal under calibrated real-world measurement and is ready to scale.
   observations:
   - index: 0
     name: Prediction-reality gap
-    meaning: "Measured results miss the goal and simulation predictions diverge from what actually happened."
+    meaning: Measured results miss the goal and simulation predictions diverge from what actually happened.
   - index: 1
     name: Promising but unconfirmed signal
-    meaning: "Simulation or a small live pilot shows partial lift toward the goal without enough evidence to commit."
+    meaning: Simulation or a small live pilot shows partial lift toward the goal without enough evidence to commit.
   - index: 2
     name: Validated goal progress
-    meaning: "A live, calibrated measurement shows the move closes the gap to the stated business goal."
+    meaning: A live, calibrated measurement shows the move closes the gap to the stated business goal.
   actions:
   - index: 0
     name: Simulate candidates
-    meaning: "Run many cheap experiments against simulated buyers or calibrated environments to search the option space."
+    meaning: Run many cheap experiments against simulated buyers or calibrated environments to search the option space before live exposure.
   - index: 1
     name: Run small live pilot
-    meaning: "Test the most promising candidate with a limited live audience and compare predicted with actual outcomes."
+    meaning: Test the most promising candidate with a limited live audience and compare predicted with actual outcomes.
   - index: 2
     name: Scale validated move
-    meaning: "Roll the proven decision out to customers and record what was tried and why."
-  preference: >-
-    C = (-2.2, -0.1, 2.2) favors validated progress toward the business goal:
-    o[2] (validated goal progress) is most preferred, o[1] (promising but
-    unconfirmed signal) is intermediate, and o[0] (prediction-reality gap) is least
-    preferred.
-  dynamics: >-
-    B makes simulation u[0] the strong probe from off-target s[0] toward promising
-    candidate s[1] (0.78) and keeps a live candidate in s[1] (0.70), but it disturbs
-    a validated outcome s[2] (only 0.35 stay). A small live pilot u[1] is weak from
-    uncalibrated s[0] (0.55 stays s[0]) but strongly validates from s[1] (0.77 to
-    s[2]) while disturbing s[2]. Scaling u[2] is premature from s[0]/s[1] and most
-    often regresses or leaves them unvalidated, but strongly maintains validated s[2]
-    (0.85).
-  prior: >-
-    D = (0.66, 0.22, 0.12) places most mass on the off-target and uncalibrated state
-    s[0] because a new business goal begins with untested hypotheses and simulations
-    that are not yet trusted, while retaining meaningful uncertainty over s[1] and s[2].
-  key_tradeoff: >-
-    Spending cheap simulated iterations to search broadly, versus paying for live
-    pilots that validate a candidate, versus avoiding unnecessary simulation or
-    premature scaling once an outcome is validated.
+    meaning: Roll the proven decision out to customers and record what was tried and why.
+  preference: 'C = (-2.2, -0.1, 2.4) favors validated progress toward the business goal: o[2] (validated goal progress) is most preferred, o[1] (promising but unconfirmed signal) is intermediate, and o[0] (prediction-reality gap) is least preferred.'
+  dynamics: Simulation u[0] is the strongest search move from off-target s[0] toward promising s[1] (0.64 from s[0]) and can narrow a candidate from s[1] toward s[2] (0.32), while disturbing a validated s[2] (0.36 to s[0], 0.38 to s[1]). A small live pilot u[1] is weak from uncalibrated s[0] (0.52 stays s[0]) but is the strongest validation move from s[1] to s[2] (0.52) and disturbs s[2] (0.44 to s[1]). Scaling u[2] is premature from s[0] (0.64 stays s[0]) and s[1] (0.24 to s[0], 0.40 to s[1], 0.36 to s[2]), and is strongest at maintaining validated s[2] (0.46) while buyer drift and calibration gaps still return it toward s[1] (0.36) or s[0] (0.18).
+  prior: D = (0.62, 0.24, 0.14) places most mass on the off-target and uncalibrated state s[0] because a new business goal begins with untested hypotheses and simulations that are not yet trusted, while retaining meaningful uncertainty over s[1] and s[2].
+  key_tradeoff: Spending cheap simulated iterations to search broadly, versus paying for live pilots that validate a candidate, versus avoiding premature scaling or unnecessary re-testing once an outcome is validated; drift out of s[2] keeps the experiment loop alive instead of locking into one action.
   horizon: 12
 active_inference:
-  inference_problem: >-
-    The agent must infer whether the business goal is actually off-target and
-    uncalibrated (s[0]), has a promising candidate under live test (s[1]), or has a
-    validated outcome (s[2]), but it observes only noisy experiment evidence: a
-    prediction-reality gap (o[0]), an unconfirmed signal (o[1]), or validated progress
-    (o[2]). Simulation and partial pilots make this state genuinely uncertain because
-    predicted and actual outcomes can diverge.
-  epistemic_value: >-
-    Simulating many candidates and running a limited live pilot resolve the ambiguity
-    between uncalibrated hypotheses and genuine lift. Information gain IG(u)=I(S';O)
-    rewards probes that produce observations separating s[0], s[1], and s[2], so the
-    agent keeps testing when the evidence is ambiguous rather than trusting a stale
-    prediction.
-  pragmatic_value: >-
-    C prefers validated goal progress o[2] to a promising unconfirmed signal o[1] and
-    a prediction-reality gap o[0]. Simulation moves s[0] toward s[1], a live pilot
-    moves s[1] toward s[2], and scaling u[2] preserves s[2], while premature scaling
-    from s[0] or s[1] is likely to waste budget and regress.
-  policy_reading: >-
-    A reader should expect a state-contingent loop: simulation while the belief is
-    concentrated on uncalibrated s[0], live piloting once belief shifts to promising
-    s[1], and scaling once s[2] is credible, with occasional returns to simulation
-    when a validated state is disturbed or uncertainty rises. A single action chosen
-    at every timestep would indicate the belief is not driving policy.
+  inference_problem: 'The experiment-orchestrating agent must infer whether the business goal is still off-target and uncalibrated (s[0]), has a promising candidate under live test (s[1]), or has a validated outcome (s[2]), but it observes only noisy experiment evidence: a prediction-reality gap (o[0]), a promising unconfirmed signal (o[1]), or validated goal progress (o[2]). Simulated and live results can diverge, so the true validation state is uncertain.'
+  epistemic_value: All three actions produce noisy evidence that can sharpen the belief, but in these matrices scaling u[2] has the widest predicted-state spread and is the information-gain-maximal action on most of the belief simplex (164 of 231 grid beliefs; mean IG 0.311 vs 0.286 for simulation u[0] and 0.302 for pilot u[1]). At pure s[0], pilot u[1] has marginally higher IG than simulation u[0] (0.24 vs 0.22), so the early simulation choice is pragmatic rather than an information-maximizing probe; IG is a modest secondary term.
+  pragmatic_value: C = (-2.2, -0.1, 2.4) prefers validated goal progress o[2] to a promising unconfirmed signal o[1] and a prediction-reality gap o[0]. Simulation u[0] has the highest expected utility from uncalibrated s[0] (-0.19 vs -0.67 for pilot and -0.88 for scaling), live pilot u[1] from promising s[1] (+0.66), and scaling u[2] from validated s[2] (+0.47), while premature scaling or live testing from s[0] is costly.
+  policy_reading: 'Design intent: at prior D the policy puts about 0.86 probability on simulation u[0], shifts to live pilot u[1] once s[1] is credible, and shifts to scaling u[2] once s[2] is credible; drift out of s[2] (0.36 to s[1], 0.18 to s[0]) returns the loop to earlier actions when evidence regresses. Observed seed-0 rollout: the first observation shifts belief toward s[1], so the trace opens with u[1] rather than u[0] and exercises all three actions (counts [4,5,3], maximum single-action share 0.42). Across seeds 0-4 every rollout passes the recorded criteria with maximum share between 0.42 and 0.58 and all three actions used in every seed; the horizon-1 policy selects the sharp argmax, so switching tracks belief changes rather than action sampling.'
 interoperability:
   consumes:
   - port: business_goal_signal
     semantic_type: outcome
-    description: "Measured progress toward the business goal, such as qualified leads, onboarding time, or churn, that the agent treats as an observation."
+    description: Measured progress toward the business goal, such as qualified leads, onboarding time, or churn, that the agent treats as an observation.
   - port: simulation_calibration_signal
     semantic_type: evidence
-    description: "Evidence on how closely simulated or predicted experiment results match live outcomes, used to judge whether a candidate is validated."
+    description: Evidence on how closely simulated or predicted experiment results match live outcomes, used to judge whether a candidate is validated.
   exposes:
   - port: experiment_allocation_decision
     semantic_type: option
-    description: "Three-level signal (simulate, small live pilot, scale) describing how the agent will spend the next unit of experiment budget."
+    description: Three-level signal (simulate, small live pilot, scale) describing how the agent will spend the next unit of experiment budget.
   - port: experiment_audit_record
     semantic_type: evidence
-    description: "Record of what the agent tried, which experiment reached customers, and why, usable downstream for auditing and learning."
+    description: Record of what the agent tried, which experiment reached customers, and why, usable downstream for auditing and learning.
 evaluation:
-  success_signal: >-
-    Agents given a measurable business goal try many more experiments per unit budget,
-    calibrate predictions against live outcomes, and reach the goal faster with a
-    usable decision audit trail.
-  failure_signal: >-
-    Simulations stay uncalibrated, live rollouts miss the target or expose customers
-    to failed experiments, or organizations cannot connect goals to experiments and
-    records of what was tried.
+  success_signal: Agents given a measurable business goal try many more experiments per unit budget, calibrate predictions against live outcomes, and reach the goal faster with a usable decision audit trail.
+  failure_signal: Simulations stay uncalibrated, live rollouts miss the target or expose customers to failed experiments, or organizations cannot connect goals to experiments and records of what was tried.
   observable_metrics:
-  - "number of experiments tried per unit budget"
-  - "gap between predicted and realized experiment outcomes"
-  - "measured progress toward the stated business goal"
-  - "share of live rollouts preceded by a recorded decision rationale"
+  - number of experiments tried per unit budget
+  - gap between predicted and realized experiment outcomes
+  - measured progress toward the stated business goal
+  - share of live rollouts preceded by a recorded decision rationale
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision
-    structure of the essay; it is not an empirical forecast or a test of the thesis.
-  - >-
-    The essay's preconditions (measurable outcomes, enough history for a believable
-    simulation, and more options than anyone has time to try) are assumed rather than
-    modeled.
-  - >-
-    In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so that
-    simulation, piloting, and scaling have state-contingent suitability; the entries
-    remain hand-set illustrative priors, not fitted parameters, and the model collapses
-    diverse business functions and experiment types into three hidden states, three
-    observation classes, and three actions.
+- This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
+- The essay's preconditions (measurable outcomes, enough history for a believable simulation, and more options than anyone has time to try) are assumed rather than modeled.
+- In this v3 remediation, A, B, C, D, and E are hand-set illustrative priors designed for this loop, not fitted parameters; the model collapses diverse business functions and experiment types into three hidden states, three observation classes, and three actions.
+- The recorded robustness checks cover seeds 0-4 at horizon 12 under a sharp gamma=16 horizon-1 policy; they do not establish stability under longer horizons, other policies, or real experiment noise.
+- Scaling u[2] is information-gain-maximal over much of the belief simplex in these matrices, but early selection of simulation u[0] is driven by expected utility rather than by u[0] being the most informative probe.
