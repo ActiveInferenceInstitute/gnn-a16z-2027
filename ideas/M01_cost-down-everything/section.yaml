@@ -68,19 +68,46 @@ gnn_model:
     name: Verticalize and automate
     meaning: Bring key steps in-house and automate them to remove cost and supplier friction.
   preference: >-
-    C favors low-cost observations: o2 (low-cost equilibrium) is preferred to o1
-    (emerging cost decline), which is preferred to o0 (high cost pressure).
+    C={(-2.0, 0.0, 2.0)} favors low-cost observations: o2 (low-cost equilibrium) is
+    preferred to o1 (emerging cost decline), which is preferred to o0 (high cost
+    pressure).
   dynamics: >-
-    B makes pilots conservative, while committing volume and verticalizing shift
-    probability mass from early and scaling states toward the mature low-cost state;
-    mature production tends to stay mature under every action.
+    B makes a small-batch pilot move an early-and-expensive program toward scaling
+    while churning a mature low-cost line, makes committing volume stall from the
+    early state but convert scaling strongly into mature low cost, and makes
+    verticalizing and automating preserve the mature low-cost equilibrium best;
+    early and mature states remain somewhat sticky and premature commitments stall.
   prior: >-
-    D starts skeptical, with most mass on the early-and-expensive state, reflecting
-    the precondition that costs have not yet come down.
+    D={(0.65, 0.25, 0.10)} starts skeptical with most mass on the early-and-expensive
+    state while retaining meaningful uncertainty about scaling so observations update
+    the belief.
   key_tradeoff: >-
-    Spending scarce capital to commit volume or automate before the learning curve has
-    visibly paid off, versus piloting cautiously and remaining stuck at high unit cost.
+    Piloting cheaply to learn while cost pressure or belief uncertainty is high,
+    committing scarce volume before cost decline is established, and verticalizing
+    and automating to consolidate low cost, versus staying stuck in high-cost pilots.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The program lead cannot directly observe how far a hardware category has moved
+    down its cost-down learning curve; only noisy cost readouts (high cost pressure,
+    emerging decline, or low-cost equilibrium) are observed, so the true production
+    stage must be inferred from cost evidence amid programmatic and market noise.
+  epistemic_value: >-
+    Small-batch pilots and the early cost-decline readouts they generate are the main
+    uncertainty-reducing moves: a pilot spreads predicted outcomes across early and
+    scaling stages, so its expected state information gain I(S';O) is high precisely
+    when the program is unsure whether committed volume is already paying off.
+  pragmatic_value: >-
+    C={(-2.0, 0.0, 2.0)} ranks observations from high cost pressure to low-cost
+    equilibrium. Committing volume converts scaling into mature low cost, while
+    verticalizing and automating preserve that equilibrium; actions that leave the
+    category in early, high-cost production yield the least preferred observations.
+  policy_reading: >-
+    A reader should see a state-contingent policy: pilot when the belief says the
+    program is early and expensive or uncertain, commit volume once emerging cost
+    decline indicates scaling, and verticalize/automate when low-cost equilibrium is
+    plausible, with renewed piloting when a cost-pressure readout suggests regression.
+    Collapse onto one action would mean the model is ignoring belief.
 interoperability:
   consumes:
   - port: chemical_supply_signal
@@ -112,3 +139,7 @@ assumptions_and_limits:
   - >-
     The matrix entries are illustrative priors chosen to encode the essay's qualitative
     claims, not estimates fitted to manufacturing data.
+  - >-
+    This v2 Active Inference refinement makes actions state-contingent and adds an
+    explicit pragmatic/epistemic decomposition; probabilities remain illustrative
+    priors designed to show belief-contingent switching, not fitted cost curves.

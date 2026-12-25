@@ -94,22 +94,50 @@ gnn_model:
       Commit to owned and operated machines using robotic foundation models and
       off-the-shelf hardware to perform physical work.
   preference: >-
-    C favors machines doing physical work: o2 (autonomous physical work) is preferred
-    to o1 (partial-autonomy atoms), which is preferred to o0 (bits-only traction).
+    C={(-1.8, 0.3, 2.4)} favors machines doing physical work: o2 (autonomous physical
+    work) is preferred to o1 (partial-autonomy atoms), which is preferred to o0
+    (bits-only traction).
   dynamics: >-
-    B makes deepening the bits operating system keep the team in the bits-only wedge
-    and stable there, makes glasses and teleoperation move bits-only teams strongly to
-    assisted deployment and generate data, and makes autonomous fleet deployment move
-    an assisted team strongly to owned autonomous operations while failing mostly to
-    cross when attempted directly from a bits-only wedge; autonomous operations persist.
+    B makes deepening the bits operating system mostly keep a bits-only team in its
+    software wedge while preserving and orchestrating owned autonomous operations best;
+    deploying glasses and teleoperation moves a bits-only team strongly toward assisted
+    deployment and physical training data; deploying an autonomous fleet stalls from
+    bits-only, converts an assisted team strongly into owned autonomous operations,
+    and expands a mature fleet with some integration churn.
   prior: >-
-    D starts mostly in the bits-only wedge state because the essay's software founding
-    teams begin with software ownership and vertical distribution before crossing.
+    D={(0.65, 0.25, 0.10)} starts mostly in the bits-only wedge state because software
+    founding teams begin with software ownership and distribution, with residual
+    uncertainty about field deployment activity.
   key_tradeoff: >-
-    Staying with the high-margin bits wedge or shipping partial autonomy through
-    glasses and teleoperation to accumulate data, versus committing to owned autonomous
-    machines before the team has hardware, factory, and fleet experience.
+    Deepening the bits operating system as the native software wedge, deploying glasses
+    and teleoperation to accumulate physical data at partial autonomy, and committing
+    to an autonomous fleet only after assisted deployment, versus over-investing in
+    bits alone or jumping straight to owned machines.
   horizon: 18
+active_inference:
+  inference_problem: >-
+    A software-native founder cannot directly observe whether the vertical startup has
+    truly crossed into atoms or is only accumulating software traction; observations
+    are bits-only traction, partial-autonomy atoms, or autonomous physical work, and
+    deployment data are sparse, so the true crossing stage must be inferred.
+  epistemic_value: >-
+    Deploying glasses and teleoperation spreads predicted outcomes across bits-only,
+    assisted, and autonomous stages and generates training data, so it carries high
+    expected state information gain I(S';O) when the crossing stage is uncertain;
+    field footage and partial-autonomy readouts resolve whether the team is ready to
+    own machines.
+  pragmatic_value: >-
+    C={(-1.8, 0.3, 2.4)} prefers autonomous physical work over partial-autonomy atoms
+    over bits-only traction. Autonomous fleet deployment converts an assisted team
+    into owned autonomous operations, and deepening the bits operating system
+    maintains orchestration of that fleet; staying in bits alone yields the least
+    preferred observation.
+  policy_reading: >-
+    The policy should start by deploying glasses and teleoperation when the team is
+    bits-only or crossing is uncertain, commit to an autonomous fleet once assisted
+    deployment is evidenced, and deepen the bits operating system to orchestrate a
+    mature fleet, with renewed glasses or teleoperation effort if observations revert
+    to bits-only traction.
 interoperability:
   consumes:
   - port: vertical_os_strength
@@ -169,3 +197,8 @@ assumptions_and_limits:
     Capital intensity, regulation, failure and exit dynamics, and vertical
     heterogeneity are not modeled; matrix entries and the 18-step horizon are
     illustrative priors, not fitted to startup data.
+  - >-
+    This v2 Active Inference refinement makes bits-OS, glasses/teleoperation, and
+    autonomous-fleet actions state-contingent and adds an explicit
+    pragmatic/epistemic decomposition; probabilities remain illustrative priors
+    designed to show belief-contingent switching, not fitted startup outcomes.

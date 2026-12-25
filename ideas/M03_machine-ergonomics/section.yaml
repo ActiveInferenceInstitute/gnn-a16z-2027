@@ -93,23 +93,48 @@ gnn_model:
       Embody process knowledge into the factory itself and build model-training and
       fleet-management infrastructure for future robotic automation.
   preference: >-
-    C favors machine-ergonomic readiness: o2 (machine-ergonomic readiness) is
-    preferred to o1 (partial instrumentation and teaming), which is preferred to o0
-    (human-centric friction).
+    C={(-2.0, 0.5, 2.5)} favors machine-ergonomic readiness: o2 (machine-ergonomic
+    readiness) is preferred to o1 (partial instrumentation and teaming), which is
+    preferred to o0 (human-centric friction).
   dynamics: >-
-    B makes instrumentation move a legacy plant strongly toward partial
-    instrumentation, makes human-machine teaming redesign strengthen and extend
-    teaming cells, and makes encoding production logic move an instrumented plant
-    strongly into a machine-ergonomic cellular state; legacy plants are sticky and
-    machine-ergonomic plants tend to persist under every action.
+    B makes instrumentation move a legacy plant toward partial instrumentation while
+    churning a machine-ergonomic plant, makes cellular human-machine teaming redesign
+    stall from legacy but convert partial instrumentation strongly into machine-ergonomic
+    cells, and makes encoding production logic preserve the machine-ergonomic cellular
+    state best; legacy plants remain sticky and premature encoding stalls.
   prior: >-
-    D starts mostly in the human-ergonomic legacy state because existing factories,
-    tools, and hardware were built around human use rather than modern production logic.
+    D={(0.65, 0.25, 0.10)} starts mostly in the human-ergonomic legacy state because
+    existing factories were built around human use, with residual uncertainty about
+    partial instrumentation.
   key_tradeoff: >-
-    Spending on data instrumentation, cell redesign, and process encoding now while
-    robotic models and deployment motions are still maturing, rather than waiting or
-    forcing automation prematurely before the factory is ready.
+    Spending on instrumentation for machine-readable data, cellular human-machine
+    teaming redesign, and encoding production logic with training and fleet
+    infrastructure, versus staying bound to human-centric layouts or forcing
+    automation logic before data and cells are ready.
   horizon: 16
+active_inference:
+  inference_problem: >-
+    The operations lead cannot directly see whether a plant is merely instrumented or
+    truly machine-ergonomic; observations are human-centric friction, partial
+    instrumentation and teaming, or machine-ergonomic readiness, and tacit process
+    knowledge plus noisy plant signals make the true readiness state uncertain.
+  epistemic_value: >-
+    Instrumentation and teaming actions that spread predicted outcomes across legacy,
+    partially instrumented, and machine-ergonomic states carry high expected state
+    information gain I(S';O); when plant readiness is ambiguous, instrumenting for data
+    collection resolves where sensor placement and production logic actually stand.
+  pragmatic_value: >-
+    C={(-2.0, 0.5, 2.5)} prefers machine-ergonomic readiness over partial
+    instrumentation and teaming over human-centric friction. Cellular teaming redesign
+    moves a partially instrumented plant into machine-ergonomic cells, and encoding
+    production logic maintains that state; actions that leave the plant human-centric
+    yield the lowest preference.
+  policy_reading: >-
+    The policy should instrument first when human-centric friction dominates or
+    readiness is uncertain, move to cellular human-machine teaming once partial
+    instrumentation is observed, and encode production logic to preserve
+    machine-ergonomic cells when readiness is plausible, returning to instrumentation
+    or teaming if observations show renewed friction.
 interoperability:
   consumes:
   - port: factory_data_readiness
@@ -164,3 +189,8 @@ assumptions_and_limits:
   - >-
     Matrix entries and the 16-step horizon are illustrative priors chosen to encode the
     essay's qualitative claims, not estimates fitted to factory or labor data.
+  - >-
+    This v2 Active Inference refinement makes instrumentation, teaming redesign, and
+    production-logic encoding state-contingent and adds an explicit
+    pragmatic/epistemic decomposition; probabilities remain illustrative priors
+    designed to show belief-contingent switching, not fitted factory data.

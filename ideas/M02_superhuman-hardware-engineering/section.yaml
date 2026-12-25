@@ -94,23 +94,48 @@ gnn_model:
       Capture master-technician process knowledge in data pipelines and expand
       manufacturing and supply-chain capacity around the studio.
   preference: >-
-    C favors tight atoms-in-the-loop feedback: o2 (tight physical feedback) is
-    preferred to o1 (partial loop closure), which is preferred to o0 (lossy physical
-    feedback).
+    C={(-2.2, 0.0, 2.2)} favors tight atoms-in-the-loop feedback: o2 (tight physical
+    feedback) is preferred to o1 (partial loop closure), which is preferred to o0
+    (lossy physical feedback).
   dynamics: >-
-    B makes simulation improvements mostly advance design-only work toward partial
-    closure, makes physical test pipelines move the studio strongly from decoupled
-    to partially instrumented, and makes process-knowledge codification and supply
-    capacity shift partially instrumented loops into a tight scalable cycle; each
-    state is somewhat sticky and the tight loop tends to persist under every action.
+    B makes simulation move a decoupled design toward partial loop closure while
+    churning a tight cycle, makes a physical test pipeline stall from a decoupled
+    state but convert partial instrumentation strongly into tight atoms-in-the-loop
+    feedback, and makes process-knowledge codification and supply capacity preserve
+    the tight cycle best; premature commitments from the decoupled state mostly stall.
   prior: >-
-    D starts mostly in the design-decoupled state because frontier design tools are
-    already strong while physical feedback remains the lossy bottleneck.
+    D={(0.60, 0.28, 0.12)} starts mostly decoupled from atoms because frontier design
+    tools are already strong, while leaving substantial mass on partial instrumentation
+    so early feedback updates the belief.
   key_tradeoff: >-
-    Investing in faster digital simulation versus paying the slow, expensive cost of
-    physical builds and measurements versus codifying technician knowledge and supply
-    capacity that convert a partial loop into a durable scalable one.
+    Investing in fast digital simulation and world models to decide where tests
+    matter, paying for physical test pipelines and measurements, and codifying
+    technician knowledge and supply capacity to make loop closure durable, versus
+    committing physical or codification effort from a decoupled state.
   horizon: 14
+active_inference:
+  inference_problem: >-
+    The engineering lead cannot directly observe how tightly the studio's
+    design-build-test-iterate loop is closed; observations are lossy physical
+    feedback, partial loop closure, or tight feedback, and physical non-uniformity
+    makes each readout noisy, so the true loop stage must be inferred.
+  epistemic_value: >-
+    Simulation and test-pipeline actions that spread predicted next states across
+    decoupled, partial, and tight loop stages have high expected state information
+    gain I(S';O); probing with simulation or an instrumented test when the loop stage
+    is ambiguous reduces uncertainty about where physical feedback is actually returning.
+  pragmatic_value: >-
+    C={(-2.2, 0.0, 2.2)} prefers tight physical feedback over partial closure over
+    lossy feedback. A physical test pipeline converts a partially instrumented loop
+    into tight feedback, and process-knowledge codification with supply capacity
+    preserves that tight cycle; actions that leave the loop decoupled yield the least
+    preferred observations.
+  policy_reading: >-
+    The expected trajectory starts with simulation or test-pipeline probing when the
+    loop is decoupled or uncertain, shifts to physically instrumented builds once
+    partial closure is plausible, and consolidates with codified process knowledge
+    and supply capacity when tight feedback holds, reopening simulation or test effort
+    when feedback becomes lossy again.
 interoperability:
   consumes:
   - port: design_candidate_signal
@@ -164,3 +189,8 @@ assumptions_and_limits:
   - >-
     Matrix entries and the 14-step horizon are illustrative priors chosen to encode the
     essay's qualitative claims, not estimates fitted to manufacturing or test data.
+  - >-
+    This v2 Active Inference refinement makes simulation, physical test, and
+    process-codification actions state-contingent and adds an explicit
+    pragmatic/epistemic decomposition; probabilities remain illustrative priors
+    designed to show belief-contingent switching, not fitted manufacturing data.
