@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Build per-model and corpus-level figures from committed GNN/PyMDP evidence.
+"""Build print-first per-model and corpus-level figures from committed evidence.
 
 Examples:
     python scripts/build_visualizations.py --codes M01 --out-dir /tmp/vis-M01 --verbose
+    python scripts/build_visualizations.py --codes M01 --out-dir /tmp/vis-M01 --formats png
     python scripts/build_visualizations.py --out-dir manuscript/figures
-    python scripts/build_visualizations.py --check
+    python scripts/build_visualizations.py --check --out-dir manuscript/figures
 
-The implementation lives in :mod:`gnn_a16z_2027.visualize`; this entry point
-only makes the repository root importable. Matplotlib and NumPy are required for
-building or checking images, not for importing the module.
+By default this writes 46 model PNGs + 46 model PDFs and 3 summary PNGs + 3
+summary PDFs under the output directory (98 files). The implementation lives in
+:mod:`gnn_a16z_2027.visualize`; this entry point only makes the repository root
+importable. Matplotlib and NumPy are required for building figures, not for
+importing pure helpers.
 """
 
 from __future__ import annotations
