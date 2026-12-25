@@ -2,13 +2,15 @@
 
 # M39 — Agents and devices unlock ‘proactive commerce’: buy before you ask
 
-> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
-> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
-> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
-> matrices), then rerun the builder.
+> **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
+> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
+> v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
+> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
+> edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
+> the builder.
 
-[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
+[Ideas catalog](../README.md) · [Formalisms](../../docs/formalisms.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Robustness](../../docs/robustness_analysis.md) · [State contingency](../../docs/state_contingency_analysis.md) · [Visualization](../../docs/visualization.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -29,32 +31,185 @@
 
 ## Figure
 
-![Model 39 (M39) — Pre-Intent Proactive Commerce](../../manuscript/figures/models/M39.png)
+![Model 39 (M39) — Pre-Intent Proactive Commerce: six-panel evidence figure](../../manuscript/figures/models/M39.png)
 
-[Figure file](../../manuscript/figures/models/M39.png) · Six-panel evidence-grounded
-visualization of the GNN generative model, closed-loop belief updating, and
-active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+**Model 39 (M39) — Pre-Intent Proactive Commerce.** Six-panel evidence figure for the Big Idea “Agents and devices unlock ‘proactive commerce’: buy before you ask” (Noah Levine; What We Buy, Watch, and Play), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M39/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — likelihood `A[o,s]`; **B** — dynamics `B[u,s′,s]` (action slices u0–u2; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0 = Under-informed context; s1 = Signal-rich ambiguous need; s2 = Inferred need confirmed; o0 = Mismatched or uncertain need; o1 = Plausible product suggestion; o2 = Well-matched proactive purchase; u0 = Wait for explicit request; u1 = Suggest from device signals; u2 = Buy proactively. The model is a coarse illustrative 3×3×3 categorical POMDP with hand-authored priors, not an empirical forecast, fitted model, or test of the a16z thesis.
+
+[PNG](../../manuscript/figures/models/M39.png) · [vector PDF](../../manuscript/figures/models_pdf/M39.pdf) · [Visualization format](../../docs/visualization.md)
+
+## Auto-numbered formal model
+
+These equations instantiate the shared family definitions for this model from `evidence/models/M39/extracted.json` (`A`, `B`, `C`, `D`, `E`) and the recorded precision `gamma` and first posterior belief `q0 = simulation.beliefs[0]` in `evidence/models/M39/simulation.json`. Numbers (M39.1)–(M39.5) are generated automatically by `gnn_a16z_2027.formalisms.model_equations_for`; shared definitions, the symbol table, and global equations live in [`docs/formalisms.md`](../../docs/formalisms.md) and the paper.
+
+### Instantiated one-step EFE equations for M39
+
+These equations instantiate the shared family definitions for **M39: Pre-Intent Proactive Commerce** at the recorded or supplied belief $q_0$; they are not a fitted model-specific law. The policy precision is $\gamma = 16$.
+
+*Index legend:* `s_0 = Under-informed context`; `s_1 = Signal-rich ambiguous need`; `s_2 = Inferred need confirmed`; `o_0 = Mismatched or uncertain need`; `o_1 = Plausible product suggestion`; `o_2 = Well-matched proactive purchase`; `u_0 = Wait for explicit request`; `u_1 = Suggest from device signals`; `u_2 = Buy proactively`
+
+**M39.1 Prediction and observation prediction.**
+
+At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Wait for explicit request`, `Suggest from device signals`, and `Buy proactively`.
+
+$$
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.886076, 0.0949367, 0.0189873)
+\qquad \text{(M39.1)}
+$$
+
+**M39.2 Bayesian belief update.**
+
+The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
+
+$$
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.64, 0.24, 0.12)
+\qquad \text{(M39.2)}
+$$
+
+**M39.3 Expected utility.**
+
+The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
+
+$$
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.8, 0.25, 2.5)
+\qquad \text{(M39.3)}
+$$
+
+**M39.4 Expected state information gain.**
+
+This is the mutual information between the predicted next state and the predicted observation under action $u$; zero-probability terms contribute 0.
+
+$$
+IG(u) = \sum_{s'=0}^{2}\sum_{o=0}^{2} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
+\qquad \text{(M39.4)}
+$$
+
+**M39.5 Negative expected free energy and policy posterior.**
+
+The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
+
+$$
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.42, 0.34, 0.24)
+\qquad \text{(M39.5)}
+$$
+
+## Worked one-step example (t = 0)
+
+At `t = 0` the observation is `o0` — “Mismatched or uncertain need” (index 0, C = -1.800); the prior is `D = (0.6400, 0.2400, 0.1200)` and the posterior after that observation is `q0 = (0.8861, 0.0949, 0.0190)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.417. Values are copied from [`evidence/worked_examples/M39.json`](../../evidence/worked_examples/M39.json).
+
+| Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **u0 — Wait for explicit request** (selected) | (0.394, 0.491, 0.114) | (0.383, 0.424, 0.193) | -0.102 | +0.215 | +0.113 | 0.420 | 0.9712 | yes (max \|Δ\| = 1.05e-07) |
+| u1 — Suggest from device signals | (0.590, 0.275, 0.134) | (0.479, 0.342, 0.179) | -0.330 | +0.233 | -0.097 | 0.340 | 0.0274 | yes (max \|Δ\| = 6.28e-08) |
+| u2 — Buy proactively | (0.676, 0.210, 0.114) | (0.524, 0.320, 0.156) | -0.473 | +0.210 | -0.263 | 0.240 | 0.0014 | yes (max \|Δ\| = 4.34e-08) |
+
+Highest policy probability at t = 0: u0 — Wait for explicit request, `q(π=u0) = 0.9712`, with EU = -0.102, IG = +0.215, and neg-EFE = +0.113 (neg-EFE = EU + IG).
+Sampled action at t = 0: u0 — Wait for explicit request (matches highest-probability action: yes). Max |Δneg-EFE| = 6.28e-08; max |Δq(π)| = 1.05e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 ## Active inference reading
 
-This reading is the model author's explanation of how the illustrative model performs
-Active Inference; it is design intent, not a result.
+This reading is the model author's design intent for how the illustrative model is meant
+to perform Active Inference; it is authored prose, not an observed result or an empirical
+claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The proactive shopping agent cannot directly observe whether its context is under-informed s[0], signal-rich but ambiguous s[1], or confirmed s[2]; it must infer context sufficiency from noisy device-derived observations o[0..2] before acting without an explicit request.
+The proactive shopping agent cannot directly observe whether its context is under-informed s0, signal-rich but ambiguous s1, or confirmed s2; it must infer context sufficiency from noisy device-derived observations o0/o1/o2 before acting without an explicit request, and an explicit request itself can resolve sparse context.
 
 ### Epistemic value
 
-Suggesting from device signals (u[1]) elicits and reveals whether an inferred need is plausible, while proactive buying (u[2]) reveals a match or mismatch; expected state information gain IG(u)=I(S';O) rewards actions that reduce ambiguity about context before or during purchase.
+Waiting is slightly more informative at pure s0 (IG 0.210 versus 0.190 for suggesting and 0.178 for buying) and is EFE-optimal in the under-informed corner (53 of 231 grid beliefs). Suggesting is IG-maximal on 69 of 231 grid beliefs and EFE-optimal across the ambiguous middle (105 of 231), but at pure s1 buying has slightly higher IG (0.296 versus 0.237) while risking mismatch and much lower EU; suggesting wins there pragmatically. Buying is IG-maximal over most confirmed and uncertain beliefs (160 of 231) and EFE-optimal over confirmed s2 (73 of 231).
 
 ### Pragmatic value
 
-C prefers well-matched proactive purchase o[2] over plausible suggestion o[1] over mismatched or uncertain need o[0]; u[1] builds context toward confirmation, u[2] converts confirmed needs into matched purchases, and waiting u[0] lets context decay.
+C ranks matched proactive purchase o2 above plausible suggestion o1 above mismatch o0. Waiting from s0 lets an explicit request establish s1 (0.47), suggesting converts ambiguous s1 into confirmed s2 (0.58), and buying converts confirmed s2 into a matched purchase (0.78 to s2) while mismatching on thinner context.
 
 ### Policy reading
 
-A reader should see the agent alternate between u[1] to gather and clarify device context and u[2] to execute purchases once the need is likely confirmed; an agent that only waited or bought blindly would not be using the belief-contingent policy that the C ordering and transition structure imply.
+Design intent: wait for an explicit request when context is under-informed s0, suggest from device signals in the ambiguous middle s1, and buy proactively once need is confirmed s2, returning to suggestion or waiting when context decays. Observed seed-0 rollout: actions [0,0,1,2,2,0,1,1,2,2,0,1], counts u0 wait=4, u1 suggest=4, u2 buy=4 (max share 0.333; mean chosen IG 0.244; preference gain 0.751), so all three levers are exercised. Across seeds 0-4 counts are [4,4,4], [3,3,6], [3,4,5], [3,4,5], [0,3,9]: wait drops out on seed 4 when early observations favor confirmed context, buy rises to 9/12 (max share 0.750), and every seed passes the thresholds.
+
+## Active inference evidence (v3)
+
+### Seed-0 official rollout (v3)
+
+| Diagnostic | Value |
+| --- | --- |
+| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
+| Action counts (seed 0) | u0 Wait for explicit request = 4; u1 Suggest from device signals = 4; u2 Buy proactively = 4 |
+| Distinct actions (of 3, descriptive) | 3 |
+| Normalized action entropy | 1.000 |
+| Max single-action share | 0.333 |
+| Preference gain | +0.751 |
+| Mean chosen expected utility (EU) | 0.594 |
+| Mean chosen information gain (IG) | 0.244 |
+| Mean chosen neg-EFE | 0.839 |
+| Policy entropy (normalized mean) | 0.349 |
+| Belief entropy, initial → final | 0.370 → 0.711 (reduction -0.342) |
+| EFE recomputation max abs error | 1.39e-07 |
+
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.333 ≤ 0.8); preference-gain check met (PG +0.751 > 0); EFE-consistency check met (max |Δneg-EFE| 1.39e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
+are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus dashboard is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast (`v1_baseline` -> v3 refined, seed 0; raw EU/PG are in arbitrary
+per-model nats, so compare directions and scale-free values rather than raw magnitudes):
+
+| Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
+| --- | --- | --- |
+| Distinct actions (of 3) | 1 | 3 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.333 (met) |
+| Normalized action entropy | 0.000 | 1.000 |
+| Preference gain (raw nats) | +0.742 | +0.751 |
+| Mean chosen EU (raw nats) | 1.124 | 0.594 |
+| Mean chosen IG | 0.300 | 0.244 |
+
+Per-model analysis: [`evidence/active_inference/M39.json`](../../evidence/active_inference/M39.json). Recomputed from `evidence/models/M39/extracted.json`, `evidence/models/M39/simulation.json`.
+
+### Multi-seed robustness (seeds 0–4)
+
+Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
+
+Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.512–1.000 (mean 0.884); preference gain +0.751–+2.167 (mean +1.167); max action share 0.333–0.750 (mean 0.483).
+
+| Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0 | 4 / 4 / 4 | 3 | 1.000 | +0.751 | 0.333 | met |
+| 1 | 3 / 3 / 6 | 3 | 0.946 | +1.092 | 0.500 | met |
+| 2 | 3 / 4 / 5 | 3 | 0.981 | +0.905 | 0.417 | met |
+| 3 | 3 / 4 / 5 | 3 | 0.981 | +0.922 | 0.417 | met |
+| 4 | 0 / 3 / 9 | 2 | 0.512 | +2.167 | 0.750 | met |
+
+Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
+
+### State contingency (belief-simplex grid)
+
+Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not a gate:
+
+| Grid diagnostic | u0 — Wait for explicit request | u1 — Suggest from device signals | u2 — Buy proactively |
+| --- | ---: | ---: | ---: |
+| Policy-argmax grid points (of 231) | 58 (25.1%) | 108 (46.8%) | 65 (28.1%) |
+| Best-IG grid points | 2 | 69 | 160 |
+| Observed seed-0 action counts | 4 | 4 | 4 |
+
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.964); grid-optimal actions: u0 (Wait for explicit request), u1 (Suggest from device signals), u2 (Buy proactively); observed seed-0 actions: u0 (Wait for explicit request), u1 (Suggest from device signals), u2 (Buy proactively); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+
+Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+### Scale-free payoff
+
+| Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
+| --- | ---: | ---: | ---: |
+| Normalized preference gain `PG / range(C)` | 0.169 | 0.175 | +0.006 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.664 | 0.557 | -0.108 |
+| Preference range `max C - min C` (raw nats) | 4.400 | 4.300 | -0.100 |
+
+Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+### Parameter sensitivity (seed 0)
+
+Met recorded criteria under all seed-0 parameter perturbations (7 one-factor conditions: `a_mix_uniform_0.2`, `b_mix_uniform_0.2`, `c_scale_0.5`, `c_scale_1.5`, `d_mix_uniform_0.3`, `gamma_32`, `gamma_8`). Conditions: C salience scaled, A/B/D mixed toward uniform, and gamma overridden one at a time; this is a selected fragility screen, not a global sensitivity analysis or posterior predictive check. See [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
 ## Idea and request
 
@@ -91,10 +246,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A proactive shopping agent acting for a person, choosing whether to wait for an explicit request, suggest a product from device signals, or buy proactively based on inferred need.
-- **Preference (`C`):** C is a log-preference over observations with the ordering o0 < o1 < o2: o2 (well-matched proactive purchase) is preferred to o1 (plausible product suggestion), which is preferred to o0 (mismatched or uncertain need), so a purchase that fits the inferred need is the pragmatic target.
-- **Dynamics (`B`):** B is state-contingent: waiting for explicit requests (u[0]) keeps context sparse or lets it decay toward under-informed s[0]; suggesting from device signals (u[1]) builds context from s[0] toward ambiguous or confirmed need, clarifies s[1], and can occasionally confirm strongly enough to support a purchase; buying proactively (u[2]) reliably converts confirmed s[2] into a matched purchase, mostly persists in confirmed context, is risky from ambiguous s[1], and mostly mismatches from under-informed s[0].
-- **Prior (`D`):** D places most mass on the under-informed state, echoing the essay's premise that agents are only as good as the context they have and that most current agent use runs through a chat window, but it leaves meaningful mass on signal-rich and confirmed-context states so the agent must infer how much it actually knows.
-- **Key tradeoff:** Capturing more personal data through devices to make the agent effective and acting before intent versus respecting privacy concerns and avoiding mismatched or unwanted proactive purchases. The timing is state contingent: suggesting is the informative way to test an inferred need, while buying only pays off once device evidence has actually confirmed that need. Acting before intent therefore requires inferring whether device context is truly confirmed or still ambiguous.
+- **Preference (`C`):** C=(-1.8, 0.25, 2.5) puts a well-matched proactive purchase (o2) first, a plausible product suggestion (o1) second, and a mismatched or uncertain need (o0) last.
+- **Dynamics (`B`):** B gives each action a distinct stage: waiting for an explicit request (u0) lets a request arrive from under-informed s0 and establish signal-rich context s1 (0.47), while mostly preserving context from s1 or s2 without buying; suggesting from device signals (u1) is weak from sparse s0 (0.65 stays under-informed) but confirms an ambiguous need s1 toward s2 (0.58); buying proactively (u2) mismatches or stalls from s0 and s1 but executes and sustains a matched purchase from confirmed s2 (0.78 to s2, 0.14 to s1, 0.08 to s0).
+- **Prior (`D`):** D=(0.64, 0.24, 0.12) starts mostly under-informed, matching the essay's premise that an agent is only as good as its context, while leaving meaningful mass on signal-rich and confirmed states so context sufficiency must be inferred.
+- **Key tradeoff:** Waiting, suggesting, and buying are all genuine levers: waiting is EFE-optimal from under-informed beliefs (53 of 231 grid beliefs), suggesting from the ambiguous middle (105 of 231), and buying from confirmed beliefs (73 of 231). Suggesting wins at pure s1 on pragmatic EU (0.960 versus 0.196 for buying) even though buying has somewhat higher one-step IG there (0.296 versus 0.237) because buying risks a mismatch; buying becomes IG- and EFE-dominant once context is confirmed.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -157,45 +312,24 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not an empirical forecast or a test of whether proactive commerce spreads in 2027.
 - Privacy costs and device adoption are represented implicitly in the prior, habit prior, and tradeoff rather than as explicit states or observations.
-- The model omits the merchant-side feedback loop in which brands redesign products around agent signals, as well as payments, trust, and data governance.
+- The model omits the merchant-side feedback loop in which brands redesign products around agent signals, as well as payments, trust, data governance, and explicit-request timing details.
 - Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to consumer or retail data.
-- The v2 refinement adds context-building, purchase-reset, and ambiguity-risk dynamics plus the active_inference reading, so the policy switches between suggesting and proactive buying as beliefs change; the entries remain illustrative priors rather than fitted estimates.
-
-## Active inference evidence (v2)
-
-| Diagnostic | Value |
-| --- | --- |
-| Distinct actions (of 3) | 2 of 3 |
-| Action counts (u0 / u1 / u2) | 0 / 8 / 4 |
-| Normalized action entropy | 0.579 |
-| Max single-action share | 0.667 |
-| Preference gain | +0.594 |
-| Mean chosen expected utility (EU) | 0.866 |
-| Mean chosen information gain (IG) | 0.262 |
-| Policy entropy (normalized mean) | 0.219 |
-| Belief entropy, initial → final | 0.796 → 0.669 (reduction +0.127) |
-| EFE recomputation max abs error | 3.14e-07 |
-| Thresholds | **PASS** (4 of 4 checks) |
-| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
-
-Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
-rollout: model mechanics, not an empirical forecast. Definitions and sign
-conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
-the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
-
-Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
-
-Per-model analysis: [`evidence/active_inference/M39.json`](../../evidence/active_inference/M39.json). Recomputed from `evidence/models/M39/extracted.json`, `evidence/models/M39/simulation.json`.
+- All three actions are EFE-optimal in some belief region and appear on the seed-0 rollout, though waiting can drop out on an unlucky seed-4 trajectory; the v3 remediation keeps every action competitive and entries illustrative.
+- On the seed-0 rollout normalized belief entropy rises from 0.37 to 0.71 (and the reduction varies across seeds) because the one-step horizon does not plan information retention; this is reported as a diagnostic property of the illustrative stochastic transitions.
 
 ## Evidence
 
 Repository-relative paths for the raw records behind the diagnostics above:
 
-- Evidence guide: `evidence/README.md`
-- Extracted GNN matrices: `evidence/models/M39/extracted.json`
-- Seeded PyMDP rollout: `evidence/models/M39/simulation.json`
-- Model evidence summary: `evidence/models/M39/summary.json`
-- Active-inference analysis: `evidence/active_inference/M39.json`
+- Evidence guide: [`evidence/README.md`](../../evidence/README.md)
+- Extracted GNN matrices: [`evidence/models/M39/extracted.json`](../../evidence/models/M39/extracted.json)
+- Seeded PyMDP rollout: [`evidence/models/M39/simulation.json`](../../evidence/models/M39/simulation.json)
+- Model evidence summary: [`evidence/models/M39/summary.json`](../../evidence/models/M39/summary.json)
+- Active-inference analysis: [`evidence/active_inference/M39.json`](../../evidence/active_inference/M39.json)
+- Worked one-step example: [`evidence/worked_examples/M39.json`](../../evidence/worked_examples/M39.json)
+- Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
+- State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
+- Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)
 
 Diagnostics are copied from the committed analysis files rather than recomputed by
 the catalog builder. Read the files for full records, see

@@ -2,13 +2,15 @@
 
 # M10 — Unlocking multi-enterprise agents
 
-> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
-> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
-> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
-> matrices), then rerun the builder.
+> **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
+> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
+> v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
+> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
+> edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
+> the builder.
 
-[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
+[Ideas catalog](../README.md) · [Formalisms](../../docs/formalisms.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Robustness](../../docs/robustness_analysis.md) · [State contingency](../../docs/state_contingency_analysis.md) · [Visualization](../../docs/visualization.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -29,16 +31,85 @@
 
 ## Figure
 
-![Model 10 (M10) — Verifiable Cross-Enterprise Delegation](../../manuscript/figures/models/M10.png)
+![Model 10 (M10) — Verifiable Cross-Enterprise Delegation: six-panel evidence figure](../../manuscript/figures/models/M10.png)
 
-[Figure file](../../manuscript/figures/models/M10.png) · Six-panel evidence-grounded
-visualization of the GNN generative model, closed-loop belief updating, and
-active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+**Model 10 (M10) — Verifiable Cross-Enterprise Delegation.** Six-panel evidence figure for the Big Idea “Unlocking multi-enterprise agents” (Christian Crowley; The Company That Learns), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M10/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — likelihood `A[o,s]`; **B** — dynamics `B[u,s′,s]` (action slices u0–u2; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0 = Invalid or revoked authority; s1 = Ambiguous or partial authority; s2 = Verifiably authorized within limits; o0 = Verification failure; o1 = Partial or ambiguous credential; o2 = Valid delegation; u0 = Deny or require manual approval; u1 = Challenge and request fresh signed proof; u2 = Verify signed delegation and enforce limits. The model is a coarse illustrative 3×3×3 categorical POMDP with hand-authored priors, not an empirical forecast, fitted model, or test of the a16z thesis.
+
+[PNG](../../manuscript/figures/models/M10.png) · [vector PDF](../../manuscript/figures/models_pdf/M10.pdf) · [Visualization format](../../docs/visualization.md)
+
+## Auto-numbered formal model
+
+These equations instantiate the shared family definitions for this model from `evidence/models/M10/extracted.json` (`A`, `B`, `C`, `D`, `E`) and the recorded precision `gamma` and first posterior belief `q0 = simulation.beliefs[0]` in `evidence/models/M10/simulation.json`. Numbers (M10.1)–(M10.5) are generated automatically by `gnn_a16z_2027.formalisms.model_equations_for`; shared definitions, the symbol table, and global equations live in [`docs/formalisms.md`](../../docs/formalisms.md) and the paper.
+
+### Instantiated one-step EFE equations for M10
+
+These equations instantiate the shared family definitions for **M10: Verifiable Cross-Enterprise Delegation** at the recorded or supplied belief $q_0$; they are not a fitted model-specific law. The policy precision is $\gamma = 16$.
+
+*Index legend:* `s_0 = Invalid or revoked authority`; `s_1 = Ambiguous or partial authority`; `s_2 = Verifiably authorized within limits`; `o_0 = Verification failure`; `o_1 = Partial or ambiguous credential`; `o_2 = Valid delegation`; `u_0 = Deny or require manual approval`; `u_1 = Challenge and request fresh signed proof`; `u_2 = Verify signed delegation and enforce limits`
+
+**M10.1 Prediction and observation prediction.**
+
+At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Deny or require manual approval`, `Challenge and request fresh signed proof`, and `Verify signed delegation and enforce limits`.
+
+$$
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.19303, 0.755266, 0.0517043)
+\qquad \text{(M10.1)}
+$$
+
+**M10.2 Bayesian belief update.**
+
+The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
+
+$$
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.56, 0.29, 0.15)
+\qquad \text{(M10.2)}
+$$
+
+**M10.3 Expected utility.**
+
+The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
+
+$$
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.5, -0.2, 2.6)
+\qquad \text{(M10.3)}
+$$
+
+**M10.4 Expected state information gain.**
+
+This is the mutual information between the predicted next state and the predicted observation under action $u$; zero-probability terms contribute 0.
+
+$$
+IG(u) = \sum_{s'=0}^{2}\sum_{o=0}^{2} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
+\qquad \text{(M10.4)}
+$$
+
+**M10.5 Negative expected free energy and policy posterior.**
+
+The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
+
+$$
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.42, 0.3, 0.28)
+\qquad \text{(M10.5)}
+$$
+
+## Worked one-step example (t = 0)
+
+At `t = 0` the observation is `o1` — “Partial or ambiguous credential” (index 1, C = -0.200); the prior is `D = (0.5600, 0.2900, 0.1500)` and the posterior after that observation is `q0 = (0.1930, 0.7553, 0.0517)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.948. Values are copied from [`evidence/worked_examples/M10.json`](../../evidence/worked_examples/M10.json).
+
+| Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| u0 — Deny or require manual approval | (0.270, 0.456, 0.274) | (0.333, 0.359, 0.308) | -0.103 | +0.476 | +0.373 | 0.420 | 4.90e-05 | yes (max \|Δ\| = 5.50e-08) |
+| **u1 — Challenge and request fresh signed proof** (selected) | (0.218, 0.298, 0.483) | (0.263, 0.266, 0.471) | +0.513 | +0.502 | +1.015 | 0.300 | 0.9980 | yes (max \|Δ\| = 1.76e-07) |
+| u2 — Verify signed delegation and enforce limits | (0.272, 0.365, 0.364) | (0.319, 0.305, 0.376) | +0.118 | +0.511 | +0.629 | 0.280 | 0.0020 | yes (max \|Δ\| = 8.76e-08) |
+
+Highest policy probability at t = 0: u1 — Challenge and request fresh signed proof, `q(π=u1) = 0.9980`, with EU = +0.513, IG = +0.502, and neg-EFE = +1.015 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Challenge and request fresh signed proof (matches highest-probability action: yes). Max |Δneg-EFE| = 1.76e-07; max |Δq(π)| = 5.94e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 ## Active inference reading
 
-This reading is the model author's explanation of how the illustrative model performs
-Active Inference; it is design intent, not a result.
+This reading is the model author's design intent for how the illustrative model is meant
+to perform Active Inference; it is authored prose, not an observed result or an empirical
+claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
@@ -46,15 +117,99 @@ The authorization gate must infer whether the presented authority is invalid or 
 
 ### Epistemic value
 
-Verification checks and requests for complete credentials produce observations that separate stale or out-of-scope authority from genuinely delegated authority. Information gain IG(u)=I(S';O) rewards clarification that reduces ambiguity, while accepting self-reported authority produces little resolving evidence and risks treating an unverified claim as authorized.
+Verification evidence reduces ambiguity between invalid, partial, and valid authority, and in these matrices all three responses are informative: denial and manual review u[0] has the highest IG at the three pure states (0.37/0.47/0.51), while over the 21x21 belief simplex verifying and enforcing u[2] is IG-maximal on most grid beliefs (125 of 231, with challenge u[1] on 73 and denial u[0] on 33) and mean IG is nearly equal (0.471/0.492/0.491 for u0/u1/u2). The fresh-proof challenge u[1] is therefore not chosen because alternatives lack resolving evidence; it is chosen from ambiguous s[1] because its pragmatic EU (+1.02) dominates.
 
 ### Pragmatic value
 
-C prefers valid delegation o[2] over ambiguous credentials o[1] and verification failure o[0]. Denying or requesting proof u[0] moves invalid s[0] toward resolvable ambiguity s[1], and cryptographic verification u[2] moves ambiguous s[1] to verified s[2] and maintains s[2], while accepting self-report u[1] cannot reach preferred observations reliably.
+C = (-2.5, -0.2, 2.6) prefers valid delegation o[2] to partial credentials o[1] and verification failure o[0]. Denying or requiring manual approval u[0] has the highest expected utility from invalid s[0] (-0.93 vs -1.39 for challenge and -1.67 for verification), the fresh-proof challenge u[1] from ambiguous s[1] (+1.02 vs +0.55 for verification), and verifying and enforcing u[2] from verified s[2] (+0.45 vs +0.20 for challenge), while premature verification from stale or incomplete authority is costly.
 
 ### Policy reading
 
-A reader should expect the gate to deny or require manual approval while belief is concentrated on invalid s[0], then switch to verifying signed delegation and enforcing limits as soon as ambiguity s[1] or valid delegation s[2] becomes credible, with occasional returns to denial if verification indicates stale authority. The risky shortcut u[1] should not be selected, showing that the policy is driven by inferred authority status rather than speed alone.
+Design intent: at prior D the policy favors the fresh-proof challenge u[1] (0.78 vs 0.21 for denial/manual review) because ambiguity is already plausible; it moves to denial/manual u[0] when belief returns to invalid s[0], and to verification u[2] once s[2] is credible, with expiry and revocation drift (0.32 to s[1], 0.22 to s[0]) causing returns. Observed seed-0 rollout: the trace opens with u[1] and exercises all three actions (counts [3,4,5], maximum share 0.42) as observations move belief between invalid, ambiguous, and verified authority. Across seeds 0-4 every rollout passes with maximum share between 0.33 and 0.67; actions follow the sharp policy argmax.
+
+## Active inference evidence (v3)
+
+### Seed-0 official rollout (v3)
+
+| Diagnostic | Value |
+| --- | --- |
+| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
+| Action counts (seed 0) | u0 Deny or require manual approval = 3; u1 Challenge and request fresh signed proof = 4; u2 Verify signed delegation and enforce limits = 5 |
+| Distinct actions (of 3, descriptive) | 3 |
+| Normalized action entropy | 0.981 |
+| Max single-action share | 0.417 |
+| Preference gain | +1.148 |
+| Mean chosen expected utility (EU) | 0.113 |
+| Mean chosen information gain (IG) | 0.476 |
+| Mean chosen neg-EFE | 0.589 |
+| Policy entropy (normalized mean) | 0.250 |
+| Belief entropy, initial → final | 0.621 → 0.383 (reduction +0.239) |
+| EFE recomputation max abs error | 2.17e-07 |
+
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.417 ≤ 0.8); preference-gain check met (PG +1.148 > 0); EFE-consistency check met (max |Δneg-EFE| 2.17e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
+are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus dashboard is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast (`v1_baseline` -> v3 refined, seed 0; raw EU/PG are in arbitrary
+per-model nats, so compare directions and scale-free values rather than raw magnitudes):
+
+| Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
+| --- | --- | --- |
+| Distinct actions (of 3) | 2 | 3 |
+| Max single-action share (behavioral criterion) | 0.917 (not met) | 0.417 (met) |
+| Normalized action entropy | 0.261 | 0.981 |
+| Preference gain (raw nats) | +1.348 | +1.148 |
+| Mean chosen EU (raw nats) | 1.416 | 0.113 |
+| Mean chosen IG | 0.242 | 0.476 |
+
+Per-model analysis: [`evidence/active_inference/M10.json`](../../evidence/active_inference/M10.json). Recomputed from `evidence/models/M10/extracted.json`, `evidence/models/M10/simulation.json`.
+
+### Multi-seed robustness (seeds 0–4)
+
+Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
+
+Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.750–1.000 (mean 0.896); preference gain +0.915–+2.423 (mean +1.293); max action share 0.333–0.667 (mean 0.483).
+
+| Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0 | 3 / 4 / 5 | 3 | 0.981 | +1.148 | 0.417 | met |
+| 1 | 1 / 8 / 3 | 3 | 0.750 | +1.065 | 0.667 | met |
+| 2 | 4 / 4 / 4 | 3 | 1.000 | +0.915 | 0.333 | met |
+| 3 | 4 / 4 / 4 | 3 | 1.000 | +0.915 | 0.333 | met |
+| 4 | 1 / 3 / 8 | 3 | 0.750 | +2.423 | 0.667 | met |
+
+Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
+
+### State contingency (belief-simplex grid)
+
+Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not a gate:
+
+| Grid diagnostic | u0 — Deny or require manual approval | u1 — Challenge and request fresh signed proof | u2 — Verify signed delegation and enforce limits |
+| --- | ---: | ---: | ---: |
+| Policy-argmax grid points (of 231) | 48 (20.8%) | 140 (60.6%) | 43 (18.6%) |
+| Best-IG grid points | 33 | 73 | 125 |
+| Observed seed-0 action counts | 3 | 4 | 5 |
+
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.858); grid-optimal actions: u0 (Deny or require manual approval), u1 (Challenge and request fresh signed proof), u2 (Verify signed delegation and enforce limits); observed seed-0 actions: u0 (Deny or require manual approval), u1 (Challenge and request fresh signed proof), u2 (Verify signed delegation and enforce limits); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+
+Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+### Scale-free payoff
+
+| Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
+| --- | ---: | ---: | ---: |
+| Normalized preference gain `PG / range(C)` | 0.281 | 0.225 | -0.056 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.774 | 0.512 | -0.262 |
+| Preference range `max C - min C` (raw nats) | 4.800 | 5.100 | +0.300 |
+
+Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+### Parameter sensitivity (seed 0)
+
+Met recorded criteria under all seed-0 parameter perturbations (7 one-factor conditions: `a_mix_uniform_0.2`, `b_mix_uniform_0.2`, `c_scale_0.5`, `c_scale_1.5`, `d_mix_uniform_0.3`, `gamma_32`, `gamma_8`). Conditions: C salience scaled, A/B/D mixed toward uniform, and gamma overridden one at a time; this is a selected fragility screen, not a global sensitivity analysis or posterior predictive check. See [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
 ## Idea and request
 
@@ -91,11 +246,11 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** The receiving enterprise's authorization gate, enforcing customer-granted policy, deciding how to handle an inbound cross-enterprise agent action request.
-- **Preference (`C`):** C = (-2.3, -0.2, 2.4) favors valid verifiable delegation: o[2] (valid delegation) is most preferred, o[1] (partial or ambiguous credential) is intermediate, and o[0] (verification failure) is least preferred.
-- **Dynamics (`B`):** B makes denying or requiring manual approval u[0] the favored response to invalid authority s[0], prompting a fuller credential or review that moves s[0] toward ambiguous s[1] (0.52) while being slow on s[1] and blocking verified s[2]. Accepting self-reported authority u[1] leaves invalid and ambiguous claims largely unresolved while risking superficial acceptance. Verifying signed delegation and enforcing limits u[2] keeps invalid s[0] blocked (0.88 stay), is the strongest route from ambiguous s[1] to verified s[2] (0.52), and maintains verified s[2] (0.88).
-- **Prior (`D`):** D = (0.66, 0.22, 0.12) starts with substantial mass on invalid and ambiguous authority, reflecting that existing identity systems were built for a single organization and break down across company boundaries, while allowing a small chance that authority is already valid.
-- **Key tradeoff:** Blocking and escalating to manual approval when authority looks invalid or questionable versus running cryptographic verification that resolves ambiguity and enables safe autonomous action without waiting for a human, while never trusting an unverified self-report.
+- **Decision maker:** The receiving enterprise's authorization gate, enforcing customer-granted policy and shared permission records, deciding how to handle an inbound cross-enterprise agent action request.
+- **Preference (`C`):** C = (-2.5, -0.2, 2.6) favors valid verifiable delegation: o[2] (valid delegation) is most preferred, o[1] (partial or ambiguous credential) is intermediate, and o[0] (verification failure) is least preferred.
+- **Dynamics (`B`):** Denying or requiring manual approval u[0] triggers a review that can resolve invalid or ambiguous authority toward a fuller credential (0.46 to s[1] from both s[0] and s[1]) but stalls or lets credentials expire from verified s[2] (0.38 to s[1], 0.30 to s[0]). Challenging and requesting fresh signed proof u[1] mostly stays invalid from s[0] (0.68 stays s[0]) but is the strongest route from ambiguous s[1] to verified s[2] (0.60), while re-challenging verified authority disturbs it (0.42 to s[1]). Verifying signed delegation and enforcing limits u[2] keeps invalid s[0] blocked (0.80 stays s[0]), gives partial progress from ambiguous s[1] (0.44 to s[2]), and maintains verified s[2] best (0.46) with expiry and revocation drift (0.32 to s[1], 0.22 to s[0]).
+- **Prior (`D`):** D = (0.56, 0.29, 0.15) starts with substantial mass on invalid and ambiguous authority, reflecting that existing identity systems were built for a single organization and break down across company boundaries, while allowing a small chance that authority is already valid.
+- **Key tradeoff:** Blocking and escalating to manual approval when authority looks invalid, challenging for fresh signed proof while authority is ambiguous, and verifying signed delegation to enable safe autonomous action without waiting for a human, while expiry and revocation force periodic re-verification.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -119,7 +274,7 @@ model card is the structured summary from `section.yaml`.
 | Index | Name | Meaning |
 | ---: | --- | --- |
 | 0 | Deny or require manual approval | Block the action and wait for a human to approve it or for a complete credential, which is safe but slow and prevents autonomous overnight work. |
-| 1 | Accept self-reported authority | Allow the action based on the provider agent's unverified claim, which is fast but risky when authority is revoked or overbroad. |
+| 1 | Challenge and request fresh signed proof | Ask the provider or issuer for a complete signed delegation chain, current scope, and revocation status before deciding, resolving ambiguity at the cost of delay. |
 | 2 | Verify signed delegation and enforce limits | Check cryptographic delegation, scope, validity, and the shared permission record, then allow only if authority verifies. |
 
 ## Interoperability
@@ -138,7 +293,7 @@ chains.
 
 | Port | Semantic type | Description |
 | --- | --- | --- |
-| `authorization_gate_decision` | `option` | Three-level gate outcome (deny or escalate to manual approval, accept self-reported, verify and enforce) passed to requesting agents and enterprise systems. |
+| `authorization_gate_decision` | `option` | Three-level gate outcome (deny or require manual approval, challenge and request fresh signed proof, verify signed delegation and enforce limits) passed to requesting agents and enterprise systems. |
 | `enforcement_receipt` | `evidence` | Record of the verification result and applied limits that supports auditability and shared permission records across organizations. |
 
 ## Evaluation signals
@@ -158,44 +313,22 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - The model compresses cryptographic signing, delegated credentials, and shared permission records into a single verifiable-authority observation and does not represent any specific technical standard.
-- The receiving gate is treated as a single decision maker, whereas real delegation involves customers, providers, and receiving systems as distinct parties with different information.
-- In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so denying, self-report acceptance, and cryptographic verification are state-contingent; the matrix entries remain hand-set illustrative priors chosen to encode the contrast between unverified self-report and verifiable delegation, not measured security outcomes.
-
-## Active inference evidence (v2)
-
-| Diagnostic | Value |
-| --- | --- |
-| Distinct actions (of 3) | 2 of 3 |
-| Action counts (u0 / u1 / u2) | 4 / 0 / 8 |
-| Normalized action entropy | 0.579 |
-| Max single-action share | 0.667 |
-| Preference gain | +1.058 |
-| Mean chosen expected utility (EU) | 0.458 |
-| Mean chosen information gain (IG) | 0.332 |
-| Policy entropy (normalized mean) | 0.174 |
-| Belief entropy, initial → final | 0.210 → 0.313 (reduction -0.103) |
-| EFE recomputation max abs error | 3.26e-07 |
-| Thresholds | **PASS** (4 of 4 checks) |
-| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
-
-Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
-rollout: model mechanics, not an empirical forecast. Definitions and sign
-conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
-the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
-
-Baseline contrast: v1 baseline: 2 distinct actions, gates FAIL → v2: 2 distinct actions, gates PASS.
-
-Per-model analysis: [`evidence/active_inference/M10.json`](../../evidence/active_inference/M10.json). Recomputed from `evidence/models/M10/extracted.json`, `evidence/models/M10/simulation.json`.
+- The receiving gate is treated as a single decision maker, whereas real delegation involves customers, providers, and receiving systems as distinct parties with different information; the fresh-proof challenge action is an illustrative gate response consistent with that split.
+- In this v3 remediation, A, B, C, D, and E are hand-set illustrative priors chosen to encode the contrast between denial, fresh-proof challenge, and verifiable enforcement; accepting unreviewed self-reported authority is not modeled as a source action, and the robustness checks cover seeds 0-4 at horizon 12 under a sharp gamma=16 horizon-1 policy, not measured security outcomes.
 
 ## Evidence
 
 Repository-relative paths for the raw records behind the diagnostics above:
 
-- Evidence guide: `evidence/README.md`
-- Extracted GNN matrices: `evidence/models/M10/extracted.json`
-- Seeded PyMDP rollout: `evidence/models/M10/simulation.json`
-- Model evidence summary: `evidence/models/M10/summary.json`
-- Active-inference analysis: `evidence/active_inference/M10.json`
+- Evidence guide: [`evidence/README.md`](../../evidence/README.md)
+- Extracted GNN matrices: [`evidence/models/M10/extracted.json`](../../evidence/models/M10/extracted.json)
+- Seeded PyMDP rollout: [`evidence/models/M10/simulation.json`](../../evidence/models/M10/simulation.json)
+- Model evidence summary: [`evidence/models/M10/summary.json`](../../evidence/models/M10/summary.json)
+- Active-inference analysis: [`evidence/active_inference/M10.json`](../../evidence/active_inference/M10.json)
+- Worked one-step example: [`evidence/worked_examples/M10.json`](../../evidence/worked_examples/M10.json)
+- Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
+- State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
+- Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)
 
 Diagnostics are copied from the committed analysis files rather than recomputed by
 the catalog builder. Read the files for full records, see

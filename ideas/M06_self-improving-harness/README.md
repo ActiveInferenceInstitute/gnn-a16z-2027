@@ -2,13 +2,15 @@
 
 # M06 — AI applications will become self-improving harnesses
 
-> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
-> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
-> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
-> matrices), then rerun the builder.
+> **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
+> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
+> v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
+> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
+> edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
+> the builder.
 
-[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
+[Ideas catalog](../README.md) · [Formalisms](../../docs/formalisms.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Robustness](../../docs/robustness_analysis.md) · [State contingency](../../docs/state_contingency_analysis.md) · [Visualization](../../docs/visualization.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -29,32 +31,185 @@
 
 ## Figure
 
-![Model 6 (M06) — Self-Improving Harness](../../manuscript/figures/models/M06.png)
+![Model 6 (M06) — Self-Improving Harness: six-panel evidence figure](../../manuscript/figures/models/M06.png)
 
-[Figure file](../../manuscript/figures/models/M06.png) · Six-panel evidence-grounded
-visualization of the GNN generative model, closed-loop belief updating, and
-active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+**Model 6 (M06) — Self-Improving Harness.** Six-panel evidence figure for the Big Idea “AI applications will become self-improving harnesses” (Fabrizio Serafini; The Company That Learns), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M06/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — likelihood `A[o,s]`; **B** — dynamics `B[u,s′,s]` (action slices u0–u2; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0 = Fixed-logic application; s1 = Eval-gated learning harness; s2 = Compounding system of intelligence; o0 = Repeated failure and stagnation; o1 = Eval-gated improvement; o2 = Compounding improvement; u0 = Execute workflow with current harness; u1 = Capture failures and successes; u2 = Eval-gate and adopt a change. The model is a coarse illustrative 3×3×3 categorical POMDP with hand-authored priors, not an empirical forecast, fitted model, or test of the a16z thesis.
+
+[PNG](../../manuscript/figures/models/M06.png) · [vector PDF](../../manuscript/figures/models_pdf/M06.pdf) · [Visualization format](../../docs/visualization.md)
+
+## Auto-numbered formal model
+
+These equations instantiate the shared family definitions for this model from `evidence/models/M06/extracted.json` (`A`, `B`, `C`, `D`, `E`) and the recorded precision `gamma` and first posterior belief `q0 = simulation.beliefs[0]` in `evidence/models/M06/simulation.json`. Numbers (M06.1)–(M06.5) are generated automatically by `gnn_a16z_2027.formalisms.model_equations_for`; shared definitions, the symbol table, and global equations live in [`docs/formalisms.md`](../../docs/formalisms.md) and the paper.
+
+### Instantiated one-step EFE equations for M06
+
+These equations instantiate the shared family definitions for **M06: Self-Improving Harness** at the recorded or supplied belief $q_0$; they are not a fitted model-specific law. The policy precision is $\gamma = 16$.
+
+*Index legend:* `s_0 = Fixed-logic application`; `s_1 = Eval-gated learning harness`; `s_2 = Compounding system of intelligence`; `o_0 = Repeated failure and stagnation`; `o_1 = Eval-gated improvement`; `o_2 = Compounding improvement`; `u_0 = Execute workflow with current harness`; `u_1 = Capture failures and successes`; `u_2 = Eval-gate and adopt a change`
+
+**M06.1 Prediction and observation prediction.**
+
+At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Execute workflow with current harness`, `Capture failures and successes`, and `Eval-gate and adopt a change`.
+
+$$
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.938503, 0.0534759, 0.00802139)
+\qquad \text{(M06.1)}
+$$
+
+**M06.2 Bayesian belief update.**
+
+The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
+
+$$
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.72, 0.2, 0.08)
+\qquad \text{(M06.2)}
+$$
+
+**M06.3 Expected utility.**
+
+The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
+
+$$
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.35, 0.12, 1.18)
+\qquad \text{(M06.3)}
+$$
+
+**M06.4 Expected state information gain.**
+
+This is the mutual information between the predicted next state and the predicted observation under action $u$; zero-probability terms contribute 0.
+
+$$
+IG(u) = \sum_{s'=0}^{2}\sum_{o=0}^{2} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
+\qquad \text{(M06.4)}
+$$
+
+**M06.5 Negative expected free energy and policy posterior.**
+
+The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
+
+$$
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.38, 0.32, 0.3)
+\qquad \text{(M06.5)}
+$$
+
+## Worked one-step example (t = 0)
+
+At `t = 0` the observation is `o0` — “Repeated failure and stagnation” (index 0, C = -1.350); the prior is `D = (0.7200, 0.2000, 0.0800)` and the posterior after that observation is `q0 = (0.9385, 0.0535, 0.0080)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.593. Values are copied from [`evidence/worked_examples/M06.json`](../../evidence/worked_examples/M06.json).
+
+| Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| u0 — Execute workflow with current harness | (0.796, 0.143, 0.060) | (0.648, 0.224, 0.129) | -0.696 | +0.184 | -0.512 | 0.380 | 6.41e-05 | yes (max \|Δ\| = 8.70e-08) |
+| **u1 — Capture failures and successes** (selected) | (0.325, 0.595, 0.080) | (0.354, 0.391, 0.255) | -0.129 | +0.231 | +0.102 | 0.320 | 0.9998 | yes (max \|Δ\| = 1.27e-07) |
+| u2 — Eval-gate and adopt a change | (0.775, 0.151, 0.074) | (0.633, 0.227, 0.140) | -0.662 | +0.202 | -0.460 | 0.300 | 1.16e-04 | yes (max \|Δ\| = 1.78e-07) |
+
+Highest policy probability at t = 0: u1 — Capture failures and successes, `q(π=u1) = 0.9998`, with EU = -0.129, IG = +0.231, and neg-EFE = +0.102 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Capture failures and successes (matches highest-probability action: yes). Max |Δneg-EFE| = 1.78e-07; max |Δq(π)| = 5.17e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 ## Active inference reading
 
-This reading is the model author's explanation of how the illustrative model performs
-Active Inference; it is design intent, not a result.
+This reading is the model author's design intent for how the illustrative model is meant
+to perform Active Inference; it is authored prose, not an observed result or an empirical
+claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The harness controller cannot directly observe whether an application is still a fixed-logic script, an eval-gated learning harness, or a compounding system; observations are repeated failure and stagnation, eval-gated improvement, or compounding improvement, and noisy workflow outcomes make the true maturity stage uncertain.
+The controller never sees harness maturity directly: workflow outcomes are noisy, a manual fix can mimic an eval-gated gain, and eval-gated improvements can resemble compounding gains, so beliefs over fixed-logic, eval-gated, and compounding stages must be updated from workflow results before choosing execution, capture, or adoption.
 
 ### Epistemic value
 
-Capturing failures and successes as regression tests, new evals, and reusable methods generates the evidence that distinguishes stagnation from genuine learning, so capture actions carry high expected state information gain I(S';O) when harness maturity is ambiguous; eval-gated changes resolve whether improvements hold on the live eval set.
+Capture is the information-best action when fixed logic is believed (pure s0 IG 0.226 vs 0.158 adoption and 0.148 execution), because it separates stagnation from real eval-gated learning. Over the simplex adoption is the most frequent IG-maximal action (143 of 231 points; execution 82; capture 6), and at pure s2 adoption carries the most raw IG (0.227 vs 0.188 capture and 0.158 execution), though execution is chosen there on EU (0.589 vs 0.515 capture).
 
 ### Pragmatic value
 
-C = (-1.30, 0.10, 1.15) prefers compounding improvement over eval-gated improvement over repeated failure. Eval-gated adoption converts an eval-gated harness into a compounding system, and executing with the current harness harvests that compounding state; fixed execution in an early state yields the least preferred observation.
+C = (-1.35, 0.12, 1.18) places compounding improvement above eval-gated improvement and repeated failure at the bottom. Pure-state EU identifies capture in s0 (-0.159 vs -0.736 execution and -0.760 adoption), eval-gated adoption in s1 (0.489 vs 0.301 capture and 0.241 execution), and execution in s2 (0.589 vs 0.515 capture and 0.392 adoption). Seed-0 preference gain is +0.982.
 
 ### Policy reading
 
-Expect feedback capture to dominate while the application is fixed-logic or its maturity is ambiguous, eval-gated adoption once a live eval harness exists, and plain harness execution at maturity with a residual adoption share, because adoption stays within a small expected-free-energy margin of execution; capture and adoption should return when observations show stagnation or regression.
+Intended behavior is capture-first from fixed logic, eval-gated adoption from a live eval harness, and execution once compounding is believed; regression risk in B keeps adoption from being selected blindly at maturity. All three actions are EFE-optimal on non-empty belief regions (grid counts u0=30, u1=140, u2=61 of 231; pure-state posterior probabilities 1.000 for capture at s0, 0.915 for adoption at s1, 0.660 for execution at s2 versus 0.273 capture). The observed seed-0 rollout of 20 steps took execute 11 times, capture 5 times, and adopt 4 times along [1,1,2,0,0,1,1,2,0,0,1,2,0,0,0,0,0,2,0,0]; capture and adoption appear where the belief leaves maturity, so the trajectory is belief-driven rather than mechanical alternation.
+
+## Active inference evidence (v3)
+
+### Seed-0 official rollout (v3)
+
+| Diagnostic | Value |
+| --- | --- |
+| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 20 steps |
+| Action counts (seed 0) | u0 Execute workflow with current harness = 11; u1 Capture failures and successes = 5; u2 Eval-gate and adopt a change = 4 |
+| Distinct actions (of 3, descriptive) | 3 |
+| Normalized action entropy | 0.908 |
+| Max single-action share | 0.550 |
+| Preference gain | +0.982 |
+| Mean chosen expected utility (EU) | 0.372 |
+| Mean chosen information gain (IG) | 0.214 |
+| Mean chosen neg-EFE | 0.586 |
+| Policy entropy (normalized mean) | 0.673 |
+| Belief entropy, initial → final | 0.232 → 0.419 (reduction -0.187) |
+| EFE recomputation max abs error | 1.78e-07 |
+
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.550 ≤ 0.8); preference-gain check met (PG +0.982 > 0); EFE-consistency check met (max |Δneg-EFE| 1.78e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
+are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus dashboard is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast (`v1_baseline` -> v3 refined, seed 0; raw EU/PG are in arbitrary
+per-model nats, so compare directions and scale-free values rather than raw magnitudes):
+
+| Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
+| --- | --- | --- |
+| Distinct actions (of 3) | 1 | 3 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.550 (met) |
+| Normalized action entropy | 0.000 | 0.908 |
+| Preference gain (raw nats) | +1.794 | +0.982 |
+| Mean chosen EU (raw nats) | 1.202 | 0.372 |
+| Mean chosen IG | 0.174 | 0.214 |
+
+Per-model analysis: [`evidence/active_inference/M06.json`](../../evidence/active_inference/M06.json). Recomputed from `evidence/models/M06/extracted.json`, `evidence/models/M06/simulation.json`.
+
+### Multi-seed robustness (seeds 0–4)
+
+Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
+
+Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.750–0.991 (mean 0.912); preference gain +0.843–+1.402 (mean +1.011); max action share 0.400–0.600 (mean 0.490).
+
+| Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0 | 11 / 5 / 4 | 3 | 0.908 | +0.982 | 0.550 | met |
+| 1 | 8 / 6 / 6 | 3 | 0.991 | +0.876 | 0.400 | met |
+| 2 | 9 / 4 / 7 | 3 | 0.955 | +0.949 | 0.450 | met |
+| 3 | 7 / 4 / 9 | 3 | 0.955 | +0.843 | 0.450 | met |
+| 4 | 12 / 1 / 7 | 3 | 0.750 | +1.402 | 0.600 | met |
+
+Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
+
+### State contingency (belief-simplex grid)
+
+Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not a gate:
+
+| Grid diagnostic | u0 — Execute workflow with current harness | u1 — Capture failures and successes | u2 — Eval-gate and adopt a change |
+| --- | ---: | ---: | ---: |
+| Policy-argmax grid points (of 231) | 36 (15.6%) | 137 (59.3%) | 58 (25.1%) |
+| Best-IG grid points | 82 | 6 | 143 |
+| Observed seed-0 action counts | 11 | 5 | 4 |
+
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.862); grid-optimal actions: u0 (Execute workflow with current harness), u1 (Capture failures and successes), u2 (Eval-gate and adopt a change); observed seed-0 actions: u0 (Execute workflow with current harness), u1 (Capture failures and successes), u2 (Eval-gate and adopt a change); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+
+Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+### Scale-free payoff
+
+| Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
+| --- | ---: | ---: | ---: |
+| Normalized preference gain `PG / range(C)` | 0.408 | 0.388 | -0.020 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.728 | 0.681 | -0.047 |
+| Preference range `max C - min C` (raw nats) | 4.400 | 2.530 | -1.870 |
+
+Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+### Parameter sensitivity (seed 0)
+
+Met recorded criteria under all seed-0 parameter perturbations (7 one-factor conditions: `a_mix_uniform_0.2`, `b_mix_uniform_0.2`, `c_scale_0.5`, `c_scale_1.5`, `d_mix_uniform_0.3`, `gamma_32`, `gamma_8`). Conditions: C salience scaled, A/B/D mixed toward uniform, and gamma overridden one at a time; this is a selected fragility screen, not a global sensitivity analysis or posterior predictive check. See [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
 ## Idea and request
 
@@ -92,9 +247,9 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** AI application team or harness controller choosing how to handle the next workflow execution and its improvement feedback.
-- **Preference (`C`):** C = (-1.30, 0.10, 1.15) favors a compounding self-improving application: o2 (compounding improvement) is preferred to o1 (eval-gated improvement), which is preferred to o0 (repeated failure and stagnation).
-- **Dynamics (`B`):** B makes executing with the current harness keep a fixed-logic application stuck (0.88 on s0) while harvesting a compounding system at maturity (0.76 on s2); capturing failures and successes moves a fixed-logic application into eval-gated learning (0.65) and is only maintenance once evals exist; eval-gated adoption stalls from fixed logic (0.86 on s0), converts a learning harness into compounding improvement (0.54 from s1), and at s2 still carries regression risk (0.35 back to eval-gated learning) because changes adopted without fresh evidence destabilize.
-- **Prior (`D`):** D = (0.75, 0.18, 0.07) starts mostly in the fixed-logic application state because today most AI applications rely on prompts, skill files, and fixed logic, with residual uncertainty about informal learning so observation can still redirect the policy.
+- **Preference (`C`):** C = (-1.35, 0.12, 1.18) favors a compounding self-improving application: o2 (compounding improvement) is preferred to o1 (eval-gated improvement), which is preferred to o0 (repeated failure and stagnation).
+- **Dynamics (`B`):** B makes plain execution lock in fixed logic from s0 (s0 0.84; s1 0.12, s2 0.06) while harvesting a compounding harness at s2 (s2 0.72; s1 0.22, s0 0.06). Capturing failures and successes moves a fixed-logic application into eval-gated learning (s1 0.60 from s0; s0 0.34, s2 0.06), strengthens an eval harness (s1 0.56, s2 0.34, s0 0.10 from s1), and supports compounding at s2 (s2 0.64, s1 0.28, s0 0.08). Eval-gated adoption stalls without evals (s0 0.82 from s0), converts a learning harness into compounding improvement (s2 0.60 from s1; s1 0.32, s0 0.08), and at s2 carries regression risk when changes are adopted without fresh evidence (s1 0.36, s0 0.12, s2 0.52).
+- **Prior (`D`):** D = (0.72, 0.20, 0.08) starts mostly in the fixed-logic application state because today most AI applications rely on prompts, skill files, and fixed logic, with residual uncertainty about informal learning so observation can still redirect the policy.
 - **Key tradeoff:** Spending effort capturing failures and successes as regression tests, new evals, and reusable methods and eval-gating each change, versus simply executing the workflow with the current harness; improvement compounds only when capture and eval-gated adoption precede execution at maturity.
 - **Horizon:** 20 steps
 
@@ -161,43 +316,21 @@ thesis if someone tested it. They are not results observed by this project.
 - It collapses the two jobs (complete a workflow and improve how it gets done) and the three feedback mechanisms into three actions and a single maturity ladder.
 - It assumes the live eval set faithfully represents production quality; eval overfitting, gaming, and distribution shift are not modeled.
 - Accuracy, speed, and cost are combined into one preferred observation class rather than tracked as separate outcomes; matrix entries and the 20-step horizon are illustrative priors, not fitted telemetry.
-- This v2 Active Inference refinement makes execution, feedback capture, and eval-gated adoption state-contingent and adds an explicit pragmatic/epistemic decomposition; probabilities remain illustrative priors designed to show belief-contingent switching, not fitted application telemetry.
-
-## Active inference evidence (v2)
-
-| Diagnostic | Value |
-| --- | --- |
-| Distinct actions (of 3) | 3 of 3 |
-| Action counts (u0 / u1 / u2) | 12 / 4 / 4 |
-| Normalized action entropy | 0.865 |
-| Max single-action share | 0.600 |
-| Preference gain | +0.798 |
-| Mean chosen expected utility (EU) | 0.293 |
-| Mean chosen information gain (IG) | 0.314 |
-| Policy entropy (normalized mean) | 0.446 |
-| Belief entropy, initial → final | 0.191 → 0.196 (reduction -0.005) |
-| EFE recomputation max abs error | 2.36e-07 |
-| Thresholds | **PASS** (4 of 4 checks) |
-| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
-
-Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
-rollout: model mechanics, not an empirical forecast. Definitions and sign
-conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
-the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
-
-Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 3 distinct actions, gates PASS.
-
-Per-model analysis: [`evidence/active_inference/M06.json`](../../evidence/active_inference/M06.json). Recomputed from `evidence/models/M06/extracted.json`, `evidence/models/M06/simulation.json`.
+- This v3 remediation makes execution, feedback capture, and eval-gated adoption state-contingent and verified across seeds 0-4 (all pass the recorded criteria; seed-0 action counts u0=11, u1=5, u2=4), but noisy outcomes can leave belief entropy high or rising on individual seeds and the action mix varies by seed.
 
 ## Evidence
 
 Repository-relative paths for the raw records behind the diagnostics above:
 
-- Evidence guide: `evidence/README.md`
-- Extracted GNN matrices: `evidence/models/M06/extracted.json`
-- Seeded PyMDP rollout: `evidence/models/M06/simulation.json`
-- Model evidence summary: `evidence/models/M06/summary.json`
-- Active-inference analysis: `evidence/active_inference/M06.json`
+- Evidence guide: [`evidence/README.md`](../../evidence/README.md)
+- Extracted GNN matrices: [`evidence/models/M06/extracted.json`](../../evidence/models/M06/extracted.json)
+- Seeded PyMDP rollout: [`evidence/models/M06/simulation.json`](../../evidence/models/M06/simulation.json)
+- Model evidence summary: [`evidence/models/M06/summary.json`](../../evidence/models/M06/summary.json)
+- Active-inference analysis: [`evidence/active_inference/M06.json`](../../evidence/active_inference/M06.json)
+- Worked one-step example: [`evidence/worked_examples/M06.json`](../../evidence/worked_examples/M06.json)
+- Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
+- State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
+- Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)
 
 Diagnostics are copied from the committed analysis files rather than recomputed by
 the catalog builder. Read the files for full records, see
