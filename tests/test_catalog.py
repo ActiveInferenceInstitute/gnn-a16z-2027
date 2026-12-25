@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import re
 import shutil
 import subprocess
@@ -19,6 +20,7 @@ from gnn_a16z_2027.catalog import (
     build_repo,
     check_repo,
     format_build_result,
+    load_active_inference_evidence,
     render_idea_readme,
     render_ideas_index,
     section_incompleteness,
@@ -34,6 +36,12 @@ SECTION_GROUPS = [
     (2, 29, 36, "The New Founder Class"),
     (2, 37, 46, "What We Buy, Watch, and Play"),
 ]
+
+SUMMARY_FIGURES = (
+    "fig_corpus_map.png",
+    "fig_active_inference_dashboard.png",
+    "fig_interop_chains.png",
+)
 
 
 def _group_for(number: int) -> tuple[int, str]:
@@ -71,6 +79,27 @@ def _make_meta(number: int) -> dict:
     }
 
 
+def _make_active_reading(number: int) -> dict:
+    return {
+        "inference_problem": (
+            f"The synthetic decision maker for idea {number:02d} cannot observe its hidden "
+            "state directly and must infer it from noisy observations before acting."
+        ),
+        "epistemic_value": (
+            f"Exploratory actions for idea {number:02d} resolve uncertainty about the hidden "
+            "state and raise expected state information gain."
+        ),
+        "pragmatic_value": (
+            f"The synthetic preference ordering for idea {number:02d} rewards observations that "
+            "signal progress toward the preferred outcome."
+        ),
+        "policy_reading": (
+            f"A well-formed synthetic policy for idea {number:02d} should switch actions as "
+            "beliefs change rather than repeat one action regardless of state."
+        ),
+    }
+
+
 def _make_section(number: int, **overrides: object) -> dict:
     section: dict = {
         "schema_version": "1.0",
@@ -83,6 +112,7 @@ def _make_section(number: int, **overrides: object) -> dict:
             f"Third synthetic causal step for idea {number:02d} with adequate detail.",
         ],
         "bottleneck": f"Synthetic bottleneck for idea {number:02d} described in enough words.",
+        "active_inference": _make_active_reading(number),
         "gnn_model": {
             "name": _model_name(number),
             "model_class": "categorical_pomdp_3x3x3",
@@ -195,7 +225,166 @@ def _write_section(root: Path, idea: dict, section: dict) -> Path:
     return path
 
 
-def _write_complete_fixture(root: Path, ideas: list[dict] | None = None) -> list[dict]:
+def _make_metrics(number: int, distinct: int, passed: bool) -> dict:
+    counts = {1: [12, 0, 0], 2: [6, 6, 0], 3: [4, 4, 4]}[distinct]
+    checks = {
+        "distinct_actions": passed,
+        "max_action_share": True,
+        "preference_gain": True,
+        "efe_recomputed": True,
+    }
+    return {
+        "timesteps": 12,
+        "action_counts": counts,
+        "distinct_actions": distinct,
+        "max_action_share": max(counts) / 12,
+        "action_entropy_normalized": {1: 0.0, 2: 0.6931471805599453, 3: 1.0}[distinct],
+        "preference_gain": 0.25 + number / 1000,
+        "mean_chosen_expected_utility": number / 100,
+        "mean_chosen_info_gain": 0.2 + number / 1000,
+        "policy_entropy_normalized_mean": 0.3,
+        "belief_entropy_initial": 0.2,
+        "belief_entropy_final": 0.1,
+        "belief_entropy_reduction": 0.1,
+        "efe_recomputation_max_abs_error": 1.25e-07,
+        "checks": checks,
+        "thresholds_passed": all(checks.values()),
+        "gamma": 16.0,
+    }
+
+
+def _make_active_model(number: int, distinct: int, passed: bool) -> dict:
+    meta = _make_meta(number)
+    metrics = _make_metrics(number, distinct, passed)
+    return {
+        "schema_version": "1.0",
+        "code": meta["code"],
+        "metadata": {
+            "code": meta["code"],
+            "number": number,
+            "model_name": _model_name(number),
+            "title": meta["title"],
+            "section": meta["section"],
+            "part": meta["part"],
+            "contributors": meta["contributors"],
+            "idea_kind": meta["idea_kind"],
+        },
+        "metrics": metrics,
+        "thresholds_passed": metrics["thresholds_passed"],
+        "source": {
+            "extracted": f"models/{meta['code']}/extracted.json",
+            "simulation": f"models/{meta['code']}/simulation.json",
+        },
+    }
+
+
+def _compact(active: dict) -> dict:
+    metrics = active["metrics"]
+    entry = {
+        key: value
+        for key, value in active["metadata"].items()
+        if key not in {"code", "number"}
+    }
+    entry.update(
+        {
+            key: value
+            for key, value in metrics.items()
+            if key not in {"actions", "observations"}
+        }
+    )
+    entry["code"] = active["code"]
+    entry["number"] = active["metadata"]["number"]
+    entry["thresholds_passed"] = active["thresholds_passed"]
+    return entry
+
+
+def _build_summary(label: str, compacts: dict[str, dict]) -> dict:
+    values = list(compacts.values())
+    count = len(values)
+
+    def mean(key: str) -> float:
+        return sum(float(value[key]) for value in values) / count
+
+    checks = ("distinct_actions", "max_action_share", "preference_gain", "efe_recomputed")
+    counts = {
+        "models": count,
+        "complete": count,
+        "thresholds_passed": sum(1 for value in values if value["thresholds_passed"]),
+        "distinct_actions_1": sum(1 for value in values if value["distinct_actions"] == 1),
+        "distinct_actions_2": sum(1 for value in values if value["distinct_actions"] == 2),
+        "distinct_actions_3": sum(1 for value in values if value["distinct_actions"] == 3),
+        "mean_distinct_actions": mean("distinct_actions"),
+        "mean_action_entropy_normalized": mean("action_entropy_normalized"),
+        "mean_max_action_share": mean("max_action_share"),
+        "mean_preference_gain": mean("preference_gain"),
+        "mean_chosen_expected_utility": mean("mean_chosen_expected_utility"),
+        "mean_chosen_info_gain": mean("mean_chosen_info_gain"),
+        "mean_belief_entropy_reduction": mean("belief_entropy_reduction"),
+        "max_efe_recomputation_error": max(
+            float(value["efe_recomputation_max_abs_error"]) for value in values
+        ),
+        "checks_failed": {
+            key: sum(1 for value in values if not value["checks"][key]) for key in checks
+        },
+    }
+    return {
+        "schema_version": "1.0",
+        "label": label,
+        "thresholds": {
+            "min_distinct_actions": 2,
+            "max_single_action_share": 0.8,
+            "min_preference_gain_exclusive": 0.0,
+            "max_efe_recomputation_error": 0.01,
+        },
+        "counts": counts,
+        "models": compacts,
+    }
+
+
+def _write_evidence(root: Path, ideas: list[dict]) -> tuple[dict, dict]:
+    evidence_dir = root / "evidence"
+    per_model_dir = evidence_dir / "active_inference"
+    per_model_dir.mkdir(parents=True, exist_ok=True)
+    refined: dict[str, dict] = {}
+    baseline: dict[str, dict] = {}
+    for idea in ideas:
+        number = int(idea["number"])
+        code = str(idea["code"])
+        active = _make_active_model(number, 3 if number % 2 else 2, True)
+        (per_model_dir / f"{code}.json").write_text(
+            json.dumps(active, indent=2) + "\n", encoding="utf-8"
+        )
+        refined[code] = _compact(active)
+        baseline_active = _make_active_model(number, 1 if number % 2 else 2, number % 7 == 0)
+        baseline[code] = _compact(baseline_active)
+    refined_summary = _build_summary("v2_refined", refined)
+    baseline_summary = _build_summary("v1_baseline", baseline)
+    (evidence_dir / "active_inference_summary.json").write_text(
+        json.dumps(refined_summary, indent=2) + "\n", encoding="utf-8"
+    )
+    (evidence_dir / "baseline_v1_active_inference.json").write_text(
+        json.dumps(baseline_summary, indent=2) + "\n", encoding="utf-8"
+    )
+    return refined_summary, baseline_summary
+
+
+def _write_figures(root: Path, numbers: range | list[int] = range(1, 47)) -> None:
+    model_dir = root / "manuscript" / "figures" / "models"
+    model_dir.mkdir(parents=True, exist_ok=True)
+    for number in numbers:
+        (model_dir / f"M{number:02d}.png").write_bytes(b"synthetic png")
+    figures = root / "manuscript" / "figures"
+    for name in SUMMARY_FIGURES:
+        (figures / name).write_bytes(b"synthetic png")
+
+
+def _write_complete_fixture(
+    root: Path,
+    ideas: list[dict] | None = None,
+    *,
+    evidence: bool = True,
+    figures: bool = True,
+) -> list[dict]:
     ideas = _write_corpus(root, ideas)
     for idea in ideas:
         number = int(idea["number"])
@@ -205,6 +394,10 @@ def _write_complete_fixture(root: Path, ideas: list[dict] | None = None) -> list
         if idea.get("slug"):
             section["slug"] = idea["slug"]
         _write_section(root, idea, section)
+    if evidence:
+        _write_evidence(root, ideas)
+    if figures:
+        _write_figures(root)
     return ideas
 
 
@@ -238,6 +431,39 @@ def test_section_incompleteness_flags_todo_and_missing_shape() -> None:
     assert section_incompleteness(empty) == "mechanism must be a non-empty list"
 
 
+def test_section_incompleteness_requires_complete_active_inference_reading() -> None:
+    section = _make_section(1)
+    assert section_incompleteness(section) is None
+
+    missing = copy.deepcopy(section)
+    del missing["active_inference"]
+    assert section_incompleteness(missing) == "active_inference block incomplete"
+
+    not_mapping = copy.deepcopy(section)
+    not_mapping["active_inference"] = "some prose"
+    assert section_incompleteness(not_mapping) == "active_inference block incomplete"
+
+    short = copy.deepcopy(section)
+    short["active_inference"]["inference_problem"] = "Too short to pass the schema minimum."
+    assert (
+        section_incompleteness(short)
+        == "active_inference.inference_problem must be at least 60 characters"
+    )
+
+    for key in ("epistemic_value", "pragmatic_value", "policy_reading"):
+        empty = copy.deepcopy(section)
+        empty["active_inference"][key] = "   "
+        assert section_incompleteness(empty) == f"active_inference.{key} must be a non-empty string"
+
+    placeholder = copy.deepcopy(section)
+    placeholder["active_inference"]["policy_reading"] = "TODO: write the policy reading later"
+    assert section_incompleteness(placeholder) == "active_inference contains TODO/placeholder values"
+
+    extra = copy.deepcopy(section)
+    extra["active_inference"]["unexpected"] = "not allowed by the schema"
+    assert section_incompleteness(extra) == "active_inference has unexpected keys: unexpected"
+
+
 def test_render_idea_readme_is_deterministic_and_complete() -> None:
     section = _make_section(1)
     first = render_idea_readme(section)
@@ -248,6 +474,9 @@ def test_render_idea_readme_is_deterministic_and_complete() -> None:
 
     expected_fragments = [
         "# M01 \u2014 Synthetic idea 01",
+        "**Generated file (v2 catalog).**",
+        "[Active inference metrics](../../docs/active_inference_metrics.md)",
+        "[Visualization](../../docs/visualization.md)",
         "| Code | `M01` |",
         "| Number | 1 |",
         "| GNN model name | Synthetic Model 01 |",
@@ -258,6 +487,18 @@ def test_render_idea_readme_is_deterministic_and_complete() -> None:
         "| Source | [source anchor](https://example.test/big-ideas-2027-part-1#m01)",
         "| Idea kind | `thesis` |",
         "| Call to builders | no |",
+        "## Figure",
+        "![Model 1 (M01) \u2014 Synthetic Model 01](../../manuscript/figures/models/M01.png)",
+        "[Figure file](../../manuscript/figures/models/M01.png)",
+        "## Active inference reading",
+        "### Inference problem",
+        "cannot observe its hidden state directly",
+        "### Epistemic value",
+        "resolve uncertainty about the hidden state",
+        "### Pragmatic value",
+        "rewards observations that signal progress",
+        "### Policy reading",
+        "switch actions as beliefs change",
         "## Idea and request",
         "### Thesis",
         "Thesis for synthetic idea 01 stated in enough words.",
@@ -293,10 +534,13 @@ def test_render_idea_readme_is_deterministic_and_complete() -> None:
         "  - Metric A for idea 01",
         "## Assumptions and limits",
         "- Coarse 3x3x3 synthetic illustration for idea 01, not an empirical forecast.",
+        "## Active inference evidence (v2)",
+        "No per-model active-inference analysis file",
         "## Evidence",
         "- Evidence guide: `evidence/README.md`",
-        "- Model evidence path: `evidence/models/M01/summary.json`",
-        "does not report, summarize, or assert",
+        "- Extracted GNN matrices: `evidence/models/M01/extracted.json`",
+        "- Active-inference analysis: `evidence/active_inference/M01.json`",
+        "copied from the committed analysis files",
     ]
     for fragment in expected_fragments:
         assert fragment in first, fragment
@@ -351,7 +595,7 @@ def test_markdown_tables_escape_pipes_and_collapse_newlines(tmp_path: Path) -> N
     assert len(expose_cells) == 3
     assert expose_cells[0] == "`down\\|stream`"
 
-    # The index table escapes corpus metadata too.
+    # The index table escapes corpus metadata and active-inference cells too.
     ideas = [_make_corpus_idea(number) for number in range(1, 47)]
     ideas[0]["planned_model_name"] = "Model | Name"
     ideas[0]["title"] = "Pipe | title\nwrapped"
@@ -362,21 +606,25 @@ def test_markdown_tables_escape_pipes_and_collapse_newlines(tmp_path: Path) -> N
         section_for_idea = _make_section(int(idea["number"]))
         section_for_idea["gnn_model"]["name"] = idea["planned_model_name"]
         _write_section(tmp_path, idea, section_for_idea)
+    _write_evidence(tmp_path, ideas)
+    _write_figures(tmp_path)
     result = build_repo(tmp_path)
     assert result.ok, result.errors
     index = (tmp_path / "ideas" / "README.md").read_text(encoding="utf-8")
     row1 = _split_row(
         next(line for line in index.splitlines() if line.startswith("| 1 | ") and "M01_synthetic-idea-01" in line)
     )
-    assert len(row1) == 8
+    assert len(row1) == 10
     assert row1[1] == "[M01](M01_synthetic-idea-01/README.md)"
     assert row1[2] == "Model \\| Name"
     assert row1[3] == "Pipe \\| title wrapped"
     assert row1[5] == "Team \\| One"
+    assert row1[7] == "3 / 3"
+    assert row1[8] == "PASS"
     row3 = _split_row(
         next(line for line in index.splitlines() if line.startswith("| 3 | ") and "M03_synthetic-idea-03" in line)
     )
-    assert len(row3) == 8
+    assert len(row3) == 10
     assert row3[4] == "One \\| Two, Three"
 
 
@@ -405,10 +653,10 @@ def test_default_requires_all_46_and_only_existing_warns(tmp_path: Path) -> None
 
     partial = build_repo(root, only_existing=True)
     assert partial.ok, partial.errors
-    assert len(partial.warnings) == 1
-    assert "--only-existing" in partial.warnings[0]
-    assert "skipping 45 idea(s)" in partial.warnings[0]
-    assert "M02" in partial.warnings[0] and "M46" in partial.warnings[0]
+    skip_warnings = [warning for warning in partial.warnings if "--only-existing" in warning]
+    assert len(skip_warnings) == 1
+    assert "skipping 45 idea(s)" in skip_warnings[0]
+    assert "M02" in skip_warnings[0] and "M46" in skip_warnings[0]
     assert set(partial.written) == {
         "ideas/README.md",
         "ideas/M01_synthetic-idea-01/README.md",
@@ -433,6 +681,30 @@ def test_default_requires_all_46_and_only_existing_warns(tmp_path: Path) -> None
     assert not check_repo(root).ok
 
 
+def test_default_rejects_section_missing_active_inference(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    ideas = _write_corpus(root)
+    for idea in ideas:
+        number = int(idea["number"])
+        section = _make_section(number)
+        if number == 7:
+            del section["active_inference"]
+        _write_section(root, idea, section)
+
+    result = build_repo(root)
+    assert not result.ok
+    assert "M07: active_inference block incomplete" in result.errors[0]
+    assert not (root / "ideas" / "M07_synthetic-idea-07" / "README.md").exists()
+
+    partial = build_repo(root, only_existing=True)
+    assert partial.ok, partial.errors
+    assert any("skipping 1 idea(s)" in warning for warning in partial.warnings)
+    index = (root / "ideas" / "README.md").read_text(encoding="utf-8")
+    assert "M07 *(pending)*" in index
+    assert not (root / "ideas" / "M07_synthetic-idea-07" / "README.md").exists()
+    assert check_repo(root, only_existing=True).ok
+
+
 def test_real_corpus_index_includes_all_46_planned_codes_and_names(tmp_path: Path) -> None:
     root = tmp_path / "repo"
     (root / "corpus").mkdir(parents=True)
@@ -443,8 +715,9 @@ def test_real_corpus_index_includes_all_46_planned_codes_and_names(tmp_path: Pat
 
     result = build_repo(root, only_existing=True)
     assert result.ok, result.errors
-    assert len(result.warnings) == 1
-    assert "skipping 45 idea(s)" in result.warnings[0]
+    skip_warnings = [warning for warning in result.warnings if "--only-existing" in warning]
+    assert len(skip_warnings) == 1
+    assert "skipping 45 idea(s)" in skip_warnings[0]
     assert set(result.written) == {
         "ideas/README.md",
         "ideas/M01_cost-down-everything/README.md",
@@ -489,10 +762,14 @@ def test_build_is_deterministic_and_only_existing_matches_full_when_complete(tmp
     positions = [index.index(f"[M{number:02d}]") for number in range(1, 47)]
     assert positions == sorted(positions)
 
-    # Index rendering is a direct function of corpus metadata and complete sections.
+    # Index rendering is a direct function of corpus metadata, complete sections,
+    # and the committed summaries.
     ideas = catalog.load_corpus_ideas(root_a)
-    sections = catalog.load_state(root_a).sections
-    assert render_ideas_index(ideas, sections) == index
+    state = catalog.load_state(root_a)
+    evidence = load_active_inference_evidence(root_a)
+    assert render_ideas_index(
+        ideas, state.sections, refined=evidence.refined, baseline=evidence.baseline
+    ) == index
 
 
 def test_check_detects_stale_and_missing_without_writing(tmp_path: Path) -> None:
@@ -529,6 +806,9 @@ def test_check_detects_stale_and_missing_without_writing(tmp_path: Path) -> None
     section_path = root / "ideas" / "M01_synthetic-idea-01" / "section.yaml"
     section = yaml.safe_load(section_path.read_text(encoding="utf-8"))
     section["thesis"] = "A revised thesis for synthetic idea 01 with enough words."
+    section["active_inference"]["policy_reading"] = (
+        "A revised synthetic policy reading for idea 01 that is comfortably long enough to pass."
+    )
     section_path.write_text(yaml.safe_dump(section, sort_keys=False, allow_unicode=True), encoding="utf-8")
     stale_after_edit = check_repo(root)
     assert not stale_after_edit.ok
@@ -538,6 +818,23 @@ def test_check_detects_stale_and_missing_without_writing(tmp_path: Path) -> None
     assert rebuilt.ok
     assert rebuilt.written == ["ideas/M01_synthetic-idea-01/README.md"]
     assert "A revised thesis for synthetic idea 01 with enough words." in m01_readme.read_text(encoding="utf-8")
+    assert "A revised synthetic policy reading" in m01_readme.read_text(encoding="utf-8")
+    assert check_repo(root).ok
+
+    # A refreshed evidence file changes the rendered diagnostics but not the sections.
+    active_path = root / "evidence" / "active_inference" / "M01.json"
+    active = json.loads(active_path.read_text(encoding="utf-8"))
+    active["metrics"]["distinct_actions"] = 1
+    active["metrics"]["action_counts"] = [12, 0, 0]
+    active["metrics"]["checks"]["distinct_actions"] = False
+    active["thresholds_passed"] = False
+    active_path.write_text(json.dumps(active, indent=2) + "\n", encoding="utf-8")
+    stale_evidence = check_repo(root)
+    assert not stale_evidence.ok
+    assert stale_evidence.stale == ["ideas/M01_synthetic-idea-01/README.md"]
+    rebuilt_evidence = build_repo(root)
+    assert rebuilt_evidence.ok
+    assert "| Distinct actions (of 3) | 1 of 3 |" in m01_readme.read_text(encoding="utf-8")
     assert check_repo(root).ok
 
     m46_readme = root / "ideas" / "M46_synthetic-idea-46" / "README.md"
@@ -651,3 +948,17 @@ def test_cli_wrapper_check_build_and_errors(tmp_path: Path) -> None:
     )
     assert missing_corpus.returncode != 0
     assert "ERROR: missing corpus file" in missing_corpus.stdout
+
+
+def test_real_repository_check_passes() -> None:
+    """The committed 47 generated READMEs must match a fresh render."""
+    result = check_repo(REPO_ROOT)
+    assert result.ok, (result.stale[:3], result.missing[:3], result.errors)
+    assert result.warnings == []
+    assert len(result.unchanged) == 47
+
+    evidence = load_active_inference_evidence(REPO_ROOT)
+    assert evidence.warnings == ()
+    assert evidence.refined is not None and evidence.refined["label"] == "v2_refined"
+    assert evidence.baseline is not None and evidence.baseline["label"] == "v1_baseline"
+    assert len(evidence.models) == 46

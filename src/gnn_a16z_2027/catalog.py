@@ -1,11 +1,12 @@
 """Deterministic catalog and README generation for gnn-a16z-2027.
 
-Reads the frozen corpus (``corpus/ideas.yaml``) and each idea's structured
-section (``ideas/Mxx_<slug>/section.yaml``) and renders two kinds of generated
-files:
+Reads the frozen corpus (``corpus/ideas.yaml``), each idea's structured section
+(``ideas/Mxx_<slug>/section.yaml``), and the committed v2 Active Inference
+analysis under ``evidence/`` and renders two kinds of generated files:
 
 - ``ideas/Mxx_<slug>/README.md`` for every complete idea section;
-- ``ideas/README.md``, the catalog/index of all 46 planned ideas.
+- ``ideas/README.md``, the catalog/index of all 46 planned ideas plus the
+  baseline-versus-refined Active Inference diagnostics.
 
 Rendering is deterministic and byte-stable: no timestamps, no environment
 paths, rows ordered by frozen idea number, and table cells with collapsed
@@ -16,6 +17,7 @@ ever overwritten.
 
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter
 from collections.abc import Mapping
@@ -71,6 +73,31 @@ REQUIRED_GNN_KEYS = (
 )
 REQUIRED_PORT_KEYS = ("port", "semantic_type", "description")
 REQUIRED_TRIPLE_FIELDS = ("index", "name", "meaning")
+# Minimum prose lengths and order come from schema/section.schema.json.
+ACTIVE_INFERENCE_FIELDS = (
+    ("inference_problem", 60),
+    ("epistemic_value", 50),
+    ("pragmatic_value", 50),
+    ("policy_reading", 50),
+)
+REFINED_LABEL = "v2_refined"
+BASELINE_LABEL = "v1_baseline"
+SUMMARY_COUNT_KEYS = (
+    "models",
+    "complete",
+    "thresholds_passed",
+    "distinct_actions_1",
+    "distinct_actions_2",
+    "distinct_actions_3",
+    "mean_distinct_actions",
+    "mean_action_entropy_normalized",
+    "mean_max_action_share",
+    "mean_preference_gain",
+    "mean_chosen_expected_utility",
+    "mean_chosen_info_gain",
+    "mean_belief_entropy_reduction",
+    "max_efe_recomputation_error",
+)
 
 
 class CatalogError(RuntimeError):
@@ -84,6 +111,26 @@ class CatalogState:
     ideas: list[dict[str, Any]]
     sections: dict[str, dict[str, Any]]
     skipped: dict[str, str]
+
+
+@dataclass(frozen=True)
+class ActiveInferenceEvidence:
+    """Committed v2 Active Inference analysis found under a repository root.
+
+    Every part is optional: development fixtures may ship only some of the
+    files. Renderers omit what is missing instead of inventing values.
+    """
+
+    refined: dict[str, Any] | None = None
+    baseline: dict[str, Any] | None = None
+    models: Mapping[str, dict[str, Any]] = field(default_factory=dict)
+    warnings: tuple[str, ...] = ()
+
+    def baseline_model(self, code: str) -> dict[str, Any] | None:
+        """Return the compact baseline-summary entry for ``code``, if any."""
+        models = (self.baseline or {}).get("models")
+        entry = models.get(code) if isinstance(models, Mapping) else None
+        return entry if isinstance(entry, dict) else None
 
 
 @dataclass
@@ -167,6 +214,21 @@ def section_incompleteness(section: Any) -> str | None:
         if not isinstance(items, list) or not items:
             return f"{key} must be a non-empty list"
 
+    active = section.get("active_inference")
+    if not isinstance(active, dict):
+        return "active_inference block incomplete"
+    unexpected = sorted(set(active) - {key for key, _ in ACTIVE_INFERENCE_FIELDS})
+    if unexpected:
+        return f"active_inference has unexpected keys: {', '.join(unexpected)}"
+    for key, minimum in ACTIVE_INFERENCE_FIELDS:
+        value = active.get(key)
+        if not isinstance(value, str) or not value.strip():
+            return f"active_inference.{key} must be a non-empty string"
+        if "TODO" in value or "TBD" in value:
+            return "active_inference contains TODO/placeholder values"
+        if len(value.strip()) < minimum:
+            return f"active_inference.{key} must be at least {minimum} characters"
+
     if _contains_placeholder(section):
         return "contains TODO/placeholder values"
     return None
@@ -220,6 +282,130 @@ def load_state(root: Path = ROOT) -> CatalogState:
             continue
         sections[code] = section
     return CatalogState(ideas=ideas, sections=sections, skipped=skipped)
+
+
+def _read_summary(path: Path, role: str, warnings: list[str]) -> dict[str, Any] | None:
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        warnings.append(f"missing {role} summary: {path.as_posix()}")
+        return None
+    except OSError as exc:
+        warnings.append(f"cannot read {role} summary {path.as_posix()}: {exc}")
+        return None
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        warnings.append(f"cannot parse {role} summary {path.as_posix()}: {exc}")
+        return None
+    if not isinstance(data, dict):
+        warnings.append(f"{role} summary {path.as_posix()} is not a JSON object")
+        return None
+    return data
+
+
+def _validate_summary(
+    data: dict[str, Any],
+    *,
+    role: str,
+    expected_label: str,
+    path: Path,
+    warnings: list[str],
+) -> None:
+    """Warn (but keep rendering) when a summary is mislabeled or thin."""
+    label = data.get("label")
+    if not isinstance(label, str) or not label:
+        warnings.append(f"{role} summary {path.as_posix()} has no label")
+    elif label != expected_label:
+        warnings.append(
+            f"{role} summary {path.as_posix()} is labeled {label!r}, expected {expected_label!r}"
+        )
+    models = data.get("models")
+    if not isinstance(models, dict) or not models:
+        warnings.append(f"{role} summary {path.as_posix()} has no models block")
+    counts = data.get("counts")
+    if not isinstance(counts, dict):
+        warnings.append(f"{role} summary {path.as_posix()} has no counts block")
+        return
+    missing = [key for key in SUMMARY_COUNT_KEYS if key not in counts]
+    if missing:
+        warnings.append(
+            f"{role} summary {path.as_posix()} counts missing: {', '.join(missing)}"
+        )
+
+
+def load_active_inference_evidence(root: Path = ROOT) -> ActiveInferenceEvidence:
+    """Load the committed v2 Active Inference analysis under ``root``.
+
+    The refined summary, the frozen v1 baseline, and per-model files are each
+    optional. Missing inputs produce a warning and are omitted from rendering;
+    no diagnostic value is ever synthesized.
+    """
+    root = Path(root).resolve()
+    evidence_dir = root / "evidence"
+    refined_path = evidence_dir / "active_inference_summary.json"
+    baseline_path = evidence_dir / "baseline_v1_active_inference.json"
+    per_model_dir = evidence_dir / "active_inference"
+    per_model_paths = sorted(per_model_dir.glob("M??.json")) if per_model_dir.is_dir() else []
+
+    if not refined_path.exists() and not baseline_path.exists() and not per_model_paths:
+        return ActiveInferenceEvidence(
+            warnings=(
+                "no active-inference evidence under evidence/: per-idea metrics and "
+                "baseline/refined index diagnostics omitted",
+            )
+        )
+
+    warnings: list[str] = []
+    refined = _read_summary(refined_path, "refined active-inference", warnings)
+    if refined is not None:
+        _validate_summary(
+            refined,
+            role="refined active-inference",
+            expected_label=REFINED_LABEL,
+            path=refined_path,
+            warnings=warnings,
+        )
+    baseline = _read_summary(baseline_path, "v1 baseline active-inference", warnings)
+    if baseline is not None:
+        _validate_summary(
+            baseline,
+            role="v1 baseline active-inference",
+            expected_label=BASELINE_LABEL,
+            path=baseline_path,
+            warnings=warnings,
+        )
+
+    models: dict[str, dict[str, Any]] = {}
+    for path in per_model_paths:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            warnings.append(f"cannot read per-model active-inference evidence {path.as_posix()}: {exc}")
+            continue
+        code = data.get("code") if isinstance(data, dict) else None
+        metrics = data.get("metrics") if isinstance(data, dict) else None
+        if not isinstance(code, str) or not code or not isinstance(metrics, dict):
+            warnings.append(f"per-model active-inference evidence {path.as_posix()} is malformed")
+            continue
+        models[code] = data
+
+    if refined is not None:
+        summary_models = refined.get("models")
+        if isinstance(summary_models, Mapping):
+            missing_models = [str(code) for code in summary_models if str(code) not in models]
+            if missing_models:
+                warnings.append(
+                    "per-model active-inference evidence missing for: "
+                    + ", ".join(missing_models)
+                )
+
+    return ActiveInferenceEvidence(
+        refined=refined,
+        baseline=baseline,
+        models=models,
+        warnings=tuple(warnings),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -283,12 +469,253 @@ def _source_links(section: Mapping[str, Any]) -> str:
     return " \u2014 ".join(pieces)
 
 
+def _plain(value: Any) -> str:
+    """Render a scalar compactly (``46``, ``0.8``) or ``n/a`` when missing."""
+    if value is None:
+        return "n/a"
+    if isinstance(value, bool):
+        return _yes_no(value)
+    if isinstance(value, (int, float)):
+        return f"{value:.6g}"
+    return _text(value)
+
+
+def _num(value: Any, digits: int = 3) -> str:
+    try:
+        return f"{float(value):.{digits}f}"
+    except (TypeError, ValueError):
+        return "n/a"
+
+
+def _signed(value: Any, digits: int = 3) -> str:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return "n/a"
+    text = f"{abs(number):.{digits}f}"
+    if number < 0:
+        return f"-{text}"
+    if number > 0:
+        return f"+{text}"
+    return text
+
+
+def _sci(value: Any, digits: int = 2) -> str:
+    try:
+        return f"{float(value):.{digits}e}"
+    except (TypeError, ValueError):
+        return "n/a"
+
+
+def _threshold_gates(thresholds: Mapping[str, Any] | None) -> tuple[tuple[str, str], ...]:
+    values = thresholds if isinstance(thresholds, Mapping) else {}
+    return (
+        ("distinct_actions", f"distinct actions >= {_plain(values.get('min_distinct_actions', 2))}"),
+        ("max_action_share", f"max action share <= {_plain(values.get('max_single_action_share', 0.8))}"),
+        (
+            "preference_gain",
+            f"preference gain > {_plain(values.get('min_preference_gain_exclusive', 0.0))}",
+        ),
+        (
+            "efe_recomputed",
+            f"EFE recomputation <= {_plain(values.get('max_efe_recomputation_error', 0.01))}",
+        ),
+    )
+
+
+def _distinct_text(value: Any) -> str:
+    try:
+        count = int(value)
+    except (TypeError, ValueError):
+        return "n/a distinct actions"
+    return f"{count} distinct action" + ("" if count == 1 else "s")
+
+
+def _active_inference_evidence_lines(
+    *,
+    code: str,
+    active_inference: Mapping[str, Any] | None,
+    baseline_model: Mapping[str, Any] | None,
+    thresholds: Mapping[str, Any] | None,
+) -> list[str]:
+    """Render the per-idea v2 diagnostics from committed analysis files."""
+    lines = ["## Active inference evidence (v2)", ""]
+    metrics = active_inference.get("metrics") if isinstance(active_inference, Mapping) else None
+    if not isinstance(metrics, Mapping):
+        lines += [
+            f"No per-model active-inference analysis file (`evidence/active_inference/{code}.json`)",
+            "is present in this checkout, so this page reports no diagnostics rather than",
+            "inventing numbers. The full repository includes the file; definitions live in",
+            "[`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md).",
+            "",
+        ]
+        return lines
+
+    checks = metrics.get("checks") if isinstance(metrics.get("checks"), Mapping) else {}
+    gates = _threshold_gates(thresholds)
+    reported = [(key, label) for key, label in gates if key in checks]
+    passed_count = sum(1 for key, _ in reported if checks.get(key))
+    passed = active_inference.get("thresholds_passed")
+    if passed is None:
+        passed = metrics.get("thresholds_passed")
+    if reported:
+        verdict = "**PASS**" if passed else "**FAIL**"
+        thresholds_text = f"{verdict} ({passed_count} of {len(reported)} checks)"
+        gates_text = "; ".join(
+            f"{label}: {'pass' if checks.get(key) else 'fail'}" for key, label in reported
+        )
+    else:
+        thresholds_text = ("**PASS**" if passed else "**FAIL**") if passed is not None else "not reported"
+        gates_text = "not reported"
+
+    counts = metrics.get("action_counts")
+    if isinstance(counts, list) and counts:
+        try:
+            counts_text = " / ".join(str(int(count)) for count in counts)
+        except (TypeError, ValueError):
+            counts_text = " / ".join(_plain(count) for count in counts)
+    else:
+        counts_text = "n/a"
+
+    belief_text = "n/a"
+    initial = metrics.get("belief_entropy_initial")
+    final = metrics.get("belief_entropy_final")
+    if initial is not None and final is not None:
+        belief_text = f"{_num(initial)} \u2192 {_num(final)}"
+        reduction = metrics.get("belief_entropy_reduction")
+        if reduction is not None:
+            belief_text += f" (reduction {_signed(reduction)})"
+
+    distinct = metrics.get("distinct_actions")
+    rows = [
+        ["Distinct actions (of 3)", f"{_plain(distinct)} of 3" if distinct is not None else "n/a"],
+        ["Action counts (u0 / u1 / u2)", counts_text],
+        ["Normalized action entropy", _num(metrics.get("action_entropy_normalized"))],
+        ["Max single-action share", _num(metrics.get("max_action_share"))],
+        ["Preference gain", _signed(metrics.get("preference_gain"))],
+        ["Mean chosen expected utility (EU)", _num(metrics.get("mean_chosen_expected_utility"))],
+        ["Mean chosen information gain (IG)", _num(metrics.get("mean_chosen_info_gain"))],
+        ["Policy entropy (normalized mean)", _num(metrics.get("policy_entropy_normalized_mean"))],
+        ["Belief entropy, initial \u2192 final", belief_text],
+        ["EFE recomputation max abs error", _sci(metrics.get("efe_recomputation_max_abs_error"))],
+        ["Thresholds", thresholds_text],
+        ["Gates", gates_text],
+    ]
+    lines += _table(["Diagnostic", "Value"], rows)
+    lines += [
+        "",
+        "Diagnostics are consequences of the illustrative matrices under the seeded PyMDP",
+        "rollout: model mechanics, not an empirical forecast. Definitions and sign",
+        "conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);",
+        "the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).",
+        "",
+    ]
+
+    if isinstance(baseline_model, Mapping) and baseline_model:
+        baseline_passed = baseline_model.get("thresholds_passed")
+        v2_passed = passed
+        lines += [
+            "Baseline contrast: v1 baseline: "
+            f"{_distinct_text(baseline_model.get('distinct_actions'))}, "
+            f"gates {'PASS' if baseline_passed else 'FAIL'} \u2192 "
+            f"v2: {_distinct_text(distinct)}, gates {'PASS' if v2_passed else 'FAIL'}.",
+            "",
+        ]
+
+    source = active_inference.get("source") if isinstance(active_inference, Mapping) else None
+    source_bits: list[str] = []
+    if isinstance(source, Mapping):
+        for key in ("extracted", "simulation"):
+            if source.get(key):
+                source_bits.append(f"`evidence/{_text(source[key])}`")
+    source_suffix = f" Recomputed from {', '.join(source_bits)}." if source_bits else ""
+    lines += [
+        f"Per-model analysis: [`evidence/active_inference/{code}.json`](../../evidence/active_inference/{code}.json)."
+        + source_suffix,
+        "",
+    ]
+    return lines
+
+
+def _summary_count(summary: Mapping[str, Any] | None, key: str) -> Any:
+    counts = (summary or {}).get("counts")
+    return counts.get(key) if isinstance(counts, Mapping) else None
+
+
+def _summary_histogram(summary: Mapping[str, Any] | None) -> str:
+    values = [_summary_count(summary, f"distinct_actions_{count}") for count in (1, 2, 3)]
+    return " / ".join("\u2014" if value is None else _plain(value) for value in values)
+
+
+def _active_inference_glance_lines(
+    refined: Mapping[str, Any] | None,
+    baseline: Mapping[str, Any] | None,
+) -> list[str]:
+    """Render the baseline-versus-refined diagnostics block for the index."""
+    if refined is None and baseline is None:
+        return []
+    specs = (
+        ("Models evaluated", lambda summary: _plain(_summary_count(summary, "models"))),
+        ("Gates passed", lambda summary: _plain(_summary_count(summary, "thresholds_passed"))),
+        ("Distinct actions 1 / 2 / 3", _summary_histogram),
+        ("Mean distinct actions", lambda summary: _num(_summary_count(summary, "mean_distinct_actions"))),
+        (
+            "Mean normalized action entropy",
+            lambda summary: _num(_summary_count(summary, "mean_action_entropy_normalized")),
+        ),
+        ("Mean max single-action share", lambda summary: _num(_summary_count(summary, "mean_max_action_share"))),
+        ("Mean preference gain", lambda summary: _num(_summary_count(summary, "mean_preference_gain"))),
+        (
+            "Mean chosen expected utility (EU)",
+            lambda summary: _num(_summary_count(summary, "mean_chosen_expected_utility")),
+        ),
+        (
+            "Mean chosen information gain (IG)",
+            lambda summary: _num(_summary_count(summary, "mean_chosen_info_gain")),
+        ),
+        (
+            "Mean belief entropy reduction (initial - final)",
+            lambda summary: _num(_summary_count(summary, "mean_belief_entropy_reduction")),
+        ),
+        (
+            "Max EFE recomputation error",
+            lambda summary: _sci(_summary_count(summary, "max_efe_recomputation_error")),
+        ),
+    )
+    rows = [[label, format_value(baseline), format_value(refined)] for label, format_value in specs]
+    return [
+        "## Active inference at a glance",
+        "",
+        *_table(["Diagnostic", "v1 baseline", "v2 refined"], rows, align=["---", "---:", "---:"]),
+        "",
+        "Caveat: these are diagnostics of illustrative 3x3x3 models under seed-0 PyMDP",
+        "rollouts, not empirical validation, forecasts, or tests of any Big Idea. Threshold-guided",
+        "refinement is model design: it shows the illustrative policy uses more than one action",
+        "and steers observations toward its stated preferences, and nothing about real-world",
+        "validity. Definitions: [`docs/active_inference_metrics.md`](../docs/active_inference_metrics.md).",
+        "",
+    ]
+
+
 # ---------------------------------------------------------------------------
 # Per-idea README
 
 
-def render_idea_readme(section: dict[str, Any]) -> str:
-    """Render the human-readable README for one complete idea section."""
+def render_idea_readme(
+    section: dict[str, Any],
+    *,
+    active_inference: Mapping[str, Any] | None = None,
+    baseline_model: Mapping[str, Any] | None = None,
+    thresholds: Mapping[str, Any] | None = None,
+    figure_available: bool = True,
+) -> str:
+    """Render the human-readable README for one complete idea section.
+
+    ``active_inference`` is the committed per-model analysis file
+    (``evidence/active_inference/Mxx.json``); ``baseline_model`` is that model's
+    entry in ``evidence/baseline_v1_active_inference.json``. Both are optional so
+    a partial development checkout renders an explicit note instead of numbers.
+    """
     reason = section_incompleteness(section)
     if reason is not None:
         raise CatalogError(f"cannot render incomplete section: {reason}")
@@ -297,22 +724,27 @@ def render_idea_readme(section: dict[str, Any]) -> str:
     interop = section["interoperability"]
     evaluation = section["evaluation"]
     source = section["source"]
+    active_reading = section["active_inference"]
     contributors = ", ".join(_text(name) for name in section["contributors"])
     code = _text(section["code"])
+    number = int(section["number"])
+    model_name = _text(model["name"])
 
     lines: list[str] = [
         GENERATED_MARKER,
         "",
         f"# {code} \u2014 {_text(section['title'])}",
         "",
-        "> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and",
-        "> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by",
-        "> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and",
-        "> `model.gnn.md` for GNN matrices) and rerun the builder.",
+        "> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)",
+        "> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by",
+        "> `scripts/build_repo.py`, including the v2 Active Inference reading and committed",
+        "> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN",
+        "> matrices), then rerun the builder.",
         "",
-        "[Ideas catalog](../README.md) \u00b7 [Authoring guide](../../docs/model_authoring.md) \u00b7 "
-        "[Claims and limits](../../docs/claims_and_limits.md) \u00b7 "
-        "[Verification](../../docs/verification.md)",
+        "[Ideas catalog](../README.md) \u00b7 [Active inference metrics](../../docs/active_inference_metrics.md) \u00b7 "
+        "[Visualization](../../docs/visualization.md) \u00b7 "
+        "[Authoring guide](../../docs/model_authoring.md) \u00b7 "
+        "[Claims and limits](../../docs/claims_and_limits.md)",
         "",
         "## Metadata",
         "",
@@ -333,9 +765,47 @@ def render_idea_readme(section: dict[str, Any]) -> str:
         ["Call to builders", _yes_no(section["call_to_builders"])],
     ]
     lines += _table(["Field", "Value"], meta_rows)
-    lines.append("")
+    lines += ["", "## Figure", ""]
+    if figure_available:
+        lines += [
+            f"![Model {number} ({code}) \u2014 {model_name}]"
+            f"(../../manuscript/figures/models/{code}.png)",
+            "",
+            f"[Figure file](../../manuscript/figures/models/{code}.png) \u00b7 Six-panel evidence-grounded",
+            "visualization of the GNN generative model, closed-loop belief updating, and",
+            "active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.",
+            "",
+        ]
+    else:
+        lines += [
+            f"The per-model figure (`manuscript/figures/models/{code}.png`) is not built in this",
+            "checkout. Run `scripts/build_visualizations.py` to render it; the committed",
+            "repository includes the figure. See [`docs/visualization.md`](../../docs/visualization.md).",
+            "",
+        ]
 
     lines += [
+        "## Active inference reading",
+        "",
+        "This reading is the model author's explanation of how the illustrative model performs",
+        "Active Inference; it is design intent, not a result.",
+        "",
+        "### Inference problem",
+        "",
+        *_prose(active_reading["inference_problem"]),
+        "",
+        "### Epistemic value",
+        "",
+        *_prose(active_reading["epistemic_value"]),
+        "",
+        "### Pragmatic value",
+        "",
+        *_prose(active_reading["pragmatic_value"]),
+        "",
+        "### Policy reading",
+        "",
+        *_prose(active_reading["policy_reading"]),
+        "",
         "## Idea and request",
         "",
         "### Thesis",
@@ -430,19 +900,28 @@ def render_idea_readme(section: dict[str, Any]) -> str:
     lines += ["", "## Assumptions and limits", ""]
     for limit in section["assumptions_and_limits"]:
         lines.append(f"- {_text(limit)}")
+    lines.append("")
+    lines += _active_inference_evidence_lines(
+        code=code,
+        active_inference=active_inference,
+        baseline_model=baseline_model,
+        thresholds=thresholds,
+    )
     lines += [
-        "",
         "## Evidence",
         "",
-        "Repository-relative paths:",
+        "Repository-relative paths for the raw records behind the diagnostics above:",
         "",
         "- Evidence guide: `evidence/README.md`",
-        f"- Model evidence path: `evidence/models/{code}/summary.json`",
+        f"- Extracted GNN matrices: `evidence/models/{code}/extracted.json`",
+        f"- Seeded PyMDP rollout: `evidence/models/{code}/simulation.json`",
+        f"- Model evidence summary: `evidence/models/{code}/summary.json`",
+        f"- Active-inference analysis: `evidence/active_inference/{code}.json`",
         "",
-        "These are paths only. This generated README does not report, summarize, or assert",
-        "any validation, simulation, or interoperability result; read the evidence files",
-        "for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)",
-        "for the verification ladder.",
+        "Diagnostics are copied from the committed analysis files rather than recomputed by",
+        "the catalog builder. Read the files for full records, see",
+        "[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and",
+        "[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -454,11 +933,17 @@ def render_idea_readme(section: dict[str, Any]) -> str:
 def render_ideas_index(
     ideas: list[dict[str, Any]],
     sections: Mapping[str, dict[str, Any]],
+    *,
+    refined: Mapping[str, Any] | None = None,
+    baseline: Mapping[str, Any] | None = None,
 ) -> str:
     """Render ``ideas/README.md`` for all 46 planned ideas.
 
     ``sections`` holds the complete sections available for this build; ideas
     without one are still listed from frozen corpus metadata and marked pending.
+    ``refined`` and ``baseline`` are the optional v2/refined and v1/baseline
+    Active Inference summaries; missing inputs are rendered as ``n/a`` rather
+    than guessed.
     """
     ordered = sorted(ideas, key=lambda item: int(item["number"]))
     complete_codes = set(sections)
@@ -469,17 +954,17 @@ def render_ideas_index(
         "",
         "# Ideas \u2014 a16z Big Ideas 2027 as GNN models",
         "",
-        "> **Generated catalog.** This file is generated from [`corpus/ideas.yaml`](../corpus/ideas.yaml)",
-        "> and each idea's `section.yaml` by `scripts/build_repo.py`. Do not edit it by hand.",
-        "> Regenerate with `python scripts/build_repo.py`; check drift with",
-        "> `python scripts/build_repo.py --check`.",
+        "> **Generated catalog (v2).** This file is generated from [`corpus/ideas.yaml`](../corpus/ideas.yaml),",
+        "> each idea's `section.yaml`, and the committed Active Inference summaries under",
+        "> `evidence/` by `scripts/build_repo.py`. Do not edit it by hand. Regenerate with",
+        "> `python scripts/build_repo.py`; check drift with `python scripts/build_repo.py --check`.",
         "",
         "All 46 contributions in a16z's *Big Ideas 2027* (Part 1: 21, Part 2: 25) have one",
         "directory each: a standalone 3x3x3 categorical POMDP (`model.gnn.md`), a structured",
-        "section (`section.yaml`), and a generated overview (`README.md`). Each model is an",
-        "illustrative formalization of the contribution's decision structure, not an",
-        "empirical forecast or a test of the thesis (see",
-        "[`docs/claims_and_limits.md`](../docs/claims_and_limits.md)).",
+        "section (`section.yaml`), and a generated overview (`README.md`) with the v2 Active",
+        "Inference reading and diagnostics. Each model is an illustrative formalization of the",
+        "contribution's decision structure, not an empirical forecast or a test of the thesis",
+        "(see [`docs/claims_and_limits.md`](../docs/claims_and_limits.md)).",
         "",
         "## Counts",
         "",
@@ -524,10 +1009,55 @@ def render_ideas_index(
     lines += _table(["Part", "Section group", "Ideas", "Codes"], group_rows, align=["---:", "---", "---:", "---"])
     lines.append("")
 
+    glance = _active_inference_glance_lines(refined, baseline)
+    if glance:
+        lines += glance
+    else:
+        lines += [
+            "## Active inference at a glance",
+            "",
+            "The baseline and refined Active Inference summaries are not present in this",
+            "checkout, so no diagnostics are reported here.",
+            "",
+        ]
+    lines += [
+        "## Summary figures",
+        "",
+        "### Corpus map",
+        "",
+        "[![Corpus map: all 46 models grouped by section](../manuscript/figures/fig_corpus_map.png)]"
+        "(../manuscript/figures/fig_corpus_map.png)",
+        "",
+        "One card row per model with distinct actions, normalized action entropy, and preference",
+        "gain ([figure file](../manuscript/figures/fig_corpus_map.png);",
+        "[`docs/visualization.md`](../docs/visualization.md)).",
+        "",
+        "### Active inference dashboard",
+        "",
+        "[![Active inference dashboard: thresholds and pragmatic/epistemic value]"
+        "(../manuscript/figures/fig_active_inference_dashboard.png)]"
+        "(../manuscript/figures/fig_active_inference_dashboard.png)",
+        "",
+        "Distinct actions, max single-action share, preference gain, and chosen EU versus IG for",
+        "all 46 models ([figure file](../manuscript/figures/fig_active_inference_dashboard.png);",
+        "[`docs/active_inference_metrics.md`](../docs/active_inference_metrics.md)).",
+        "",
+        "### Interoperability chains",
+        "",
+        "[![Interoperability chains and coverage matrix]"
+        "(../manuscript/figures/fig_interop_chains.png)]"
+        "(../manuscript/figures/fig_interop_chains.png)",
+        "",
+        "Chain response rates and which models each cross-model chain covers",
+        "([figure file](../manuscript/figures/fig_interop_chains.png)).",
+        "",
+    ]
+
     lines += ["## Catalog", ""]
     lines.append("Rows follow frozen publication order (`M01`\u2013`M46`). Each code links to the")
     lines.append("idea README; the last column links to the model specification and the structured")
-    lines.append("section source.")
+    lines.append("section source. `Distinct / 3` and `Gates` come from the v2 refined")
+    lines.append("active-inference summary (`\u2014` means no summary entry in this checkout).")
     if pending:
         lines.append(
             f"Rows marked *pending* ({len(pending)} of {len(ordered)}) have a missing or incomplete"
@@ -535,6 +1065,8 @@ def render_ideas_index(
         lines.append("section in this checkout; run the full builder once all 46 sections are complete.")
     lines.append("")
 
+    refined_models = (refined or {}).get("models")
+    refined_models = refined_models if isinstance(refined_models, Mapping) else {}
     rows: list[list[Any]] = []
     for idea in ordered:
         code = str(idea["code"])
@@ -548,6 +1080,12 @@ def render_ideas_index(
             f"[model.gnn.md]({dir_name}/model.gnn.md) \u00b7 "
             f"[section.yaml]({dir_name}/section.yaml)"
         )
+        entry = refined_models.get(code)
+        entry = entry if isinstance(entry, Mapping) else {}
+        distinct = entry.get("distinct_actions")
+        distinct_cell = f"{int(distinct)} / 3" if distinct is not None else "\u2014"
+        passed = entry.get("thresholds_passed")
+        gates_cell = "PASS" if passed else "FAIL" if passed is not None else "\u2014"
         rows.append(
             [
                 str(number),
@@ -557,13 +1095,26 @@ def render_ideas_index(
                 ", ".join(_text(name) for name in idea["contributors"]),
                 _text(idea["contributor_team"]),
                 _text(idea["section"]),
+                distinct_cell,
+                gates_cell,
                 files_cell,
             ]
         )
     lines += _table(
-        ["#", "Code", "GNN model name", "Big Idea title", "Contributors", "Team", "Section", "Files"],
+        [
+            "#",
+            "Code",
+            "GNN model name",
+            "Big Idea title",
+            "Contributors",
+            "Team",
+            "Section",
+            "Distinct / 3",
+            "Gates",
+            "Files",
+        ],
         rows,
-        align=["---:", "---", "---", "---", "---", "---", "---", "---"],
+        align=["---:", "---", "---", "---", "---", "---", "---", "---:", "---", "---"],
     )
     lines += [
         "",
@@ -572,29 +1123,37 @@ def render_ideas_index(
         "Each idea directory `ideas/Mxx_<slug>/` contains:",
         "",
         "- `README.md` \u2014 generated overview of the contribution and its model (metadata,",
-        "  idea and request, GNN model card, interoperability ports, evaluation signals,",
-        "  assumptions and limits). Generated from `section.yaml`; never hand-edit.",
+        "  six-panel figure, Active Inference reading, idea and request, GNN model card,",
+        "  interoperability ports, evaluation signals, assumptions and limits, and the v2",
+        "  diagnostics). Generated from `section.yaml` plus `evidence/`; never hand-edit.",
         "- `section.yaml` \u2014 structured source of truth for the idea and its model card,",
         "  conforming to [`schema/section.schema.json`](../schema/section.schema.json) when",
         "  complete, with frozen metadata from `corpus/ideas.yaml`.",
         "- `model.gnn.md` \u2014 standalone GNN v1 categorical POMDP in canonical GNN sections.",
         "  The numeric matrices and vectors (`A`, `B`, `C`, `D`, `E`) live only in this",
         "  file; the README summarizes them qualitatively.",
-        "- Evidence \u2014 once collected, per-model outputs live at",
-        "  `evidence/models/<code>/summary.json` and validation results at",
-        "  `evidence/validation.json`. Generated READMEs point to these paths and never",
-        "  report or assert results.",
+        "- Evidence \u2014 per-model matrices and rollouts live under `evidence/models/<code>/`,",
+        "  diagnostics under `evidence/active_inference/<code>.json`, and the baseline/refined",
+        "  corpus summaries at `evidence/baseline_v1_active_inference.json` and",
+        "  `evidence/active_inference_summary.json`. Generated READMEs copy diagnostic values",
+        "  from those files and describe them as illustrative model mechanics, not empirical",
+        "  results.",
         "",
         "Reading order for a section: metadata (attribution and frozen identifiers) \u2192",
-        "\"idea and request\" (thesis, request or prediction, verbatim source excerpt,",
-        "mechanism, bottleneck) \u2192 \"GNN model\" (decision maker, three hidden states,",
-        "three observations, three actions, preference/dynamics/prior, key tradeoff,",
+        "figure (six-panel generative model, belief updating, and diagnostics) \u2192",
+        "\"active inference reading\" (inference problem, epistemic value, pragmatic value,",
+        "policy reading) \u2192 \"idea and request\" (thesis, request or prediction, verbatim",
+        "source excerpt, mechanism, bottleneck) \u2192 \"GNN model\" (decision maker, three hidden",
+        "states, three observations, three actions, preference/dynamics/prior, key tradeoff,",
         "horizon) \u2192 \"interoperability\" (consumed and exposed signal ports) \u2192",
         "\"evaluation signals\" (what would support or count against the thesis if tested)",
-        "\u2192 \"assumptions and limits\" \u2192 evidence paths.",
+        "\u2192 \"assumptions and limits\" \u2192 \"active inference evidence (v2)\" \u2192 evidence",
+        "paths.",
         "",
         "See [`docs/architecture.md`](../docs/architecture.md) for the repository workflow,",
         "[`docs/verification.md`](../docs/verification.md) for how artifacts are checked,",
+        "[`docs/active_inference_metrics.md`](../docs/active_inference_metrics.md) for the",
+        "diagnostics, [`docs/visualization.md`](../docs/visualization.md) for the figures,",
         "[`docs/claims_and_limits.md`](../docs/claims_and_limits.md) for scope, and",
         "[`docs/model_authoring.md`](../docs/model_authoring.md) for authoring guidance.",
     ]
@@ -630,7 +1189,8 @@ def expected_files(
     """
     root = Path(root).resolve()
     state = load_state(root)
-    warnings: list[str] = []
+    evidence = load_active_inference_evidence(root)
+    warnings: list[str] = list(evidence.warnings)
     errors: list[str] = []
     skipped_codes = [str(idea["code"]) for idea in state.ideas if str(idea["code"]) in state.skipped]
     if skipped_codes:
@@ -647,14 +1207,28 @@ def expected_files(
             )
             return {}, warnings, errors
 
+    refined = evidence.refined
+    thresholds = refined.get("thresholds") if isinstance(refined, Mapping) else None
     outputs: dict[Path, str] = {}
-    outputs[root / "ideas" / "README.md"] = render_ideas_index(state.ideas, state.sections)
+    outputs[root / "ideas" / "README.md"] = render_ideas_index(
+        state.ideas,
+        state.sections,
+        refined=refined,
+        baseline=evidence.baseline,
+    )
+    figure_dir = root / "manuscript" / "figures" / "models"
     for idea in state.ideas:
         code = str(idea["code"])
         if code not in state.sections:
             continue
         dir_name = f"{code}_{idea['slug']}"
-        outputs[root / "ideas" / dir_name / "README.md"] = render_idea_readme(state.sections[code])
+        outputs[root / "ideas" / dir_name / "README.md"] = render_idea_readme(
+            state.sections[code],
+            active_inference=evidence.models.get(code),
+            baseline_model=evidence.baseline_model(code),
+            thresholds=thresholds,
+            figure_available=(figure_dir / f"{code}.png").is_file(),
+        )
     return outputs, warnings, errors
 
 
