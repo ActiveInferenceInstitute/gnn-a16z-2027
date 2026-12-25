@@ -14,20 +14,20 @@ Specification-First Software Rebuild
 
 ## ModelAnnotation
 
-A compact categorical Active Inference model of the software-rebuild thesis in "The models that broke our software will rebuild it". The decision maker is a security engineering lead choosing how to remediate a vulnerable component in the computing stack. Hidden state s tracks the remediation posture with three states: vulnerable legacy code (s0), a spec-proven rebuild (s1), and isolated legacy infrastructure that cannot be patched (s2). Observations o are noisy readouts of security status: vulnerability or attack exposure (o0), a containment boundary holding around legacy infrastructure (o1), and a security proof passing for rebuilt code (o2). Actions u are patch vulnerabilities (u0), rebuild from a formal specification with proofs (u1), and design an isolation mechanism (u2). The preference vector C favors a passing security proof over containment, and containment over exposure, while D starts mostly in vulnerable legacy code. This is an illustrative 3x3x3 decision architecture, not an empirical forecast.
+A compact categorical Active Inference model of the software-rebuild thesis in "The models that broke our software will rebuild it". The decision maker is a security engineering lead choosing how to remediate a component whose true posture is only partially observed. Hidden state s tracks the remediation posture: vulnerable legacy code (s[0]), a formally specified rebuild whose security properties are machine-checked (s[1]), and critical legacy infrastructure protected by designed isolation (s[2]). Observations o are noisy readouts of security status: vulnerability or attack exposure (o[0]), a containment boundary holding (o[1]), and a security proof passing (o[2]). Actions u are patch discovered vulnerabilities (u[0]), rebuild the component from a formal specification with proofs (u[1]), and design an isolation mechanism for infrastructure that cannot be patched (u[2]). The preference vector C ranks proofs above containment above exposure (o[0] < o[1] < o[2]), the prior D starts mostly in vulnerable legacy code with a minority already isolated, and inference is required because the lead sees noisy exposure, containment, or proof signals rather than the posture itself. The designed adaptive policy rebuilds when vulnerability is believed, keeps a proven rebuild sound with incremental patching, and shifts to isolation when containment evidence indicates critical un-patchable infrastructure. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]      # Likelihood P(o | s): rows observations, columns hidden states
-B[3,3,3,type=float]     # Transition tensor: action, next state, previous state
-C[3,type=float]        # Log-preference vector over observations
-D[3,1,type=float]       # Prior over initial hidden states
-E[3,type=float]         # Habit prior over actions
-s[3,1,type=float]       # Current hidden-state belief
-s_prime[3,1,type=float] # Next hidden-state belief
-o[3,1,type=int]         # Observation
-u[1,type=int]           # Chosen action index
-π[3,type=float]         # Policy over the three actions
+A[3,3,type=float]       # Likelihood P(o|s): rows o[0..2], columns s[0..2]
+B[3,3,3,type=float]     # Transition tensor P(s'|s,u): action, next state, previous state
+C[3,type=float]         # Log-preference over observations o[0]=exposure, o[1]=containment, o[2]=proof
+D[3,1,type=float]       # Prior over hidden states s[0]=vulnerable legacy, s[1]=spec-proven rebuild, s[2]=isolated legacy infrastructure
+E[3,type=float]         # Habit prior over actions u[0]=patch, u[1]=rebuild from spec, u[2]=design isolation
+s[3,1,type=float]       # Current hidden-state belief over s[0..2]
+s_prime[3,1,type=float] # Next hidden-state belief over s'[0..2]
+o[3,1,type=int]         # Observation index o[0..2]
+u[1,type=int]           # Chosen action index u[0..2]
+π[3,type=float]         # Policy posterior over u[0..2]
 G[π,type=float]         # Expected free energy per policy
 t[1,type=int]           # Discrete time step
 
@@ -47,50 +47,73 @@ u>s_prime
 
 ## InitialParameterization
 
-# A: noisy readout of remediation posture; columns are P(o | s) and sum to 1.
-# Observations: o0 = vulnerability/attack exposure, o1 = containment boundary holding,
-# o2 = security proof passes. Hidden states: s0 = vulnerable legacy code,
-# s1 = spec-proven rebuild, s2 = isolated legacy infrastructure.
+# A: noisy readout of remediation posture; columns are P(o|s) and sum to 1.
+# Hidden states: s[0]=vulnerable legacy code, s[1]=spec-proven rebuild,
+# s[2]=isolated legacy infrastructure.
+# Observations: o[0]=vulnerability/attack exposure, o[1]=containment boundary
+# holding, o[2]=security proof passes.
 A={
-  (0.78, 0.06, 0.10),
-  (0.14, 0.14, 0.72),
-  (0.08, 0.80, 0.18)
+  (0.80, 0.08, 0.10),
+  (0.12, 0.12, 0.76),
+  (0.08, 0.80, 0.14)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states and columns are previous states; every column sums to 1.
-# Action 0 = patch vulnerabilities, action 1 = rebuild from formal specification,
-# action 2 = design isolation mechanism.
+# rows are next states s'[0..2] and columns are previous states s[0..2]; every
+# column sums to 1.
+# Action u[0]=patch vulnerabilities: incremental maintenance that keeps a proven
+# rebuild sound but leaves vulnerable legacy code vulnerable and cannot save
+# un-patchable infrastructure.
+# Action u[1]=rebuild from formal specification: converts vulnerable legacy code
+# into a spec-proven rebuild, while repeat rebuilds churn and un-upgradable
+# infrastructure cannot be rebuilt.
+# Action u[2]=design isolation mechanism: moves vulnerable or critical legacy
+# infrastructure into a protected isolated posture; isolating proven code is
+# unnecessary and less preferred.
 B={
-  ( (0.68, 0.08, 0.12),
-    (0.24, 0.86, 0.10),
-    (0.08, 0.06, 0.78) ),
-  ( (0.18, 0.04, 0.06),
-    (0.74, 0.90, 0.16),
-    (0.08, 0.06, 0.78) ),
-  ( (0.26, 0.05, 0.05),
-    (0.12, 0.83, 0.05),
-    (0.62, 0.12, 0.90) )
+  ( (0.86, 0.10, 0.16),
+    (0.08, 0.82, 0.06),
+    (0.06, 0.08, 0.78) ),
+  ( (0.14, 0.26, 0.10),
+    (0.68, 0.62, 0.10),
+    (0.18, 0.12, 0.80) ),
+  ( (0.22, 0.16, 0.04),
+    (0.08, 0.54, 0.08),
+    (0.70, 0.30, 0.88) )
 }
 
-# C: log preferences that favor proof-verified security: o0 < o1 < o2.
-C={(-2.6, 0.0, 2.4)}
+# C: log preferences favor proof-verified security: o[0] exposure < o[1]
+# containment < o[2] proof.
+C={(-2.4, 0.2, 2.2)}
 
-# D: start mostly in vulnerable legacy code with some isolated critical infrastructure.
-D={(0.72, 0.08, 0.20)}
+# D: start mostly in vulnerable legacy code with some isolated critical
+# infrastructure and little spec-proven rebuild.
+D={(0.62, 0.14, 0.24)}
 
-# E: habit prior leans toward incremental patching.
-E={(0.50, 0.26, 0.24)}
+# E: mild habit toward rebuilding once vulnerabilities are exposed.
+E={(0.32, 0.36, 0.32)}
 
 ## Equations
 
-# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).
-# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).
-# Policy posterior: q(pi) = sigma(-G(pi)), where G(pi) is expected free energy.
-# Action selection: u_t ~ q(pi).
-# In this model B encodes how patching, spec-first rebuilding, and isolation move a
-# component among the vulnerable, spec-proven, and isolated remediation postures.
+# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
+# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), C[o] log-preference over
+# o[0]=exposure, o[1]=containment, o[2]=proof, and s[0]=vulnerable legacy,
+# s[1]=spec-proven rebuild, s[2]=isolated legacy infrastructure.
+# Prediction: q(s') = B[u] q(s) for u in {patch, rebuild from spec, design isolation};
+# q(o) = A q(s').
+# Bayesian belief update after observing o_t:
+#   q(s_t) proportional to A[:, s_t] * o_t * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
+# Pragmatic value of action u (expected utility of the noisy security readout):
+#   EU(u) = sum_o q(o | u) C[o], where q(o | u) = A B[u] q(s).
+# Epistemic value of action u (expected state information gain about posture s'):
+#   IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log( A[o,s'] / q(o | u) ).
+# One-step negative expected free energy (PyMDP 1.0 convention):
+#   neg-EFE(u) = EU(u) + IG(u).
+# Policy posterior with gamma = 16:
+#   q(π = u) proportional to E[u] exp(gamma * neg-EFE(u)).
+# Action selection: u_t ~ q(π). Patching is pragmatic maintenance in s[1], rebuilding
+# is pragmatic from s[0], isolation is pragmatic in s[2], and IG rewards actions that
+# resolve whether the component is exposed, proven, or un-upgradable critical systems.
 
 ## Time
 
@@ -123,10 +146,11 @@ num_hidden_states: 3
 num_obs: 3
 num_actions: 3
 num_timesteps: 12
+gamma: 16.0
 
 ## Footer
 
-Specification-First Software Rebuild v1 - GNN representation of a16z Big Ideas 2027 idea M25 (Dan Boneh, Ittai Abraham: "The models that broke our software will rebuild it").
+Specification-First Software Rebuild v1.1 (v2 Active Inference refinement) - GNN representation of a16z Big Ideas 2027 idea M25 (Dan Boneh, Ittai Abraham: "The models that broke our software will rebuild it").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

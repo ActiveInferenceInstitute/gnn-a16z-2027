@@ -81,10 +81,12 @@ gnn_model:
     o1 (containment boundary holding), which is preferred to o0 (vulnerability or
     attack exposure).
   dynamics: >-
-    B makes patching incremental (vulnerable code mostly stays vulnerable), makes a
-    formal-specification rebuild move vulnerable code into the spec-proven state, and
-    makes isolation move legacy infrastructure into the isolated state while proven
-    and isolated postures persist under continued effort.
+    B makes patching sustain a spec-proven rebuild while leaving vulnerable legacy
+    code mostly vulnerable, makes a formal-specification rebuild move vulnerable code
+    into the spec-proven state with occasional drift into isolation for un-upgradable
+    components, and makes designing isolation move critical legacy infrastructure
+    into the isolated state; proven and isolated postures persist under continued
+    effort.
   prior: >-
     D starts mostly in vulnerable legacy code with some mass already on isolated
     critical infrastructure and little on spec-proven rebuilds, matching the essay's
@@ -95,6 +97,28 @@ gnn_model:
     committing to specification-first rewrites with proofs, or building isolation for
     critical systems that cannot be patched at all.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The security lead does not directly observe whether the component is vulnerable
+    legacy code, a formally specified rebuild with verified properties, or critical
+    legacy infrastructure that can only be isolated; noisy exposure, containment, and
+    proof signals must be integrated into a belief over remediation posture.
+  epistemic_value: >-
+    Patching, rebuilding, and isolation produce different noisy readouts, so
+    information gain rewards actions that quickly separate exposure from containment
+    and proof; a rebuild's proof check or an isolation trial resolves whether the
+    component is rebuildable or critical and cannot be patched.
+  pragmatic_value: >-
+    C ranks o[2] proof passes above o[1] containment holding above o[0] exposure;
+    rebuilding moves vulnerable code toward proof, patching sustains a proven
+    rebuild, and isolation moves un-patchable critical infrastructure into
+    containment, so expected utility favors the posture-appropriate move.
+  policy_reading: >-
+    A reader should see rebuilding selected when belief is dominated by vulnerable
+    legacy code, incremental patching selected when proof-verified code is believed
+    and exposure rises, and isolation selected when containment evidence suggests
+    critical un-upgradable infrastructure; switching should follow belief changes
+    rather than a fixed schedule.
 interoperability:
   consumes:
   - port: vulnerability_exposure_signal
@@ -122,8 +146,9 @@ evaluation:
   - breadth of rebuild across applications, operating systems, hypervisors, firmware, and hardware designs
 assumptions_and_limits:
 - >-
-  This is a coarse 3x3x3 illustrative model of the decision structure in the essay,
-  not an empirical forecast or a test of whether the 2027 prediction will come true.
+  This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference
+  behavior with state-contingent remediation actions and belief-driven switching; it
+  is not an empirical forecast or a test of whether the 2027 prediction will come true.
 - >-
   The model collapses three distinct remediation modes (patching, formal-spec
   rewrite with proofs, and isolation) into three states and three actions and

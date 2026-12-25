@@ -79,10 +79,11 @@ gnn_model:
     reviewed) is preferred to o1 (proof check succeeds), which is preferred to o0
     (bug or spec gap).
   dynamics: >-
-    B makes shipping unverified code keep or pull the workflow toward unverified code,
-    drives generation of an implementation with proof toward the machine-checked
-    state, and moves authoring or gatekeeping a spec toward the reviewed reusable
-    specification state; reviewed specs persist under continued work.
+    B makes shipping unverified code erode checked implementations and reviewed specs,
+    makes generating an implementation plus proof move unverified code toward the
+    machine-checked state and sustain verification from a reviewed spec with
+    occasional drift to checked-only posture, and makes authoring or gatekeeping a
+    spec turn a checked implementation into a reviewed reusable specification.
   prior: >-
     D starts mostly in unverified AI-generated code with smaller mass on
     machine-checked implementations and reviewed specs, reflecting the essay's
@@ -92,6 +93,28 @@ gnn_model:
     precise specifications, machine-checkable proofs, and human gatekeeping that
     keeps the spec trustworthy as ground truth.
   horizon: 10
+active_inference:
+  inference_problem: >-
+    The software lead cannot directly observe whether code is unverified AI slop, a
+    machine-checked implementation, or grounded in a human-reviewed reusable
+    specification; bug reports, proof checks, and spec-adoption signals are noisy
+    indicators that must be integrated into a belief over workflow posture.
+  epistemic_value: >-
+    Generating a proof and authoring or gatekeeping a spec yield different
+    verification readouts, so information gain rewards moves that reveal whether the
+    missing ingredient is a machine-checkable proof or a reviewed specification;
+    failed checks and spec gaps point directly at what must be fixed next.
+  pragmatic_value: >-
+    C ranks o[2] reviewed spec adoption above o[1] a successful proof check above
+    o[0] a bug or spec gap; generating implementation and proof moves unverified code
+    to a checked implementation, authoring and gatekeeping specs creates reusable
+    ground truth, and proof generation from that spec sustains verification.
+  policy_reading: >-
+    The policy should generate implementation-plus-proof when belief is dominated by
+    unverified code, author and gatekeep a reusable spec when only a checked
+    implementation is believed, and return to proof generation once the spec is
+    reviewed; unverified shipping should remain a dominated shortcut while switching
+    tracks observed proof and spec evidence.
 interoperability:
   consumes:
   - port: code_volume_signal
@@ -119,8 +142,9 @@ evaluation:
   - number of human programmers and share working on specifications
 assumptions_and_limits:
 - >-
-  This is a coarse 3x3x3 illustrative model of the decision structure in the essay,
-  not an empirical forecast or a test of the 2027 prediction.
+  This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference
+  behavior with state-contingent verification actions and belief-driven switching; it
+  is not an empirical forecast or a test of the 2027 prediction.
 - >-
   The model collapses AI-native practices (spec authoring, proof generation,
   library gatekeeping, and tooling change) into three actions and three states and

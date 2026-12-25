@@ -81,8 +81,9 @@ gnn_model:
   dynamics: >-
     B makes passive controls leave an automated intrusion mostly in the
     cheap-intrusion state, makes decoys and traps entangle the agent in the deception
-    state, and makes agent challenges push entangled agents toward the
-    restored-equilibrium state; a restored equilibrium persists under active defense.
+    state and sustain a restored equilibrium, and makes agent challenges push
+    entangled agents toward the restored-equilibrium state; a restored equilibrium
+    persists under deception but drifts when active measures are mistimed.
   prior: >-
     D starts mostly in the cheap automated intrusion state, reflecting the essay's
     claim that agentic hacking has shaken the old equilibrium and pushed attacking
@@ -92,6 +93,29 @@ gnn_model:
     attacker's playing field versus relying on passive controls that leave fast,
     low-cost agentic intrusions largely unimpeded.
   horizon: 10
+active_inference:
+  inference_problem: >-
+    The security operations lead cannot directly see whether an agentic intrusion is
+    still advancing at near-zero cost, has been entangled in deception, or faces a
+    restored tenable equilibrium; cheap progress, rule-breaking flailing, and
+    raised-cost signals are noisy readouts of that hidden engagement state.
+  epistemic_value: >-
+    Passive controls, decoys, and challenges elicit different attacker reactions, so
+    information gain rewards deployments that reveal whether an agent is merely
+    progressing or has actually become entangled; a flailing or rule-breaking
+    response is strong evidence that a challenge can convert entanglement into
+    restored cost.
+  pragmatic_value: >-
+    C prefers o[2] attack cost raised over o[1] agent entangled or breaking rules
+    over o[0] intrusion progressing cheaply; decoys and traps entangle a cheap
+    intrusion, agent challenges convert entanglement into a restored equilibrium, and
+    ongoing deception sustains the equilibrium.
+  policy_reading: >-
+    The policy should deploy decoys and traps when belief is dominated by cheap
+    automated intrusion, escalate to agent challenges when entanglement is believed,
+    and sustain deception when equilibrium is believed restored; passive controls
+    should remain a dominated option and switches should follow observed attacker
+    behavior.
 interoperability:
   consumes:
   - port: intrusion_activity_signal
@@ -118,8 +142,9 @@ evaluation:
   - share of intrusions stalled or detected before exfiltration
 assumptions_and_limits:
 - >-
-  This is a coarse 3x3x3 illustrative model of the decision structure in the essay,
-  not an empirical forecast or a test of the 2027 prediction.
+  This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference
+  behavior with state-contingent deception actions and belief-driven switching; it
+  is not an empirical forecast or a test of the 2027 prediction.
 - >-
   The model collapses active defense into three actions and three states and does
   not represent specific decoy, trap, or challenge implementations or the lab
