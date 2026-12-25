@@ -17,188 +17,85 @@ source:
   excerpt: 'Once an agent can get all those signals, then the shopping can start before anyone goes searching. Call it “proactive commerce”: A wearable picks up a change in skin or sleep and suggests a product to address it.'
 idea_kind: prediction
 call_to_builders: false
-thesis: >-
-  Once AI agents receive rich context from wearables, cameras, fridges, and other
-  devices, shopping can begin before a person searches, and people may adopt
-  data-capturing devices because they make their agents more effective.
-request_or_prediction: >-
-  The contributor predicts that in 2027 people may more willingly embrace devices
-  and modalities that capture data because better-informed agents are more
-  effective, unlocking proactive commerce in which purchases start from device
-  observations and inferred needs rather than expressed intent.
+thesis: Once AI agents receive rich context from wearables, cameras, fridges, and other devices, shopping can begin before a person searches, and people may adopt data-capturing devices because they make their agents more effective.
+request_or_prediction: The contributor predicts that in 2027 people may more willingly embrace devices and modalities that capture data because better-informed agents are more effective, unlocking proactive commerce in which purchases start from device observations and inferred needs rather than expressed intent.
 mechanism:
-  - >-
-    Wearables, smart glasses, smart mirrors, in-home cameras, and connected fridges
-    give an agent a fuller picture of a person's body, home, habits, and wardrobe.
-  - >-
-    People weigh privacy concerns against the benefits of a better-informed agent,
-    so the agent's effectiveness becomes the reason to adopt data-capturing devices.
-  - >-
-    With those signals, the agent infers needs and suggests or purchases products
-    before anyone goes searching, starting from what the device observes.
-  - >-
-    As more purchases begin with an agent's recommendation, merchants adapt and
-    brands gain an incentive to build bespoke, made-to-order products matched to
-    personalized agent signals.
-bottleneck: >-
-  Getting enough rich, trusted context from devices for an agent to infer needs
-  accurately before intent is expressed, while people weigh privacy concerns around
-  data capture against the benefits of a more effective agent.
+- Wearables, smart glasses, smart mirrors, in-home cameras, and connected fridges give an agent a fuller picture of a person's body, home, habits, and wardrobe.
+- People weigh privacy concerns against the benefits of a better-informed agent, so the agent's effectiveness becomes the reason to adopt data-capturing devices.
+- With those signals, the agent infers needs and suggests or purchases products before anyone goes searching, starting from what the device observes.
+- As more purchases begin with an agent's recommendation, merchants adapt and brands gain an incentive to build bespoke, made-to-order products matched to personalized agent signals.
+bottleneck: Getting enough rich, trusted context from devices for an agent to infer needs accurately before intent is expressed, while people weigh privacy concerns around data capture against the benefits of a more effective agent.
 gnn_model:
   name: Pre-Intent Proactive Commerce
   model_class: categorical_pomdp_3x3x3
-  decision_maker: >-
-    A proactive shopping agent acting for a person, choosing whether to wait for an
-    explicit request, suggest a product from device signals, or buy proactively
-    based on inferred need.
+  decision_maker: A proactive shopping agent acting for a person, choosing whether to wait for an explicit request, suggest a product from device signals, or buy proactively based on inferred need.
   hidden_states:
   - index: 0
     name: Under-informed context
-    meaning: >-
-      The agent has sparse signals about the person's body, home, and habits, so it
-      cannot reliably infer what they need.
+    meaning: The agent has sparse signals about the person's body, home, and habits, so it cannot reliably infer what they need.
   - index: 1
     name: Signal-rich ambiguous need
-    meaning: >-
-      Devices supply useful sleep, skin, inventory, or room signals, but the right
-      product or action is not yet clear.
+    meaning: Devices supply useful sleep, skin, inventory, or room signals, but the right product or action is not yet clear.
   - index: 2
     name: Inferred need confirmed
-    meaning: >-
-      Rich context pins down a specific need, such as a replenishment, sleep or skin
-      change, or furniture fit, that a purchase can address.
+    meaning: Rich context pins down a specific need, such as a replenishment, sleep or skin change, or furniture fit, that a purchase can address.
   observations:
   - index: 0
     name: Mismatched or uncertain need
-    meaning: >-
-      Little usable signal arrives or the inferred need does not fit the person's
-      habits, yielding an unhelpful outcome.
+    meaning: Little usable signal arrives or the inferred need does not fit the person's habits, yielding an unhelpful outcome.
   - index: 1
     name: Plausible product suggestion
-    meaning: >-
-      Device signals point to a candidate product or reorder that plausibly
-      addresses an observed change.
+    meaning: Device signals point to a candidate product or reorder that plausibly addresses an observed change.
   - index: 2
     name: Well-matched proactive purchase
-    meaning: >-
-      A purchase initiated from observed and inferred context fits the person's
-      body, home, and habits with no expressed intent.
+    meaning: A purchase initiated from observed and inferred context fits the person's body, home, and habits with no expressed intent.
   actions:
   - index: 0
     name: Wait for explicit request
-    meaning: >-
-      Work from a chat window and act only after the person searches or states
-      intent.
+    meaning: Work from a chat window and act only after the person searches or states intent.
   - index: 1
     name: Suggest from device signals
-    meaning: >-
-      Use device observations to propose a product or reorder for the person to
-      approve.
+    meaning: Use device observations to propose a product or reorder for the person to approve.
   - index: 2
     name: Buy proactively
-    meaning: >-
-      Execute a purchase or reorder from inferred need before the person asks.
-  preference: >-
-    C is a log-preference over observations with the ordering o0 < o1 < o2: o2
-    (well-matched proactive purchase) is preferred to o1 (plausible product
-    suggestion), which is preferred to o0 (mismatched or uncertain need), so a
-    purchase that fits the inferred need is the pragmatic target.
-  dynamics: >-
-    B is state-contingent: waiting for explicit requests (u[0]) keeps context sparse
-    or lets it decay toward under-informed s[0]; suggesting from device signals (u[1])
-    builds context from s[0] toward ambiguous or confirmed need, clarifies s[1], and
-    can occasionally confirm strongly enough to support a purchase; buying
-    proactively (u[2]) reliably converts confirmed s[2] into a matched purchase,
-    mostly persists in confirmed context, is risky from ambiguous s[1], and mostly
-    mismatches from under-informed s[0].
-  prior: >-
-    D places most mass on the under-informed state, echoing the essay's premise that
-    agents are only as good as the context they have and that most current agent use
-    runs through a chat window, but it leaves meaningful mass on signal-rich and
-    confirmed-context states so the agent must infer how much it actually knows.
-  key_tradeoff: >-
-    Capturing more personal data through devices to make the agent effective and
-    acting before intent versus respecting privacy concerns and avoiding mismatched
-    or unwanted proactive purchases. The timing is state contingent: suggesting is
-    the informative way to test an inferred need, while buying only pays off once
-    device evidence has actually confirmed that need. Acting before intent therefore
-    requires inferring whether device context is truly confirmed or still ambiguous.
+    meaning: Execute a purchase or reorder from inferred need before the person asks.
+  preference: C=(-1.8, 0.25, 2.5) puts a well-matched proactive purchase (o2) first, a plausible product suggestion (o1) second, and a mismatched or uncertain need (o0) last.
+  dynamics: 'B gives each action a distinct stage: waiting for an explicit request (u0) lets a request arrive from under-informed s0 and establish signal-rich context s1 (0.47), while mostly preserving context from s1 or s2 without buying; suggesting from device signals (u1) is weak from sparse s0 (0.65 stays under-informed) but confirms an ambiguous need s1 toward s2 (0.58); buying proactively (u2) mismatches or stalls from s0 and s1 but executes and sustains a matched purchase from confirmed s2 (0.78 to s2, 0.14 to s1, 0.08 to s0).'
+  prior: D=(0.64, 0.24, 0.12) starts mostly under-informed, matching the essay's premise that an agent is only as good as its context, while leaving meaningful mass on signal-rich and confirmed states so context sufficiency must be inferred.
+  key_tradeoff: 'Waiting, suggesting, and buying are all genuine levers: waiting is EFE-optimal from under-informed beliefs (53 of 231 grid beliefs), suggesting from the ambiguous middle (105 of 231), and buying from confirmed beliefs (73 of 231). Suggesting wins at pure s1 on pragmatic EU (0.960 versus 0.196 for buying) even though buying has somewhat higher one-step IG there (0.296 versus 0.237) because buying risks a mismatch; buying becomes IG- and EFE-dominant once context is confirmed.'
   horizon: 12
 active_inference:
-  inference_problem: >-
-    The proactive shopping agent cannot directly observe whether its context is
-    under-informed s[0], signal-rich but ambiguous s[1], or confirmed s[2]; it must
-    infer context sufficiency from noisy device-derived observations o[0..2] before
-    acting without an explicit request.
-  epistemic_value: >-
-    Suggesting from device signals (u[1]) elicits and reveals whether an inferred
-    need is plausible, while proactive buying (u[2]) reveals a match or mismatch;
-    expected state information gain IG(u)=I(S';O) rewards actions that reduce
-    ambiguity about context before or during purchase.
-  pragmatic_value: >-
-    C prefers well-matched proactive purchase o[2] over plausible suggestion o[1]
-    over mismatched or uncertain need o[0]; u[1] builds context toward confirmation,
-    u[2] converts confirmed needs into matched purchases, and waiting u[0] lets
-    context decay.
-  policy_reading: >-
-    A reader should see the agent alternate between u[1] to gather and clarify device
-    context and u[2] to execute purchases once the need is likely confirmed; an agent
-    that only waited or bought blindly would not be using the belief-contingent
-    policy that the C ordering and transition structure imply.
+  inference_problem: The proactive shopping agent cannot directly observe whether its context is under-informed s0, signal-rich but ambiguous s1, or confirmed s2; it must infer context sufficiency from noisy device-derived observations o0/o1/o2 before acting without an explicit request, and an explicit request itself can resolve sparse context.
+  epistemic_value: Waiting is slightly more informative at pure s0 (IG 0.210 versus 0.190 for suggesting and 0.178 for buying) and is EFE-optimal in the under-informed corner (53 of 231 grid beliefs). Suggesting is IG-maximal on 69 of 231 grid beliefs and EFE-optimal across the ambiguous middle (105 of 231), but at pure s1 buying has slightly higher IG (0.296 versus 0.237) while risking mismatch and much lower EU; suggesting wins there pragmatically. Buying is IG-maximal over most confirmed and uncertain beliefs (160 of 231) and EFE-optimal over confirmed s2 (73 of 231).
+  pragmatic_value: C ranks matched proactive purchase o2 above plausible suggestion o1 above mismatch o0. Waiting from s0 lets an explicit request establish s1 (0.47), suggesting converts ambiguous s1 into confirmed s2 (0.58), and buying converts confirmed s2 into a matched purchase (0.78 to s2) while mismatching on thinner context.
+  policy_reading: 'Design intent: wait for an explicit request when context is under-informed s0, suggest from device signals in the ambiguous middle s1, and buy proactively once need is confirmed s2, returning to suggestion or waiting when context decays. Observed seed-0 rollout: actions [0,0,1,2,2,0,1,1,2,2,0,1], counts u0 wait=4, u1 suggest=4, u2 buy=4 (max share 0.333; mean chosen IG 0.244; preference gain 0.751), so all three levers are exercised. Across seeds 0-4 counts are [4,4,4], [3,3,6], [3,4,5], [3,4,5], [0,3,9]: wait drops out on seed 4 when early observations favor confirmed context, buy rises to 9/12 (max share 0.750), and every seed passes the thresholds.'
 interoperability:
   consumes:
   - port: device_context_signal
     semantic_type: state
-    description: >-
-      Observation of sleep, diet, home, wardrobe, and fridge signals from wearables,
-      glasses, mirrors, cameras, and connected appliances.
+    description: Observation of sleep, diet, home, wardrobe, and fridge signals from wearables, glasses, mirrors, cameras, and connected appliances.
   - port: privacy_acceptance_signal
     semantic_type: trust
-    description: >-
-      Observation of the person's willingness to adopt data-capturing devices and
-      modalities in exchange for a more effective agent.
+    description: Observation of the person's willingness to adopt data-capturing devices and modalities in exchange for a more effective agent.
   exposes:
   - port: proactive_purchase_action
     semantic_type: option
-    description: >-
-      Three-level shopping action (wait, suggest, buy proactively) that merchant
-      and assistant models can treat as an observation.
+    description: Three-level shopping action (wait, suggest, buy proactively) that merchant and assistant models can treat as an observation.
   - port: inferred_need_signal
     semantic_type: market
-    description: >-
-      Personalized need signal inferred from device context that brands and
-      merchants can use to adapt offerings and design.
+    description: Personalized need signal inferred from device context that brands and merchants can use to adapt offerings and design.
 evaluation:
-  success_signal: >-
-    A growing share of purchases starts from device-observed context without an
-    explicit search, device adoption rises because agents become more effective,
-    and merchants and brands adapt with bespoke or made-to-order products matched to
-    agent signals.
-  failure_signal: >-
-    Privacy concerns block adoption of data-capturing devices, proactive purchases
-    are frequently mismatched or unwanted, and commerce remains initiated by
-    explicit user search.
+  success_signal: A growing share of purchases starts from device-observed context without an explicit search, device adoption rises because agents become more effective, and merchants and brands adapt with bespoke or made-to-order products matched to agent signals.
+  failure_signal: Privacy concerns block adoption of data-capturing devices, proactive purchases are frequently mismatched or unwanted, and commerce remains initiated by explicit user search.
   observable_metrics:
   - share of purchases initiated by an agent before explicit search
   - adoption rate of wearables, cameras, smart fridges, and other context devices
   - acceptance and return rates for proactive suggestions and purchases
   - share of merchant offerings that are bespoke or made-to-order
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of
-    the essay; it is not an empirical forecast or a test of whether proactive
-    commerce spreads in 2027.
-  - >-
-    Privacy costs and device adoption are represented implicitly in the prior,
-    habit prior, and tradeoff rather than as explicit states or observations.
-  - >-
-    The model omits the merchant-side feedback loop in which brands redesign
-    products around agent signals, as well as payments, trust, and data governance.
-  - >-
-    Matrix entries are explicit illustrative priors chosen to encode the essay's
-    qualitative claims, not estimates fitted to consumer or retail data.
-  - >-
-    The v2 refinement adds context-building, purchase-reset, and ambiguity-risk
-    dynamics plus the active_inference reading, so the policy switches between
-    suggesting and proactive buying as beliefs change; the entries remain
-    illustrative priors rather than fitted estimates.
+- This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not an empirical forecast or a test of whether proactive commerce spreads in 2027.
+- Privacy costs and device adoption are represented implicitly in the prior, habit prior, and tradeoff rather than as explicit states or observations.
+- The model omits the merchant-side feedback loop in which brands redesign products around agent signals, as well as payments, trust, data governance, and explicit-request timing details.
+- Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to consumer or retail data.
+- All three actions are EFE-optimal in some belief region and appear on the seed-0 rollout, though waiting can drop out on an unlucky seed-4 trajectory; the v3 remediation keeps every action competitive and entries illustrative.
+- On the seed-0 rollout normalized belief entropy rises from 0.37 to 0.71 (and the reduction varies across seeds) because the one-step horizon does not plan information retention; this is reported as a diagnostic property of the illustrative stochastic transitions.

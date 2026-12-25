@@ -14,191 +14,88 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--20
   published: '2026-12-16'
   heading: Experiencemaxxing
-  excerpt: 'AI has been about outcomemaxxing. In 2027, consumers will demand experiencemaxxing.'
+  excerpt: AI has been about outcomemaxxing. In 2027, consumers will demand experiencemaxxing.
 idea_kind: prediction
 call_to_builders: false
-thesis: >-
-  After a phase in which AI was used mainly to maximize outcomes and efficiency,
-  consumers in 2027 will demand AI products that deliver immersive, fun, social,
-  and memorable experiences.
-request_or_prediction: >-
-  The contributor predicts that 2027 will produce a breakout consumer platform built
-  around immersive, AI-generated experiences that people return to because they care
-  what happens next, because their friends are there, and because it is fun.
+thesis: After a phase in which AI was used mainly to maximize outcomes and efficiency, consumers in 2027 will demand AI products that deliver immersive, fun, social, and memorable experiences.
+request_or_prediction: The contributor predicts that 2027 will produce a breakout consumer platform built around immersive, AI-generated experiences that people return to because they care what happens next, because their friends are there, and because it is fun.
 mechanism:
-  - >-
-    AI capabilities such as better reasoning, memory, computer use, and faster image,
-    voice, and video models make ambitious interactive consumer experiences feasible.
-  - >-
-    Games can generate worlds around players' choices while stories remember what
-    happened last time and adapt as people participate.
-  - >-
-    Characters and friends can join the same experience and co-create or change it
-    together, adding relationship context that single-player, single-medium products lacked.
-  - >-
-    People return because they care what happens next and because friends are present,
-    turning immersive experiences into a breakout consumer platform.
-bottleneck: >-
-  Making experiences that are genuinely immersive and social rather than single-player
-  and confined to one medium, so that consumers get fun, status, community, agency,
-  and stories worth remembering instead of only efficiency.
+- AI capabilities such as better reasoning, memory, computer use, and faster image, voice, and video models make ambitious interactive consumer experiences feasible.
+- Games can generate worlds around players' choices while stories remember what happened last time and adapt as people participate.
+- Characters and friends can join the same experience and co-create or change it together, adding relationship context that single-player, single-medium products lacked.
+- People return because they care what happens next and because friends are present, turning immersive experiences into a breakout consumer platform.
+bottleneck: Making experiences that are genuinely immersive and social rather than single-player and confined to one medium, so that consumers get fun, status, community, agency, and stories worth remembering instead of only efficiency.
 gnn_model:
   name: Experience-Seeking Consumer Choice
   model_class: categorical_pomdp_3x3x3
-  decision_maker: >-
-    A consumer choosing how to spend their next block of attention and participation
-    among efficient utility work, solo AI experiences, and shared AI experiences.
+  decision_maker: A consumer choosing how to spend their next block of attention and participation among efficient utility work, solo AI experiences, and shared AI experiences.
   hidden_states:
   - index: 0
     name: Shallow single-player state
-    meaning: >-
-      The experience is generic, single-player, single-medium, or absent, so it
-      delivers little immersion or story worth remembering.
+    meaning: The experience is generic, single-player, single-medium, or absent, so it delivers little immersion or story worth remembering.
   - index: 1
     name: Responsive solo experience
-    meaning: >-
-      An AI-generated experience adapts to the consumer's choices and remembers
-      prior interactions, producing an engaging but still solo experience.
+    meaning: An AI-generated experience adapts to the consumer's choices and remembers prior interactions, producing an engaging but still solo experience.
   - index: 2
     name: Shared immersive experience
-    meaning: >-
-      Friends or characters are present in the experience and co-create or change
-      it together, combining what happens next with community and relationship.
+    meaning: Friends or characters are present in the experience and co-create or change it together, combining what happens next with community and relationship.
   observations:
   - index: 0
     name: Flat or utilitarian outcome
-    meaning: >-
-      The activity feels like an efficient utility task or forgettable output with
-      low fun, agency, or emotional pull.
+    meaning: The activity feels like an efficient utility task or forgettable output with low fun, agency, or emotional pull.
   - index: 1
     name: Engaging adaptive experience
-    meaning: >-
-      The experience visibly responds to choices and memory, making the consumer
-      care what happens next even though it remains mostly solo.
+    meaning: The experience visibly responds to choices and memory, making the consumer care what happens next even though it remains mostly solo.
   - index: 2
     name: Shared story worth remembering
-    meaning: >-
-      The experience is fun and socially shared, with friends present and a story
-      or community worth returning to.
+    meaning: The experience is fun and socially shared, with friends present and a story or community worth returning to.
   actions:
   - index: 0
     name: Use efficient utility
-    meaning: >-
-      Spend the session on an outcome-maxxing or productivity task instead of an
-      immersive experience.
+    meaning: Spend the session on an outcome-maxxing or productivity task instead of an immersive experience.
   - index: 1
     name: Engage solo AI experience
-    meaning: >-
-      Enter a single-player AI-generated game, story, or character interaction and
-      iterate with it alone.
+    meaning: Enter a single-player AI-generated game, story, or character interaction and iterate with it alone.
   - index: 2
     name: Invite friends to co-create
-    meaning: >-
-      Bring friends into an AI-generated experience so they are present and can
-      create and change it together.
-  preference: >-
-    C is a log-preference over observations that favors shared story-worthy
-    experiences with the ordering o0 < o1 < o2: o2 (shared story worth remembering)
-    is preferred to o1 (engaging adaptive experience), which is preferred to o0
-    (flat or utilitarian outcome).
-  dynamics: >-
-    B encodes a state-contingent progression. Efficient utility use keeps the
-    experience shallow or pulls it back toward shallow. Solo AI engagement raises the
-    chance of a responsive solo experience and, once the experience is already
-    responsive, can tip it toward a shared one. Inviting friends pays off mainly from
-    the responsive state, where it consolidates a shared immersive experience;
-    inviting from the shallow state is usually premature and leaves the session
-    shallow. Shared sessions mostly persist, with occasional slippage back to solo
-    engagement when the group's attention lapses.
-  prior: >-
-    D places most mass on the shallow single-player state, reflecting the
-    contributor's observation that early AI entertainment has been largely
-    single-player, focused on one medium, and less immersive than desired, but it
-    leaves meaningful mass on responsive and shared states so experience depth must
-    be inferred from noisy engagement rather than assumed.
-  key_tradeoff: >-
-    Spending attention on a familiar efficient utility task versus investing time
-    and social effort in a solo or shared experience whose payoffs are state
-    contingent: solo engagement is the informative way to test whether an experience
-    can become responsive, while inviting friends only compounds value once that
-    responsiveness exists and otherwise risks a premature, forgettable session.
+    meaning: Bring friends into an AI-generated experience so they are present and can create and change it together.
+  preference: C=(-1.8, 0.35, 2.2) puts shared story worth remembering (o2) first, engaging adaptive experience (o1) second, and flat utilitarian outcome (o0) last.
+  dynamics: B is state-contingent rather than a generic ladder. Efficient utility (u0) mostly keeps s0 shallow (0.84) and drags responsive or shared sessions back toward shallow/solo use. Solo engagement (u1) lifts shallow s0 toward responsive s1 (0.56) and consolidates s1, but disengaging from a shared session can pull s2 back toward s1 (0.70). Inviting friends (u2) is premature from shallow s0 (0.56 stays shallow, 0.38 only partially responsive, and just 0.06 reaches shared), converts a responsive solo s1 session into shared s2 (0.56), and sustains shared s2 only partially (0.44) because group attention can lapse back to shallow s0 (0.32) or solo s1 (0.24).
+  prior: D=(0.76, 0.18, 0.06) puts most mass on shallow single-player utility use, matching the essay's observation that early AI entertainment was mostly single-player and single-medium, while leaving enough mass on responsive and shared states that experience depth must be inferred from noisy engagement signals.
+  key_tradeoff: Solo engagement is the EFE-optimal entry move near shallow beliefs (59 of 231 grid beliefs), while inviting friends is EFE-optimal over responsive/shared beliefs (172 of 231) and is the IG-maximal action across most of the simplex (212 of 231; at pure s0 IG 0.168 versus 0.166 for solo and 0.098 for utility, and 0.219 versus 0.130 at s2). Solo is never an IG-grid maximizer; it is selected from shallow beliefs for pragmatic entry, and inviting from shallow s0 is premature because it mostly leaves the session shallow or only partially responsive. Efficient utility u0 is never EFE-optimal (0 of 231) and is a deliberately dominated incumbent outcomemaxxing foil retained for contrast.
   horizon: 12
 active_inference:
-  inference_problem: >-
-    The consumer cannot directly observe whether the current session is a shallow
-    utility task, a responsive solo experience, or a genuinely shared immersive
-    experience; engagement, adaptivity, and social presence are noisy signals, so
-    experience depth has to be inferred from what the session returns.
-  epistemic_value: >-
-    Solo AI engagement is the informative action: it reveals whether the experience
-    responds to choices and remembers prior interactions, giving its policy the
-    largest expected state information gain while depth is uncertain. Inviting
-    friends yields little new evidence about responsiveness and becomes epistemic
-    only after a solo session has already shown adaptive behavior.
-  pragmatic_value: >-
-    C ranks a shared story worth remembering above an engaging adaptive experience
-    and both above a flat utilitarian outcome. Solo engagement moves the consumer
-    from shallow toward responsive experience, and inviting friends converts a
-    responsive solo experience into the shared state that C most prefers.
-  policy_reading: >-
-    Read the rollout as a consumer who opens with solo engagement while experience
-    depth is uncertain, switches to inviting friends once the session looks
-    responsive, and returns to solo engagement if a shared session decays. A policy
-    that ignored the inferred state and repeated one globally safest action would
-    not be doing the Active Inference this model describes.
+  inference_problem: The consumer cannot observe whether the current session is shallow single-player or utilitarian s0, a responsive solo experience s1, or a genuinely shared immersive experience s2; engagement, adaptivity, and social presence arrive through noisy observations o0/o1/o2, and shared sessions can also return flat or ambiguous signals, so experience depth must be inferred before allocating the next block of attention.
+  epistemic_value: Inviting friends is the IG-maximal action across most of the belief simplex (212 of 231 grid beliefs; one-hot IG 0.168 at s0 versus 0.166 for solo and 0.098 for utility, and 0.219 at s2 versus 0.130 for solo), because shared co-creation outcomes separate responsive from shared states. Solo engagement is never the grid IG-maximizer and is selected from shallow beliefs mainly for its pragmatic move toward responsive play, while utility u0 is IG-best on 19 grid beliefs but is never EFE-optimal and is a deliberately dominated foil.
+  pragmatic_value: C ranks shared story o2 above adaptive solo o1 above flat or utilitarian o0. Solo engagement moves shallow s0 into responsive s1 (0.56), inviting friends converts responsive s1 into shared s2 (0.56), and efficient utility u0 keeps or pulls the session shallow; starting solo avoids wasting an invitation on a shallow session, then inviting friends targets the most preferred shared outcome.
+  policy_reading: 'Design intent: probe with solo engagement while shallow s0 is plausible, invite friends once responsive or shared depth is believed, and return to solo after a flat signal or a shared-session lapse; utility u0 is a deliberately dominated incumbent foil. Observed seed-0 rollout: actions [1,1,2,2,2,1,2,1,2,1,2,2], counts u1 solo=5, u2 invite=7, u0 utility=0 (max share 0.583; mean chosen IG 0.190; preference gain 0.485). Across seeds 0-4 the u1/u2 counts are [5,7], [3,9], [5,7], [5,7], [4,8], all passing the thresholds with max share at most 0.750; the observed switches follow belief changes from observations rather than a fixed cycle.'
 interoperability:
   consumes:
   - port: experience_engagement_signal
     semantic_type: attention
-    description: >-
-      Observation of consumer engagement, return, and replay signals indicating
-      whether an AI experience is immersive enough to keep attention.
+    description: Observation of consumer engagement, return, and replay signals indicating whether an AI experience is immersive enough to keep attention.
   - port: social_presence_signal
     semantic_type: coordination
-    description: >-
-      Observation of whether friends are present and participating in the same
-      experience or can be invited to co-create it.
+    description: Observation of whether friends are present and participating in the same experience or can be invited to co-create it.
   exposes:
   - port: experience_mode_choice
     semantic_type: attention
-    description: >-
-      Three-level consumer choice (utility task, solo experience, shared experience)
-      that media and consumer-product models can treat as an observation.
+    description: Three-level consumer choice (utility task, solo experience, shared experience) that media and consumer-product models can treat as an observation.
   - port: shared_experience_signal
     semantic_type: coordination
-    description: >-
-      Signal that an experience is socially shared and co-created, useful to
-      downstream social, community, and creator-platform models.
+    description: Signal that an experience is socially shared and co-created, useful to downstream social, community, and creator-platform models.
 evaluation:
-  success_signal: >-
-    Consumers shift time and spending from utility tasks and single-player novelty
-    toward immersive AI experiences with memory and friends present, and return
-    because they care what happens next and because their friends are there.
-  failure_signal: >-
-    Consumer AI remains dominated by efficiency use cases or single-player,
-    single-medium novelty with high churn, and shared immersive experiences fail to
-    attract sustained return visits.
+  success_signal: Consumers shift time and spending from utility tasks and single-player novelty toward immersive AI experiences with memory and friends present, and return because they care what happens next and because their friends are there.
+  failure_signal: Consumer AI remains dominated by efficiency use cases or single-player, single-medium novelty with high churn, and shared immersive experiences fail to attract sustained return visits.
   observable_metrics:
   - share of consumer AI time spent in immersive versus utility experiences
   - return rate and session frequency for AI-generated experiences
   - share of experience sessions that include friends or other participants
   - willingness to pay for immersive AI entertainment products
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of
-    the essay; it is not an empirical forecast or a test of whether a breakout
-    consumer platform appears in 2027.
-  - >-
-    The model compresses fun, status, community, agency, healthier bodies, longer
-    lives, and memorable stories into three hidden states and three observation classes.
-  - >-
-    Inviting friends is treated as an action one consumer can take, ignoring network
-    effects, platform design, and multi-user coordination complexity.
-  - >-
-    Matrix entries are explicit illustrative priors chosen to encode the essay's
-    qualitative claims, not estimates fitted to consumer engagement data.
-  - >-
-    The v2 refinement adds state-contingent solo-to-shared progression plus the
-    active_inference reading, so the policy switches between solo engagement and
-    shared co-creation as beliefs change; the entries remain illustrative priors
-    rather than fitted estimates.
+- This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not an empirical forecast or a test of whether a breakout consumer platform appears in 2027.
+- The model compresses fun, status, community, agency, healthier bodies, longer lives, and memorable stories into three hidden states and three observation classes.
+- Inviting friends is treated as an action one consumer can take, ignoring network effects, platform design, and multi-user coordination complexity.
+- Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to consumer engagement data.
+- Efficient utility u0 is a deliberately dominated incumbent outcomemaxxing foil in this model and is never selected on seeds 0-4; the v3 remediation reports seed-0-4 robustness and keeps all entries illustrative rather than fitted.
+- On the seed-0 rollout normalized belief entropy rises from 0.30 to 0.88 because shared and ambiguous observations plus the one-step horizon do not plan information retention; this diagnostic side effect of noisy observations is reported rather than hidden.
