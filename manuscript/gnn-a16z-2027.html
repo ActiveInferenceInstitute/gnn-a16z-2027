@@ -191,6 +191,29 @@ Big Ideas 2027, interoperability" />
     line-height: 1.42;
   }
 
+  .graphical-abstracts {
+    margin: 1.4rem 0 2.2rem;
+  }
+
+  .graphical-abstract {
+    margin: 1.6rem 0 2.0rem;
+    padding: 0;
+    break-inside: avoid;
+  }
+
+  .graphical-abstract img {
+    width: 100%;
+    max-width: 6.2in;
+    height: auto;
+    margin: 0 auto 0.5rem;
+    border: 1px solid var(--rule);
+  }
+
+  .graphical-abstract figcaption {
+    max-width: 6.2in;
+    margin: 0 auto;
+  }
+
   table {
     border-collapse: collapse;
     width: 100%;
@@ -307,6 +330,12 @@ Big Ideas 2027, interoperability" />
       break-inside: avoid;
       page-break-inside: avoid;
     }
+    .graphical-abstract {
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
     a,
     a:visited {
       color: var(--link);
@@ -327,6 +356,8 @@ categorical POMDPs; not a forecast or empirical validation</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
+<li><a href="#graphical-abstracts"
+id="toc-graphical-abstracts">Graphical Abstracts</a></li>
 <li><a href="#abstract" id="toc-abstract">Abstract</a></li>
 <li><a href="#model-index" id="toc-model-index">Model Index</a></li>
 <li><a href="#introduction" id="toc-introduction">1 Introduction</a>
@@ -401,9 +432,11 @@ href="#structured-sections-as-model-cards-and-interoperability-protocol"
 id="toc-structured-sections-as-model-cards-and-interoperability-protocol">2.6
 Structured sections as model cards and interoperability
 protocol</a></li>
-<li><a href="#run-grounded-visualization-and-accessibility-protocol"
-id="toc-run-grounded-visualization-and-accessibility-protocol">2.7
-Run-grounded visualization and accessibility protocol</a></li>
+<li><a
+href="#run-grounded-visualization-graphical-abstracts-and-accessibility-protocol"
+id="toc-run-grounded-visualization-graphical-abstracts-and-accessibility-protocol">2.7
+Run-grounded visualization, graphical abstracts, and accessibility
+protocol</a></li>
 <li><a href="#reproducibility-integrity-and-scope"
 id="toc-reproducibility-integrity-and-scope">2.8 Reproducibility,
 integrity, and scope</a></li>
@@ -618,7 +651,7 @@ daniel@activeinference.institute.</p>
 study of illustrative formal models built from two a16z <em>Big Ideas
 2027</em> essays. It is not a forecast, an empirical validation,
 investment advice, or a test of the theses. <strong>Status.</strong>
-Preprint, not peer reviewed; manuscript version 3.0, dated 2026-12-24.
+Preprint, not peer reviewed; manuscript version 3.1, dated 2026-12-24.
 No DOI is assigned to this version.</p>
 <p><strong>Competing interests and non-endorsement.</strong> The author
 is affiliated with the Active Inference Institute, which maintains
@@ -636,6 +669,674 @@ remains the property of its authors and publisher (see
 <code>NOTICE</code>). <strong>Accessibility.</strong> The HTML edition
 is the accessible edition (MathML, short figure alt text, table captions
 and scoped headers, focus styles); the PDF is untagged.</p>
+<h1 id="graphical-abstracts">Graphical Abstracts</h1>
+<p>Full-page graphical abstract plates precede the main text: the cover
+plate (PDF page 1) and one plate per idea (PDF pages 2–47), generated
+deterministically from committed evidence by
+<code>scripts/build_graphical_abstracts.py</code>. They are unnumbered
+plates, separate from the numbered Figure 1–49 sequence; the PDF edition
+embeds their vector PDFs, while this edition uses 300 dpi PNGs with
+short alt text.</p>
+<figure id="ga-cover" class="graphical-abstract ga-cover">
+<img src="figures/graphical_abstract_cover.png" alt="Cover graphical abstract: 46 GNN models from a16z Big Ideas 2027 with pipeline, model anatomy, key results, and a 46-tile action-share atlas" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — cover.</strong> Cover graphical abstract.
+The corpus pipeline: 46 Big Ideas 2027 contributions → 46 structured
+model cards → 46 GNN 3×3×3 categorical POMDPs → live GNN/PyMDP evidence
+→ Active Inference, robustness, sensitivity, state-contingency and
+interoperability analyses. The 46-model atlas shows seed-0 action shares
+and action diversity by section group. Every count is computed from
+committed evidence; illustrative models only, not forecasts or empirical
+validation.
+</figcaption>
+</figure>
+<figure id="ga-M01" class="graphical-abstract">
+<img src="figures/abstracts/M01.png" alt="Full-page graphical abstract for Model 1 (M01) — Cost-Down Learning Curve" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 1 (M01) — Cost-Down Learning
+Curve.</strong> Graphical abstract — Model 1 (M01) — Cost-Down Learning
+Curve. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Cost down everything" by Jess Leão (American Dynamism), Part 1,
+Intelligence Gets Physical. Illustrative 3×3×3 model, not an empirical
+forecast.
+</figcaption>
+</figure>
+<figure id="ga-M02" class="graphical-abstract">
+<img src="figures/abstracts/M02.png" alt="Full-page graphical abstract for Model 2 (M02) — Atoms-in-the-Loop Hardware Studio" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 2 (M02) — Atoms-in-the-Loop Hardware
+Studio.</strong> Graphical abstract — Model 2 (M02) — Atoms-in-the-Loop
+Hardware Studio. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Superhuman hardware engineering" by Christian Keil (American
+Dynamism), Part 1, Intelligence Gets Physical. Illustrative 3×3×3 model,
+not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M03" class="graphical-abstract">
+<img src="figures/abstracts/M03.png" alt="Full-page graphical abstract for Model 3 (M03) — Machine-Ergonomic Factory Retrofitter" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 3 (M03) — Machine-Ergonomic Factory
+Retrofitter.</strong> Graphical abstract — Model 3 (M03) —
+Machine-Ergonomic Factory Retrofitter. Full-page plate: idea in brief,
+decision anatomy, likelihood/transition/prior matrices, closed-loop
+belief updating, chosen EU/IG, t=0 policy probabilities, an
+evidence-derived decision summary, the full state/observation/action
+vocabulary, and provenance. Source: "Machine ergonomics" by Will Bitsky
+(American Dynamism), Part 1, Intelligence Gets Physical. Illustrative
+3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M04" class="graphical-abstract">
+<img src="figures/abstracts/M04.png" alt="Full-page graphical abstract for Model 4 (M04) — Physical Design Verification Loop" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 4 (M04) — Physical Design
+Verification Loop.</strong> Graphical abstract — Model 4 (M04) —
+Physical Design Verification Loop. Full-page plate: idea in brief,
+decision anatomy, likelihood/transition/prior matrices, closed-loop
+belief updating, chosen EU/IG, t=0 policy probabilities, an
+evidence-derived decision summary, the full state/observation/action
+vocabulary, and provenance. Source: "The next killer model use case is
+physical design" by Shangda Xu (Growth), Part 1, Intelligence Gets
+Physical. Illustrative 3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M05" class="graphical-abstract">
+<img src="figures/abstracts/M05.png" alt="Full-page graphical abstract for Model 5 (M05) — Bits-to-Atoms Crossing" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 5 (M05) — Bits-to-Atoms
+Crossing.</strong> Graphical abstract — Model 5 (M05) — Bits-to-Atoms
+Crossing. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Bits are the wedge, atoms are the prize" by Troy Kirwin
+(Speedrun), Part 1, Intelligence Gets Physical. Illustrative 3×3×3
+model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M06" class="graphical-abstract">
+<img src="figures/abstracts/M06.png" alt="Full-page graphical abstract for Model 6 (M06) — Self-Improving Harness" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 6 (M06) — Self-Improving
+Harness.</strong> Graphical abstract — Model 6 (M06) — Self-Improving
+Harness. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "AI applications will become self-improving harnesses" by
+Fabrizio Serafini (Apps), Part 1, The Company That Learns. Illustrative
+3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M07" class="graphical-abstract">
+<img src="figures/abstracts/M07.png" alt="Full-page graphical abstract for Model 7 (M07) — Goal-to-Experiment Business Loop" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 7 (M07) — Goal-to-Experiment Business
+Loop.</strong> Graphical abstract — Model 7 (M07) — Goal-to-Experiment
+Business Loop. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Every team operates like engineering" by Seema Amble (Apps),
+Part 1, The Company That Learns. Illustrative 3×3×3 model, not an
+empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M08" class="graphical-abstract">
+<img src="figures/abstracts/M08.png" alt="Full-page graphical abstract for Model 8 (M08) — Sovereign Enterprise Reward Model" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 8 (M08) — Sovereign Enterprise Reward
+Model.</strong> Graphical abstract — Model 8 (M08) — Sovereign
+Enterprise Reward Model. Full-page plate: idea in brief, decision
+anatomy, likelihood/transition/prior matrices, closed-loop belief
+updating, chosen EU/IG, t=0 policy probabilities, an evidence-derived
+decision summary, the full state/observation/action vocabulary, and
+provenance. Source: "In 2027, enterprises will take back ownership of
+their intelligence" by Angela Strange, James da Costa (Apps), Part 1,
+The Company That Learns. Illustrative 3×3×3 model, not an empirical
+forecast.
+</figcaption>
+</figure>
+<figure id="ga-M09" class="graphical-abstract">
+<img src="figures/abstracts/M09.png" alt="Full-page graphical abstract for Model 9 (M09) — Coordination-Aware Change Agent" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 9 (M09) — Coordination-Aware Change
+Agent.</strong> Graphical abstract — Model 9 (M09) — Coordination-Aware
+Change Agent. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Human coordination becomes a model capability" by Anish Acharya
+(Apps), Part 1, The Company That Learns. Illustrative 3×3×3 model, not
+an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M10" class="graphical-abstract">
+<img src="figures/abstracts/M10.png" alt="Full-page graphical abstract for Model 10 (M10) — Verifiable Cross-Enterprise Delegation" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 10 (M10) — Verifiable
+Cross-Enterprise Delegation.</strong> Graphical abstract — Model 10
+(M10) — Verifiable Cross-Enterprise Delegation. Full-page plate: idea in
+brief, decision anatomy, likelihood/transition/prior matrices,
+closed-loop belief updating, chosen EU/IG, t=0 policy probabilities, an
+evidence-derived decision summary, the full state/observation/action
+vocabulary, and provenance. Source: "Unlocking multi-enterprise agents"
+by Christian Crowley (Frontier), Part 1, The Company That Learns.
+Illustrative 3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M11" class="graphical-abstract">
+<img src="figures/abstracts/M11.png" alt="Full-page graphical abstract for Model 11 (M11) — Engineered Serendipity Broker" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 11 (M11) — Engineered Serendipity
+Broker.</strong> Graphical abstract — Model 11 (M11) — Engineered
+Serendipity Broker. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "The agentic watercooler engineers serendipity" by Maggie Hsu
+(Frontier), Part 1, The Company That Learns. Illustrative 3×3×3 model,
+not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M12" class="graphical-abstract">
+<img src="figures/abstracts/M12.png" alt="Full-page graphical abstract for Model 12 (M12) — Mutual-Consent Introduction Agent" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 12 (M12) — Mutual-Consent
+Introduction Agent.</strong> Graphical abstract — Model 12 (M12) —
+Mutual-Consent Introduction Agent. Full-page plate: idea in brief,
+decision anatomy, likelihood/transition/prior matrices, closed-loop
+belief updating, chosen EU/IG, t=0 policy probabilities, an
+evidence-derived decision summary, the full state/observation/action
+vocabulary, and provenance. Source: "Agents close the gap between people
+who should know each other" by Erik Torenberg (New Media), Part 1, The
+Company That Learns. Illustrative 3×3×3 model, not an empirical
+forecast.
+</figcaption>
+</figure>
+<figure id="ga-M13" class="graphical-abstract">
+<img src="figures/abstracts/M13.png" alt="Full-page graphical abstract for Model 13 (M13) — Frontier-Task Swarm Allocator" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 13 (M13) — Frontier-Task Swarm
+Allocator.</strong> Graphical abstract — Model 13 (M13) — Frontier-Task
+Swarm Allocator. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "A swarm will be useful only at the frontier" by Andrew
+Tretyakov (Frontier), Part 1, The Company That Learns. Illustrative
+3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M14" class="graphical-abstract">
+<img src="figures/abstracts/M14.png" alt="Full-page graphical abstract for Model 14 (M14) — Scientist-Trace R&amp;D Learner" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 14 (M14) — Scientist-Trace R&amp;D
+Learner.</strong> Graphical abstract — Model 14 (M14) — Scientist-Trace
+R&amp;D Learner. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Model the scientist, not just the science: AI learns to do
+R&amp;D" by Lisha Li (Infra), Part 1, Life, Reengineered. Illustrative
+3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M15" class="graphical-abstract">
+<img src="figures/abstracts/M15.png" alt="Full-page graphical abstract for Model 15 (M15) — Bio-Computing Validation Gate" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 15 (M15) — Bio-Computing Validation
+Gate.</strong> Graphical abstract — Model 15 (M15) — Bio-Computing
+Validation Gate. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "We’ll see early commercial applications of bio-computing" by
+Guy Wuollet (Frontier), Part 1, Life, Reengineered. Illustrative 3×3×3
+model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M16" class="graphical-abstract">
+<img src="figures/abstracts/M16.png" alt="Full-page graphical abstract for Model 16 (M16) — Phase-Infinity Evidence Loop" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 16 (M16) — Phase-Infinity Evidence
+Loop.</strong> Graphical abstract — Model 16 (M16) — Phase-Infinity
+Evidence Loop. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Phase ∞: The science + services convergence" by Julie Yoo (Bio
++ Health), Part 1, Life, Reengineered. Illustrative 3×3×3 model, not an
+empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M17" class="graphical-abstract">
+<img src="figures/abstracts/M17.png" alt="Full-page graphical abstract for Model 17 (M17) — Hospital Physical-AI Task Router" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 17 (M17) — Hospital Physical-AI Task
+Router.</strong> Graphical abstract — Model 17 (M17) — Hospital
+Physical-AI Task Router. Full-page plate: idea in brief, decision
+anatomy, likelihood/transition/prior matrices, closed-loop belief
+updating, chosen EU/IG, t=0 policy probabilities, an evidence-derived
+decision summary, the full state/observation/action vocabulary, and
+provenance. Source: "The physical AI revolution" by Eva Steinman, Daisy
+Wolf (Bio + Health), Part 1, Life, Reengineered. Illustrative 3×3×3
+model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M18" class="graphical-abstract">
+<img src="figures/abstracts/M18.png" alt="Full-page graphical abstract for Model 18 (M18) — Brain-Interface Translation Cycle" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 18 (M18) — Brain-Interface
+Translation Cycle.</strong> Graphical abstract — Model 18 (M18) —
+Brain-Interface Translation Cycle. Full-page plate: idea in brief,
+decision anatomy, likelihood/transition/prior matrices, closed-loop
+belief updating, chosen EU/IG, t=0 policy probabilities, an
+evidence-derived decision summary, the full state/observation/action
+vocabulary, and provenance. Source: "The brain’s breakout year" by Zak
+Doric (Bio + Health), Part 1, Life, Reengineered. Illustrative 3×3×3
+model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M19" class="graphical-abstract">
+<img src="figures/abstracts/M19.png" alt="Full-page graphical abstract for Model 19 (M19) — Inverse-Question World Model" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 19 (M19) — Inverse-Question World
+Model.</strong> Graphical abstract — Model 19 (M19) — Inverse-Question
+World Model. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "AI will start to see straight to the answer" by Scott Duke
+Kominers (Frontier), Part 1, Life, Reengineered. Illustrative 3×3×3
+model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M20" class="graphical-abstract">
+<img src="figures/abstracts/M20.png" alt="Full-page graphical abstract for Model 20 (M20) — Model-Formulation Search Loop" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 20 (M20) — Model-Formulation Search
+Loop.</strong> Graphical abstract — Model 20 (M20) — Model-Formulation
+Search Loop. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "AI-assisted mathematical modeling" by Tim Roughgarden
+(Frontier), Part 1, Life, Reengineered. Illustrative 3×3×3 model, not an
+empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M21" class="graphical-abstract">
+<img src="figures/abstracts/M21.png" alt="Full-page graphical abstract for Model 21 (M21) — Anomaly-Replication Paradigm Probe" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 21 (M21) — Anomaly-Replication
+Paradigm Probe.</strong> Graphical abstract — Model 21 (M21) —
+Anomaly-Replication Paradigm Probe. Full-page plate: idea in brief,
+decision anatomy, likelihood/transition/prior matrices, closed-loop
+belief updating, chosen EU/IG, t=0 policy probabilities, an
+evidence-derived decision summary, the full state/observation/action
+vocabulary, and provenance. Source: "Cracks in the scientific paradigm
+begin to show" by Tom Hollands (New Media), Part 1, Life, Reengineered.
+Illustrative 3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M22" class="graphical-abstract">
+<img src="figures/abstracts/M22.png" alt="Full-page graphical abstract for Model 22 (M22) — Continuous-Efficacy Defense Stack" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 22 (M22) — Continuous-Efficacy
+Defense Stack.</strong> Graphical abstract — Model 22 (M22) —
+Continuous-Efficacy Defense Stack. Full-page plate: idea in brief,
+decision anatomy, likelihood/transition/prior matrices, closed-loop
+belief updating, chosen EU/IG, t=0 policy probabilities, an
+evidence-derived decision summary, the full state/observation/action
+vocabulary, and provenance. Source: "The cyber stack (finally) gets
+rebuilt for efficacy" by Stephenie Zhang (Growth), Part 2, Trust Under
+Fire. Illustrative 3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M23" class="graphical-abstract">
+<img src="figures/abstracts/M23.png" alt="Full-page graphical abstract for Model 23 (M23) — Containment-and-Monitor Gate" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 23 (M23) — Containment-and-Monitor
+Gate.</strong> Graphical abstract — Model 23 (M23) —
+Containment-and-Monitor Gate. Full-page plate: idea in brief, decision
+anatomy, likelihood/transition/prior matrices, closed-loop belief
+updating, chosen EU/IG, t=0 policy probabilities, an evidence-derived
+decision summary, the full state/observation/action vocabulary, and
+provenance. Source: "AI Safety becomes AI Security" by Owen Colby
+(Infrastructure), Part 2, Trust Under Fire. Illustrative 3×3×3 model,
+not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M24" class="graphical-abstract">
+<img src="figures/abstracts/M24.png" alt="Full-page graphical abstract for Model 24 (M24) — Trust-Moat Investment Game" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 24 (M24) — Trust-Moat Investment
+Game.</strong> Graphical abstract — Model 24 (M24) — Trust-Moat
+Investment Game. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Security is the New Moat" by Joel de la Garza (Information
+Security), Part 2, Trust Under Fire. Illustrative 3×3×3 model, not an
+empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M25" class="graphical-abstract">
+<img src="figures/abstracts/M25.png" alt="Full-page graphical abstract for Model 25 (M25) — Specification-First Software Rebuild" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 25 (M25) — Specification-First
+Software Rebuild.</strong> Graphical abstract — Model 25 (M25) —
+Specification-First Software Rebuild. Full-page plate: idea in brief,
+decision anatomy, likelihood/transition/prior matrices, closed-loop
+belief updating, chosen EU/IG, t=0 policy probabilities, an
+evidence-derived decision summary, the full state/observation/action
+vocabulary, and provenance. Source: "The models that broke our software
+will rebuild it" by Dan Boneh, Ittai Abraham (Frontier), Part 2, Trust
+Under Fire. Illustrative 3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M26" class="graphical-abstract">
+<img src="figures/abstracts/M26.png" alt="Full-page graphical abstract for Model 26 (M26) — Crypto-Agility Upgrade Planner" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 26 (M26) — Crypto-Agility Upgrade
+Planner.</strong> Graphical abstract — Model 26 (M26) — Crypto-Agility
+Upgrade Planner. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Cryptography gets built for change" by Ittai Abraham, Justin
+Thaler (Frontier), Part 2, Trust Under Fire. Illustrative 3×3×3 model,
+not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M27" class="graphical-abstract">
+<img src="figures/abstracts/M27.png" alt="Full-page graphical abstract for Model 27 (M27) — Spec-Led Verification Workflow" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 27 (M27) — Spec-Led Verification
+Workflow.</strong> Graphical abstract — Model 27 (M27) — Spec-Led
+Verification Workflow. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "AI-native programming changes how we design and verify software
+(but leave more room for human programmers)" by Joachim Neu (Frontier),
+Part 2, Trust Under Fire. Illustrative 3×3×3 model, not an empirical
+forecast.
+</figcaption>
+</figure>
+<figure id="ga-M28" class="graphical-abstract">
+<img src="figures/abstracts/M28.png" alt="Full-page graphical abstract for Model 28 (M28) — Deception-Defense Cost Raiser" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 28 (M28) — Deception-Defense Cost
+Raiser.</strong> Graphical abstract — Model 28 (M28) — Deception-Defense
+Cost Raiser. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Making agentic hacking more costly" by Matt Gleason (Frontier),
+Part 2, Trust Under Fire. Illustrative 3×3×3 model, not an empirical
+forecast.
+</figcaption>
+</figure>
+<figure id="ga-M29" class="graphical-abstract">
+<img src="figures/abstracts/M29.png" alt="Full-page graphical abstract for Model 29 (M29) — AI-Native Student Venture Launch" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 29 (M29) — AI-Native Student Venture
+Launch.</strong> Graphical abstract — Model 29 (M29) — AI-Native Student
+Venture Launch. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "The billion $ lemonade stand" by Jonathan Lai (Speedrun), Part
+2, The New Founder Class. Illustrative 3×3×3 model, not an empirical
+forecast.
+</figcaption>
+</figure>
+<figure id="ga-M30" class="graphical-abstract">
+<img src="figures/abstracts/M30.png" alt="Full-page graphical abstract for Model 30 (M30) — Spiky-Specialist Team Assembly" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 30 (M30) — Spiky-Specialist Team
+Assembly.</strong> Graphical abstract — Model 30 (M30) —
+Spiky-Specialist Team Assembly. Full-page plate: idea in brief, decision
+anatomy, likelihood/transition/prior matrices, closed-loop belief
+updating, chosen EU/IG, t=0 policy probabilities, an evidence-derived
+decision summary, the full state/observation/action vocabulary, and
+provenance. Source: "Why specialists will win in AI-native startups" by
+Tom Hammer (Speedrun), Part 2, The New Founder Class. Illustrative 3×3×3
+model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M31" class="graphical-abstract">
+<img src="figures/abstracts/M31.png" alt="Full-page graphical abstract for Model 31 (M31) — Design-Partner Discovery Loop" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 31 (M31) — Design-Partner Discovery
+Loop.</strong> Graphical abstract — Model 31 (M31) — Design-Partner
+Discovery Loop. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Build with them, not for them" by Marcus Segal (Speedrun), Part
+2, The New Founder Class. Illustrative 3×3×3 model, not an empirical
+forecast.
+</figcaption>
+</figure>
+<figure id="ga-M32" class="graphical-abstract">
+<img src="figures/abstracts/M32.png" alt="Full-page graphical abstract for Model 32 (M32) — Accountable-Cofounder Escalation" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 32 (M32) — Accountable-Cofounder
+Escalation.</strong> Graphical abstract — Model 32 (M32) —
+Accountable-Cofounder Escalation. Full-page plate: idea in brief,
+decision anatomy, likelihood/transition/prior matrices, closed-loop
+belief updating, chosen EU/IG, t=0 policy probabilities, an
+evidence-derived decision summary, the full state/observation/action
+vocabulary, and provenance. Source: "Your agents don’t have skin in the
+game" by Emily Bennett (Speedrun), Part 2, The New Founder Class.
+Illustrative 3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M33" class="graphical-abstract">
+<img src="figures/abstracts/M33.png" alt="Full-page graphical abstract for Model 33 (M33) — Permissioned Seed-Round Matching" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 33 (M33) — Permissioned Seed-Round
+Matching.</strong> Graphical abstract — Model 33 (M33) — Permissioned
+Seed-Round Matching. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "The fundraise becomes a function call" by Andrew Lee
+(Speedrun), Part 2, The New Founder Class. Illustrative 3×3×3 model, not
+an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M34" class="graphical-abstract">
+<img src="figures/abstracts/M34.png" alt="Full-page graphical abstract for Model 34 (M34) — Traction-First Seed Screen" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 34 (M34) — Traction-First Seed
+Screen.</strong> Graphical abstract — Model 34 (M34) — Traction-First
+Seed Screen. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Revenue is the new pre-seed" by Jacqueline Young (Speedrun),
+Part 2, The New Founder Class. Illustrative 3×3×3 model, not an
+empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M35" class="graphical-abstract">
+<img src="figures/abstracts/M35.png" alt="Full-page graphical abstract for Model 35 (M35) — Hiring-Manager Honeypot" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 35 (M35) — Hiring-Manager
+Honeypot.</strong> Graphical abstract — Model 35 (M35) — Hiring-Manager
+Honeypot. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "2027 will be the year of “DMing the hiring manager"" by Katie
+Shwartz (Ecosystem Growth), Part 2, The New Founder Class. Illustrative
+3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M36" class="graphical-abstract">
+<img src="figures/abstracts/M36.png" alt="Full-page graphical abstract for Model 36 (M36) — Revision-History Talent Signal" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 36 (M36) — Revision-History Talent
+Signal.</strong> Graphical abstract — Model 36 (M36) — Revision-History
+Talent Signal. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "The hiring signal is in the edit history" by Charlie Keinath
+(Frontier), Part 2, The New Founder Class. Illustrative 3×3×3 model, not
+an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M37" class="graphical-abstract">
+<img src="figures/abstracts/M37.png" alt="Full-page graphical abstract for Model 37 (M37) — Experience-Seeking Consumer Choice" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 37 (M37) — Experience-Seeking
+Consumer Choice.</strong> Graphical abstract — Model 37 (M37) —
+Experience-Seeking Consumer Choice. Full-page plate: idea in brief,
+decision anatomy, likelihood/transition/prior matrices, closed-loop
+belief updating, chosen EU/IG, t=0 policy probabilities, an
+evidence-derived decision summary, the full state/observation/action
+vocabulary, and provenance. Source: "Experiencemaxxing" by Alex Immerman
+(Growth), Part 2, What We Buy, Watch, and Play. Illustrative 3×3×3
+model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M38" class="graphical-abstract">
+<img src="figures/abstracts/M38.png" alt="Full-page graphical abstract for Model 38 (M38) — Imagine-to-Make Custom Product" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 38 (M38) — Imagine-to-Make Custom
+Product.</strong> Graphical abstract — Model 38 (M38) — Imagine-to-Make
+Custom Product. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "From your imagination to real products almost instantly with
+AI" by Josh Elman (Consumer), Part 2, What We Buy, Watch, and Play.
+Illustrative 3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M39" class="graphical-abstract">
+<img src="figures/abstracts/M39.png" alt="Full-page graphical abstract for Model 39 (M39) — Pre-Intent Proactive Commerce" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 39 (M39) — Pre-Intent Proactive
+Commerce.</strong> Graphical abstract — Model 39 (M39) — Pre-Intent
+Proactive Commerce. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Agents and devices unlock ‘proactive commerce’: buy before you
+ask" by Noah Levine (Frontier), Part 2, What We Buy, Watch, and Play.
+Illustrative 3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M40" class="graphical-abstract">
+<img src="figures/abstracts/M40.png" alt="Full-page graphical abstract for Model 40 (M40) — Agentic Marketplace Mechanism" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 40 (M40) — Agentic Marketplace
+Mechanism.</strong> Graphical abstract — Model 40 (M40) — Agentic
+Marketplace Mechanism. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Mechanism design by agents becomes real" by Pranav Garimidi
+(Frontier), Part 2, What We Buy, Watch, and Play. Illustrative 3×3×3
+model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M41" class="graphical-abstract">
+<img src="figures/abstracts/M41.png" alt="Full-page graphical abstract for Model 41 (M41) — Tiny-Network Trust Filter" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 41 (M41) — Tiny-Network Trust
+Filter.</strong> Graphical abstract — Model 41 (M41) — Tiny-Network
+Trust Filter. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "The rise of the tiny social network" by Joshua Lu (Speedrun),
+Part 2, What We Buy, Watch, and Play. Illustrative 3×3×3 model, not an
+empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M42" class="graphical-abstract">
+<img src="figures/abstracts/M42.png" alt="Full-page graphical abstract for Model 42 (M42) — Conversational Offline Marketplace" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 42 (M42) — Conversational Offline
+Marketplace.</strong> Graphical abstract — Model 42 (M42) —
+Conversational Offline Marketplace. Full-page plate: idea in brief,
+decision anatomy, likelihood/transition/prior matrices, closed-loop
+belief updating, chosen EU/IG, t=0 policy probabilities, an
+evidence-derived decision summary, the full state/observation/action
+vocabulary, and provenance. Source: "AI will bring the rest of the
+offline world online" by Kenan Saleh (Speedrun), Part 2, What We Buy,
+Watch, and Play. Illustrative 3×3×3 model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M43" class="graphical-abstract">
+<img src="figures/abstracts/M43.png" alt="Full-page graphical abstract for Model 43 (M43) — Lab-to-Media Distribution Funnel" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 43 (M43) — Lab-to-Media Distribution
+Funnel.</strong> Graphical abstract — Model 43 (M43) — Lab-to-Media
+Distribution Funnel. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "Research media as access" by Steven Xiao (New Media), Part 2,
+What We Buy, Watch, and Play. Illustrative 3×3×3 model, not an empirical
+forecast.
+</figcaption>
+</figure>
+<figure id="ga-M44" class="graphical-abstract">
+<img src="figures/abstracts/M44.png" alt="Full-page graphical abstract for Model 44 (M44) — Media-Cycle Position Tracker" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 44 (M44) — Media-Cycle Position
+Tracker.</strong> Graphical abstract — Model 44 (M44) — Media-Cycle
+Position Tracker. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "New media gets old (and that’s a good thing)" by Elena Burger
+(New Media), Part 2, What We Buy, Watch, and Play. Illustrative 3×3×3
+model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M45" class="graphical-abstract">
+<img src="figures/abstracts/M45.png" alt="Full-page graphical abstract for Model 45 (M45) — Taste-Details Craft Loop" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 45 (M45) — Taste-Details Craft
+Loop.</strong> Graphical abstract — Model 45 (M45) — Taste-Details Craft
+Loop. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "We move from vibe-coding to vibe-crafting" by Robert Hackett
+(Frontier), Part 2, What We Buy, Watch, and Play. Illustrative 3×3×3
+model, not an empirical forecast.
+</figcaption>
+</figure>
+<figure id="ga-M46" class="graphical-abstract">
+<img src="figures/abstracts/M46.png" alt="Full-page graphical abstract for Model 46 (M46) — Voice-to-Writing Thought Loop" width="1860" height="2556" loading="lazy" decoding="async">
+<figcaption>
+<strong>Graphical abstract — Model 46 (M46) — Voice-to-Writing Thought
+Loop.</strong> Graphical abstract — Model 46 (M46) — Voice-to-Writing
+Thought Loop. Full-page plate: idea in brief, decision anatomy,
+likelihood/transition/prior matrices, closed-loop belief updating,
+chosen EU/IG, t=0 policy probabilities, an evidence-derived decision
+summary, the full state/observation/action vocabulary, and provenance.
+Source: "We’re entering the fourth age of orality" by Tim Sullivan
+(Frontier), Part 2, What We Buy, Watch, and Play. Illustrative 3×3×3
+model, not an empirical forecast.
+</figcaption>
+</figure>
 <h1 id="abstract">Abstract</h1>
 <p><strong>Context.</strong> The two <em>Big Ideas 2027</em> essays from
 Andreessen Horowitz nominate 46 predictions, prescriptions, and theses
@@ -664,12 +1365,14 @@ recomputation, preference gain, and action, policy, and belief
 entropies), compare the refined corpus with a frozen v1 baseline using
 paired and scale-free summaries, and add design-seed, multi-seed (seeds
 0–4), one-factor sensitivity, belief-simplex state-contingency, and
-interoperability sensitivity analyses. Graphics are run-grounded
-visualizations generated from recorded matrices and rollouts: one
-six-panel vector figure per model plus three summary figures. We then
-connect models through typed interoperability ports in cross-model
-chains, comparing coupled runs with autonomous baselines using a
-horizon-1 expected-free-energy coupling protocol.</p>
+interoperability sensitivity analyses. The paper opens with a full-page
+cover graphical abstract and one full-page graphical abstract per idea
+(PDF pages 2–47), followed by run-grounded visualizations generated from
+recorded matrices and rollouts: one six-panel vector figure per model
+plus three summary figures. We then connect models through typed
+interoperability ports in cross-model chains, comparing coupled runs
+with autonomous baselines using a horizon-1 expected-free-energy
+coupling protocol.</p>
 <p><strong>Results.</strong> All 46 models passed the strict GNN
 validator (syntax, required sections, declared conventions) (46/46),
 rendered to PyMDP (46/46), executed (46/46), and completed a seeded
@@ -715,12 +1418,12 @@ seed-dependent, so state-contingent policies should not be mistaken for
 higher empirical quality. The corpus demonstrates that one notation and
 schema can carry heterogeneous domain material through a single
 validation, rendering, execution, refinement, visualization, and
-coupling pipeline with traceable provenance, and its 49 run-grounded
-figures and auto-numbered formalisms make the model mechanics
-inspectable. It does not show that the predictions are correct, that the
-discretization captures the full argument, or that the coupled behavior
-generalizes beyond the protocol. Empirical calibration is the next
-step.</p>
+coupling pipeline with traceable provenance, and its cover and 46
+full-page idea graphical abstracts, 49 run-grounded main figures, and
+auto-numbered formalisms make the model mechanics inspectable. It does
+not show that the predictions are correct, that the discretization
+captures the full argument, or that the coupled behavior generalizes
+beyond the protocol. Empirical calibration is the next step.</p>
 <p><strong>Keywords:</strong> Generalized Notation Notation; active
 inference; categorical POMDP; reproducible research; model cards; a16z
 Big Ideas 2027; interoperability</p>
@@ -2340,8 +3043,33 @@ baselines, alternative edge mappings and chain topologies, replication
 across horizons and seeds, policy-distribution shift measures, and
 ideally exogenous interventions or observational data; the present runs
 establish only mechanism and reproducibility.</p>
-<h2 id="run-grounded-visualization-and-accessibility-protocol">2.7
-Run-grounded visualization and accessibility protocol</h2>
+<h2
+id="run-grounded-visualization-graphical-abstracts-and-accessibility-protocol">2.7
+Run-grounded visualization, graphical abstracts, and accessibility
+protocol</h2>
+<p>The manuscript opens with 47 full-page graphical abstract plates
+generated by <code>scripts/build_graphical_abstracts.py</code> from
+committed evidence: a cover plate (PDF page 1; corpus pipeline,
+single-model anatomy, verified headline counts, and a 46-tile atlas of
+seed-0 action shares coloured by section group) and one plate per idea
+(PDF pages 2–47). Each idea plate is a 6.2 × 8.52 in vector PDF and
+matching 300 dpi PNG combining the idea in brief (the authored thesis
+quoted without truncation), source attribution, six technical panels
+(likelihood, dynamics, log-preference/prior/habit, closed-loop beliefs
+with state/observation/action strips, chosen EU/IG with policy
+confidence, and an evidence-derived decision-at-a-glance panel), the
+full state/observation/action vocabulary, a computed evidence reading
+(seed-0 action counts, grid-optimal action counts over the 231-point
+belief simplex, multi-seed pass count, one-factor sensitivity count, and
+preference gain), provenance, and caveat. Graphical abstract plates are
+unnumbered front-matter plates rather than part of the numbered Figure
+1–49 sequence. In Markdown and HTML they appear in a Graphical Abstracts
+section with short alt text and prose captions; in the PDF the vector
+PDFs are embedded one per page before the table of contents and indexed
+by PDF bookmarks. All text in the plates is at least 7 pt at final print
+size, uses colour-blind-safe redundant encodings consistent with the
+six-panel figures, and is derived from committed evidence rather than
+hand-typed.</p>
 <p>All figures are generated deterministically from committed evidence
 by <code>scripts/build_visualizations.py</code>; no figure is
 hand-edited and no number is invented. Each per-model figure reads the
@@ -2399,10 +3127,13 @@ evidence; <code>scripts/analyze_state_contingency.py</code> and
 scale-free, multi-seed, sensitivity, and paired analyses;
 <code>scripts/build_worked_examples.py</code> produces the one-step
 worked examples; <code>scripts/build_visualizations.py</code> renders
-the 49 figures; and <code>scripts/build_paper.py</code> assembles this
+the 49 main figures; <code>scripts/build_graphical_abstracts.py</code>
+renders the 47 full-page graphical abstract plates (cover + one per
+idea, PNG + PDF); and <code>scripts/build_paper.py</code> assembles this
 paper. A default paper build requires all 46 complete sections, all v3
-evidence JSON files, all per-model evidence files, and both PNG and
-vector PDF copies of all 49 figures; if any input is missing, malformed,
+evidence JSON files, all per-model evidence files, both PNG and vector
+PDF copies of all 49 main figures, and both PNG and vector PDF copies of
+all 47 graphical abstract plates; if any input is missing, malformed,
 non-finite, or inconsistent it exits nonzero and lists the missing or
 invalid inputs. Every JSON load rejects
 <code>NaN</code>/<code>Infinity</code> and validates structure and
@@ -2423,10 +3154,11 @@ is embedded except the evidence <code>generated_at</code> provenance
 value reported explicitly, and <code>SOURCE_DATE_EPOCH</code> is set
 from the manuscript date. The manifest records SHA-256 hashes of every
 input (corpus, sections, model files, narrative/support files, every
-evidence JSON, and all 49 PNG + 49 PDF figures), hashes of the
-deterministic text outputs (Markdown, LaTeX, HTML, and all model cards),
-and tool versions; PDF bytes depend on the LaTeX engine/bundle and are
-treated separately with a documented caveat.
+evidence JSON, all 49 main PNG + 49 main PDF figures, and all 47
+graphical abstract PNG + 47 PDF plates), hashes of the deterministic
+text outputs (Markdown, LaTeX, HTML, and all model cards), and tool
+versions; PDF bytes depend on the LaTeX engine/bundle and are treated
+separately with a documented caveat.
 <code>scripts/build_paper.py --check</code> recomputes input hashes to
 detect stale manuscripts after any evidence, section, narrative, or
 figure change, verifies deterministic output hashes, and checks that all
@@ -17764,7 +18496,7 @@ demonstration, and empirical support—is the main lesson of the
 exercise.</p>
 <h1 id="data-and-code-availability">Data and Code Availability</h1>
 <p>All artifacts generated or analyzed in this study are in the
-<code>gnn-a16z-2027</code> repository. Manuscript version 3.0, dated
+<code>gnn-a16z-2027</code> repository. Manuscript version 3.1, dated
 2026-12-24; evidence records GNN 2026.12.16 (commit
 <code>e218900b5a99</code>) and PyMDP 1.0.5. Input and deterministic
 output SHA-256 digests are recorded in
@@ -17802,8 +18534,10 @@ summary diagnostic analysis), <code>run_robustness.py</code>
 contingency and scale-free normalized metrics),
 <code>run_interop.py</code>, <code>run_interop_sensitivity.py</code>,
 <code>build_worked_examples.py</code> (one-step worked calculations),
-<code>build_visualizations.py</code> (deterministic PNG + vector PDF
-rendering), <code>build_repo.py</code> (catalog and model README
+<code>build_visualizations.py</code> (deterministic main-figure PNG +
+vector PDF rendering), <code>build_graphical_abstracts.py</code>
+(full-page cover and per-idea graphical abstract PNG + vector PDF
+plates), <code>build_repo.py</code> (catalog and model README
 consistency checks and generation), and <code>build_paper.py</code>,
 together with the repository’s other integration scripts.
 <code>src/gnn_a16z_2027/formalisms.py</code> is the canonical
@@ -17842,19 +18576,28 @@ schemas are documented in <code>docs/active_inference_metrics.md</code>,
 <code>docs/state_contingency_analysis.md</code>,
 <code>docs/interoperability.md</code>, and
 <code>docs/interop_sensitivity.md</code>.</li>
-<li><strong>Figures.</strong> <code>manuscript/figures/</code> holds the
-49 committed run-grounded figures as 300 dpi PNGs for Markdown/HTML
+<li><strong>Figures and graphical abstracts.</strong>
+<code>manuscript/figures/</code> holds the 49 committed run-grounded
+main figures as 300 dpi PNGs for Markdown/HTML
 (<code>fig_corpus_map.png</code>,
 <code>fig_active_inference_dashboard.png</code>,
 <code>fig_interop_chains.png</code>, and <code>models/M01.png</code>
 through <code>models/M46.png</code>) and as matching vector PDFs for
 LaTeX (<code>pdf/fig_*.pdf</code> and <code>models_pdf/M01.pdf</code>
-through <code>models_pdf/M46.pdf</code>). They are deterministic outputs
-of <code>scripts/build_visualizations.py</code>, documented in
-<code>docs/visualization.md</code>; the manuscript embeds all of them.
-The HTML edition references relative <code>figures/...</code> paths with
-short alt text, width/height attributes, and embedded CSS/MathML rather
-than base64 image data.</li>
+through <code>models_pdf/M46.pdf</code>), produced deterministically by
+<code>scripts/build_visualizations.py</code> and documented in
+<code>docs/visualization.md</code>. It also holds 47 full-page graphical
+abstract plates: the cover (<code>graphical_abstract_cover.png</code>
+and <code>.pdf</code>; PDF page 1) and one plate per idea under
+<code>abstracts/M01</code> through <code>abstracts/M46</code> (PNG and
+vector PDF; PDF pages 2–47), produced deterministically by
+<code>scripts/build_graphical_abstracts.py</code> from the same
+committed evidence. The manuscript embeds all of them: the PDF uses the
+vector PDFs, while the Markdown and HTML editions reference relative
+<code>figures/...</code> PNG paths with short alt text, width/height
+attributes, prose captions, and embedded CSS/MathML rather than base64
+image data. Graphical abstract plates are unnumbered front-matter plates
+separate from the numbered Figure 1–49 sequence.</li>
 <li><strong>Generated manuscript and model cards.</strong> The build
 writes <code>manuscript/gnn-a16z-2027.md</code>,
 <code>manuscript/gnn-a16z-2027.tex</code>,
@@ -17891,9 +18634,11 @@ pointing at a Generalized Notation Notation repository whose
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$PY</span><span class="st">&quot;</span> scripts/build_worked_examples.py <span class="at">--check</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$PY</span><span class="st">&quot;</span> scripts/build_visualizations.py <span class="at">--verbose</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$PY</span><span class="st">&quot;</span> scripts/build_visualizations.py <span class="at">--check</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$PY</span><span class="st">&quot;</span> scripts/build_repo.py <span class="at">--check</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$PY</span><span class="st">&quot;</span> scripts/build_paper.py</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$PY</span><span class="st">&quot;</span> scripts/build_paper.py <span class="at">--check</span></span></code></pre></div>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$PY</span><span class="st">&quot;</span> scripts/build_graphical_abstracts.py <span class="at">--verbose</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$PY</span><span class="st">&quot;</span> scripts/build_graphical_abstracts.py <span class="at">--check</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$PY</span><span class="st">&quot;</span> scripts/build_repo.py <span class="at">--check</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$PY</span><span class="st">&quot;</span> scripts/build_paper.py</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$PY</span><span class="st">&quot;</span> scripts/build_paper.py <span class="at">--check</span></span></code></pre></div>
 <p>The baseline comparison file
 <code>evidence/baseline_v1_active_inference.json</code> is captured from
 the frozen v1 evidence
@@ -17902,7 +18647,8 @@ without overwriting the per-model refined files) and is kept unchanged
 when refined evidence is re-analyzed. The default
 <code>scripts/build_paper.py</code> build requires all 46 complete
 sections (including <code>active_inference</code>), all v3 evidence
-summaries and per-model files, all 49 PNG and PDF figures, and all
+summaries and per-model files, all 49 main PNG and PDF figures, all 47
+graphical abstract PNG and PDF plates (cover + 46 ideas), and all
 narrative/support sources; it exits nonzero and lists missing or invalid
 inputs otherwise.
 <code>scripts/build_paper.py --allow-partial --out-dir &lt;dir&gt;</code>
