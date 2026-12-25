@@ -63,7 +63,7 @@ gnn_model:
   actions:
   - index: 0
     name: Sustain and stabilize cultures
-    meaning: Invest in microfluidics and bio-manufacturing to keep neuron cultures alive and mature fragile demos into viable assays, with silicon as the outside option.
+    meaning: Invest in microfluidics and bio-manufacturing to keep neuron cultures alive and mature fragile demos into viable assays.
   - index: 1
     name: Validate in drug discovery and testing
     meaning: Advance neuron-on-chip tissue assays into drug discovery and testing applications.
@@ -71,47 +71,56 @@ gnn_model:
     name: Scale toward new architecture
     meaning: Invest in scaling bio-computing toward a general transistor-supplanting architecture.
   preference: >-
-    C favors commercial validation: o2 (commercial traction) is most preferred, o1
-    (validation signal) next, and o0 (viability failure) least preferred.
+    C = (-2.1, 0.25, 2.3) favors commercial validation: o2 (commercial traction) is most
+    preferred, o1 (validation signal) next, and o0 (viability failure) least preferred.
   dynamics: >-
-    B encodes action-conditioned viability and traction: sustaining and stabilizing
-    cultures moves a fragile s0 demo toward a viable s1 assay and can hold s1, but
-    maintenance alone cannot keep a commercial architecture alive; validating in drug
-    discovery and testing is premature from s0, sustains s1, and is what keeps s2 alive
-    through contracts and revenue; scaling toward a new architecture moves s1 strongly to
-    s2, mostly fails from a fragile s0 base, and erodes s2 when repeated without culture
-    maintenance.
+    B encodes action-conditioned viability and traction. u0 sustain and stabilize cultures
+    matures fragile s0 into viable s1 (next s1 0.76), holds s1 (0.68), but cannot hold
+    commercial s2 (next s1 0.54, s2 0.28). u1 validate in drug discovery is premature from
+    s0 (stays s0 0.74), sustains s1 (0.64), and keeps s2 alive through contracts and
+    revenue (next s2 0.58, s1 0.34). u2 scale toward a new architecture mostly fails from
+    s0 (stays s0 0.68), converts s1 strongly to s2 (0.72), and erodes s2 when repeated
+    without maintenance (next s2 0.40, s1 0.46).
   prior: >-
-    D starts mostly in the fragile tissue-demo state, reflecting the essay's warning
-    that living things die and that bio-computing is only now approaching first
-    commercial traction.
+    D = (0.52, 0.31, 0.17) starts mostly in the fragile tissue-demo state, reflecting the
+    essay's warning that living things die and that bio-computing is only now approaching
+    first commercial traction.
   key_tradeoff: >-
     Investing in microfluidics and bio-manufacturing to keep fragile tissue alive, and in
     drug-discovery validation, versus scaling toward a transistor-supplanting architecture
     before viability is proven; the silicon fallback is an outside option rather than a
-    modeled action because it is dominated once cultures can be sustained.
+    modeled action because the essay's decision is whether and how far to push the
+    bio-computing gate.
   horizon: 12
 active_inference:
   inference_problem: >-
-    The venture lead cannot directly see whether a neuron-on-chip platform is a fragile
-    tissue demo, a viable large-scale assay, or a commercial architecture; viability
-    failures, validation signals, and commercial traction are noisy indicators that must
-    be integrated to estimate maturity.
+    A venture or platform lead gating neuron-on-chip investment must estimate tissue
+    maturity without direct access to culture health: viability failures, assay validation
+    signals, and commercial traction each carry noise, and the starting belief is dominated
+    by the fragile-demo state because living cultures can die.
   epistemic_value: >-
-    Sustaining cultures and running validation assays generate the observations that
-    separate fragile tissue from genuinely viable cultures, and the information-gain term
-    rewards the step that most clearly reveals whether microfluidics, bio-manufacturing,
-    and tissue viability are mature enough to merit scaling.
+    Scaling toward a new architecture is the most informative move on our belief grid,
+    winning the IG comparison at 160 of 231 points (grid mean 0.512 vs 0.499 for validation
+    and 0.395 for sustaining cultures) because its result can land in fragile, viable, or
+    commercial readouts. Validation is the IG leader across 71 mid-maturity points,
+    including pure s1 (0.405 vs 0.383 for sustaining and 0.330 for scaling), while
+    sustaining cultures never tops IG anywhere on the grid (0/231); its role is purely
+    pragmatic survival at s0.
   pragmatic_value: >-
-    C ranks commercial traction above validation signal and above viability failure;
-    sustaining cultures builds the viable assay, scaling converts it into a commercial
-    architecture, and validation contracts are what keep commercial traction alive.
+    Under C = (-2.1, 0.25, 2.3), sustaining cultures is the only move with positive EU at
+    pure fragile s0 (0.187 vs -0.935 for scaling and -1.088 for validation) because it
+    keeps tissue alive long enough to mature. Scaling converts viable s1 into commercial
+    traction (EU 1.349 at pure s1), and validation holds s2 through contracts and revenue
+    (EU 1.083 at pure s2). The prior D leaves sustaining (0.451) and scaling (0.546)
+    close, so the opening observation resolves the route.
   policy_reading: >-
-    The expected policy sustains and stabilizes cultures while the platform is fragile,
-    scales once a viable large-scale assay is evident, then validates in drug discovery and
-    testing to keep commercial traction, returning to culture work when viability decays.
-    Repeated premature scaling from a fragile state, or permanent maintenance without any
-    scale-up, would indicate the model is ignoring its belief about tissue maturity.
+    Design intent is a validation gate: stabilize fragile cultures, scale once a viable
+    large-scale assay is evident, and validate to preserve commercial traction, returning
+    to culture work if viability slips. The seed-0 run yields u0=3, u1=4, u2=5 over trace
+    2-0-2-1-1-0-2-1-1-2-0-2, with mean chosen EU 0.855 and IG 0.398, so every gate action
+    is used. Seed 4 begins without the fragile state and leans on validation, a
+    belief-contingent shift rather than a collapse; remaining stuck in maintenance without
+    scale-up or scaling from a fragile base would signal failed inference.
 interoperability:
   consumes:
   - port: tissue_viability_signal
@@ -142,18 +151,17 @@ evaluation:
   - energy efficiency relative to silicon compute
 assumptions_and_limits:
   - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the essay's validation-gate
-    decision; it is not an empirical forecast of bio-computing viability or market
-    adoption. Its v2 refinement makes action suitability state-contingent, so the simulated
-    policy switches among sustaining cultures, validation, and scaling as beliefs about
-    maturity change.
+    Illustrative 3x3x3 POMDP of the bio-computing validation gate, not an empirical
+    forecast of tissue viability, commercial adoption, or silicon replacement; seeds 0-4
+    pass the recorded behavioral, preference-gain, and EFE-consistency checks.
   - >-
-    The model collapses microfluidics, bio-manufacturing, tissue viability, and
-    commercial adoption into three states and three actions and does not model the
-    80-year history or the 100M-neuron claim quantitatively.
+    Microfluidics, bio-manufacturing, viability, and commercial traction are compressed
+    into three states and actions; the 80-year history and 100M-neuron claim are not
+    modeled numerically.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative
-    claims, not estimates fitted to biological or commercial data.
+    All parameter values are illustrative priors, not fitted to biological or market
+    data; the silicon fallback is an outside option rather than a fourth action.
   - >-
-    The transistor-supplanting architecture is represented as a high-maturity state, not
-    as a distinct technology roadmap.
+    Sustaining cultures is deliberately not IG-maximal anywhere on the simplex even
+    though it is pragmatically necessary from s0; epistemic prose follows the computed
+    grid ranking rather than an intuition that maintenance is the probe.

@@ -53,13 +53,13 @@ gnn_model:
   observations:
   - index: 0
     name: Clean single-agent success
-    meaning: A single-agent attempt solves the task cheaply and quickly, indicating a routine task.
+    meaning: A single-agent attempt solves the task cleanly and efficiently, indicating a routine task.
   - index: 1
     name: Partial progress or small-team gain
-    meaning: A single agent struggles while a small coordinated team makes measurable progress.
+    meaning: A single agent stalls while partial progress or a small coordinated team makes measurable headway.
   - index: 2
     name: Repeated single-agent failure
-    meaning: Single-agent attempts stall, the signature of a frontier task.
+    meaning: Single-agent attempts stall repeatedly, the signature of a frontier task.
   actions:
   - index: 0
     name: Single agent
@@ -71,20 +71,20 @@ gnn_model:
     name: Large coordinated swarm
     meaning: Assign a large swarm with shared coordination to a frontier task.
   preference: >-
-    C favors efficient task resolution: o0 (clean single-agent success) is most
-    preferred, o1 (partial progress or small-team gain) next, and o2 (repeated
-    single-agent failure) least preferred.
+    C = (1.9, 0.85, -1.55) favors efficient task resolution: o0 (clean
+    single-agent success) is most preferred, o1 (partial progress or small-team gain)
+    next, and o2 (repeated single-agent failure) least preferred.
   dynamics: >-
-    B encodes action-conditioned progress with a built-in frontier ladder: a single agent
-    mostly sustains routine work in s0 but barely moves s1 or s2, so clearing routine work
-    can expose the next, harder slice; a small swarm pulls near-frontier work back to s0
-    and makes partial progress on s2; a large swarm converts frontier work toward s1 and
-    s0 but adds churn on routine s0 work and can confuse near-frontier s1 work. Each
-    action is right-sized only for one inferred position.
+    B is right-sized with over-provisioning churn. u0 single agent keeps routine work
+    routine (next s0 0.67 from s0) but stalls near-frontier work (s1 0.86) and frontier
+    work (s2 0.92). u1 small swarm cracks near-frontier s1 to s0 (0.66), makes partial
+    progress from s2 to s1 (0.84), and adds coordination churn from routine s0 (next s1
+    0.62). u2 large swarm cracks frontier s2 to s0 (0.88) and some s1 (0.11), but
+    over-provisions routine s0 (next s2 0.60) and near-frontier s1 (next s2 0.40).
   prior: >-
-    D spreads mass across all three positions (0.45 routine, 0.35 near-frontier, 0.20
-    frontier), with routine work the largest single share but enough near-frontier and
-    frontier mass that the orchestrator must infer the position rather than assume it.
+    D = (0.32, 0.31, 0.37) puts the largest single share on frontier work because the
+    allocator is invoked when a swarm deployment is under consideration, while routine
+    and near-frontier mass keep the task position genuinely uncertain.
   key_tradeoff: >-
     Paying swarm coordination cost and latency to crack tasks a single agent cannot
     finish versus defaulting to a single agent and leaving frontier problems unsolved, or
@@ -93,27 +93,33 @@ gnn_model:
   horizon: 12
 active_inference:
   inference_problem: >-
-    The orchestrator cannot directly observe where a task sits relative to the current
-    model frontier; it must infer whether observed progress signals come from a routine
-    task that a single agent solved cleanly, a near-frontier task yielding partial
-    progress, or a frontier task causing repeated failures, under noisy readouts and
-    shifting model generations.
+    An engineering lead assigning agents to a task cannot read the task's frontier
+    position directly off the work order. Progress signals are noisy: clean single-agent
+    success points toward routine work, partial progress toward near-frontier work, and
+    repeated single-agent failure toward the frontier, but one readout never settles the
+    position and the prior mixes all three.
   epistemic_value: >-
-    Allocating a small or large team produces progress readouts that separate the three
-    positions: the information-gain term rewards the allocation whose success or failure
-    most sharply distinguishes routine, near-frontier, and frontier work, so a small team
-    is tried before a large one while the belief is still spread.
+    Information gain is not why the small team is tried first. On the 231-point belief
+    grid the large swarm is IG-maximal at 192 points (grid mean 0.695, vs 0.628 for single
+    agent and 0.612 for small swarm), because large-swarm outcomes scatter across all three
+    progress readouts; at the broad prior D its IG is 0.781. The small swarm's IG edge is
+    confined to corner beliefs (37 grid points; 0.579 at pure routine s0 and 0.322 at pure
+    frontier s2), so its broad-prior selection is pragmatic.
   pragmatic_value: >-
-    C ranks clean single-agent success above partial progress and above repeated
-    failure; actions achieve this by matching allocation size to the inferred task state
-    so that routine work stays on a single agent and coordinated swarms resolve
-    near-frontier and frontier tasks.
+    Clean resolution carries the top preference in C = (1.9, 0.85, -1.55). Before seeing
+    progress, the small swarm gets the highest expected utility (0.844, against 0.466 for
+    a large swarm and 0.293 for a single agent) because it fits near-frontier work without
+    over-provisioning, and it takes 0.98 of the prior policy mass. Once the belief is pure,
+    the single agent owns routine s0 and the large swarm owns frontier s2.
   policy_reading: >-
-    A genuine Active Inference policy re-sizes as belief moves along the ladder: a single
-    agent while work looks routine, a small swarm when near-frontier progress appears, and
-    a large swarm when repeated failure marks frontier work, then back down as work is
-    resolved. A fixed allocation that ignores progress signals, or persistent single-agent
-    lock-in on frontier failures, would indicate the model is not adapting.
+    The designed behavior right-sizes the team as progress readouts arrive: small swarm
+    while the position is uncertain, single agent when routine work is indicated, large
+    swarm when failures mark frontier work. On seed 0 the realized allocation sequence is
+    2-0-1-0-0-0-0-1-2-0-0-1, giving u0=7, u1=3, u2=2 with mean chosen EU 1.344 and IG
+    0.506; all three team sizes appear. The policy posterior is nearly deterministic
+    (normalized policy entropy 0.008), so the switching reflects readout-driven belief
+    changes rather than action-sampling noise; a fixed team size ignoring progress signals
+    would be the diagnostic failure.
 interoperability:
   consumes:
   - port: task_difficulty_signal
@@ -145,18 +151,19 @@ evaluation:
   - share of swarm deployments on tasks where single-agent attempts fail
 assumptions_and_limits:
   - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the essay's allocation
-    logic; it is not an empirical forecast of agent performance or swarm economics. Its
-    v2 refinement makes allocation suitability state-contingent, so the simulated policy
-    switches among single-agent, small-swarm, and large-swarm allocations as beliefs
-    about task difficulty change.
+    Coarse 3x3x3 illustrative POMDP of the essay's frontier-allocation logic, not an
+    empirical forecast of agent economics; the v3 matrices pass the recorded behavioral,
+    preference-gain, and EFE-consistency checks on seeds 0-4.
   - >-
-    The model reduces task difficulty to three states and collapses swarm size,
-    coordination protocol, and model generation into three actions and a fixed
-    transition structure.
+    Swarm size, coordination protocol, model generation, and dollar or latency cost
+    collapse into three actions and fixed transitions; wrong-sized allocations become
+    churn or stalls rather than explicit cost terms.
   - >-
-    Matrix entries are illustrative priors encoding the essay's qualitative claims, not
-    estimates fitted to benchmark data such as the cited SQL-library bug-fixing test.
+    Transition and observation probabilities are hand-set qualitative priors, not fitted
+    to the SQL-library benchmark or agent-count anecdotes; D deliberately weights frontier
+    highest (0.37) to represent an allocator choosing among swarm candidates, an
+    illustrative modeling choice rather than a base rate over all tasks.
   - >-
-    The essay's specific benchmark and agent-count anecdotes are not represented
-    numerically, and the model does not test whether the predictions hold.
+    Epistemic statements describe the 231-point belief grid for these matrices only;
+    large swarm being IG-maximal on most points is a property of this model, not a general
+    theorem about swarms.
