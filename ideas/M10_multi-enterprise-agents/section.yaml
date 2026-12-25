@@ -64,7 +64,7 @@ gnn_model:
   actions:
   - index: 0
     name: Deny or require manual approval
-    meaning: "Block the action and wait for a human to approve it, which is safe but slow and prevents autonomous overnight work."
+    meaning: "Block the action and wait for a human to approve it or for a complete credential, which is safe but slow and prevents autonomous overnight work."
   - index: 1
     name: Accept self-reported authority
     meaning: "Allow the action based on the provider agent's unverified claim, which is fast but risky when authority is revoked or overbroad."
@@ -72,47 +72,56 @@ gnn_model:
     name: Verify signed delegation and enforce limits
     meaning: "Check cryptographic delegation, scope, validity, and the shared permission record, then allow only if authority verifies."
   preference: >-
-    C favors valid verifiable delegation: o2 (valid delegation) is preferred to o1
-    (partial or ambiguous credential), which is preferred to o0 (verification failure).
+    C = (-2.3, -0.2, 2.4) favors valid verifiable delegation: o[2] (valid delegation)
+    is most preferred, o[1] (partial or ambiguous credential) is intermediate, and
+    o[0] (verification failure) is least preferred.
   dynamics: >-
-    B makes denying or requiring manual approval the appropriate response to invalid
-    or revoked authority, triggering a documented resubmission that moves the request
-    into partial authority, and makes cryptographic verification the strongest route
-    from partial authority to verifiably authorized execution while sustaining valid
-    authority. Accepting self-reported authority is fast but leaves invalid and
-    ambiguous authority unverified and erodes valid delegation, while valid authority
-    can drift back into partial or invalid requests over time.
+    B makes denying or requiring manual approval u[0] the favored response to invalid
+    authority s[0], prompting a fuller credential or review that moves s[0] toward
+    ambiguous s[1] (0.52) while being slow on s[1] and blocking verified s[2].
+    Accepting self-reported authority u[1] leaves invalid and ambiguous claims largely
+    unresolved while risking superficial acceptance. Verifying signed delegation and
+    enforcing limits u[2] keeps invalid s[0] blocked (0.88 stay), is the strongest
+    route from ambiguous s[1] to verified s[2] (0.52), and maintains verified s[2]
+    (0.88).
   prior: >-
-    D starts with substantial mass on invalid and ambiguous authority because existing
-    identity systems were built for a single organization and break down across
-    company boundaries.
+    D = (0.66, 0.22, 0.12) starts with substantial mass on invalid and ambiguous
+    authority, reflecting that existing identity systems were built for a single
+    organization and break down across company boundaries, while allowing a small
+    chance that authority is already valid.
   key_tradeoff: >-
-    Fast autonomous execution based on provider claims or blanket denial versus
-    cryptographic verification of delegated authority and limits that enables safe
-    action without waiting for a human.
+    Blocking and escalating to manual approval when authority looks invalid or
+    questionable versus running cryptographic verification that resolves ambiguity
+    and enables safe autonomous action without waiting for a human, while never
+    trusting an unverified self-report.
   horizon: 12
 active_inference:
   inference_problem: >-
-    The receiving enterprise's authorization gate must infer whether the presented
-    authority is invalid or revoked, ambiguous or partial, or verifiably authorized
-    within limits, because a provider's claim does not reveal whether the delegation
-    chain is still valid and in scope.
+    The authorization gate must infer whether the presented authority is invalid or
+    revoked (s[0]), ambiguous or partial (s[1]), or verifiably authorized within
+    limits (s[2]), observing only noisy verification outcomes: verification failure
+    (o[0]), a partial or ambiguous credential (o[1]), or valid delegation (o[2]).
+    Evidence can be missing, stale, or only partially presented across company
+    boundaries, so the true authority status is uncertain.
   epistemic_value: >-
-    Checking signature, scope, expiry, revocation, and the shared permission record
-    produces observations that distinguish valid delegation from ambiguous or stale
-    claims. Expected state information gain rewards verification while authority is
-    partial, because verification best resolves whether the action is actually
-    authorized.
+    Verification checks and requests for complete credentials produce observations
+    that separate stale or out-of-scope authority from genuinely delegated authority.
+    Information gain IG(u)=I(S';O) rewards clarification that reduces ambiguity, while
+    accepting self-reported authority produces little resolving evidence and risks
+    treating an unverified claim as authorized.
   pragmatic_value: >-
-    C prefers valid delegation (o2) over a partial credential (o1) and a verification
-    failure (o0). Denying invalid requests and verifying partial ones move the gate
-    toward valid, enforced delegation, while accepting self-reported authority
-    leaves the request in an unverified condition.
+    C prefers valid delegation o[2] over ambiguous credentials o[1] and verification
+    failure o[0]. Denying or requesting proof u[0] moves invalid s[0] toward
+    resolvable ambiguity s[1], and cryptographic verification u[2] moves ambiguous
+    s[1] to verified s[2] and maintains s[2], while accepting self-report u[1] cannot
+    reach preferred observations reliably.
   policy_reading: >-
-    The policy should deny or escalate when authority appears invalid, verify when
-    the credential is partial, and keep verifying and enforcing limits once authority
-    is valid. Accepting self-reported authority should be dominated; the rollout
-    should switch between denial and verification as the inferred status changes.
+    A reader should expect the gate to deny or require manual approval while belief
+    is concentrated on invalid s[0], then switch to verifying signed delegation and
+    enforcing limits as soon as ambiguity s[1] or valid delegation s[2] becomes
+    credible, with occasional returns to denial if verification indicates stale
+    authority. The risky shortcut u[1] should not be selected, showing that the policy
+    is driven by inferred authority status rather than speed alone.
 interoperability:
   consumes:
   - port: delegation_credential_signal
@@ -155,10 +164,8 @@ assumptions_and_limits:
     involves customers, providers, and receiving systems as distinct parties with
     different information.
   - >-
-    Matrix entries are hand-set illustrative priors chosen to encode the contrast
-    between unverified self-report and verifiable delegation, not measured security
-    outcomes.
-  - >-
-    The v2 Active Inference refinement reshaped the transitions so denial, verification,
-    and self-report acceptance have distinct state-contingent consequences, making
-    the gate's policy adapt to inferred authority status; values remain illustrative.
+    In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so
+    denying, self-report acceptance, and cryptographic verification are
+    state-contingent; the matrix entries remain hand-set illustrative priors chosen to
+    encode the contrast between unverified self-report and verifiable delegation, not
+    measured security outcomes.

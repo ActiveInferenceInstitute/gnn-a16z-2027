@@ -72,46 +72,53 @@ gnn_model:
     name: Release into watercooler space
     meaning: "Let information spread loosely from agent to agent in a shared space where unexpected conversations can occur."
   preference: >-
-    C favors fruitful serendipity: o2 (unexpected fruitful connection) is preferred to
-    o1 (adjacent half-relevant signal), which is preferred to o0 (exact echo only).
+    C = (-2.1, 0.2, 2.3) favors fruitful serendipity: o[2] (unexpected fruitful
+    connection) is most preferred, o[1] (adjacent half-relevant signal) is
+    intermediate, and o[0] (exact echo only) is least preferred.
   dynamics: >-
-    B makes direct precision retrieval keep or return the agent to the narrow
-    retrieval loop, makes fuzzy adjacent search the main path from narrow retrieval
-    into loose shared-space exposure, and makes release into a shared watercooler
-    space the strongest route from loose exposure to fruitful unexpected connection.
-    Fruitful connections persist but drift back out of the loop as the next request
-    arrives, so the broker must keep re-exposing its agents.
+    B makes direct precision retrieval u[0] keep or return the agent to the narrow
+    retrieval loop s[0] (0.86 from s[0]) and collapse exposure or connection. Fuzzy
+    adjacent search u[1] is the strongest path from narrow s[0] into loose exposure
+    s[1] (0.34) and can occasionally reach fruitful connection s[2] (0.28 from s[1]),
+    but it disturbs s[2]. Release into the shared watercooler u[2] is weak from narrow
+    s[0] (0.70 stays s[0]), is the strongest path from loose exposure s[1] to fruitful
+    connection s[2] (0.55), and strongly maintains s[2] (0.84).
   prior: >-
-    D starts with most mass on the narrow retrieval loop, matching the claim that most
-    agents today are built for precision and retrieve exactly what they were asked for.
+    D = (0.68, 0.20, 0.12) starts with most mass on the narrow retrieval loop s[0],
+    matching the claim that most agents today are built for precision and retrieve
+    exactly what they were asked for, while allowing uncertainty over loose exposure
+    and fruitful connection.
   key_tradeoff: >-
-    Precise, predictable retrieval that answers the stated request versus exposing
-    agents to loose, fuzzy, agent-to-agent environments where unexpected encounters
+    Precise, predictable retrieval that answers the stated request versus fuzzy
+    search and loose agent-to-agent watercooler exposure where unexpected encounters
     may be fruitful but are less controlled.
   horizon: 12
 active_inference:
   inference_problem: >-
-    The serendipity broker must infer whether an agent is stuck in a narrow retrieval
-    loop, circulating in loose shared-space exposure, or has reached a fruitful
-    unexpected connection, because the broker observes only noisy echoes, adjacent
-    signals, and occasional cross-context matches.
+    The serendipity broker must infer whether the agent is confined to a narrow
+    retrieval loop (s[0]), circulating in loose shared-space exposure (s[1]), or in a
+    fruitful unexpected connection (s[2]), observing only noisy readouts: exact echo
+    only (o[0]), an adjacent half-relevant signal (o[1]), or an unexpected fruitful
+    connection (o[2]). An adjacent match may be useful or noise, so the environment
+    state is uncertain.
   epistemic_value: >-
-    Fuzzy adjacent search and release into a watercooler space create observations
-    that distinguish mere echoes from genuinely adjacent context and fruitful
-    connections. Expected state information gain rewards routing that reveals what
-    lies outside the original request while precision retrieval remains locked in
-    the narrow loop.
+    Fuzzy adjacent search and watercooler release generate observations that reveal
+    whether an item is merely an adjacent echo or a genuinely cross-context match.
+    Information gain IG(u)=I(S';O) rewards exposure to loose shared spaces where the
+    returned signal separates narrow retrieval, loose exposure, and fruitful
+    connection, rather than precision retrieval that repeats what was already known.
   pragmatic_value: >-
-    C prefers unexpected fruitful connection (o2) over an adjacent half-relevant
-    signal (o1) and an exact echo only (o0). Fuzzy search moves the narrow loop into
-    loose exposure, and watercooler release moves loose exposure toward fruitful
-    connection.
+    C prefers unexpected fruitful connection o[2] over an adjacent signal o[1] and an
+    exact echo o[0]. Fuzzy search u[1] moves narrow s[0] into loose exposure s[1],
+    watercooler release u[2] moves s[1] into fruitful s[2] and sustains it, while
+    precision retrieval u[0] preserves or restores the narrow loop.
   policy_reading: >-
-    The policy should use fuzzy search while the agent is narrow, then release it
-    into the shared space once loose exposure is established. Direct precision
-    retrieval remains a habit but should not dominate; a useful rollout shows the
-    broker switching out of the narrow loop as the inferred information environment
-    changes.
+    A reader should expect the broker to choose fuzzy adjacent search while belief is
+    concentrated on narrow s[0], switch to watercooler release once loose exposure
+    s[1] or fruitful connection s[2] is credible, and return to fuzzy search if
+    precision retrieval or a noisy observation collapses the belief back to narrow.
+    Precision-only retrieval at every step would indicate the model ignored the value
+    of engineered serendipity.
 interoperability:
   consumes:
   - port: agent_context_profile
@@ -153,10 +160,7 @@ assumptions_and_limits:
     Whether an encounter is fruitful is treated as an observable state of the moment
     rather than a long-horizon outcome judged later.
   - >-
-    The v2 Active Inference refinement reshaped the transitions so fuzzy search and
-    watercooler release each dominate in a different inferred information state,
-    making the routing policy adaptive rather than collapsing onto precision
-    retrieval; values remain illustrative.
-  - >-
-    Matrix entries are hand-set illustrative priors, not measured retrieval or
-    serendipity rates.
+    In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so
+    fuzzy search, watercooler release, and precision retrieval have state-contingent
+    suitability; the entries remain hand-set illustrative priors, not measured
+    retrieval or serendipity rates.

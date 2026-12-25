@@ -74,46 +74,52 @@ gnn_model:
     name: Make the introduction
     meaning: "Bring the intro to both people once both sides would say yes, and learn from the outcome."
   preference: >-
-    C favors mutual consent: o2 (mutual yes) is preferred to o1 (one-sided or
-    uncertain signal), which is preferred to o0 (no overlap or decline).
+    C = (-2.3, 0.1, 2.3) favors mutual consent: o[2] (mutual yes) is most preferred,
+    o[1] (one-sided or uncertain signal) is intermediate, and o[0] (no overlap or
+    decline) is least preferred.
   dynamics: >-
-    B makes broad scanning the main route from unsurfaced overlap to an identified
-    match, makes private agent-to-agent comparison the strongest route from
-    identified overlap to confirmed mutual consent, and makes making an introduction
-    early, without confirmed consent, likely to be declined and regress toward no
-    overlap. Introductions with mutual consent persist while drifting back toward an
-    identified overlap as the next person worth knowing comes into view, so discovery
-    keeps cycling.
+    B makes broad scanning u[0] the strongest route from unsurfaced overlap s[0] to
+    an identified match s[1] (0.58) and keeps s[1] under review (0.60), though it
+    erodes confirmed consent s[2]. Private agent-to-agent comparison u[1] is modest
+    from s[0] (0.40 to s[1]) but is the strongest route from identified overlap s[1]
+    to confirmed mutual consent s[2] (0.62), while disturbing s[2]. Making the
+    introduction u[2] early from s[0] or s[1] risks decline and regresses (0.40 from
+    s[1] to s[0]), but strongly maintains mutual consent s[2] (0.87).
   prior: >-
-    D starts with most mass on the unsurfaced-overlap state, reflecting the claim
-    that most people who should know each other have not met and that discovery
-    usually depends on luck.
+    D = (0.66, 0.22, 0.12) starts with most mass on the unsurfaced-overlap state s[0],
+    reflecting the claim that most people who should know each other have not met and
+    that discovery usually depends on luck, while retaining uncertainty over
+    identified overlap and consent.
   key_tradeoff: >-
-    Scanning broadly and making introductions quickly to capture opportunities
-    versus doing private agent-to-agent consent checks and withholding the intro
-    unless both sides would say yes, protecting scarce attention and trust.
+    Scanning broadly and making introductions quickly to capture opportunities versus
+    doing private agent-to-agent consent checks and withholding the intro unless both
+    sides would say yes, protecting scarce attention and trust.
   horizon: 12
 active_inference:
   inference_problem: >-
-    The introduction agent must infer whether an overlap is unsurfaced, whether an
-    overlap has been identified but consent is unconfirmed, or whether mutual consent
-    is confirmed, because each person's willingness to connect is private and
-    agent-to-agent signals are noisy or one-sided.
+    The introduction agent must infer whether an overlap is still unsurfaced (s[0]),
+    has been identified while consent remains unconfirmed (s[1]), or has confirmed
+    mutual consent (s[2]), observing only noisy signals: no overlap or decline
+    (o[0]), a one-sided or uncertain signal (o[1]), or a mutual yes (o[2]). A
+    promising overlap in context does not show whether the other person would
+    actually welcome an introduction.
   epistemic_value: >-
-    Scanning surfaces candidate overlaps, and private agent-to-agent comparison
-    resolves whether the other side would actually say yes. Expected state
-    information gain rewards comparison that distinguishes one-sided interest from
-    mutual consent before either person is contacted.
+    Scanning and private agent-to-agent comparison produce observations that separate
+    true mutual interest from a one-sided or uncertain signal. Information gain
+    IG(u)=I(S';O) rewards private comparisons that resolve consent uncertainty and
+    discourages premature introductions that generate only decline evidence.
   pragmatic_value: >-
-    C prefers a mutual yes (o2) over a one-sided or uncertain signal (o1) and no
-    overlap or a decline (o0). Scanning and private comparison move the agent toward
-    mutual consent, while premature introductions are declined and regress.
+    C prefers a mutual yes o[2] over a one-sided signal o[1] and no overlap or
+    decline o[0]. Scanning u[0] moves unsurfaced s[0] to identified overlap s[1],
+    private comparison u[1] moves s[1] to confirmed mutual consent s[2], and making
+    the introduction u[2] maintains s[2] while early introductions regress.
   policy_reading: >-
-    The policy should scan while overlap is unsurfaced, compare privately once a
-    match appears, and make the introduction once mutual consent is credible. After
-    a confirmed introduction the loop can return to an identified overlap for the
-    next connection, so the expected rollout switches across all three actions as
-    the inferred consent state changes.
+    A reader should expect the agent to scan while belief is concentrated on
+    unsurfaced overlap s[0], switch to private agent-to-agent comparison once an
+    overlap is identified in s[1], and make the introduction only once mutual consent
+    s[2] is credible, returning to comparison if consent becomes uncertain again.
+    Premature introductions or scanning at every step would indicate the agent is not
+    conditioning on inferred consent.
 interoperability:
   consumes:
   - port: personal_context_profile
@@ -154,10 +160,7 @@ assumptions_and_limits:
     norms are folded into observation probabilities rather than modeled as separate
     hidden states.
   - >-
-    Matrix entries are hand-set illustrative priors, not measured introduction or
-    consent rates.
-  - >-
-    The v2 Active Inference refinement reshaped the transitions so scanning, private
-    comparison, and introduction each dominate in a different inferred consent
-    state, making the policy state-contingent rather than locked to one action;
-    values remain illustrative.
+    In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so
+    scanning, private comparison, and introduction-making have state-contingent
+    suitability; the matrix entries remain hand-set illustrative priors, not measured
+    introduction or consent rates.

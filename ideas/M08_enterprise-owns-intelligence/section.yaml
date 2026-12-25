@@ -73,51 +73,54 @@ gnn_model:
     name: Deploy and refine in production
     meaning: "Put the specialized model to work on company workflows and measure performance and cost on real tasks while keeping feedback in-house."
   preference: >-
-    C favors defensible specialized performance: o2 (defensible performance) is
-    preferred to o1 (specialization gains emerging), which is preferred to o0 (data
-    and rubric gap).
+    C = (-2.3, -0.1, 2.2) favors defensible specialized performance: o[2]
+    (defensible performance) is most preferred, o[1] (specialization gains emerging)
+    is intermediate, and o[0] (data and rubric gap) is least preferred.
   dynamics: >-
-    B makes sharing data or renting generic AI keep or return the enterprise to the
-    generic moat-exposed state, makes building a proprietary reward model the main
-    route from generic into calibration and on into sovereign specialized
-    intelligence, and makes production deployment the strongest path once the
-    specialized model has reached sovereign operation. Calibration and sovereignty
-    can drift back toward earlier stages, so deployment with in-house feedback must
-    be sustained; premature deployment from the generic state yields only modest
-    gains.
+    B makes sharing data or renting generic AI u[0] keep or return the enterprise to
+    the generic moat-exposed state s[0] (0.90 from s[0]) and erode calibration and
+    sovereign intelligence. Building a proprietary reward model u[1] is the main path
+    from generic s[0] into calibration s[1] (0.47) and can advance calibration toward
+    s[2] (0.30), but it disturbs s[2]. Deploying and refining in production u[2] is
+    premature from s[0] (0.78 stays s[0]), is the strongest path from calibration s[1]
+    to sovereign intelligence s[2] (0.45), and strongly maintains s[2] (0.84).
   prior: >-
-    D starts heavily on the generic and moat-exposed state, reflecting the premise
-    that enterprises have abundant intelligence available yet still struggle because
-    agents lack key data and well-defined success rubrics.
+    D = (0.67, 0.21, 0.12) starts heavily on the generic and moat-exposed state s[0],
+    reflecting the premise that enterprises have abundant intelligence available yet
+    still struggle because agents lack key data and well-defined success rubrics,
+    while leaving uncertainty over calibration and sovereignty.
   key_tradeoff: >-
     Renting generic intelligence quickly by sharing data with an AI lab versus
     investing in proprietary data preparation, employee-defined rubrics, and a
-    specialized model that keeps the moat and lowers cost.
+    specialized model that keeps the moat and lowers cost as calibration progresses
+    into production.
   horizon: 12
 active_inference:
   inference_problem: >-
-    The enterprise AI lead must infer whether the company is generic and
-    moat-exposed, has a proprietary reward model in calibration, or has reached
-    sovereign specialized intelligence, because the data and rubric gap and
-    emerging specialization gains are visible only through noisy internal
-    evaluations.
+    The enterprise AI lead must infer whether the company is still generic and
+    moat-exposed (s[0]), has a proprietary reward model in calibration (s[1]), or has
+    achieved sovereign specialized intelligence (s[2]), observing only noisy signals:
+    a data and rubric gap (o[0]), specialization gains emerging (o[1]), or defensible
+    performance (o[2]). Internal evaluation on the firm's own tasks is uncertain, so
+    the true state of defensibility cannot be read directly.
   epistemic_value: >-
-    Building past decisions into training tasks and testing against employee-defined
-    rubrics generates evidence about whether specialization is real. Expected state
-    information gain favors building the reward model while generic, because that
-    action best reveals whether the enterprise's data and judgment support a
-    defensible specialized model.
+    Building the reward model and testing it on the company's own book of business
+    resolve whether apparent gains are real specialization or just a generic baseline.
+    Information gain IG(u)=I(S';O) rewards evaluations and deployments whose
+    observations separate s[0], s[1], and s[2], so the agent does not confuse
+    calibration signals with defensible performance.
   pragmatic_value: >-
-    C prefers defensible specialized performance (o2) over emerging specialization
-    gains (o1) and a data and rubric gap (o0). Building the reward model moves the
-    enterprise from generic exposure into calibration, and production deployment
-    with in-house feedback moves it toward sovereign performance.
+    C prefers defensible performance o[2] to emerging gains o[1] and a data and rubric
+    gap o[0]. Building the reward model u[1] moves generic s[0] into calibration s[1],
+    production deployment u[2] moves s[1] into sovereign s[2] and preserves it, while
+    sharing data or renting generic AI u[0] preserves or restores the moat-exposed
+    state.
   policy_reading: >-
-    The policy should build the proprietary reward model while the enterprise looks
-    generic, switch to deploying and refining in production once calibration is
-    credible, and resist renting generic intelligence that erodes the moat. The
-    rollout should alternate between building and deploying as belief about
-    calibration and sovereignty shifts, not collapse onto one action.
+    A reader should expect the policy to build the proprietary reward model while the
+    belief is concentrated on generic s[0], then switch to deploy-and-refine once
+    calibration s[1] or sovereignty s[2] becomes credible, and return to building if
+    the belief slips back toward generic. Rent-or-share u[0] should remain unpursued
+    because it never moves the system toward preferred observations.
 interoperability:
   consumes:
   - port: proprietary_data_readiness
@@ -156,11 +159,8 @@ assumptions_and_limits:
     verticals; the model abstracts away industry differences and the make-versus-
     partner choice.
   - >-
-    Matrix entries are hand-set illustrative priors designed around the essay's claims
+    In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so
+    building, production deployment, and renting have state-contingent suitability;
+    the entries remain hand-set illustrative priors designed around the essay's claims
     about data moats, rubrics, and specialization, not fitted to any enterprise
     dataset or benchmark.
-  - >-
-    The v2 Active Inference refinement reshaped the transitions so building,
-    deploying, and renting have different state-contingent consequences, making the
-    policy depend on inferred calibration and sovereignty; the parameters remain
-    illustrative.
