@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "code": "M26",
+  "metadata": {
+    "code": "M26",
+    "number": 26,
+    "model_name": "Crypto-Agility Upgrade Planner",
+    "title": "Cryptography gets built for change",
+    "section": "Trust Under Fire",
+    "part": 2,
+    "contributors": [
+      "Ittai Abraham",
+      "Justin Thaler"
+    ],
+    "idea_kind": "prediction"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 14,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      2,
+      2,
+      2
+    ],
+    "action_counts": [
+      0,
+      0,
+      14
+    ],
+    "observation_counts": [
+      5,
+      1,
+      8
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 0.7642857142857143,
+    "prior_expected_preference": -0.45703999999999995,
+    "preference_gain": 1.2213257142857143,
+    "mean_chosen_expected_utility": 1.4149319777307663,
+    "mean_chosen_info_gain": 0.08187436611963995,
+    "mean_chosen_neg_efe": 1.496806343850406,
+    "policy_entropy_normalized_mean": 0.5306544197551032,
+    "max_policy_prob_mean": 0.7482082375458309,
+    "belief_entropy_initial": 0.3872365494857869,
+    "belief_entropy_final": 0.09930810739888431,
+    "belief_entropy_mean": 0.3899810576122259,
+    "belief_entropy_reduction": 0.2879284420869026,
+    "efe_recomputation_max_abs_error": 1.9646162097153308e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M26/extracted.json",
+    "simulation": "models/M26/simulation.json"
+  }
+}

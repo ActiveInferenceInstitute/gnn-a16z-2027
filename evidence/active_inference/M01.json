@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "code": "M01",
+  "metadata": {
+    "code": "M01",
+    "number": 1,
+    "model_name": "Cost-Down Learning Curve",
+    "title": "Cost down everything",
+    "section": "Intelligence Gets Physical",
+    "part": 1,
+    "contributors": [
+      "Jess Leão"
+    ],
+    "idea_kind": "prescription"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 12,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      2
+    ],
+    "action_counts": [
+      0,
+      0,
+      12
+    ],
+    "observation_counts": [
+      5,
+      1,
+      6
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 0.16666666666666666,
+    "prior_expected_preference": -0.9099999999999999,
+    "preference_gain": 1.0766666666666667,
+    "mean_chosen_expected_utility": 1.0376543110976792,
+    "mean_chosen_info_gain": 0.12349283767410314,
+    "mean_chosen_neg_efe": 1.1611471487717824,
+    "policy_entropy_normalized_mean": 0.5470296351034685,
+    "max_policy_prob_mean": 0.7365372727314631,
+    "belief_entropy_initial": 0.22559600719390988,
+    "belief_entropy_final": 0.10377370179553666,
+    "belief_entropy_mean": 0.3216420298831359,
+    "belief_entropy_reduction": 0.12182230539837322,
+    "efe_recomputation_max_abs_error": 2.297244994231562e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M01/extracted.json",
+    "simulation": "models/M01/simulation.json"
+  }
+}

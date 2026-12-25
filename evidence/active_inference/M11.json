@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "code": "M11",
+  "metadata": {
+    "code": "M11",
+    "number": 11,
+    "model_name": "Engineered Serendipity Broker",
+    "title": "The agentic watercooler engineers serendipity",
+    "section": "The Company That Learns",
+    "part": 1,
+    "contributors": [
+      "Maggie Hsu"
+    ],
+    "idea_kind": "prediction"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 12,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      2
+    ],
+    "action_counts": [
+      0,
+      0,
+      12
+    ],
+    "observation_counts": [
+      5,
+      1,
+      6
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 0.4583333333333333,
+    "prior_expected_preference": -0.7046800000000003,
+    "preference_gain": 1.1630133333333337,
+    "mean_chosen_expected_utility": 1.3881365451611896,
+    "mean_chosen_info_gain": 0.24065911500017786,
+    "mean_chosen_neg_efe": 1.6287956601613676,
+    "policy_entropy_normalized_mean": 0.3277180423635867,
+    "max_policy_prob_mean": 0.8764367153247198,
+    "belief_entropy_initial": 0.22642889864761065,
+    "belief_entropy_final": 0.3166495890517432,
+    "belief_entropy_mean": 0.5071761007788463,
+    "belief_entropy_reduction": -0.09022069040413253,
+    "efe_recomputation_max_abs_error": 1.8345664964947161e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M11/extracted.json",
+    "simulation": "models/M11/simulation.json"
+  }
+}

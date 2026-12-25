@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "code": "M13",
+  "metadata": {
+    "code": "M13",
+    "number": 13,
+    "model_name": "Frontier-Task Swarm Allocator",
+    "title": "A swarm will be useful only at the frontier",
+    "section": "The Company That Learns",
+    "part": 1,
+    "contributors": [
+      "Andrew Tretyakov"
+    ],
+    "idea_kind": "prediction_and_prescription"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 12,
+    "actions": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "observations": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "action_counts": [
+      9,
+      3,
+      0
+    ],
+    "observation_counts": [
+      9,
+      3,
+      0
+    ],
+    "distinct_actions": 2,
+    "max_action_share": 0.75,
+    "action_entropy_normalized": 0.5118595071429147,
+    "action_switch_rate": 0.45454545454545453,
+    "mean_observed_preference": 1.6500000000000001,
+    "prior_expected_preference": 0.8914000000000002,
+    "preference_gain": 0.7585999999999999,
+    "mean_chosen_expected_utility": 1.3995927469250669,
+    "mean_chosen_info_gain": 0.21861884639094484,
+    "mean_chosen_neg_efe": 1.6182115933160117,
+    "policy_entropy_normalized_mean": 0.7821497189325711,
+    "max_policy_prob_mean": 0.587327150007089,
+    "belief_entropy_initial": 0.6950251485262214,
+    "belief_entropy_final": 0.11688567262954794,
+    "belief_entropy_mean": 0.3155820074818871,
+    "belief_entropy_reduction": 0.5781394758966735,
+    "efe_recomputation_max_abs_error": 2.622641146476923e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": true,
+      "max_action_share": true,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": true
+  },
+  "thresholds_passed": true,
+  "source": {
+    "extracted": "models/M13/extracted.json",
+    "simulation": "models/M13/simulation.json"
+  }
+}

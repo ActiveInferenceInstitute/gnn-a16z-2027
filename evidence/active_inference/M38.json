@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "code": "M38",
+  "metadata": {
+    "code": "M38",
+    "number": 38,
+    "model_name": "Imagine-to-Make Custom Product",
+    "title": "From your imagination to real products almost instantly with AI",
+    "section": "What We Buy, Watch, and Play",
+    "part": 2,
+    "contributors": [
+      "Josh Elman"
+    ],
+    "idea_kind": "prediction"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 10,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      1,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2
+    ],
+    "action_counts": [
+      0,
+      0,
+      10
+    ],
+    "observation_counts": [
+      3,
+      2,
+      5
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 0.46000000000000013,
+    "prior_expected_preference": -0.7472399999999999,
+    "preference_gain": 1.20724,
+    "mean_chosen_expected_utility": 0.9541731312179158,
+    "mean_chosen_info_gain": 0.2468361925919706,
+    "mean_chosen_neg_efe": 1.2010093238098862,
+    "policy_entropy_normalized_mean": 0.0505829549418896,
+    "max_policy_prob_mean": 0.9897955417633056,
+    "belief_entropy_initial": 0.6919300570729521,
+    "belief_entropy_final": 0.13291360987339473,
+    "belief_entropy_mean": 0.5192370770081649,
+    "belief_entropy_reduction": 0.5590164471995573,
+    "efe_recomputation_max_abs_error": 2.6760269355996513e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M38/extracted.json",
+    "simulation": "models/M38/simulation.json"
+  }
+}

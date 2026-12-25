@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "code": "M39",
+  "metadata": {
+    "code": "M39",
+    "number": 39,
+    "model_name": "Pre-Intent Proactive Commerce",
+    "title": "Agents and devices unlock ‘proactive commerce’: buy before you ask",
+    "section": "What We Buy, Watch, and Play",
+    "part": 2,
+    "contributors": [
+      "Noah Levine"
+    ],
+    "idea_kind": "prediction"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 12,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      1,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      1
+    ],
+    "action_counts": [
+      0,
+      0,
+      12
+    ],
+    "observation_counts": [
+      4,
+      3,
+      5
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 0.5333333333333333,
+    "prior_expected_preference": -0.20880000000000007,
+    "preference_gain": 0.7421333333333334,
+    "mean_chosen_expected_utility": 1.1237896623228056,
+    "mean_chosen_info_gain": 0.300162643618649,
+    "mean_chosen_neg_efe": 1.4239523059414545,
+    "policy_entropy_normalized_mean": 0.13680904601836838,
+    "max_policy_prob_mean": 0.9580189834038416,
+    "belief_entropy_initial": 0.7059222742087691,
+    "belief_entropy_final": 0.7957106741182806,
+    "belief_entropy_mean": 0.6065986876330132,
+    "belief_entropy_reduction": -0.08978839990951148,
+    "efe_recomputation_max_abs_error": 1.4966843853159162e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M39/extracted.json",
+    "simulation": "models/M39/simulation.json"
+  }
+}

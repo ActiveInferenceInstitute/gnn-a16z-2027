@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "code": "M06",
+  "metadata": {
+    "code": "M06",
+    "number": 6,
+    "model_name": "Self-Improving Harness",
+    "title": "AI applications will become self-improving harnesses",
+    "section": "The Company That Learns",
+    "part": 1,
+    "contributors": [
+      "Fabrizio Serafini"
+    ],
+    "idea_kind": "prediction"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 20,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2
+    ],
+    "action_counts": [
+      0,
+      0,
+      20
+    ],
+    "observation_counts": [
+      5,
+      2,
+      13
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 1.0799999999999998,
+    "prior_expected_preference": -0.7143200000000001,
+    "preference_gain": 1.79432,
+    "mean_chosen_expected_utility": 1.2018288206298136,
+    "mean_chosen_info_gain": 0.17371028213461853,
+    "mean_chosen_neg_efe": 1.3755391027644321,
+    "policy_entropy_normalized_mean": 0.35241068408606546,
+    "max_policy_prob_mean": 0.8807177364826202,
+    "belief_entropy_initial": 0.25280247680149476,
+    "belief_entropy_final": 0.16090691189686623,
+    "belief_entropy_mean": 0.41179127089509715,
+    "belief_entropy_reduction": 0.09189556490462852,
+    "efe_recomputation_max_abs_error": 2.5880932019717307e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M06/extracted.json",
+    "simulation": "models/M06/simulation.json"
+  }
+}

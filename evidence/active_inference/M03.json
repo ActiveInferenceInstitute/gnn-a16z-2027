@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "code": "M03",
+  "metadata": {
+    "code": "M03",
+    "number": 3,
+    "model_name": "Machine-Ergonomic Factory Retrofitter",
+    "title": "Machine ergonomics",
+    "section": "Intelligence Gets Physical",
+    "part": 1,
+    "contributors": [
+      "Will Bitsky"
+    ],
+    "idea_kind": "prediction_and_prescription"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 16,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "action_counts": [
+      0,
+      0,
+      16
+    ],
+    "observation_counts": [
+      5,
+      2,
+      9
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 0.84375,
+    "prior_expected_preference": -0.47550000000000003,
+    "preference_gain": 1.31925,
+    "mean_chosen_expected_utility": 1.1347774691728876,
+    "mean_chosen_info_gain": 0.1806894569868767,
+    "mean_chosen_neg_efe": 1.3154669261597642,
+    "policy_entropy_normalized_mean": 0.30925296889855636,
+    "max_policy_prob_mean": 0.895928043872118,
+    "belief_entropy_initial": 0.32481784739061675,
+    "belief_entropy_final": 0.22983558014631897,
+    "belief_entropy_mean": 0.5306582304942081,
+    "belief_entropy_reduction": 0.09498226724429779,
+    "efe_recomputation_max_abs_error": 1.8585811600857483e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M03/extracted.json",
+    "simulation": "models/M03/simulation.json"
+  }
+}
