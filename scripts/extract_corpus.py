@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "corpus" / "sources" / "raw"
 OUT_DIR = ROOT / "corpus"
+DEFAULT_EXTRACTION_DATE = "2026-12-24"
 
 SOURCE_PART1 = {
     "part": 1,
@@ -425,10 +426,51 @@ def build_skeleton(idea: dict) -> dict:
     }
 
 
-def main() -> int:
+def _validate_iso_date(value: str, label: str = "extraction date") -> str:
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        raise ValueError(f"{label} must be YYYY-MM-DD, got {value!r}")
+    try:
+        parsed = date.fromisoformat(value)
+    except ValueError as exc:
+        raise ValueError(f"{label} is not a valid calendar date: {value!r}") from exc
+    return parsed.isoformat()
+
+
+def resolve_extraction_date(
+    value: str | None = None, *, manifest_path: Path | None = None
+) -> str:
+    """Return an explicit or frozen extraction date (never the wall clock)."""
+    if value is not None:
+        return _validate_iso_date(value)
+    path = manifest_path if manifest_path is not None else OUT_DIR / "manifest.json"
+    if path.is_file():
+        try:
+            existing = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            existing = None
+        if isinstance(existing, dict) and isinstance(existing.get("extraction_date"), str):
+            return _validate_iso_date(existing["extraction_date"], "manifest extraction_date")
+    return DEFAULT_EXTRACTION_DATE
+
+
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-skeletons", action="store_true")
-    args = ap.parse_args()
+    ap.add_argument(
+        "--extraction-date",
+        default=None,
+        metavar="YYYY-MM-DD",
+        help=(
+            "Frozen extraction date for corpus/manifest.json "
+            f"(default: existing manifest date, else {DEFAULT_EXTRACTION_DATE})"
+        ),
+    )
+    args = ap.parse_args(argv)
+    try:
+        extraction_date = resolve_extraction_date(args.extraction_date)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
 
     p1 = extract_part1()
     p2 = extract_part2()
@@ -502,7 +544,7 @@ def main() -> int:
         ],
         "total_ideas": len(ideas),
         "batches": BATCHES,
-        "extraction_date": date.today().isoformat(),
+        "extraction_date": extraction_date,
         "notes": [
             "Idea order is publication order: Part 1 ideas 1-21, Part 2 ideas 22-46.",
             "Part 2 contributor team labels are read from contributor bios; M24's bio names information security but no team, so a descriptive practice label is used.",
@@ -512,7 +554,13 @@ def main() -> int:
 
     # JSON + YAML corpus.
     (OUT_DIR / "ideas.json").write_text(
-        json.dumps({"manifest": manifest, "ideas": ideas}, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(
+            {"manifest": manifest, "ideas": ideas},
+            ensure_ascii=False,
+            indent=2,
+            allow_nan=False,
+        )
+        + "\n",
         encoding="utf-8",
     )
     import yaml  # local dependency; available in the GNN venv or project venv
@@ -527,7 +575,8 @@ def main() -> int:
         encoding="utf-8",
     )
     (OUT_DIR / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
     )
     (ROOT / "corpus" / "sources" / "part1_big_ideas_2027.md").write_text(
         clean_markdown([x for x in ideas if x["part"] == 1], SOURCE_PART1), encoding="utf-8"

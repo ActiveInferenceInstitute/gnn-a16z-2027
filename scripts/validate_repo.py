@@ -22,7 +22,7 @@ from gnn_a16z_2027.validate import format_text_report, validate_all  # noqa: E40
 
 
 def parse_codes(values: list[str] | None) -> list[str] | None:
-    if not values:
+    if values is None:
         return None
     out: list[str] = []
     for v in values:
@@ -30,7 +30,7 @@ def parse_codes(values: list[str] | None) -> list[str] | None:
             part = part.strip().upper()
             if part:
                 out.append(part)
-    return out or None
+    return out
 
 
 def main() -> int:
@@ -40,7 +40,7 @@ def main() -> int:
     ap.add_argument("--no-gnn", dest="gnn", action="store_false", help="Skip external GNN CLI validation")
     ap.add_argument("--json", action="store_true", help="Print the JSON report")
     ap.add_argument("--verbose", "-v", action="store_true")
-    ap.add_argument("--only-existing", action="store_true", help="Skip codes whose directory is absent")
+    ap.add_argument("--only-existing", action="store_true", help="Skip codes whose directory is absent (fails if nothing is validated)")
     ap.add_argument("--write-report", type=Path, default=None, help="Write JSON report to this path")
     args = ap.parse_args()
 
@@ -49,9 +49,12 @@ def main() -> int:
     if args.write_report:
         p = args.write_report if args.write_report.is_absolute() else ROOT / args.write_report
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        p.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+            encoding="utf-8",
+        )
     if args.json:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
+        print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
     else:
         print(format_text_report(report, verbose=args.verbose))
     return 0 if report["ok"] else 1

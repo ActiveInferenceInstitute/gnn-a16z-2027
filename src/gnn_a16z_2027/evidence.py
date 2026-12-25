@@ -17,7 +17,7 @@ are never executed inside it.
 from __future__ import annotations
 
 import hashlib
-import json
+import math
 import os
 import platform
 import re
@@ -35,7 +35,14 @@ from pathlib import Path
 from typing import Any
 
 from . import gnn
-from .paths import EVIDENCE_DIR, IDEAS_DIR, ROOT, corpus_ideas, write_json
+from .paths import (
+    EVIDENCE_DIR,
+    IDEAS_DIR,
+    ROOT,
+    corpus_ideas,
+    loads_json_strict,
+    write_json,
+)
 from .validate import validate_all
 
 SCHEMA_VERSION = "1.0"
@@ -220,12 +227,19 @@ def _flatten_numbers(value: Any) -> list[float]:
             out.extend(_flatten_numbers(item))
         return out
     if _is_number(value):
-        return [float(value)]
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError(f"non-finite value in simulation numeric array: {value!r}")
+        return [number]
     raise ValueError(f"non-numeric value in simulation numeric array: {value!r}")
 
 
 def _mean_or_zero(values: list[float]) -> float:
-    return float(sum(values) / len(values)) if values else 0.0
+    if not values:
+        return 0.0
+    if any(not math.isfinite(float(v)) for v in values):
+        raise ValueError("non-finite value in numeric summary")
+    return float(sum(values) / len(values))
 
 
 def summarize_simulation(sim: Mapping[str, Any]) -> dict[str, Any]:
@@ -493,28 +507,118 @@ def _failure_detail(res: gnn.GNNResult) -> str:
     return f"returncode={res.returncode}"
 
 
+_ABS_HOST_PATH_RE = re.compile(
+    r"(?:/Users/|/home/|/private/var/|/Volumes/|/tmp/|/var/folders/)[^\s\"'`<>)]*"
+)
+
+
+def _display_path(path: Path) -> str:
+    """Normalize a host path to a repository-relative path or basename."""
+    try:
+        return path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except (OSError, ValueError):
+        return path.name or "."
+
+
+def _sanitize_path_arg(value: str) -> str:
+    try:
+        path = Path(value)
+    except (TypeError, ValueError):
+        return value
+    if not path.is_absolute():
+        return value
+    return _display_path(path)
+
+
+def _sanitize_text_paths(text: str) -> str:
+    return _ABS_HOST_PATH_RE.sub(
+        lambda match: _sanitize_path_arg(match.group(0)), text
+    )
+
+
+def _sanitize_command(command: Any) -> list[str]:
+    if isinstance(command, (list, tuple)):
+        out: list[str] = []
+        for index, token in enumerate(command):
+            text = str(token)
+            if index == 0:
+                out.append(Path(text).name or "gnn")
+            else:
+                out.append(_sanitize_path_arg(text))
+        return out
+    if command is None:
+        return []
+    return [_sanitize_path_arg(str(command))]
+
+
+def _sanitize_envelope_value(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {key: _sanitize_envelope_value(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_sanitize_envelope_value(item) for item in value]
+    if isinstance(value, str):
+        if value.startswith("/") and "\n" not in value and "\x00" not in value:
+            try:
+                if Path(value).is_absolute():
+                    return _sanitize_path_arg(value)
+            except (OSError, ValueError):
+                return _sanitize_text_paths(value)
+        return _sanitize_text_paths(value)
+    return value
+
+
+def _sanitize_envelope(envelope: Mapping[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for key, value in envelope.items():
+        if key == "command":
+            out[key] = _sanitize_command(value)
+        else:
+            out[key] = _sanitize_envelope_value(value)
+    return out
+
+
 def _envelope_or_error(res: gnn.GNNResult) -> dict[str, Any]:
-    """Return the GNN JSON envelope verbatim, or a diagnostic error envelope."""
+    """Return the GNN JSON envelope with host paths normalized, or an error envelope."""
     if isinstance(res.payload, dict):
-        return res.payload
+        return _sanitize_envelope(res.payload)
     return {
         "status": "error",
         "error": "GNN CLI did not emit a JSON envelope",
         "data": None,
-        "command": res.command,
+        "command": _sanitize_command(res.command),
         "returncode": res.returncode,
-        "stdout_tail": (res.stdout or "")[-4000:],
-        "stderr_tail": (res.stderr or "")[-4000:],
+        "stdout_tail": _sanitize_text_paths((res.stdout or "")[-4000:]),
+        "stderr_tail": _sanitize_text_paths((res.stderr or "")[-4000:]),
     }
 
 
 def _error_envelope(command: list[str], message: str) -> dict[str, Any]:
-    return {"status": "error", "error": message, "data": None, "command": command}
+    return {
+        "status": "error",
+        "error": _sanitize_text_paths(message),
+        "data": None,
+        "command": _sanitize_command(command),
+    }
+
+
+def _contained_in(path: Path, root: Path) -> bool:
+    try:
+        resolved_path = path.resolve()
+        resolved_root = root.resolve()
+    except OSError:
+        return False
+    return resolved_path == resolved_root or resolved_path.is_relative_to(resolved_root)
 
 
 def _clean_model_dir(model_dir: Path) -> None:
     for name in _MODEL_FILES:
         path = model_dir / name
+        if path.is_symlink():
+            try:
+                path.unlink()
+            except OSError:
+                pass
+            continue
         if path.exists():
             try:
                 path.chmod(0o644)
@@ -527,6 +631,8 @@ def _clean_model_dir(model_dir: Path) -> None:
 
 
 def _copy_readonly(src: Path, dest: Path) -> None:
+    if dest.is_symlink():
+        dest.unlink()
     if dest.exists():
         try:
             dest.chmod(0o644)
@@ -546,14 +652,22 @@ def _locate_rendered_artifact(
     output = data.get("output")
     if isinstance(output, str):
         out_path = Path(output)
-        if out_path.is_file():
+        if _contained_in(out_path, render_out) and out_path.is_file():
             candidates.append(out_path)
-        elif out_path.is_dir():
+        elif _contained_in(out_path, render_out) and out_path.is_dir():
             candidates.extend(sorted(out_path.glob("*.py")))
     for candidate in candidates:
-        if candidate.is_file() and candidate.suffix == ".py":
+        if (
+            candidate.is_file()
+            and candidate.suffix == ".py"
+            and _contained_in(candidate, render_out)
+        ):
             return candidate
-    found = sorted(render_out.rglob("*.py"))
+    found = [
+        path
+        for path in sorted(render_out.rglob("*.py"))
+        if path.is_file() and _contained_in(path, render_out)
+    ]
     if len(found) == 1:
         return found[0]
     preferred = [path for path in found if path.name.endswith("_pymdp.py")]
@@ -562,13 +676,29 @@ def _locate_rendered_artifact(
     return None
 
 
+def _is_safe_model_dir_name(model_name: Any) -> bool:
+    if not isinstance(model_name, str) or not model_name.strip():
+        return False
+    if any(ch in model_name for ch in ("/", "\\", "\x00")):
+        return False
+    if ".." in model_name or model_name in {".", ".."}:
+        return False
+    return True
+
+
 def _locate_simulation_file(run_dir: Path, model_name: str) -> Path | None:
+    if not _is_safe_model_dir_name(model_name):
+        return None
     base = run_dir / "output" / "pymdp_simulations"
     exact = base / model_name / "simulation_results.json"
-    if exact.is_file():
+    if exact.is_file() and _contained_in(exact, base):
         return exact
     if base.is_dir():
-        matches = sorted(base.glob("*/simulation_results.json"))
+        matches = sorted(
+            match
+            for match in base.glob("*/simulation_results.json")
+            if match.is_file() and _contained_in(match, base)
+        )
         if len(matches) == 1:
             return matches[0]
     return None
@@ -607,9 +737,9 @@ def _write_run_log(
         if runtime_seconds is not None:
             lines.append(f"runtime_seconds: {runtime_seconds:.4f}")
     lines.append("--- stdout ---")
-    lines.append(stdout.rstrip())
+    lines.append(_sanitize_text_paths(stdout).rstrip())
     lines.append("--- stderr ---")
-    lines.append(stderr.rstrip())
+    lines.append(_sanitize_text_paths(stderr).rstrip())
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -657,10 +787,7 @@ def collect_model(
     pymdp_version = ""
     mp = model_file_path(code)
 
-    try:
-        model_rel = str(mp.relative_to(ROOT))
-    except ValueError:
-        model_rel = str(mp)
+    model_rel = _display_path(mp)
 
     provenance: dict[str, Any] = {
         "code": code,
@@ -830,11 +957,17 @@ def collect_model(
                         errors.append(f"gnn render failed: {_failure_detail(res)}")
                     else:
                         errors.append("gnn render produced no .py artifact")
+                    raw_artifact = data.get("artifact")
+                    artifact_label = (
+                        _sanitize_path_arg(raw_artifact)
+                        if isinstance(raw_artifact, str)
+                        else None
+                    )
                     provenance["render"] = {
                         "ok": False,
                         "envelope_status": payload.get("status"),
                         "error": payload.get("error"),
-                        "artifact": data.get("artifact"),
+                        "artifact": artifact_label,
                     }
                     provenance["execution"] = {"ok": False, "skipped": True, "reason": "render failed"}
                 else:
@@ -935,7 +1068,7 @@ def collect_model(
                                 dest_sim = model_dir / "simulation.json"
                                 shutil.copyfile(sim_path, dest_sim)
                                 try:
-                                    sim = json.loads(dest_sim.read_text(encoding="utf-8"))
+                                    sim = loads_json_strict(dest_sim.read_text(encoding="utf-8"))
                                 except Exception as exc:  # noqa: BLE001
                                     errors.append(f"simulation.json parse error: {exc}")
                                     sim = None
@@ -993,7 +1126,7 @@ def collect_model(
                             }
 
     log(f"[{code}] done: {'ok' if not errors else 'FAILED'}")
-    provenance["errors"] = errors
+    provenance["errors"] = [_sanitize_text_paths(str(err)) for err in errors]
     write_json(entry, model_dir / "summary.json")
     write_json(provenance, model_dir / "provenance.json")
     return ModelRun(
