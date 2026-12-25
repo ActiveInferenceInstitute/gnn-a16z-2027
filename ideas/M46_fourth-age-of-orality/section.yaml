@@ -86,8 +86,9 @@ gnn_model:
   - index: 0
     name: Dictate freely
     meaning: >-
-      Speak or prompt out loud and let the speech be additive, redundant, and
-      looping.
+      Speak or prompt out loud; from raw spoken thought this loops orally, but once
+      analytical distance is established a literate mind can keep its structure
+      while dictating, as the essay notes Milton did.
   - index: 1
     name: Let the machine compose
     meaning: >-
@@ -103,18 +104,52 @@ gnn_model:
     oral signal), with log-preference values (-1.8, 0.3, 1.5), reflecting the
     essay's attention to writing's analytical distance.
   dynamics: >-
-    B makes free dictation preserve spoken thinking, lets the machine mediate
-    speech into machine-mediated writing, and makes stepping back and editing the
-    strongest route to analytically distanced writing; the analytical state
-    persists unless it is deliberately abandoned.
+    B is stage-matched to the thought loop. Letting the machine compose (u1) is best
+    from spoken thought (s0), moving it into machine-mediated writing (s1) with
+    probability 0.55; stepping back and editing (u2) is best from s1, moving into
+    analytically distanced writing (s2) with 0.55; dictating freely (u0) is best on
+    established analytical distance, sustaining s2 with 0.85 while occasionally
+    slipping back toward machine-mediated (0.11) or oral (0.04) thought. At the
+    wrong stage dictation stays oral (0.75 from s0) or regresses (0.35 to s0 from
+    s1), while composition or editing rarely create analytical distance from s0:
+    composition reaches s2 only 0.05 and editing stays at s0 with 0.65.
   prior: >-
     D starts mostly in spoken thought, because the essay observes that more people
     are prompting and writing by voice and the fourth age begins with speech
     becoming writing.
   key_tradeoff: >-
     The ease of thinking out loud and letting the machine compose versus the
-    effort of stepping back to edit and preserve writing's analytical distance.
+    effort of stepping back to edit and preserve writing's analytical distance;
+    the model also trades immediate analytical gains against the information
+    gained by probing an uncertain thought form.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The thinker cannot directly observe whether thought is still raw spoken thought
+    (s0), machine-mediated writing (s1), or analytically distanced writing (s2),
+    and must infer it from noisy oral, machine-mediated, and analytical signals
+    (o0/o1/o2). The form is uncertain because the machine's composition can mask
+    analytical structure, and spoken output can occasionally look structured.
+  epistemic_value: >-
+    Observations o0/o1/o2 and the state-contingent transitions B[u] resolve which
+    thought form is active. Expected state information gain IG(u) = I(S';O) makes
+    composing and step-back editing attractive when the thinker is unsure whether
+    output is merely machine-mediated or truly analytical, and sharpens the belief
+    before dictating freely from an assumed analytical state.
+  pragmatic_value: >-
+    C favors o2 (analytical signal) over o1 (machine-mediated signal) over o0 (raw
+    oral signal), with log-preference values (-1.8, 0.3, 1.5). Letting the machine
+    compose (u1) moves spoken thought into machine-mediated writing, stepping back
+    and editing (u2) moves machine-mediated writing into analytical distance, and
+    dictating freely (u0) sustains analytical distance once a literate mind has it.
+  policy_reading: >-
+    The policy should read as a state-contingent thought loop: let the machine
+    compose (u1) when belief favors spoken thought s0, step back and edit (u2) when
+    belief favors machine-mediated writing s1, and dictate freely (u0) once belief
+    favors analytically distanced writing s2. When dictation or over-editing slips
+    back to s1 or s0, the policy should switch back to editing or composition; when
+    thought form is ambiguous, information gain should keep composing and editing
+    probes in play rather than collapsing onto one action.
 interoperability:
   consumes:
   - port: voice_input_signal
@@ -154,8 +189,10 @@ evaluation:
   - volume of voice prompts
 assumptions_and_limits:
   - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure
-    of the essay; it is not an empirical forecast or a test of the thesis.
+    This is a coarse 3x3x3 categorical POMDP, refined in the v2 Active Inference
+    pass to make the thought loop state-contingent and to let free dictation
+    sustain analytical distance for a literate mind; it is not an empirical
+    forecast or a test of the thesis.
   - >-
     The model compresses the essay's four oralities, Ong's history, and the
     listening shift into three states and three actions; it does not model a long
