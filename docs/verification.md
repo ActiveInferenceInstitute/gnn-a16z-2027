@@ -63,7 +63,7 @@ at a different commit can behave differently.
 | 10. Interoperability runner | `"$PY" scripts/run_interop.py` (see `--help`) | Declared ports connect models into chains; coupled loops run and are compared with autonomous baselines; outputs recorded. | Missing/mismatched ports, missing evidence, skipped chains. Coupling mechanics only, not economic validity. |
 | 11. Paper build | `"$PY" scripts/build_paper.py` (see `--help`) | IMRAD manuscript builds from all 46 sections, evidence, Active Inference analysis, interop results, and 49 figures; `--check` verifies inputs/outputs. | Missing toolchain, missing/stale evidence or figures, unresolved references, embedded-figure failures. A built PDF is not validation. |
 | 12. Catalog drift gate | `uv run python scripts/build_repo.py --check --verbose` | 47 generated idea/catalog READMEs (including Active Inference evidence and figure links) match deterministic rendering from current sources. | Missing/stale READMEs after edits, unmarked hand-edited targets. Does not check model correctness or evidence. |
-| 13. Release audit | `uv run python scripts/audit_release.py` | Independent check of corpus, sections, 46 models, official evidence, baseline/refined Active Inference analysis, 49 figures, interop coverage, paper headings/figures/PDF images, and required files. | Any missing/stale artifact or cross-check failure. Should pass with 0 failing checks before handoff. |
+| 13. Release audit (v3 acceptance gate) | `uv run python scripts/audit_release.py [--root PATH] [--json]` (requires Poppler `pdfinfo`, `pdftotext`, `pdfimages`, `pdftohtml`) | Independent hash/value/invariant audit: strict YAML/JSON/schema/section validation, model↔extracted↔provenance↔rendered-script hashes, per-model↔aggregate summary equality, Active Inference/worked-example recomputation, robustness/state-contingency/normalized/interop internal consistency, 49 PNG + 49 vector-PDF figures and paper manifest input/output SHA-256, Markdown/HTML/TeX/PDF content/formalisms/red links/margins, and required docs/links/hygiene. | Any strict parse/schema/non-finite failure, placeholder, hash/provenance/manifest mismatch, recomputed metric mismatch, missing/removed file or doc, broken relative doc link, `hidelinks`/non-red links, margin/overflow failure, or missing Poppler tool. Exits nonzero with failing check details; should report 0 failing checks before handoff. Does not rerun GNN CLI/PyMDP or prove empirical validity. |
 
 ## Rung 1 — Lint and unit tests (no GNN needed)
 
@@ -362,6 +362,110 @@ sections in default mode (by design, before full merge). The catalog check is a
 documentation-consistency check only: it does not validate `section.yaml` against
 the schema, parse `model.gnn.md`, or verify evidence.
 
+## Release audit (v3 acceptance gate)
+
+```sh
+uv run python scripts/audit_release.py            # full audit on this checkout
+uv run python scripts/audit_release.py --json     # machine-readable checks + summary
+uv run python scripts/audit_release.py --root /path/to/copy
+uv run --no-sync pytest tests/test_audit_release.py -o addopts="" -q
+```
+
+`scripts/audit_release.py` is intentionally independent of the builders. It fails
+closed with a nonzero exit code and a per-check `[FAIL]` line (or JSON `summary`
+counts) on any mismatch. The audit is importable (`audit_release.audit(root=...)`)
+and the regression suite exercises tamper/staleness mutations on a hardlink-based
+temporary copy of the repository.
+
+What the audit checks (all 86 checks must pass on the integrated release):
+
+- **Strict inputs and model contract:** `corpus/ideas.yaml` and every
+  `section.yaml` load through the duplicate-key-rejecting YAML loader; JSON
+  inputs reject `NaN`/`Infinity`/overflow via the hardened loader and an
+  explicit finiteness walk. All 46 sections validate against
+  `schema/section.schema.json` (Draft 2020-12), match frozen corpus metadata,
+  carry verbatim source excerpts and complete `active_inference` readings, have
+  no placeholders, pass in-repo GNN structure/matrix validation, and their parsed
+  A–E matrices cross-check against `evidence/models/<code>/extracted.json`.
+- **Evidence ↔ model ↔ provenance ↔ summary integrity:** each model file's
+  current SHA-256 matches `provenance.json`; each `rendered_pymdp.py` matches its
+  `.sha256`, provenance render/execution hashes, and render metadata; every
+  per-model `summary.json` equals its `evidence/summary.json` entry exactly and
+  derives its counts/means from `simulation.json`; aggregate counts derive from
+  per-model entries; `evidence/validation.json` has 46/46 passed,
+  `gnn_validation_ran: true`, no errors, and agrees with a fresh in-repo
+  schema/metadata/GNN/matrix validation of all 46 models; `evidence/report.md`
+  metadata and counts align with `summary.json`.
+- **Active Inference, baseline, worked examples:** `active_inference_summary.json`
+  is `v2_refined`, its source SHA matches `evidence/summary.json`, and compact
+  metrics for all 46 models are recomputed with
+  `active_inference.compute_metrics` from committed extracted matrices and
+  simulated rollouts (counts, means, checks, gamma, EFE errors, per-model
+  `active_inference/<code>.json` agreement). The frozen
+  `baseline_v1_active_inference.json` keeps its documented v1 source hash,
+  label, 46 models, and counts. All 46 `worked_examples/<code>.json` files
+  recompute their t=0 predictions/EU/IG/neg-EFE/policy posterior from matrices
+  and simulation beliefs; summary checks and maxima agree.
+- **Robustness, state-contingency, normalized metrics:** multiseed per-seed /
+  per-model / overall counts, histograms, mean/std/min/max and seed-0 equality
+  against the official active summary; sensitivity baseline, seven
+  perturbations, checks/deltas and summary derivations; paired analysis n=46
+  means, signs, bootstrap CI shape, effect sizes, gate transitions and McNemar p;
+  state-contingency simplex grid totals/fractions (231 points), histograms,
+  flag lists, aggregates/groups and a full grid recomputation on four sample
+  models; normalized metrics v1/v2 C ranges, normalized PG/EU quantiles,
+  paired statistics and decomposition identities, with source SHA checks.
+- **Interoperability:** 11 chains (6 section loops / 5 spanning), 63 edges,
+  46/46 coverage, chain sequences/mappings matching `interop/chains.yaml`,
+  per-edge `n_observations = len(seeds) * steps`, response rates and action
+  counts recomputed from committed traces, summary mean/min/max recomputed from
+  edge rates, and sensitivity default equality plus all five conditions, deltas,
+  Spearman rank correlations, seed-block/horizon ranges and coverage.
+- **Figures, manifest, and manuscript:** all 49 PNGs (1860 px wide, valid
+  signature/size) and 49 vector PDFs exist; `manuscript/generated/manifest.json`
+  (schema 2.0) hashes exactly all 443 expected inputs (corpus, sections/models,
+  evidence, narrative/support sources, 98 figure files) and all 49 deterministic
+  outputs (Markdown/TeX/HTML + 46 model cards), plus the PDF SHA-256, and every
+  recorded digest matches the file on disk; the manifest records toolchain
+  versions and the exact formalism registry numbering. Markdown/HTML/TeX/PDF are
+  checked for all 46 model headings/names/codes/figure references, unresolved
+  placeholders/markers, GFM pipe tables, registry definitions/Gates/Protocols/
+  equations, per-model equations and worked-example blocks, red link settings
+  (zero `hidelinks`), relative lightweight HTML (<2 MB, no base64), TeX geometry
+  (1.15 in), PDF pages/images/text/formalisms, `pdftotext -bbox` side margins
+  (expected ~82.8 pt = 1.15 in, reported measured values, zero gross overflow),
+  and `pdftohtml` contents-page link colors (dark red `#B00020`-ish).
+- **Repository completeness:** required docs (including the four
+  `docs/red_team_*.md` reports and v3 docs), scripts, tests, no broken relative
+  Markdown links in docs/readmes, and no host scratch paths in evidence JSON or
+  the paper manifest/generated cards.
+
+Failure modes: missing file/dir; malformed, duplicate-key, or non-finite
+input; schema/metadata/excerpt/placeholder failure; invalid model matrices or
+cross-parse mismatch; stale/tampered model, rendered script, evidence JSON,
+figure, manuscript output, or manifest hash; recomputed metric/worked-example/
+robustness/interop inconsistency; missing required doc or broken relative link;
+`hidelinks` or non-red links; margin/overflow failure; or a missing required
+Poppler executable (the audit fails explicitly; there is no silent skip or
+regex page-count fallback). PDF tool checks require Poppler `pdfinfo`,
+`pdftotext`, `pdfimages`, and `pdftohtml`; tests that only exercise non-PDF
+tampering call the importable audit with `run_pdf_tools=False`, while the CLI
+always runs the full set.
+
+Honest limits: the audit verifies consistency of committed artifacts and
+recomputes pure-Python metrics/worked-example arithmetic, but it does **not**
+re-run the live GNN strict validator (`gnn validate --strict`) or PyMDP/JAX
+simulations; a consistently fabricated simulation/provenance set that matches
+its own hashes would require the live rungs above to detect. Hash checks detect
+stale or uncoordinated tampering relative to the committed manifest/provenance,
+not a signed external reference. PDF layout checks inspect word bounding boxes,
+embedded raster image objects, and link colors; they do not prove visual
+perfection (for example, vector figure interiors are covered by figure hash
+inputs and the visualization builder rather than pixel comparison). The audit
+checks documentation presence/links and key metadata, not prose accuracy in
+every doc, and it does not establish empirical validity, calibration, or peer
+review.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on `push`, `pull_request`, and
@@ -381,10 +485,14 @@ the schema, parse `model.gnn.md`, or verify evidence.
   missing/incomplete models by design. It validates sections and GNN models; it
   does not run `scripts/collect_evidence.py` simulations or the interop runner.
 
-For final release integration, `scripts/audit_release.py` performs an independent
-acceptance audit across corpus, idea modules, generated READMEs, evidence,
-interoperability coverage, and manuscript artifacts (`--json` available; see
-`--help`). It is intended for the integrated repository, not partial branches.
+For final release integration, `scripts/audit_release.py` performs the
+independent v3 acceptance audit described above across corpus, idea modules,
+provenance/rendered scripts, evidence, interoperability, figures, manuscript
+manifest/output hashes, PDF layout/links, and required docs (`--root` and
+`--json` available; see `--help`). It requires the Poppler tools and is intended
+for the integrated repository, not partial branches. The CI workflow currently
+runs the unit-test and live-GNN validation jobs only; run the release audit
+locally (or add it to a release job) with the pinned toolchain.
 
 ## Green is not proof
 
@@ -408,8 +516,11 @@ Use this checklist whenever results matter:
 4. **Do not read generated READMEs as results.** They summarize `section.yaml`,
    link to `model.gnn.md`, and point to evidence paths; they assert no outcomes.
 5. **Rerun the ladder.** Re-run the relevant rungs above, compare outputs, and
-   inspect model matrices and section prose for source fidelity. Syntax validity
-   does not imply a faithful interpretation or meaningful priors.
+   inspect model matrices and section prose for source fidelity. After any
+   artifact change, run `scripts/audit_release.py` (and its tamper tests) and
+   confirm 0 failing checks; remember it recomputes evidence metrics/hashes but
+   does not rerun the live GNN/PyMDP pipeline. Syntax validity does not imply a
+   faithful interpretation or meaningful priors.
 6. **Keep scope straight.** Validation says the formalization is well-formed and
    runnable; simulation rollouts are consequences of illustrative priors; interop
    differences show coupling mechanics. None of these establishes the truth of
