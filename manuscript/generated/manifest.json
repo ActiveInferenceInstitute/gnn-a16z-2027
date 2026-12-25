@@ -14,6 +14,30 @@
     "a16z Big Ideas 2027",
     "interoperability"
   ],
+  "publication": {
+    "version": "3.2.0",
+    "paper_version": "3.2",
+    "release_date": "2026-12-25",
+    "concept_doi": "10.5281/zenodo.25643073",
+    "version_doi": "10.5281/zenodo.25643074",
+    "concept_doi_url": "https://doi.org/10.5281/zenodo.25643073",
+    "version_doi_url": "https://doi.org/10.5281/zenodo.25643074",
+    "concept_record_url": "https://zenodo.org/records/25643073",
+    "version_record_url": "https://zenodo.org/records/25643074",
+    "github_repository": "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027",
+    "github_release": "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v3.2.0",
+    "zenodo_deposition_id": 25643074,
+    "zenodo_conceptrecid": 25643073,
+    "license": "Apache-2.0",
+    "prose_license": "CC-BY-4.0",
+    "creators": [
+      {
+        "name": "Friedman, Daniel Ari",
+        "affiliation": "Active Inference Institute",
+        "orcid": "0000-0001-6232-9096"
+      }
+    ]
+  },
   "partial": false,
   "n_models_included": 46,
   "n_models_expected": 46,
@@ -1605,7 +1629,8 @@
     "support_sources": [
       "manuscript/references.bib",
       "manuscript/latex_preamble.tex",
-      "manuscript/paper.css"
+      "manuscript/paper.css",
+      "manuscript/publication.json"
     ]
   },
   "input_sha256": {
@@ -2045,8 +2070,8 @@
     "manuscript/figures/fig_active_inference_dashboard.png": "13e90616c146af1b6beaca08c382ec22812f968cb4716c3148a2424efc8f79ba",
     "manuscript/figures/fig_corpus_map.png": "d47c90fddfef227f43abd79f356c70326fe4ab40f4f4fe1eb61e904ec0e06405",
     "manuscript/figures/fig_interop_chains.png": "b9fab2765e96a6d79c06deeb5723b7207d65d3d12c471a7553563e08cd061635",
-    "manuscript/figures/graphical_abstract_cover.pdf": "64406f22b754ada3a566c82b38e191e068a347bf3b2c11434bff133345bfdf13",
-    "manuscript/figures/graphical_abstract_cover.png": "8729d5b0452ac9b0771173bdff8629525b1abd90f63744ba6791b50d5b2fa9c7",
+    "manuscript/figures/graphical_abstract_cover.pdf": "41dc85b05edda89a31dcf3ddb75438728795f34ce474a53953da267686e20f4a",
+    "manuscript/figures/graphical_abstract_cover.png": "8d5c2726d3bf716860a9d32745bc264c3925917d63968cbdade8c378d7652a38",
     "manuscript/figures/models/M01.png": "87f1a09f5860dfd76d139c46fd9d3c0e74d9518c70ce1cd5d62a424761356a1a",
     "manuscript/figures/models/M02.png": "a060c23246ed7c468487b90320e227c578fe02f6ced6d153bde9ccf9e38394db",
     "manuscript/figures/models/M03.png": "40c7491d56a5cf94bbb9fe7b440d5ae5fae495474504d6b8e2914d8799937f21",
@@ -2144,13 +2169,14 @@
     "manuscript/figures/pdf/fig_interop_chains.pdf": "059443facaddde064b5faa130793f3cc4899855b1b42cfbb3e51e595e5d73e25",
     "manuscript/latex_preamble.tex": "37c3f2547ec7cf1309ddba3ce66a26003b4511fde813e4c2b3f652a29ab94b92",
     "manuscript/paper.css": "9f0d05e02bdc13037a150b935bb6ca99d479443c7a9cba922d6f2c67916333af",
+    "manuscript/publication.json": "a1e258d83696a90a1bc649b06b99ccaccdfa4218f2cff4d4ed45b57e63a95f7b",
     "manuscript/references.bib": "7049176e14e9e1a05af99477ca30ae7574b65d32d5472389dcdaa446af654a39",
     "schema/section.schema.json": "73c18c43d2a175ecd146e5cd152cebb0465b18a495b4f1bf450efc13e64c252e"
   },
   "output_sha256": {
-    "gnn-a16z-2027.md": "ba82656c166e7379b58f5f7489195dcf367576200fa7a97ce121b497e0d80a2a",
-    "gnn-a16z-2027.tex": "1050e777272df04c1c9b77f386cb4b7766b94ab789f0a9e3b88e3b18bd3e25cc",
-    "gnn-a16z-2027.html": "8eb234274b3e2088b7ed789a7a8ab92911f69f0ae52756d232ab9eae6c9733b5",
+    "gnn-a16z-2027.md": "4307088ea3d25ceb3f055a8d33b58d0b10f9fd8419a36094ed79b374e0a2c796",
+    "gnn-a16z-2027.tex": "5a09f0aadb10d0dc4a766fda16b240d9ec261c59deabfe1fe6494621e2301685",
+    "gnn-a16z-2027.html": "359476950ab7db1644241286d974c26c95677169de2e7b428570d857ca14bc2e",
     "generated/models/M01.md": "fa48705cf7cbdfc270cd5cec498bc060a3f75d4784f11fdbec1a64edec476fff",
     "generated/models/M02.md": "86d22d65eacd3f9997a2704d0ad3fd6d97a1a841c7918a1f3954637766d2bc03",
     "generated/models/M03.md": "676fc5f0f2fc9ea4b54d5acd190ff83ed4060c4bc619babe1fb127efc977eda2",
@@ -2198,7 +2224,7 @@
     "generated/models/M45.md": "d49dccec6176acddfb756a8bdb475c4cae19153fc0a6cde82675daf7992b5bf1",
     "generated/models/M46.md": "bfbf208ea28469a17de357cb2f5903e9340194bb96e2434a0ef9444e0d400832"
   },
-  "pdf_sha256": "22de61878f94beb3ae50842ecf53088bd799e6202b8b504f8c8ceddf0a3d9e65",
+  "pdf_sha256": "4f46719b9331fa3cbfc595abf01ce4a88bb3664960a30d55e9270b2d2b19bb70",
   "pdf_determinism_note": "PDF bytes depend on the LaTeX engine and package bundle; text outputs (Markdown, TeX, HTML, model cards) are deterministic and hash-verified by --check.",
   "software_versions": {
     "generated_at": "2026-12-25T02:40:18Z",

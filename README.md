@@ -1,5 +1,10 @@
 # gnn-a16z-2027
 
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643073.svg)](https://doi.org/10.5281/zenodo.25643073)
+[![Version DOI v3.2.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25643074.svg)](https://doi.org/10.5281/zenodo.25643074)
+[![GitHub release v3.2.0](https://img.shields.io/badge/release-v3.2.0-blue.svg)](https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v3.2.0)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 **Forty-six a16z Big Ideas 2027, expressed as forty-six standalone and interoperable
 Generalized Notation Notation models — remediated through independent red-team audit
 into minimal horizon-1 Active Inference models with worked two-step derivations,
@@ -57,6 +62,26 @@ auto-numbered formalisms, 59 tables, and 49 main figures.
 | **Independent corpus audit** | [`docs/corpus_audit.md`](docs/corpus_audit.md) — PASS, 46/46 bodies match the source |
 | **Documentation index** | [`docs/README.md`](docs/README.md) |
 
+## Citation and DOIs
+
+**Release v3.2.0 (2026-12-25).** The stable **concept DOI** (cite this) is
+[**10.5281/zenodo.25643073**](https://doi.org/10.5281/zenodo.25643073); the
+immutable **version DOI** for this release is
+[**10.5281/zenodo.25643074**](https://doi.org/10.5281/zenodo.25643074)
+([Zenodo record](https://zenodo.org/records/25643074);
+[GitHub release v3.2.0](https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v3.2.0)).
+The same identifiers are recorded in [`CITATION.cff`](CITATION.cff),
+[`codemeta.json`](codemeta.json), [`.zenodo.json`](.zenodo.json), and
+[`manuscript/publication.json`](manuscript/publication.json).
+
+> Friedman, Daniel Ari. 2026. *gnn-a16z-2027: Forty-Six Big Ideas 2027 as
+> Standalone and Interoperable Generalized Notation Notation Models*. Version
+> 3.2.0. Active Inference Institute. https://doi.org/10.5281/zenodo.25643073
+
+Code and GNN model specifications are licensed Apache-2.0 (see [`LICENSE`](LICENSE));
+prose and documentation are CC BY 4.0; archived a16z source quotations remain
+the property of their authors and publisher (see [`NOTICE`](NOTICE)).
+
 ## Results at a glance
 
 These are the actual recorded outcomes from the runs committed in this repository
@@ -78,9 +103,9 @@ These are the actual recorded outcomes from the runs committed in this repositor
 | EFE consistency & worked examples | Max seed-0 `neg-EFE` recomputation error **4.82 × 10⁻⁷**; 46/46 worked t=0 policies match PyMDP within tolerance (max `|Δneg-EFE|` **4.82 × 10⁻⁷**, max `|Δq(π)|` **7.21 × 10⁻⁷**), EU/IG term decompositions sum to the reported values, and 46/46 t=1 belief updates match PyMDP `beliefs[1]` (max `|Δq1|` **9.41 × 10⁻⁸**) |
 | Interoperability | **11 chains** (6 section loops + 5 spanning loops), 63 typed edges (0 semantic-type mismatches vs target `consumes`), **46/46 models covered by construction**; default mean edge response rate **0.098958** (min 0.026042, max 0.317708); sensitivity conditions mean 0.0990–0.1037, chain-rank correlation 0.85–1.00, 0 degenerate edges |
 | Visualizations & graphical abstracts | **192 figure files**: **(a)** 98 main-figure files — 46 six-panel per-model figures (6.2×4.3 in, 300 dpi PNG at 1860 px wide + vector PDF) and 3 summary figures (PNG + vector PDF); **(b)** 94 graphical abstract files — cover plate + 46 idea plates (6.2×8.52 in, 300 dpi PNG at 1860×2556 px + vector PDF). Printed text ≥ 7 pt; PDF embeds 49 vector main figures and 47 full-page vector plates |
-| Paper | IMRAD, **317 pages**, **113,497 words** (Markdown), **cover graphical abstract (p. 1) + 46 full-page idea graphical abstracts (pp. 2–47)** with decision situation, benchmark/performance, sensitivity, and state-space matrices, 46 numbered model subsections with auto-numbered equations `(Mxx.1)`–`(Mxx.5)` and worked t=0 policy / t=1 belief-update tables, canonical formalisms (Table 1, Definitions 1–9, Gate 1, Protocols 1–2, 23 equations), 59 numbered tables, 49 vector main figures, 3-level TOC starting p. 48, open numbered PDF bookmarks incl. `ga-cover`/`ga-section`/`ga-M01`–`ga-M46`, 46-entry linked Model Index, manifest schema 2.1 with 537 input hashes (paper version 3.2, release 3.2.0) |
+| Paper | IMRAD, **317 pages**, **113,503 words** (Markdown), **cover graphical abstract (p. 1) + 46 full-page idea graphical abstracts (pp. 2–47)** with decision situation, benchmark/performance, sensitivity, and state-space matrices, 46 numbered model subsections with auto-numbered equations `(Mxx.1)`–`(Mxx.5)` and worked t=0 policy / t=1 belief-update tables, canonical formalisms (Table 1, Definitions 1–9, Gate 1, Protocols 1–2, 23 equations), 59 numbered tables, 49 vector main figures, 3-level TOC starting p. 48, open numbered PDF bookmarks incl. `ga-cover`/`ga-section`/`ga-M01`–`ga-M46`, 46-entry linked Model Index, manifest schema 2.1 with 538 input hashes (paper version 3.2, release 3.2.0) |
 | Layout & links | Side margins **0.95 in** (left/right; text block 68.4–543.6 pt; measured 67.8–543.9 pt, 0 words outside it), top 0.9 in / bottom 0.95 in, 11 pt type, `linestretch` 1.08; every alphanumeric body hyperlink across all 317 pages (596 spans: internal, citations, TOC, Model Index, URLs) dark red `#B00020`; HTML red links incl. print CSS, relative figures, 1.6 MB |
-| Audit and tests | Corpus audit PASS; release audit **PASS 90/90 checks** (incl. whole-document red-link scan, worked t=1/EU-IG decomposition recomputation, graphical-abstract plate/page-order/hash checks, and 21 tamper/staleness tests); full suite with the GNN environment **281 passed, 1 skipped** (live-GNN/matplotlib tests exercise the real stack; project dev environment skips those live checks cleanly); `ruff` clean |
+| Audit and tests | Corpus audit PASS; release audit **PASS 91/91 checks** (incl. whole-document red-link scan, worked t=1/EU-IG decomposition recomputation, graphical-abstract plate/page-order/hash checks, and 21 tamper/staleness tests); full suite with the GNN environment **281 passed, 1 skipped** (live-GNN/matplotlib tests exercise the real stack; project dev environment skips those live checks cleanly); `ruff` clean |
 
 The v3 remediation deliberately trades single-minded payoff for adaptive policy:
 balanced, state-contingent models use more actions and more information-seeking, while

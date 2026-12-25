@@ -604,6 +604,15 @@ def load_cover_abstract_data(root: Path | str | None = None) -> dict[str, Any]:
     n_references = 0
     if bib_path.exists():
         n_references = len(re.findall(r"^@\w+\s*\{", bib_path.read_text(encoding="utf-8"), flags=re.M))
+    publication_path = root_path / "manuscript" / "publication.json"
+    publication: dict[str, Any] = {}
+    if publication_path.exists():
+        try:
+            loaded_publication = load_json_strict(publication_path)
+        except Exception:  # noqa: BLE001
+            loaded_publication = {}
+        if isinstance(loaded_publication, dict):
+            publication = loaded_publication
     # Example model (M01) for the cover anatomy / state-space matrix exhibit.
     example_idea = next((item for item in ideas if item.get("code") == "M01"), ideas[0])
     example_base = load_model_data(str(example_idea["code"]), root=root_path)
@@ -625,6 +634,7 @@ def load_cover_abstract_data(root: Path | str | None = None) -> dict[str, Any]:
         "ideas": ideas,
         "example": example,
         "n_references": n_references,
+        "publication": publication,
         "n_models": len(ideas),
         "n_part1": sum(1 for item in ideas if int(item.get("part", 0)) == 1),
         "n_part2": sum(1 for item in ideas if int(item.get("part", 0)) == 2),
@@ -2071,6 +2081,15 @@ def build_cover_abstract(
         for line in _wrap(provenance, 112):
             _text_top(figure, width, height, 0.11, footer_y, line, fontsize=7.0, color=MUTED)
             footer_y += 0.105
+        publication = cover.get("publication") or {}
+        if publication.get("concept_doi") and publication.get("version_doi"):
+            doi_line = (
+                f"Release {publication.get('version', 'n/a')} ({publication.get('release_date', 'n/a')}) "
+                f"\u00b7 Concept DOI {publication['concept_doi']} \u00b7 Version DOI {publication['version_doi']}"
+            )
+            for line in _wrap(doi_line, 112):
+                _text_top(figure, width, height, 0.11, footer_y, line, fontsize=7.0, color=ACCENT)
+                footer_y += 0.105
 
         written: list[Path] = []
         for fmt in fmt_tuple:

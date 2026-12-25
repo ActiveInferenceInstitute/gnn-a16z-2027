@@ -63,7 +63,7 @@ NARRATIVE_FILES = (
     "05_conclusion.md",
     "06_data_and_code.md",
 )
-SUPPORT_FILES = ("references.bib", "latex_preamble.tex", "paper.css")
+SUPPORT_FILES = ("references.bib", "latex_preamble.tex", "paper.css", "publication.json")
 PNG_WIDTH = 1860
 GRAPHICAL_ABSTRACT_COUNT = 47
 GRAPHICAL_ABSTRACT_PNG_HEIGHT = round(8.52 * 300)  # 2556 px at 300 dpi
@@ -3982,6 +3982,81 @@ def _audit_figures_and_paper(
             _fmt_errors(all_link_errors) + ("; " + all_link_detail if all_link_detail else ""))
 
 
+def _audit_publication(a: Audit) -> None:
+    """Verify DOI/release metadata agrees across canonical publication sidecars."""
+    errs: list[str] = []
+    publication = a.json("manuscript/publication.json")
+    citation = a.yaml("CITATION.cff")
+    codemeta = a.json("codemeta.json")
+    zenodo = a.json(".zenodo.json")
+    manifest = a.json("manuscript/generated/manifest.json")
+    readme = a.read_text("README.md") or ""
+    if not isinstance(publication, dict):
+        errs.append("manuscript/publication.json missing/invalid")
+    else:
+        concept = publication.get("concept_doi")
+        version_doi = publication.get("version_doi")
+        version = publication.get("version")
+        release = publication.get("github_release")
+        for key, value in (("concept_doi", concept), ("version_doi", version_doi)):
+            if not isinstance(value, str) or not re.fullmatch(r"10\.5281/zenodo\.\d+", value):
+                errs.append(f"publication.{key} is not a Zenodo DOI")
+        if concept and version_doi and concept == version_doi:
+            errs.append("concept DOI and version DOI must differ")
+        if not isinstance(version, str) or not version:
+            errs.append("publication.version missing")
+        if isinstance(citation, dict):
+            if citation.get("doi") != concept:
+                errs.append("CITATION.cff doi != concept DOI")
+            if str(citation.get("version")) != str(version):
+                errs.append("CITATION.cff version != publication.version")
+            identifiers = citation.get("identifiers") if isinstance(citation.get("identifiers"), list) else []
+            values = {str(item.get("value")) for item in identifiers if isinstance(item, dict)}
+            if version_doi not in values:
+                errs.append("CITATION.cff identifiers missing version DOI")
+        else:
+            errs.append("CITATION.cff missing/invalid")
+        if isinstance(codemeta, dict):
+            if str(codemeta.get("version")) != str(version):
+                errs.append("codemeta.json version != publication.version")
+            cm_text = json.dumps(codemeta)
+            if concept not in cm_text or version_doi not in cm_text:
+                errs.append("codemeta.json missing concept or version DOI")
+        else:
+            errs.append("codemeta.json missing/invalid")
+        if isinstance(zenodo, dict):
+            if str(zenodo.get("version")) != str(version):
+                errs.append(".zenodo.json version != publication.version")
+            ztext = json.dumps(zenodo)
+            if concept not in ztext or version_doi not in ztext:
+                errs.append(".zenodo.json missing concept or version DOI")
+        else:
+            errs.append(".zenodo.json missing/invalid")
+        if isinstance(manifest, dict):
+            mpub = manifest.get("publication") if isinstance(manifest.get("publication"), dict) else {}
+            if mpub.get("concept_doi") != concept or mpub.get("version_doi") != version_doi:
+                errs.append("manifest publication DOIs mismatch publication.json")
+            inputs = manifest.get("input_sha256") if isinstance(manifest.get("input_sha256"), dict) else {}
+            if "manuscript/publication.json" not in inputs:
+                errs.append("manifest input_sha256 missing manuscript/publication.json")
+        else:
+            errs.append("manifest missing/invalid")
+        if concept not in readme or version_doi not in readme:
+            errs.append("README missing concept or version DOI")
+        if isinstance(release, str) and "releases/tag/" in release and release.rsplit("/", 1)[-1] not in readme:
+            errs.append("README missing GitHub release tag")
+    a.check(
+        "publication/DOI metadata consistent across publication.json, CITATION.cff, codemeta.json, .zenodo.json, README, manifest",
+        not errs,
+        _fmt_errors(errs)
+        or (
+            f"release {publication.get('version')}; concept {publication.get('concept_doi')}; "
+            f"version {publication.get('version_doi')}; 538 inputs"
+            if isinstance(publication, dict) else ""
+        ),
+    )
+
+
 def _audit_docs(a: Audit, ctx: dict[str, Any]) -> None:
     a.section("Repository completeness, docs, links, and hygiene")
     required = [
@@ -4077,6 +4152,7 @@ def audit(root: Path = ROOT, *, run_pdf_tools: bool = True) -> Audit:
     _audit_state_contingency(a, ideas, ctx)
     _audit_interop(a, ideas, ctx)
     _audit_figures_and_paper(a, ideas, ctx, run_pdf_tools=run_pdf_tools)
+    _audit_publication(a)
     _audit_docs(a, ctx)
     return a
 

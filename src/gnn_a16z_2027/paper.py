@@ -121,7 +121,7 @@ NARRATIVE_FILES = [
     "05_conclusion.md",
     "06_data_and_code.md",
 ]
-SUPPORT_FILES = ["references.bib", "latex_preamble.tex", "paper.css"]
+SUPPORT_FILES = ["references.bib", "latex_preamble.tex", "paper.css", "publication.json"]
 REQUIRED_EVIDENCE_MODEL_KEYS = (
     "gnn_valid",
     "rendered",
@@ -448,6 +448,18 @@ def _paper_date(root: Path) -> str:
         except Exception:  # noqa: BLE001
             pass
     return PAPER_DATE
+
+
+def _load_publication(root: Path) -> dict[str, Any]:
+    """Load canonical publication/DOI metadata when present (empty dict otherwise)."""
+    path = root / "manuscript" / "publication.json"
+    if not path.exists():
+        return {}
+    try:
+        data = _parse_json_strict(path)
+    except Exception:  # noqa: BLE001
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def _source_epoch(paper_date: str) -> str:
@@ -4657,13 +4669,27 @@ def _remediation_details(data: PaperData) -> str:
 
 
 def _front_matter(data: PaperData) -> str:
+    publication = _load_publication(data.root)
+    concept_doi = publication.get("concept_doi")
+    version_doi = publication.get("version_doi")
+    if isinstance(concept_doi, str) and isinstance(version_doi, str) and concept_doi and version_doi:
+        status = (
+            f"Preprint, not peer reviewed; manuscript version {PAPER_VERSION}, dated {data.paper_date}; "
+            f"release {publication.get('version', 'n/a')}. Concept DOI (cite this): "
+            f"[{concept_doi}](https://doi.org/{concept_doi}); version DOI for this release: "
+            f"[{version_doi}](https://doi.org/{version_doi})."
+        )
+    else:
+        status = (
+            f"Preprint, not peer reviewed; manuscript version {PAPER_VERSION}, dated {data.paper_date}. "
+            "No DOI is assigned to this version."
+        )
     return (
         f"**Author.** {PAPER_AUTHOR}, {PAPER_AFFILIATION}. ORCID: {PAPER_ORCID}. "
         f"Corresponding author: {PAPER_EMAIL}.\n\n"
         "**Scope.** This is a methodological and software-corpus study of illustrative formal models built from "
         "two a16z *Big Ideas 2027* essays. It is not a forecast, an empirical validation, investment advice, or a "
-        "test of the theses. **Status.** Preprint, not peer reviewed; manuscript version "
-        f"{PAPER_VERSION}, dated {data.paper_date}. No DOI is assigned to this version.\n\n"
+        f"test of the theses. **Status.** {status}\n\n"
         "**Competing interests and non-endorsement.** The author is affiliated with the Active Inference "
         "Institute, which maintains Generalized Notation Notation (GNN), and co-authored the GNN notation and "
         "software. That is a material competing interest for a paper evaluating GNN; mitigations include the frozen "
@@ -5991,6 +6017,7 @@ def build_paper(
         "title": PAPER_TITLE,
         "author": PAPER_AUTHOR,
         "keywords": list(PAPER_KEYWORDS),
+        "publication": _load_publication(data.root),
         "partial": bool(data.allow_partial),
         "n_models_included": len(model_index),
         "n_models_expected": len(data.ideas),

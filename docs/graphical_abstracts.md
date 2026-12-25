@@ -66,7 +66,9 @@ The cover is composed from the committed corpus and evidence files:
   legend colour encode the six section groups, with a six-item legend.
 - **Footer:** evidence provenance (GNN version/commit, PyMDP version), counts of
   main figures, graphical abstracts and references (read from
-  `manuscript/references.bib`), licence line, and the illustrative-model caveat.
+  `manuscript/references.bib`), release version and Zenodo concept/version DOIs
+  (read from `manuscript/publication.json`), licence line, and the
+  illustrative-model caveat.
 
 ## 3. Idea graphical abstract (pages 2–47; one per idea)
 

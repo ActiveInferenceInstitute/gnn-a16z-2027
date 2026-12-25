@@ -12,6 +12,17 @@ authors:
     affiliation: Active Inference Institute
 repository-code: https://github.com/ActiveInferenceInstitute/gnn-a16z-2027
 url: https://github.com/ActiveInferenceInstitute/gnn-a16z-2027
+doi: "10.5281/zenodo.25643073"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25643073"
+    description: "Concept DOI (cite this for the project series)"
+  - type: doi
+    value: "10.5281/zenodo.25643074"
+    description: "Version DOI for release 3.2.0"
+  - type: url
+    value: "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v3.2.0"
+    description: "GitHub release v3.2.0"
 keywords:
   - Generalized Notation Notation
   - GNN

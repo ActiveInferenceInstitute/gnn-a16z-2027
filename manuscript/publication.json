@@ -1,0 +1,24 @@
+{
+  "version": "3.2.0",
+  "paper_version": "3.2",
+  "release_date": "2026-12-25",
+  "concept_doi": "10.5281/zenodo.25643073",
+  "version_doi": "10.5281/zenodo.25643074",
+  "concept_doi_url": "https://doi.org/10.5281/zenodo.25643073",
+  "version_doi_url": "https://doi.org/10.5281/zenodo.25643074",
+  "concept_record_url": "https://zenodo.org/records/25643073",
+  "version_record_url": "https://zenodo.org/records/25643074",
+  "github_repository": "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027",
+  "github_release": "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v3.2.0",
+  "zenodo_deposition_id": 25643074,
+  "zenodo_conceptrecid": 25643073,
+  "license": "Apache-2.0",
+  "prose_license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Friedman, Daniel Ari",
+      "affiliation": "Active Inference Institute",
+      "orcid": "0000-0001-6232-9096"
+    }
+  ]
+}

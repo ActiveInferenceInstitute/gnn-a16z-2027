@@ -278,8 +278,8 @@ scholarly apparatus without changing any model matrices or rollout evidence:
 - **Red hyperlinks verified across the whole document.** Model Index section
   links now wrap the whole `§ x.y (p. N)` cell in `\hyperref[...]` with an
   unlinked `\pageref*` page number, so the closing punctuation is red as well.
-  Audit adds a whole-document `pdftohtml -xml` scan: all 596 alphanumeric body
-  link spans on 125 pages (538 internal, 58 external, 192 unique targets) use
+  Audit adds a whole-document `pdftohtml -xml` scan: all 598 alphanumeric body
+  link spans on 126 pages (538 internal, 60 external, 194 unique targets) use
   the dark-red link colour; the Contents-page check remains and reports 69 red
   link spans.
 - **Expanded worked examples and analysis.** Worked-example JSON is now schema
@@ -303,9 +303,16 @@ scholarly apparatus without changing any model matrices or rollout evidence:
   exploratory, small-corpus instrumentation study; a new paragraph connects
   per-term arithmetic and t=1 checks to reproducible-research and model-card
   practice, and `docs/scholarship_notes.md` records Crossref metadata checks.
-- **Audit and tests.** Audit now runs **90 checks** (adds whole-document red
-  links and the t=1/EU-IG decomposition check; worked-example schema and
-  summary validation updated to 1.1). All 90 pass with 0 failures; the full
+- **Publication metadata and DOI integration.** The release sidecars
+  `manuscript/publication.json`, `.zenodo.json`, `CITATION.cff`, `codemeta.json`, and
+  `README.md` carry the reserved production Zenodo concept DOI
+  `10.5281/zenodo.25643073` and version DOI `10.5281/zenodo.25643074`; the paper
+  front matter and graphical abstract cover print them, and audit verifies
+  agreement across all sidecars and the manifest (538 hashed inputs).
+- **Audit and tests.** Audit now runs **91 checks** (adds whole-document red
+  links, the t=1/EU-IG decomposition check, and publication/DOI metadata
+  consistency; worked-example schema and summary validation updated to 1.1).
+  All 91 pass with 0 failures; the full
   test suite, ruff, `build_paper --check`, `build_repo --check`, and
   `build_graphical_abstracts --check` pass on the release tree.
 

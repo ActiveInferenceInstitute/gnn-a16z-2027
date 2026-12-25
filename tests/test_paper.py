@@ -1424,6 +1424,7 @@ def test_complete_fixture_builds_all_46_models(tmp_path: Path) -> None:
         "manuscript/references.bib",
         "manuscript/latex_preamble.tex",
         "manuscript/paper.css",
+        "manuscript/publication.json",
         "ideas/M01_cost-down-everything/section.yaml",
         "ideas/M01_cost-down-everything/model.gnn.md",
         "evidence/models/M01/extracted.json",

@@ -15,6 +15,7 @@ Markdown, LaTeX, PDF, lightweight HTML, model cards, and hash manifest.
 | `05_conclusion.md` | Conclusion. |
 | `06_data_and_code.md` | Data/code availability, reproduction commands, accessibility, author/competing-interest statements, citation audit, and licensing. |
 | `references.bib` | BibTeX bibliography resolved by pandoc `--citeproc` with author–date citations and an unnumbered reference list. |
+| `publication.json` | Canonical publication metadata: release 3.2.0, Zenodo concept DOI `10.5281/zenodo.25643073`, version DOI `10.5281/zenodo.25643074`, GitHub release, creators, and license. Read by the paper builder, graphical-abstract cover, manifest, and audit. |
 | `latex_preamble.tex` | Geometry, typography, tables, float placement, running heads, and dark-red hyperlink settings for the LaTeX/PDF output. |
 | `paper.css` | Stylesheet embedded in the HTML edition. |
 | `figures/` | 49 committed main-figure PNGs (`figures/fig_*.png`, `figures/models/Mxx.png`), 49 matching vector PDFs (`figures/pdf/fig_*.pdf`, `figures/models_pdf/Mxx.pdf`), and 47 full-page graphical abstract plates as PNG + vector PDF: `figures/graphical_abstract_cover.{png,pdf}` and `figures/abstracts/Mxx.{png,pdf}` (94 more files; 192 figure files total). Read-only inputs; do not hand-edit. |
@@ -132,7 +133,7 @@ Outputs written to `manuscript/` (or `--out-dir`):
 - `generated/manifest.json` — deterministic build manifest (`schema_version`
   2.1, `paper_version` 3.2) recording SHA-256 hashes of every input (corpus, all
   46 sections and model files, narrative/support sources, every evidence JSON,
-  all 98 main-figure files, and all 94 graphical abstract files: 537 inputs
+  all 98 main-figure files, and all 94 graphical abstract files: 538 inputs
   total), SHA-256 hashes of every deterministic text output (Markdown, LaTeX,
   HTML, all 46 cards), the PDF hash with a toolchain determinism note, formalism
   numbering, table inventory, `figures.graphical_abstracts` metadata (cover +

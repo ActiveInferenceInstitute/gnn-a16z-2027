@@ -64,7 +64,7 @@ at a different commit can behave differently.
 | 10. Interoperability runner | `"$PY" scripts/run_interop.py` (see `--help`) | Declared ports connect models into chains; coupled loops run and are compared with autonomous baselines; outputs recorded. | Missing/mismatched ports, missing evidence, skipped chains. Coupling mechanics only, not economic validity. |
 | 11. Paper build | `"$PY" scripts/build_paper.py` (see `--help`) | IMRAD manuscript builds from all 46 sections, evidence, Active Inference analysis, interop results, 49 main figures, and 47 graphical abstract plates (cover + 46 ideas, pages 1–47); `--check` verifies inputs/outputs and manifest schema 2.1. | Missing toolchain, missing/stale evidence or figures, unresolved references, embedded-figure failures. A built PDF is not validation. |
 | 12. Catalog drift gate | `uv run python scripts/build_repo.py --check --verbose` | 47 generated idea/catalog READMEs (including Active Inference evidence and figure links) match deterministic rendering from current sources. | Missing/stale READMEs after edits, unmarked hand-edited targets. Does not check model correctness or evidence. |
-| 13. Release audit (v3 acceptance gate) | `uv run python scripts/audit_release.py [--root PATH] [--json]` (requires Poppler `pdfinfo`, `pdftotext`, `pdfimages`, `pdftohtml`) | Independent hash/value/invariant audit: strict YAML/JSON/schema/section validation, model↔extracted↔provenance↔rendered-script hashes, per-model↔aggregate summary equality, Active Inference/worked-example recomputation, robustness/state-contingency/normalized/interop internal consistency, 49 PNG + 49 vector-PDF figures and paper manifest input/output SHA-256, Markdown/HTML/TeX/PDF content/formalisms/red links/margins, and required docs/links/hygiene. | Any strict parse/schema/non-finite failure, placeholder, hash/provenance/manifest mismatch, recomputed metric mismatch, missing/removed file or doc, broken relative doc link, `hidelinks`/non-red links, margin/overflow failure, or missing Poppler tool. Exits nonzero with failing check details; should report 0 failing checks before handoff. Does not rerun GNN CLI/PyMDP or prove empirical validity. |
+| 13. Release audit (v3 acceptance gate) | `uv run python scripts/audit_release.py [--root PATH] [--json]` (requires Poppler `pdfinfo`, `pdftotext`, `pdfimages`, `pdftohtml`) | Independent hash/value/invariant audit: strict YAML/JSON/schema/section validation, publication/DOI sidecar consistency, model↔extracted↔provenance↔rendered-script hashes, per-model↔aggregate summary equality, Active Inference/worked-example recomputation, robustness/state-contingency/normalized/interop internal consistency, 49 PNG + 49 vector-PDF figures and paper manifest input/output SHA-256, Markdown/HTML/TeX/PDF content/formalisms/red links/margins, and required docs/links/hygiene. | Any strict parse/schema/non-finite failure, placeholder, hash/provenance/manifest mismatch, recomputed metric mismatch, missing/removed file or doc, broken relative doc link, `hidelinks`/non-red links, margin/overflow failure, or missing Poppler tool. Exits nonzero with failing check details; should report 0 failing checks before handoff. Does not rerun GNN CLI/PyMDP or prove empirical validity. |
 
 ## Rung 1 — Lint and unit tests (no GNN needed)
 
@@ -378,7 +378,7 @@ counts) on any mismatch. The audit is importable (`audit_release.audit(root=...)
 and the regression suite exercises tamper/staleness mutations on a hardlink-based
 temporary copy of the repository.
 
-What the audit checks (all 90 checks must pass on the integrated release):
+What the audit checks (all 91 checks must pass on the integrated release):
 
 - **Strict inputs and model contract:** `corpus/ideas.yaml` and every
   `section.yaml` load through the duplicate-key-rejecting YAML loader; JSON
@@ -426,7 +426,7 @@ What the audit checks (all 90 checks must pass on the integrated release):
   (1860 px wide, valid signature/size) and 49 main vector PDFs exist, plus all 47
   full-page graphical abstract PNG plates (1860×2556 px; cover + 46 ideas) and
   47 vector PDF plates; `manuscript/generated/manifest.json` (schema 2.1,
-  paper version 3.2) hashes exactly all 537 expected inputs (corpus,
+  paper version 3.2) hashes exactly all 538 expected inputs (corpus,
   sections/models, evidence, narrative/support sources, 98 main figure files,
   and 94 graphical abstract files) and all 49 deterministic outputs
   (Markdown/TeX/HTML + 46 model cards), plus the PDF SHA-256, and every recorded

@@ -1,0 +1,40 @@
+{
+  "title": "gnn-a16z-2027: Forty-Six Big Ideas 2027 as Standalone and Interoperable Generalized Notation Notation Models",
+  "description": "<p><strong>gnn-a16z-2027 (version 3.2.0)</strong> is a reproducible formal-methods corpus that turns all 46 contributions in Andreessen Horowitz's <em>Big Ideas 2027</em> Parts 1 and 2 into standalone, interoperable Generalized Notation Notation (GNN) models, structured model cards, recorded PyMDP evidence, worked examples, analyses, full-page graphical abstracts, and an IMRAD manuscript.</p><p><strong>What is included.</strong> (1) 46 complete structured sections and canonical GNN v1 models, each a 3×3×3 categorical POMDP with state-contingent, belief-sensitive dynamics; (2) 46 generated model cards and READMEs; (3) official extraction, rendering and seeded PyMDP simulation evidence; (4) auto-numbered formalisms — Table 1, Definitions 1–9, Gate 1, Protocols 1–2, 23 equations, and per-model instantiated equations (Mxx.1)–(Mxx.5); (5) schema-1.1 worked two-step examples for all 46 models: t=0 policy arithmetic with per-observation EU terms, 3×3 per-(s',o) IG contributions, and per-observation IG sums, plus a t=1 Bayesian belief update verified against PyMDP; (6) multi-seed (seeds 0–4) robustness, one-factor sensitivity, belief-simplex state-contingency, scale-free normalized metrics, paired bootstrap summaries, and interoperability response/sensitivity analyses; (7) 49 run-grounded vector main figures (PNG + PDF) and 47 full-page graphical abstract plates (cover + 46 dense idea plates with decision situation, state-space matrices, performance benchmark, sensitivity screen, and state-space/context); and (8) a 317-page IMRAD paper (PDF, Markdown, HTML, LaTeX).</p><p><strong>Validation.</strong> 46/46 models pass strict GNN validation and in-repo matrix checks; 46/46 pass strict validation, extraction, rendering, execution and seeded simulation; 230/230 model-seed runs meet the recorded design criteria; 46/46 worked examples agree with PyMDP at t=0 (max |Δ neg-EFE| 4.82e-7, max |Δ q(π)| 7.21e-7) and t=1 (max |Δ q1| 9.41e-8); release audit passes 91/91 checks; full test suite passes 281 tests with 1 skipped; ruff is clean.</p><p><strong>Scope and limitations.</strong> The models are illustrative, hand-authored 3×3×3 priors and descriptive mechanism demonstrations, not empirical forecasts, fitted models, investment advice, or tests of the source theses. Recorded design criteria and the v3 remediation are post hoc; multi-seed, sensitivity, state-contingency, and bootstrap results are exploratory and descriptive over this fixed corpus. One coincidental seed-0 trace pair (M23/M45) and 20 two-action models with documented dominated foils remain disclosed.</p><p><strong>Links.</strong> GitHub repository: <a href=\"https://github.com/ActiveInferenceInstitute/gnn-a16z-2027\">https://github.com/ActiveInferenceInstitute/gnn-a16z-2027</a>; release tag: <a href=\"https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v3.2.0\">v3.2.0</a>; concept DOI: 10.5281/zenodo.25643073; version DOI: 10.5281/zenodo.25643074. Code and model specifications are licensed Apache-2.0; prose/documentation is CC BY 4.0; archived a16z source quotations remain the property of their authors and publisher.</p>",
+  "creators": [
+    {
+      "name": "Friedman, Daniel Ari",
+      "affiliation": "Active Inference Institute",
+      "orcid": "0000-0001-6232-9096"
+    }
+  ],
+  "keywords": [
+    "Generalized Notation Notation",
+    "GNN",
+    "Active Inference",
+    "POMDP",
+    "a16z Big Ideas 2027",
+    "reproducible research",
+    "model cards",
+    "interoperability",
+    "formal methods",
+    "worked examples"
+  ],
+  "license": "apache-2.0",
+  "version": "3.2.0",
+  "language": "eng",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v3.2.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

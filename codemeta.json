@@ -37,5 +37,16 @@
     "a16z Big Ideas 2027",
     "interoperability"
   ],
-  "datePublished": "2026-12-25"
+  "datePublished": "2026-12-25",
+  "identifier": [
+    "https://doi.org/10.5281/zenodo.25643073",
+    "https://doi.org/10.5281/zenodo.25643074"
+  ],
+  "citation": "https://doi.org/10.5281/zenodo.25643073",
+  "releaseNotes": "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v3.2.0",
+  "isPartOf": {
+    "@type": "Collection",
+    "name": "gnn-a16z-2027 Zenodo releases",
+    "identifier": "https://doi.org/10.5281/zenodo.25643073"
+  }
 }
