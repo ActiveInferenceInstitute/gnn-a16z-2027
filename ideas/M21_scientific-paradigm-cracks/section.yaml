@@ -75,10 +75,11 @@ gnn_model:
     anomalies: o2 (firm replicated result) is preferred to o1 (replication in
     progress), which is preferred to o0 (dismissible anomaly).
   dynamics: >-
-    B makes dismissal push anomalies back toward the fringe, independent replication
-    move fringe claims to replicated results and replicated results to paradigm
-    cracks, and theoretical work either absorb anomalies into the existing paradigm
-    or crystallize new theory.
+    B makes dismissal push anomalies back toward the fringe even when they have been
+    replicated, independent replication converts fringe claims into replicated
+    results and consolidates firm results, and theoretical reconciliation converts
+    replicated results into paradigm cracks while being less effective on dismissed
+    fringe claims.
   prior: >-
     D starts mostly on the dismissed-fringe state with some mass on replication in
     progress, reflecting that the essay's candidate clues are currently dismissed as
@@ -87,6 +88,28 @@ gnn_model:
     Dismissing unusual claims to protect normal science versus spending resources on
     independent replication and theory work that could expose a paradigm crack.
   horizon: 20
+active_inference:
+  inference_problem: >-
+    The research lead must infer the epistemic status of an anomalous claim:
+    whether it is a dismissible fringe anomaly, an independently replicated result,
+    or a paradigm-crack anomaly that resists existing theory. Evidence is noisy and
+    mixed, so the status must be inferred from partial replication signals.
+  epistemic_value: >-
+    Independent replication resolves whether a fringe claim is artifact or real,
+    and theoretical reconciliation tests whether a replicated result genuinely
+    resists existing explanations; expected state information gain rewards the
+    probing action that most reduces uncertainty about the anomaly's status.
+  pragmatic_value: >-
+    C prefers firm replicated results (o2) over replication in progress (o1) over
+    dismissible anomalies (o0). Replication moves fringe claims to replicated
+    results, theoretical reconciliation moves replicated results to paradigm cracks,
+    and dismissal pulls results back toward the fringe.
+  policy_reading: >-
+    The active-inference policy should replicate when the anomaly is still dismissed
+    fringe, shift to theoretical reconciliation once a result is replicated, and
+    continue confirming a paradigm crack rather than dismissing it; dismissal is the
+    habit prior but has low expected utility, so the policy should almost never
+    choose it.
 interoperability:
   consumes:
   - port: anomaly_claim_signal
@@ -124,8 +147,10 @@ assumptions_and_limits:
     The model treats the specific fringe examples named in the essay only as generic
     anomalies and does not evaluate their scientific merit.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative
-    claims about dismissal, replication, and theory revision, not estimates fitted to
+    Matrix entries are illustrative priors chosen in the v2 Active Inference
+    refinement to encode state-contingent treatment of anomalies: replication
+    converts fringe claims, theoretical reconciliation produces paradigm cracks, and
+    dismissal pushes results back toward the fringe; they are not estimates fitted to
     scientific data.
   - >-
     The model collapses a complex social process of scientific attention and theory

@@ -75,8 +75,10 @@ gnn_model:
     unproven coverage: o2 is preferred to o1, which is preferred to o0.
   dynamics: >-
     B makes buying another tool bloat the stack and expand exposure, deploying a
-    defensive swarm moves the stack into continuous testing that exposes gaps, and
-    subtracting and narrowing moves a tested stack toward lean proven efficacy.
+    defensive swarm moves the stack into continuous testing, and subtracting and
+    narrowing moves a tested stack toward lean proven efficacy; from a lean proven
+    stack, continued testing maintains measurable efficacy, subtraction keeps it
+    narrow, and buying tools degrades back toward bloat.
   prior: >-
     D starts mostly on the bloated unproven stack with some mass on continuous
     testing, reflecting the legacy stack of overlapping tools the essay describes.
@@ -84,6 +86,28 @@ gnn_model:
     Adding tools to claim coverage versus subtracting products and connections and
     continuously testing the remaining stack to prove efficacy and narrow exposure.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The security lead must infer the true efficacy and exposure posture of the cyber
+    stack: whether it is bloated and unproven, continuously tested, or lean and
+    efficacy-proven. Procurement claims and coverage reports are noisy, so whether
+    products actually stop attacks and contain damage has to be inferred from
+    testing evidence.
+  epistemic_value: >-
+    Deploying defensive agent swarms produces continuous probing evidence that
+    exposes gaps and reveals whether products stop attacks, contain damage, and
+    close paths; expected state information gain favors testing when efficacy is
+    unmeasured rather than adding more unproven tools.
+  pragmatic_value: >-
+    C prefers demonstrated efficacy with contained exposure (o2) over gaps exposed by
+    testing (o1) over unproven coverage or expanding exposure (o0). Continuous testing
+    moves the stack out of bloat, subtracting and narrowing converts a tested stack
+    into a lean proven one, and buying another tool expands exposure.
+  policy_reading: >-
+    The policy should test continuously while stack efficacy is unproven, subtract
+    and narrow once gaps are exposed, and return to continuous testing whenever the
+    lean stack slips back toward exposed gaps; buying another tool is the habit prior
+    but should be dominated by testing and subtraction because it worsens exposure.
 interoperability:
   consumes:
   - port: offensive_activity_signal
@@ -124,9 +148,10 @@ assumptions_and_limits:
     The model collapses procurement, continuous testing, and subtraction into three
     actions and represents stack efficacy with only three hidden states.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative
-    claims about bloated stacks, continuous testing, and subtraction, not estimates
-    fitted to security incident data.
+    Matrix entries are illustrative priors chosen in the v2 Active Inference
+    refinement to encode state-contingent stack evolution: continuous testing moves
+    out of bloat, subtraction produces lean proven efficacy, and buying tools expands
+    exposure; they are not estimates fitted to security incident data.
   - >-
     The model does not represent the adversarial arms race between offensive and
     defensive swarms beyond the observation and transition probabilities.

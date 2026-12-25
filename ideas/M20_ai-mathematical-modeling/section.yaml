@@ -74,18 +74,41 @@ gnn_model:
     intractable or uninformative ones: o2 is preferred to o1, which is preferred to
     o0.
   dynamics: >-
-    B makes hand-formulation slow and experience-bound, AI generation moves
-    ill-posed formulations quickly into promising candidates, and stress-testing
-    converts promising candidates into balanced models; balanced models tend to
-    persist under every action.
+    B makes hand-formulation slow and experience-bound but best at consolidating a
+    balanced model, AI generation moves ill-posed formulations quickly into
+    promising candidates, and stress-testing converts promising candidates into
+    balanced models while starting far weaker on ill-posed formulations; from a
+    balanced model, AI generation can re-open promising candidates while
+    hand-formulation and stress-testing preserve balance.
   prior: >-
     D starts mostly on the ill-posed or bloated state with some promising candidates,
     reflecting the essay's premise that formulation begins with trial and error.
   key_tradeoff: >-
     Iterating quickly through many AI-generated formalizations versus spending human
     experience and stress tests to confirm that a candidate is both tractable and
-    sharp.
+    sharp, then hand-refining once the model is balanced.
   horizon: 10
+active_inference:
+  inference_problem: >-
+    The modeling lead must infer the true quality of the current formulation:
+    whether it is ill-posed or bloated, a promising candidate, or a balanced model
+    that is both tractable and yields sharp prescriptions. Evaluation feedback is
+    noisy and partial, so the quality of the formulation is not directly observed.
+  epistemic_value: >-
+    AI-generated alternatives and stress tests produce evaluation feedback that
+    separates weak formalizations from promising ones and promising ones from
+    balanced models; expected state information gain favors probing actions whose
+    feedback sharpens the belief about tractability and sharpness.
+  pragmatic_value: >-
+    C prefers tractable and sharp formulations (o2) over partial promise (o1) over
+    intractable or uninformative ones (o0). AI generation moves ill-posed attempts
+    to promising candidates, stress-testing moves candidates to balanced models,
+    and hand-formulation consolidates a balanced model.
+  policy_reading: >-
+    The policy should switch with formulation quality: generate AI alternatives
+    while the model is ill-posed, stress-test once a candidate looks promising, and
+    refine by hand once it is balanced, re-entering generation or stress-testing if
+    the belief in a balanced model slips.
 interoperability:
   consumes:
   - port: problem_specification_signal
@@ -123,9 +146,10 @@ assumptions_and_limits:
     The model represents formulation quality with only three hidden states and
     collapses human experience, AI iteration, and stress-testing into three actions.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative
-    claims about tractability, sharpness, and trial and error, not estimates fitted to
-    research data.
+    Matrix entries are illustrative priors chosen in the v2 Active Inference
+    refinement to encode state-contingent formulation: AI generation produces
+    promising candidates, stress-testing yields balanced models, and hand-formulation
+    consolidates them; they are not estimates fitted to research data.
   - >-
     The model does not capture the specific mathematical techniques or the division of
     labor between human researchers and AI tools beyond the three coarse actions.
