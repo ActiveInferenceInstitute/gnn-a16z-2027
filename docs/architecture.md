@@ -49,9 +49,12 @@ manuscript/  IMRAD paper sources and rendered PDF/HTML
              (scripts/build_paper.py — see --help)
 ```
 
-No generated README asserts a result. Per-idea READMEs point to
-`evidence/README.md` and `evidence/models/<code>/summary.json` as repository-relative
-paths; the numbers live only in evidence files produced by real runs.
+Generated READMEs contain no hand-written results. In v3, per-idea READMEs render
+auto-numbered equations, worked one-step tables, multi-seed/state-contingency/sensitivity
+diagnostics, and scale-free payoff values directly from committed evidence JSON via
+`src/gnn_a16z_2027/catalog.py`; the underlying numbers live only in evidence files
+produced by real runs. `scripts/build_repo.py --check` detects drift between the
+generated pages and that evidence.
 
 ## File map
 
@@ -100,6 +103,28 @@ The v2 data flow extends v1 at the evidence stage: refined `model.gnn.md` and
 -> official `scripts/collect_evidence.py` (full GNN render + generated-script PyMDP)
 -> `scripts/analyze_active_inference.py --label v2_refined` ->
 `scripts/build_visualizations.py` -> catalog and manuscript rebuilds.
+
+### V3 additions (remediation, formalisms, analyses, red-team audit)
+
+| Path | Role |
+| --- | --- |
+| `docs/red_team_{science,code,paper,models}.md` | Independent v2 red-team reports (claims/statistics, code/reproducibility, scholarship/layout/figures, models/semantics). |
+| `docs/red_team_remediation.md` | Finding-to-fix mapping, verification, and residual limitations. |
+| `src/gnn_a16z_2027/formalisms.py`, `scripts/build_worked_examples.py` | Single source of truth for auto-numbered definitions/gates/protocols/equations; generated worked one-step EFE calculations for all 46 models (`evidence/worked_examples/`). |
+| `src/gnn_a16z_2027/robustness.py`, `scripts/run_robustness.py` | Multi-seed (0–4) robustness, one-factor sensitivity perturbations, and paired v1/v3 bootstrap analysis (`evidence/robustness_summary.json`). |
+| `src/gnn_a16z_2027/state_contingency.py`, `scripts/analyze_state_contingency.py` | Belief-simplex optimal-action/IG diagnostics plus scale-free normalized payoff metrics (`evidence/state_contingency_summary.json`, `evidence/normalized_metrics_summary.json`). |
+| `src/gnn_a16z_2027/interop_sensitivity.py`, `scripts/run_interop_sensitivity.py` | Seed-block and horizon sensitivity of the interoperability chains (`evidence/interop_sensitivity.json`). |
+| `src/gnn_a16z_2027/paper_tables.py` | Per-format `TableSpec` rendering (GFM pipe tables, LaTeX longtable/tabularx, accessible HTML). |
+| `src/gnn_a16z_2027/visualize.py` (v3), `manuscript/figures/models_pdf/`, `manuscript/figures/pdf/` | Print-legible 6.2 in figures: 300 dpi PNG and vector PDF companions for all 46 model and 3 summary figures (98 files). |
+| `manuscript/generated/manifest.json` (schema 2.0) | SHA-256 manifest of paper inputs/outputs; `scripts/build_paper.py --check` detects stale or tampered sources and outputs. |
+| `scripts/audit_release.py`, `tests/test_audit_release.py` | Hash/value/invariant release audit with tamper-detection tests. |
+| `src/gnn_a16z_2027/{validate,active_inference,paths,evidence}.py` (hardened) | Fail-closed matrix/metric validation, strict YAML/JSON parsing, deterministic extraction date, and host-path sanitization. |
+
+The v3 data flow adds: remediated `model.gnn.md` + `section.yaml` -> strict
+in-repo and GNN validation -> official evidence -> active inference summary ->
+worked examples, robustness/sensitivity, state-contingency/normalized metrics,
+and interop sensitivity -> regenerated figures (PNG + vector PDF) -> catalog and
+manuscript rebuilds -> hash-manifested release audit.
 
 ## Sources of truth and invariants
 

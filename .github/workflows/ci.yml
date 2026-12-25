@@ -29,13 +29,24 @@ jobs:
           enable-cache: true
 
       - name: Install project dependencies
-        run: uv sync --extra dev
+        run: uv sync --frozen --extra dev
 
       - name: Lint with ruff
-        run: uv run ruff check src scripts tests
+        run: uv run --frozen ruff check src scripts tests
 
       - name: Run unit tests
-        run: uv run pytest
+        run: uv run --frozen pytest
+
+      - name: Check generated catalog and paper manifest
+        run: |
+          uv run --frozen python scripts/build_repo.py --check
+          uv run --frozen python scripts/build_paper.py --check
+
+      - name: Install Poppler utilities
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: Independent release audit (hash, value, and layout invariants)
+        run: uv run --frozen python scripts/audit_release.py
 
   gnn-validation:
     name: gnn-validation
@@ -71,4 +82,9 @@ jobs:
       - name: Validate sections and models with GNN
         run: |
           GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation"
-          "$GNN_HOME/.venv/bin/python" scripts/validate_repo.py --gnn --verbose
+          PYTHONPATH=src "$GNN_HOME/.venv/bin/python" scripts/validate_repo.py --gnn --verbose
+
+      - name: Score Active Inference criteria with the live GNN parser and PyMDP
+        run: |
+          GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation"
+          PYTHONPATH=src "$GNN_HOME/.venv/bin/python" scripts/score_active_inference.py --all --thresholds

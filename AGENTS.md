@@ -57,13 +57,25 @@ PY="$GNN_HOME/.venv/bin/python"
 "$PY" scripts/validate_repo.py --codes M01,M02 --gnn --verbose
 "$PY" scripts/validate_repo.py --gnn --verbose
 "$PY" scripts/score_active_inference.py --codes M01,M02 --thresholds
-"$PY" scripts/collect_evidence.py --workers 3
-uv run python scripts/analyze_active_inference.py --label v2_refined --verbose
-"$PY" scripts/build_visualizations.py --out-dir manuscript/figures
+"$PY" scripts/collect_evidence.py --workers 3 --verbose
+export PYTHONPATH=src
+"$PY" scripts/analyze_active_inference.py --label v2_refined --verbose
+"$PY" scripts/build_worked_examples.py --verbose
+"$PY" scripts/analyze_state_contingency.py --verbose
+"$PY" scripts/run_robustness.py --verbose
 "$PY" scripts/run_interop.py
-uv run python scripts/build_repo.py
+"$PY" scripts/run_interop_sensitivity.py --verbose
+"$PY" scripts/build_visualizations.py --out-dir manuscript/figures
+"$PY" scripts/build_repo.py --verbose
 "$PY" scripts/build_paper.py
-uv run python scripts/audit_release.py
+"$PY" scripts/build_paper.py --check
+"$PY" scripts/audit_release.py
 ```
+
+`v2_refined` is the retained label for the refined Active Inference evidence
+family; after v3 model remediation it describes the remediated refined models.
+Generated READMEs, figures, paper outputs, and the paper manifest are derived:
+rebuild them, never hand-edit. The four red-team reports and
+`docs/red_team_remediation.md` record what v3 changed and what remains limited.
 
 See `docs/model_authoring.md` for the full authoring contract.

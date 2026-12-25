@@ -105,11 +105,11 @@ accepted by `gnn validate --strict` and correctly normalized by the PyMDP render
 ## 4. Validate (mandatory before committing)
 
 In this environment the GNN checkout lives at
-`/Volumes/GitVault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation`.
+`/path/to/Generalized_Notation_Notation`.
 Set two variables once:
 
 ```sh
-export GNN_HOME=/Volumes/GitVault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation
+export GNN_HOME=/path/to/Generalized_Notation_Notation
 PY="$GNN_HOME/.venv/bin/python"
 GNNBIN="$GNN_HOME/.venv/bin/gnn"
 ```

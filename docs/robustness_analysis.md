@@ -223,7 +223,7 @@ and summaries are included.
 Set the live GNN checkout and use its interpreter:
 
 ```sh
-export GNN_HOME=/Volumes/GitVault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation
+export GNN_HOME=/path/to/Generalized_Notation_Notation
 PY="$GNN_HOME/.venv/bin/python"
 
 # Full analysis (default modes, seeds 0-4, writes evidence/robustness_summary.json)

@@ -84,7 +84,7 @@ action differs from its baseline action.
 ## Commands
 
 ```sh
-export GNN_HOME=/Volumes/GitVault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation
+export GNN_HOME=/path/to/Generalized_Notation_Notation
 PY="$GNN_HOME/.venv/bin/python"
 
 # Full real run with defaults: T=24, seeds 0-7, out evidence/interop_results.json

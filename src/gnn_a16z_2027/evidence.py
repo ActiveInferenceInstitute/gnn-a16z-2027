@@ -1218,7 +1218,7 @@ def format_report_markdown(
         f"- PyMDP version: `{summary['pymdp_version'] or 'unavailable'}`",
         f"- Python version: `{python_version}`",
         f"- Total wall time: `{total_wall_time_seconds:.3f}` s",
-        f"- Command: `{_md_cell(command)}`",
+        f"- Command: `{_md_cell(_sanitize_text_paths(command))}`",
         "",
         "## Counts",
         "",

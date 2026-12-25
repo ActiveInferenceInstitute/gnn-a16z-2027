@@ -8,7 +8,7 @@
 - PyMDP version: `1.0.5`
 - Python version: `3.14.10`
 - Total wall time: `68.384` s
-- Command: `/Volumes/GitVault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation/.venv/bin/python scripts/collect_evidence.py --workers 3 --verbose`
+- Command: `/path/to/Generalized_Notation_Notation/.venv/bin/python scripts/collect_evidence.py --workers 3 --verbose`
 
 ## Counts
 

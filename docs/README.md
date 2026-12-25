@@ -14,6 +14,13 @@ Documentation index for `gnn-a16z-2027`. Start with the repository
 | [claims_and_limits.md](claims_and_limits.md) | What the illustrative models and their validation do and do not establish; source fidelity, attribution, and tradeoffs of the fixed 3-state family. |
 | [verification.md](verification.md) | Verification ladder from schema checks to the catalog drift gate: exact commands, environment variables, what each step proves, failure modes, and why "green is not proof". |
 | [interoperability.md](interoperability.md) | Typed cross-model chains, horizon-1 expected-free-energy runtime, response-rate definitions, results, and limits. |
+| [interop_sensitivity.md](interop_sensitivity.md) | Interoperability seed-block and horizon sensitivity analysis, chain-rank stability, and structural-vs-dynamic reading. |
+| [formalisms.md](formalisms.md) | Auto-numbered formalism registry (symbol table, Definitions 1–8, Gate 1, Protocols 1–2, equations) and the worked-example generator/API contract. |
+| [robustness_analysis.md](robustness_analysis.md) | Multi-seed (0–4) robustness, one-factor parameter sensitivity, and paired baseline-vs-refined bootstrap analysis. |
+| [state_contingency_analysis.md](state_contingency_analysis.md) | Gate-independent belief-simplex state-contingency diagnostics, scale-free payoff metrics, and paired normalized comparisons. |
+| [scholarship_notes.md](scholarship_notes.md) | Verified citations added for the v3 scholarly framing, claim-to-source checks, and positioning notes. |
+| [red_team_remediation.md](red_team_remediation.md) | Finding-by-finding mapping from the four independent red-team reports to v3 fixes, verification, and residual limitations. |
+| [red_team_science.md](red_team_science.md) · [red_team_code.md](red_team_code.md) · [red_team_paper.md](red_team_paper.md) · [red_team_models.md](red_team_models.md) | The four independent v2 red-team reports, retained verbatim as the audit trail. |
 | [corpus_audit.md](corpus_audit.md) | Independent adversarial audit of the frozen source corpus, metadata, and clean archives (PASS). |
 
 ## Related repository references

@@ -236,8 +236,8 @@ Observed on the committed evidence (2026-12-24):
 | --- | ---: |
 | models | 46 |
 | `all_checks_passed` | true |
-| max abs neg-EFE error | 3.63e-07 |
-| max abs policy-posterior error | 2.74e-07 |
+| max abs neg-EFE error | 4.82e-07 |
+| max abs policy-posterior error | 7.21e-07 |
 
 ### Commands
 

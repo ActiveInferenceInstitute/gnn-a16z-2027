@@ -56,7 +56,7 @@ PYTHONPATH=src "$GNN_HOME/.venv/bin/python" -m pytest tests/test_corpus.py -q
 # plus YAML/JSON/markdown consistency checks and grep for leak terms
 ```
 
-`$GNN_HOME=/Volumes/GitVault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation`; the GNN venv Python (3.14.10 with `yaml`, `bs4`, `numpy`, etc.) was used only as an interpreter. No rendered models and no GNN CLI were run.
+`$GNN_HOME=/path/to/Generalized_Notation_Notation`; the GNN venv Python (3.14.10 with `yaml`, `bs4`, `numpy`, etc.) was used only as an interpreter. No rendered models and no GNN CLI were run.
 
 ---
 

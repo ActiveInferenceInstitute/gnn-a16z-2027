@@ -128,7 +128,7 @@ matrix values coherent with the model's semantics and the source essay.
 Set the environment once:
 
 ```sh
-export GNN_HOME=/Volumes/GitVault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation
+export GNN_HOME=/path/to/Generalized_Notation_Notation
 PY="$GNN_HOME/.venv/bin/python"
 GNNBIN="$GNN_HOME/.venv/bin/gnn"
 ```

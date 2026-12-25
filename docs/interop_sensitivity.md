@@ -126,7 +126,7 @@ so there are 63 occurrences, not necessarily 63 distinct model pairs.
 ## 4. Commands
 
 ```sh
-export GNN_HOME=/Volumes/GitVault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation
+export GNN_HOME=/path/to/Generalized_Notation_Notation
 PY="$GNN_HOME/.venv/bin/python"
 
 # Regenerate the full sensitivity evidence (all five conditions, ~3 s)

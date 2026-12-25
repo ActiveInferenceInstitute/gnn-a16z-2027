@@ -103,54 +103,96 @@ happen in a chain. Interoperability results should be read as properties of the
 explicitly constructed model system, not of the industries or economies the
 essays discuss.
 
-## V2 Active Inference refinement: adaptive policy design is not empirical validation
+## V2 refinement and v3 remediation: adaptive policy design is not empirical validation
 
 The first-release (v1) corpus was formally valid but behaviorally passive: in the
 seed-0 PyMDP rollouts, 30 of 46 models selected a single action at every timestep,
-16 used two actions, and none used all three; only 7 of 46 passed the v2 Active
-Inference gates (which did not yet exist as design targets). The v2 pass redesigned
-the illustrative priors and transitions of every model so that action suitability
-depends on the inferred hidden state, added an explicit `active_inference` reading to
-each section, and recomputed all evidence through the full GNN pipeline. It also
-resolved the v1 feature in which many models' transitions made one action dominate
-in every state.
+16 used two actions, and none used all three; only 7 of 46 passed the criteria that
+later became the v2 design targets. The v2 pass redesigned the illustrative priors
+and transitions of every model so that action suitability depends on the inferred
+hidden state, added an explicit `active_inference` reading to each section, and
+recomputed all evidence through the full GNN pipeline.
 
-After refinement, all 46 models pass the gates (distinct actions ≥ 2, maximum
-single-action share ≤ 0.80, preference gain > 0, EFE recomputation error ≤ 1e-2):
-26 models use two actions and 20 use all three. Mean normalized action entropy rises
-from 0.154 to 0.743, mean chosen expected utility falls from 1.097 to 0.662, mean
-chosen state information gain rises from 0.218 to 0.293, mean preference gain falls
-from 1.128 to 0.841, and mean belief-entropy reduction moves from +0.170 to −0.023.
-These comparisons are descriptive summaries of the two committed evidence sets
-(`evidence/baseline_v1_active_inference.json`, `evidence/active_inference_summary.json`),
-not a hypothesis test.
+The v3 release began with four independent red-team audits of the v2 artifacts
+(`docs/red_team_{science,code,paper,models}.md`). They found mathematical indexing
+errors in model equations, narrative–math mismatches, exact matrix clones among
+several Founder Class models, seed-0 fragility (only 33/46 models passed all five
+seeds pre-remediation), validator/evidence fail-open paths, and presentation and
+scholarship gaps. All 46 models were then remediated in eight batches; validation
+and metrics were hardened; and multi-seed, sensitivity, belief-simplex, scale-free
+payoff, interop-sensitivity, and worked-example analyses were added. The
+finding-by-finding record is [`red_team_remediation.md`](red_team_remediation.md).
 
-Three limits follow directly:
+After v3 remediation, the recorded evidence shows:
 
-- **Thresholds are design targets chosen after observing v1.** Passing them shows
-  that the refined models exhibit adaptive, preference-improving, information-sensitive
-  action selection under the stated priors. It does not show that the thresholds are
-  the right scientific criteria or that the models are empirically calibrated.
-  Passing a self-chosen bar is vulnerable to Goodhart effects; the tables and
-  per-model diagnostics expose the underlying numbers rather than only a pass badge.
+- **Design seed (seed 0):** 46/46 models meet the recorded design criteria
+  (`distinct_actions ≥ 2`, `max_action_share ≤ 0.80`, `preference_gain > 0`, EFE
+  recomputation error ≤ 1e-2). 26 models use all three actions and 20 use two; mean
+  normalized action entropy is 0.798, mean max single-action share 0.514, mean
+  preference gain 0.768, mean chosen expected utility 0.413, mean chosen state
+  information gain 0.290, mean belief-entropy reduction −0.054; maximum EFE
+  recomputation error is 4.82 × 10⁻⁷.
+- **Multi-seed robustness (seeds 0–4):** 230/230 model-seed runs meet the recorded
+  criteria; all 46 models pass every seed. Before remediation the same analysis
+  passed 208/230 model-seed runs and 33/46 models across all seeds.
+- **One-factor sensitivity (seed 0):** of 184 recorded-criteria checks across 46
+  models per condition, 184 pass at baseline, 182 under `c_scale_0.5` (45/46 models
+  preserve all criteria), 183 under `b_mix_uniform_0.2` and `a_mix_uniform_0.2`
+  (45/46 preserve all), and 184 under `c_scale_1.5`, `d_mix_uniform_0.3`,
+  `gamma_8`, and `gamma_32` (46/46 preserve all).
+- **Scale-free payoff:** normalized preference gain `PG/(max C − min C)` moves from
+  0.253 (v1) to 0.187 (v3), with paired 95% bootstrap CI [−0.086, −0.045] and 13
+  models up / 33 down; quantile chosen EU moves from 0.741 to 0.592 (CI [−0.173,
+  −0.124]; 3 up / 43 down). The raw preference-gain drop (1.128 → 0.768) decomposes
+  into 84.3% within-model normalized change and 15.7% `C`-range scaling.
+- **Belief-simplex state contingency:** on a 21×21 simplex grid (231 beliefs,
+  step 0.05), 0 tie points occur; 26 models have three EFE-optimal actions and 20
+  have two; no model has a single effective optimal action; every action observed at
+  seed 0 is grid-optimal, and no grid-optimal action is unexercised.
+- **Interoperability:** 11 chains, 63 edges, coverage 46/46 by construction; default
+  mean edge response rate 0.098958 (min 0.026042, max 0.317708); across alternate
+  seed blocks and horizons (T = 12/24/48), condition means span 0.0990–0.1037 with
+  chain-rank correlations 0.85–1.00 and zero degenerate edges.
+
+All comparisons across versions or seeds are descriptive summaries of the committed
+evidence sets (`evidence/baseline_v1_active_inference.json`,
+`evidence/active_inference_summary.json`, `evidence/robustness_summary.json`,
+`evidence/state_contingency_summary.json`, `evidence/normalized_metrics_summary.json`,
+`evidence/interop_sensitivity.json`), not confirmatory hypothesis tests.
+
+The following limits still follow directly:
+
+- **Thresholds are design targets chosen after observing v1, and v3 remediation
+  used held-out-seed diagnostics.** The 230/230 multi-seed pass rate is a property
+  of the remediated artifact family, not evidence that arbitrary authored models
+  would pass or that the criteria are the right scientific criteria. The
+  gate-independent simplex diagnostics are reported alongside the criteria because
+  passing a self-chosen bar is vulnerable to Goodhart effects.
 - **Balanced adaptivity trades single-minded payoff for flexibility.** Mean chosen
-  expected utility and mean preference gain are lower in v2 than in v1, while
-  information gain and action diversity are higher. Some models (e.g., the Founder
-  Class group) legitimately use two actions because a status-quo/shortcut action is
-  deliberately dominated; using all three actions is a stretch goal, not a
-  requirement. Mean belief entropy does not fall over the rollout; cycles, noisy
-  observations, and re-triggering transitions can keep beliefs uncertain, so belief
-  convergence is not treated as a success gate.
+  expected utility and mean preference gain are lower in v3 than in v1, while
+  information gain and action diversity are higher. 20 models legitimately use two
+  actions at seed 0 because one action is an explicitly documented dominated foil;
+  using all three actions is not a corpus-wide requirement. Mean belief entropy
+  does not systematically fall (seed-0 mean reduction −0.054), so belief convergence
+  is not treated as a success gate.
 - **Evidence is real, but it is evidence about the model system only.** The
   decomposition `neg-EFE = EU + state-IG` is recomputed from the GNN matrices and
   PyMDP posterior beliefs and checked against PyMDP's reported values (maximum
-  absolute error across 46 models: 4.95 × 10⁻⁷). That establishes implementation and
-  bookkeeping consistency, not that the illustrative priors, state definitions, or
-  causal channels correspond to any real market, technology, or policy.
+  absolute error 4.82 × 10⁻⁷ at seed 0; all 46 t = 0 worked examples agree within
+  1e-5, max neg-EFE error 4.82 × 10⁻⁷ and max policy-posterior error 7.21 × 10⁻⁷).
+  That establishes implementation and bookkeeping consistency, not that the
+  illustrative priors, state definitions, or causal channels correspond to any real
+  market, technology, or policy.
+- **One coincidental trace collision.** All 46 `A`/`B` matrix pairs are distinct
+  (minimum `max(|ΔA|, |ΔB|) = 0.11`, no exact clones), but M23 and M45 share the same
+  seed-0 action and observation sequence, so the corpus has 45 distinct seed-0
+  traces, not 46.
 
-The 49 figures under `manuscript/figures/` visualize the matrices, belief updating,
-chosen EU/IG, action histograms, and diagnostics directly from committed evidence.
-They make the model mechanics auditable and are not empirical plots or forecasts.
+The 49 figures under `manuscript/figures/` (300 dpi PNGs plus vector PDF
+companions in `models_pdf/` and `pdf/`, 98 files total) visualize the matrices,
+belief updating, chosen EU/IG, action histograms, and diagnostics directly from
+committed evidence. They make the model mechanics auditable and are not empirical
+plots or forecasts.
 
 ## Source fidelity, attribution, and non-endorsement
 
@@ -193,7 +235,7 @@ expressiveness.
 | Fixed 12 variables, 11 connections, 12 ontology mappings | Uniform GNN structure; every model goes through the same strict validation and renderer; uniform matrix shapes. | No extra latent variables, hierarchical states, continuous observations, or arbitrary graph structure; the Markov assumption is imposed; preference is a log-prior over only three observations. |
 | Declared `action_next_state_previous_state` tensor order | Consistent B orientation across models, accepted by GNN strict validation and correctly normalized by the PyMDP renderer. | Readers used to another orientation must rely on the explicit comment and `ModelParameters` declaration; the convention is non-default and easy to misread if the declaration is ignored. |
 | Explicit illustrative priors for `A`, `B`, `C`, `D`, `E` | Transparent, inspectable, and reproducible without pretending to empirical precision; values can be tied to qualitative claims in the essay. | Not estimated or elicited; no calibration, uncertainty quantification, or empirical grounding. Rollout statistics are consequences of chosen priors, not evidence about the thesis. |
-| Short discrete horizon (5–40 steps) | Tractable seeded rollouts and traceable belief/policy dynamics. | Arbitrary time scaling; no calibrated discounting or long-run equilibrium; results depend on horizon choice. |
+| Short discrete horizon (observed 10–20 steps; median 12; design allowance 5–40) | Tractable seeded rollouts and traceable belief/policy dynamics. | Arbitrary time scaling; no calibrated discounting or long-run equilibrium; results depend on horizon choice. |
 | 1–3 consumes and 1–3 exposes ports per model with 12 semantic types | Simple, human-readable, typed coupling vocabulary; enables cross-model chains. | Cannot express rich protocols, message payloads, delays, feedback beyond chain wiring, or nuanced institutional interfaces; port choices are coarse and author-defined. |
 | One model per essay | Complete coverage of the frozen 46 contributions with comparable depth. | Breadth over depth: an essay with multiple distinct decision problems is represented by one selected decision structure, not a suite. |
 
