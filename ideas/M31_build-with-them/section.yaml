@@ -97,14 +97,14 @@ gnn_model:
       agreed success metrics into paid contracts and rollout.
   preference: >-
     C favors validated pull: o2 (paid pull and expansion) is most preferred, o1 (partner
-    engagement) next, and o0 (thin or no sign-up) least, consistent with C=(-2.4, 0.4, 2.2).
+    engagement) next, and o0 (thin or no sign-up) least, consistent with C=(-2.4, 0.3, 2.1).
   dynamics: >-
-    B is state-contingent: whiteboard building (u0) is conservative and holds or regresses
-    toward speculative build; co-building with a design partner (u1) shifts speculative build
-    into partner-shaped learning (0.80) and sustains validated pull best (0.55 stay, 0.40 renew
-    partner learning); testing paid pull (u2) stalls from speculative build (0.78 back to s0),
-    converts partner-shaped learning into validated pull (0.75), and, when repeated on already
-    validated pull, erodes back toward partner-shaped learning (0.55).
+    B makes whiteboard building (u0) conservative and prone to stay in or regress toward
+    speculative build; co-building with a design partner (u1) shifts speculative build strongly
+    into partner-shaped learning (0.78) and sustains validated pull (0.54) while partly renewing
+    partner-shaped learning (0.42); testing paid pull (u2) stalls from speculative build (0.70
+    back to s0), converts partner-shaped learning into validated pull (0.80), and, when pressed
+    again on already validated pull, erodes back toward partner-shaped learning (0.55).
   prior: >-
     D=(0.68, 0.22, 0.10) starts skeptical, placing most initial mass on the speculative-build
     state with meaningful uncertainty because the founder begins without a committed design
@@ -128,7 +128,7 @@ active_inference:
     states; the expected state information gain IG(u)=I(S';O) rewards actions that reduce
     uncertainty about which evidence position the loop is actually in.
   pragmatic_value: >-
-    C=(-2.4, 0.4, 2.2) prefers paid pull and expansion (o2) over partner engagement (o1) and
+    C=(-2.4, 0.3, 2.1) prefers paid pull and expansion (o2) over partner engagement (o1) and
     penalizes thin or no sign-up (o0); co-building moves mass from speculative build into
     partner-shaped learning, testing paid pull converts partner engagement into validated pull,
     and co-building sustains validated pull, whereas whiteboard building stays or regresses

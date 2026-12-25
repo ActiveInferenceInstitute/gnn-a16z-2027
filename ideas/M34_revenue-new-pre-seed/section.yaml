@@ -96,16 +96,17 @@ gnn_model:
   preference: >-
     C favors traction-backed advancement: o2 (traction-backed meeting or check) is most
     preferred, o1 (verified traction numbers) next, and o0 (proxy signals only) least,
-    consistent with C=(-2.4, 0.5, 2.3).
+    consistent with C=(-2.5, 0.6, 2.4).
   dynamics: >-
-    B is state-contingent: proxy screening (u0) keeps or regresses the company toward the
-    unverified proxy state; verification (u1) moves an unverified proxy match into verified
-    traction (0.80) and sustains a traction-backed commitment best (0.55 stay, 0.40 renew
-    verified traction); committing to a meeting or check (u2) stalls from an unverified state
-    (0.78 back to s0), converts verified traction into a traction-backed commitment (0.75), and,
-    when pressed again without fresh verification, erodes back toward verified traction (0.54).
+    B encodes the screening path: proxy screening (u0) keeps or regresses the company toward the
+    unverified proxy state; verification (u1) moves an unverified proxy match strongly into
+    verified traction (0.78) and sustains a traction-backed commitment (0.54) while partly
+    renewing verified traction (0.42); committing to a meeting or check (u2) stalls from an
+    unverified state (0.70 back to s0), converts verified traction into a traction-backed
+    commitment (0.80), and, when pressed again without fresh verification, erodes back toward
+    verified traction (0.55).
   prior: >-
-    D=(0.74, 0.18, 0.08) starts with most mass on the unverified proxy state and meaningful
+    D=(0.76, 0.17, 0.07) starts with most mass on the unverified proxy state and meaningful
     uncertainty, reflecting the essay's account of today's seed screen as name-, school-,
     employer-, and intro-driven.
   key_tradeoff: >-
@@ -128,7 +129,7 @@ active_inference:
     commitment; information gain IG(u)=I(S';O) rewards verification that sharpens belief about
     what the numbers actually support.
   pragmatic_value: >-
-    C=(-2.4, 0.5, 2.3) prefers a traction-backed meeting or check (o2) over verified traction
+    C=(-2.5, 0.6, 2.4) prefers a traction-backed meeting or check (o2) over verified traction
     numbers (o1) and penalizes proxy signals only (o0); verification moves proxy matches into
     verified traction, committing converts verified traction into a traction-backed meeting or
     check, and continued verification sustains commitment, whereas repeated commitment without

@@ -96,17 +96,18 @@ gnn_model:
   preference: >-
     C favors a cleared round: o2 (terms and bidders) is most preferred, o1 (qualified investor
     engagement) next, and o0 (silence or slow pipeline) least, consistent with
-    C=(-2.6, 0.5, 2.2).
+    C=(-2.6, 0.4, 2.2).
   dynamics: >-
-    B is state-contingent: working the manual list (u0) is slow and drifts back toward an
-    unmatched round (0.78 stay unmatched from s0); invoking the permissioned call (u1) moves an
-    unmatched round into a permissioned match (0.82) and sustains a cleared round privately best
-    (0.50 stay, 0.46 renew match in progress); public listing (u2) converts a match in progress
-    into terms and bidders (0.76) and draws some attention from unmatched rounds (0.22 to
-    qualified engagement), but leaks the for-sale signal and erodes the private match state
-    (0.56 toward match in progress) when sustained.
+    B encodes the round's staging cycle: working the manual list (u0) keeps or regresses toward
+    silence and an unmatched round; invoking the permissioned call (u1) moves an unmatched round
+    into a permissioned match (0.62) and converts a match in progress into terms and bidders
+    (0.57), and after capital answers at a milestone it renews the next stage by returning mass
+    to unmatched (0.45) and match in progress (0.30) while sustaining cleared terms (0.25);
+    public listing (u2) rapidly turns an unmatched round into qualified engagement (0.74) but
+    leaks the for-sale signal, eroding a private match (0.32 toward unmatched) and cleared
+    terms (0.50 toward unmatched).
   prior: >-
-    D=(0.72, 0.19, 0.09) starts with most mass on the unmatched state and meaningful
+    D=(0.86, 0.10, 0.04) starts with most mass on the unmatched state and meaningful
     uncertainty, reflecting the manual list-and-email starting point of a seed round before any
     matching call exists.
   key_tradeoff: >-
@@ -128,18 +129,19 @@ active_inference:
     information gain IG(u)=I(S';O) rewards actions whose outcomes clarify whether the round is
     truly unmatched, in a verified match, or clearing with terms and bidders.
   pragmatic_value: >-
-    C=(-2.6, 0.5, 2.2) prefers terms and bidders (o2) over qualified investor engagement (o1)
-    and penalizes silence or a slow pipeline (o0); the permissioned call (u1) moves an
-    unmatched round into verified matching and sustains a cleared round, while public listing
-    (u2) converts qualified engagement into terms and bidders but leaks the for-sale signal and
-    erodes a private match, and manual list-building (u0) keeps or regresses toward silence.
+    C=(-2.6, 0.4, 2.2) prefers terms and bidders (o2) over qualified investor engagement (o1)
+    and penalizes silence or a slow pipeline (o0); public listing (u2) can quickly create
+    engagement from an unmatched state but leaks the for-sale signal and erodes a private match,
+    while the permissioned call (u1) converts qualified engagement into terms and renews staging
+    toward the next piece, and manual list-building (u0) keeps or regresses toward silence.
   policy_reading: >-
-    The policy should alternate between invoking the permissioned call (u1) and exposing the
-    round publicly (u2) around qualified engagement: it starts with the permissioned call when
-    the round is unmatched and to sustain a cleared round, and shifts to public exposure once a
-    match is in progress to convert qualified engagement into terms and bidders, without letting
-    the for-sale signal erode the private match. Manual list-building (u0) should rarely be
-    selected because it stays slow and silent.
+    The policy should switch with inferred round stage: when belief is strongly unmatched it may
+    use public listing (u2) as a fast discover tactic to break into attention, but that leakage
+    immediately gives way to the permissioned call (u1) once qualified engagement is inferred;
+    the call then dominates through staging and clearing, and when a milestone resets the next
+    stage toward unmatched the policy can briefly return to public exposure before renewing with
+    the permissioned call. Manual list-building (u0) should rarely be selected because it stays
+    slow and silent.
 interoperability:
   consumes:
   - port: verified_company_state

@@ -96,16 +96,16 @@ gnn_model:
   preference: >-
     C favors direct candidate DMs: o2 (direct DM from a top candidate) is most preferred,
     o1 (top-talent attention) next, and o0 (AI slop and silence) least, consistent with
-    C=(-2.2, 0.35, 2.4).
+    C=(-2.3, 0.2, 2.6).
   dynamics: >-
-    B is state-contingent: publishing a conventional JD (u0) keeps or regresses the role toward
-    being unseen; becoming the public honeypot (u1) shifts an unseen role into honeypot
-    attention (0.80) and sustains upside-down hiring best (0.55 stay, 0.40 renew attention);
-    running upside-down hiring (u2) stalls from an unseen state (0.76 back to s0), converts
-    honeypot attention into direct candidate DMs (0.75), and, when run again without replenishing
-    public presence, erodes back toward attention (0.54).
+    B encodes the attention funnel: publishing a conventional JD (u0) keeps or regresses the
+    role toward being unseen; becoming the public honeypot (u1) shifts an unseen role strongly
+    into honeypot attention (0.78) and sustains upside-down hiring (0.54) while partly renewing
+    attention (0.42); running upside-down hiring (u2) stalls from an unseen state (0.70 back to
+    s0), converts honeypot attention into direct candidate DMs (0.80), and, when run again
+    without replenishing public presence, erodes back toward attention (0.55).
   prior: >-
-    D=(0.72, 0.20, 0.08) starts with most mass on the unseen state and meaningful uncertainty,
+    D=(0.74, 0.18, 0.08) starts with most mass on the unseen state and meaningful uncertainty,
     reflecting the essay's starting point of companies writing JDs and updating careers pages
     while struggling to get top talent's attention.
   key_tradeoff: >-
@@ -127,7 +127,7 @@ active_inference:
     information gain IG(u)=I(S';O) rewards actions that distinguish buried, attention-drawing,
     and DM-active funnel states.
   pragmatic_value: >-
-    C=(-2.2, 0.35, 2.4) prefers a direct DM from a top candidate (o2) over top-talent attention
+    C=(-2.3, 0.2, 2.6) prefers a direct DM from a top candidate (o2) over top-talent attention
     (o1) and penalizes AI slop and silence (o0); becoming the public honeypot moves the unseen
     role into attention, running upside-down hiring converts attention into direct candidate
     conversations, and maintaining public presence sustains those conversations, while a

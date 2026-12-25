@@ -97,17 +97,17 @@ gnn_model:
   preference: >-
     C favors shared-consequence commitment: o2 (shared decision with stakes) is preferred to
     o1 (trusted objection raised), which is preferred to o0 (stake-free agreement or
-    avoidance), consistent with C=(-2.4, 0.4, 2.2).
+    avoidance), consistent with C=(-2.6, 0.4, 2.2).
   dynamics: >-
-    B is state-contingent: asking the agent alone (u0) keeps or regresses the founder toward
-    unchecked assumptions; consulting a counterpart (u1) shifts unchecked assumptions into
-    accountable challenge (0.80) and sustains shared-consequence commitment best (0.53 stay,
-    0.42 renew challenge); binding a counterpart into the outcome (u2) stalls from an unchecked
-    state (0.80 back to s0), converts accountable challenge into shared-consequence commitment
-    (0.76), and, when pressed again on an existing commitment, erodes back toward challenge
-    (0.55) rather than sustaining it.
+    B models an escalation ladder: asking the agent alone (u0) keeps or regresses the founder
+    toward unchecked assumptions; consulting a counterpart (u1) shifts unchecked assumptions
+    strongly into accountable challenge (0.78) and sustains shared-consequence commitment
+    (0.54) while partly renewing challenge (0.42); binding a counterpart into the outcome (u2)
+    stalls from an unchecked state (0.70 back to s0), converts accountable challenge into
+    shared-consequence commitment (0.80), and, when pressed again on an existing commitment,
+    erodes back toward challenge (0.55) rather than sustaining it.
   prior: >-
-    D=(0.70, 0.20, 0.10) places most initial mass on the unchecked-assumption state with
+    D=(0.72, 0.19, 0.09) places most initial mass on the unchecked-assumption state with
     meaningful uncertainty, reflecting that execution agents are the default and no accountable
     counterpart has yet been engaged.
   key_tradeoff: >-
@@ -130,7 +130,7 @@ active_inference:
     information gain IG(u)=I(S';O) rewards probes that resolve whether the founder is hearing a
     real objection or only stake-free agreement.
   pragmatic_value: >-
-    C=(-2.4, 0.4, 2.2) prefers a shared decision with stakes (o2) over a trusted objection (o1)
+    C=(-2.6, 0.4, 2.2) prefers a shared decision with stakes (o2) over a trusted objection (o1)
     and penalizes stake-free agreement or avoidance (o0); consulting an accountable counterpart
     moves unchecked assumptions into accountable challenge, binding a counterpart into the
     outcome converts challenge into shared-consequence commitment, and continued consultation

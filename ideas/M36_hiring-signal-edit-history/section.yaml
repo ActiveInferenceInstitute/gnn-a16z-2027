@@ -98,17 +98,17 @@ gnn_model:
   preference: >-
     C favors verified intervention judgment: o2 (intervention judgment confirmed) is most
     preferred, o1 (revision moves and rationale) next, and o0 (finished product only) least,
-    consistent with C=(-2.2, 0.35, 2.3).
+    consistent with C=(-2.2, 0.35, 2.45).
   dynamics: >-
-    B is state-contingent: judging only the finished artifact (u0) keeps or regresses the
-    candidate toward the opaque-process state; the revision interview (u1) shifts an
-    opaque-process candidate into observed revision behavior (0.80) and sustains verified
-    intervention judgment best (0.55 stay, 0.40 renew observed revisions); centering revision
-    history (u2) stalls from an opaque artifact (0.76 back to s0), converts observed revisions
-    into verified intervention judgment (0.75), and, when applied again without a fresh revision
-    interview, erodes back toward observed revisions (0.54).
+    B encodes the evaluation path: judging only the finished artifact (u0) keeps or regresses
+    the candidate toward the opaque-process state; the revision interview (u1) shifts an
+    opaque-process candidate strongly into observed revision behavior (0.78) and sustains
+    verified intervention judgment (0.54) while partly renewing observed revisions (0.42);
+    centering revision history (u2) stalls from an opaque artifact (0.70 back to s0), converts
+    observed revisions into verified intervention judgment (0.80), and, when applied again
+    without a fresh revision interview, erodes back toward observed revisions (0.55).
   prior: >-
-    D=(0.72, 0.20, 0.08) starts with most mass on the opaque-process state and meaningful
+    D=(0.70, 0.22, 0.08) starts with most mass on the opaque-process state and meaningful
     uncertainty, reflecting the essay's starting point that candidates present finished
     products that look the same on paper.
   key_tradeoff: >-
@@ -131,7 +131,7 @@ active_inference:
     they accept; information gain IG(u)=I(S';O) measures how much those revision moves and
     rationale distinguish strong process from a merely polished artifact.
   pragmatic_value: >-
-    C=(-2.2, 0.35, 2.3) prefers confirmed intervention judgment (o2) over revision moves and
+    C=(-2.2, 0.35, 2.45) prefers confirmed intervention judgment (o2) over revision moves and
     rationale (o1) and penalizes the finished product alone (o0); the revision interview shifts
     the evaluation from opaque output into observed revision behavior, centering revision
     history converts observed behavior into verified intervention judgment, and continuing
