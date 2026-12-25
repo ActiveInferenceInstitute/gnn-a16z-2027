@@ -229,29 +229,38 @@ def test_parse_m01_matrices() -> None:
     model = parse_model_file(M01_MODEL_PATH, code="M01")
     assert model.code == "M01"
     assert model.name == "Cost-Down Learning Curve"
+    # V2 refined M01 (a state-contingent cost-down model): exact values are
+    # verified against the authored model file and the live GNN extractor.
     assert model.A == (
-        (0.80, 0.15, 0.05),
-        (0.15, 0.70, 0.20),
-        (0.05, 0.15, 0.75),
+        (0.78, 0.11, 0.11),
+        (0.11, 0.78, 0.11),
+        (0.11, 0.11, 0.78),
     )
     assert len(model.B) == 3
     assert all(len(sl) == 3 and all(len(row) == 3 for row in sl) for sl in model.B)
-    assert model.B[0][0][0] == pytest.approx(0.80)
-    assert model.B[1][1][1] == pytest.approx(0.55)
-    assert model.B[2][2][2] == pytest.approx(0.95)
-    assert model.C == (-2.0, 0.0, 2.0)
-    assert model.D == (0.70, 0.20, 0.10)
-    assert model.E == (0.34, 0.33, 0.33)
+    assert model.B[0][0][0] == pytest.approx(0.32)
+    assert model.B[1][1][1] == pytest.approx(0.37)
+    assert model.B[2][2][2] == pytest.approx(0.77)
+    assert model.C == (-1.28, 0.02, 1.01)
+    assert model.D == (0.79, 0.16, 0.05)
+    assert model.E == (0.36, 0.36, 0.28)
 
 
-def test_parse_template_matches_m01_numbers_and_comments() -> None:
+def test_parse_template_is_canonical_and_distinct_from_refined_m01() -> None:
     template = parse_model_file(TEMPLATES_DIR / "model_3x3.gnn.md")
     m01 = parse_model_file(M01_MODEL_PATH, code="M01")
-    assert template.A == m01.A
-    assert template.B == m01.B
-    assert template.C == m01.C
-    assert template.D == m01.D
-    assert template.E == m01.E
+    assert len(template.A) == 3 and len(template.A[0]) == 3
+    assert len(template.B) == 3
+    assert all(
+        sum(template.B[u][nxt][prev] for nxt in range(3)) == pytest.approx(1.0)
+        for u in range(3)
+        for prev in range(3)
+    )
+    assert len(template.C) == 3 and len(template.D) == 3 and len(template.E) == 3
+    # The generic template stays illustrative/baseline; refined model matrices are
+    # authored per idea and must not be identical to the template.
+    assert template.A != m01.A
+    assert template.B != m01.B
 
 
 def test_parser_accepts_inline_comments_and_spacing() -> None:
@@ -396,8 +405,9 @@ def test_belief_update_and_policy_respond_to_observations() -> None:
     b2 = update_belief(model, prior, 2)
     assert sum(b0) == pytest.approx(1.0)
     assert sum(b2) == pytest.approx(1.0)
-    assert b0[0] > b0[2]  # high-cost observation points to early/expensive state
-    assert b2[2] > b2[0]  # low-cost observation points to mature state
+    assert b0[0] > b0[2]  # high-cost observation points toward the early/expensive state
+    assert b0[0] > b2[0]  # high-cost observation shifts belief toward early/expensive
+    assert b2[2] > b0[2]  # low-cost observation raises mature-state belief relative to b0
     assert b0 != b2
 
     p0 = policy_from_belief(model, b0)
@@ -406,15 +416,16 @@ def test_belief_update_and_policy_respond_to_observations() -> None:
     assert sum(p2) == pytest.approx(1.0)
     assert all(0.0 <= x <= 1.0 for x in p0 + p2)
     assert p0 != p2
-    assert p0[0] < p2[0]
-    assert p0[2] > p2[2]
-
-    # With the same uniform draw, the chosen action changes with the observation.
-    draw = 0.20
+    # After the high-cost observation (b0) the pilot action is more likely than
+    # after the low-cost observation (b2); after b2 the commit-volume action gains
+    # probability. With a draw of 0.45 the sampled action changes from u0 to u1.
+    assert p0[0] > p2[0]
+    assert p0[1] < p2[1]
+    draw = 0.45
     a0 = sample_categorical(p0, _FixedRng(draw))
     a2 = sample_categorical(p2, _FixedRng(draw))
-    assert a0 == 1
-    assert a2 == 0
+    assert a0 == 0
+    assert a2 == 1
 
     # EFE components are internally consistent.
     comps = expected_free_energy_components(model, b0)
@@ -426,7 +437,7 @@ def test_belief_update_and_policy_respond_to_observations() -> None:
         assert comp["expected_free_energy"] == pytest.approx(
             -(comp["expected_utility"] + comp["state_info_gain"] + comp["habit_log"])
         )
-    assert p0[2] == max(p0)
+    assert p0[0] == max(p0)
 
 
 def test_belief_prior_propagates_through_b_and_agent_step() -> None:

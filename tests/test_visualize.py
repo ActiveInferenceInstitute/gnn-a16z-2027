@@ -187,7 +187,7 @@ def test_load_model_data_m01_matches_evidence_and_metrics() -> None:
     assert data["contributors"] == ["Jess Leão"]
     assert data["labels"]["states"] == [
         "Early and expensive",
-        "Scaling under committed volume",
+        "Learning rate proven, volume scaling",
         "Mature low-cost equilibrium",
     ]
     assert data["labels"]["observations"][0] == "High cost pressure"

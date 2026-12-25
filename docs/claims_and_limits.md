@@ -100,6 +100,55 @@ happen in a chain. Interoperability results should be read as properties of the
 explicitly constructed model system, not of the industries or economies the
 essays discuss.
 
+## V2 Active Inference refinement: adaptive policy design is not empirical validation
+
+The first-release (v1) corpus was formally valid but behaviorally passive: in the
+seed-0 PyMDP rollouts, 30 of 46 models selected a single action at every timestep,
+16 used two actions, and none used all three; only 7 of 46 passed the v2 Active
+Inference gates (which did not yet exist as design targets). The v2 pass redesigned
+the illustrative priors and transitions of every model so that action suitability
+depends on the inferred hidden state, added an explicit `active_inference` reading to
+each section, and recomputed all evidence through the full GNN pipeline. It also
+resolved the v1 feature in which many models' transitions made one action dominate
+in every state.
+
+After refinement, all 46 models pass the gates (distinct actions ≥ 2, maximum
+single-action share ≤ 0.80, preference gain > 0, EFE recomputation error ≤ 1e-2):
+26 models use two actions and 20 use all three. Mean normalized action entropy rises
+from 0.154 to 0.743, mean chosen expected utility falls from 1.097 to 0.662, mean
+chosen state information gain rises from 0.218 to 0.293, mean preference gain falls
+from 1.128 to 0.841, and mean belief-entropy reduction moves from +0.170 to −0.023.
+These comparisons are descriptive summaries of the two committed evidence sets
+(`evidence/baseline_v1_active_inference.json`, `evidence/active_inference_summary.json`),
+not a hypothesis test.
+
+Three limits follow directly:
+
+- **Thresholds are design targets chosen after observing v1.** Passing them shows
+  that the refined models exhibit adaptive, preference-improving, information-sensitive
+  action selection under the stated priors. It does not show that the thresholds are
+  the right scientific criteria or that the models are empirically calibrated.
+  Passing a self-chosen bar is vulnerable to Goodhart effects; the tables and
+  per-model diagnostics expose the underlying numbers rather than only a pass badge.
+- **Balanced adaptivity trades single-minded payoff for flexibility.** Mean chosen
+  expected utility and mean preference gain are lower in v2 than in v1, while
+  information gain and action diversity are higher. Some models (e.g., the Founder
+  Class group) legitimately use two actions because a status-quo/shortcut action is
+  deliberately dominated; using all three actions is a stretch goal, not a
+  requirement. Mean belief entropy does not fall over the rollout; cycles, noisy
+  observations, and re-triggering transitions can keep beliefs uncertain, so belief
+  convergence is not treated as a success gate.
+- **Evidence is real, but it is evidence about the model system only.** The
+  decomposition `neg-EFE = EU + state-IG` is recomputed from the GNN matrices and
+  PyMDP posterior beliefs and checked against PyMDP's reported values (maximum
+  absolute error across 46 models: 4.95 × 10⁻⁷). That establishes implementation and
+  bookkeeping consistency, not that the illustrative priors, state definitions, or
+  causal channels correspond to any real market, technology, or policy.
+
+The 49 figures under `manuscript/figures/` visualize the matrices, belief updating,
+chosen EU/IG, action histograms, and diagnostics directly from committed evidence.
+They make the model mechanics auditable and are not empirical plots or forecasts.
+
 ## Source fidelity, attribution, and non-endorsement
 
 - **Sources.** The corpus archives a16z's *Big Ideas 2027: Part 1* (21 ideas) and

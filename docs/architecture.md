@@ -82,6 +82,25 @@ paths; the numbers live only in evidence files produced by real runs.
 | `docs/` | Guides | Authoring, architecture, claims and limits, verification, and the independent corpus audit. |
 | `.github/workflows/ci.yml` | CI | `tests` job on Python 3.12 and 3.14 without GNN; `gnn-validation` job against a pinned GNN checkout. |
 
+### V2 additions (Active Inference refinement, diagnostics, visualizations)
+
+| Path | Role |
+| --- | --- |
+| `docs/v2_active_inference_refinement.md` | Contract for the v2 refinement pass: matrix design, required `active_inference` section fields, thresholds, real GNN/PyMDP scoring loop. |
+| `src/gnn_a16z_2027/active_inference.py` | Exact horizon-1 EU/IG/neg-EFE decomposition, policy posterior, Active Inference diagnostics, and fast in-process GNN PyMDP scorer. |
+| `scripts/score_active_inference.py` | Authoring/quality-gate CLI: real GNN parser + PyMDP with `--thresholds` for one, several, or all 46 models. |
+| `src/gnn_a16z_2027/active_analysis.py`, `scripts/analyze_active_inference.py` | Aggregate/per-model Active Inference analysis from committed evidence; writes `evidence/active_inference_summary.json`, `evidence/active_inference/Mxx.json`, and preserves `evidence/baseline_v1_active_inference.json`. |
+| `src/gnn_a16z_2027/visualize.py`, `scripts/build_visualizations.py` | Deterministic figure pipeline: 46 six-panel model figures (`manuscript/figures/models/Mxx.png`) and 3 summary figures (corpus map, Active Inference dashboard, interoperability chains). |
+| `docs/active_inference_metrics.md`, `docs/visualization.md` | Formulas, conventions, schemas, figure panel semantics, rebuild commands, and epistemic caveats. |
+| `manuscript/figures/` | Committed PNG figures generated from `evidence/models/Mxx/{extracted,simulation}.json` and the committed corpus/sections. |
+| `evidence/active_inference/` | Per-model compact Active Inference diagnostics (metrics, threshold checks, baseline/refined labels). |
+
+The v2 data flow extends v1 at the evidence stage: refined `model.gnn.md` and
+`section.yaml` -> `scripts/score_active_inference.py --thresholds` during authoring
+-> official `scripts/collect_evidence.py` (full GNN render + generated-script PyMDP)
+-> `scripts/analyze_active_inference.py --label v2_refined` ->
+`scripts/build_visualizations.py` -> catalog and manuscript rebuilds.
+
 ## Sources of truth and invariants
 
 - **Frozen corpus spine.** `corpus/ideas.yaml` fixes the 46 codes (`M01`–`M46`),

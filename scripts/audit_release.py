@@ -108,6 +108,7 @@ def main() -> int:
     todo_hits: list[str] = []
     bad_models: list[str] = []
     missing_readmes: list[str] = []
+    missing_active_inference: list[str] = []
     section_by_code: dict[str, dict] = {}
     for idea in ideas:
         code, slug = idea["code"], idea["slug"]
@@ -126,6 +127,12 @@ def main() -> int:
             todo_hits.append(code)
         if not rp.exists():
             missing_readmes.append(code)
+        ai = sec.get("active_inference")
+        if not isinstance(ai, dict) or not all(
+            isinstance(ai.get(k), str) and len(ai.get(k, "").strip()) >= 20
+            for k in ("inference_problem", "epistemic_value", "pragmatic_value", "policy_reading")
+        ):
+            missing_active_inference.append(code)
         if sec.get("gnn_model", {}).get("name") != idea["planned_model_name"]:
             bad_models.append(f"{code} section model name mismatch")
         if "## ModelName" not in mp.read_text(encoding="utf-8"):
@@ -134,6 +141,7 @@ def main() -> int:
             bad_models.append(f"{code} GNN ModelName not found in file")
     a.check("46 idea dirs have section.yaml + model.gnn.md", len(section_by_code) == 46 and not bad_models, "; ".join(bad_models[:5]))
     a.check("no TODO markers in section.yaml/model.gnn.md", not todo_hits, ",".join(todo_hits[:10]))
+    a.check("all 46 sections have the active_inference reading", not missing_active_inference, ",".join(missing_active_inference[:10]))
     a.check("46 generated idea README.md files", not missing_readmes, ",".join(missing_readmes[:10]))
     index_path = ideas_dir / "README.md"
     index_text = index_path.read_text(encoding="utf-8") if index_path.exists() else ""
@@ -142,6 +150,15 @@ def main() -> int:
     a.check("ideas/README.md exists", index_path.exists())
     a.check("ideas/README.md lists all 46 codes", not missing_index, ",".join(missing_index[:10]))
     a.check("ideas/README.md lists all 46 model names", not missing_names, ",".join(missing_names[:5]))
+    unlinked_readmes = []
+    for idea in ideas:
+        code = idea["code"]
+        rp = ideas_dir / f"{code}_{idea['slug']}" / "README.md"
+        if rp.exists():
+            txt = rp.read_text(encoding="utf-8")
+            if f"figures/models/{code}.png" not in txt or "Active inference" not in txt:
+                unlinked_readmes.append(code)
+    a.check("each idea README embeds its figure and Active Inference reading", not unlinked_readmes, ",".join(unlinked_readmes[:10]))
 
     # ---- Evidence ----
     a.section("Standalone GNN evidence")
@@ -189,6 +206,36 @@ def main() -> int:
                 per_model_missing.append(f"{code}/{fn}")
     a.check("per-model evidence files present (6 each)", not per_model_missing, ",".join(per_model_missing[:8]))
     a.check("evidence/report.md exists", (ROOT / "evidence" / "report.md").exists())
+
+    # ---- Active Inference refinement analysis ----
+    a.section("Active Inference analysis (v1 baseline → v2 refined)")
+    ai_path = ROOT / "evidence" / "active_inference_summary.json"
+    base_path = ROOT / "evidence" / "baseline_v1_active_inference.json"
+    ai = json.loads(ai_path.read_text(encoding="utf-8")) if ai_path.exists() else {}
+    base = json.loads(base_path.read_text(encoding="utf-8")) if base_path.exists() else {}
+    a.check("evidence/active_inference_summary.json exists (v2_refined)", ai.get("label") == "v2_refined", str(ai.get("label")))
+    a.check("evidence/baseline_v1_active_inference.json exists (v1_baseline)", base.get("label") == "v1_baseline", str(base.get("label")))
+    ai_counts = ai.get("counts", {})
+    base_counts = base.get("counts", {})
+    a.check("active inference summary has 46 models and 46/46 gates passed", ai_counts.get("models") == 46 and ai_counts.get("thresholds_passed") == 46, str({k: ai_counts.get(k) for k in ("models", "thresholds_passed", "distinct_actions_1", "distinct_actions_2", "distinct_actions_3")}))
+    a.check("zero single-action models in v2", ai_counts.get("distinct_actions_1") == 0, f"baseline single-action={base_counts.get('distinct_actions_1')}")
+    a.check("baseline has 46 models and fewer gates passed than v2", base_counts.get("models") == 46 and isinstance(base_counts.get("thresholds_passed"), int) and base_counts.get("thresholds_passed", 0) < ai_counts.get("thresholds_passed", 0), f"{base_counts.get('thresholds_passed')} → {ai_counts.get('thresholds_passed')}")
+    a.check("v2 EFE recomputation error <= 0.01", isinstance(ai_counts.get("max_efe_recomputation_error"), (int, float)) and ai_counts.get("max_efe_recomputation_error", 99) <= 0.01, str(ai_counts.get("max_efe_recomputation_error")))
+    ai_models = ai.get("models", {})
+    ai_bad = [x["code"] for x in ideas if not (ai_models.get(x["code"], {}).get("thresholds_passed") is True and isinstance(ai_models.get(x["code"], {}).get("distinct_actions"), int) and ai_models[x["code"]]["distinct_actions"] >= 2)]
+    a.check("all 46 models pass active inference gates in summary", not ai_bad, ",".join(ai_bad[:10]))
+    per_ai_missing = [x["code"] for x in ideas if not (ROOT / "evidence" / "active_inference" / f"{x['code']}.json").exists()]
+    a.check("46 per-model active inference JSON files exist", not per_ai_missing, ",".join(per_ai_missing[:10]))
+    a.check("docs/active_inference_metrics.md and docs/v2_active_inference_refinement.md exist", (ROOT / "docs" / "active_inference_metrics.md").exists() and (ROOT / "docs" / "v2_active_inference_refinement.md").exists())
+
+    # ---- Visualizations ----
+    a.section("Visualizations")
+    fig_root = ROOT / "manuscript" / "figures"
+    model_figs = [fig_root / "models" / f"{x['code']}.png" for x in ideas]
+    summary_figs = [fig_root / n for n in ("fig_corpus_map.png", "fig_active_inference_dashboard.png", "fig_interop_chains.png")]
+    bad_figs = [p.name for p in model_figs + summary_figs if not (p.exists() and p.stat().st_size > 20_000 and p.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n")]
+    a.check("46 per-model PNGs + 3 summary PNGs exist, valid signature, non-trivial size", not bad_figs, ",".join(bad_figs[:8]))
+    a.check("docs/visualization.md and scripts/build_visualizations.py exist", (ROOT / "docs" / "visualization.md").exists() and (ROOT / "scripts" / "build_visualizations.py").exists())
 
     # ---- Interop ----
     a.section("Interoperability")
@@ -247,14 +294,25 @@ def main() -> int:
             missing_models.append(f"{code} {name}")
     a.check("all 46 numbered/named models have headings in paper", not missing_models, "; ".join(missing_models[:6]))
     a.check("paper mentions all 46 codes", all(x["code"] in md for x in ideas))
+    missing_fig_refs = [f"models/{x['code']}.png" for x in ideas if f"models/{x['code']}.png" not in md]
+    a.check("paper embeds/references all 46 per-model figures", not missing_fig_refs, ",".join(missing_fig_refs[:8]))
+    missing_summary_refs = [n for n in ("fig_corpus_map.png", "fig_active_inference_dashboard.png", "fig_interop_chains.png") if n not in md]
+    a.check("paper references all 3 summary figures", not missing_summary_refs, ",".join(missing_summary_refs))
     a.check("paper has no TODO/placeholder markers", not re.search(r"\bTODO\b|\{\{[^}]+\}\}", md))
     a.check("manuscript/gnn-a16z-2027.tex exists", tex_p.exists() and tex_p.stat().st_size > 10_000, f"{tex_p.stat().st_size if tex_p.exists() else 0} bytes")
+    html_text = html_p.read_text(encoding="utf-8", errors="ignore") if html_p.exists() else ""
+    html_fig_hits = html_text.count("figures/models/") + html_text.count("data:image/png;base64")
+    a.check("HTML references/embeds the model figures", html_fig_hits >= 46, f"{html_fig_hits} figure hits")
     if pdf_p.exists():
         pdf_bytes = pdf_p.read_bytes()
         pages = pdf_page_count(pdf_p)
-        a.check("manuscript/gnn-a16z-2027.pdf exists and has >= 20 pages", len(pdf_bytes) > 100_000 and pages >= 20, f"{len(pdf_bytes)} bytes, {pages} pages")
+        a.check("manuscript/gnn-a16z-2027.pdf exists and has >= 80 pages", len(pdf_bytes) > 500_000 and pages >= 80, f"{len(pdf_bytes)} bytes, {pages} pages")
+        if shutil.which("pdfimages"):
+            proc = subprocess.run(["pdfimages", "-list", str(pdf_p)], capture_output=True, text=True, timeout=120)
+            img_lines = [ln for ln in proc.stdout.splitlines()[2:] if ln.strip()]
+            a.check("PDF embeds at least 49 images (46 model + 3 summary figures)", len(img_lines) >= 49, f"{len(img_lines)} image objects")
     else:
-        a.check("manuscript/gnn-a16z-2027.pdf exists and has >= 20 pages", False, "missing")
+        a.check("manuscript/gnn-a16z-2027.pdf exists and has >= 80 pages", False, "missing")
     a.check("manuscript/gnn-a16z-2027.html exists", html_p.exists() and html_p.stat().st_size > 20_000, f"{html_p.stat().st_size if html_p.exists() else 0} bytes")
 
     # ---- Docs / CI / tests presence ----
@@ -267,14 +325,23 @@ def main() -> int:
         "docs/verification.md",
         "docs/corpus_audit.md",
         "docs/interoperability.md",
+        "docs/visualization.md",
+        "docs/active_inference_metrics.md",
+        "docs/v2_active_inference_refinement.md",
         "evidence/README.md",
         "interop/README.md",
         ".github/workflows/ci.yml",
+        "scripts/score_active_inference.py",
+        "scripts/analyze_active_inference.py",
+        "scripts/build_visualizations.py",
         "tests/test_corpus.py",
         "tests/test_interop.py",
         "tests/test_evidence.py",
         "tests/test_paper.py",
         "tests/test_catalog.py",
+        "tests/test_active_inference.py",
+        "tests/test_active_analysis.py",
+        "tests/test_visualize.py",
     ):
         a.check(f"{rel} exists", (ROOT / rel).exists())
 
