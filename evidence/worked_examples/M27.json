@@ -18,7 +18,7 @@
       "Spec adopted and reviewed"
     ],
     "actions": [
-      "Ship AI-written code unverified",
+      "Reuse and prove open-source fragments",
       "Generate implementation and proof",
       "Author and gatekeep reusable spec"
     ]
@@ -28,76 +28,76 @@
     "observation_label": "Bug or spec gap",
     "prior_D": [
       0.64,
-      0.2,
-      0.16
+      0.22,
+      0.14
     ],
     "posterior_q0": [
-      0.9383459091186523,
-      0.03759398311376572,
-      0.024060146883130074
+      0.9254186153411865,
+      0.058599695563316345,
+      0.015981733798980713
     ],
-    "prior_predictive_expected_preference": -0.8460800000000002,
+    "prior_predictive_expected_preference": -0.8526,
     "observed_preference_C_o0": -2.6,
     "actions": [
       {
         "index": 0,
-        "action_label": "Ship AI-written code unverified",
+        "action_label": "Reuse and prove open-source fragments",
         "predicted_next_state": [
-          0.7939549211971461,
-          0.14387970235198735,
-          0.06216541556641459
+          0.5512329030036927,
+          0.33917809635400775,
+          0.10958904534578323
         ],
         "predicted_observation": [
-          0.6386460420142859,
-          0.22469354115165768,
-          0.1366604559496045
+          0.4729972824931145,
+          0.33030138413310056,
+          0.1967013780772686
         ],
-        "expected_utility": -1.292418643802516,
-        "info_gain": 0.205672999664531,
-        "neg_efe": -1.086745644137985,
-        "policy_probability": 4.2375953245400205e-11,
-        "pymdp_neg_efe": -1.0867455005645752,
-        "pymdp_policy_probability": 4.2376078340788936e-11
+        "expected_utility": -0.6979594874721766,
+        "info_gain": 0.2627719966314919,
+        "neg_efe": -0.4351874908406847,
+        "policy_probability": 3.530007383311182e-06,
+        "pymdp_neg_efe": -0.43518733978271484,
+        "pymdp_policy_probability": 3.5300201943755383e-06
       },
       {
         "index": 1,
         "action_label": "Generate implementation and proof",
         "predicted_next_state": [
-          0.1360902314633131,
-          0.7640000325441361,
-          0.09990977510809898
+          0.14841705322265625,
+          0.7252968370914459,
+          0.1262861543893814
         ],
         "predicted_observation": [
-          0.19054316580444575,
-          0.5851182198539376,
-          0.22433865345716475
+          0.22191568690538407,
+          0.5052236150979995,
+          0.2728607427000999
         ],
-        "expected_utility": 0.17366827247038483,
-        "info_gain": 0.21068931391276613,
-        "neg_efe": 0.384357586383151,
-        "policy_probability": 0.9426065701976855,
-        "pymdp_neg_efe": 0.38435763120651245,
-        "pymdp_policy_probability": 0.942606508731842
+        "expected_utility": 0.1748799325156211,
+        "info_gain": 0.17099773496335086,
+        "neg_efe": 0.345877667478972,
+        "policy_probability": 0.9999903515693163,
+        "pymdp_neg_efe": 0.34587758779525757,
+        "pymdp_policy_probability": 0.9999903440475464
       },
       {
         "index": 2,
         "action_label": "Author and gatekeep reusable spec",
         "predicted_next_state": [
-          0.39951881516724824,
-          0.2946767035871744,
-          0.3058045203611255
+          0.5993303173780441,
+          0.18692542642354965,
+          0.2137443009018898
         ],
         "predicted_observation": [
-          0.3655567078180611,
-          0.3170285839639604,
-          0.3174147473335266
+          0.4944852589607239,
+          0.26907855055332186,
+          0.23643623518943785
         ],
-        "expected_utility": -0.15702642100401223,
-        "info_gain": 0.3844441899093761,
-        "neg_efe": 0.2274177689053639,
-        "policy_probability": 0.05739342975993862,
-        "pymdp_neg_efe": 0.22741784155368805,
-        "pymdp_policy_probability": 0.057393454015254974
+        "expected_utility": -0.6847783907151223,
+        "info_gain": 0.29178887569217105,
+        "neg_efe": -0.3929895150229512,
+        "policy_probability": 6.118423300303061e-06,
+        "pymdp_neg_efe": -0.3929895758628845,
+        "pymdp_policy_probability": 6.118425062595634e-06
       }
     ],
     "selected_action_index": 1,
@@ -105,9 +105,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Generate implementation and proof",
-    "max_abs_efe_error": 1.4357340982762423e-07,
-    "max_abs_policy_probability_error": 6.14658434150428e-08,
-    "interpretation": "At t=0 the observation o_0='Bug or spec gap' (C=-2.6000) updates the prior D=(0.6400, 0.2000, 0.1600) to q_0=(0.9383, 0.0376, 0.0241). Action u_1='Generate implementation and proof' has the highest computed policy probability (0.942607), combining EU=+0.173668 and IG=+0.210689 (neg-EFE=+0.384358). The sampled action was the same, u_1='Generate implementation and proof' (policy probability 0.942607). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.5105796985492859e-07,
+    "max_abs_policy_probability_error": 7.521769873619633e-09,
+    "interpretation": "At t=0 the observation o_0='Bug or spec gap' (C=-2.6000) updates the prior D=(0.6400, 0.2200, 0.1400) to q_0=(0.9254, 0.0586, 0.0160). Action u_1='Generate implementation and proof' has the highest computed policy probability (0.999990), combining EU=+0.174880 and IG=+0.170998 (neg-EFE=+0.345878). The sampled action was the same, u_1='Generate implementation and proof' (policy probability 0.999990). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

@@ -24,90 +24,90 @@
     ]
   },
   "t0": {
-    "observation_index": 0,
-    "observation_label": "Prediction-reality gap",
+    "observation_index": 1,
+    "observation_label": "Promising but unconfirmed signal",
     "prior_D": [
-      0.66,
-      0.22,
-      0.12
+      0.62,
+      0.24,
+      0.14
     ],
     "posterior_q0": [
-      0.9348442554473877,
-      0.05453258007764816,
-      0.010623229667544365
+      0.3654646575450897,
+      0.5325936079025269,
+      0.10194175690412521
     ],
-    "prior_predictive_expected_preference": -0.8987600000000003,
-    "observed_preference_C_o0": -2.2,
+    "prior_predictive_expected_preference": -0.7194400000000001,
+    "observed_preference_C_o0": -0.1,
     "actions": [
       {
         "index": 0,
         "action_label": "Simulate candidates",
         "predicted_next_state": [
-          0.11978754322975874,
-          0.7731941016204655,
-          0.10701842034235598
+          0.24815534591674804,
+          0.5069764359295368,
+          0.2448682405054569
         ],
         "predicted_observation": [
-          0.20942812982778997,
-          0.5761992586446926,
-          0.2143726767200977
+          0.292097233389318,
+          0.41807365830689663,
+          0.2898291306555271
         ],
-        "expected_utility": -0.04674192270139224,
-        "info_gain": 0.19905031965763695,
-        "neg_efe": 0.1523083969562447,
-        "policy_probability": 0.999948977377079,
-        "pymdp_neg_efe": 0.1523083746433258,
-        "pymdp_policy_probability": 0.9999489784240723
+        "expected_utility": 0.01116863428607573,
+        "info_gain": 0.2810482771792642,
+        "neg_efe": 0.29221691146533996,
+        "policy_probability": 0.09215019161028068,
+        "pymdp_neg_efe": 0.292216956615448,
+        "pymdp_policy_probability": 0.09215041995048523
       },
       {
         "index": 1,
         "action_label": "Run small live pilot",
         "predicted_next_state": [
-          0.5190156154334545,
-          0.40829322801902884,
-          0.0726912217400968
+          0.27638004139065747,
+          0.38277393490076067,
+          0.3408460460603237
         ],
         "predicted_observation": [
-          0.47600810535643256,
-          0.37082495346982025,
-          0.1531670063663274
+          0.29599044204205277,
+          0.3635375950455666,
+          0.3404719852641225
         ],
-        "expected_utility": -0.7473329131252133,
-        "info_gain": 0.3045536531230465,
-        "neg_efe": -0.44277926000216683,
-        "policy_probability": 5.096563229585999e-05,
-        "pymdp_neg_efe": -0.4427793622016907,
-        "pymdp_policy_probability": 5.096559107187204e-05
+        "expected_utility": 0.12960003263682118,
+        "info_gain": 0.318351040085527,
+        "neg_efe": 0.4479510727223482,
+        "policy_probability": 0.9013172008675719,
+        "pymdp_neg_efe": 0.44795095920562744,
+        "pymdp_policy_probability": 0.9013170003890991
       },
       {
         "index": 2,
         "action_label": "Scale validated move",
         "predicted_next_state": [
-          0.720538291502744,
-          0.21823655769228936,
-          0.06122521599754691
+          0.3800693629682064,
+          0.3593758729100227,
+          0.26055478647351266
         ],
         "predicted_observation": [
-          0.6100450120789931,
-          0.2640492379145697,
-          0.12590581519901753
+          0.3665681123033166,
+          0.34932885552644727,
+          0.2841030545219779
         ],
-        "expected_utility": -1.0915111569274032,
-        "info_gain": 0.24739898603705784,
-        "neg_efe": -0.8441121708903454,
-        "policy_probability": 5.699062521214819e-08,
-        "pymdp_neg_efe": -0.8441122770309448,
-        "pymdp_policy_probability": 5.699060778852072e-08
+        "expected_utility": -0.15953540176719438,
+        "info_gain": 0.32131495087876427,
+        "neg_efe": 0.1617795491115699,
+        "policy_probability": 0.006532607522147449,
+        "pymdp_neg_efe": 0.16177944839000702,
+        "pymdp_policy_probability": 0.00653260899707675
       }
     ],
-    "selected_action_index": 0,
-    "selected_action_label": "Simulate candidates",
+    "selected_action_index": 1,
+    "selected_action_label": "Run small live pilot",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 0,
-    "highest_policy_probability_action_label": "Simulate candidates",
-    "max_abs_efe_error": 1.0614059942071208e-07,
-    "max_abs_policy_probability_error": 1.0469932698597972e-09,
-    "interpretation": "At t=0 the observation o_0='Prediction-reality gap' (C=-2.2000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.9348, 0.0545, 0.0106). Action u_0='Simulate candidates' has the highest computed policy probability (0.999949), combining EU=-0.046742 and IG=+0.199050 (neg-EFE=+0.152308). The sampled action was the same, u_0='Simulate candidates' (policy probability 0.999949). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Run small live pilot",
+    "max_abs_efe_error": 1.1351672074555452e-07,
+    "max_abs_policy_probability_error": 2.283402045499816e-07,
+    "interpretation": "At t=0 the observation o_1='Promising but unconfirmed signal' (C=-0.1000) updates the prior D=(0.6200, 0.2400, 0.1400) to q_0=(0.3655, 0.5326, 0.1019). Action u_1='Run small live pilot' has the highest computed policy probability (0.901317), combining EU=+0.129600 and IG=+0.318351 (neg-EFE=+0.447951). The sampled action was the same, u_1='Run small live pilot' (policy probability 0.901317). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.74,
-        0.15,
-        0.04
+        0.72,
+        0.04,
+        0.1
       ],
       [
-        0.21,
-        0.67,
+        0.2,
+        0.72,
         0.18
       ],
       [
-        0.05,
-        0.18,
-        0.78
+        0.08,
+        0.24,
+        0.72
       ]
     ],
     "B_matrix": [
       [
         [
-          0.75,
-          0.35,
-          0.55
+          0.84,
+          0.48,
+          0.58
         ],
         [
-          0.18,
-          0.5,
+          0.13,
+          0.41,
           0.3
         ],
         [
-          0.07,
-          0.15,
-          0.15
+          0.03,
+          0.11,
+          0.12
         ]
       ],
       [
         [
-          0.12,
-          0.08,
-          0.05
+          0.28,
+          0.22,
+          0.26
         ],
         [
-          0.68,
-          0.52,
-          0.17
-        ],
-        [
-          0.2,
           0.4,
-          0.78
+          0.42,
+          0.46
+        ],
+        [
+          0.32,
+          0.36,
+          0.28
         ]
       ],
       [
         [
-          0.3,
-          0.05,
-          0.05
+          0.42,
+          0.06,
+          0.46
         ],
         [
-          0.55,
-          0.15,
-          0.25
+          0.4,
+          0.18,
+          0.38
         ],
         [
-          0.15,
-          0.8,
-          0.7
+          0.18,
+          0.76,
+          0.16
         ]
       ]
     ],
@@ -81,12 +81,12 @@
     ],
     "D_vector": [
       0.6,
-      0.25,
-      0.15
+      0.26,
+      0.14
     ],
     "E_vector": [
-      0.42,
-      0.32,
+      0.4,
+      0.34,
       0.26
     ],
     "state_variables": [
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Continuous-Efficacy Defense Stack",
-    "model_annotation": "A compact categorical Active Inference model of the cyber-stack rebuild thesis in \"The cyber stack (finally) gets rebuilt for efficacy\". The decision maker is a CISO or security engineering lead choosing among buying another tool (u0), deploying a defensive swarm to test the stack continuously (u1), or subtracting and narrowing by retiring products and connections (u2). Hidden state s[0..2] tracks the stack's posture: bloated and unproven (s0), continuously tested (s1), or lean and efficacy-proven (s2), while noisy observations o[0..2] read out unproven coverage or expanding exposure (o0), gaps exposed by testing (o1), or efficacy demonstrated with exposure contained (o2). The log-preference vector C ranks demonstrated efficacy with contained exposure above exposed gaps above unproven coverage, and the prior D starts mostly on the bloated unproven stack left by legacy procurement. Because whether products actually stop attacks is not directly observed until agents probe the stack, the agent must infer posture from continuous efficacy telemetry and decide when to test and when to subtract. The intended adaptive policy deploys defensive swarms when the stack looks bloated or unproven, subtracts and narrows once testing has exposed what fails or over-exposes the enterprise, and returns to continuous testing to keep a lean proven stack validated against agentic offense. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of the cyber stack in 2027.",
+    "model_annotation": "A compact categorical Active Inference model of the cyber-stack rebuild thesis in \"The cyber stack (finally) gets rebuilt for efficacy\". The decision maker is a CISO or security engineering lead choosing among buying another tool (u0), deploying a defensive swarm to test the stack continuously (u1), or subtracting and narrowing by retiring products and connections (u2). Hidden state s[0..2] tracks the stack's posture: bloated and unproven (s0), continuously tested (s1), or lean and efficacy-proven (s2), while noisy observations o[0..2] read out unproven coverage or expanding exposure (o0), gaps exposed by testing (o1), or efficacy demonstrated with exposure contained (o2). The vector C=(-2.5, 0.0, 2.5) ranks demonstrated efficacy with contained exposure above exposed gaps above unproven coverage, and D=(0.60, 0.26, 0.14) starts mostly on the bloated unproven stack left by legacy procurement. Because whether products actually stop attacks and contain damage is only indirectly measured through continuous testing, the agent must infer stack posture and trade the swarm's broad, informative probing against subtraction's pragmatic conversion of a tested stack into a lean proven one. Buying another tool (u0) is a deliberately dominated legacy-procurement foil; both testing and subtraction are exercised on every seed 0-4 and on the seed-0 rollout (u1=7, u2=5). This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of the cyber stack in 2027.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,71 +295,71 @@
     "matrices": {
       "A": [
         [
-          0.74,
-          0.15,
-          0.04
+          0.72,
+          0.04,
+          0.1
         ],
         [
-          0.21,
-          0.67,
+          0.2,
+          0.72,
           0.18
         ],
         [
-          0.05,
-          0.18,
-          0.78
+          0.08,
+          0.24,
+          0.72
         ]
       ],
       "B": [
         [
           [
-            0.75,
-            0.35,
-            0.55
+            0.84,
+            0.48,
+            0.58
           ],
           [
-            0.18,
-            0.5,
+            0.13,
+            0.41,
             0.3
           ],
           [
-            0.07,
-            0.15,
-            0.15
+            0.03,
+            0.11,
+            0.12
           ]
         ],
         [
           [
-            0.12,
-            0.08,
-            0.05
+            0.28,
+            0.22,
+            0.26
           ],
           [
-            0.68,
-            0.52,
-            0.17
-          ],
-          [
-            0.2,
             0.4,
-            0.78
+            0.42,
+            0.46
+          ],
+          [
+            0.32,
+            0.36,
+            0.28
           ]
         ],
         [
           [
-            0.3,
-            0.05,
-            0.05
+            0.42,
+            0.06,
+            0.46
           ],
           [
-            0.55,
-            0.15,
-            0.25
+            0.4,
+            0.18,
+            0.38
           ],
           [
-            0.15,
-            0.8,
-            0.7
+            0.18,
+            0.76,
+            0.16
           ]
         ]
       ],
@@ -370,12 +370,12 @@
       ],
       "D": [
         0.6,
-        0.25,
-        0.15
+        0.26,
+        0.14
       ],
       "E": [
-        0.42,
-        0.32,
+        0.4,
+        0.34,
         0.26
       ]
     },
@@ -443,71 +443,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.74,
-          0.15,
-          0.04
+          0.72,
+          0.04,
+          0.1
         ],
         [
-          0.21,
-          0.67,
+          0.2,
+          0.72,
           0.18
         ],
         [
-          0.05,
-          0.18,
-          0.78
+          0.08,
+          0.24,
+          0.72
         ]
       ],
       "B": [
         [
           [
-            0.75,
-            0.35,
-            0.55
+            0.84,
+            0.48,
+            0.58
           ],
           [
-            0.18,
-            0.5,
+            0.13,
+            0.41,
             0.3
           ],
           [
-            0.07,
-            0.15,
-            0.15
+            0.03,
+            0.11,
+            0.12
           ]
         ],
         [
           [
-            0.12,
-            0.08,
-            0.05
+            0.28,
+            0.22,
+            0.26
           ],
           [
-            0.68,
-            0.52,
-            0.17
-          ],
-          [
-            0.2,
             0.4,
-            0.78
+            0.42,
+            0.46
+          ],
+          [
+            0.32,
+            0.36,
+            0.28
           ]
         ],
         [
           [
-            0.3,
-            0.05,
-            0.05
+            0.42,
+            0.06,
+            0.46
           ],
           [
-            0.55,
-            0.15,
-            0.25
+            0.4,
+            0.18,
+            0.38
           ],
           [
-            0.15,
-            0.8,
-            0.7
+            0.18,
+            0.76,
+            0.16
           ]
         ]
       ],
@@ -518,12 +518,12 @@
       ],
       "D": [
         0.6,
-        0.25,
-        0.15
+        0.26,
+        0.14
       ],
       "E": [
-        0.42,
-        0.32,
+        0.4,
+        0.34,
         0.26
       ]
     },
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) ∝ exp( log A[o_t, s_t] + log sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}) ),\n#   with q(s_0) initialized from D.\n# Pragmatic value (expected utility): EU(u) = sum_o q(o | u) C[o].\n# Epistemic value (expected state information gain): IG(u) = I(S'; O)\n#   = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0; action u_t ~ q(pi).\n# The pragmatic term rewards demonstrated efficacy with contained exposure (o2); the epistemic\n# term rewards probing actions that make stack efficacy measurable and resolve exposure uncertainty."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation\n# q(o | u) = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observing o_t:\n#   q_t(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q_{t-1}(s_{t-1}),\n#   equivalently q_t(s_t) ∝ A[o_t, s_t] * q_pred(s_t); q_0 is initialized from D.\n# Pragmatic value (explicit C substitution):\n#   EU(u) = sum_o q(o | u) C[o] = -2.5 q(o0 | u) + 0.0 q(o1 | u) + 2.5 q(o2 | u).\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0 and\n#   E = (0.40, 0.34, 0.26); action u_t ~ q(pi).\n# Worked one-step check at the prior D = (0.60, 0.26, 0.14):\n#   u0: EU = -0.924, IG = 0.243, neg-EFE = -0.682, q(pi = u0) = 0.000\n#   u1: EU = +0.292, IG = 0.331, neg-EFE = +0.623, q(pi = u1) = 0.913\n#   u2: EU = +0.147, IG = 0.345, neg-EFE = +0.493, q(pi = u2) = 0.087\n# Pure-state policy: s0 -> u1 (p = 0.999); s1 -> u2 (p = 1.000); s2 -> u1 (p = 1.000).\n# Epistemic reading: u1 has the highest mean IG over the 21x21 simplex grid (0.328\n# versus 0.324 for u2 and 0.276 for u0), reflecting its spread of outcomes across\n# postures. IG differences at pure states are small (within 0.01; u2 edges u1 on\n# pure s0 and s2, u0 edges u1 on s1), and u2 wins more grid points by narrow\n# margins (160 vs 63 for u1, 8 for u0). At the prior u2 has slightly higher IG\n# (0.345 vs 0.331) but much lower expected utility, so u1 wins on the combined score."
   },
   "error": null,
   "meta": {

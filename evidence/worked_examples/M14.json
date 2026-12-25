@@ -32,72 +32,72 @@
       0.18
     ],
     "posterior_q0": [
-      0.1688152402639389,
-      0.7759361863136292,
-      0.055248621851205826
+      0.13089005649089813,
+      0.7748691439628601,
+      0.09424083679914474
     ],
-    "prior_predictive_expected_preference": -0.3043199999999999,
-    "observed_preference_C_o0": 0.2,
+    "prior_predictive_expected_preference": -0.5252600000000001,
+    "observed_preference_C_o0": 0.15,
     "actions": [
       {
         "index": 0,
         "action_label": "Model nature only",
         "predicted_next_state": [
-          0.4122161071002483,
-          0.46203194044530393,
-          0.12575200088322164
+          0.3323560339957476,
+          0.49570682704448693,
+          0.1719371762126684
         ],
         "predicted_observation": [
-          0.4067354428529739,
-          0.42292420482113957,
-          0.17034040075466036
+          0.3753968734309077,
+          0.4209214829266071,
+          0.2036816808953881
         ],
-        "expected_utility": -0.25957914624214173,
-        "info_gain": 0.44395891540236976,
-        "neg_efe": 0.18437976916022802,
-        "policy_probability": 2.9739467405606665e-07,
-        "pymdp_neg_efe": 0.18437981605529785,
-        "pymdp_policy_probability": 2.973955872676015e-07
+        "expected_utility": -0.22937174240820116,
+        "info_gain": 0.4551861800763015,
+        "neg_efe": 0.22581443766810036,
+        "policy_probability": 6.821994601402201e-08,
+        "pymdp_neg_efe": 0.22581440210342407,
+        "pymdp_policy_probability": 6.821990439220826e-08
       },
       {
         "index": 1,
         "action_label": "Collect and train on expert traces",
         "predicted_next_state": [
-          0.11041744086891413,
-          0.6955678662657737,
-          0.194014741294086
+          0.1197905804216862,
+          0.6786387701332569,
+          0.2015706866979599
         ],
         "predicted_observation": [
-          0.18397938393354413,
-          0.5810460069749505,
-          0.2349746575202793
+          0.21088377766609195,
+          0.5440272462040185,
+          0.2450890133827925
         ],
-        "expected_utility": 0.24479657063782218,
-        "info_gain": 0.3556550747348558,
-        "neg_efe": 0.600451645372678,
-        "policy_probability": 0.00019096362660402737,
-        "pymdp_neg_efe": 0.6004515886306763,
-        "pymdp_policy_probability": 0.0001909638085635379
+        "expected_utility": 0.21128681170970193,
+        "info_gain": 0.32738225101012175,
+        "neg_efe": 0.5386690627198236,
+        "policy_probability": 8.654996445898443e-06,
+        "pymdp_neg_efe": 0.5386689901351929,
+        "pymdp_policy_probability": 8.65498986968305e-06
       },
       {
         "index": 2,
         "action_label": "Run closed-loop R&D",
         "predicted_next_state": [
-          0.18440762497484683,
-          0.23913445118814708,
-          0.5764579722657799
+          0.14743455931544303,
+          0.2108900588750839,
+          0.641675419062376
         ],
         "predicted_observation": [
-          0.20665685801208017,
-          0.2668468524124474,
-          0.5264963380042463
+          0.18788272838890552,
+          0.2705214753627777,
+          0.5415958335012198
         ],
-        "expected_utility": 0.6704118060708045,
-        "info_gain": 0.4777840268537035,
-        "neg_efe": 1.148195832924508,
-        "policy_probability": 0.9998087389787219,
-        "pymdp_neg_efe": 1.148195743560791,
-        "pymdp_policy_probability": 0.9998087286949158
+        "expected_utility": 0.8834033899043502,
+        "info_gain": 0.40061748802283925,
+        "neg_efe": 1.2840208779271896,
+        "policy_probability": 0.9999912767836081,
+        "pymdp_neg_efe": 1.2840209007263184,
+        "pymdp_policy_probability": 0.9999912977218628
       }
     ],
     "selected_action_index": 2,
@@ -105,9 +105,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 2,
     "highest_policy_probability_action_label": "Run closed-loop R&D",
-    "max_abs_efe_error": 8.936371709289403e-08,
-    "max_abs_policy_probability_error": 1.0283806139987917e-08,
-    "interpretation": "At t=0 the observation o_1='Trace-trained progress' (C=+0.2000) updates the prior D=(0.5000, 0.3200, 0.1800) to q_0=(0.1688, 0.7759, 0.0552). Action u_2='Run closed-loop R&D' has the highest computed policy probability (0.999809), combining EU=+0.670412 and IG=+0.477784 (neg-EFE=+1.148196). The sampled action was the same, u_2='Run closed-loop R&D' (policy probability 0.999809). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 7.25846307503275e-08,
+    "max_abs_policy_probability_error": 2.093825468563182e-08,
+    "interpretation": "At t=0 the observation o_1='Trace-trained progress' (C=+0.1500) updates the prior D=(0.5000, 0.3200, 0.1800) to q_0=(0.1309, 0.7749, 0.0942). Action u_2='Run closed-loop R&D' has the highest computed policy probability (0.999991), combining EU=+0.883403 and IG=+0.400617 (neg-EFE=+1.284021). The sampled action was the same, u_2='Run closed-loop R&D' (policy probability 0.999991). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

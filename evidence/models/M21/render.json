@@ -1,11 +1,11 @@
 {
   "status": "success",
   "data": {
-    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M21_scientific-paradigm-cracks/model.gnn.md",
+    "file": "ideas/M21_scientific-paradigm-cracks/model.gnn.md",
     "framework": "pymdp",
-    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M21-hgmmsg1q/render",
-    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M21-hgmmsg1q/gnn-render-12ppt8c0",
-    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M21-hgmmsg1q/gnn-render-12ppt8c0/model.gnn/pymdp/Anomaly-Replication_Paradigm_Probe_pymdp.py"
+    "output": "render",
+    "render_dir": "gnn-render-bqy4m_vm",
+    "artifact": "Anomaly-Replication_Paradigm_Probe_pymdp.py"
   },
   "error": null,
   "meta": {

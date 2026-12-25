@@ -32,82 +32,82 @@
       0.07
     ],
     "posterior_q0": [
-      0.9377651810646057,
-      0.048620931804180145,
-      0.013613858260214329
+      0.9196093082427979,
+      0.07513148337602615,
+      0.005259205121546984
     ],
-    "prior_predictive_expected_preference": -0.4783800000000001,
-    "observed_preference_C_o0": -1.2,
+    "prior_predictive_expected_preference": -0.5670599999999999,
+    "observed_preference_C_o0": -1.45,
     "actions": [
       {
         "index": 0,
         "action_label": "Improve simulation and world models",
         "predicted_next_state": [
-          0.297666186876595,
-          0.6351838578283787,
-          0.0671499264240265
+          0.6308940596319735,
+          0.26534936097450557,
+          0.10375657613389194
         ],
         "predicted_observation": [
-          0.3094363420315087,
-          0.5355731815692037,
-          0.15499044752828778
+          0.5008498837362975,
+          0.34114229798261075,
+          0.15800781502146277
         ],
-        "expected_utility": -0.14727679999977347,
-        "info_gain": 0.3069537143246247,
-        "neg_efe": 0.15967691432485123,
-        "policy_probability": 0.999756974494853,
-        "pymdp_neg_efe": 0.1596769541501999,
-        "pymdp_policy_probability": 0.9997569918632507
+        "expected_utility": -0.4867079420914686,
+        "info_gain": 0.25946539551712006,
+        "neg_efe": -0.22724254657434856,
+        "policy_probability": 0.011113784663498112,
+        "pymdp_neg_efe": -0.22724255919456482,
+        "pymdp_policy_probability": 0.011113776825368404
       },
       {
         "index": 1,
         "action_label": "Build physical test pipeline",
         "predicted_next_state": [
-          0.7917874616757035,
-          0.15536420987918975,
-          0.05284829957410694
+          0.3236063088849187,
+          0.577655895622447,
+          0.09873779223300516
         ],
         "predicted_observation": [
-          0.6404975961469113,
-          0.21409401744324716,
-          0.14540835753884165
+          0.3293709973860532,
+          0.4913505616476759,
+          0.17927843770664184
         ],
-        "expected_utility": -0.587238520339243,
-        "info_gain": 0.21631712187214774,
-        "neg_efe": -0.3709213984670952,
-        "policy_probability": 0.00018391411147012553,
-        "pymdp_neg_efe": -0.3709213137626648,
-        "pymdp_policy_probability": 0.00018391429330222309
+        "expected_utility": -0.19539092102637512,
+        "info_gain": 0.2522317199732082,
+        "neg_efe": 0.05684079894683308,
+        "policy_probability": 0.9886707003277352,
+        "pymdp_neg_efe": 0.05684082210063934,
+        "pymdp_policy_probability": 0.9886707067489624
       },
       {
         "index": 2,
         "action_label": "Codify process knowledge and supply capacity",
         "predicted_next_state": [
-          0.824529681680724,
-          0.12802863804623485,
-          0.04744165140204132
+          0.7621187016088515,
+          0.17389932504855096,
+          0.06398197008296848
         ],
         "predicted_observation": [
-          0.6624348835502751,
-          0.1957791843151674,
-          0.14178590326355772
+          0.5791086359694599,
+          0.29963275710120796,
+          0.12125860366970301
         ],
-        "expected_utility": -0.6193794482388999,
-        "info_gain": 0.18965247749312597,
-        "neg_efe": -0.42972697074577393,
-        "policy_probability": 5.911139367690889e-05,
-        "pymdp_neg_efe": -0.42972689867019653,
-        "pymdp_policy_probability": 5.911146217840724e-05
+        "expected_utility": -0.6521080616749821,
+        "info_gain": 0.1898286795854421,
+        "neg_efe": -0.46227938208954,
+        "policy_probability": 0.00021551500876664363,
+        "pymdp_neg_efe": -0.4622794985771179,
+        "pymdp_policy_probability": 0.0002155144902644679
       }
     ],
-    "selected_action_index": 0,
-    "selected_action_label": "Improve simulation and world models",
+    "selected_action_index": 1,
+    "selected_action_label": "Build physical test pipeline",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 0,
-    "highest_policy_probability_action_label": "Improve simulation and world models",
-    "max_abs_efe_error": 8.470443041419529e-08,
-    "max_abs_policy_probability_error": 1.7368397720041173e-08,
-    "interpretation": "At t=0 the observation o_0='Lossy physical feedback' (C=-1.2000) updates the prior D=(0.6800, 0.2500, 0.0700) to q_0=(0.9378, 0.0486, 0.0136). Action u_0='Improve simulation and world models' has the highest computed policy probability (0.999757), combining EU=-0.147277 and IG=+0.306954 (neg-EFE=+0.159677). The sampled action was the same, u_0='Improve simulation and world models' (policy probability 0.999757). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Build physical test pipeline",
+    "max_abs_efe_error": 1.1648757791693498e-07,
+    "max_abs_policy_probability_error": 7.838129707782304e-09,
+    "interpretation": "At t=0 the observation o_0='Lossy physical feedback' (C=-1.4500) updates the prior D=(0.6800, 0.2500, 0.0700) to q_0=(0.9196, 0.0751, 0.0053). Action u_1='Build physical test pipeline' has the highest computed policy probability (0.988671), combining EU=-0.195391 and IG=+0.252232 (neg-EFE=+0.056841). The sampled action was the same, u_1='Build physical test pipeline' (policy probability 0.988671). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

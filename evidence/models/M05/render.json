@@ -1,11 +1,11 @@
 {
   "status": "success",
   "data": {
-    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M05_bits-wedge-atoms-prize/model.gnn.md",
+    "file": "ideas/M05_bits-wedge-atoms-prize/model.gnn.md",
     "framework": "pymdp",
-    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M05-hqkr4ao8/render",
-    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M05-hqkr4ao8/gnn-render-uvb2u7r8",
-    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M05-hqkr4ao8/gnn-render-uvb2u7r8/model.gnn/pymdp/Bits-to-Atoms_Crossing_pymdp.py"
+    "output": "render",
+    "render_dir": "gnn-render-d7mn9km8",
+    "artifact": "Bits-to-Atoms_Crossing_pymdp.py"
   },
   "error": null,
   "meta": {

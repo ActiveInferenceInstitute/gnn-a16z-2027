@@ -32,72 +32,72 @@
       0.07
     ],
     "posterior_q0": [
-      0.9507618546485901,
-      0.043624695390462875,
-      0.0056134737096726894
+      0.9673030972480774,
+      0.011191574856638908,
+      0.02150537632405758
     ],
-    "prior_predictive_expected_preference": -1.1172099999999998,
+    "prior_predictive_expected_preference": -0.4690500000000001,
     "observed_preference_C_o0": -2.5,
     "actions": [
       {
         "index": 0,
         "action_label": "Screen on proxies",
         "predicted_next_state": [
-          0.7626287279790268,
-          0.18247795052360744,
-          0.05489334524609149
+          0.8066469561308621,
+          0.11010094877332449,
+          0.08325214352458715
         ],
         "predicted_observation": [
-          0.6267915471697227,
-          0.2630637588043232,
-          0.11014471777467989
+          0.4828135631125419,
+          0.31041050428226585,
+          0.2067759810339659
         ],
-        "expected_utility": -1.1447932899824813,
-        "info_gain": 0.20504093040669114,
-        "neg_efe": -0.9397523595757902,
-        "policy_probability": 9.438158473229173e-10,
-        "pymdp_neg_efe": -0.9397523403167725,
-        "pymdp_policy_probability": 9.438160253338879e-10
+        "expected_utility": -0.5245252507304771,
+        "info_gain": 0.16278940624163746,
+        "neg_efe": -0.3617358444888396,
+        "policy_probability": 9.658330528398084e-08,
+        "pymdp_neg_efe": -0.36173582077026367,
+        "pymdp_policy_probability": 9.658354827024596e-08
       },
       {
         "index": 1,
         "action_label": "Verify traction numbers",
         "predicted_next_state": [
-          0.1359486803226173,
-          0.7736166984494777,
-          0.0904346449766308
+          0.29359009550884363,
+          0.5017972591333091,
+          0.20461269378662109
         ],
         "predicted_observation": [
-          0.23434037465238947,
-          0.564544520246517,
-          0.2011151288498193
+          0.2139819502992555,
+          0.5748890775132923,
+          0.21112902061622588
         ],
-        "expected_utility": 0.23555208475650286,
-        "info_gain": 0.18283121376254413,
-        "neg_efe": 0.418383298519047,
-        "policy_probability": 0.9999999290187765,
-        "pymdp_neg_efe": 0.4183833599090576,
-        "pymdp_policy_probability": 0.9999998807907104
+        "expected_utility": 0.3166882202387786,
+        "info_gain": 0.390445151144969,
+        "neg_efe": 0.7071333713837475,
+        "policy_probability": 0.9999669659991066,
+        "pymdp_neg_efe": 0.7071332931518555,
+        "pymdp_policy_probability": 0.9999669790267944
       },
       {
         "index": 2,
         "action_label": "Commit to a meeting or early check",
         "predicted_next_state": [
-          0.6678396334405987,
-          0.21923496982548388,
-          0.11292542048264295
+          0.6034957500174641,
+          0.2777068376168609,
+          0.11879746079444886
         ],
         "predicted_observation": [
-          0.5616387802798766,
-          0.28180983864828013,
-          0.15655140482056887
+          0.37499038464985784,
+          0.4248910010911524,
+          0.20011866268776357
         ],
-        "expected_utility": -0.8592876759413581,
-        "info_gain": 0.2817184886382653,
-        "neg_efe": -0.5775691873030928,
-        "policy_probability": 7.003740749361073e-08,
-        "pymdp_neg_efe": -0.5775692462921143,
-        "pymdp_policy_probability": 7.00371884931883e-08
+        "expected_utility": -0.20225657051932067,
+        "info_gain": 0.29802296074963985,
+        "neg_efe": 0.09576639023031919,
+        "policy_probability": 3.2937417588127183e-05,
+        "pymdp_neg_efe": 0.09576642513275146,
+        "pymdp_policy_probability": 3.293747067800723e-05
       }
     ],
     "selected_action_index": 1,
@@ -105,9 +105,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Verify traction numbers",
-    "max_abs_efe_error": 6.13900106305465e-08,
-    "max_abs_policy_probability_error": 4.822806609627861e-08,
-    "interpretation": "At t=0 the observation o_0='Proxy signals only' (C=-2.5000) updates the prior D=(0.7600, 0.1700, 0.0700) to q_0=(0.9508, 0.0436, 0.0056). Action u_1='Verify traction numbers' has the highest computed policy probability (1.000000), combining EU=+0.235552 and IG=+0.182831 (neg-EFE=+0.418383). The sampled action was the same, u_1='Verify traction numbers' (policy probability 1.000000). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 7.823189207556425e-08,
+    "max_abs_policy_probability_error": 1.3027687817412925e-08,
+    "interpretation": "At t=0 the observation o_0='Proxy signals only' (C=-2.5000) updates the prior D=(0.7600, 0.1700, 0.0700) to q_0=(0.9673, 0.0112, 0.0215). Action u_1='Verify traction numbers' has the highest computed policy probability (0.999967), combining EU=+0.316688 and IG=+0.390445 (neg-EFE=+0.707133). The sampled action was the same, u_1='Verify traction numbers' (policy probability 0.999967). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

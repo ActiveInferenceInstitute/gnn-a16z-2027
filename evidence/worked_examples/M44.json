@@ -27,77 +27,77 @@
     "observation_index": 1,
     "observation_label": "Apex saturation signal",
     "prior_D": [
-      0.2,
-      0.6,
-      0.2
+      0.16,
+      0.74,
+      0.1
     ],
     "posterior_q0": [
-      0.06477732956409454,
-      0.8744939565658569,
-      0.06072874367237091
+      0.04240281879901886,
+      0.936984658241272,
+      0.020612487569451332
     ],
-    "prior_predictive_expected_preference": 0.09960000000000002,
-    "observed_preference_C_o0": 0.1,
+    "prior_predictive_expected_preference": -0.72464,
+    "observed_preference_C_o0": -1.2,
     "actions": [
       {
         "index": 0,
         "action_label": "Ride the current format",
         "predicted_next_state": [
-          0.13692308098077774,
-          0.7709311987459659,
-          0.09214575007557868
+          0.06593639250844717,
+          0.8071024443209172,
+          0.12696112778037788
         ],
         "predicted_observation": [
-          0.2415700478374958,
-          0.5908000185653567,
-          0.16762996339946987
+          0.12097879366874695,
+          0.7237512106567621,
+          0.15526996028423312
         ],
-        "expected_utility": 0.015221860559284706,
-        "info_gain": 0.19412519524658403,
-        "neg_efe": 0.20934705580586874,
-        "policy_probability": 7.723785112790778e-06,
-        "pymdp_neg_efe": 0.20934700965881348,
-        "pymdp_policy_probability": 7.723767339484766e-06
+        "expected_utility": -0.6273116338622569,
+        "info_gain": 0.2473010780986303,
+        "neg_efe": -0.3800105557636265,
+        "policy_probability": 1.662284452272508e-12,
+        "pymdp_neg_efe": -0.3800106644630432,
+        "pymdp_policy_probability": 1.6622791467954534e-12
       },
       {
         "index": 1,
         "action_label": "Explain and democratize",
         "predicted_next_state": [
-          0.07340081170201301,
-          0.41080972880125044,
-          0.5157894892990589
+          0.07691989894956351,
+          0.25555358435958625,
+          0.6675264813005923
         ],
         "predicted_observation": [
-          0.1617275350406766,
-          0.3848955580040812,
-          0.4533769367575645
+          0.11741660084947944,
+          0.32707537174224854,
+          0.5555079920180142
         ],
-        "expected_utility": 0.6573144330787658,
-        "info_gain": 0.30569628707953467,
-        "neg_efe": 0.9630107201583005,
-        "policy_probability": 0.9997305789866299,
-        "pymdp_neg_efe": 0.9630107879638672,
-        "pymdp_policy_probability": 0.9997305274009705
+        "expected_utility": 0.975065370200574,
+        "info_gain": 0.34367323787594006,
+        "neg_efe": 1.3187386080765142,
+        "policy_probability": 0.9999999240475674,
+        "pymdp_neg_efe": 1.3187386989593506,
+        "pymdp_policy_probability": 0.9999998807907104
       },
       {
         "index": 2,
         "action_label": "Recycle and pioneer",
         "predicted_next_state": [
-          0.14441295936703683,
-          0.6463562968373299,
-          0.2092307735979557
+          0.24374557074159384,
+          0.45901058547198775,
+          0.2972438083961606
         ],
         "predicted_observation": [
-          0.23428057373315098,
-          0.5198672232612968,
-          0.2458522328078747
+          0.2349271976903081,
+          0.48023743941485886,
+          0.2848353275045753
         ],
-        "expected_utility": 0.1676851040613651,
-        "info_gain": 0.27982231094263776,
-        "neg_efe": 0.4475074150040029,
-        "policy_probability": 0.00026169722825725275,
-        "pymdp_neg_efe": 0.447507381439209,
-        "pymdp_policy_probability": 0.0002616967831272632
+        "expected_utility": -0.15462952658951284,
+        "info_gain": 0.4566170567147154,
+        "neg_efe": 0.3019875301252026,
+        "policy_probability": 7.595077027188458e-08,
+        "pymdp_neg_efe": 0.30198752880096436,
+        "pymdp_policy_probability": 7.595073014954323e-08
       }
     ],
     "selected_action_index": 1,
@@ -105,9 +105,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Explain and democratize",
-    "max_abs_efe_error": 6.78055667169275e-08,
-    "max_abs_policy_probability_error": 5.158565941076887e-08,
-    "interpretation": "At t=0 the observation o_1='Apex saturation signal' (C=+0.1000) updates the prior D=(0.2000, 0.6000, 0.2000) to q_0=(0.0648, 0.8745, 0.0607). Action u_1='Explain and democratize' has the highest computed policy probability (0.999731), combining EU=+0.657314 and IG=+0.305696 (neg-EFE=+0.963011). The sampled action was the same, u_1='Explain and democratize' (policy probability 0.999731). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.0869941668989469e-07,
+    "max_abs_policy_probability_error": 4.325685698525206e-08,
+    "interpretation": "At t=0 the observation o_1='Apex saturation signal' (C=-1.2000) updates the prior D=(0.1600, 0.7400, 0.1000) to q_0=(0.0424, 0.9370, 0.0206). Action u_1='Explain and democratize' has the highest computed policy probability (1.000000), combining EU=+0.975065 and IG=+0.343673 (neg-EFE=+1.318739). The sampled action was the same, u_1='Explain and democratize' (policy probability 1.000000). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

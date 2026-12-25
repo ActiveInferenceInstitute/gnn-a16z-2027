@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.71,
-        0.14,
-        0.04
+        0.7,
+        0.2,
+        0.08
       ],
       [
-        0.24,
-        0.68,
+        0.25,
+        0.62,
         0.18
       ],
       [
         0.05,
         0.18,
-        0.78
+        0.74
       ]
     ],
     "B_matrix": [
       [
         [
-          0.82,
-          0.55,
-          0.45
+          0.43,
+          0.12,
+          0.1
         ],
         [
-          0.14,
-          0.35,
+          0.47,
+          0.72,
           0.35
         ],
         [
-          0.04,
           0.1,
-          0.2
+          0.16,
+          0.55
         ]
       ],
       [
         [
-          0.32,
-          0.08,
-          0.04
-        ],
-        [
-          0.56,
-          0.6,
-          0.3
-        ],
-        [
+          0.65,
           0.12,
-          0.32,
-          0.66
+          0.15
+        ],
+        [
+          0.27,
+          0.3,
+          0.4
+        ],
+        [
+          0.08,
+          0.58,
+          0.45
         ]
       ],
       [
         [
-          0.55,
-          0.32,
-          0.02
-        ],
-        [
-          0.32,
-          0.48,
+          0.72,
+          0.38,
           0.08
         ],
         [
-          0.13,
           0.2,
-          0.9
+          0.32,
+          0.14
+        ],
+        [
+          0.08,
+          0.3,
+          0.78
         ]
       ]
     ],
@@ -80,14 +80,14 @@
       2.5
     ],
     "D_vector": [
-      0.58,
-      0.29,
-      0.13
+      0.64,
+      0.24,
+      0.12
     ],
     "E_vector": [
-      0.52,
-      0.3,
-      0.18
+      0.42,
+      0.34,
+      0.24
     ],
     "state_variables": [
       {
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Pre-Intent Proactive Commerce",
-    "model_annotation": "A proactive shopping agent acts for a person whose need is not yet expressed, choosing whether to wait for a request, suggest a product from device signals, or buy proactively from an inferred need. State s[0] is under-informed context, s[1] is a signal-rich but ambiguous need, and s[2] is an inferred need confirmed by converging device evidence. Observations o[0] (mismatched or uncertain need), o[1] (plausible product suggestion), and o[2] (well-matched proactive purchase) are noisy because device signals can be sparse, stale, or consistent with several products. Actions u[0] wait for an explicit request, u[1] suggest from device signals, and u[2] buy proactively; C prefers o[2] over o[1] over o[0], and D starts mostly under-informed while leaving room for the agent to discover richer context. B is state-contingent: waiting keeps context sparse or lets it decay, suggesting gathers and confirms evidence, and buying pays off when the need is confirmed but is premature on thin context. The intended policy is to suggest while the need is ambiguous, buy once signals converge, and return to suggesting if a purchase misfires or context decays. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of proactive-commerce adoption.",
+    "model_annotation": "A proactive shopping agent acting for a person chooses whether to wait for an explicit request (u[0]), suggest a product from device signals (u[1]), or buy proactively from an inferred need (u[2]), while the sufficiency of its context is hidden. State s[0] is under-informed context, s[1] is signal-rich but ambiguous need, and s[2] is an inferred need confirmed by converging device evidence. Observations o[0] (mismatched or uncertain need), o[1] (plausible product suggestion), and o[2] (well-matched proactive purchase) are noisy because device signals can be sparse, stale, or consistent with several products, and an explicit request itself is a strong context signal. Log-preference C=(-1.8, 0.25, 2.5) ranks a matched proactive purchase above a plausible suggestion and both above a mismatch, D=(0.64, 0.24, 0.12) starts mostly under-informed while allowing some context, and E=(0.42, 0.34, 0.24) mildly favors waiting and suggesting. B gives each action a genuine niche: waiting from s[0] lets an explicit request arrive and establish signal-rich context s[1] (while waiting elsewhere mostly preserves context without buying), suggesting converts ambiguous s[1] toward confirmed s[2] but can stall from sparse s[0], and buying converts confirmed s[2] into matched purchase while mismatching on thin or merely plausible context. The designed policy waits in under-informed beliefs, suggests in the ambiguous middle, and buys once context is confirmed; all three actions are EFE-optimal somewhere on the belief simplex and all three appear on the seed-0 rollout. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of proactive-commerce adoption.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,71 +295,71 @@
     "matrices": {
       "A": [
         [
-          0.71,
-          0.14,
-          0.04
+          0.7,
+          0.2,
+          0.08
         ],
         [
-          0.24,
-          0.68,
+          0.25,
+          0.62,
           0.18
         ],
         [
           0.05,
           0.18,
-          0.78
+          0.74
         ]
       ],
       "B": [
         [
           [
-            0.82,
-            0.55,
-            0.45
+            0.43,
+            0.12,
+            0.1
           ],
           [
-            0.14,
-            0.35,
+            0.47,
+            0.72,
             0.35
           ],
           [
-            0.04,
             0.1,
-            0.2
+            0.16,
+            0.55
           ]
         ],
         [
           [
-            0.32,
-            0.08,
-            0.04
-          ],
-          [
-            0.56,
-            0.6,
-            0.3
-          ],
-          [
+            0.65,
             0.12,
-            0.32,
-            0.66
+            0.15
+          ],
+          [
+            0.27,
+            0.3,
+            0.4
+          ],
+          [
+            0.08,
+            0.58,
+            0.45
           ]
         ],
         [
           [
-            0.55,
-            0.32,
-            0.02
-          ],
-          [
-            0.32,
-            0.48,
+            0.72,
+            0.38,
             0.08
           ],
           [
-            0.13,
             0.2,
-            0.9
+            0.32,
+            0.14
+          ],
+          [
+            0.08,
+            0.3,
+            0.78
           ]
         ]
       ],
@@ -369,14 +369,14 @@
         2.5
       ],
       "D": [
-        0.58,
-        0.29,
-        0.13
+        0.64,
+        0.24,
+        0.12
       ],
       "E": [
-        0.52,
-        0.3,
-        0.18
+        0.42,
+        0.34,
+        0.24
       ]
     },
     "matrix_provenance": {
@@ -443,71 +443,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.71,
-          0.14,
-          0.04
+          0.7,
+          0.2,
+          0.08
         ],
         [
-          0.24,
-          0.68,
+          0.25,
+          0.62,
           0.18
         ],
         [
           0.05,
           0.18,
-          0.78
+          0.74
         ]
       ],
       "B": [
         [
           [
-            0.82,
-            0.55,
-            0.45
+            0.43,
+            0.12,
+            0.1
           ],
           [
-            0.14,
-            0.35,
+            0.47,
+            0.72,
             0.35
           ],
           [
-            0.04,
             0.1,
-            0.2
+            0.16,
+            0.55
           ]
         ],
         [
           [
-            0.32,
-            0.08,
-            0.04
-          ],
-          [
-            0.56,
-            0.6,
-            0.3
-          ],
-          [
+            0.65,
             0.12,
-            0.32,
-            0.66
+            0.15
+          ],
+          [
+            0.27,
+            0.3,
+            0.4
+          ],
+          [
+            0.08,
+            0.58,
+            0.45
           ]
         ],
         [
           [
-            0.55,
-            0.32,
-            0.02
-          ],
-          [
-            0.32,
-            0.48,
+            0.72,
+            0.38,
             0.08
           ],
           [
-            0.13,
             0.2,
-            0.9
+            0.32,
+            0.14
+          ],
+          [
+            0.08,
+            0.3,
+            0.78
           ]
         ]
       ],
@@ -517,14 +517,14 @@
         2.5
       ],
       "D": [
-        0.58,
-        0.29,
-        0.13
+        0.64,
+        0.24,
+        0.12
       ],
       "E": [
-        0.52,
-        0.3,
-        0.18
+        0.42,
+        0.34,
+        0.24
       ]
     },
     "model_kind": "discrete",
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# Prediction from the current belief q(s):\n#   q(s') = B[u] q(s)          for u in {wait, suggest, buy proactively}\n#   q(o)  = A q(s')\n#\n# Bayesian belief update after observing o_t following u_{t-1}:\n#   q(s_t) proportional to A[o_t, :] .* (B[u_{t-1}] q(s_{t-1}))\n#\n# Pragmatic value, expected utility of action u:\n#   EU(u) = sum_o q(o | u) C[o]\n#\n# Epistemic value, expected state information gain:\n#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u))\n#\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u)\n#\n# Policy posterior and action selection with gamma = 16:\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u));  u_t ~ q(pi)\n#\n# Interpretation for this idea: suggesting from device signals is the epistemically\n# useful action that turns ambiguous context into a confirmed need; C makes a\n# well-matched proactive purchase the pragmatic target. Buying is pragmatic mainly\n# from the confirmed state, while buying from thin context risks a mismatch."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction from current belief q(s):\n#    q(s') = B[u] q(s)          for u in {wait u0, suggest u1, buy u2}\n#    q(o)  = A q(s')\n#\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1})\n#    equivalently q(s_t) = sigma(log A[o_t, :] + log(B[u_{t-1}] q(s_{t-1}))).\n#\n# 3. Pragmatic value with C = (-1.80, 0.25, 2.50):\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -1.80 q(o0 | u) + 0.25 q(o1 | u) + 2.50 q(o2 | u).\n#\n# 4. Epistemic value, expected state information gain:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 convention) and policy posterior:\n#    neg-EFE(u) = EU(u) + IG(u),\n#    q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)),  with E = (0.42, 0.34, 0.24),  u_t ~ q(pi).\n#\n# Worked one-step calculation at the initial prior D = (0.64, 0.24, 0.12), gamma = 16\n# (deterministic from the committed matrices, before the first observation):\n#   action    | q(s')                 | q(o)                   | EU     | IG    | neg-EFE | q(pi=u)\n#   u0 wait   | (0.316, 0.516, 0.168) | (0.338, 0.429, 0.233) |  0.082 | 0.232 |  0.314  | 0.638\n#   u1 sug.   | (0.463, 0.293, 0.244) | (0.402, 0.341, 0.257) |  0.003 | 0.286 |  0.290  | 0.348\n#   u2 buy    | (0.562, 0.222, 0.217) | (0.455, 0.317, 0.228) | -0.168 | 0.276 |  0.108  | 0.013\n# Prior-predictive expected preference sum_o (A D)_o C[o] = -0.417.\n#\n# Interpretation: all three levers are active in the 21x21 belief grid: waiting is\n# EFE-optimal in the under-informed corner (53 of 231 cells; at s0 EU=-0.171, IG=0.210),\n# suggesting is EFE-optimal across the ambiguous middle (105 of 231 cells; at s1\n# EU=0.960, IG=0.237), and buying is EFE-optimal over confirmed beliefs (73 of 231\n# cells; at s2 EU=1.314, IG=0.168). Buying has higher one-step IG than suggesting at\n# pure s1 (0.296 vs 0.237) but risks mismatch and has far lower EU there; suggesting\n# is IG-maximal on 69/231 grid beliefs and buying on 160/231."
   },
   "error": null,
   "meta": {

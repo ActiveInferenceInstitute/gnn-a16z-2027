@@ -19,95 +19,95 @@
     ],
     "actions": [
       "Deny or require manual approval",
-      "Accept self-reported authority",
+      "Challenge and request fresh signed proof",
       "Verify signed delegation and enforce limits"
     ]
   },
   "t0": {
-    "observation_index": 0,
-    "observation_label": "Verification failure",
+    "observation_index": 1,
+    "observation_label": "Partial or ambiguous credential",
     "prior_D": [
-      0.66,
-      0.22,
-      0.12
+      0.56,
+      0.29,
+      0.15
     ],
     "posterior_q0": [
-      0.9467211961746216,
-      0.045081961899995804,
-      0.008196721784770489
+      0.1930295079946518,
+      0.7552661895751953,
+      0.05170432850718498
     ],
-    "prior_predictive_expected_preference": -1.00752,
-    "observed_preference_C_o0": -2.3,
+    "prior_predictive_expected_preference": -0.9483200000000003,
+    "observed_preference_C_o0": -0.2,
     "actions": [
       {
         "index": 0,
         "action_label": "Deny or require manual approval",
         "predicted_next_state": [
-          0.4118032287061214,
-          0.5203687897697091,
-          0.06782786138355731
+          0.2704634339362383,
+          0.45586366571486,
+          0.2736729264259338
         ],
         "predicted_observation": [
-          0.4110720813408493,
-          0.432221259444952,
-          0.15670653907358645
+          0.3328321061424911,
+          0.3589595651187003,
+          0.3082083548158407
         ],
-        "expected_utility": -0.6558143451963363,
-        "info_gain": 0.35633943234154614,
-        "neg_efe": -0.29947491285479017,
-        "policy_probability": 0.9999078776287534,
-        "pymdp_neg_efe": -0.299474835395813,
-        "pymdp_policy_probability": 0.9999078512191772
+        "expected_utility": -0.10253045585878191,
+        "info_gain": 0.476002545794723,
+        "neg_efe": 0.3734720899359411,
+        "policy_probability": 4.904708037753897e-05,
+        "pymdp_neg_efe": 0.37347203493118286,
+        "pymdp_policy_probability": 4.90471938974224e-05
       },
       {
         "index": 1,
-        "action_label": "Accept self-reported authority",
+        "action_label": "Challenge and request fresh signed proof",
         "predicted_next_state": [
-          0.6874589327629655,
-          0.2513524288963527,
-          0.061188518200069666
+          0.21816163666546345,
+          0.29848334692418577,
+          0.48335504248738287
         ],
         "predicted_observation": [
-          0.6100753357164561,
-          0.2708114429209382,
-          0.11911310122199358
+          0.2631947274558246,
+          0.2661051770322025,
+          0.470700121589005
         ],
-        "expected_utility": -1.171464117799252,
-        "info_gain": 0.31506853145322344,
-        "neg_efe": -0.8563955863460285,
-        "policy_probability": 9.199142840830789e-05,
-        "pymdp_neg_efe": -0.8563957214355469,
-        "pymdp_policy_probability": 9.199115447700024e-05
+        "expected_utility": 0.5126124620854109,
+        "info_gain": 0.5019345854090436,
+        "neg_efe": 1.0145470474944545,
+        "policy_probability": 0.9979991914880758,
+        "pymdp_neg_efe": 1.0145468711853027,
+        "pymdp_policy_probability": 0.9979992508888245
       },
       {
         "index": 2,
         "action_label": "Verify signed delegation and enforce limits",
         "predicted_next_state": [
-          0.8388523569330574,
-          0.11155736364424229,
-          0.04959015928208828
+          0.2715358252078295,
+          0.3646419060230255,
+          0.3638222948461771
         ],
         "predicted_observation": [
-          0.7200064698323607,
-          0.1869344037696719,
-          0.09305900625735522
+          0.3191481571726501,
+          0.3051387269005179,
+          0.375713142003864
         ],
-        "expected_utility": -1.4700601463507112,
-        "info_gain": 0.21294025000055183,
-        "neg_efe": -1.2571198963501593,
-        "policy_probability": 1.3094283822020705e-07,
-        "pymdp_neg_efe": -1.25711989402771,
-        "pymdp_policy_probability": 1.3094251016809721e-07
+        "expected_utility": 0.11795603089831763,
+        "info_gain": 0.5110893083701568,
+        "neg_efe": 0.6290453392684744,
+        "policy_probability": 0.0019517614315465292,
+        "pymdp_neg_efe": 0.6290454268455505,
+        "pymdp_policy_probability": 0.0019517702748999
       }
     ],
-    "selected_action_index": 0,
-    "selected_action_label": "Deny or require manual approval",
+    "selected_action_index": 1,
+    "selected_action_label": "Challenge and request fresh signed proof",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 0,
-    "highest_policy_probability_action_label": "Deny or require manual approval",
-    "max_abs_efe_error": 1.350895183493961e-07,
-    "max_abs_policy_probability_error": 2.640957619259865e-08,
-    "interpretation": "At t=0 the observation o_0='Verification failure' (C=-2.3000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.9467, 0.0451, 0.0082). Action u_0='Deny or require manual approval' has the highest computed policy probability (0.999908), combining EU=-0.655814 and IG=+0.356339 (neg-EFE=-0.299475). The sampled action was the same, u_0='Deny or require manual approval' (policy probability 0.999908). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Challenge and request fresh signed proof",
+    "max_abs_efe_error": 1.7630915172262007e-07,
+    "max_abs_policy_probability_error": 5.9400748653182234e-08,
+    "interpretation": "At t=0 the observation o_1='Partial or ambiguous credential' (C=-0.2000) updates the prior D=(0.5600, 0.2900, 0.1500) to q_0=(0.1930, 0.7553, 0.0517). Action u_1='Challenge and request fresh signed proof' has the highest computed policy probability (0.997999), combining EU=+0.512612 and IG=+0.501935 (neg-EFE=+1.014547). The sampled action was the same, u_1='Challenge and request fresh signed proof' (policy probability 0.997999). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

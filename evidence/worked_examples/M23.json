@@ -24,90 +24,90 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Contained with residual uncertainty",
+    "observation_index": 0,
+    "observation_label": "Unexpected behavior or escape signal",
     "prior_D": [
-      0.55,
-      0.3,
-      0.15
+      0.66,
+      0.22,
+      0.12
     ],
     "posterior_q0": [
-      0.3171471953392029,
-      0.600910484790802,
-      0.08194233477115631
+      0.9100145697593689,
+      0.06386066973209381,
+      0.026124820113182068
     ],
-    "prior_predictive_expected_preference": -0.35825000000000007,
-    "observed_preference_C_o0": 0.5,
+    "prior_predictive_expected_preference": -0.6888400000000002,
+    "observed_preference_C_o0": -2.2,
     "actions": [
       {
         "index": 0,
         "action_label": "Ship with broad tool access",
         "predicted_next_state": [
-          0.48068286046385766,
-          0.3302731476724148,
-          0.18904400676488875
+          0.7912917751073837,
+          0.15185777336359024,
+          0.0568505111336708
         ],
         "predicted_observation": [
-          0.41911897489726546,
-          0.34333794216960667,
-          0.23754309783428906
+          0.6325010541558265,
+          0.23479188599586487,
+          0.13270711945295333
         ],
-        "expected_utility": -0.19148278304114946,
-        "info_gain": 0.3419002962043066,
-        "neg_efe": 0.15041751316315716,
-        "policy_probability": 2.42620933018031e-07,
-        "pymdp_neg_efe": 0.15041759610176086,
-        "pymdp_policy_probability": 2.426214678052929e-07
+        "expected_utility": -0.9923591900026798,
+        "info_gain": 0.16520424217287533,
+        "neg_efe": -0.8271549478298045,
+        "policy_probability": 1.4190503468422753e-09,
+        "pymdp_neg_efe": -0.827154815196991,
+        "pymdp_policy_probability": 1.4190518760059945e-09
       },
       {
         "index": 1,
         "action_label": "Contain and monitor",
         "predicted_next_state": [
-          0.06503793716430664,
-          0.5735963675379753,
-          0.36136571019887925
+          0.3119884076714516,
+          0.38179973244667054,
+          0.30621191948652265
         ],
         "predicted_observation": [
-          0.14418695210814475,
-          0.4559766384720802,
-          0.39983642432093625
+          0.3349445773601532,
+          0.344775637370348,
+          0.32027984487414357
         ],
-        "expected_utility": 0.7392872636616231,
-        "info_gain": 0.23210140692002157,
-        "neg_efe": 0.9713886705816447,
-        "policy_probability": 0.10755440870711569,
-        "pymdp_neg_efe": 0.9713886380195618,
-        "pymdp_policy_probability": 0.10755447298288345
+        "expected_utility": 0.13767582796633224,
+        "info_gain": 0.31363699917113375,
+        "neg_efe": 0.451312827137466,
+        "policy_probability": 0.9999683428515325,
+        "pymdp_neg_efe": 0.4513128399848938,
+        "pymdp_policy_probability": 0.9999682903289795
       },
       {
         "index": 2,
         "action_label": "Test and harden the gate",
         "predicted_next_state": [
-          0.16921092733740806,
-          0.24487101942300799,
-          0.5859180681407451
+          0.5347750690579414,
+          0.33158202290534977,
+          0.1336429676413536
         ],
         "predicted_observation": [
-          0.18631897022128105,
-          0.29923020127862693,
-          0.5144508434012532
+          0.47551933226585386,
+          0.323118161636591,
+          0.20136256570219993
         ],
-        "expected_utility": 0.8058788469992578,
-        "info_gain": 0.31878736529380447,
-        "neg_efe": 1.1246662122930622,
-        "policy_probability": 0.8924453486719512,
-        "pymdp_neg_efe": 1.1246662139892578,
-        "pymdp_policy_probability": 0.8924452662467957
+        "expected_utility": -0.4537613652151824,
+        "info_gain": 0.27375865807862954,
+        "neg_efe": -0.18000270713655286,
+        "policy_probability": 3.165572941713415e-05,
+        "pymdp_neg_efe": -0.18000265955924988,
+        "pymdp_policy_probability": 3.165573798469268e-05
       }
     ],
-    "selected_action_index": 2,
-    "selected_action_label": "Test and harden the gate",
+    "selected_action_index": 1,
+    "selected_action_label": "Contain and monitor",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 2,
-    "highest_policy_probability_action_label": "Test and harden the gate",
-    "max_abs_efe_error": 8.29386037071167e-08,
-    "max_abs_policy_probability_error": 8.242515558976038e-08,
-    "interpretation": "At t=0 the observation o_1='Contained with residual uncertainty' (C=+0.5000) updates the prior D=(0.5500, 0.3000, 0.1500) to q_0=(0.3171, 0.6009, 0.0819). Action u_2='Test and harden the gate' has the highest computed policy probability (0.892445), combining EU=+0.805879 and IG=+0.318787 (neg-EFE=+1.124666). The sampled action was the same, u_2='Test and harden the gate' (policy probability 0.892445). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Contain and monitor",
+    "max_abs_efe_error": 1.3263281350983647e-07,
+    "max_abs_policy_probability_error": 5.2522552973499614e-08,
+    "interpretation": "At t=0 the observation o_0='Unexpected behavior or escape signal' (C=-2.2000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.9100, 0.0639, 0.0261). Action u_1='Contain and monitor' has the highest computed policy probability (0.999968), combining EU=+0.137676 and IG=+0.313637 (neg-EFE=+0.451313). The sampled action was the same, u_1='Contain and monitor' (policy probability 0.999968). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

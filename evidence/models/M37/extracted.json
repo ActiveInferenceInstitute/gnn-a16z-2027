@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.7,
-        0.16,
-        0.05
+        0.74,
+        0.22,
+        0.18
       ],
       [
-        0.24,
-        0.64,
-        0.2
+        0.21,
+        0.6,
+        0.24
       ],
       [
-        0.06,
-        0.2,
-        0.75
+        0.05,
+        0.18,
+        0.58
       ]
     ],
     "B_matrix": [
       [
         [
-          0.8,
-          0.55,
-          0.45
-        ],
-        [
-          0.15,
-          0.35,
-          0.35
-        ],
-        [
-          0.05,
-          0.1,
-          0.2
-        ]
-      ],
-      [
-        [
-          0.38,
-          0.08,
-          0.04
-        ],
-        [
-          0.52,
-          0.62,
+          0.84,
+          0.4,
           0.3
         ],
         [
-          0.1,
-          0.3,
-          0.66
+          0.12,
+          0.46,
+          0.52
+        ],
+        [
+          0.04,
+          0.14,
+          0.18
         ]
       ],
       [
         [
-          0.55,
-          0.32,
-          0.03
+          0.36,
+          0.16,
+          0.16
         ],
         [
-          0.32,
-          0.48,
-          0.1
+          0.56,
+          0.68,
+          0.7
         ],
         [
-          0.13,
-          0.2,
-          0.87
+          0.08,
+          0.16,
+          0.14
+        ]
+      ],
+      [
+        [
+          0.56,
+          0.14,
+          0.32
+        ],
+        [
+          0.38,
+          0.3,
+          0.24
+        ],
+        [
+          0.06,
+          0.56,
+          0.44
         ]
       ]
     ],
     "C_vector": [
-      -2.0,
+      -1.8,
       0.35,
-      2.3
+      2.2
     ],
     "D_vector": [
-      0.78,
-      0.16,
+      0.76,
+      0.18,
       0.06
     ],
     "E_vector": [
-      0.45,
+      0.4,
       0.35,
-      0.2
+      0.25
     ],
     "state_variables": [
       {
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Experience-Seeking Consumer Choice",
-    "model_annotation": "A consumer allocates one block of attention among efficient utility work, a solo AI experience, and a shared AI experience, and must infer how deep the experience actually is from noisy engagement signals. Hidden state s[0] is a shallow single-player or utilitarian session, s[1] is a responsive solo experience that adapts to choices and remembers prior interactions, and s[2] is a shared immersive experience in which friends co-create and persist. Observations o[0] (flat or utilitarian outcome), o[1] (engaging adaptive experience), and o[2] (shared story worth remembering) are noisy readouts: a responsive solo session can still look flat, and a shared session can produce an ambiguous signal. Actions u[0] use efficient utility, u[1] engage a solo AI experience, and u[2] invite friends to co-create; C prefers o[2] over o[1] over o[0], and D starts mostly shallow while leaving real uncertainty. B is state-contingent: utility use keeps the session shallow, solo engagement is the informative route from shallow toward responsive, and inviting friends consolidates a shared experience only once responsiveness exists. The intended policy therefore probes with solo engagement while depth is uncertain, commits socially once the session looks responsive, and falls back to solo engagement if a shared session decays. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast or a fitted model of consumer entertainment demand.",
+    "model_annotation": "An attention-allocating consumer chooses between efficient utility work (u[0]), a solo AI experience (u[1]), and inviting friends to co-create a shared AI experience (u[2]), while the depth of the current experience is hidden. Hidden state s[0] is a shallow single-player or utilitarian session, s[1] is a responsive solo experience that adapts to choices and remembers prior interactions, and s[2] is a shared immersive experience in which friends co-create and persist. Observations o[0] (flat or utilitarian outcome), o[1] (engaging adaptive experience), and o[2] (shared story worth remembering) are noisy readouts because a responsive solo session can still look flat and a shared session can return an ambiguous signal. Log-preference C=(-1.8, 0.35, 2.2) values shared stories most and flat utility least, prior D=(0.76, 0.18, 0.06) starts shallow while allowing some responsiveness or social depth, and habit E=(0.40, 0.35, 0.25) leans toward utility and solo use. B is state-contingent: solo engagement (u[1]) moves a shallow session toward responsive solo play and slips a shared session back toward solo, inviting friends (u[2]) converts a responsive solo session into a shared one and sustains it with lapses back to shallow or solo, and efficient utility (u[0]) keeps or drags the session shallow. The designed policy probes with solo engagement while s[0] is plausible, shifts to inviting friends once responsive or shared depth is believed, and returns to solo after a flat signal or social lapse; u[0] is a deliberately dominated incumbent outcomemaxxing foil that is never selected on the seed-0 rollout. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of consumer entertainment demand.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,88 +295,88 @@
     "matrices": {
       "A": [
         [
-          0.7,
-          0.16,
-          0.05
+          0.74,
+          0.22,
+          0.18
         ],
         [
-          0.24,
-          0.64,
-          0.2
+          0.21,
+          0.6,
+          0.24
         ],
         [
-          0.06,
-          0.2,
-          0.75
+          0.05,
+          0.18,
+          0.58
         ]
       ],
       "B": [
         [
           [
-            0.8,
-            0.55,
-            0.45
-          ],
-          [
-            0.15,
-            0.35,
-            0.35
-          ],
-          [
-            0.05,
-            0.1,
-            0.2
-          ]
-        ],
-        [
-          [
-            0.38,
-            0.08,
-            0.04
-          ],
-          [
-            0.52,
-            0.62,
+            0.84,
+            0.4,
             0.3
           ],
           [
-            0.1,
-            0.3,
-            0.66
+            0.12,
+            0.46,
+            0.52
+          ],
+          [
+            0.04,
+            0.14,
+            0.18
           ]
         ],
         [
           [
-            0.55,
-            0.32,
-            0.03
+            0.36,
+            0.16,
+            0.16
           ],
           [
-            0.32,
-            0.48,
-            0.1
+            0.56,
+            0.68,
+            0.7
           ],
           [
-            0.13,
-            0.2,
-            0.87
+            0.08,
+            0.16,
+            0.14
+          ]
+        ],
+        [
+          [
+            0.56,
+            0.14,
+            0.32
+          ],
+          [
+            0.38,
+            0.3,
+            0.24
+          ],
+          [
+            0.06,
+            0.56,
+            0.44
           ]
         ]
       ],
       "C": [
-        -2.0,
+        -1.8,
         0.35,
-        2.3
+        2.2
       ],
       "D": [
-        0.78,
-        0.16,
+        0.76,
+        0.18,
         0.06
       ],
       "E": [
-        0.45,
+        0.4,
         0.35,
-        0.2
+        0.25
       ]
     },
     "matrix_provenance": {
@@ -443,88 +443,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.7,
-          0.16,
-          0.05
+          0.74,
+          0.22,
+          0.18
         ],
         [
-          0.24,
-          0.64,
-          0.2
+          0.21,
+          0.6,
+          0.24
         ],
         [
-          0.06,
-          0.2,
-          0.75
+          0.05,
+          0.18,
+          0.58
         ]
       ],
       "B": [
         [
           [
-            0.8,
-            0.55,
-            0.45
-          ],
-          [
-            0.15,
-            0.35,
-            0.35
-          ],
-          [
-            0.05,
-            0.1,
-            0.2
-          ]
-        ],
-        [
-          [
-            0.38,
-            0.08,
-            0.04
-          ],
-          [
-            0.52,
-            0.62,
+            0.84,
+            0.4,
             0.3
           ],
           [
-            0.1,
-            0.3,
-            0.66
+            0.12,
+            0.46,
+            0.52
+          ],
+          [
+            0.04,
+            0.14,
+            0.18
           ]
         ],
         [
           [
-            0.55,
-            0.32,
-            0.03
+            0.36,
+            0.16,
+            0.16
           ],
           [
-            0.32,
-            0.48,
-            0.1
+            0.56,
+            0.68,
+            0.7
           ],
           [
-            0.13,
-            0.2,
-            0.87
+            0.08,
+            0.16,
+            0.14
+          ]
+        ],
+        [
+          [
+            0.56,
+            0.14,
+            0.32
+          ],
+          [
+            0.38,
+            0.3,
+            0.24
+          ],
+          [
+            0.06,
+            0.56,
+            0.44
           ]
         ]
       ],
       "C": [
-        -2.0,
+        -1.8,
         0.35,
-        2.3
+        2.2
       ],
       "D": [
-        0.78,
-        0.16,
+        0.76,
+        0.18,
         0.06
       ],
       "E": [
-        0.45,
+        0.4,
         0.35,
-        0.2
+        0.25
       ]
     },
     "model_kind": "discrete",
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# Prediction from the current belief q(s):\n#   q(s') = B[u] q(s)                            for u in {utility, solo, invite}\n#   q(o)  = A q(s')\n#\n# Bayesian belief update after observing o_t following action u_{t-1}:\n#   q(s_t) proportional to A[o_t, :] .* (B[u_{t-1}] q(s_{t-1}))\n#\n# Pragmatic value, expected utility of action u:\n#   EU(u) = sum_o q(o | u) C[o]\n#\n# Epistemic value, expected state information gain:\n#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u))\n#\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u)\n#\n# Policy posterior and action selection with gamma = 16:\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u));  u_t ~ q(pi)\n#\n# Interpretation for this idea: C makes shared story-worthy observations pragmatically\n# valuable, while solo engagement is the epistemically valuable action that reveals\n# whether the experience can become responsive. Inviting friends is pragmatic chiefly\n# from the responsive state, where it can consolidate a shared experience."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction from the current belief q(s):\n#    q(s') = B[u] q(s)          for u in {utility u0, solo u1, invite u2}\n#    q(o)  = A q(s') = sum_s' A[o, s'] q(s')\n#\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1})\n#    equivalently q(s_t) = sigma(log A[o_t, :] + log(B[u_{t-1}] q(s_{t-1}))).\n#\n# 3. Pragmatic value with C = (-1.80, 0.35, 2.20):\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -1.80 q(o0 | u) + 0.35 q(o1 | u) + 2.20 q(o2 | u).\n#\n# 4. Epistemic value, expected state information gain:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 convention) and policy posterior:\n#    neg-EFE(u) = EU(u) + IG(u),\n#    q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)),  with E = (0.40, 0.35, 0.25),  u_t ~ q(pi).\n#\n# Worked one-step calculation at the initial prior D = (0.76, 0.18, 0.06), gamma = 16\n# (deterministic from the committed matrices, before the first observation):\n#   action  | q(s')                 | q(o)                   | EU     | IG    | neg-EFE | q(pi=u)\n#   u0 util | (0.728, 0.205, 0.066) | (0.596, 0.292, 0.112) | -0.725 | 0.144 | -0.581  | 0.000\n#   u1 solo | (0.312, 0.590, 0.098) | (0.378, 0.443, 0.179) | -0.133 | 0.163 |  0.030  | 0.893\n#   u2 inv. | (0.470, 0.357, 0.173) | (0.457, 0.354, 0.188) | -0.286 | 0.205 | -0.081  | 0.107\n# Prior-predictive expected preference sum_o (A D)_o C[o] = -0.773.\n#\n# Interpretation: pragmatic C makes a shared story (o2) the target, so solo engagement\n# is the EFE-optimal entry move near shallow beliefs (59 of 231 grid beliefs) while\n# inviting friends is EFE-optimal over responsive/shared beliefs (172 of 231 grid\n# beliefs; utility u0 is 0/231). Inviting friends is also the IG-maximal action across\n# most of the belief simplex (212 of 231 grid beliefs; IG 0.168 versus 0.166 for solo\n# and 0.098 for utility at pure s0, and 0.219 versus 0.130 at s2); solo engagement is\n# never an IG-grid maximizer and is chosen from shallow beliefs for its pragmatic entry\n# value. Utility u0 is never EFE-optimal and is a deliberately dominated incumbent foil."
   },
   "error": null,
   "meta": {

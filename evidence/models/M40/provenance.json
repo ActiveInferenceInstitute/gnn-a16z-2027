@@ -1,7 +1,7 @@
 {
   "code": "M40",
   "model_file": "ideas/M40_agentic-mechanism-design/model.gnn.md",
-  "model_file_sha256": "815b1ae2b769373d2989d6ab46ef4430f554c2d5cffe3eeb99dbc03e3619845e",
+  "model_file_sha256": "65aa901a4ac0bbc6106e787dddd5a04485e567b67a3b24060cc41881003850fe",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Agentic_Marketplace_Mechanism_pymdp.py",
-    "artifact_sha256": "6ca4f2ce86de221b9f4451fb48281334bf1b6ca4c2dab867a55adaf0aa8de059",
+    "artifact_sha256": "a52de9b703dda9a75064c277b2546b62bab69fad799cbf50b4e8698ea8d3d472",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 4.8114,
-    "artifact_sha256": "6ca4f2ce86de221b9f4451fb48281334bf1b6ca4c2dab867a55adaf0aa8de059",
+    "runtime_seconds": 2.5197,
+    "artifact_sha256": "a52de9b703dda9a75064c277b2546b62bab69fad799cbf50b4e8698ea8d3d472",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

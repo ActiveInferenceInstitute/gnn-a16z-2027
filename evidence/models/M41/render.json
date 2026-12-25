@@ -1,11 +1,11 @@
 {
   "status": "success",
   "data": {
-    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M41_tiny-social-network/model.gnn.md",
+    "file": "ideas/M41_tiny-social-network/model.gnn.md",
     "framework": "pymdp",
-    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M41-xy69magr/render",
-    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M41-xy69magr/gnn-render-w7u2sfrt",
-    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M41-xy69magr/gnn-render-w7u2sfrt/model.gnn/pymdp/Tiny-Network_Trust_Filter_pymdp.py"
+    "output": "render",
+    "render_dir": "gnn-render-x1t_lf0n",
+    "artifact": "Tiny-Network_Trust_Filter_pymdp.py"
   },
   "error": null,
   "meta": {

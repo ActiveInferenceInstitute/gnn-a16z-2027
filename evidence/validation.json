@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "gnn_cli": "/Volumes/GitVault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation/.venv/bin/gnn",
+  "gnn_cli": "gnn",
   "gnn_validation_requested": true,
   "gnn_validation_ran": true,
   "selected_codes": [
@@ -1024,5 +1024,6 @@
       }
     }
   },
-  "global_errors": []
+  "global_errors": [],
+  "skipped_codes": []
 }

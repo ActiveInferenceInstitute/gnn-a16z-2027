@@ -7,70 +7,70 @@
     "A_matrix": [
       [
         0.74,
-        0.17,
-        0.05
+        0.2,
+        0.1
       ],
       [
-        0.21,
-        0.68,
-        0.17
+        0.18,
+        0.62,
+        0.16
       ],
       [
-        0.05,
-        0.15,
-        0.78
+        0.08,
+        0.18,
+        0.74
       ]
     ],
     "B_matrix": [
       [
         [
-          0.78,
-          0.25,
-          0.05
-        ],
-        [
+          0.72,
           0.18,
-          0.6,
-          0.2
+          0.14
         ],
         [
-          0.04,
-          0.15,
-          0.75
+          0.22,
+          0.46,
+          0.14
+        ],
+        [
+          0.06,
+          0.36,
+          0.72
         ]
       ],
       [
         [
-          0.12,
-          0.1,
-          0.15
-        ],
-        [
-          0.68,
-          0.55,
-          0.45
-        ],
-        [
+          0.26,
           0.2,
-          0.35,
+          0.24
+        ],
+        [
+          0.4,
+          0.4,
           0.4
+        ],
+        [
+          0.34,
+          0.4,
+          0.36
         ]
       ],
       [
+        [
+          0.56,
+          0.07,
+          0.18
+        ],
         [
           0.3,
-          0.05,
-          0.05
+          0.21,
+          0.26
         ],
         [
-          0.55,
-          0.15,
-          0.25
-        ],
-        [
-          0.15,
-          0.8,
-          0.7
+          0.14,
+          0.72,
+          0.56
         ]
       ]
     ],
@@ -80,14 +80,14 @@
       2.5
     ],
     "D_vector": [
-      0.55,
-      0.3,
-      0.15
+      0.64,
+      0.23,
+      0.13
     ],
     "E_vector": [
-      0.4,
-      0.35,
-      0.25
+      0.38,
+      0.34,
+      0.28
     ],
     "state_variables": [
       {
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Model-Formulation Search Loop",
-    "model_annotation": "A compact categorical Active Inference model of the AI-assisted mathematical modeling thesis in \"AI-assisted mathematical modeling\". The decision maker is an applied mathematician or modeling lead choosing among hand-formulating a model from experience (u0), using AI tools to generate alternative formalizations (u1), or stress-testing a candidate against the real-world problem (u2). Hidden state s[0..2] tracks the quality of the current formulation: ill-posed or bloated (s0), a promising candidate (s1), or a balanced model that is both tractable and sharp (s2), and noisy observations o[0..2] read out an intractable or uninformative formulation (o0), partial promise (o1), or a tractable and sharp formulation (o2). The log-preference vector C ranks tractable sharp models above partial promise above intractable bloated ones, and the prior D starts mostly on the ill-posed state because formulation begins with trial and error. The formulation's true quality is not directly observed, so the agent must infer it from tractability and sharpness feedback and decide whether the next iterate should explore or commit. The intended adaptive policy is to generate alternatives when the formulation looks ill-posed, stress-test once a promising candidate emerges, and consolidate with human experience when a balanced model is already in hand. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI's effect on mathematical modeling productivity.",
+    "model_annotation": "A compact categorical Active Inference model of the AI-assisted mathematical modeling thesis in \"AI-assisted mathematical modeling\". The decision maker is an applied mathematician or modeling lead choosing among hand-formulating a model from experience (u0), using AI tools to generate alternative formalizations (u1), or stress-testing a candidate against the real-world problem (u2). Hidden state s[0..2] tracks formulation quality: ill-posed or bloated (s0), a promising candidate (s1), or a balanced model that is both tractable and sharp (s2), while noisy observations o[0..2] read out an intractable or uninformative formulation (o0), partial promise (o1), or a tractable and sharp formulation (o2). The vector C=(-2.5, 0.0, 2.5) ranks tractable sharp models above partial promise above intractable bloated ones, and D=(0.64, 0.23, 0.13) starts mostly on the ill-posed state because formulation begins with trial and error. Because formulation quality is not directly observed, the agent must infer it from noisy tractability and sharpness feedback and weigh AI generation's broad, informative search against stress-testing's pragmatic conversion and hand-formulation's consolidation. AI generation is exercised on every seed 0-4 and on the seed-0 rollout (u0=5, u1=4, u2=1), switching as the belief moves from ill-posed toward promising and balanced models. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI's effect on mathematical modeling productivity.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -296,70 +296,70 @@
       "A": [
         [
           0.74,
-          0.17,
-          0.05
+          0.2,
+          0.1
         ],
         [
-          0.21,
-          0.68,
-          0.17
+          0.18,
+          0.62,
+          0.16
         ],
         [
-          0.05,
-          0.15,
-          0.78
+          0.08,
+          0.18,
+          0.74
         ]
       ],
       "B": [
         [
           [
-            0.78,
-            0.25,
-            0.05
-          ],
-          [
+            0.72,
             0.18,
-            0.6,
-            0.2
+            0.14
           ],
           [
-            0.04,
-            0.15,
-            0.75
+            0.22,
+            0.46,
+            0.14
+          ],
+          [
+            0.06,
+            0.36,
+            0.72
           ]
         ],
         [
           [
-            0.12,
-            0.1,
-            0.15
-          ],
-          [
-            0.68,
-            0.55,
-            0.45
-          ],
-          [
+            0.26,
             0.2,
-            0.35,
+            0.24
+          ],
+          [
+            0.4,
+            0.4,
             0.4
+          ],
+          [
+            0.34,
+            0.4,
+            0.36
           ]
         ],
         [
+          [
+            0.56,
+            0.07,
+            0.18
+          ],
           [
             0.3,
-            0.05,
-            0.05
+            0.21,
+            0.26
           ],
           [
-            0.55,
-            0.15,
-            0.25
-          ],
-          [
-            0.15,
-            0.8,
-            0.7
+            0.14,
+            0.72,
+            0.56
           ]
         ]
       ],
@@ -369,14 +369,14 @@
         2.5
       ],
       "D": [
-        0.55,
-        0.3,
-        0.15
+        0.64,
+        0.23,
+        0.13
       ],
       "E": [
-        0.4,
-        0.35,
-        0.25
+        0.38,
+        0.34,
+        0.28
       ]
     },
     "matrix_provenance": {
@@ -444,70 +444,70 @@
       "A": [
         [
           0.74,
-          0.17,
-          0.05
+          0.2,
+          0.1
         ],
         [
-          0.21,
-          0.68,
-          0.17
+          0.18,
+          0.62,
+          0.16
         ],
         [
-          0.05,
-          0.15,
-          0.78
+          0.08,
+          0.18,
+          0.74
         ]
       ],
       "B": [
         [
           [
-            0.78,
-            0.25,
-            0.05
-          ],
-          [
+            0.72,
             0.18,
-            0.6,
-            0.2
+            0.14
           ],
           [
-            0.04,
-            0.15,
-            0.75
+            0.22,
+            0.46,
+            0.14
+          ],
+          [
+            0.06,
+            0.36,
+            0.72
           ]
         ],
         [
           [
-            0.12,
-            0.1,
-            0.15
-          ],
-          [
-            0.68,
-            0.55,
-            0.45
-          ],
-          [
+            0.26,
             0.2,
-            0.35,
+            0.24
+          ],
+          [
+            0.4,
+            0.4,
             0.4
+          ],
+          [
+            0.34,
+            0.4,
+            0.36
           ]
         ],
         [
+          [
+            0.56,
+            0.07,
+            0.18
+          ],
           [
             0.3,
-            0.05,
-            0.05
+            0.21,
+            0.26
           ],
           [
-            0.55,
-            0.15,
-            0.25
-          ],
-          [
-            0.15,
-            0.8,
-            0.7
+            0.14,
+            0.72,
+            0.56
           ]
         ]
       ],
@@ -517,14 +517,14 @@
         2.5
       ],
       "D": [
-        0.55,
-        0.3,
-        0.15
+        0.64,
+        0.23,
+        0.13
       ],
       "E": [
-        0.4,
-        0.35,
-        0.25
+        0.38,
+        0.34,
+        0.28
       ]
     },
     "model_kind": "discrete",
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=10",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) ∝ exp( log A[o_t, s_t] + log sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}) ),\n#   with q(s_0) initialized from D.\n# Pragmatic value (expected utility): EU(u) = sum_o q(o | u) C[o].\n# Epistemic value (expected state information gain): IG(u) = I(S'; O)\n#   = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0; action u_t ~ q(pi).\n# The pragmatic term drives toward tractable, sharp formulations (o2); the epistemic\n# term rewards iterations that make the next tractability/sharpness feedback diagnostic."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation\n# q(o | u) = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observing o_t:\n#   q_t(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q_{t-1}(s_{t-1}),\n#   equivalently q_t(s_t) ∝ A[o_t, s_t] * q_pred(s_t); q_0 is initialized from D.\n# Pragmatic value (explicit C substitution):\n#   EU(u) = sum_o q(o | u) C[o] = -2.5 q(o0 | u) + 0.0 q(o1 | u) + 2.5 q(o2 | u).\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0 and\n#   E = (0.38, 0.34, 0.28); action u_t ~ q(pi).\n# Worked one-step check at the prior D = (0.64, 0.23, 0.13):\n#   u0: EU = -0.528, IG = 0.275, neg-EFE = -0.253, q(pi = u0) = 0.000\n#   u1: EU = +0.148, IG = 0.280, neg-EFE = +0.428, q(pi = u1) = 0.989\n#   u2: EU = -0.145, IG = 0.302, neg-EFE = +0.157, q(pi = u2) = 0.011\n# Pure-state policy: s0 -> u1 (p = 1.000); s1 -> u2 (p = 1.000); s2 -> u0 (p = 0.991).\n# Epistemic reading: u1 is IG-maximal at every pure state (0.282 at s0, 0.272 at s1,\n# 0.279 at s2); across the 21x21 simplex grid mean IG is nearly equal across actions\n# (0.278 u0, 0.278 u1, 0.275 u2) and u0 wins the largest number of grid points (101\n# versus 61 for u1 and 69 for u2). At the prior D, u2 has slightly higher IG\n# (0.302 vs 0.280) but much lower expected utility, so u1 is chosen on both terms near\n# s0 and on pragmatics elsewhere."
   },
   "error": null,
   "meta": {

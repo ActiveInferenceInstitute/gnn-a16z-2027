@@ -24,90 +24,90 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Machine-mediated signal",
+    "observation_index": 0,
+    "observation_label": "Oral signal",
     "prior_D": [
-      0.55,
-      0.25,
-      0.2
+      0.66,
+      0.22,
+      0.12
     ],
     "posterior_q0": [
-      0.26324787735939026,
-      0.6068375706672668,
-      0.12991450726985931
+      0.8967392444610596,
+      0.09394410252571106,
+      0.009316772222518921
     ],
-    "prior_predictive_expected_preference": -0.43170000000000003,
-    "observed_preference_C_o0": 0.3,
+    "prior_predictive_expected_preference": -0.62296,
+    "observed_preference_C_o0": -1.9,
     "actions": [
       {
         "index": 0,
         "action_label": "Dictate freely",
         "predicted_next_state": [
-          0.4150256380438805,
-          0.40070083513855936,
-          0.18427348211407663
+          0.7281056800484658,
+          0.19936337441205979,
+          0.07253106474876403
         ],
         "predicted_observation": [
-          0.3910177715495229,
-          0.37761314387619493,
-          0.23136903987079863
+          0.5564351609945297,
+          0.31255593684315686,
+          0.131009021371603
         ],
-        "expected_utility": -0.2434944858200848,
-        "info_gain": 0.3545853943535103,
-        "neg_efe": 0.11109090853342549,
-        "policy_probability": 0.0005673963414066272,
-        "pymdp_neg_efe": 0.11109088361263275,
-        "pymdp_policy_probability": 0.0005673955893144011
+        "expected_utility": -0.777054071599245,
+        "info_gain": 0.1843009661549665,
+        "neg_efe": -0.5927531054442785,
+        "policy_probability": 5.409398995708314e-05,
+        "pymdp_neg_efe": -0.5927527546882629,
+        "pymdp_policy_probability": 5.409430377767421e-05
       },
       {
         "index": 1,
         "action_label": "Let the machine compose",
         "predicted_next_state": [
-          0.17897435873746873,
-          0.5885982662439346,
-          0.23242733031511306
+          0.2774689787626266,
+          0.6218944835662842,
+          0.10063665688037873
         ],
         "predicted_observation": [
-          0.23185315783321858,
-          0.4871223720163107,
-          0.28102442544698714
+          0.33507053779363627,
+          0.4365047103762627,
+          0.22842487103939058
         ],
-        "expected_utility": 0.15033766567558046,
-        "info_gain": 0.2954964669646868,
-        "neg_efe": 0.4458341326402673,
-        "policy_probability": 0.09349238160397938,
-        "pymdp_neg_efe": 0.4458341598510742,
-        "pymdp_policy_probability": 0.09349238872528076
+        "expected_utility": -0.15897629579544054,
+        "info_gain": 0.1866371219177281,
+        "neg_efe": 0.02766082612228757,
+        "policy_probability": 0.9964811255592214,
+        "pymdp_neg_efe": 0.02766081690788269,
+        "pymdp_policy_probability": 0.99648118019104
       },
       {
         "index": 2,
         "action_label": "Step back and edit",
         "predicted_next_state": [
-          0.20794872418045998,
-          0.36581194669008255,
-          0.4262392844259739
+          0.6159783387184143,
+          0.25201866269111634,
+          0.1320031177997589
         ],
         "predicted_observation": [
-          0.23740940223783258,
-          0.369824767576158,
-          0.39276578548252583
+          0.491909067606926,
+          0.3224053180217743,
+          0.1856857335805893
         ],
-        "expected_utility": 0.2727591844685374,
-        "info_gain": 0.349994270604595,
-        "neg_efe": 0.6227534550731324,
-        "policy_probability": 0.9059402220546139,
-        "pymdp_neg_efe": 0.6227535009384155,
-        "pymdp_policy_probability": 0.9059402346611023
+        "expected_utility": -0.5495838028478623,
+        "info_gain": 0.2487373900980345,
+        "neg_efe": -0.3008464127498278,
+        "policy_probability": 0.0034647804508214303,
+        "pymdp_neg_efe": -0.3008463978767395,
+        "pymdp_policy_probability": 0.0034647821448743343
       }
     ],
-    "selected_action_index": 2,
-    "selected_action_label": "Step back and edit",
+    "selected_action_index": 1,
+    "selected_action_label": "Let the machine compose",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 2,
-    "highest_policy_probability_action_label": "Step back and edit",
-    "max_abs_efe_error": 4.586528312700011e-08,
-    "max_abs_policy_probability_error": 1.2606488408728467e-08,
-    "interpretation": "At t=0 the observation o_1='Machine-mediated signal' (C=+0.3000) updates the prior D=(0.5500, 0.2500, 0.2000) to q_0=(0.2632, 0.6068, 0.1299). Action u_2='Step back and edit' has the highest computed policy probability (0.905940), combining EU=+0.272759 and IG=+0.349994 (neg-EFE=+0.622753). The sampled action was the same, u_2='Step back and edit' (policy probability 0.905940). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Let the machine compose",
+    "max_abs_efe_error": 3.507560155657785e-07,
+    "max_abs_policy_probability_error": 5.4631818624528705e-08,
+    "interpretation": "At t=0 the observation o_0='Oral signal' (C=-1.9000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.8967, 0.0939, 0.0093). Action u_1='Let the machine compose' has the highest computed policy probability (0.996481), combining EU=-0.158976 and IG=+0.186637 (neg-EFE=+0.027661). The sampled action was the same, u_1='Let the machine compose' (policy probability 0.996481). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

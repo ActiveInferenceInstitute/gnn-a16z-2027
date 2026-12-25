@@ -1,7 +1,7 @@
 {
   "code": "M22",
   "model_file": "ideas/M22_cyber-stack-rebuilt-efficacy/model.gnn.md",
-  "model_file_sha256": "10b5caee3e6f58ff5c237c25bd751a4994b775a95be01837fcf89712f5561a15",
+  "model_file_sha256": "a4551f23b72b6264af9db8e1c6bace321535935cadeb11268823194b6d8ddd86",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Continuous-Efficacy_Defense_Stack_pymdp.py",
-    "artifact_sha256": "2cba42b0014219aebd915a360819197ff2100d73e37a223c3bf8b51c522f184f",
+    "artifact_sha256": "f47eda5f49f166bb65829dbf238e22cb4ae87e008775e8d351a6006216de6b1b",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 3.4816,
-    "artifact_sha256": "2cba42b0014219aebd915a360819197ff2100d73e37a223c3bf8b51c522f184f",
+    "runtime_seconds": 2.3153,
+    "artifact_sha256": "f47eda5f49f166bb65829dbf238e22cb4ae87e008775e8d351a6006216de6b1b",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

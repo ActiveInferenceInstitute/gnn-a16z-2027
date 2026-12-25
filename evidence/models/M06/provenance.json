@@ -1,7 +1,7 @@
 {
   "code": "M06",
   "model_file": "ideas/M06_self-improving-harness/model.gnn.md",
-  "model_file_sha256": "e688d14edb22780bd0869a4c650cf902673d995c50c20d40a7ac00550fc5c4e4",
+  "model_file_sha256": "4992538a4de194b39e379a2745d54119f409064e4654656cbe8306daa638f57d",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Self-Improving_Harness_pymdp.py",
-    "artifact_sha256": "7a270ec7aa4f5c8918b97be00379b6ccfad1f8d42384e3d24fc01cd0358aba4b",
+    "artifact_sha256": "74a00c0a8dd8a93b26dee3b837fa6072cfe0f4fd9fcf1176d371c22baa9dc073",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 4.1594,
-    "artifact_sha256": "7a270ec7aa4f5c8918b97be00379b6ccfad1f8d42384e3d24fc01cd0358aba4b",
+    "runtime_seconds": 3.1209,
+    "artifact_sha256": "74a00c0a8dd8a93b26dee3b837fa6072cfe0f4fd9fcf1176d371c22baa9dc073",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

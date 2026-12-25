@@ -19,16 +19,16 @@
     "actions": [
       2,
       1,
-      2,
       0,
       0,
-      2,
+      0,
+      1,
       1,
       2,
       0,
       0,
-      2,
-      2
+      1,
+      0
     ],
     "observations": [
       1,
@@ -42,35 +42,35 @@
       2,
       2,
       0,
-      1
+      2
     ],
     "action_counts": [
+      6,
+      4,
+      2
+    ],
+    "observation_counts": [
       4,
       2,
       6
     ],
-    "observation_counts": [
-      4,
-      3,
-      5
-    ],
     "distinct_actions": 3,
     "max_action_share": 0.5,
-    "action_entropy_normalized": 0.920619835714305,
-    "action_switch_rate": 0.7272727272727273,
-    "mean_observed_preference": 0.5,
-    "prior_expected_preference": -0.29500000000000004,
-    "preference_gain": 0.795,
-    "mean_chosen_expected_utility": 1.1215717627871007,
-    "mean_chosen_info_gain": 0.26348613402080645,
-    "mean_chosen_neg_efe": 1.385057896807907,
-    "policy_entropy_normalized_mean": 0.22560530471777504,
-    "max_policy_prob_mean": 0.9043839275836945,
-    "belief_entropy_initial": 0.7906385133614907,
-    "belief_entropy_final": 0.927989427204235,
-    "belief_entropy_mean": 0.5594862891839226,
-    "belief_entropy_reduction": -0.13735091384274434,
-    "efe_recomputation_max_abs_error": 2.1580221676309463e-07,
+    "action_entropy_normalized": 0.9206198357143047,
+    "action_switch_rate": 0.6363636363636364,
+    "mean_observed_preference": 0.5333333333333332,
+    "prior_expected_preference": -0.6928000000000003,
+    "preference_gain": 1.2261333333333335,
+    "mean_chosen_expected_utility": 0.5436119760408499,
+    "mean_chosen_info_gain": 0.25757904493592293,
+    "mean_chosen_neg_efe": 0.8011910209767729,
+    "policy_entropy_normalized_mean": 0.33581050029377785,
+    "max_policy_prob_mean": 0.8524997433026632,
+    "belief_entropy_initial": 0.8039386505178518,
+    "belief_entropy_final": 0.5495127479063951,
+    "belief_entropy_mean": 0.598746966643512,
+    "belief_entropy_reduction": 0.2544259026114567,
+    "efe_recomputation_max_abs_error": 1.7145507630322854e-07,
     "gamma": 16.0,
     "checks": {
       "distinct_actions": true,

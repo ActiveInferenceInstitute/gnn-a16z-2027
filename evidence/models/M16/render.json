@@ -1,11 +1,11 @@
 {
   "status": "success",
   "data": {
-    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M16_phase-infinity-convergence/model.gnn.md",
+    "file": "ideas/M16_phase-infinity-convergence/model.gnn.md",
     "framework": "pymdp",
-    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M16-1ydzg1zx/render",
-    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M16-1ydzg1zx/gnn-render-ymnugapn",
-    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M16-1ydzg1zx/gnn-render-ymnugapn/model.gnn/pymdp/Phase-Infinity_Evidence_Loop_pymdp.py"
+    "output": "render",
+    "render_dir": "gnn-render-jb8_x28l",
+    "artifact": "Phase-Infinity_Evidence_Loop_pymdp.py"
   },
   "error": null,
   "meta": {

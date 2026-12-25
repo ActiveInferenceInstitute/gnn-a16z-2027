@@ -7,87 +7,87 @@
     "A_matrix": [
       [
         0.76,
-        0.14,
-        0.04
+        0.16,
+        0.12
       ],
       [
-        0.19,
+        0.16,
         0.66,
-        0.18
+        0.14
       ],
       [
-        0.05,
-        0.2,
-        0.78
+        0.08,
+        0.18,
+        0.74
       ]
     ],
     "B_matrix": [
       [
         [
-          0.75,
-          0.4,
-          0.03
+          0.84,
+          0.38,
+          0.1
         ],
         [
-          0.15,
-          0.45,
-          0.15
+          0.13,
+          0.46,
+          0.16
         ],
         [
-          0.1,
-          0.15,
-          0.82
+          0.03,
+          0.16,
+          0.74
         ]
       ],
       [
         [
-          0.1,
-          0.05,
-          0.04
+          0.32,
+          0.26,
+          0.16
         ],
         [
-          0.72,
-          0.55,
-          0.18
-        ],
-        [
-          0.18,
+          0.38,
           0.4,
-          0.78
+          0.4
+        ],
+        [
+          0.3,
+          0.34,
+          0.44
         ]
       ],
       [
         [
-          0.45,
-          0.04,
-          0.03
+          0.58,
+          0.06,
+          0.12
         ],
         [
-          0.45,
-          0.14,
-          0.22
+          0.34,
+          0.2,
+          0.36
         ],
         [
-          0.1,
-          0.82,
-          0.75
+          0.08,
+          0.74,
+          0.52
         ]
       ]
     ],
     "C_vector": [
-      -2.0,
-      0.5,
-      2.0
+      -2.2,
+      0.4,
+      2.3
     ],
     "D_vector": [
-      0.55,
-      0.3,
-      0.15
+      0.66,
+      0.22,
+      0.12
     ],
     "E_vector": [
-      0.4,
+      0.38,
       0.35,
-      0.25
+      0.27
     ],
     "state_variables": [
       {
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Containment-and-Monitor Gate",
-    "model_annotation": "A compact categorical Active Inference model of the AI-safety-as-security thesis in \"AI Safety becomes AI Security\". The decision maker is an AI product or engineering lead deciding how to gate an LLM or agent deployment: ship it with broad tool access (u0), contain and monitor it (u1), or test and harden the gate (u2). Hidden state s[0..2] tracks the agent's safety posture: uncontained and unmonitored (s0), contained and monitored (s1), or verified safe deployment (s2), while noisy observations o[0..2] read out unexpected behavior or an escape signal (o0), contained operation with residual uncertainty (o1), or verified safe operation (o2). The log-preference vector C ranks verified safe operation above contained uncertainty above unexpected behavior, and the prior D starts mostly on the uncontained state because many teams deploy agents before containment and monitoring are in place. Because an agent's true safety posture is only indirectly visible through telemetry and test results, the agent must infer containment status and trade the speed of broad access against the epistemic and pragmatic value of containment and hardening. The intended adaptive policy contains and monitors an uncontained agent, tests and hardens once it is contained, and widens tool access only after safety is verified, returning to containment or re-testing when telemetry suggests containment slipped. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI safety practice.",
+    "model_annotation": "A compact categorical Active Inference model of the AI-safety-as-security thesis in \"AI Safety becomes AI Security\". The decision maker is an AI product or engineering lead deciding how to gate an LLM or agent deployment: ship it with broad tool access (u0), contain and monitor it (u1), or test and harden the gate (u2). Hidden state s[0..2] tracks the agent's safety posture: uncontained and unmonitored (s0), contained and monitored (s1), or verified safe deployment (s2), while noisy observations o[0..2] read out unexpected behavior or an escape signal (o0), contained operation with residual uncertainty (o1), or verified safe operation (o2). The vector C=(-2.2, 0.4, 2.3) ranks verified safe operation above contained uncertainty above unexpected behavior, and D=(0.66, 0.22, 0.12) starts mostly on the uncontained state because many teams deploy agents before containment and monitoring are in place. Because the true safety posture is only indirectly visible through telemetry and test results, the agent must infer containment status and trade broad shipping's pragmatic value on a verified deployment against containment's broad diagnostic instrumentation and testing's pragmatic verification. The design produces a state-contingent gate in which all three actions are genuine alternatives exercised on every seed 0-4 and on the seed-0 rollout (u0=4, u1=5, u2=3). This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI safety practice.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -296,87 +296,87 @@
       "A": [
         [
           0.76,
-          0.14,
-          0.04
+          0.16,
+          0.12
         ],
         [
-          0.19,
+          0.16,
           0.66,
-          0.18
+          0.14
         ],
         [
-          0.05,
-          0.2,
-          0.78
+          0.08,
+          0.18,
+          0.74
         ]
       ],
       "B": [
         [
           [
-            0.75,
-            0.4,
-            0.03
+            0.84,
+            0.38,
+            0.1
           ],
           [
-            0.15,
-            0.45,
-            0.15
+            0.13,
+            0.46,
+            0.16
           ],
           [
-            0.1,
-            0.15,
-            0.82
+            0.03,
+            0.16,
+            0.74
           ]
         ],
         [
           [
-            0.1,
-            0.05,
-            0.04
+            0.32,
+            0.26,
+            0.16
           ],
           [
-            0.72,
-            0.55,
-            0.18
-          ],
-          [
-            0.18,
+            0.38,
             0.4,
-            0.78
+            0.4
+          ],
+          [
+            0.3,
+            0.34,
+            0.44
           ]
         ],
         [
           [
-            0.45,
-            0.04,
-            0.03
+            0.58,
+            0.06,
+            0.12
           ],
           [
-            0.45,
-            0.14,
-            0.22
+            0.34,
+            0.2,
+            0.36
           ],
           [
-            0.1,
-            0.82,
-            0.75
+            0.08,
+            0.74,
+            0.52
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.5,
-        2.0
+        -2.2,
+        0.4,
+        2.3
       ],
       "D": [
-        0.55,
-        0.3,
-        0.15
+        0.66,
+        0.22,
+        0.12
       ],
       "E": [
-        0.4,
+        0.38,
         0.35,
-        0.25
+        0.27
       ]
     },
     "matrix_provenance": {
@@ -444,87 +444,87 @@
       "A": [
         [
           0.76,
-          0.14,
-          0.04
+          0.16,
+          0.12
         ],
         [
-          0.19,
+          0.16,
           0.66,
-          0.18
+          0.14
         ],
         [
-          0.05,
-          0.2,
-          0.78
+          0.08,
+          0.18,
+          0.74
         ]
       ],
       "B": [
         [
           [
-            0.75,
-            0.4,
-            0.03
+            0.84,
+            0.38,
+            0.1
           ],
           [
-            0.15,
-            0.45,
-            0.15
+            0.13,
+            0.46,
+            0.16
           ],
           [
-            0.1,
-            0.15,
-            0.82
+            0.03,
+            0.16,
+            0.74
           ]
         ],
         [
           [
-            0.1,
-            0.05,
-            0.04
+            0.32,
+            0.26,
+            0.16
           ],
           [
-            0.72,
-            0.55,
-            0.18
-          ],
-          [
-            0.18,
+            0.38,
             0.4,
-            0.78
+            0.4
+          ],
+          [
+            0.3,
+            0.34,
+            0.44
           ]
         ],
         [
           [
-            0.45,
-            0.04,
-            0.03
+            0.58,
+            0.06,
+            0.12
           ],
           [
-            0.45,
-            0.14,
-            0.22
+            0.34,
+            0.2,
+            0.36
           ],
           [
-            0.1,
-            0.82,
-            0.75
+            0.08,
+            0.74,
+            0.52
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.5,
-        2.0
+        -2.2,
+        0.4,
+        2.3
       ],
       "D": [
-        0.55,
-        0.3,
-        0.15
+        0.66,
+        0.22,
+        0.12
       ],
       "E": [
-        0.4,
+        0.38,
         0.35,
-        0.25
+        0.27
       ]
     },
     "model_kind": "discrete",
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) ∝ exp( log A[o_t, s_t] + log sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}) ),\n#   with q(s_0) initialized from D.\n# Pragmatic value (expected utility): EU(u) = sum_o q(o | u) C[o].\n# Epistemic value (expected state information gain): IG(u) = I(S'; O)\n#   = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0; action u_t ~ q(pi).\n# The pragmatic term rewards verified safe operation (o2); the epistemic term rewards containment\n# and testing that make the agent's safety posture observable and resolve residual uncertainty."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation\n# q(o | u) = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observing o_t:\n#   q_t(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q_{t-1}(s_{t-1}),\n#   equivalently q_t(s_t) ∝ A[o_t, s_t] * q_pred(s_t); q_0 is initialized from D.\n# Pragmatic value (explicit C substitution):\n#   EU(u) = sum_o q(o | u) C[o] = -2.2 q(o0 | u) + 0.4 q(o1 | u) + 2.3 q(o2 | u).\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0 and\n#   E = (0.38, 0.35, 0.27); action u_t ~ q(pi).\n# Worked one-step check at the prior D = (0.66, 0.22, 0.12):\n#   u0: EU = -0.644, IG = 0.254, neg-EFE = -0.389, q(pi = u0) = 0.000\n#   u1: EU = +0.203, IG = 0.312, neg-EFE = +0.515, q(pi = u1) = 0.989\n#   u2: EU = -0.068, IG = 0.319, neg-EFE = +0.252, q(pi = u2) = 0.011\n# Pure-state policy: s0 -> u1 (p = 1.000); s1 -> u2 (p = 1.000); s2 -> u0 (p = 0.980).\n# Epistemic reading: u1 is IG-maximal at every pure state (0.314 at s0, 0.307 at\n# s1, 0.281 at s2) and has the highest mean IG over the 21x21 simplex grid (0.304\n# versus 0.288 for u0 and 0.287 for u2). On mixed beliefs u0's state-preserving\n# shipping action wins a narrow plurality of grid points (94 u0, 72 u1, 65 u2), and\n# at the prior D u2 has slightly higher IG (0.319 vs 0.312), but u1 wins the prior\n# clearly on expected utility (0.203 vs -0.068 for u2)."
   },
   "error": null,
   "meta": {

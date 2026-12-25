@@ -27,77 +27,77 @@
     "observation_index": 0,
     "observation_label": "Repeated failure and stagnation",
     "prior_D": [
-      0.75,
-      0.18,
-      0.07
+      0.72,
+      0.2,
+      0.08
     ],
     "posterior_q0": [
-      0.9551020860671997,
-      0.032326534390449524,
-      0.01257142424583435
+      0.9385027885437012,
+      0.05347593128681183,
+      0.008021390065550804
     ],
-    "prior_predictive_expected_preference": -0.5927549999999999,
-    "observed_preference_C_o0": -1.3,
+    "prior_predictive_expected_preference": -0.5934400000000001,
+    "observed_preference_C_o0": -1.35,
     "actions": [
       {
         "index": 0,
         "action_label": "Execute workflow with current harness",
         "predicted_next_state": [
-          0.8460392239689827,
-          0.11302041351795197,
-          0.04094040721654892
+          0.7963102561607956,
+          0.1432620433345437,
+          0.06042781040072442
         ],
         "predicted_observation": [
-          0.6768462849766016,
-          0.18572368197441103,
-          0.13743007775247099
+          0.6476695953629911,
+          0.2236112528201193,
+          0.12871926171295345
         ],
-        "expected_utility": -0.7032832128567994,
-        "info_gain": 0.1701944121426331,
-        "neg_efe": -0.5330888007141663,
-        "policy_probability": 5.765880188631769e-05,
-        "pymdp_neg_efe": -0.5330885648727417,
-        "pymdp_policy_probability": 5.7658893638290465e-05
+        "expected_utility": -0.6956318745803386,
+        "info_gain": 0.18380413985466204,
+        "neg_efe": -0.5118277347256766,
+        "policy_probability": 6.40742011306197e-05,
+        "pymdp_neg_efe": -0.5118276476860046,
+        "pymdp_policy_probability": 6.40742146060802e-05
       },
       {
         "index": 1,
         "action_label": "Capture failures and successes",
         "predicted_next_state": [
-          0.31687511667609214,
-          0.6330645179748535,
-          0.05006041005253792
+          0.3250802524387837,
+          0.5952941838651896,
+          0.0796256735920906
         ],
         "predicted_observation": [
-          0.32230633309036494,
-          0.5341532319605351,
-          0.1435404796525836
+          0.3535872067362071,
+          0.39105512344837196,
+          0.25535777971148493
         ],
-        "expected_utility": -0.20051135822094976,
-        "info_gain": 0.2991166158675866,
-        "neg_efe": 0.09860525764663683,
-        "policy_probability": 0.9998610617978863,
-        "pymdp_neg_efe": 0.09860540926456451,
-        "pymdp_policy_probability": 0.9998610019683838
+        "expected_utility": -0.12909393422052276,
+        "info_gain": 0.23146240066961704,
+        "neg_efe": 0.10236846644909428,
+        "policy_probability": 0.9998202245159078,
+        "pymdp_neg_efe": 0.10236859321594238,
+        "pymdp_policy_probability": 0.9998201727867126
       },
       {
         "index": 2,
         "action_label": "Eval-gate and adopt a change",
         "predicted_next_state": [
-          0.8242612631618976,
-          0.1322661279141903,
-          0.043472653627395635
+          0.7748129279166459,
+          0.15139038883149628,
+          0.07379679314792156
         ],
         "predicted_observation": [
-          0.6622550512358546,
-          0.1986183106198907,
-          0.13912668284773827
+          0.6330043535768984,
+          0.2267524304814637,
+          0.14024332583770158
         ],
-        "expected_utility": -0.6810740502697229,
-        "info_gain": 0.18896802309924104,
-        "neg_efe": -0.49210602717048185,
-        "policy_probability": 8.127940022741762e-05,
-        "pymdp_neg_efe": -0.49210596084594727,
-        "pymdp_policy_probability": 8.127927867462859e-05
+        "expected_utility": -0.6618584611825495,
+        "info_gain": 0.2017406449847265,
+        "neg_efe": -0.46011781619782305,
+        "policy_probability": 0.00011570128296169122,
+        "pymdp_neg_efe": -0.4601176381111145,
+        "pymdp_policy_probability": 0.00011570142669370398
       }
     ],
     "selected_action_index": 1,
@@ -105,9 +105,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Capture failures and successes",
-    "max_abs_efe_error": 2.3584142461174906e-07,
-    "max_abs_policy_probability_error": 5.982950246341545e-08,
-    "interpretation": "At t=0 the observation o_0='Repeated failure and stagnation' (C=-1.3000) updates the prior D=(0.7500, 0.1800, 0.0700) to q_0=(0.9551, 0.0323, 0.0126). Action u_1='Capture failures and successes' has the highest computed policy probability (0.999861), combining EU=-0.200511 and IG=+0.299117 (neg-EFE=+0.098605). The sampled action was the same, u_1='Capture failures and successes' (policy probability 0.999861). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.780867085465765e-07,
+    "max_abs_policy_probability_error": 5.1729195149619045e-08,
+    "interpretation": "At t=0 the observation o_0='Repeated failure and stagnation' (C=-1.3500) updates the prior D=(0.7200, 0.2000, 0.0800) to q_0=(0.9385, 0.0535, 0.0080). Action u_1='Capture failures and successes' has the highest computed policy probability (0.999820), combining EU=-0.129094 and IG=+0.231462 (neg-EFE=+0.102368). The sampled action was the same, u_1='Capture failures and successes' (policy probability 0.999820). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

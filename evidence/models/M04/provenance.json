@@ -1,7 +1,7 @@
 {
   "code": "M04",
   "model_file": "ideas/M04_physical-design-loop/model.gnn.md",
-  "model_file_sha256": "1d4c83ab115c841336ba3639805bf079706242f2ca50b3d26e784d96e0c2b9b1",
+  "model_file_sha256": "6c1ea3ec2d9ed6256680b6d374b008bafe4ec3665dffa3e0dea70c3973f6a506",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Physical_Design_Verification_Loop_pymdp.py",
-    "artifact_sha256": "becf000ac4a6694be359d188e412bc13c59d7e230c309d1af1424ba4805ae7b5",
+    "artifact_sha256": "a3bf918e8895d3be9e34b39e8c76bd7ca1ee24937899217c4f453be98f877b07",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 3.8511,
-    "artifact_sha256": "becf000ac4a6694be359d188e412bc13c59d7e230c309d1af1424ba4805ae7b5",
+    "runtime_seconds": 2.6556,
+    "artifact_sha256": "a3bf918e8895d3be9e34b39e8c76bd7ca1ee24937899217c4f453be98f877b07",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

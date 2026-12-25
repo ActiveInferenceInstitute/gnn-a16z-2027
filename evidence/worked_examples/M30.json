@@ -24,90 +24,90 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Specialist edge visible",
+    "observation_index": 0,
+    "observation_label": "Consensus output",
     "prior_D": [
       0.58,
-      0.26,
-      0.16
+      0.24,
+      0.18
     ],
     "posterior_q0": [
-      0.3143630921840668,
-      0.5989159941673279,
-      0.08672085404396057
+      0.8529411554336548,
+      0.12669683992862701,
+      0.020361989736557007
     ],
-    "prior_predictive_expected_preference": -0.47695999999999983,
-    "observed_preference_C_o0": 0.3,
+    "prior_predictive_expected_preference": -0.6821999999999998,
+    "observed_preference_C_o0": -2.4,
     "actions": [
       {
         "index": 0,
         "action_label": "Hire a consensus generalist",
         "predicted_next_state": [
-          0.49154467046260836,
-          0.40607045233249667,
-          0.10238481760025026
+          0.7734389001131057,
+          0.16199095010757447,
+          0.06457013487815856
         ],
         "predicted_observation": [
-          0.42237178019285204,
-          0.3711566256761551,
-          0.20647153452634814
+          0.6525140162110328,
+          0.23125339114665985,
+          0.11623257774114608
         ],
-        "expected_utility": -0.3655192949914931,
-        "info_gain": 0.3043301563720081,
-        "neg_efe": -0.061189138619484995,
-        "policy_probability": 3.2286200256916355e-09,
-        "pymdp_neg_efe": -0.061189115047454834,
-        "pymdp_policy_probability": 3.2286255891023075e-09
+        "expected_utility": -1.194452919435501,
+        "info_gain": 0.15181749851721324,
+        "neg_efe": -1.0426354209182878,
+        "policy_probability": 4.030174304565309e-08,
+        "pymdp_neg_efe": -1.042635202407837,
+        "pymdp_policy_probability": 4.030198397231288e-08
       },
       {
         "index": 1,
         "action_label": "Hire a spiky specialist",
         "predicted_next_state": [
-          0.1378861728310585,
-          0.6488346463441849,
-          0.21327912122011183
+          0.23276017874479293,
+          0.6037556466460228,
+          0.16348415970802307
         ],
         "predicted_observation": [
-          0.1867392856836319,
-          0.497394006562233,
-          0.31586664814949034
+          0.3604135700643063,
+          0.41785067224502564,
+          0.22173574278950692
         ],
-        "expected_utility": 0.5222972015166283,
-        "info_gain": 0.24188427866333947,
-        "neg_efe": 0.7641814801799678,
-        "policy_probability": 0.0014207218087348128,
-        "pymdp_neg_efe": 0.7641814947128296,
-        "pymdp_policy_probability": 0.0014207250205799937
+        "expected_utility": -0.16312443522810946,
+        "info_gain": 0.19778454775899046,
+        "neg_efe": 0.034660112530881,
+        "policy_probability": 0.9985493775149934,
+        "pymdp_neg_efe": 0.034659966826438904,
+        "pymdp_policy_probability": 0.9985494017601013
       },
       {
         "index": 2,
         "action_label": "Equip the specialist with AI leverage",
         "predicted_next_state": [
-          0.1860433351993561,
-          0.23200539588928223,
-          0.581951209306717
+          0.565972837805748,
+          0.23117646723985674,
+          0.20285068005323412
         ],
         "predicted_observation": [
-          0.21114957108497623,
-          0.2806427963256836,
-          0.5082075729846955
+          0.5183592651188375,
+          0.27275565251708034,
+          0.20888506746292115
         ],
-        "expected_utility": 0.8987735580539707,
-        "info_gain": 0.29687512084796513,
-        "neg_efe": 1.1956486789019358,
-        "policy_probability": 0.9985792749626452,
-        "pymdp_neg_efe": 1.1956485509872437,
-        "pymdp_policy_probability": 0.9985792636871338
+        "expected_utility": -0.6191343651264907,
+        "info_gain": 0.2671674821881287,
+        "neg_efe": -0.351966882938362,
+        "policy_probability": 0.0014505821832635,
+        "pymdp_neg_efe": -0.3519666790962219,
+        "pymdp_policy_probability": 0.0014505900908261538
       }
     ],
-    "selected_action_index": 2,
-    "selected_action_label": "Equip the specialist with AI leverage",
+    "selected_action_index": 1,
+    "selected_action_label": "Hire a spiky specialist",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 2,
-    "highest_policy_probability_action_label": "Equip the specialist with AI leverage",
-    "max_abs_efe_error": 1.279146921717711e-07,
-    "max_abs_policy_probability_error": 1.1275511413444406e-08,
-    "interpretation": "At t=0 the observation o_1='Specialist edge visible' (C=+0.3000) updates the prior D=(0.5800, 0.2600, 0.1600) to q_0=(0.3144, 0.5989, 0.0867). Action u_2='Equip the specialist with AI leverage' has the highest computed policy probability (0.998579), combining EU=+0.898774 and IG=+0.296875 (neg-EFE=+1.195649). The sampled action was the same, u_2='Equip the specialist with AI leverage' (policy probability 0.998579). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Hire a spiky specialist",
+    "max_abs_efe_error": 2.1851045084453347e-07,
+    "max_abs_policy_probability_error": 2.4245107921316844e-08,
+    "interpretation": "At t=0 the observation o_0='Consensus output' (C=-2.4000) updates the prior D=(0.5800, 0.2400, 0.1800) to q_0=(0.8529, 0.1267, 0.0204). Action u_1='Hire a spiky specialist' has the highest computed policy probability (0.998549), combining EU=-0.163124 and IG=+0.197785 (neg-EFE=+0.034660). The sampled action was the same, u_1='Hire a spiky specialist' (policy probability 0.998549). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

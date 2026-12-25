@@ -1,7 +1,7 @@
 {
   "code": "M39",
   "model_file": "ideas/M39_proactive-commerce/model.gnn.md",
-  "model_file_sha256": "127c6ae86899d4b66649b8d51f90d08d03345c5b8b1032eba2b4a58c05265328",
+  "model_file_sha256": "27bc61f344ef4657bd7e9e0ca1d8fd24d2a242babfa4540c6fcec5fdc4da988d",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Pre-Intent_Proactive_Commerce_pymdp.py",
-    "artifact_sha256": "6e19209568686883229d61a5046a86925fc7a5f67acf36c0980d360e9a7baa4d",
+    "artifact_sha256": "a41789f8273ca5499adab976836d26a2c987bfbd3f25208fd2e322c368122504",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 4.5243,
-    "artifact_sha256": "6e19209568686883229d61a5046a86925fc7a5f67acf36c0980d360e9a7baa4d",
+    "runtime_seconds": 2.1928,
+    "artifact_sha256": "a41789f8273ca5499adab976836d26a2c987bfbd3f25208fd2e322c368122504",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

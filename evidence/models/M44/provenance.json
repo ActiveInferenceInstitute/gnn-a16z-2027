@@ -1,7 +1,7 @@
 {
   "code": "M44",
   "model_file": "ideas/M44_new-media-gets-old/model.gnn.md",
-  "model_file_sha256": "3f76d3e99fe2c676f2494edaba357ec914c04502e4fe3d387995bf2dddd6e1c4",
+  "model_file_sha256": "67aed87c35c4bce98d59619027023682d3a4f0d23c0644b0dd43ae28f86ae42a",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Media-Cycle_Position_Tracker_pymdp.py",
-    "artifact_sha256": "2c5761f1eefbdede262b1d6fe96c794a9667701d290507ed77d38e4d7061080f",
+    "artifact_sha256": "069ae58ba0e1d8e12656f6ed1e8fde94d89a189a1a8396ef29b0d4ba5319217c",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.8068,
-    "artifact_sha256": "2c5761f1eefbdede262b1d6fe96c794a9667701d290507ed77d38e4d7061080f",
+    "runtime_seconds": 2.2112,
+    "artifact_sha256": "069ae58ba0e1d8e12656f6ed1e8fde94d89a189a1a8396ef29b0d4ba5319217c",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

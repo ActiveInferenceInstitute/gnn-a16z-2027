@@ -1,11 +1,11 @@
 {
   "status": "success",
   "data": {
-    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M32_agents-no-skin-in-game/model.gnn.md",
+    "file": "ideas/M32_agents-no-skin-in-game/model.gnn.md",
     "framework": "pymdp",
-    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M32-g5f79fic/render",
-    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M32-g5f79fic/gnn-render-ibjcm6io",
-    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M32-g5f79fic/gnn-render-ibjcm6io/model.gnn/pymdp/Accountable-Cofounder_Escalation_pymdp.py"
+    "output": "render",
+    "render_dir": "gnn-render-h4z0ky2g",
+    "artifact": "Accountable-Cofounder_Escalation_pymdp.py"
   },
   "error": null,
   "meta": {

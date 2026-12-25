@@ -1,7 +1,7 @@
 {
   "code": "M03",
   "model_file": "ideas/M03_machine-ergonomics/model.gnn.md",
-  "model_file_sha256": "0fb3b7c0d1cd98b4d396ccfd79a23c79e1b48fb8932b8c908c01244ead6e9a06",
+  "model_file_sha256": "3a3401c4430d37c0b73471cb947c98590acfd7ce27ab65892653ca523e309bb5",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Machine-Ergonomic_Factory_Retrofitter_pymdp.py",
-    "artifact_sha256": "4aad69f39f51b7ab9d23b98c6a3978a69982074f8b3158fb8f2e0a56d39df8ed",
+    "artifact_sha256": "af6f1ad4f6e57079cb370fea23491cd0b72524b0cf81a5fcb7c0ab8411ad2077",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 4.0186,
-    "artifact_sha256": "4aad69f39f51b7ab9d23b98c6a3978a69982074f8b3158fb8f2e0a56d39df8ed",
+    "runtime_seconds": 4.4872,
+    "artifact_sha256": "af6f1ad4f6e57079cb370fea23491cd0b72524b0cf81a5fcb7c0ab8411ad2077",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

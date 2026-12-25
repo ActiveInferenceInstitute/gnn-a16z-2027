@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.78,
-        0.16,
-        0.05
+        0.72,
+        0.04,
+        0.1
       ],
       [
-        0.17,
-        0.68,
-        0.17
+        0.2,
+        0.92,
+        0.2
       ],
       [
-        0.05,
-        0.16,
-        0.78
+        0.08,
+        0.04,
+        0.7
       ]
     ],
     "B_matrix": [
       [
         [
-          0.78,
-          0.45,
-          0.25
+          0.82,
+          0.5,
+          0.37
         ],
         [
-          0.17,
-          0.42,
-          0.45
+          0.11,
+          0.36,
+          0.38
         ],
         [
-          0.05,
-          0.13,
-          0.3
-        ]
-      ],
-      [
-        [
+          0.07,
           0.14,
-          0.06,
-          0.04
-        ],
-        [
-          0.78,
-          0.68,
-          0.42
-        ],
-        [
-          0.08,
-          0.26,
-          0.54
+          0.25
         ]
       ],
       [
         [
-          0.7,
-          0.04,
-          0.1
+          0.32,
+          0.13,
+          0.09
         ],
         [
-          0.22,
+          0.52,
+          0.43,
+          0.6
+        ],
+        [
           0.16,
-          0.55
+          0.44,
+          0.31
+        ]
+      ],
+      [
+        [
+          0.66,
+          0.01,
+          0.14
         ],
         [
-          0.08,
-          0.8,
-          0.35
+          0.32,
+          0.16,
+          0.62
+        ],
+        [
+          0.02,
+          0.83,
+          0.24
         ]
       ]
     ],
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Hiring-Manager Honeypot",
-    "model_annotation": "A compact illustrative categorical Active Inference model of the public-hiring-manager thesis in \"2027 will be the year of “DMing the hiring manager\"\", where the decision maker is a hiring manager choosing how to show up to attract top talent. Hidden state s tracks the hiring funnel: the role is unseen by top talent behind a conventional job description (s0), the hiring manager has become a public honeypot drawing attention on socials (s1), or upside-down hiring is underway through direct DMs and conversations (s2). Observations o are noisy readouts of the funnel: AI slop and silence (o0), top-talent attention (o1), and a direct DM from a top candidate (o2). Actions u are publish a conventional JD (u0), become the public honeypot (u1), and run upside-down hiring through DMs, group chats, and threads (u2). C=(-2.3, 0.2, 2.6) orders o0 < o1 < o2, and D=(0.74, 0.18, 0.08) starts with most mass on the unseen state with meaningful uncertainty, reflecting companies writing JDs and updating careers pages while struggling to get top talent's attention. Because the funnel state is not directly observed and conventional applications are mostly AI slop, the hiring manager must infer whether the role is unseen, drawing attention, or in direct conversations and act accordingly: become the public honeypot to win attention, run upside-down DM hiring to convert attention, and maintain public presence to sustain the funnel. This is an illustrative 3x3x3 categorical POMDP and not an empirical forecast of hiring outcomes.",
+    "model_annotation": "An illustrative 3x3x3 categorical POMDP of the public-hiring-manager thesis in \"2027 will be the year of “DMing the hiring manager\"\", where a hiring manager chooses how to show up to attract top talent. Hidden state s is the attention funnel: the role is unseen by top talent behind a conventional job description (s0), the hiring manager has become a public honeypot drawing attention on socials (s1), or upside-down hiring is underway through direct DMs and conversations (s2); observations o are noisy readouts of AI slop and silence (o0), top-talent attention (o1), and a direct DM from a top candidate (o2). Actions u are publishing a conventional JD (u0, an illustrative dominated foil), becoming the public honeypot on socials (u1), and running upside-down hiring through DMs, group chats, and threads (u2). C=(-2.3, 0.2, 2.6) orders o0 < o1 < o2, while D=(0.74, 0.18, 0.08) starts mostly unseen with meaningful uncertainty, reflecting companies writing JDs and updating careers pages while struggling to get top talent's attention. Because the funnel state is not directly observed and conventional applications are mostly AI slop, the hiring manager must infer whether the role is unseen, drawing attention, or in direct conversations: becoming the public honeypot has the highest mean information gain and is selected under early uncertainty, upside-down DM hiring converts inferred attention into direct candidate conversations, and public presence sustains those conversations when repeated DM outreach would erode them. On seed 0 the manager alternates between public honeypot presence (u1, 9 times) and upside-down DM hiring (u2, 7 times) with max share 0.562 as attention and DM signals shift belief; conventional JD publishing (u0) is never EFE-optimal over the belief simplex and remains the old-pipeline foil. This is an illustrative model, not an empirical forecast of hiring outcomes.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,71 +294,71 @@
     "matrices": {
       "A": [
         [
-          0.78,
-          0.16,
-          0.05
+          0.72,
+          0.04,
+          0.1
         ],
         [
-          0.17,
-          0.68,
-          0.17
+          0.2,
+          0.92,
+          0.2
         ],
         [
-          0.05,
-          0.16,
-          0.78
+          0.08,
+          0.04,
+          0.7
         ]
       ],
       "B": [
         [
           [
-            0.78,
-            0.45,
-            0.25
+            0.82,
+            0.5,
+            0.37
           ],
           [
-            0.17,
-            0.42,
-            0.45
+            0.11,
+            0.36,
+            0.38
           ],
           [
-            0.05,
-            0.13,
-            0.3
-          ]
-        ],
-        [
-          [
+            0.07,
             0.14,
-            0.06,
-            0.04
-          ],
-          [
-            0.78,
-            0.68,
-            0.42
-          ],
-          [
-            0.08,
-            0.26,
-            0.54
+            0.25
           ]
         ],
         [
           [
-            0.7,
-            0.04,
-            0.1
+            0.32,
+            0.13,
+            0.09
           ],
           [
-            0.22,
+            0.52,
+            0.43,
+            0.6
+          ],
+          [
             0.16,
-            0.55
+            0.44,
+            0.31
+          ]
+        ],
+        [
+          [
+            0.66,
+            0.01,
+            0.14
           ],
           [
-            0.08,
-            0.8,
-            0.35
+            0.32,
+            0.16,
+            0.62
+          ],
+          [
+            0.02,
+            0.83,
+            0.24
           ]
         ]
       ],
@@ -442,71 +442,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.78,
-          0.16,
-          0.05
+          0.72,
+          0.04,
+          0.1
         ],
         [
-          0.17,
-          0.68,
-          0.17
+          0.2,
+          0.92,
+          0.2
         ],
         [
-          0.05,
-          0.16,
-          0.78
+          0.08,
+          0.04,
+          0.7
         ]
       ],
       "B": [
         [
           [
-            0.78,
-            0.45,
-            0.25
+            0.82,
+            0.5,
+            0.37
           ],
           [
-            0.17,
-            0.42,
-            0.45
+            0.11,
+            0.36,
+            0.38
           ],
           [
-            0.05,
-            0.13,
-            0.3
-          ]
-        ],
-        [
-          [
+            0.07,
             0.14,
-            0.06,
-            0.04
-          ],
-          [
-            0.78,
-            0.68,
-            0.42
-          ],
-          [
-            0.08,
-            0.26,
-            0.54
+            0.25
           ]
         ],
         [
           [
-            0.7,
-            0.04,
-            0.1
+            0.32,
+            0.13,
+            0.09
           ],
           [
-            0.22,
+            0.52,
+            0.43,
+            0.6
+          ],
+          [
             0.16,
-            0.55
+            0.44,
+            0.31
+          ]
+        ],
+        [
+          [
+            0.66,
+            0.01,
+            0.14
           ],
           [
-            0.08,
-            0.8,
-            0.35
+            0.32,
+            0.16,
+            0.62
+          ],
+          [
+            0.02,
+            0.83,
+            0.24
           ]
         ]
       ],
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=16",
-    "equations": "# Generative model for Hiring-Manager Honeypot:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with s in {s0=unseen by top talent, s1=honeypot attention, s2=upside-down hiring in progress},\n# o in {o0=AI slop and silence, o1=top-talent attention, o2=direct DM from a top candidate},\n# u in {u0=publish a conventional JD, u1=become the public honeypot, u2=run upside-down hiring}.\n# A[o, s] = P(o | s) is the noisy readout of the attention funnel; B[u, s', s] = P(s' | s, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o], with C = (C[o0], C[o1], C[o2]) = (-2.3, 0.2, 2.6).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0.\n# The pragmatic term EU(u) rewards moving beliefs toward o2 (direct DM from a top candidate)\n# and away from o0; the epistemic term IG(u) rewards actions whose outcomes reveal whether\n# top talent is paying attention and starting direct conversations.\n# Action selection: u_t ~ q(pi = u). At high belief in s0 the policy selects u1 (public\n# honeypot); at high belief in s1 it selects u2 (upside-down DM hiring); at high belief in s2\n# it returns to u1 to replenish attention, switching back to u2 when attention fades."
+    "equations": "# Generative model for Hiring-Manager Honeypot:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with s in {s0=unseen by top talent, s1=honeypot attention, s2=upside-down hiring in progress},\n# o in {o0=AI slop and silence, o1=top-talent attention, o2=direct DM from a top candidate},\n# u in {u0=publish a conventional JD, u1=become the public honeypot, u2=run upside-down DM hiring}.\n# A[o, s] = P(o | s) is the noisy readout of the attention funnel; B[u, s', s] = P(s' | s, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1})\n#    (equivalently q(s_t) propto A[o_t, :] * B[u_{t-1}] q(s_{t-1}) elementwise).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.3 q(o0 | u) + 0.2 q(o1 | u) + 2.6 q(o2 | u), with C = (-2.3, 0.2, 2.6).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.60, 0.28, 0.12).\n# Worked one-step values at the initial prior D = (0.74, 0.18, 0.08):\n#    u0: EU=-0.830, IG=0.278, neg-EFE=-0.552, q(pi)=0.000\n#    u1: EU= 0.086, IG=0.430, neg-EFE= 0.516, q(pi)=1.000\n#    u2: EU=-0.345, IG=0.406, neg-EFE= 0.061, q(pi)=0.000\n# The pragmatic term rewards a direct DM from a top candidate (o2) and penalizes AI slop and\n# silence (o0); the epistemic term rewards outcomes that separate unseen, attention, and\n# conversation states. Over the 21x21 belief simplex u1 has the highest mean IG (0.415) and is\n# IG-optimal in 103/231 grid beliefs (u2 78, u0 50); u0 has the highest IG at pure s2 (0.441)\n# because it spreads states, but it is pragmatically dominated. u0 is never EFE-optimal\n# anywhere on the simplex (0/231) and is a deliberate old-pipeline foil.\n# Action selection: u_t ~ q(pi = u). At high belief in s0 or s2 the policy selects u1 (public\n# honeypot); at high belief in s1 it selects u2 (upside-down DM hiring). On seed 0 the rollout\n# is [1,1,2,1,2,1,1,2,1,2,2,1,2,1,2,1] (counts [0,9,7], max share 0.562), switching as noisy\n# attention/DM observations revise belief rather than by fixed cycling."
   },
   "error": null,
   "meta": {

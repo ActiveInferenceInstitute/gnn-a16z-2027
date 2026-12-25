@@ -1,11 +1,11 @@
 {
   "status": "success",
   "data": {
-    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M20_ai-mathematical-modeling/model.gnn.md",
+    "file": "ideas/M20_ai-mathematical-modeling/model.gnn.md",
     "framework": "pymdp",
-    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M20-dy4fa3_b/render",
-    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M20-dy4fa3_b/gnn-render-q9ik7p8l",
-    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M20-dy4fa3_b/gnn-render-q9ik7p8l/model.gnn/pymdp/Model-Formulation_Search_Loop_pymdp.py"
+    "output": "render",
+    "render_dir": "gnn-render-desx595u",
+    "artifact": "Model-Formulation_Search_Loop_pymdp.py"
   },
   "error": null,
   "meta": {

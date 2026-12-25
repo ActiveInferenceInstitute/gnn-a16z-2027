@@ -1,11 +1,11 @@
 {
   "status": "success",
   "data": {
-    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M10_multi-enterprise-agents/model.gnn.md",
+    "file": "ideas/M10_multi-enterprise-agents/model.gnn.md",
     "framework": "pymdp",
-    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M10-yku9qlhb/render",
-    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M10-yku9qlhb/gnn-render-xsiy0ao7",
-    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M10-yku9qlhb/gnn-render-xsiy0ao7/model.gnn/pymdp/Verifiable_Cross-Enterprise_Delegation_pymdp.py"
+    "output": "render",
+    "render_dir": "gnn-render-zg03ayp1",
+    "artifact": "Verifiable_Cross-Enterprise_Delegation_pymdp.py"
   },
   "error": null,
   "meta": {

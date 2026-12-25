@@ -1,7 +1,7 @@
 {
   "code": "M13",
   "model_file": "ideas/M13_swarm-at-frontier/model.gnn.md",
-  "model_file_sha256": "8993258828d6f03427bd33b892789ea3f34ffcee1c8fae1b0579f0b10afc65f2",
+  "model_file_sha256": "ba8ee019b30c3272c6781be227e2e75071d7af24609a8ae444bfbcba197b7b6c",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Frontier-Task_Swarm_Allocator_pymdp.py",
-    "artifact_sha256": "d69c45d57c1f8c15e1f75b94cc635af29edc2764611075cde0f7e4447bbcbc11",
+    "artifact_sha256": "8af6a14cfda23fa502f42f485ccb1b7507270a66a781219a3d825a7c7a0b2aea",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 3.6607,
-    "artifact_sha256": "d69c45d57c1f8c15e1f75b94cc635af29edc2764611075cde0f7e4447bbcbc11",
+    "runtime_seconds": 2.37,
+    "artifact_sha256": "8af6a14cfda23fa502f42f485ccb1b7507270a66a781219a3d825a7c7a0b2aea",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

@@ -32,72 +32,72 @@
       0.08
     ],
     "posterior_q0": [
-      0.9462295770645142,
-      0.047213114798069,
-      0.00655737891793251
+      0.9722627401351929,
+      0.013138684444129467,
+      0.014598537236452103
     ],
-    "prior_predictive_expected_preference": -1.01732,
+    "prior_predictive_expected_preference": -0.8762399999999997,
     "observed_preference_C_o0": -2.3,
     "actions": [
       {
         "index": 0,
         "action_label": "Publish a conventional JD",
         "predicted_next_state": [
-          0.7609443164989353,
-          0.18363935682922602,
-          0.05541639745235443
+          0.8092262479104102,
+          0.11722627196460962,
+          0.07354744194075466
         ],
         "predicted_observation": [
-          0.6256896838344634,
-          0.263656084015593,
-          0.1106543029304594
+          0.5946866935681552,
+          0.28440290817767383,
+          0.12091036006994546
         ],
-        "expected_utility": -1.0986538683969527,
-        "info_gain": 0.2062016447887034,
-        "neg_efe": -0.8924522236082493,
-        "policy_probability": 1.4601424345179262e-08,
-        "pymdp_neg_efe": -0.8924521803855896,
-        "pymdp_policy_probability": 1.4601439168870911e-08
+        "expected_utility": -0.9965318773893638,
+        "info_gain": 0.20857421193411674,
+        "neg_efe": -0.787957665455247,
+        "policy_probability": 2.6908924418732324e-08,
+        "pymdp_neg_efe": -0.7879576086997986,
+        "pymdp_policy_probability": 2.690897638046863e-08
       },
       {
         "index": 1,
         "action_label": "Become the public honeypot",
         "predicted_next_state": [
-          0.13556722283363343,
-          0.7729180873185397,
-          0.09151476062834263
+          0.31414597417227924,
+          0.5199853815231472,
+          0.16586860612034798
         ],
         "predicted_observation": [
-          0.23398506581261758,
-          0.5641882365651429,
-          0.2018267684027553
+          0.26357137727700175,
+          0.5743894670598209,
+          0.1620391174789518
         ],
-        "expected_utility": 0.09942159379117199,
-        "info_gain": 0.1833940503309887,
-        "neg_efe": 0.2828156441221607,
-        "policy_probability": 0.9999990765384968,
-        "pymdp_neg_efe": 0.28281569480895996,
-        "pymdp_policy_probability": 0.9999990463256836
+        "expected_utility": -0.0700345688798651,
+        "info_gain": 0.4191361014559398,
+        "neg_efe": 0.34910153257607474,
+        "policy_probability": 0.9999992738729481,
+        "pymdp_neg_efe": 0.34910154342651367,
+        "pymdp_policy_probability": 0.9999992847442627
       },
       {
         "index": 2,
         "action_label": "Run upside-down hiring",
         "predicted_next_state": [
-          0.6649049664288759,
-          0.21933116372674705,
-          0.11576394062489272
+          0.6438685905467719,
+          0.32227735944092273,
+          0.033854011828079816
         ],
         "predicted_observation": [
-          0.5595070570420474,
-          0.28185890553332865,
-          0.15863410820513962
+          0.4798618807541207,
+          0.43203969116061924,
+          0.08809838990103454
         ],
-        "expected_utility": -0.8180457687566802,
-        "info_gain": 0.284375419159572,
-        "neg_efe": -0.5336703495971082,
-        "policy_probability": 9.088600787751026e-07,
-        "pymdp_neg_efe": -0.5336701273918152,
-        "pymdp_policy_probability": 9.088627166420338e-07
+        "expected_utility": -0.7882185737596638,
+        "info_gain": 0.30444482505780684,
+        "neg_efe": -0.4837737487018569,
+        "policy_probability": 6.992181274450284e-07,
+        "pymdp_neg_efe": -0.48377376794815063,
+        "pymdp_policy_probability": 6.992179351072991e-07
       }
     ],
     "selected_action_index": 1,
@@ -105,9 +105,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Become the public honeypot",
-    "max_abs_efe_error": 2.2220529305450043e-07,
-    "max_abs_policy_probability_error": 3.021281325121805e-08,
-    "interpretation": "At t=0 the observation o_0='AI slop and silence' (C=-2.3000) updates the prior D=(0.7400, 0.1800, 0.0800) to q_0=(0.9462, 0.0472, 0.0066). Action u_1='Become the public honeypot' has the highest computed policy probability (0.999999), combining EU=+0.099422 and IG=+0.183394 (neg-EFE=+0.282816). The sampled action was the same, u_1='Become the public honeypot' (policy probability 0.999999). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 5.67554484520727e-08,
+    "max_abs_policy_probability_error": 1.0871314626292872e-08,
+    "interpretation": "At t=0 the observation o_0='AI slop and silence' (C=-2.3000) updates the prior D=(0.7400, 0.1800, 0.0800) to q_0=(0.9723, 0.0131, 0.0146). Action u_1='Become the public honeypot' has the highest computed policy probability (0.999999), combining EU=-0.070035 and IG=+0.419136 (neg-EFE=+0.349102). The sampled action was the same, u_1='Become the public honeypot' (policy probability 0.999999). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

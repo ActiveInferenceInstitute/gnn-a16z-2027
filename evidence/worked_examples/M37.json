@@ -27,77 +27,77 @@
     "observation_index": 0,
     "observation_label": "Flat or utilitarian outcome",
     "prior_D": [
-      0.78,
-      0.16,
+      0.76,
+      0.18,
       0.06
     ],
     "posterior_q0": [
-      0.9502262473106384,
-      0.04455273225903511,
-      0.005221023689955473
+      0.917754590511322,
+      0.06462141126394272,
+      0.01762402057647705
     ],
-    "prior_predictive_expected_preference": -0.7588999999999998,
-    "observed_preference_C_o0": -2.0,
+    "prior_predictive_expected_preference": -0.7729,
+    "observed_preference_C_o0": -1.8,
     "actions": [
       {
         "index": 0,
         "action_label": "Use efficient utility",
         "predicted_next_state": [
-          0.78703446125146,
-          0.15995475167874246,
-          0.05301079032942653
+          0.8020496267080307,
+          0.14902089074254035,
+          0.048929504901170734
         ],
         "predicted_observation": [
-          0.5791674226610921,
-          0.3018614698406309,
-          0.118971110757906
+          0.6351086306095123,
+          0.2695860372304916,
+          0.09530535451173783
         ],
-        "expected_utility": -0.7790497761347797,
-        "info_gain": 0.15172245818112662,
-        "neg_efe": -0.627327317953653,
-        "policy_probability": 3.1014678167386805e-06,
-        "pymdp_neg_efe": -0.6273273825645447,
-        "pymdp_policy_probability": 3.1014658361527836e-06
+        "expected_utility": -0.8391686421406268,
+        "info_gain": 0.11539665055040273,
+        "neg_efe": -0.7237719915902241,
+        "policy_probability": 1.4447715946245901e-05,
+        "pymdp_neg_efe": -0.7237719297409058,
+        "pymdp_policy_probability": 1.4447747162193991e-05
       },
       {
         "index": 1,
         "action_label": "Engage solo AI experience",
         "predicted_next_state": [
-          0.3648590335063636,
-          0.5233066497091204,
-          0.111834320044145
+          0.3435509216785431,
+          0.5702219447493554,
+          0.08622715592384339
         ],
         "predicted_observation": [
-          0.34472210341012105,
-          0.44484928786419337,
-          0.21042861198531465
+          0.3951973979532719,
+          0.43497337782382967,
+          0.1698292465746403
         ],
-        "expected_utility": -0.04976114850155075,
-        "info_gain": 0.22956116290942774,
-        "neg_efe": 0.179800014407877,
-        "policy_probability": 0.9793049635903779,
-        "pymdp_neg_efe": 0.17979998886585236,
-        "pymdp_policy_probability": 0.9793049693107605
+        "expected_utility": -0.1854902916133404,
+        "info_gain": 0.16537582034628232,
+        "neg_efe": -0.020114471267058093,
+        "policy_probability": 0.9802130927653794,
+        "pymdp_neg_efe": -0.020114511251449585,
+        "pymdp_policy_probability": 0.9802129864692688
       },
       {
         "index": 2,
         "action_label": "Invite friends to co-create",
         "predicted_next_state": [
-          0.537037941054441,
-          0.3259798129927367,
-          0.13698224921245128
+          0.528629254847765,
+          0.3723629327118397,
+          0.09900783479213715
         ],
         "predicted_observation": [
-          0.43493244127756914,
-          0.36491263601090757,
-          0.20015492597115225
+          0.4909269040465355,
+          0.3581917834952474,
+          0.1508813348099589
         ],
-        "expected_utility": -0.2817891302176705,
-        "info_gain": 0.25549643817093953,
-        "neg_efe": -0.02629269204673096,
-        "policy_probability": 0.02069193494180548,
-        "pymdp_neg_efe": -0.0262928307056427,
-        "pymdp_policy_probability": 0.020691895857453346
+        "expected_utility": -0.4263623664785177,
+        "info_gain": 0.1833099129021264,
+        "neg_efe": -0.24305245357639133,
+        "policy_probability": 0.01977245951867448,
+        "pymdp_neg_efe": -0.2430523931980133,
+        "pymdp_policy_probability": 0.019772488623857498
       }
     ],
     "selected_action_index": 1,
@@ -105,9 +105,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Engage solo AI experience",
-    "max_abs_efe_error": 1.386589117413628e-07,
-    "max_abs_policy_probability_error": 3.908435213320627e-08,
-    "interpretation": "At t=0 the observation o_0='Flat or utilitarian outcome' (C=-2.0000) updates the prior D=(0.7800, 0.1600, 0.0600) to q_0=(0.9502, 0.0446, 0.0052). Action u_1='Engage solo AI experience' has the highest computed policy probability (0.979305), combining EU=-0.049761 and IG=+0.229561 (neg-EFE=+0.179800). The sampled action was the same, u_1='Engage solo AI experience' (policy probability 0.979305). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 6.184931833352891e-08,
+    "max_abs_policy_probability_error": 1.0629611058021737e-07,
+    "interpretation": "At t=0 the observation o_0='Flat or utilitarian outcome' (C=-1.8000) updates the prior D=(0.7600, 0.1800, 0.0600) to q_0=(0.9178, 0.0646, 0.0176). Action u_1='Engage solo AI experience' has the highest computed policy probability (0.980213), combining EU=-0.185490 and IG=+0.165376 (neg-EFE=-0.020114). The sampled action was the same, u_1='Engage solo AI experience' (policy probability 0.980213). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

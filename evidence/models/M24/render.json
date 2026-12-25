@@ -1,11 +1,11 @@
 {
   "status": "success",
   "data": {
-    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M24_security-new-moat/model.gnn.md",
+    "file": "ideas/M24_security-new-moat/model.gnn.md",
     "framework": "pymdp",
-    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M24-7oa32c94/render",
-    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M24-7oa32c94/gnn-render-h8scib2h",
-    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M24-7oa32c94/gnn-render-h8scib2h/model.gnn/pymdp/Trust-Moat_Investment_Game_pymdp.py"
+    "output": "render",
+    "render_dir": "gnn-render-k4bbp4o9",
+    "artifact": "Trust-Moat_Investment_Game_pymdp.py"
   },
   "error": null,
   "meta": {

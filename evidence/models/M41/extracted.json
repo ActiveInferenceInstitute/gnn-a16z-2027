@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.72,
-        0.17,
-        0.05
+        0.7,
+        0.24,
+        0.08
       ],
       [
-        0.23,
-        0.66,
-        0.17
+        0.25,
+        0.6,
+        0.26
       ],
       [
         0.05,
-        0.17,
-        0.78
+        0.16,
+        0.66
       ]
     ],
     "B_matrix": [
       [
         [
-          0.78,
-          0.55,
-          0.45
+          0.82,
+          0.48,
+          0.54
         ],
         [
-          0.17,
-          0.35,
-          0.35
+          0.14,
+          0.42,
+          0.34
         ],
         [
-          0.05,
+          0.04,
           0.1,
-          0.2
+          0.12
         ]
       ],
       [
         [
-          0.3,
-          0.1,
-          0.05
-        ],
-        [
-          0.55,
-          0.58,
+          0.22,
+          0.16,
           0.3
         ],
         [
-          0.15,
-          0.32,
-          0.65
+          0.64,
+          0.64,
+          0.54
+        ],
+        [
+          0.14,
+          0.2,
+          0.16
         ]
       ],
       [
         [
-          0.55,
-          0.35,
-          0.03
+          0.78,
+          0.18,
+          0.46
         ],
         [
-          0.32,
-          0.45,
-          0.12
+          0.18,
+          0.4,
+          0.22
         ],
         [
-          0.13,
-          0.2,
-          0.85
+          0.04,
+          0.42,
+          0.32
         ]
       ]
     ],
     "C_vector": [
-      -2.5,
-      0.25,
-      2.4
+      -1.8,
+      0.3,
+      2.0
     ],
     "D_vector": [
-      0.52,
-      0.32,
-      0.16
+      0.68,
+      0.27,
+      0.05
     ],
     "E_vector": [
-      0.46,
-      0.34,
-      0.2
+      0.4,
+      0.35,
+      0.25
     ],
     "state_variables": [
       {
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Tiny-Network Trust Filter",
-    "model_annotation": "A person, or a tiny-network product acting for them, decides whether to broadcast for reach, scroll the global feed, or share within a small trusted circle, while the relationship context behind content is hidden. State s[0] is a stranger or broadcast context, s[1] is an ambiguous acquaintance context, and s[2] is a trusted-circle context of close friends who know the person's taste, history, and humor. Observations o[0] (attention-grabbing noise), o[1] (useful information), and o[2] (decisive trusted signal) are noisy because polished content can look useful without trust, and a terse message from a close friend can be decisive despite looking ordinary. Actions u[0] expand reach and broadcast, u[1] scroll the global feed, and u[2] share within the tiny circle; C prefers o[2] over o[1] over o[0], and D starts mostly in stranger and acquaintance contexts after years of reach rewards. B is state-contingent: broadcasting keeps context broad and thin, scrolling is the exploratory action that can surface acquaintance signals and deepen trust, and tiny-circle sharing consolidates a trusted context once it exists. The intended policy is to explore the broader feed while trust is uncertain, shift to the tiny circle when signals become decisive, and return to exploration when a trusted thread goes quiet. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of social-product adoption.",
+    "model_annotation": "A person, or a tiny-network product acting for them, chooses among expanding reach and broadcasting (u[0]), scrolling the global feed (u[1]), and sharing within a small trusted circle (u[2]), while the relationship context behind content is hidden. State s[0] is a stranger or broadcast context, s[1] is an ambiguous acquaintance context, and s[2] is a trusted-circle context of close friends who know the person's taste, history, and humor. Observations o[0] (attention-grabbing noise), o[1] (useful information), and o[2] (decisive trusted signal) are noisy because polished content can look useful without trust and a terse message from a close friend can look ordinary. Log-preference C=(-1.8, 0.30, 2.0) ranks a decisive trusted signal above useful information and both above noise, D=(0.68, 0.27, 0.05) starts mostly in stranger/acquaintance contexts after years of reach rewards, and E=(0.40, 0.35, 0.25) leans toward broadcast and feed scrolling. B is barbell-shaped rather than a smooth ladder: scrolling (u[1]) lifts stranger context s[0] into acquaintance s[1] and scatters a trusted circle back toward the middle, tiny-circle sharing (u[2]) consolidates trusted context s[2] from s[1] but often lets a trusted thread cool back toward stranger or acquaintance context when attention moves on, and broadcasting (u[0]) pulls any context toward stranger/broadcast s[0]. The designed policy scrolls while relationship context is stranger or ambiguous and switches to tiny-circle sharing once trusted context is believed; broadcasting is a deliberately dominated reach-maximizing incumbent foil that is never selected on the seed-0 rollout. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of social-product adoption.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,88 +295,88 @@
     "matrices": {
       "A": [
         [
-          0.72,
-          0.17,
-          0.05
+          0.7,
+          0.24,
+          0.08
         ],
         [
-          0.23,
-          0.66,
-          0.17
+          0.25,
+          0.6,
+          0.26
         ],
         [
           0.05,
-          0.17,
-          0.78
+          0.16,
+          0.66
         ]
       ],
       "B": [
         [
           [
-            0.78,
-            0.55,
-            0.45
+            0.82,
+            0.48,
+            0.54
           ],
           [
-            0.17,
-            0.35,
-            0.35
+            0.14,
+            0.42,
+            0.34
           ],
           [
-            0.05,
+            0.04,
             0.1,
-            0.2
+            0.12
           ]
         ],
         [
           [
-            0.3,
-            0.1,
-            0.05
-          ],
-          [
-            0.55,
-            0.58,
+            0.22,
+            0.16,
             0.3
           ],
           [
-            0.15,
-            0.32,
-            0.65
+            0.64,
+            0.64,
+            0.54
+          ],
+          [
+            0.14,
+            0.2,
+            0.16
           ]
         ],
         [
           [
-            0.55,
-            0.35,
-            0.03
+            0.78,
+            0.18,
+            0.46
           ],
           [
-            0.32,
-            0.45,
-            0.12
+            0.18,
+            0.4,
+            0.22
           ],
           [
-            0.13,
-            0.2,
-            0.85
+            0.04,
+            0.42,
+            0.32
           ]
         ]
       ],
       "C": [
-        -2.5,
-        0.25,
-        2.4
+        -1.8,
+        0.3,
+        2.0
       ],
       "D": [
-        0.52,
-        0.32,
-        0.16
+        0.68,
+        0.27,
+        0.05
       ],
       "E": [
-        0.46,
-        0.34,
-        0.2
+        0.4,
+        0.35,
+        0.25
       ]
     },
     "matrix_provenance": {
@@ -443,88 +443,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.72,
-          0.17,
-          0.05
+          0.7,
+          0.24,
+          0.08
         ],
         [
-          0.23,
-          0.66,
-          0.17
+          0.25,
+          0.6,
+          0.26
         ],
         [
           0.05,
-          0.17,
-          0.78
+          0.16,
+          0.66
         ]
       ],
       "B": [
         [
           [
-            0.78,
-            0.55,
-            0.45
+            0.82,
+            0.48,
+            0.54
           ],
           [
-            0.17,
-            0.35,
-            0.35
+            0.14,
+            0.42,
+            0.34
           ],
           [
-            0.05,
+            0.04,
             0.1,
-            0.2
+            0.12
           ]
         ],
         [
           [
-            0.3,
-            0.1,
-            0.05
-          ],
-          [
-            0.55,
-            0.58,
+            0.22,
+            0.16,
             0.3
           ],
           [
-            0.15,
-            0.32,
-            0.65
+            0.64,
+            0.64,
+            0.54
+          ],
+          [
+            0.14,
+            0.2,
+            0.16
           ]
         ],
         [
           [
-            0.55,
-            0.35,
-            0.03
+            0.78,
+            0.18,
+            0.46
           ],
           [
-            0.32,
-            0.45,
-            0.12
+            0.18,
+            0.4,
+            0.22
           ],
           [
-            0.13,
-            0.2,
-            0.85
+            0.04,
+            0.42,
+            0.32
           ]
         ]
       ],
       "C": [
-        -2.5,
-        0.25,
-        2.4
+        -1.8,
+        0.3,
+        2.0
       ],
       "D": [
-        0.52,
-        0.32,
-        0.16
+        0.68,
+        0.27,
+        0.05
       ],
       "E": [
-        0.46,
-        0.34,
-        0.2
+        0.4,
+        0.35,
+        0.25
       ]
     },
     "model_kind": "discrete",
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# Prediction from the current belief q(s):\n#   q(s') = B[u] q(s)          for u in {broadcast, scroll feed, tiny circle}\n#   q(o)  = A q(s')\n#\n# Bayesian belief update after observing o_t following u_{t-1}:\n#   q(s_t) proportional to A[o_t, :] .* (B[u_{t-1}] q(s_{t-1}))\n#\n# Pragmatic value, expected utility of action u:\n#   EU(u) = sum_o q(o | u) C[o]\n#\n# Epistemic value, expected state information gain:\n#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u))\n#\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u)\n#\n# Policy posterior and action selection with gamma = 16:\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u));  u_t ~ q(pi)\n#\n# Interpretation for this idea: scrolling is the epistemically useful action that\n# reveals whether a sender or thread carries acquaintance or trusted context, while\n# C makes a decisive trusted signal the pragmatic target. Tiny-circle sharing is\n# pragmatic mainly once trust exists; broadcasting preserves thin stranger context."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction from current belief q(s):\n#    q(s') = B[u] q(s)          for u in {broadcast u0, scroll u1, tiny circle u2}\n#    q(o)  = A q(s')\n#\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1})\n#    equivalently q(s_t) = sigma(log A[o_t, :] + log(B[u_{t-1}] q(s_{t-1}))).\n#\n# 3. Pragmatic value with C = (-1.80, 0.30, 2.00):\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -1.80 q(o0 | u) + 0.30 q(o1 | u) + 2.00 q(o2 | u).\n#\n# 4. Epistemic value, expected state information gain:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 convention) and policy posterior:\n#    neg-EFE(u) = EU(u) + IG(u),\n#    q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)),  with E = (0.40, 0.35, 0.25),  u_t ~ q(pi).\n#\n# Worked one-step calculation at the initial prior D = (0.68, 0.27, 0.05), gamma = 16\n# (deterministic from the committed matrices, before the first observation):\n#   action   | q(s')                 | q(o)                   | EU     | IG    | neg-EFE | q(pi=u)\n#   u0 broad | (0.714, 0.226, 0.060) | (0.559, 0.330, 0.112) | -0.684 | 0.140 | -0.544  | 0.000\n#   u1 scroll| (0.208, 0.635, 0.157) | (0.310, 0.474, 0.216) |  0.015 | 0.165 |  0.180  | 0.999\n#   u2 tiny  | (0.602, 0.241, 0.157) | (0.492, 0.336, 0.172) | -0.440 | 0.212 | -0.228  | 0.001\n# Prior-predictive expected preference sum_o (A D)_o C[o] = -0.657.\n#\n# Interpretation: scrolling the global feed is EFE-optimal over stranger/ambiguous\n# beliefs (135 of 231 grid cells; at s0 EU=-0.020, IG=0.160), while tiny-circle\n# sharing is EFE-optimal over trusted beliefs (96 of 231 cells; at s2 EU=-0.083,\n# IG=0.271 versus scroll EU=-0.088, IG=0.190). Tiny-circle sharing is the\n# IG-maximal action across most of the simplex (222 of 231 grid beliefs; scroll 9,\n# broadcast 0); scroll is only slightly more informative near the pure stranger\n# corner (IG 0.160 versus 0.112 at s0). Broadcasting u0 is never EFE-, EU-, or\n# IG-optimal on the grid and is a deliberately dominated incumbent foil."
   },
   "error": null,
   "meta": {

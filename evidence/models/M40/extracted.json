@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.74,
-        0.18,
-        0.05
+        0.68,
+        0.22,
+        0.13
       ],
       [
-        0.21,
-        0.64,
-        0.19
+        0.27,
+        0.58,
+        0.24
       ],
       [
         0.05,
-        0.18,
-        0.76
+        0.2,
+        0.63
       ]
     ],
     "B_matrix": [
       [
         [
-          0.35,
-          0.15,
-          0.1
-        ],
-        [
-          0.55,
-          0.6,
-          0.4
-        ],
-        [
-          0.1,
-          0.25,
-          0.5
-        ]
-      ],
-      [
-        [
-          0.8,
-          0.55,
-          0.45
-        ],
-        [
-          0.15,
-          0.35,
-          0.35
-        ],
-        [
-          0.05,
-          0.1,
-          0.2
-        ]
-      ],
-      [
-        [
-          0.55,
-          0.1,
-          0.2
-        ],
-        [
-          0.35,
           0.3,
-          0.16
+          0.14,
+          0.5
+        ],
+        [
+          0.6,
+          0.72,
+          0.38
         ],
         [
           0.1,
-          0.6,
-          0.64
+          0.14,
+          0.12
+        ]
+      ],
+      [
+        [
+          0.86,
+          0.62,
+          0.56
+        ],
+        [
+          0.1,
+          0.3,
+          0.34
+        ],
+        [
+          0.04,
+          0.08,
+          0.1
+        ]
+      ],
+      [
+        [
+          0.68,
+          0.16,
+          0.54
+        ],
+        [
+          0.28,
+          0.3,
+          0.2
+        ],
+        [
+          0.04,
+          0.54,
+          0.26
         ]
       ]
     ],
     "C_vector": [
-      -2.2,
-      0.4,
-      2.1
+      -2.0,
+      0.35,
+      2.2
     ],
     "D_vector": [
       0.72,
-      0.18,
-      0.1
+      0.19,
+      0.09
     ],
     "E_vector": [
-      0.46,
+      0.42,
       0.3,
-      0.24
+      0.28
     ],
     "state_variables": [
       {
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Agentic Marketplace Mechanism",
-    "model_annotation": "A two-sided marketplace designer chooses whether to keep human-style flows, block agents, or build an agent-native mechanism, while the true quality of the market mechanism is hidden. State s[0] is a legacy or blocked agent channel with thin interfaces, s[1] is a rich interface without shared offer visibility, and s[2] is an agent-native mechanism in which buyer and seller agents negotiate with rich context and shared offers. Observations o[0] (strained agent interaction), o[1] (partial agent fit), and o[2] (well-run agent market) are noisy because friction can look like agent misbehavior and a richer interface can still lack the shared offer board that makes negotiation work. Actions u[0] treat agents as humans, u[1] block or restrict agents, and u[2] design an agent-native mechanism; C prefers o[2] over o[1] over o[0], and D starts mostly legacy while leaving uncertainty about how much interface work already exists. Treating agents as humans is the incumbent diagnostic: it exposes where human flows strain and can build partial fit, while blocking preserves the legacy state. B is state-contingent: native design consolidates a well-run market from partial fit but can regress to legacy friction when agents game or stall the mechanism, which sends the designer back to experimentation. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of agentic marketplace design.",
+    "model_annotation": "A two-sided marketplace platform designer chooses whether to treat agents like human users (u[0]), block or restrict agents (u[1]), or design an agent-native mechanism (u[2]), while the true quality of the market's agent channel is hidden. State s[0] is a legacy or blocked agent channel with thin interfaces, s[1] is a rich interface without shared offer visibility, and s[2] is an agent-native mechanism in which buyer and seller agents negotiate with rich context and shared offers. Observations o[0] (strained agent interaction), o[1] (partial agent fit), and o[2] (well-run agent market) are noisy because friction can look like agent misbehavior, a richer interface can still lack the shared offer board, and an experimental mechanism can churn into strained or partial states. Log-preference C=(-2.0, 0.35, 2.2) ranks a well-run agent market above partial fit and both above strain, D=(0.72, 0.19, 0.09) starts mostly legacy while allowing some interface work, and E=(0.42, 0.30, 0.28) leans toward human-style treatment and blocking. B is state-contingent: treating agents as humans opens a partial interface from legacy s[0] and consolidates s[1] but erodes a native mechanism s[2], designing native mostly stalls from legacy s[0], adds shared offer visibility from partial fit s[1] toward s[2], and sustains s[2] through experimental churn that returns part of the market to legacy/partial states, while blocking (u[1]) preserves or pushes the platform back to legacy s[0]. The designed policy uses human-style treatment to escape legacy and build partial fit, then shifts to agent-native mechanism design once partial fit is believed; blocking remains a deliberately dominated incumbent containment foil that is never selected on the seed-0 rollout. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of agentic marketplace design.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,88 +295,88 @@
     "matrices": {
       "A": [
         [
-          0.74,
-          0.18,
-          0.05
+          0.68,
+          0.22,
+          0.13
         ],
         [
-          0.21,
-          0.64,
-          0.19
+          0.27,
+          0.58,
+          0.24
         ],
         [
           0.05,
-          0.18,
-          0.76
+          0.2,
+          0.63
         ]
       ],
       "B": [
         [
           [
-            0.35,
-            0.15,
-            0.1
-          ],
-          [
-            0.55,
-            0.6,
-            0.4
-          ],
-          [
-            0.1,
-            0.25,
-            0.5
-          ]
-        ],
-        [
-          [
-            0.8,
-            0.55,
-            0.45
-          ],
-          [
-            0.15,
-            0.35,
-            0.35
-          ],
-          [
-            0.05,
-            0.1,
-            0.2
-          ]
-        ],
-        [
-          [
-            0.55,
-            0.1,
-            0.2
-          ],
-          [
-            0.35,
             0.3,
-            0.16
+            0.14,
+            0.5
+          ],
+          [
+            0.6,
+            0.72,
+            0.38
           ],
           [
             0.1,
-            0.6,
-            0.64
+            0.14,
+            0.12
+          ]
+        ],
+        [
+          [
+            0.86,
+            0.62,
+            0.56
+          ],
+          [
+            0.1,
+            0.3,
+            0.34
+          ],
+          [
+            0.04,
+            0.08,
+            0.1
+          ]
+        ],
+        [
+          [
+            0.68,
+            0.16,
+            0.54
+          ],
+          [
+            0.28,
+            0.3,
+            0.2
+          ],
+          [
+            0.04,
+            0.54,
+            0.26
           ]
         ]
       ],
       "C": [
-        -2.2,
-        0.4,
-        2.1
+        -2.0,
+        0.35,
+        2.2
       ],
       "D": [
         0.72,
-        0.18,
-        0.1
+        0.19,
+        0.09
       ],
       "E": [
-        0.46,
+        0.42,
         0.3,
-        0.24
+        0.28
       ]
     },
     "matrix_provenance": {
@@ -443,88 +443,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.74,
-          0.18,
-          0.05
+          0.68,
+          0.22,
+          0.13
         ],
         [
-          0.21,
-          0.64,
-          0.19
+          0.27,
+          0.58,
+          0.24
         ],
         [
           0.05,
-          0.18,
-          0.76
+          0.2,
+          0.63
         ]
       ],
       "B": [
         [
           [
-            0.35,
-            0.15,
-            0.1
-          ],
-          [
-            0.55,
-            0.6,
-            0.4
-          ],
-          [
-            0.1,
-            0.25,
-            0.5
-          ]
-        ],
-        [
-          [
-            0.8,
-            0.55,
-            0.45
-          ],
-          [
-            0.15,
-            0.35,
-            0.35
-          ],
-          [
-            0.05,
-            0.1,
-            0.2
-          ]
-        ],
-        [
-          [
-            0.55,
-            0.1,
-            0.2
-          ],
-          [
-            0.35,
             0.3,
-            0.16
+            0.14,
+            0.5
+          ],
+          [
+            0.6,
+            0.72,
+            0.38
           ],
           [
             0.1,
-            0.6,
-            0.64
+            0.14,
+            0.12
+          ]
+        ],
+        [
+          [
+            0.86,
+            0.62,
+            0.56
+          ],
+          [
+            0.1,
+            0.3,
+            0.34
+          ],
+          [
+            0.04,
+            0.08,
+            0.1
+          ]
+        ],
+        [
+          [
+            0.68,
+            0.16,
+            0.54
+          ],
+          [
+            0.28,
+            0.3,
+            0.2
+          ],
+          [
+            0.04,
+            0.54,
+            0.26
           ]
         ]
       ],
       "C": [
-        -2.2,
-        0.4,
-        2.1
+        -2.0,
+        0.35,
+        2.2
       ],
       "D": [
         0.72,
-        0.18,
-        0.1
+        0.19,
+        0.09
       ],
       "E": [
-        0.46,
+        0.42,
         0.3,
-        0.24
+        0.28
       ]
     },
     "model_kind": "discrete",
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=15",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# Prediction from the current belief q(s):\n#   q(s') = B[u] q(s)          for u in {treat as humans, block, design native}\n#   q(o)  = A q(s')\n#\n# Bayesian belief update after observing o_t following u_{t-1}:\n#   q(s_t) proportional to A[o_t, :] .* (B[u_{t-1}] q(s_{t-1}))\n#\n# Pragmatic value, expected utility of action u:\n#   EU(u) = sum_o q(o | u) C[o]\n#\n# Epistemic value, expected state information gain:\n#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u))\n#\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u)\n#\n# Policy posterior and action selection with gamma = 16:\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u));  u_t ~ q(pi)\n#\n# Interpretation for this idea: human-style treatment is the incumbent diagnostic\n# that reveals where agent flows strain and can build partial fit, while C makes a\n# well-run agent market the pragmatic target. Native design is pragmatic from\n# partial fit; blocking is dominated because it preserves the strained legacy state."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction from current belief q(s):\n#    q(s') = B[u] q(s)          for u in {humans u0, block u1, native u2}\n#    q(o)  = A q(s')\n#\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1})\n#    equivalently q(s_t) = sigma(log A[o_t, :] + log(B[u_{t-1}] q(s_{t-1}))).\n#\n# 3. Pragmatic value with C = (-2.00, 0.35, 2.20):\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.00 q(o0 | u) + 0.35 q(o1 | u) + 2.20 q(o2 | u).\n#\n# 4. Epistemic value, expected state information gain:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 convention) and policy posterior:\n#    neg-EFE(u) = EU(u) + IG(u),\n#    q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)),  with E = (0.42, 0.30, 0.28),  u_t ~ q(pi).\n#\n# Worked one-step calculation at the initial prior D = (0.72, 0.19, 0.09), gamma = 16\n# (deterministic from the committed matrices, before the first observation):\n#   action   | q(s')                 | q(o)                   | EU     | IG    | neg-EFE | q(pi=u)\n#   u0 human | (0.288, 0.603, 0.109) | (0.342, 0.454, 0.204) | -0.078 | 0.146 |  0.068  | 0.994\n#   u1 block | (0.787, 0.160, 0.053) | (0.577, 0.318, 0.105) | -0.813 | 0.112 | -0.701  | 0.000\n#   u2 nativ | (0.569, 0.277, 0.155) | (0.468, 0.351, 0.181) | -0.414 | 0.190 | -0.224  | 0.006\n# Prior-predictive expected preference sum_o (A D)_o C[o] = -0.684.\n#\n# Interpretation: treating agents as humans is the diagnostic opening move from\n# legacy beliefs (EFE-optimal in 97 of 231 grid cells; at s0 EU=-0.104, IG=0.145),\n# while designing agent-native mechanisms is EFE-optimal across partial/native\n# beliefs (134 of 231 cells; at s1 EU=0.529, IG=0.178) and is the IG-maximal action\n# in 225 of 231 cells (one-hot IG 0.223 at s2 versus 0.176 for human-style treatment\n# and 0.167 for blocking; 0.178 at s1 versus 0.114 and 0.154). Blocking u1 is never\n# EFE-, EU-, or IG-optimal anywhere on the grid and is a deliberately dominated\n# containment foil."
   },
   "error": null,
   "meta": {

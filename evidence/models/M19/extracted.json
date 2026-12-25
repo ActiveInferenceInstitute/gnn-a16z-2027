@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.76,
-        0.16,
-        0.04
+        0.78,
+        0.22,
+        0.14
       ],
       [
-        0.19,
-        0.68,
-        0.18
+        0.14,
+        0.66,
+        0.16
       ],
       [
-        0.05,
-        0.16,
-        0.78
+        0.08,
+        0.12,
+        0.7
       ]
     ],
     "B_matrix": [
       [
         [
           0.8,
-          0.3,
-          0.04
+          0.22,
+          0.1
         ],
         [
-          0.18,
-          0.52,
-          0.16
+          0.14,
+          0.64,
+          0.14
         ],
         [
-          0.02,
-          0.18,
-          0.8
+          0.06,
+          0.14,
+          0.76
         ]
       ],
       [
+        [
+          0.3,
+          0.24,
+          0.18
+        ],
+        [
+          0.36,
+          0.4,
+          0.38
+        ],
+        [
+          0.34,
+          0.36,
+          0.44
+        ]
+      ],
+      [
+        [
+          0.7,
+          0.12,
+          0.12
+        ],
+        [
+          0.22,
+          0.17,
+          0.22
+        ],
         [
           0.08,
-          0.1,
-          0.15
-        ],
-        [
-          0.74,
-          0.55,
-          0.45
-        ],
-        [
-          0.18,
-          0.35,
-          0.4
-        ]
-      ],
-      [
-        [
-          0.65,
-          0.05,
-          0.05
-        ],
-        [
-          0.25,
-          0.15,
-          0.25
-        ],
-        [
-          0.1,
-          0.8,
-          0.7
+          0.71,
+          0.66
         ]
       ]
     ],
     "C_vector": [
-      -2.0,
-      0.5,
-      2.5
+      -2.2,
+      0.4,
+      2.4
     ],
     "D_vector": [
-      0.55,
-      0.3,
-      0.15
+      0.62,
+      0.24,
+      0.14
     ],
     "E_vector": [
-      0.45,
-      0.3,
-      0.25
+      0.42,
+      0.34,
+      0.24
     ],
     "state_variables": [
       {
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Inverse-Question World Model",
-    "model_annotation": "A compact categorical Active Inference model of the world-model intuition thesis in \"AI will start to see straight to the answer\". The decision maker is a scientific research lead choosing among running a conventional forward simulation (u0), asking the AI world model an inverse question such as \"What would make this happen?\" (u1), or running a fast physical check on the proposed answer (u2). Hidden state s[0..2] tracks how far an answer has been grounded: an unverified guess (s0), a checkable candidate (s1), or a verified insight (s2), while noisy observations o[0..2] read out an ungrounded answer (o0), a testable lead (o1), or a verified answer (o2). The log-preference vector C ranks verified answers above testable leads above ungrounded answers, and the prior D starts mostly on unverified guesses because the world model's intuition must still be grounded. Because grounding status is only indirectly observed through noisy readouts, the agent must infer s from observations and weigh the epistemic value of a diagnostic check against the pragmatic value of moving toward verified insight. In the intended adaptive policy, the agent asks inverse questions when it believes the answer is unverified, runs fast physical checks once a checkable candidate exists, and uses forward simulation to preserve and extend verified knowledge. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI world-model capability.",
+    "model_annotation": "A compact categorical Active Inference model of the world-model intuition thesis in \"AI will start to see straight to the answer\". The decision maker is a scientific research lead choosing among running a conventional forward simulation (u0), asking the AI world model an inverse question such as \"What would make this happen?\" (u1), or running a fast physical check on the proposed answer (u2). Hidden state s[0..2] tracks how far an answer has been grounded: an unverified guess (s0), a checkable candidate (s1), or a verified insight (s2), while noisy observations o[0..2] read out an ungrounded answer (o0), a testable lead (o1), or a verified answer (o2). The preference vector C=(-2.2, 0.4, 2.4) ranks verified answers above testable leads above ungrounded answers, and D=(0.62, 0.24, 0.14) starts mostly on unverified guesses because the world model's intuition must still be grounded. Because grounding status is only read through noisy outputs, the agent must infer s from observations and weigh inverse questioning's broad, information-rich candidate generation against fast checking's pragmatically decisive conversion and forward simulation's preservation of verified insight. The design is meant to ask inverse questions when the belief is ungrounded, run fast physical checks once a candidate is testable, and preserve verified insight with forward simulation; the seed-0 rollout exercises all three tools (u0=6, u1=4, u2=2). This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI world-model capability.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,88 +295,88 @@
     "matrices": {
       "A": [
         [
-          0.76,
-          0.16,
-          0.04
+          0.78,
+          0.22,
+          0.14
         ],
         [
-          0.19,
-          0.68,
-          0.18
+          0.14,
+          0.66,
+          0.16
         ],
         [
-          0.05,
-          0.16,
-          0.78
+          0.08,
+          0.12,
+          0.7
         ]
       ],
       "B": [
         [
           [
             0.8,
-            0.3,
-            0.04
+            0.22,
+            0.1
           ],
           [
-            0.18,
-            0.52,
-            0.16
+            0.14,
+            0.64,
+            0.14
           ],
           [
-            0.02,
-            0.18,
-            0.8
+            0.06,
+            0.14,
+            0.76
           ]
         ],
         [
+          [
+            0.3,
+            0.24,
+            0.18
+          ],
+          [
+            0.36,
+            0.4,
+            0.38
+          ],
+          [
+            0.34,
+            0.36,
+            0.44
+          ]
+        ],
+        [
+          [
+            0.7,
+            0.12,
+            0.12
+          ],
+          [
+            0.22,
+            0.17,
+            0.22
+          ],
           [
             0.08,
-            0.1,
-            0.15
-          ],
-          [
-            0.74,
-            0.55,
-            0.45
-          ],
-          [
-            0.18,
-            0.35,
-            0.4
-          ]
-        ],
-        [
-          [
-            0.65,
-            0.05,
-            0.05
-          ],
-          [
-            0.25,
-            0.15,
-            0.25
-          ],
-          [
-            0.1,
-            0.8,
-            0.7
+            0.71,
+            0.66
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.5,
-        2.5
+        -2.2,
+        0.4,
+        2.4
       ],
       "D": [
-        0.55,
-        0.3,
-        0.15
+        0.62,
+        0.24,
+        0.14
       ],
       "E": [
-        0.45,
-        0.3,
-        0.25
+        0.42,
+        0.34,
+        0.24
       ]
     },
     "matrix_provenance": {
@@ -443,88 +443,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.76,
-          0.16,
-          0.04
+          0.78,
+          0.22,
+          0.14
         ],
         [
-          0.19,
-          0.68,
-          0.18
+          0.14,
+          0.66,
+          0.16
         ],
         [
-          0.05,
-          0.16,
-          0.78
+          0.08,
+          0.12,
+          0.7
         ]
       ],
       "B": [
         [
           [
             0.8,
-            0.3,
-            0.04
+            0.22,
+            0.1
           ],
           [
-            0.18,
-            0.52,
-            0.16
+            0.14,
+            0.64,
+            0.14
           ],
           [
-            0.02,
-            0.18,
-            0.8
+            0.06,
+            0.14,
+            0.76
           ]
         ],
         [
+          [
+            0.3,
+            0.24,
+            0.18
+          ],
+          [
+            0.36,
+            0.4,
+            0.38
+          ],
+          [
+            0.34,
+            0.36,
+            0.44
+          ]
+        ],
+        [
+          [
+            0.7,
+            0.12,
+            0.12
+          ],
+          [
+            0.22,
+            0.17,
+            0.22
+          ],
           [
             0.08,
-            0.1,
-            0.15
-          ],
-          [
-            0.74,
-            0.55,
-            0.45
-          ],
-          [
-            0.18,
-            0.35,
-            0.4
-          ]
-        ],
-        [
-          [
-            0.65,
-            0.05,
-            0.05
-          ],
-          [
-            0.25,
-            0.15,
-            0.25
-          ],
-          [
-            0.1,
-            0.8,
-            0.7
+            0.71,
+            0.66
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.5,
-        2.5
+        -2.2,
+        0.4,
+        2.4
       ],
       "D": [
-        0.55,
-        0.3,
-        0.15
+        0.62,
+        0.24,
+        0.14
       ],
       "E": [
-        0.45,
-        0.3,
-        0.25
+        0.42,
+        0.34,
+        0.24
       ]
     },
     "model_kind": "discrete",
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) ∝ exp( log A[o_t, s_t] + log sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}) ),\n#   with q(s_0) initialized from D.\n# Pragmatic value (expected utility): EU(u) = sum_o q(o | u) C[o].\n# Epistemic value (expected state information gain): IG(u) = I(S'; O)\n#   = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0; action u_t ~ q(pi).\n# Here the pragmatic term rewards moving toward verified answers (o2), while the epistemic\n# term rewards actions whose predicted state makes the next observation diagnostic of grounding."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation\n# q(o | u) = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observing o_t:\n#   q_t(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q_{t-1}(s_{t-1}),\n#   equivalently q_t(s_t) ∝ A[o_t, s_t] * q_pred(s_t); q_0 is initialized from D.\n# Pragmatic value (explicit C substitution):\n#   EU(u) = sum_o q(o | u) C[o] = -2.2 q(o0 | u) + 0.4 q(o1 | u) + 2.4 q(o2 | u).\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0 and\n#   E = (0.42, 0.34, 0.24); action u_t ~ q(pi).\n# Worked one-step check at the prior D = (0.62, 0.24, 0.14):\n#   u0: EU = -0.554, IG = 0.271, neg-EFE = -0.283, q(pi = u0) = 0.000\n#   u1: EU = +0.146, IG = 0.303, neg-EFE = +0.449, q(pi = u1) = 0.999\n#   u2: EU = -0.241, IG = 0.305, neg-EFE = +0.064, q(pi = u2) = 0.001\n# Pure-state policy: s0 -> u1 (p = 1.000); s1 -> u2 (p = 1.000); s2 -> u0 (p = 0.924).\n# Epistemic reading: u1 has the highest mean IG over the 21x21 simplex grid\n# (0.298 vs 0.274 for u0 and 0.278 for u2), is IG-maximal at every pure state, and\n# wins IG on 126/231 grid beliefs; at the prior D, u2 is essentially tied on IG\n# (0.305 vs 0.303), so u1's first-step choice is driven mainly by its pragmatic edge."
   },
   "error": null,
   "meta": {

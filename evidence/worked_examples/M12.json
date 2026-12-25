@@ -27,77 +27,77 @@
     "observation_index": 0,
     "observation_label": "No overlap or decline",
     "prior_D": [
-      0.66,
-      0.22,
+      0.68,
+      0.2,
       0.12
     ],
     "posterior_q0": [
-      0.9382802248001099,
-      0.05339805409312248,
-      0.008321776054799557
+      0.9400400519371033,
+      0.049966685473918915,
+      0.009993337094783783
     ],
-    "prior_predictive_expected_preference": -0.9151599999999999,
+    "prior_predictive_expected_preference": -0.9692799999999999,
     "observed_preference_C_o0": -2.3,
     "actions": [
       {
         "index": 0,
         "action_label": "Scan for overlaps",
         "predicted_next_state": [
-          0.34662276664748787,
-          0.579986162064597,
-          0.07339112623594701
+          0.21940041616559028,
+          0.6650100450217724,
+          0.1155896133184433
         ],
         "predicted_observation": [
-          0.3683643763894215,
-          0.4605921195200644,
-          0.17104355903854593
+          0.28763333283662795,
+          0.49818511481881145,
+          0.2141816268503666
         ],
-        "expected_utility": -0.40777866795500733,
-        "info_gain": 0.31194937129652256,
-        "neg_efe": -0.09582929665848477,
-        "policy_probability": 0.9914570245242037,
-        "pymdp_neg_efe": -0.09582933783531189,
-        "pymdp_policy_probability": 0.9914570450782776
+        "expected_utility": -0.09770224960148327,
+        "info_gain": 0.2744635629979561,
+        "neg_efe": 0.17676131339647283,
+        "policy_probability": 0.9997836362238169,
+        "pymdp_neg_efe": 0.17676126956939697,
+        "pymdp_policy_probability": 0.9997835755348206
       },
       {
         "index": 1,
         "action_label": "Compare privately agent-to-agent",
         "predicted_next_state": [
-          0.5205062732938677,
-          0.3965603552572429,
-          0.08293342639692128
+          0.5160160312056542,
+          0.37940042808651925,
+          0.10458361521363259
         ],
         "predicted_observation": [
-          0.4856509308928624,
-          0.35603940963987263,
-          0.15830971441529693
+          0.4904325508743525,
+          0.33769342942982916,
+          0.17187409420162442
         ],
-        "expected_utility": -0.7172808569344131,
-        "info_gain": 0.33958963561646777,
-        "neg_efe": -0.37769122131794536,
-        "policy_probability": 0.008427968001693348,
-        "pymdp_neg_efe": -0.3776910901069641,
-        "pymdp_policy_probability": 0.008427990600466728
+        "expected_utility": -0.6817276979841292,
+        "info_gain": 0.3411167302341173,
+        "neg_efe": -0.34061096775001193,
+        "policy_probability": 0.00021590073523051884,
+        "pymdp_neg_efe": -0.34061092138290405,
+        "pymdp_policy_probability": 0.00021590112010017037
       },
       {
         "index": 2,
         "action_label": "Make the introduction",
         "predicted_next_state": [
-          0.6314910210389644,
-          0.2913176286779344,
-          0.0771914052311331
+          0.6568155086040497,
+          0.270193223208189,
+          0.07299134269356727
         ],
         "predicted_observation": [
-          0.561694761476107,
-          0.29605105548966676,
-          0.1422542379822582
+          0.5893354227572679,
+          0.27495778107196095,
+          0.1357068706765771
         ],
-        "expected_utility": -0.9351080984868854,
-        "info_gain": 0.31622964038512397,
-        "neg_efe": -0.6188784581017615,
-        "policy_probability": 0.00011500747410299481,
-        "pymdp_neg_efe": -0.6188782453536987,
-        "pymdp_policy_probability": 0.00011500794789753854
+        "expected_utility": -1.002279204610735,
+        "info_gain": 0.2943873284479493,
+        "neg_efe": -0.7078918761627857,
+        "policy_probability": 4.630409526022895e-07,
+        "pymdp_neg_efe": -0.7078923583030701,
+        "pymdp_policy_probability": 4.630375087799621e-07
       }
     ],
     "selected_action_index": 0,
@@ -105,9 +105,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Scan for overlaps",
-    "max_abs_efe_error": 2.1274806272231217e-07,
-    "max_abs_policy_probability_error": 2.259877338040006e-08,
-    "interpretation": "At t=0 the observation o_0='No overlap or decline' (C=-2.3000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.9383, 0.0534, 0.0083). Action u_0='Scan for overlaps' has the highest computed policy probability (0.991457), combining EU=-0.407779 and IG=+0.311949 (neg-EFE=-0.095829). The sampled action was the same, u_0='Scan for overlaps' (policy probability 0.991457). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 4.821402843635525e-07,
+    "max_abs_policy_probability_error": 6.068899638389524e-08,
+    "interpretation": "At t=0 the observation o_0='No overlap or decline' (C=-2.3000) updates the prior D=(0.6800, 0.2000, 0.1200) to q_0=(0.9400, 0.0500, 0.0100). Action u_0='Scan for overlaps' has the highest computed policy probability (0.999784), combining EU=-0.097702 and IG=+0.274464 (neg-EFE=+0.176761). The sampled action was the same, u_0='Scan for overlaps' (policy probability 0.999784). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

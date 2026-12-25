@@ -24,90 +24,90 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Partial progress or small-team gain",
+    "observation_index": 2,
+    "observation_label": "Repeated single-agent failure",
     "prior_D": [
-      0.45,
-      0.35,
-      0.2
+      0.32,
+      0.31,
+      0.37
     ],
     "posterior_q0": [
-      0.15428569912910461,
-      0.800000011920929,
-      0.045714281499385834
+      0.017486335709691048,
+      0.04234972223639488,
+      0.9401639103889465
     ],
-    "prior_predictive_expected_preference": 0.44400000000000006,
-    "observed_preference_C_o0": 0.2,
+    "prior_predictive_expected_preference": 0.31148499999999996,
+    "observed_preference_C_o0": -1.55,
     "actions": [
       {
         "index": 0,
         "action_label": "Single agent",
         "predicted_next_state": [
-          0.1887999887019396,
-          0.5810285759717226,
-          0.23017142787575723
+          0.03560108980163932,
+          0.09842622317373752,
+          0.8659726553596557
         ],
         "predicted_observation": [
-          0.23752227674126625,
-          0.5058925736516714,
-          0.25658514215648176
+          0.05570578867942095,
+          0.13330627721641214,
+          0.8109879024391996
         ],
-        "expected_utility": 0.12199495849728587,
-        "info_gain": 0.4642099516536508,
-        "neg_efe": 0.5862049101509367,
-        "policy_probability": 1.599937791995447e-05,
-        "pymdp_neg_efe": 0.586205005645752,
-        "pymdp_policy_probability": 1.5999381503206678e-05
+        "expected_utility": -1.0378799146559092,
+        "info_gain": 0.29522062692673084,
+        "neg_efe": -0.7426592877291784,
+        "policy_probability": 5.553808199346956e-19,
+        "pymdp_neg_efe": -0.7426593899726868,
+        "pymdp_policy_probability": 5.55380178507584e-19
       },
       {
         "index": 1,
         "action_label": "Small coordinated swarm",
         "predicted_next_state": [
-          0.7648000018298625,
-          0.17657142221927644,
-          0.05862856850028038
+          0.07080327380448581,
+          0.8082021628692746,
+          0.12099453166127205
         ],
         "predicted_observation": [
-          0.6659657149434088,
-          0.2377234234750271,
-          0.09631085413098335
+          0.10938507615290584,
+          0.7362638041175902,
+          0.15435108806453646
         ],
-        "expected_utility": 0.9782546328210828,
-        "info_gain": 0.29444987399524253,
-        "neg_efe": 1.2727045068163254,
-        "policy_probability": 0.9427377188820626,
-        "pymdp_neg_efe": 1.2727046012878418,
-        "pymdp_policy_probability": 0.942737877368927
+        "expected_utility": 0.5944116916904412,
+        "info_gain": 0.38260141808370285,
+        "neg_efe": 0.977013109774144,
+        "policy_probability": 4.6695498948935055e-07,
+        "pymdp_neg_efe": 0.977013111114502,
+        "pymdp_policy_probability": 4.669551856295584e-07
       },
       {
         "index": 2,
         "action_label": "Large coordinated swarm",
         "predicted_next_state": [
-          0.5440000009536743,
-          0.33348570883274076,
-          0.1225142827630043
+          0.8321038034372032,
+          0.13106283547356726,
+          0.03683332942426205
         ],
         "predicted_observation": [
-          0.5018788571715355,
-          0.3418697098016739,
-          0.15625142557621002
+          0.7894673835931346,
+          0.15308237053491178,
+          0.057450214206986136
         ],
-        "expected_utility": 0.6526281176280975,
-        "info_gain": 0.4487763395147151,
-        "neg_efe": 1.1014044571428125,
-        "policy_probability": 0.057246281740017446,
-        "pymdp_neg_efe": 1.1014044284820557,
-        "pymdp_policy_probability": 0.05724615231156349
+        "expected_utility": 1.5410602117608023,
+        "info_gain": 0.3548401256490464,
+        "neg_efe": 1.8959003374098486,
+        "policy_probability": 0.9999995330450104,
+        "pymdp_neg_efe": 1.8959002494812012,
+        "pymdp_policy_probability": 0.9999995231628418
       }
     ],
-    "selected_action_index": 1,
-    "selected_action_label": "Small coordinated swarm",
+    "selected_action_index": 2,
+    "selected_action_label": "Large coordinated swarm",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 1,
-    "highest_policy_probability_action_label": "Small coordinated swarm",
-    "max_abs_efe_error": 9.549481527759696e-08,
-    "max_abs_policy_probability_error": 1.5848686441000126e-07,
-    "interpretation": "At t=0 the observation o_1='Partial progress or small-team gain' (C=+0.2000) updates the prior D=(0.4500, 0.3500, 0.2000) to q_0=(0.1543, 0.8000, 0.0457). Action u_1='Small coordinated swarm' has the highest computed policy probability (0.942738), combining EU=+0.978255 and IG=+0.294450 (neg-EFE=+1.272705). The sampled action was the same, u_1='Small coordinated swarm' (policy probability 0.942738). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Large coordinated swarm",
+    "max_abs_efe_error": 1.0224350832643836e-07,
+    "max_abs_policy_probability_error": 9.882168638952749e-09,
+    "interpretation": "At t=0 the observation o_2='Repeated single-agent failure' (C=-1.5500) updates the prior D=(0.3200, 0.3100, 0.3700) to q_0=(0.0175, 0.0423, 0.9402). Action u_2='Large coordinated swarm' has the highest computed policy probability (1.000000), combining EU=+1.541060 and IG=+0.354840 (neg-EFE=+1.895900). The sampled action was the same, u_2='Large coordinated swarm' (policy probability 1.000000). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

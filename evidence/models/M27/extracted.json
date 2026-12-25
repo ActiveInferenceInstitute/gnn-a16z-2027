@@ -6,71 +6,71 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.78,
-        0.1,
-        0.08
-      ],
-      [
+        0.76,
         0.14,
-        0.72,
-        0.16
+        0.06
       ],
       [
-        0.08,
-        0.18,
-        0.76
+        0.17,
+        0.62,
+        0.24
+      ],
+      [
+        0.07,
+        0.24,
+        0.7
       ]
     ],
     "B_matrix": [
       [
         [
-          0.82,
-          0.3,
-          0.55
+          0.58,
+          0.16,
+          0.32
         ],
         [
-          0.12,
-          0.64,
-          0.3
+          0.32,
+          0.62,
+          0.42
         ],
         [
-          0.06,
-          0.06,
-          0.15
+          0.1,
+          0.22,
+          0.26
         ]
       ],
       [
         [
           0.14,
-          0.1,
-          0.04
+          0.24,
+          0.3
         ],
         [
-          0.78,
-          0.7,
-          0.24
+          0.74,
+          0.56,
+          0.48
         ],
         [
-          0.08,
+          0.12,
           0.2,
-          0.72
+          0.22
         ]
       ],
       [
         [
-          0.42,
-          0.08,
-          0.1
+          0.62,
+          0.36,
+          0.28
         ],
         [
-          0.3,
-          0.12,
-          0.36
+          0.18,
+          0.26,
+          0.32
         ],
         [
-          0.28,
-          0.8,
-          0.54
+          0.2,
+          0.38,
+          0.4
         ]
       ]
     ],
@@ -81,12 +81,12 @@
     ],
     "D_vector": [
       0.64,
-      0.2,
-      0.16
+      0.22,
+      0.14
     ],
     "E_vector": [
-      0.3,
-      0.4,
+      0.34,
+      0.36,
       0.3
     ],
     "state_variables": [
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation index o[0..2]"
+        "comment": "Observation index o[0]=bug/spec gap, o[1]=proof check succeeds, o[2]=spec adopted and reviewed"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index u[0..2]"
+        "comment": "Chosen action index u[0]=reuse/prove fragments, u[1]=generate implementation+proof, u[2]=author/gatekeep spec"
       },
       {
         "name": "π",
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation index o[0..2]",
+        "comment": "Observation index o[0]=bug/spec gap, o[1]=proof check succeeds, o[2]=spec adopted and reviewed",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index u[0..2]",
+        "comment": "Chosen action index u[0]=reuse/prove fragments, u[1]=generate implementation+proof, u[2]=author/gatekeep spec",
         "index": 0,
         "role": "factor"
       },
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Spec-Led Verification Workflow",
-    "model_annotation": "A compact categorical Active Inference model of the AI-native verification thesis in \"AI-native programming changes how we design and verify software (but leave more room for human programmers)\". The decision maker is a software team lead choosing how a component is specified, implemented, and verified in an AI-native workflow. Hidden state s tracks the workflow posture: unverified AI-generated code (s[0]), a machine-checked implementation (s[1]), and a reviewed reusable specification serving as ground truth (s[2]). Observations o are noisy readouts of verification status: a bug or spec gap (o[0]), a proof check succeeding (o[1]), and a spec adopted and reviewed (o[2]). Actions u are ship AI-written code unverified (u[0]), generate an implementation and machine-checkable proof (u[1]), and author and gatekeep a reusable specification (u[2]). The preference vector C ranks a reviewed reusable specification above a checked proof above an unverified bug or spec gap (o[0] < o[1] < o[2]), and the prior D starts mostly in unverified code under AI-multiplied code volume. Inference is required because defects, successful proof checks, and spec adoption are noisy indicators of whether verification actually happened. The designed adaptive policy generates proofs when code is unverified, authors and gatekeeps the reusable spec when only a checked implementation exists, and keeps generating proofs from the reviewed spec to preserve verification rather than slipping back into unverified shipping. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
+    "model_annotation": "This workflow model formalizes the verification thesis in \"AI-native programming changes how we design and verify software (but leave more room for human programmers)\". A software team lead chooses how a component is specified, implemented, and verified in an AI-native workflow whose posture is hidden: unverified AI-generated code (s[0]), a machine-checked implementation (s[1]), or a reviewed reusable specification serving as ground truth (s[2]). Observations are a bug or spec gap (o[0]), a proof check succeeding (o[1]), or a spec adopted and reviewed (o[2]), with C = (-2.6, 0.3, 2.2) ranking a reviewed spec above a passing proof above a bug or gap. The actions are reuse and prove open-source fragments (u[0]), generate an implementation and machine-checkable proof (u[1]), and author and gatekeep a reusable specification (u[2]); u[0] is the essay's reuse-and-prove-fragments lever, retained alongside fresh code-plus-proof generation and human spec review. The prior D = (0.64, 0.22, 0.14) starts mostly in unverified AI slop under code-volume pressure, and the lead must infer posture because bug reports, proof checks, and spec-adoption signals are noisy and can bleed across postures. The designed policy generates implementation-plus-proof when unverified code is believed, reuses and proves fragments to retain a checked implementation, and authors or gatekeeps a reusable spec when that ground truth is credible; all three actions are genuine levers and appear in the seed-0 rollout. The model is hand-authored and illustrative, not a forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,71 +295,71 @@
     "matrices": {
       "A": [
         [
-          0.78,
-          0.1,
-          0.08
-        ],
-        [
+          0.76,
           0.14,
-          0.72,
-          0.16
+          0.06
         ],
         [
-          0.08,
-          0.18,
-          0.76
+          0.17,
+          0.62,
+          0.24
+        ],
+        [
+          0.07,
+          0.24,
+          0.7
         ]
       ],
       "B": [
         [
           [
-            0.82,
-            0.3,
-            0.55
+            0.58,
+            0.16,
+            0.32
           ],
           [
-            0.12,
-            0.64,
-            0.3
+            0.32,
+            0.62,
+            0.42
           ],
           [
-            0.06,
-            0.06,
-            0.15
+            0.1,
+            0.22,
+            0.26
           ]
         ],
         [
           [
             0.14,
-            0.1,
-            0.04
+            0.24,
+            0.3
           ],
           [
-            0.78,
-            0.7,
-            0.24
+            0.74,
+            0.56,
+            0.48
           ],
           [
-            0.08,
+            0.12,
             0.2,
-            0.72
+            0.22
           ]
         ],
         [
           [
-            0.42,
-            0.08,
-            0.1
+            0.62,
+            0.36,
+            0.28
           ],
           [
-            0.3,
-            0.12,
-            0.36
+            0.18,
+            0.26,
+            0.32
           ],
           [
-            0.28,
-            0.8,
-            0.54
+            0.2,
+            0.38,
+            0.4
           ]
         ]
       ],
@@ -370,12 +370,12 @@
       ],
       "D": [
         0.64,
-        0.2,
-        0.16
+        0.22,
+        0.14
       ],
       "E": [
-        0.3,
-        0.4,
+        0.34,
+        0.36,
         0.3
       ]
     },
@@ -443,71 +443,71 @@
     "initial_parameterization": {
       "A": [
         [
-          0.78,
-          0.1,
-          0.08
-        ],
-        [
+          0.76,
           0.14,
-          0.72,
-          0.16
+          0.06
         ],
         [
-          0.08,
-          0.18,
-          0.76
+          0.17,
+          0.62,
+          0.24
+        ],
+        [
+          0.07,
+          0.24,
+          0.7
         ]
       ],
       "B": [
         [
           [
-            0.82,
-            0.3,
-            0.55
+            0.58,
+            0.16,
+            0.32
           ],
           [
-            0.12,
-            0.64,
-            0.3
+            0.32,
+            0.62,
+            0.42
           ],
           [
-            0.06,
-            0.06,
-            0.15
+            0.1,
+            0.22,
+            0.26
           ]
         ],
         [
           [
             0.14,
-            0.1,
-            0.04
+            0.24,
+            0.3
           ],
           [
-            0.78,
-            0.7,
-            0.24
+            0.74,
+            0.56,
+            0.48
           ],
           [
-            0.08,
+            0.12,
             0.2,
-            0.72
+            0.22
           ]
         ],
         [
           [
-            0.42,
-            0.08,
-            0.1
+            0.62,
+            0.36,
+            0.28
           ],
           [
-            0.3,
-            0.12,
-            0.36
+            0.18,
+            0.26,
+            0.32
           ],
           [
-            0.28,
-            0.8,
-            0.54
+            0.2,
+            0.38,
+            0.4
           ]
         ]
       ],
@@ -518,12 +518,12 @@
       ],
       "D": [
         0.64,
-        0.2,
-        0.16
+        0.22,
+        0.14
       ],
       "E": [
-        0.3,
-        0.4,
+        0.34,
+        0.36,
         0.3
       ]
     },
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=10",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), C[o] log-preference over\n# o[0]=bug or spec gap, o[1]=proof check succeeds, o[2]=spec adopted and reviewed,\n# and s[0]=unverified AI code, s[1]=machine-checked implementation,\n# s[2]=reviewed reusable specification.\n# Prediction: q(s') = B[u] q(s) for u in {ship unverified, generate implementation\n# and proof, author and gatekeep reusable spec}; q(o) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) proportional to A[:, s_t] * o_t * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# Pragmatic value of action u (expected utility of observed verification status):\n#   EU(u) = sum_o q(o | u) C[o], where q(o | u) = A B[u] q(s).\n# Epistemic value of action u (expected state information gain about verification posture s'):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log( A[o,s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior with gamma = 16:\n#   q(π = u) proportional to E[u] exp(gamma * neg-EFE(u)).\n# Action selection: u_t ~ q(π). Proof generation is pragmatic in the unverified\n# state, spec authoring is pragmatic when only a checked implementation exists, and\n# proof generation grounded in a reviewed spec sustains the best posture; IG rewards\n# checks that reveal whether a proof or a spec is the missing piece."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over\n# o[0]=bug or spec gap, o[1]=proof check succeeds, o[2]=spec adopted and\n# reviewed, for s[0]=unverified AI code, s[1]=machine-checked implementation,\n# s[2]=reviewed reusable specification.\n# Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and\n# q(o|u) = sum_s' A[o,s'] q(s'|u).\n# Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].\n# Bayesian belief update after observing o_t:\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).\n# Pragmatic value with C = (-2.6, 0.3, 2.2) substituted:\n#   EU(u) = -2.6 q(o0|u) + 0.3 q(o1|u) + 2.2 q(o2|u).\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior with gamma = 16 and E = (0.34, 0.36, 0.30):\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).\n# Worked seed-0 t=0 step after observing o[0]=bug/spec gap and\n# q(s)=(0.925, 0.059, 0.016):\n#   u0 reuse+prove:  EU=-0.698, IG=0.263, neg-EFE=-0.435, q(pi)=~0.000\n#   u1 generate+proof: EU=0.175, IG=0.171, neg-EFE=0.346, q(pi)=1.000\n#   u2 author spec:  EU=-0.685, IG=0.292, neg-EFE=-0.393, q(pi)=~0.000\n# Across a 21x21 belief-simplex grid, u0 reuse+prove is neg-EFE-optimal on\n# 26/231 points, u1 generate+proof on 149/231, and u2 author/gatekeep spec on\n# 56/231; u2 is IG-maximal on all 231 grid beliefs (mean IG 0.316 vs 0.272 for\n# u0 and 0.231 for u1) because spec review is the decisive probe."
   },
   "error": null,
   "meta": {

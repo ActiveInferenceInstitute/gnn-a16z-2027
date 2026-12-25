@@ -24,90 +24,90 @@
     ]
   },
   "t0": {
-    "observation_index": 0,
-    "observation_label": "Intrusion progressing cheaply",
+    "observation_index": 1,
+    "observation_label": "Agent entangled or breaking rules",
     "prior_D": [
-      0.68,
-      0.2,
-      0.12
+      0.62,
+      0.22,
+      0.16
     ],
     "posterior_q0": [
-      0.9471428990364075,
-      0.0357142873108387,
-      0.017142854630947113
+      0.4371795356273651,
+      0.4089743494987488,
+      0.1538461595773697
     ],
-    "prior_predictive_expected_preference": -0.87744,
-    "observed_preference_C_o0": -2.4,
+    "prior_predictive_expected_preference": -0.5536,
+    "observed_preference_C_o0": 0.6,
     "actions": [
       {
         "index": 0,
         "action_label": "Passive controls",
         "predicted_next_state": [
-          0.7651714622229339,
-          0.1620285776257515,
-          0.07280000112950802
+          0.5476667022705078,
+          0.29856410682201384,
+          0.15376923561096192
         ],
         "predicted_observation": [
-          0.6188605983868242,
-          0.23543258078247312,
-          0.14570686180889608
+          0.473294898211956,
+          0.3397846271395683,
+          0.18692051935195925
         ],
-        "expected_utility": -1.0996786801975964,
-        "info_gain": 0.22774243425125643,
-        "neg_efe": -0.87193624594634,
-        "policy_probability": 2.620619391181662e-10,
-        "pymdp_neg_efe": -0.8719363808631897,
-        "pymdp_policy_probability": 2.6206131709116676e-10
+        "expected_utility": -0.46353696107864395,
+        "info_gain": 0.18584357931812134,
+        "neg_efe": -0.2776933817605226,
+        "policy_probability": 0.00015727878403761509,
+        "pymdp_neg_efe": -0.27769333124160767,
+        "pymdp_policy_probability": 0.00015727880236227065
       },
       {
         "index": 1,
         "action_label": "Deploy decoys and traps",
         "predicted_next_state": [
-          0.11702857650816441,
-          0.7636000330001116,
-          0.1193714314699173
+          0.26664103716611864,
+          0.5246154084801673,
+          0.20874359905719758
         ],
         "predicted_observation": [
-          0.1771920074939728,
-          0.5852754535064101,
-          0.23753257997781038
+          0.33974822014570233,
+          0.42556104481220236,
+          0.23469077974557875
         ],
-        "expected_utility": 0.2839145233726501,
-        "info_gain": 0.20690370400027042,
-        "neg_efe": 0.4908182273729205,
-        "policy_probability": 0.7294043243454149,
-        "pymdp_neg_efe": 0.4908182621002197,
-        "pymdp_policy_probability": 0.7294045686721802
+        "expected_utility": -0.022727897942066255,
+        "info_gain": 0.17850736754955326,
+        "neg_efe": 0.155779469607487,
+        "policy_probability": 0.15273003018822667,
+        "pymdp_neg_efe": 0.15577948093414307,
+        "pymdp_policy_probability": 0.15272997319698334
       },
       {
         "index": 2,
         "action_label": "Deploy agent challenges",
         "predicted_next_state": [
-          0.2873000124469399,
-          0.4475714471936226,
-          0.26512858133763073
+          0.34774361789226527,
+          0.2953846284747124,
+          0.3568717983365059
         ],
         "predicted_observation": [
-          0.29006144093498587,
-          0.4048940167360008,
-          0.30504458330720663
+          0.34877027979493136,
+          0.3548882199525833,
+          0.29634154495596887
         ],
-        "expected_utility": 0.07589931506484751,
-        "info_gain": 0.36076645418445524,
-        "neg_efe": 0.4366657692493028,
-        "policy_probability": 0.2705956753925231,
-        "pymdp_neg_efe": 0.43666571378707886,
-        "pymdp_policy_probability": 0.27059540152549744
+        "expected_utility": 0.03832140633463868,
+        "info_gain": 0.23235337713375417,
+        "neg_efe": 0.27067478346839285,
+        "policy_probability": 0.8471126910277358,
+        "pymdp_neg_efe": 0.27067482471466064,
+        "pymdp_policy_probability": 0.8471127152442932
       }
     ],
-    "selected_action_index": 1,
-    "selected_action_label": "Deploy decoys and traps",
+    "selected_action_index": 2,
+    "selected_action_label": "Deploy agent challenges",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 1,
-    "highest_policy_probability_action_label": "Deploy decoys and traps",
-    "max_abs_efe_error": 1.3491684969224593e-07,
-    "max_abs_policy_probability_error": 2.738670256685616e-07,
-    "interpretation": "At t=0 the observation o_0='Intrusion progressing cheaply' (C=-2.4000) updates the prior D=(0.6800, 0.2000, 0.1200) to q_0=(0.9471, 0.0357, 0.0171). Action u_1='Deploy decoys and traps' has the highest computed policy probability (0.729404), combining EU=+0.283915 and IG=+0.206904 (neg-EFE=+0.490818). The sampled action was the same, u_1='Deploy decoys and traps' (policy probability 0.729404). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Deploy agent challenges",
+    "max_abs_efe_error": 5.051891494023408e-08,
+    "max_abs_policy_probability_error": 5.6991243335691166e-08,
+    "interpretation": "At t=0 the observation o_1='Agent entangled or breaking rules' (C=+0.6000) updates the prior D=(0.6200, 0.2200, 0.1600) to q_0=(0.4372, 0.4090, 0.1538). Action u_2='Deploy agent challenges' has the highest computed policy probability (0.847113), combining EU=+0.038321 and IG=+0.232353 (neg-EFE=+0.270675). The sampled action was the same, u_2='Deploy agent challenges' (policy probability 0.847113). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

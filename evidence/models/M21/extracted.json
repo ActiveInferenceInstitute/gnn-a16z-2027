@@ -7,87 +7,87 @@
     "A_matrix": [
       [
         0.78,
-        0.14,
-        0.04
+        0.18,
+        0.05
       ],
       [
-        0.17,
-        0.66,
-        0.2
+        0.15,
+        0.64,
+        0.18
       ],
       [
-        0.05,
-        0.2,
-        0.76
+        0.07,
+        0.18,
+        0.77
       ]
     ],
     "B_matrix": [
       [
         [
-          0.82,
-          0.45,
-          0.25
+          0.88,
+          0.6,
+          0.5
         ],
         [
-          0.15,
-          0.45,
-          0.45
+          0.09,
+          0.3,
+          0.33
         ],
         [
           0.03,
           0.1,
+          0.17
+        ]
+      ],
+      [
+        [
+          0.34,
+          0.24,
+          0.14
+        ],
+        [
+          0.36,
+          0.4,
+          0.56
+        ],
+        [
+          0.3,
+          0.36,
           0.3
         ]
       ],
       [
         [
-          0.15,
-          0.05,
-          0.04
+          0.42,
+          0.06,
+          0.36
         ],
         [
-          0.7,
-          0.5,
-          0.3
+          0.42,
+          0.18,
+          0.48
         ],
         [
-          0.15,
-          0.45,
-          0.66
-        ]
-      ],
-      [
-        [
-          0.35,
-          0.05,
-          0.08
-        ],
-        [
-          0.55,
-          0.15,
-          0.35
-        ],
-        [
-          0.1,
-          0.8,
-          0.57
+          0.16,
+          0.76,
+          0.16
         ]
       ]
     ],
     "C_vector": [
-      -2.0,
-      0.5,
-      2.0
+      -2.2,
+      0.4,
+      2.2
     ],
     "D_vector": [
-      0.65,
-      0.25,
-      0.1
+      0.64,
+      0.24,
+      0.12
     ],
     "E_vector": [
-      0.5,
-      0.25,
-      0.25
+      0.44,
+      0.32,
+      0.24
     ],
     "state_variables": [
       {
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Anomaly-Replication Paradigm Probe",
-    "model_annotation": "A compact categorical Active Inference model of the paradigm-crack thesis in \"Cracks in the scientific paradigm begin to show\". The decision maker is a scientific community lead or research program director choosing how to treat an anomalous observation: dismiss it as fringe (u0), attempt independent replication (u1), or seek theoretical reconciliation (u2). Hidden state s[0..2] tracks the epistemic status of the anomaly: dismissed fringe anomaly (s0), independently replicated result (s1), or paradigm-crack anomaly that forces theory revision (s2), while noisy observations o[0..2] read out a dismissible anomaly (o0), replication in progress (o1), or a firm replicated result (o2). The log-preference vector C ranks firm replicated results above replication in progress above dismissible anomalies, and the prior D starts mostly on the dismissed-fringe state, matching the essay's claim that the candidate clues are currently dismissed. Because the true status of an anomaly is only partly visible, the agent must infer whether a claim is noise, a replicated result, or a paradigm crack before spending resources on replication or theory. The intended adaptive policy replicates claimed anomalies while they look dismissible, turns to theoretical reconciliation once a result is replicated, and keeps confirming a paradigm crack with replication while returning to reconciliation if the evidence slips. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast that a paradigm shift will occur in 2027.",
+    "model_annotation": "A compact categorical Active Inference model of the paradigm-crack thesis in \"Cracks in the scientific paradigm begin to show\". The decision maker is a scientific community lead or research program director choosing how to treat an anomalous observation: dismiss it as fringe (u0), attempt independent replication (u1), or seek theoretical reconciliation (u2). Hidden state s[0..2] tracks the anomaly's epistemic status: dismissed fringe anomaly (s0), independently replicated result (s1), or paradigm-crack anomaly that forces theory revision (s2), while noisy observations o[0..2] read out a dismissible anomaly (o0), replication in progress (o1), or a firm replicated result (o2). The vector C=(-2.2, 0.4, 2.2) ranks firm replicated results above replication in progress above dismissible anomalies, and D=(0.64, 0.24, 0.12) starts mostly on the dismissed-fringe state matching the essay's claim that the candidate clues are currently dismissed. Because the status of an anomaly is only partly visible, the agent must infer whether a claim is noise, a replicated result, or a paradigm crack before spending resources on replication or theory work. Independent replication is exercised as the central probe on every seed 0-4 and on the seed-0 rollout (u1=12, u2=8; u0=0 because dismissal is a deliberately dominated illustrative foil on the stated preferences). This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast that a paradigm shift will occur in 2027.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -296,87 +296,87 @@
       "A": [
         [
           0.78,
-          0.14,
-          0.04
+          0.18,
+          0.05
         ],
         [
-          0.17,
-          0.66,
-          0.2
+          0.15,
+          0.64,
+          0.18
         ],
         [
-          0.05,
-          0.2,
-          0.76
+          0.07,
+          0.18,
+          0.77
         ]
       ],
       "B": [
         [
           [
-            0.82,
-            0.45,
-            0.25
+            0.88,
+            0.6,
+            0.5
           ],
           [
-            0.15,
-            0.45,
-            0.45
+            0.09,
+            0.3,
+            0.33
           ],
           [
             0.03,
             0.1,
+            0.17
+          ]
+        ],
+        [
+          [
+            0.34,
+            0.24,
+            0.14
+          ],
+          [
+            0.36,
+            0.4,
+            0.56
+          ],
+          [
+            0.3,
+            0.36,
             0.3
           ]
         ],
         [
           [
-            0.15,
-            0.05,
-            0.04
+            0.42,
+            0.06,
+            0.36
           ],
           [
-            0.7,
-            0.5,
-            0.3
+            0.42,
+            0.18,
+            0.48
           ],
           [
-            0.15,
-            0.45,
-            0.66
-          ]
-        ],
-        [
-          [
-            0.35,
-            0.05,
-            0.08
-          ],
-          [
-            0.55,
-            0.15,
-            0.35
-          ],
-          [
-            0.1,
-            0.8,
-            0.57
+            0.16,
+            0.76,
+            0.16
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.5,
-        2.0
+        -2.2,
+        0.4,
+        2.2
       ],
       "D": [
-        0.65,
-        0.25,
-        0.1
+        0.64,
+        0.24,
+        0.12
       ],
       "E": [
-        0.5,
-        0.25,
-        0.25
+        0.44,
+        0.32,
+        0.24
       ]
     },
     "matrix_provenance": {
@@ -444,87 +444,87 @@
       "A": [
         [
           0.78,
-          0.14,
-          0.04
+          0.18,
+          0.05
         ],
         [
-          0.17,
-          0.66,
-          0.2
+          0.15,
+          0.64,
+          0.18
         ],
         [
-          0.05,
-          0.2,
-          0.76
+          0.07,
+          0.18,
+          0.77
         ]
       ],
       "B": [
         [
           [
-            0.82,
-            0.45,
-            0.25
+            0.88,
+            0.6,
+            0.5
           ],
           [
-            0.15,
-            0.45,
-            0.45
+            0.09,
+            0.3,
+            0.33
           ],
           [
             0.03,
             0.1,
+            0.17
+          ]
+        ],
+        [
+          [
+            0.34,
+            0.24,
+            0.14
+          ],
+          [
+            0.36,
+            0.4,
+            0.56
+          ],
+          [
+            0.3,
+            0.36,
             0.3
           ]
         ],
         [
           [
-            0.15,
-            0.05,
-            0.04
+            0.42,
+            0.06,
+            0.36
           ],
           [
-            0.7,
-            0.5,
-            0.3
+            0.42,
+            0.18,
+            0.48
           ],
           [
-            0.15,
-            0.45,
-            0.66
-          ]
-        ],
-        [
-          [
-            0.35,
-            0.05,
-            0.08
-          ],
-          [
-            0.55,
-            0.15,
-            0.35
-          ],
-          [
-            0.1,
-            0.8,
-            0.57
+            0.16,
+            0.76,
+            0.16
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.5,
-        2.0
+        -2.2,
+        0.4,
+        2.2
       ],
       "D": [
-        0.65,
-        0.25,
-        0.1
+        0.64,
+        0.24,
+        0.12
       ],
       "E": [
-        0.5,
-        0.25,
-        0.25
+        0.44,
+        0.32,
+        0.24
       ]
     },
     "model_kind": "discrete",
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=20",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation q(o | u) = A q(s').\n# Bayesian belief update after observing o_t:\n#   q(s_t) ∝ exp( log A[o_t, s_t] + log sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}) ),\n#   with q(s_0) initialized from D.\n# Pragmatic value (expected utility): EU(u) = sum_o q(o | u) C[o].\n# Epistemic value (expected state information gain): IG(u) = I(S'; O)\n#   = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0; action u_t ~ q(pi).\n# The pragmatic term favors firm replicated results (o2); the epistemic term favors\n# replications that make the anomaly's epistemic status informative and reduce dismissive uncertainty."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# Prediction under action u: q(s') = B[u] q(s), and predicted observation\n# q(o | u) = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observing o_t:\n#   q_t(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q_{t-1}(s_{t-1}),\n#   equivalently q_t(s_t) ∝ A[o_t, s_t] * q_pred(s_t); q_0 is initialized from D.\n# Pragmatic value (explicit C substitution):\n#   EU(u) = sum_o q(o | u) C[o] = -2.2 q(o0 | u) + 0.4 q(o1 | u) + 2.2 q(o2 | u).\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0 and\n#   E = (0.44, 0.32, 0.24); action u_t ~ q(pi).\n# Worked one-step check at the prior D = (0.64, 0.24, 0.12):\n#   u0: EU = -1.004, IG = 0.194, neg-EFE = -0.810, q(pi = u0) = 0.000\n#   u1: EU = +0.183, IG = 0.341, neg-EFE = +0.524, q(pi = u1) = 0.800\n#   u2: EU = +0.108, IG = 0.347, neg-EFE = +0.455, q(pi = u2) = 0.200\n# Pure-state policy: s0 -> u1 (p = 0.998); s1 -> u2 (p = 1.000); s2 -> u1 (p = 1.000).\n# Epistemic reading: u1 is IG-maximal at pure s0 (0.349) and pure s1 (0.333); its\n# mean IG over the 21x21 simplex grid is 0.322, essentially tied with u2 (0.324)\n# and clearly above dominated u0 (0.248). u1 wins IG on 86/231 grid beliefs, u2 on\n# 140, and u0 on 5. At pure s2 the IG-maximal action is actually u0 (0.315), but u0\n# is pragmatically dominated; u1 is chosen at s2 on expected utility (0.430 vs\n# -0.153 for u2) plus strong IG, not because it is the s2 IG maximum."
   },
   "error": null,
   "meta": {

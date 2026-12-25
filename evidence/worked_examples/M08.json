@@ -9,7 +9,7 @@
   "labels": {
     "states": [
       "Generic and moat-exposed",
-      "Proprietary reward model in calibration",
+      "Data and rubrics AI-ready, reward model calibrating",
       "Sovereign specialized intelligence"
     ],
     "observations": [
@@ -18,8 +18,8 @@
       "Defensible performance"
     ],
     "actions": [
-      "Share data or rent generic AI",
-      "Build proprietary reward model",
+      "Make data and rubrics AI-ready",
+      "Train proprietary reward model",
       "Deploy and refine in production"
     ]
   },
@@ -27,87 +27,87 @@
     "observation_index": 0,
     "observation_label": "Data and rubric gap",
     "prior_D": [
-      0.67,
-      0.21,
-      0.12
+      0.64,
+      0.22,
+      0.14
     ],
     "posterior_q0": [
-      0.9346120953559875,
-      0.054925888776779175,
-      0.010462073609232903
+      0.9115914106369019,
+      0.0792403370141983,
+      0.00916830264031887
     ],
-    "prior_predictive_expected_preference": -0.9787499999999998,
-    "observed_preference_C_o0": -2.3,
+    "prior_predictive_expected_preference": -1.11116,
+    "observed_preference_C_o0": -2.4,
     "actions": [
       {
         "index": 0,
-        "action_label": "Share data or rent generic AI",
+        "action_label": "Make data and rubrics AI-ready",
         "predicted_next_state": [
-          0.867959950491786,
-          0.10589363778010011,
-          0.026146469470113516
+          0.23542895790189503,
+          0.6463392612710596,
+          0.11823183111846447
         ],
         "predicted_observation": [
-          0.7115593295339495,
-          0.19982337463013827,
-          0.08861735357791185
+          0.3517471040990203,
+          0.4461067684363574,
+          0.2021461777560413
         ],
-        "expected_utility": -1.4616106175196915,
-        "info_gain": 0.13514982681774523,
-        "neg_efe": -1.3264607907019461,
-        "policy_probability": 7.471709138646808e-07,
-        "pymdp_neg_efe": -1.326460838317871,
-        "pymdp_policy_probability": 7.47170929571439e-07
+        "expected_utility": -0.47265963597845273,
+        "info_gain": 0.2910679047308761,
+        "neg_efe": -0.1815917312475766,
+        "policy_probability": 0.9988378925990219,
+        "pymdp_neg_efe": -0.18159177899360657,
+        "pymdp_policy_probability": 0.9988378882408142
       },
       {
         "index": 1,
-        "action_label": "Build proprietary reward model",
+        "action_label": "Train proprietary reward model",
         "predicted_next_state": [
-          0.4570880856737494,
-          0.47656497858464714,
-          0.066346993483603
+          0.5220170569792391,
+          0.36213492300361394,
+          0.1158480703085661
         ],
         "predicted_observation": [
-          0.4404725650008767,
-          0.40820333596095437,
-          0.1513241567801684
+          0.5384584454450757,
+          0.2954069563303143,
+          0.16613464851602913
         ],
-        "expected_utility": -0.7209940881817414,
-        "info_gain": 0.2961086832483793,
-        "neg_efe": -0.4248854049333621,
-        "policy_probability": 0.9997805876231483,
-        "pymdp_neg_efe": -0.4248853921890259,
-        "pymdp_policy_probability": 0.9997805953025818
+        "expected_utility": -0.9655857346772032,
+        "info_gain": 0.3607424842086128,
+        "neg_efe": -0.6048432504685903,
+        "policy_probability": 0.0011440426666381987,
+        "pymdp_neg_efe": -0.6048433184623718,
+        "pymdp_policy_probability": 0.0011440422385931015
       },
       {
         "index": 2,
         "action_label": "Deploy and refine in production",
         "predicted_next_state": [
-          0.7404010950773955,
-          0.1887096870690584,
-          0.07088927559554577
+          0.6159790794178844,
+          0.2918271254748106,
+          0.09219384539872408
         ],
         "predicted_observation": [
-          0.6241717929020525,
-          0.24709521835446357,
-          0.12873304648548364
+          0.6037915205139668,
+          0.25743419689275326,
+          0.1387743328846991
         ],
-        "expected_utility": -1.177091943242103,
-        "info_gain": 0.2434523364981384,
-        "neg_efe": -0.9336396067439645,
-        "policy_probability": 0.0002186652059378919,
-        "pymdp_neg_efe": -0.9336397647857666,
-        "pymdp_policy_probability": 0.0002186647179769352
+        "expected_utility": -1.1793940760895985,
+        "info_gain": 0.3309853643538627,
+        "neg_efe": -0.8484087117357357,
+        "policy_probability": 1.8064734339903113e-05,
+        "pymdp_neg_efe": -0.8484084606170654,
+        "pymdp_policy_probability": 1.8064816686091945e-05
       }
     ],
-    "selected_action_index": 1,
-    "selected_action_label": "Build proprietary reward model",
+    "selected_action_index": 0,
+    "selected_action_label": "Make data and rubrics AI-ready",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 1,
-    "highest_policy_probability_action_label": "Build proprietary reward model",
-    "max_abs_efe_error": 1.5804180208967011e-07,
-    "max_abs_policy_probability_error": 7.67943353352507e-09,
-    "interpretation": "At t=0 the observation o_0='Data and rubric gap' (C=-2.3000) updates the prior D=(0.6700, 0.2100, 0.1200) to q_0=(0.9346, 0.0549, 0.0105). Action u_1='Build proprietary reward model' has the highest computed policy probability (0.999781), combining EU=-0.720994 and IG=+0.296109 (neg-EFE=-0.424885). The sampled action was the same, u_1='Build proprietary reward model' (policy probability 0.999781). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Make data and rubrics AI-ready",
+    "max_abs_efe_error": 2.511186703024748e-07,
+    "max_abs_policy_probability_error": 4.358207683630155e-09,
+    "interpretation": "At t=0 the observation o_0='Data and rubric gap' (C=-2.4000) updates the prior D=(0.6400, 0.2200, 0.1400) to q_0=(0.9116, 0.0792, 0.0092). Action u_0='Make data and rubrics AI-ready' has the highest computed policy probability (0.998838), combining EU=-0.472660 and IG=+0.291068 (neg-EFE=-0.181592). The sampled action was the same, u_0='Make data and rubrics AI-ready' (policy probability 0.998838). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

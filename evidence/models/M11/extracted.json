@@ -6,87 +6,87 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.8,
-        0.14,
-        0.04
+        0.84,
+        0.17,
+        0.05
       ],
       [
-        0.15,
-        0.68,
-        0.15
+        0.12,
+        0.64,
+        0.17
       ],
       [
-        0.05,
-        0.18,
-        0.81
+        0.04,
+        0.19,
+        0.78
       ]
     ],
     "B_matrix": [
       [
         [
-          0.86,
-          0.52,
-          0.3
+          0.82,
+          0.44,
+          0.34
         ],
         [
-          0.12,
-          0.43,
-          0.45
+          0.13,
+          0.44,
+          0.42
         ],
         [
-          0.02,
           0.05,
-          0.25
+          0.12,
+          0.24
         ]
       ],
       [
         [
-          0.6,
+          0.24,
+          0.2,
+          0.14
+        ],
+        [
+          0.64,
+          0.42,
+          0.44
+        ],
+        [
           0.12,
-          0.15
-        ],
-        [
-          0.34,
-          0.6,
-          0.5
-        ],
-        [
-          0.06,
-          0.28,
-          0.35
+          0.38,
+          0.42
         ]
       ],
       [
         [
-          0.7,
-          0.06,
-          0.04
+          0.58,
+          0.08,
+          0.22
         ],
         [
-          0.25,
-          0.39,
-          0.12
+          0.32,
+          0.36,
+          0.38
         ],
         [
-          0.05,
-          0.55,
-          0.84
+          0.1,
+          0.56,
+          0.4
         ]
       ]
     ],
     "C_vector": [
       -2.1,
       0.2,
-      2.3
+      2.4
     ],
     "D_vector": [
-      0.68,
-      0.2,
-      0.12
+      0.62,
+      0.23,
+      0.15
     ],
     "E_vector": [
-      0.48,
-      0.28,
+      0.42,
+      0.34,
       0.24
     ],
     "state_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index: u[0]=direct precision retrieval, u[1]=fuzzy adjacent search, u[2]=release into watercooler space"
+        "comment": "Chosen action index: u[0]=direct precision retrieval (status-quo foil), u[1]=fuzzy adjacent search, u[2]=release into watercooler space"
       },
       {
         "name": "π",
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index: u[0]=direct precision retrieval, u[1]=fuzzy adjacent search, u[2]=release into watercooler space",
+        "comment": "Chosen action index: u[0]=direct precision retrieval (status-quo foil), u[1]=fuzzy adjacent search, u[2]=release into watercooler space",
         "index": 0,
         "role": "factor"
       },
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Engineered Serendipity Broker",
-    "model_annotation": "A compact categorical Active Inference model of the engineered-serendipity thesis in \"The agentic watercooler engineers serendipity\", in which the decision maker is an agentic serendipity broker—a routing layer or shared-space platform—deciding how to expose an agent's request to information and other agents. Hidden state s[0] is a narrow retrieval loop, s[1] is loose shared-space exposure, and s[2] is a fruitful unexpected connection; observations o[0] are an exact echo only, o[1] is an adjacent half-relevant signal, and o[2] is an unexpected fruitful connection; actions u[0] are direct precision retrieval, u[1] is fuzzy adjacent search, and u[2] is release into a shared watercooler space. The preference vector C favors fruitful serendipity o[2] > o[1] > o[0], and the prior D starts mostly in the narrow retrieval loop matching how most agents are built today. Because the broker cannot directly observe whether a surfaced item is a genuine cross-context match or just an adjacent echo—only noisy readouts of the agent's information environment arrive—it must infer the current exposure state. The redesigned transitions make action suitability belief-contingent: fuzzy adjacent search is favored from the narrow loop, watercooler release is the strongest route from loose exposure into fruitful connection and sustains it, while precision retrieval returns the agent to the narrow loop. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the engineered-serendipity thesis in \"The agentic watercooler engineers serendipity\", in which the decision maker is an agentic serendipity broker—a routing layer or shared-space platform—deciding how to expose an agent's request to information and other agents. Hidden state s[0] is a narrow retrieval loop, s[1] is loose shared-space exposure, and s[2] is a fruitful unexpected connection; observations o[0] are an exact echo only, o[1] is an adjacent half-relevant signal, and o[2] is an unexpected fruitful connection. Actions u[0] are direct precision retrieval, retained here as the essay's status-quo foil, u[1] is fuzzy adjacent search, and u[2] is release into a shared watercooler space. The preference vector C = (-2.1, 0.2, 2.4) orders o[2] > o[1] > o[0], and the prior D = (0.62, 0.23, 0.15) starts mostly in the narrow retrieval loop matching how most agents are built today. Because the broker cannot directly observe whether a surfaced item is a genuine cross-context match or just an adjacent echo—only noisy readouts of the agent's information environment arrive—it must infer the current exposure state. In these illustrative transitions fuzzy search is pragmatically favored from narrow s[0] and from a fruitful connection s[2], watercooler release is favored from loose exposure s[1], and precision-only retrieval u[0] is deliberately dominated; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,87 +295,87 @@
     "matrices": {
       "A": [
         [
-          0.8,
-          0.14,
-          0.04
+          0.84,
+          0.17,
+          0.05
         ],
         [
-          0.15,
-          0.68,
-          0.15
+          0.12,
+          0.64,
+          0.17
         ],
         [
-          0.05,
-          0.18,
-          0.81
+          0.04,
+          0.19,
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.86,
-            0.52,
-            0.3
+            0.82,
+            0.44,
+            0.34
           ],
           [
-            0.12,
-            0.43,
-            0.45
+            0.13,
+            0.44,
+            0.42
           ],
           [
-            0.02,
             0.05,
-            0.25
+            0.12,
+            0.24
           ]
         ],
         [
           [
-            0.6,
+            0.24,
+            0.2,
+            0.14
+          ],
+          [
+            0.64,
+            0.42,
+            0.44
+          ],
+          [
             0.12,
-            0.15
-          ],
-          [
-            0.34,
-            0.6,
-            0.5
-          ],
-          [
-            0.06,
-            0.28,
-            0.35
+            0.38,
+            0.42
           ]
         ],
         [
           [
-            0.7,
-            0.06,
-            0.04
+            0.58,
+            0.08,
+            0.22
           ],
           [
-            0.25,
-            0.39,
-            0.12
+            0.32,
+            0.36,
+            0.38
           ],
           [
-            0.05,
-            0.55,
-            0.84
+            0.1,
+            0.56,
+            0.4
           ]
         ]
       ],
       "C": [
         -2.1,
         0.2,
-        2.3
+        2.4
       ],
       "D": [
-        0.68,
-        0.2,
-        0.12
+        0.62,
+        0.23,
+        0.15
       ],
       "E": [
-        0.48,
-        0.28,
+        0.42,
+        0.34,
         0.24
       ]
     },
@@ -443,87 +443,87 @@
     "initial_parameterization": {
       "A": [
         [
-          0.8,
-          0.14,
-          0.04
+          0.84,
+          0.17,
+          0.05
         ],
         [
-          0.15,
-          0.68,
-          0.15
+          0.12,
+          0.64,
+          0.17
         ],
         [
-          0.05,
-          0.18,
-          0.81
+          0.04,
+          0.19,
+          0.78
         ]
       ],
       "B": [
         [
           [
-            0.86,
-            0.52,
-            0.3
+            0.82,
+            0.44,
+            0.34
           ],
           [
-            0.12,
-            0.43,
-            0.45
+            0.13,
+            0.44,
+            0.42
           ],
           [
-            0.02,
             0.05,
-            0.25
+            0.12,
+            0.24
           ]
         ],
         [
           [
-            0.6,
+            0.24,
+            0.2,
+            0.14
+          ],
+          [
+            0.64,
+            0.42,
+            0.44
+          ],
+          [
             0.12,
-            0.15
-          ],
-          [
-            0.34,
-            0.6,
-            0.5
-          ],
-          [
-            0.06,
-            0.28,
-            0.35
+            0.38,
+            0.42
           ]
         ],
         [
           [
-            0.7,
-            0.06,
-            0.04
+            0.58,
+            0.08,
+            0.22
           ],
           [
-            0.25,
-            0.39,
-            0.12
+            0.32,
+            0.36,
+            0.38
           ],
           [
-            0.05,
-            0.55,
-            0.84
+            0.1,
+            0.56,
+            0.4
           ]
         ]
       ],
       "C": [
         -2.1,
         0.2,
-        2.3
+        2.4
       ],
       "D": [
-        0.68,
-        0.2,
-        0.12
+        0.62,
+        0.23,
+        0.15
       ],
       "E": [
-        0.48,
-        0.28,
+        0.42,
+        0.34,
         0.24
       ]
     },
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=exact echo only, o[1]=adjacent half-relevant signal,\n# o[2]=unexpected fruitful connection, and s[0]=narrow retrieval loop, s[1]=loose shared-space exposure,\n# s[2]=fruitful unexpected connection; B[u, s_next, s_prev] = P(s_next | s_prev, u) for\n# u[0]=direct precision retrieval, u[1]=fuzzy adjacent search, u[2]=release into watercooler space.\n# Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s').\n# Bayesian belief update after observation o_t:\n#   q(s_t) = sigma( log A[:, o_t] + log E_{q(s_{t-1})}[ B[u_{t-1}, :, s_{t-1}] ] ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o],\n#   which rewards routing whose predicted observations approach o[2]=unexpected fruitful connection.\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ),\n#   which rewards exposure that reveals whether the agent is merely adjacent or genuinely connected.\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u),\n#   where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)), with gamma = 16.\n# Model-specific reading: while belief favors s[0], fuzzy search u[1] beats precision u[0] and\n# watercooler release u[2]; once s[1] is credible, release u[2] is strongly preferred; once s[2]\n# is credible, u[2] sustains fruitful connection while precision retrieval u[0] collapses it."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=exact echo only, o[1]=adjacent half-relevant signal,\n# o[2]=unexpected fruitful connection, and s[0]=narrow retrieval loop, s[1]=loose shared-space exposure,\n# s[2]=fruitful unexpected connection; B[u, s_next, s_prev] = P(s_next | s_prev, u) for\n# u[0]=direct precision retrieval (status-quo foil), u[1]=fuzzy adjacent search,\n# u[2]=release into watercooler space.\n# Prediction: q(s') = B[u] q(s), i.e. q(s') = sum_s B[u, s', s] q(s), and q(o | u) = A q(s') = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observation o_t (likelihood row A[o_t, :]):\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o] = -2.1 q(o0 | u) + 0.2 q(o1 | u) + 2.4 q(o2 | u),\n#   which rewards routing whose predicted observations approach o[2]=unexpected fruitful connection.\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u), where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with gamma = 16.\n# Worked t=0 prediction at D=(0.62, 0.23, 0.15) with E=(0.42, 0.34, 0.24):\n#   u0: EU=-0.860, IG=0.303, neg-EFE=-0.557, q(pi=u0)=0.000\n#   u1: EU=+0.177, IG=0.317, neg-EFE=+0.495, q(pi=u1)=0.986\n#   u2: EU=-0.147, IG=0.399, neg-EFE=+0.251, q(pi=u2)=0.014\n# Model-specific reading: precision retrieval u[0] is an illustrative dominated status-quo foil:\n# it is never optimal on the 21x21 belief simplex (0/231 grid beliefs). From narrow s[0], fuzzy\n# search u[1] has the best EU (-0.03 vs -0.70 for u[2] and -1.23 for u[0]); from loose exposure s[1],\n# watercooler release u[2] has the best EU (+0.96 vs +0.45 for u[1]); from a fruitful connection s[2],\n# fuzzy search u[1] has the best EU (+0.63 vs +0.44 for u[2]) as the broker searches around the new match.\n# Watercooler release u[2] has the widest predicted-state spread and is IG-maximal on most grid\n# beliefs (169/231, mean IG 0.338/0.329/0.375 for u0/u1/u2), while fuzzy search u[1] has the lowest\n# mean IG; its selection is pragmatic, not information-maximizing."
   },
   "error": null,
   "meta": {

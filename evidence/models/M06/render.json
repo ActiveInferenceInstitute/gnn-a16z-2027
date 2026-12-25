@@ -1,11 +1,11 @@
 {
   "status": "success",
   "data": {
-    "file": "/Users/4d/.t3/scratch/2026-12-24-create-a-new-activeinferenceinstitute-gnn-6df37e48/ideas/M06_self-improving-harness/model.gnn.md",
+    "file": "ideas/M06_self-improving-harness/model.gnn.md",
     "framework": "pymdp",
-    "output": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M06-7o88a6g9/render",
-    "render_dir": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M06-7o88a6g9/gnn-render-pg8xl73o",
-    "artifact": "/var/folders/vc/rgmbpjpj0dbg61vr54xjskc80000gn/T/gnn-evidence-M06-7o88a6g9/gnn-render-pg8xl73o/model.gnn/pymdp/Self-Improving_Harness_pymdp.py"
+    "output": "render",
+    "render_dir": "gnn-render-v0yw6vi3",
+    "artifact": "Self-Improving_Harness_pymdp.py"
   },
   "error": null,
   "meta": {

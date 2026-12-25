@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.8,
-        0.15,
-        0.05
+        0.87,
+        0.22,
+        0.04
       ],
       [
-        0.14,
-        0.7,
-        0.16
+        0.1,
+        0.63,
+        0.13
       ],
       [
-        0.06,
+        0.03,
         0.15,
-        0.79
+        0.83
       ]
     ],
     "B_matrix": [
       [
         [
-          0.9,
-          0.45,
-          0.2
+          0.24,
+          0.18,
+          0.26
+        ],
+        [
+          0.66,
+          0.52,
+          0.38
+        ],
+        [
+          0.1,
+          0.3,
+          0.36
+        ]
+      ],
+      [
+        [
+          0.56,
+          0.12,
+          0.22
+        ],
+        [
+          0.36,
+          0.38,
+          0.42
         ],
         [
           0.08,
           0.5,
-          0.35
-        ],
-        [
-          0.02,
-          0.05,
-          0.45
+          0.36
         ]
       ],
       [
         [
-          0.48,
-          0.12,
+          0.66,
+          0.16,
           0.18
         ],
         [
-          0.47,
-          0.58,
-          0.52
+          0.28,
+          0.42,
+          0.36
         ],
         [
-          0.05,
-          0.3,
-          0.3
-        ]
-      ],
-      [
-        [
-          0.78,
-          0.2,
-          0.04
-        ],
-        [
-          0.18,
-          0.35,
-          0.12
-        ],
-        [
-          0.04,
-          0.45,
-          0.84
+          0.06,
+          0.42,
+          0.46
         ]
       ]
     ],
     "C_vector": [
-      -2.3,
-      -0.1,
-      2.2
+      -2.4,
+      -0.3,
+      2.5
     ],
     "D_vector": [
-      0.67,
-      0.21,
-      0.12
+      0.64,
+      0.22,
+      0.14
     ],
     "E_vector": [
-      0.44,
-      0.32,
-      0.24
+      0.36,
+      0.36,
+      0.28
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief over s[0]=generic/moat-exposed, s[1]=reward model in calibration, s[2]=sovereign specialized intelligence"
+        "comment": "Current hidden-state belief over s[0]=generic/moat-exposed, s[1]=data-ready reward model calibrating, s[2]=sovereign specialized intelligence"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief over s'[0]=generic/moat-exposed, s'[1]=reward model in calibration, s'[2]=sovereign specialized intelligence"
+        "comment": "Next hidden-state belief over s'[0]=generic/moat-exposed, s'[1]=data-ready reward model calibrating, s'[2]=sovereign specialized intelligence"
       },
       {
         "name": "t",
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index: u[0]=share data or rent generic AI, u[1]=build proprietary reward model, u[2]=deploy and refine in production"
+        "comment": "Chosen action index: u[0]=make data and rubrics AI-ready, u[1]=train proprietary reward model, u[2]=deploy and refine in production"
       },
       {
         "name": "π",
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief over s[0]=generic/moat-exposed, s[1]=reward model in calibration, s[2]=sovereign specialized intelligence",
+        "comment": "Current hidden-state belief over s[0]=generic/moat-exposed, s[1]=data-ready reward model calibrating, s[2]=sovereign specialized intelligence",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief over s'[0]=generic/moat-exposed, s'[1]=reward model in calibration, s'[2]=sovereign specialized intelligence",
+        "comment": "Next hidden-state belief over s'[0]=generic/moat-exposed, s'[1]=data-ready reward model calibrating, s'[2]=sovereign specialized intelligence",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index: u[0]=share data or rent generic AI, u[1]=build proprietary reward model, u[2]=deploy and refine in production",
+        "comment": "Chosen action index: u[0]=make data and rubrics AI-ready, u[1]=train proprietary reward model, u[2]=deploy and refine in production",
         "index": 0,
         "role": "factor"
       },
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Sovereign Enterprise Reward Model",
-    "model_annotation": "A compact categorical Active Inference model of the enterprise-ownership thesis in \"In 2027, enterprises will take back ownership of their intelligence\", in which the decision maker is an enterprise AI lead, working with a vertical AI partner, deciding how to build and deploy intelligence on the company's proprietary data. Hidden state s[0] is generic and moat-exposed, s[1] is a proprietary reward model in calibration, and s[2] is sovereign specialized intelligence; observations o[0] are a data and rubric gap, o[1] are specialization gains emerging, and o[2] is defensible performance; actions u[0] share data or rent generic AI, u[1] build a proprietary reward model, and u[2] deploy and refine in production. The preference vector C favors defensible specialized performance o[2] > o[1] > o[0], and the prior D starts mostly in the generic moat-exposed state s[0] with residual uncertainty. Because the enterprise cannot directly observe whether its model is genuinely defensible on its own book of business—only noisy evaluation and rubric signals arrive—it must infer whether it is still generic, calibrating, or sovereign. The redesigned transitions make action suitability belief-contingent: building a reward model is favored from the generic state, production deployment and refinement is favored once calibration begins, and sharing data or renting generic AI erodes progress from every state. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
+    "model_annotation": "A compact categorical Active Inference model of the enterprise-ownership thesis in \"In 2027, enterprises will take back ownership of their intelligence\", in which the decision maker is an enterprise AI lead working with a vertical AI partner to turn proprietary data and employee judgment into sovereign specialized intelligence. Hidden state s[0] is generic and moat-exposed, s[1] is proprietary data and rubrics AI-ready with a reward model in calibration, and s[2] is sovereign specialized intelligence; observations o[0] are a data and rubric gap, o[1] are specialization gains emerging, and o[2] is defensible performance. Actions u[0] make proprietary data and rubrics AI-ready, u[1] train the proprietary reward model, and u[2] deploy and refine the model in production. The preference vector C = (-2.4, -0.3, 2.5) orders o[2] > o[1] > o[0], and the prior D = (0.64, 0.22, 0.14) starts heavily on generic s[0] with residual uncertainty. Because the enterprise cannot directly observe whether its model is genuinely defensible on its own book of business—only noisy evaluation and rubric signals arrive—it must infer whether it is generic, calibrating, or sovereign. In these illustrative transitions data preparation is pragmatically favored from s[0], training from s[1], and production refinement from s[2], while drift out of s[2] represents stale data and rubric review that keep the flywheel moving; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,88 +295,88 @@
     "matrices": {
       "A": [
         [
-          0.8,
-          0.15,
-          0.05
+          0.87,
+          0.22,
+          0.04
         ],
         [
-          0.14,
-          0.7,
-          0.16
+          0.1,
+          0.63,
+          0.13
         ],
         [
-          0.06,
+          0.03,
           0.15,
-          0.79
+          0.83
         ]
       ],
       "B": [
         [
           [
-            0.9,
-            0.45,
-            0.2
+            0.24,
+            0.18,
+            0.26
+          ],
+          [
+            0.66,
+            0.52,
+            0.38
+          ],
+          [
+            0.1,
+            0.3,
+            0.36
+          ]
+        ],
+        [
+          [
+            0.56,
+            0.12,
+            0.22
+          ],
+          [
+            0.36,
+            0.38,
+            0.42
           ],
           [
             0.08,
             0.5,
-            0.35
-          ],
-          [
-            0.02,
-            0.05,
-            0.45
+            0.36
           ]
         ],
         [
           [
-            0.48,
-            0.12,
+            0.66,
+            0.16,
             0.18
           ],
           [
-            0.47,
-            0.58,
-            0.52
+            0.28,
+            0.42,
+            0.36
           ],
           [
-            0.05,
-            0.3,
-            0.3
-          ]
-        ],
-        [
-          [
-            0.78,
-            0.2,
-            0.04
-          ],
-          [
-            0.18,
-            0.35,
-            0.12
-          ],
-          [
-            0.04,
-            0.45,
-            0.84
+            0.06,
+            0.42,
+            0.46
           ]
         ]
       ],
       "C": [
-        -2.3,
-        -0.1,
-        2.2
+        -2.4,
+        -0.3,
+        2.5
       ],
       "D": [
-        0.67,
-        0.21,
-        0.12
+        0.64,
+        0.22,
+        0.14
       ],
       "E": [
-        0.44,
-        0.32,
-        0.24
+        0.36,
+        0.36,
+        0.28
       ]
     },
     "matrix_provenance": {
@@ -443,88 +443,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.8,
-          0.15,
-          0.05
+          0.87,
+          0.22,
+          0.04
         ],
         [
-          0.14,
-          0.7,
-          0.16
+          0.1,
+          0.63,
+          0.13
         ],
         [
-          0.06,
+          0.03,
           0.15,
-          0.79
+          0.83
         ]
       ],
       "B": [
         [
           [
-            0.9,
-            0.45,
-            0.2
+            0.24,
+            0.18,
+            0.26
+          ],
+          [
+            0.66,
+            0.52,
+            0.38
+          ],
+          [
+            0.1,
+            0.3,
+            0.36
+          ]
+        ],
+        [
+          [
+            0.56,
+            0.12,
+            0.22
+          ],
+          [
+            0.36,
+            0.38,
+            0.42
           ],
           [
             0.08,
             0.5,
-            0.35
-          ],
-          [
-            0.02,
-            0.05,
-            0.45
+            0.36
           ]
         ],
         [
           [
-            0.48,
-            0.12,
+            0.66,
+            0.16,
             0.18
           ],
           [
-            0.47,
-            0.58,
-            0.52
+            0.28,
+            0.42,
+            0.36
           ],
           [
-            0.05,
-            0.3,
-            0.3
-          ]
-        ],
-        [
-          [
-            0.78,
-            0.2,
-            0.04
-          ],
-          [
-            0.18,
-            0.35,
-            0.12
-          ],
-          [
-            0.04,
-            0.45,
-            0.84
+            0.06,
+            0.42,
+            0.46
           ]
         ]
       ],
       "C": [
-        -2.3,
-        -0.1,
-        2.2
+        -2.4,
+        -0.3,
+        2.5
       ],
       "D": [
-        0.67,
-        0.21,
-        0.12
+        0.64,
+        0.22,
+        0.14
       ],
       "E": [
-        0.44,
-        0.32,
-        0.24
+        0.36,
+        0.36,
+        0.28
       ]
     },
     "model_kind": "discrete",
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=data and rubric gap, o[1]=specialization gains emerging,\n# o[2]=defensible performance, and s[0]=generic/moat-exposed, s[1]=reward model in calibration,\n# s[2]=sovereign specialized intelligence; B[u, s_next, s_prev] = P(s_next | s_prev, u) for\n# u[0]=share data or rent generic AI, u[1]=build proprietary reward model, u[2]=deploy and refine in production.\n# Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s').\n# Bayesian belief update after observation o_t:\n#   q(s_t) = sigma( log A[:, o_t] + log E_{q(s_{t-1})}[ B[u_{t-1}, :, s_{t-1}] ] ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o],\n#   which rewards moves whose predicted observations approach o[2]=defensible performance.\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ),\n#   which rewards evaluation that separates generic, calibrating, and sovereign states.\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u),\n#   where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)), with gamma = 16.\n# Model-specific reading: from s[0], building the proprietary reward model u[1] beats renting u[0]\n# and premature deployment u[2]; from s[1], deployment u[2] is strongest; from s[2], u[2] maintains\n# sovereignty while u[0] erodes the moat."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=data and rubric gap, o[1]=specialization gains emerging,\n# o[2]=defensible performance, and s[0]=generic/moat-exposed, s[1]=data and rubrics AI-ready\n# with reward model calibrating, s[2]=sovereign specialized intelligence;\n# B[u, s_next, s_prev] = P(s_next | s_prev, u) for u[0]=make data and rubrics AI-ready,\n# u[1]=train proprietary reward model, u[2]=deploy and refine in production.\n# Prediction: q(s') = B[u] q(s), i.e. q(s') = sum_s B[u, s', s] q(s), and q(o | u) = A q(s') = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observation o_t (likelihood row A[o_t, :]):\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o] = -2.4 q(o0 | u) - 0.3 q(o1 | u) + 2.5 q(o2 | u),\n#   which rewards moves whose predicted observations approach o[2]=defensible performance.\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u), where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with gamma = 16.\n# Worked t=0 prediction at D=(0.64, 0.22, 0.14) with E=(0.36, 0.36, 0.28):\n#   u0: EU=-0.321, IG=0.336, neg-EFE=+0.015, q(pi=u0)=0.924\n#   u1: EU=-0.566, IG=0.420, neg-EFE=-0.146, q(pi=u1)=0.071\n#   u2: EU=-0.718, IG=0.418, neg-EFE=-0.300, q(pi=u2)=0.005\n# Model-specific reading: at pure s[0] data preparation u[0] has the best EU (-0.52 vs -1.11 and -1.33);\n# at s[1] training u[1] has the best EU (+0.59 vs +0.34 for u[2]); at s[2] production refinement u[2]\n# has the best EU (+0.40). Over the 21x21 belief simplex all three actions are optimal on some\n# region (74/90/67 grid beliefs), and deployment/refinement u[2] is IG-maximal on most grid beliefs\n# (174/231; mean IG 0.373/0.418/0.424 for u0/u1/u2), while data preparation u[0] has the lowest mean\n# IG. The policy is driven by pragmatic EU; the higher information gain of deployment is not the\n# reason early data preparation is chosen."
   },
   "error": null,
   "meta": {

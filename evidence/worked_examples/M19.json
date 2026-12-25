@@ -27,77 +27,77 @@
     "observation_index": 1,
     "observation_label": "Testable lead",
     "prior_D": [
-      0.55,
-      0.3,
-      0.15
+      0.62,
+      0.24,
+      0.14
     ],
     "posterior_q0": [
-      0.31147536635398865,
-      0.6080477237701416,
-      0.08047690987586975
+      0.3243647813796997,
+      0.591928243637085,
+      0.08370701968669891
     ],
-    "prior_predictive_expected_preference": -0.29500000000000004,
-    "observed_preference_C_o0": 0.5,
+    "prior_predictive_expected_preference": -0.6928000000000003,
+    "observed_preference_C_o0": 0.4,
     "actions": [
       {
         "index": 0,
         "action_label": "Run forward simulation",
         "predicted_next_state": [
-          0.43481368660926817,
-          0.38512668788433074,
-          0.18005962550640106
+          0.39808674067258837,
+          0.4359641280770302,
+          0.16594917595386505
         ],
         "predicted_observation": [
-          0.39928105690479276,
-          0.3769114808082581,
-          0.22380746228694914
+          0.42965265053510665,
+          0.3700203363776208,
+          0.2003270577907562
         ],
-        "expected_utility": -0.05058771768808368,
-        "info_gain": 0.33585330109787004,
-        "neg_efe": 0.28526558340978636,
-        "policy_probability": 3.059781683246559e-07,
-        "pymdp_neg_efe": 0.28526556491851807,
-        "pymdp_policy_probability": 3.0597914246754954e-07
+        "expected_utility": -0.3164427579283715,
+        "info_gain": 0.2742844770105062,
+        "neg_efe": -0.04215828091786533,
+        "policy_probability": 6.680416393230636e-05,
+        "pymdp_neg_efe": -0.04215812683105469,
+        "pymdp_policy_probability": 6.680427031824365e-05
       },
       {
         "index": 1,
         "action_label": "Ask inverse question",
         "predicted_next_state": [
-          0.09779433816671372,
-          0.6011326286196709,
-          0.3010730332136154
+          0.2544394764304161,
+          0.3853512862324715,
+          0.360209282040596
         ],
         "predicted_observation": [
-          0.18254783891439438,
-          0.4815442576915026,
-          0.33590790339410304
+          0.3336693740725517,
+          0.3475868607401848,
+          0.318743809890747
         ],
-        "expected_utility": 0.7154462095022202,
-        "info_gain": 0.2626934920320134,
-        "neg_efe": 0.9781397015342336,
-        "policy_probability": 0.013310111080061651,
-        "pymdp_neg_efe": 0.9781396985054016,
-        "pymdp_policy_probability": 0.013310156762599945
+        "expected_utility": 0.1699472650742529,
+        "info_gain": 0.3004396171878544,
+        "neg_efe": 0.4703868822621073,
+        "policy_probability": 0.19704332947878073,
+        "pymdp_neg_efe": 0.4703868627548218,
+        "pymdp_policy_probability": 0.1970430463552475
       },
       {
         "index": 2,
         "action_label": "Run fast physical check",
         "predicted_next_state": [
-          0.23688521981239322,
-          0.18919522762298585,
-          0.573919552564621
+          0.30813157856464385,
+          0.19040359765291215,
+          0.5014648684859275
         ],
         "predicted_observation": [
-          0.23326078557968144,
-          0.2769664660096169,
-          0.48977274841070184
+          0.3524365043520927,
+          0.24903917440772055,
+          0.3985243659436702
         ],
-        "expected_utility": 0.8963935328722001,
-        "info_gain": 0.36225573510872683,
-        "neg_efe": 1.258649267980927,
-        "policy_probability": 0.9866895829417701,
-        "pymdp_neg_efe": 1.2586491107940674,
-        "pymdp_policy_probability": 0.986689567565918
+        "expected_utility": 0.28071383845329256,
+        "info_gain": 0.2992418309920617,
+        "neg_efe": 0.5799556694453543,
+        "policy_probability": 0.802889866357287,
+        "pymdp_neg_efe": 0.5799557566642761,
+        "pymdp_policy_probability": 0.8028901219367981
       }
     ],
     "selected_action_index": 2,
@@ -105,9 +105,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 2,
     "highest_policy_probability_action_label": "Run fast physical check",
-    "max_abs_efe_error": 1.5718685952847977e-07,
-    "max_abs_policy_probability_error": 4.5682538293845276e-08,
-    "interpretation": "At t=0 the observation o_1='Testable lead' (C=+0.5000) updates the prior D=(0.5500, 0.3000, 0.1500) to q_0=(0.3115, 0.6080, 0.0805). Action u_2='Run fast physical check' has the highest computed policy probability (0.986690), combining EU=+0.896394 and IG=+0.362256 (neg-EFE=+1.258649). The sampled action was the same, u_2='Run fast physical check' (policy probability 0.986690). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.5408681064421614e-07,
+    "max_abs_policy_probability_error": 2.8312353322901274e-07,
+    "interpretation": "At t=0 the observation o_1='Testable lead' (C=+0.4000) updates the prior D=(0.6200, 0.2400, 0.1400) to q_0=(0.3244, 0.5919, 0.0837). Action u_2='Run fast physical check' has the highest computed policy probability (0.802890), combining EU=+0.280714 and IG=+0.299242 (neg-EFE=+0.579956). The sampled action was the same, u_2='Run fast physical check' (policy probability 0.802890). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

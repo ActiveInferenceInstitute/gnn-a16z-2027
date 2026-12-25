@@ -27,77 +27,77 @@
     "observation_index": 0,
     "observation_label": "Unlisted or stalled response",
     "prior_D": [
-      0.76,
-      0.18,
+      0.78,
+      0.16,
       0.06
     ],
     "posterior_q0": [
-      0.9496747255325317,
-      0.046217042952775955,
-      0.004108181223273277
+      0.9121365547180176,
+      0.07079646736383438,
+      0.01706700399518013
     ],
-    "prior_predictive_expected_preference": -0.8760599999999998,
-    "observed_preference_C_o0": -2.2,
+    "prior_predictive_expected_preference": -0.86873,
+    "observed_preference_C_o0": -1.9,
     "actions": [
       {
         "index": 0,
         "action_label": "Require formal onboarding",
         "predicted_next_state": [
-          0.7680143410898745,
-          0.17905853180214765,
-          0.05292707681655884
+          0.8199747347086668,
+          0.12914033368229866,
+          0.05088495768606663
         ],
         "predicted_observation": [
-          0.5896263318385929,
-          0.29740070363786075,
-          0.11297291423212738
+          0.652099889498949,
+          0.2593084776692092,
+          0.0885916589088738
         ],
-        "expected_utility": -0.8999371669152938,
-        "info_gain": 0.18511684134930317,
-        "neg_efe": -0.7148203255659906,
-        "policy_probability": 8.315104240384066e-08,
-        "pymdp_neg_efe": -0.7148203253746033,
-        "pymdp_policy_probability": 8.31511002274965e-08
+        "expected_utility": -0.9273993254973366,
+        "info_gain": 0.09767963730761023,
+        "neg_efe": -0.8297196881897264,
+        "policy_probability": 1.2077887733425654e-05,
+        "pymdp_neg_efe": -0.8297197818756104,
+        "pymdp_policy_probability": 1.2077897736162413e-05
       },
       {
         "index": 1,
         "action_label": "Contact on existing channels",
         "predicted_next_state": [
-          0.2887641083449125,
-          0.579774020947516,
-          0.13146182041615248
+          0.30906448267400266,
+          0.5947282073646784,
+          0.09620733603835106
         ],
         "predicted_observation": [
-          0.3030223750505596,
-          0.4730105891373009,
-          0.22396698552072047
+          0.4125489357277751,
+          0.4329356622822582,
+          0.15451542806699872
         ],
-        "expected_utility": 0.06258343760300428,
-        "info_gain": 0.26678984746913526,
-        "neg_efe": 0.32937328507213953,
-        "policy_probability": 0.9990260417476182,
-        "pymdp_neg_efe": 0.32937324047088623,
-        "pymdp_policy_probability": 0.9990260601043701
+        "expected_utility": -0.24908798810835928,
+        "info_gain": 0.1431868569567084,
+        "neg_efe": -0.10590113115165087,
+        "policy_probability": 0.9991339413013312,
+        "pymdp_neg_efe": -0.10590122640132904,
+        "pymdp_policy_probability": 0.9991340041160583
       },
       {
         "index": 2,
         "action_label": "Coordinate purchase",
         "predicted_next_state": [
-          0.537233798224479,
-          0.32649091091007,
-          0.13627524057403206
+          0.6548925552517175,
+          0.24566372364759445,
+          0.09944374717772007
         ],
         "predicted_observation": [
-          0.4466053189633415,
-          0.35874438441097745,
-          0.1946502463342622
+          0.571306207999587,
+          0.30387889564111825,
+          0.12481492243632675
         ],
-        "expected_utility": -0.37492896757848576,
-        "info_gain": 0.30034916307864684,
-        "neg_efe": -0.07457980449983892,
-        "policy_probability": 0.0009738751013394427,
-        "pymdp_neg_efe": -0.07457992434501648,
-        "pymdp_policy_probability": 0.0009738739463500679
+        "expected_utility": -0.6741434628007932,
+        "info_gain": 0.1539037485955876,
+        "neg_efe": -0.5202397142052055,
+        "policy_probability": 0.0008539808109353428,
+        "pymdp_neg_efe": -0.5202396512031555,
+        "pymdp_policy_probability": 0.0008539828704670072
       }
     ],
     "selected_action_index": 1,
@@ -105,9 +105,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Contact on existing channels",
-    "max_abs_efe_error": 1.1984517755969648e-07,
-    "max_abs_policy_probability_error": 1.8356751896320134e-08,
-    "interpretation": "At t=0 the observation o_0='Unlisted or stalled response' (C=-2.2000) updates the prior D=(0.7600, 0.1800, 0.0600) to q_0=(0.9497, 0.0462, 0.0041). Action u_1='Contact on existing channels' has the highest computed policy probability (0.999026), combining EU=+0.062583 and IG=+0.266790 (neg-EFE=+0.329373). The sampled action was the same, u_1='Contact on existing channels' (policy probability 0.999026). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 9.52496781725376e-08,
+    "max_abs_policy_probability_error": 6.281472719749104e-08,
+    "interpretation": "At t=0 the observation o_0='Unlisted or stalled response' (C=-1.9000) updates the prior D=(0.7800, 0.1600, 0.0600) to q_0=(0.9121, 0.0708, 0.0171). Action u_1='Contact on existing channels' has the highest computed policy probability (0.999134), combining EU=-0.249088 and IG=+0.143187 (neg-EFE=-0.105901). The sampled action was the same, u_1='Contact on existing channels' (policy probability 0.999134). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

@@ -24,90 +24,90 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Early human evidence",
+    "observation_index": 0,
+    "observation_label": "Access barrier",
     "prior_D": [
-      0.55,
-      0.3,
-      0.15
+      0.64,
+      0.22,
+      0.14
     ],
     "posterior_q0": [
-      0.19453376531600952,
-      0.7524115443229675,
-      0.05305466055870056
+      0.9578230977058411,
+      0.03741496428847313,
+      0.004761905409395695
     ],
-    "prior_predictive_expected_preference": -0.2541,
-    "observed_preference_C_o0": 0.5,
+    "prior_predictive_expected_preference": -0.6572,
+    "observed_preference_C_o0": -2.0,
     "actions": [
       {
         "index": 0,
         "action_label": "Advance brain-delivery medicine",
         "predicted_next_state": [
-          0.13448552787303925,
-          0.42869773954153056,
-          0.4368167027831078
+          0.1572925119660795,
+          0.729414942190051,
+          0.11329251324757934
         ],
         "predicted_observation": [
-          0.18188424026966094,
-          0.39722748221457005,
-          0.42088824771344663
+          0.21362475501410663,
+          0.5159628403069451,
+          0.2704123720826581
         ],
-        "expected_utility": 0.6173970010712744,
-        "info_gain": 0.45496650794053445,
-        "neg_efe": 1.0723635090118089,
-        "policy_probability": 0.22838395864734967,
-        "pymdp_neg_efe": 1.0723634958267212,
-        "pymdp_policy_probability": 0.22838379442691803
+        "expected_utility": 0.4256391287071072,
+        "info_gain": 0.27460186164565714,
+        "neg_efe": 0.7002409903527643,
+        "policy_probability": 0.9998654882197059,
+        "pymdp_neg_efe": 0.7002408504486084,
+        "pymdp_policy_probability": 0.9998655319213867
       },
       {
         "index": 1,
         "action_label": "Advance invasive BCI implants",
         "predicted_next_state": [
-          0.17202572375535966,
-          0.272990345954895,
-          0.5549839004874229
+          0.6533877336606384,
+          0.25767346113920214,
+          0.08893877260386944
         ],
         "predicted_observation": [
-          0.1994598054885864,
-          0.2929035285115242,
-          0.5076366361975669
+          0.6025273271873594,
+          0.2448783594500274,
+          0.15259428076632323
         ],
-        "expected_utility": 0.6794266544878483,
-        "info_gain": 0.46456575527803856,
-        "neg_efe": 1.143992409765887,
-        "policy_probability": 0.6428201744750139,
-        "pymdp_neg_efe": 1.1439924240112305,
-        "pymdp_policy_probability": 0.6428203582763672
+        "expected_utility": -0.7469080569637939,
+        "info_gain": 0.3842952954095167,
+        "neg_efe": -0.36261276155427724,
+        "policy_probability": 3.893530546271047e-08,
+        "pymdp_neg_efe": -0.3626129627227783,
+        "pymdp_policy_probability": 3.893531186349719e-08
       },
       {
         "index": 2,
         "action_label": "Advance noninvasive interfaces",
         "predicted_next_state": [
-          0.13754019290208816,
-          0.4393890544772148,
-          0.42307072281837466
+          0.444625835698098,
+          0.45774148156866434,
+          0.09763265013694764
         ],
         "predicted_observation": [
-          0.18518327748775482,
-          0.4043906632214785,
-          0.41042602948844437
+          0.4389975365739316,
+          0.3596995800727979,
+          0.20130285075698048
         ],
-        "expected_utility": 0.5996203903093935,
-        "info_gain": 0.4560295019227213,
-        "neg_efe": 1.0556498922321147,
-        "policy_probability": 0.12879586687763642,
-        "pymdp_neg_efe": 1.0556498765945435,
-        "pymdp_policy_probability": 0.12879587709903717
+        "expected_utility": -0.25527901144610715,
+        "info_gain": 0.41581372979856124,
+        "neg_efe": 0.1605347183524541,
+        "policy_probability": 0.00013447284498858118,
+        "pymdp_neg_efe": 0.1605345904827118,
+        "pymdp_policy_probability": 0.00013447283708956093
       }
     ],
-    "selected_action_index": 1,
-    "selected_action_label": "Advance invasive BCI implants",
+    "selected_action_index": 0,
+    "selected_action_label": "Advance brain-delivery medicine",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 1,
-    "highest_policy_probability_action_label": "Advance invasive BCI implants",
-    "max_abs_efe_error": 1.5637571237903103e-08,
-    "max_abs_policy_probability_error": 1.8380135324846947e-07,
-    "interpretation": "At t=0 the observation o_1='Early human evidence' (C=+0.5000) updates the prior D=(0.5500, 0.3000, 0.1500) to q_0=(0.1945, 0.7524, 0.0531). Action u_1='Advance invasive BCI implants' has the highest computed policy probability (0.642820), combining EU=+0.679427 and IG=+0.464566 (neg-EFE=+1.143992). The sampled action was the same, u_1='Advance invasive BCI implants' (policy probability 0.642820). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Advance brain-delivery medicine",
+    "max_abs_efe_error": 2.0116850107942952e-07,
+    "max_abs_policy_probability_error": 4.3701680829677514e-08,
+    "interpretation": "At t=0 the observation o_0='Access barrier' (C=-2.0000) updates the prior D=(0.6400, 0.2200, 0.1400) to q_0=(0.9578, 0.0374, 0.0048). Action u_0='Advance brain-delivery medicine' has the highest computed policy probability (0.999865), combining EU=+0.425639 and IG=+0.274602 (neg-EFE=+0.700241). The sampled action was the same, u_0='Advance brain-delivery medicine' (policy probability 0.999865). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,
