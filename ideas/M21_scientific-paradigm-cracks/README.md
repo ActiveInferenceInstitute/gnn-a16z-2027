@@ -2,13 +2,15 @@
 
 # M21 — Cracks in the scientific paradigm begin to show
 
-> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
-> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
-> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
-> matrices), then rerun the builder.
+> **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
+> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
+> v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
+> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
+> edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
+> the builder.
 
-[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
+[Ideas catalog](../README.md) · [Formalisms](../../docs/formalisms.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Robustness](../../docs/robustness_analysis.md) · [State contingency](../../docs/state_contingency_analysis.md) · [Visualization](../../docs/visualization.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -29,32 +31,187 @@
 
 ## Figure
 
-![Model 21 (M21) — Anomaly-Replication Paradigm Probe](../../manuscript/figures/models/M21.png)
+![Model 21 (M21) — Anomaly-Replication Paradigm Probe: six-panel evidence figure](../../manuscript/figures/models/M21.png)
 
-[Figure file](../../manuscript/figures/models/M21.png) · Six-panel evidence-grounded
-visualization of the GNN generative model, closed-loop belief updating, and
-active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+**Model 21 (M21) — Anomaly-Replication Paradigm Probe.** Six-panel evidence figure for the Big Idea “Cracks in the scientific paradigm begin to show” (Tom Hollands; Life, Reengineered), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M21/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — likelihood `A[o,s]`; **B** — dynamics `B[u,s′,s]` (action slices u0–u2; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0 = Dismissed fringe anomaly; s1 = Independently replicated result; s2 = Paradigm-crack anomaly; o0 = Dismissible anomaly; o1 = Replication in progress; o2 = Firm replicated result; u0 = Dismiss as fringe; u1 = Attempt independent replication; u2 = Seek theoretical reconciliation. The model is a coarse illustrative 3×3×3 categorical POMDP with hand-authored priors, not an empirical forecast, fitted model, or test of the a16z thesis.
+
+[PNG](../../manuscript/figures/models/M21.png) · [vector PDF](../../manuscript/figures/models_pdf/M21.pdf) · [Visualization format](../../docs/visualization.md)
+
+## Auto-numbered formal model
+
+These equations instantiate the shared family definitions for this model from `evidence/models/M21/extracted.json` (`A`, `B`, `C`, `D`, `E`) and the recorded precision `gamma` and first posterior belief `q0 = simulation.beliefs[0]` in `evidence/models/M21/simulation.json`. Numbers (M21.1)–(M21.5) are generated automatically by `gnn_a16z_2027.formalisms.model_equations_for`; shared definitions, the symbol table, and global equations live in [`docs/formalisms.md`](../../docs/formalisms.md) and the paper.
+
+### Instantiated one-step EFE equations for M21
+
+These equations instantiate the shared family definitions for **M21: Anomaly-Replication Paradigm Probe** at the recorded or supplied belief $q_0$; they are not a fitted model-specific law. The policy precision is $\gamma = 16$.
+
+*Index legend:* `s_0 = Dismissed fringe anomaly`; `s_1 = Independently replicated result`; `s_2 = Paradigm-crack anomaly`; `o_0 = Dismissible anomaly`; `o_1 = Replication in progress`; `o_2 = Firm replicated result`; `u_0 = Dismiss as fringe`; `u_1 = Attempt independent replication`; `u_2 = Seek theoretical reconciliation`
+
+**M21.1 Prediction and observation prediction.**
+
+At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Dismiss as fringe`, `Attempt independent replication`, and `Seek theoretical reconciliation`.
+
+$$
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.910284, 0.0787746, 0.0109409)
+\qquad \text{(M21.1)}
+$$
+
+**M21.2 Bayesian belief update.**
+
+The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
+
+$$
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.64, 0.24, 0.12)
+\qquad \text{(M21.2)}
+$$
+
+**M21.3 Expected utility.**
+
+The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
+
+$$
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.2, 0.4, 2.2)
+\qquad \text{(M21.3)}
+$$
+
+**M21.4 Expected state information gain.**
+
+This is the mutual information between the predicted next state and the predicted observation under action $u$; zero-probability terms contribute 0.
+
+$$
+IG(u) = \sum_{s'=0}^{2}\sum_{o=0}^{2} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
+\qquad \text{(M21.4)}
+$$
+
+**M21.5 Negative expected free energy and policy posterior.**
+
+The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
+
+$$
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.44, 0.32, 0.24)
+\qquad \text{(M21.5)}
+$$
+
+## Worked one-step example (t = 0)
+
+At `t = 0` the observation is `o0` — “Dismissible anomaly” (index 0, C = -2.200); the prior is `D = (0.6400, 0.2400, 0.1200)` and the posterior after that observation is `q0 = (0.9103, 0.0788, 0.0109)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.701. Values are copied from [`evidence/worked_examples/M21.json`](../../evidence/worked_examples/M21.json).
+
+| Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| u0 — Dismiss as fringe | (0.854, 0.109, 0.037) | (0.687, 0.205, 0.108) | -1.193 | +0.132 | -1.061 | 0.440 | 4.26e-11 | yes (max \|Δ\| = 1.87e-07) |
+| **u1 — Attempt independent replication** (selected) | (0.330, 0.365, 0.305) | (0.338, 0.338, 0.323) | +0.103 | +0.348 | +0.451 | 0.320 | 0.9895 | yes (max \|Δ\| = 6.27e-08) |
+| u2 — Seek theoretical reconciliation | (0.391, 0.402, 0.207) | (0.388, 0.353, 0.259) | -0.141 | +0.326 | +0.184 | 0.240 | 0.0105 | yes (max \|Δ\| = 7.00e-08) |
+
+Highest policy probability at t = 0: u1 — Attempt independent replication, `q(π=u1) = 0.9895`, with EU = +0.103, IG = +0.348, and neg-EFE = +0.451 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Attempt independent replication (matches highest-probability action: yes). Max |Δneg-EFE| = 1.87e-07; max |Δq(π)| = 6.27e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 ## Active inference reading
 
-This reading is the model author's explanation of how the illustrative model performs
-Active Inference; it is design intent, not a result.
+This reading is the model author's design intent for how the illustrative model is meant
+to perform Active Inference; it is authored prose, not an observed result or an empirical
+claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The research lead must infer the epistemic status of an anomalous claim: whether it is a dismissible fringe anomaly, an independently replicated result, or a paradigm-crack anomaly that resists existing theory. Evidence is noisy and mixed, so the status must be inferred from partial replication signals.
+The research lead must infer the epistemic status of an anomalous claim: whether it is a dismissible fringe anomaly, an independently replicated result, or a paradigm-crack anomaly that resists existing theory. Evidence is noisy and mixed, so the status must be inferred from partial replication signals rather than observed directly.
 
 ### Epistemic value
 
-Independent replication resolves whether a fringe claim is artifact or real, and theoretical reconciliation tests whether a replicated result genuinely resists existing explanations; expected state information gain rewards the probing action that most reduces uncertainty about the anomaly's status.
+Independent replication (u1) is IG-maximal at pure fringe s0 (0.349) and pure replicated-result s1 (0.333), wins IG on 86 of 231 belief-simplex grid points, and has mean IG 0.322, essentially tied with theoretical reconciliation u2 (0.324) while clearly above dominated dismissal u0 (0.248). On mixed beliefs u2 is slightly more informative on average because attempting reconciliation can reveal whether a claim resists existing theory; at pure crack s2 the IG maximum is actually u0 (0.315), but u0 is pragmatically dominated and u1 is chosen on expected utility (0.430 versus -0.153 for u2) plus strong IG (0.268).
 
 ### Pragmatic value
 
-C prefers firm replicated results (o2) over replication in progress (o1) over dismissible anomalies (o0). Replication moves fringe claims to replicated results, theoretical reconciliation moves replicated results to paradigm cracks, and dismissal pulls results back toward the fringe.
+C=(-2.2, 0.4, 2.2) prefers firm replicated results (o2) over replication in progress (o1) over dismissible anomalies (o0). Replication moves a fringe claim into replicated or crack outcomes (s2=0.30 from s0), theoretical reconciliation converts a replicated result into a paradigm crack with probability 0.76, and dismissal drives almost all mass to o0 (s0=0.88 from s0), making u0 dominated.
 
 ### Policy reading
 
-The active-inference policy should replicate when the anomaly is still dismissed fringe, shift to theoretical reconciliation once a result is replicated, and continue confirming a paradigm crack rather than dismissing it; dismissal is the habit prior but has low expected utility, so the policy should almost never choose it.
+Design intent: replicate at pure fringe s0 (p=0.998), seek theoretical reconciliation at pure replicated-result s1 (p=1.000), and continue confirming a paradigm crack with replication at pure s2 (p=1.000); dismiss as fringe (u0) is a deliberately dominated illustrative status-quo foil that is never optimal on the 21x21 grid and is not selected in any seed-0-4 rollout. On the seed-0 20-step rollout u1=12 and u2=8 (linear max share 0.60), switching as noisy observations move the belief between replicated-results and crack states; across seeds 0-4 counts are [0,12,8], [0,13,7], [0,11,9], [0,12,8], [0,11,9], all runs pass the recorded criteria with max share <=0.65, and seed-0 top-versus-second policy margins are at least 0.60.
+
+## Active inference evidence (v3)
+
+### Seed-0 official rollout (v3)
+
+| Diagnostic | Value |
+| --- | --- |
+| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 20 steps |
+| Action counts (seed 0) | u0 Dismiss as fringe = 0; u1 Attempt independent replication = 12; u2 Seek theoretical reconciliation = 8 |
+| Distinct actions (of 3, descriptive) | 2 |
+| Normalized action entropy | 0.613 |
+| Max single-action share | 0.600 |
+| Preference gain | +1.041 |
+| Mean chosen expected utility (EU) | 0.489 |
+| Mean chosen information gain (IG) | 0.303 |
+| Mean chosen neg-EFE | 0.792 |
+| Policy entropy (normalized mean) | 0.122 |
+| Belief entropy, initial → final | 0.305 → 0.660 (reduction -0.355) |
+| EFE recomputation max abs error | 2.10e-07 |
+
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.600 ≤ 0.8); preference-gain check met (PG +1.041 > 0); EFE-consistency check met (max |Δneg-EFE| 2.10e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
+are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus dashboard is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast (`v1_baseline` -> v3 refined, seed 0; raw EU/PG are in arbitrary
+per-model nats, so compare directions and scale-free values rather than raw magnitudes):
+
+| Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
+| --- | --- | --- |
+| Distinct actions (of 3) | 1 | 2 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.600 (met) |
+| Normalized action entropy | 0.000 | 0.613 |
+| Preference gain (raw nats) | +1.387 | +1.041 |
+| Mean chosen EU (raw nats) | 1.146 | 0.489 |
+| Mean chosen IG | 0.192 | 0.303 |
+
+Per-model analysis: [`evidence/active_inference/M21.json`](../../evidence/active_inference/M21.json). Recomputed from `evidence/models/M21/extracted.json`, `evidence/models/M21/simulation.json`.
+
+### Multi-seed robustness (seeds 0–4)
+
+Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
+
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.589–0.626 (mean 0.613); preference gain +1.041–+1.961 (mean +1.313); max action share 0.550–0.650 (mean 0.590).
+
+| Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0 | 0 / 12 / 8 | 2 | 0.613 | +1.041 | 0.600 | met |
+| 1 | 0 / 13 / 7 | 2 | 0.589 | +1.091 | 0.650 | met |
+| 2 | 0 / 11 / 9 | 2 | 0.626 | +1.431 | 0.550 | met |
+| 3 | 0 / 12 / 8 | 2 | 0.613 | +1.041 | 0.600 | met |
+| 4 | 0 / 11 / 9 | 2 | 0.626 | +1.961 | 0.550 | met |
+
+Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
+
+### State contingency (belief-simplex grid)
+
+Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not a gate:
+
+| Grid diagnostic | u0 — Dismiss as fringe | u1 — Attempt independent replication | u2 — Seek theoretical reconciliation |
+| --- | ---: | ---: | ---: |
+| Policy-argmax grid points (of 231) | 0 (0.0%) | 130 (56.3%) | 101 (43.7%) |
+| Best-IG grid points | 5 | 86 | 140 |
+| Observed seed-0 action counts | 0 | 12 | 8 |
+
+`n_optimal_actions = 2/3` (normalized simplex action entropy 0.624); grid-optimal actions: u1 (Attempt independent replication), u2 (Seek theoretical reconciliation); observed seed-0 actions: u1 (Attempt independent replication), u2 (Seek theoretical reconciliation); unused in seed 0: u0 (Dismiss as fringe); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+
+Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+This model uses two of the three actions in its seed-0 rollout; the unused action is never policy-optimal on the grid (a documented dominated foil), while every observed action is grid-optimal somewhere.
+
+### Scale-free payoff
+
+| Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
+| --- | ---: | ---: | ---: |
+| Normalized preference gain `PG / range(C)` | 0.347 | 0.237 | -0.110 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.787 | 0.611 | -0.176 |
+| Preference range `max C - min C` (raw nats) | 4.000 | 4.400 | +0.400 |
+
+Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+### Parameter sensitivity (seed 0)
+
+Met recorded criteria under all seed-0 parameter perturbations (7 one-factor conditions: `a_mix_uniform_0.2`, `b_mix_uniform_0.2`, `c_scale_0.5`, `c_scale_1.5`, `d_mix_uniform_0.3`, `gamma_32`, `gamma_8`). Conditions: C salience scaled, A/B/D mixed toward uniform, and gamma overridden one at a time; this is a selected fragility screen, not a global sensitivity analysis or posterior predictive check. See [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
 ## Idea and request
 
@@ -91,10 +248,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A scientific community lead or research program director deciding how to treat an anomalous observation.
-- **Preference (`C`):** C favors firm replicated anomalies over replication in progress over dismissible anomalies: o2 (firm replicated result) is preferred to o1 (replication in progress), which is preferred to o0 (dismissible anomaly).
-- **Dynamics (`B`):** B makes dismissal push anomalies back toward the fringe even when they have been replicated, independent replication converts fringe claims into replicated results and consolidates firm results, and theoretical reconciliation converts replicated results into paradigm cracks while being less effective on dismissed fringe claims.
-- **Prior (`D`):** D starts mostly on the dismissed-fringe state with some mass on replication in progress, reflecting that the essay's candidate clues are currently dismissed as fringe.
-- **Key tradeoff:** Dismissing unusual claims to protect normal science versus spending resources on independent replication and theory work that could expose a paradigm crack.
+- **Preference (`C`):** C=(-2.2, 0.4, 2.2) favors firm replicated anomalies over replication in progress over dismissible anomalies: o2 (firm replicated result) is preferred to o1 (replication in progress), which is preferred to o0 (dismissible anomaly).
+- **Dynamics (`B`):** B makes dismissal collapse every state toward dismissed fringe (columns s0, s1, s2 reach s0 at 0.88, 0.60, and 0.50). Independent replication spreads outcomes across all three statuses (columns s0=(0.34,0.36,0.30), s1=(0.24,0.40,0.36), s2=(0.14,0.56,0.30)), and on an established crack it often reopens the replicated-result state s1. Theoretical reconciliation is weak on dismissed fringe (s0=0.42), converts a replicated result into a paradigm crack with probability 0.76, and on an established crack mostly falls back to fringe or replicated states (column s2=(0.36,0.48,0.16)).
+- **Prior (`D`):** D=(0.64, 0.24, 0.12) starts mostly on the dismissed-fringe state with smaller mass on independently replicated results and paradigm cracks, reflecting that the essay's candidate clues are currently dismissed as fringe.
+- **Key tradeoff:** Dismissing unusual claims to protect normal science versus spending resources on independent replication and theory work that could expose a paradigm crack; dismissal is retained as an illustrative dominated status-quo foil.
 - **Horizon:** 20 steps
 
 ### Hidden states (`s`)
@@ -157,44 +314,23 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether a paradigm shift will occur in 2027.
 - The model treats the specific fringe examples named in the essay only as generic anomalies and does not evaluate their scientific merit.
-- Matrix entries are illustrative priors chosen in the v2 Active Inference refinement to encode state-contingent treatment of anomalies: replication converts fringe claims, theoretical reconciliation produces paradigm cracks, and dismissal pushes results back toward the fringe; they are not estimates fitted to scientific data.
+- Dismiss as fringe (u0) is a deliberately dominated illustrative status-quo foil: it concentrates probability on the least-preferred observation and is never optimal on the 21x21 belief simplex (grid best-EFE count 0/231). It is included to represent paradigm-protective dismissal bias, not as a recommended strategy.
+- Matrix entries are illustrative priors authored for the v2/v3 Active Inference refinement, with observation noise and transition geometry specific to this idea; seeds 0-4 were checked and all pass, but the numbers are not fitted to scientific replication data.
 - The model collapses a complex social process of scientific attention and theory change into three hidden states and three actions.
-
-## Active inference evidence (v2)
-
-| Diagnostic | Value |
-| --- | --- |
-| Distinct actions (of 3) | 2 of 3 |
-| Action counts (u0 / u1 / u2) | 0 / 14 / 6 |
-| Normalized action entropy | 0.556 |
-| Max single-action share | 0.700 |
-| Preference gain | +1.327 |
-| Mean chosen expected utility (EU) | 0.953 |
-| Mean chosen information gain (IG) | 0.222 |
-| Policy entropy (normalized mean) | 0.420 |
-| Belief entropy, initial → final | 0.256 → 0.353 (reduction -0.097) |
-| EFE recomputation max abs error | 2.51e-07 |
-| Thresholds | **PASS** (4 of 4 checks) |
-| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
-
-Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
-rollout: model mechanics, not an empirical forecast. Definitions and sign
-conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
-the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
-
-Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
-
-Per-model analysis: [`evidence/active_inference/M21.json`](../../evidence/active_inference/M21.json). Recomputed from `evidence/models/M21/extracted.json`, `evidence/models/M21/simulation.json`.
 
 ## Evidence
 
 Repository-relative paths for the raw records behind the diagnostics above:
 
-- Evidence guide: `evidence/README.md`
-- Extracted GNN matrices: `evidence/models/M21/extracted.json`
-- Seeded PyMDP rollout: `evidence/models/M21/simulation.json`
-- Model evidence summary: `evidence/models/M21/summary.json`
-- Active-inference analysis: `evidence/active_inference/M21.json`
+- Evidence guide: [`evidence/README.md`](../../evidence/README.md)
+- Extracted GNN matrices: [`evidence/models/M21/extracted.json`](../../evidence/models/M21/extracted.json)
+- Seeded PyMDP rollout: [`evidence/models/M21/simulation.json`](../../evidence/models/M21/simulation.json)
+- Model evidence summary: [`evidence/models/M21/summary.json`](../../evidence/models/M21/summary.json)
+- Active-inference analysis: [`evidence/active_inference/M21.json`](../../evidence/active_inference/M21.json)
+- Worked one-step example: [`evidence/worked_examples/M21.json`](../../evidence/worked_examples/M21.json)
+- Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
+- State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
+- Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)
 
 Diagnostics are copied from the committed analysis files rather than recomputed by
 the catalog builder. Read the files for full records, see

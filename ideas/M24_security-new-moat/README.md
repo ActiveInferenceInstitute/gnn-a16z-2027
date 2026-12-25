@@ -2,13 +2,15 @@
 
 # M24 — Security is the New Moat
 
-> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
-> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
-> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
-> matrices), then rerun the builder.
+> **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
+> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
+> v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
+> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
+> edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
+> the builder.
 
-[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
+[Ideas catalog](../README.md) · [Formalisms](../../docs/formalisms.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Robustness](../../docs/robustness_analysis.md) · [State contingency](../../docs/state_contingency_analysis.md) · [Visualization](../../docs/visualization.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -29,16 +31,85 @@
 
 ## Figure
 
-![Model 24 (M24) — Trust-Moat Investment Game](../../manuscript/figures/models/M24.png)
+![Model 24 (M24) — Trust-Moat Investment Game: six-panel evidence figure](../../manuscript/figures/models/M24.png)
 
-[Figure file](../../manuscript/figures/models/M24.png) · Six-panel evidence-grounded
-visualization of the GNN generative model, closed-loop belief updating, and
-active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+**Model 24 (M24) — Trust-Moat Investment Game.** Six-panel evidence figure for the Big Idea “Security is the New Moat” (Joel de la Garza; Trust Under Fire), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M24/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — likelihood `A[o,s]`; **B** — dynamics `B[u,s′,s]` (action slices u0–u2; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0 = Exposed and distrusted; s1 = Investing in security; s2 = Trust moat established; o0 = Breach or trust loss; o1 = Hardening visible but unproven; o2 = Trusted protector; u0 = Rely on obscurity; u1 = Invest in security hardening; u2 = Compete on features. The model is a coarse illustrative 3×3×3 categorical POMDP with hand-authored priors, not an empirical forecast, fitted model, or test of the a16z thesis.
+
+[PNG](../../manuscript/figures/models/M24.png) · [vector PDF](../../manuscript/figures/models_pdf/M24.pdf) · [Visualization format](../../docs/visualization.md)
+
+## Auto-numbered formal model
+
+These equations instantiate the shared family definitions for this model from `evidence/models/M24/extracted.json` (`A`, `B`, `C`, `D`, `E`) and the recorded precision `gamma` and first posterior belief `q0 = simulation.beliefs[0]` in `evidence/models/M24/simulation.json`. Numbers (M24.1)–(M24.5) are generated automatically by `gnn_a16z_2027.formalisms.model_equations_for`; shared definitions, the symbol table, and global equations live in [`docs/formalisms.md`](../../docs/formalisms.md) and the paper.
+
+### Instantiated one-step EFE equations for M24
+
+These equations instantiate the shared family definitions for **M24: Trust-Moat Investment Game** at the recorded or supplied belief $q_0$; they are not a fitted model-specific law. The policy precision is $\gamma = 16$.
+
+*Index legend:* `s_0 = Exposed and distrusted`; `s_1 = Investing in security`; `s_2 = Trust moat established`; `o_0 = Breach or trust loss`; `o_1 = Hardening visible but unproven`; `o_2 = Trusted protector`; `u_0 = Rely on obscurity`; `u_1 = Invest in security hardening`; `u_2 = Compete on features`
+
+**M24.1 Prediction and observation prediction.**
+
+At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Rely on obscurity`, `Invest in security hardening`, and `Compete on features`.
+
+$$
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.403287, 0.525917, 0.0707965)
+\qquad \text{(M24.1)}
+$$
+
+**M24.2 Bayesian belief update.**
+
+The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
+
+$$
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.58, 0.26, 0.16)
+\qquad \text{(M24.2)}
+$$
+
+**M24.3 Expected utility.**
+
+The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
+
+$$
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.4, 0.2, 2.4)
+\qquad \text{(M24.3)}
+$$
+
+**M24.4 Expected state information gain.**
+
+This is the mutual information between the predicted next state and the predicted observation under action $u$; zero-probability terms contribute 0.
+
+$$
+IG(u) = \sum_{s'=0}^{2}\sum_{o=0}^{2} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
+\qquad \text{(M24.4)}
+$$
+
+**M24.5 Negative expected free energy and policy posterior.**
+
+The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
+
+$$
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.4, 0.32, 0.28)
+\qquad \text{(M24.5)}
+$$
+
+## Worked one-step example (t = 0)
+
+At `t = 0` the observation is `o1` — “Hardening visible but unproven” (index 1, C = +0.200); the prior is `D = (0.5800, 0.2600, 0.1600)` and the posterior after that observation is `q0 = (0.4033, 0.5259, 0.0708)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.566. Values are copied from [`evidence/worked_examples/M24.json`](../../evidence/worked_examples/M24.json).
+
+| Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| u0 — Rely on obscurity | (0.719, 0.208, 0.073) | (0.554, 0.301, 0.145) | -0.920 | +0.173 | -0.746 | 0.400 | 4.30e-10 | yes (max \|Δ\| = 8.57e-08) |
+| **u1 — Invest in security hardening** (selected) | (0.240, 0.392, 0.368) | (0.276, 0.355, 0.369) | +0.293 | +0.323 | +0.616 | 0.320 | 1.0000 | yes (max \|Δ\| = 4.42e-08) |
+| u2 — Compete on features | (0.550, 0.322, 0.128) | (0.463, 0.345, 0.192) | -0.583 | +0.241 | -0.342 | 0.280 | 1.94e-07 | yes (max \|Δ\| = 2.25e-08) |
+
+Highest policy probability at t = 0: u1 — Invest in security hardening, `q(π=u1) = 1.0000`, with EU = +0.293, IG = +0.323, and neg-EFE = +0.616 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Invest in security hardening (matches highest-probability action: yes). Max |Δneg-EFE| = 8.57e-08; max |Δq(π)| = 4.41e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 ## Active inference reading
 
-This reading is the model author's explanation of how the illustrative model performs
-Active Inference; it is design intent, not a result.
+This reading is the model author's design intent for how the illustrative model is meant
+to perform Active Inference; it is authored prose, not an observed result or an empirical
+claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
@@ -46,15 +117,101 @@ Vendor leadership must infer the firm's true trust position: whether it is expos
 
 ### Epistemic value
 
-Security investment and security telemetry reveal whether hardening is actually reducing exposure and earning customer confidence, while feature competition tests whether trust holds up; expected state information gain rewards actions that clarify whether the vendor has a durable moat or is quietly eroding it.
+Security investment (u1) is IG-maximal at every pure state (0.325 at s0, 0.321 at s1, 0.311 at s2), wins IG on 147 of 231 belief-simplex grid beliefs, and has the highest mean IG (0.321 versus 0.288 for feature competition u2 and 0.187 for obscurity u0), because hardening outcomes spread the predicted trust position across exposed, investing, and moat states. At the prior D its IG (0.324) also exceeds u2 (0.263) and u0 (0.155), so the epistemic term genuinely reinforces security investment rather than being a label attached after the fact.
 
 ### Pragmatic value
 
-C prefers a trusted protector (o2) over hardening visible but unproven (o1) over a breach or trust loss (o0). Security investment moves exposed vendors through hardening toward a trust moat, competing on features can leverage an established moat, and relying on obscurity erodes trust under cheap autonomous attacks.
+C=(-2.4, 0.2, 2.4) prefers a trusted protector (o2) over hardening visible but unproven (o1) over a breach or trust loss (o0). Security investment moves an exposed vendor into investing or moat outcomes (0.38 and 0.34 from s0), competing on features leverages an established moat with probability 0.69, and relying on obscurity drives mass toward the least-preferred breach/trust-loss state.
 
 ### Policy reading
 
-The policy should invest in security while exposed or still hardening, shift to competing on features once a trust moat is established, and return to security investment whenever observations suggest trust is slipping; relying on obscurity is the low-utility habit and should not be chosen.
+Design intent: invest in security hardening at pure exposed s0 (p=1.000) and pure investing s1 (p=1.000), and compete on features at pure established moat s2 (p=0.9998); relying on obscurity (u0) is a deliberately dominated illustrative status-quo foil that is never optimal on the 21x21 grid (best-EFE count 0/231) and is not selected on any seed 0-4 rollout. On the seed-0 16-step rollout u1=7 and u2=9 (max share 0.563), switching as noisy trust observations erode or confirm the moat; across seeds 0-4 counts are [0,7,9], [0,7,9], [0,11,5], [0,10,6], [0,8,8], all runs pass the recorded criteria with max share <=0.688, and seed-0 top-versus-second policy margins are at least 0.97 (minimum across seeds 0-4 is 0.178). Sharp policy margins reflect the illustrative priors, not near-tied policy sampling.
+
+## Active inference evidence (v3)
+
+### Seed-0 official rollout (v3)
+
+| Diagnostic | Value |
+| --- | --- |
+| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 16 steps |
+| Action counts (seed 0) | u0 Rely on obscurity = 0; u1 Invest in security hardening = 7; u2 Compete on features = 9 |
+| Distinct actions (of 3, descriptive) | 2 |
+| Normalized action entropy | 0.624 |
+| Max single-action share | 0.562 |
+| Preference gain | +1.353 |
+| Mean chosen expected utility (EU) | 0.661 |
+| Mean chosen information gain (IG) | 0.298 |
+| Mean chosen neg-EFE | 0.959 |
+| Policy entropy (normalized mean) | 0.012 |
+| Belief entropy, initial → final | 0.812 → 0.285 (reduction +0.526) |
+| EFE recomputation max abs error | 3.17e-07 |
+
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.562 ≤ 0.8); preference-gain check met (PG +1.353 > 0); EFE-consistency check met (max |Δneg-EFE| 3.17e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
+are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus dashboard is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast (`v1_baseline` -> v3 refined, seed 0; raw EU/PG are in arbitrary
+per-model nats, so compare directions and scale-free values rather than raw magnitudes):
+
+| Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
+| --- | --- | --- |
+| Distinct actions (of 3) | 1 | 2 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.562 (met) |
+| Normalized action entropy | 0.000 | 0.624 |
+| Preference gain (raw nats) | +1.256 | +1.353 |
+| Mean chosen EU (raw nats) | 1.227 | 0.661 |
+| Mean chosen IG | 0.200 | 0.298 |
+
+Per-model analysis: [`evidence/active_inference/M24.json`](../../evidence/active_inference/M24.json). Recomputed from `evidence/models/M24/extracted.json`, `evidence/models/M24/simulation.json`.
+
+### Multi-seed robustness (seeds 0–4)
+
+Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
+
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.565–0.631 (mean 0.609); preference gain +0.803–+1.841 (mean +1.253); max action share 0.500–0.688 (mean 0.588).
+
+| Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0 | 0 / 7 / 9 | 2 | 0.624 | +1.353 | 0.562 | met |
+| 1 | 0 / 7 / 9 | 2 | 0.624 | +1.328 | 0.562 | met |
+| 2 | 0 / 11 / 5 | 2 | 0.565 | +0.803 | 0.688 | met |
+| 3 | 0 / 10 / 6 | 2 | 0.602 | +0.941 | 0.625 | met |
+| 4 | 0 / 8 / 8 | 2 | 0.631 | +1.841 | 0.500 | met |
+
+Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
+
+### State contingency (belief-simplex grid)
+
+Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not a gate:
+
+| Grid diagnostic | u0 — Rely on obscurity | u1 — Invest in security hardening | u2 — Compete on features |
+| --- | ---: | ---: | ---: |
+| Policy-argmax grid points (of 231) | 0 (0.0%) | 193 (83.5%) | 38 (16.5%) |
+| Best-IG grid points | 0 | 147 | 84 |
+| Observed seed-0 action counts | 0 | 7 | 9 |
+
+`n_optimal_actions = 2/3` (normalized simplex action entropy 0.407); grid-optimal actions: u1 (Invest in security hardening), u2 (Compete on features); observed seed-0 actions: u1 (Invest in security hardening), u2 (Compete on features); unused in seed 0: u0 (Rely on obscurity); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+
+Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+This model uses two of the three actions in its seed-0 rollout; the unused action is never policy-optimal on the grid (a documented dominated foil), while every observed action is grid-optimal somewhere.
+
+### Scale-free payoff
+
+| Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
+| --- | ---: | ---: | ---: |
+| Normalized preference gain `PG / range(C)` | 0.251 | 0.282 | +0.031 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.745 | 0.638 | -0.108 |
+| Preference range `max C - min C` (raw nats) | 5.000 | 4.800 | -0.200 |
+
+Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+### Parameter sensitivity (seed 0)
+
+Met recorded criteria under all seed-0 parameter perturbations (7 one-factor conditions: `a_mix_uniform_0.2`, `b_mix_uniform_0.2`, `c_scale_0.5`, `c_scale_1.5`, `d_mix_uniform_0.3`, `gamma_32`, `gamma_8`). Conditions: C salience scaled, A/B/D mixed toward uniform, and gamma overridden one at a time; this is a selected fragility screen, not a global sensitivity analysis or posterior predictive check. See [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
 ## Idea and request
 
@@ -91,10 +248,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** An enterprise software vendor's CEO or leadership team deciding how to invest in security and trust.
-- **Preference (`C`):** C favors a trusted protector over hardening that is visible but unproven over a breach or trust loss: o2 is preferred to o1, which is preferred to o0.
-- **Dynamics (`B`):** B makes relying on obscurity erode trust under cheap autonomous attacks, investing in security hardening moves exposed vendors into hardening and hardening into a trust moat, and competing on features is productive from an established trust moat but intermittently erodes trust when protection is taken for granted.
-- **Prior (`D`):** D starts mostly on the exposed and distrusted state with some mass on security investment, reflecting the essay's premise that most systems were protected by obscurity before capable AI attackers.
-- **Key tradeoff:** Investing in security and earning durable customer trust versus cutting security spend or competing on copyable features while autonomous attacks get cheaper.
+- **Preference (`C`):** C=(-2.4, 0.2, 2.4) favors a trusted protector over hardening that is visible but unproven over a breach or trust loss: o2 is preferred to o1, which is preferred to o0.
+- **Dynamics (`B`):** B makes relying on obscurity erode trust and drive every previous state toward exposed and distrusted (columns s0, s1, s2 reach s0 at 0.88, 0.62, and 0.54). Security investment spreads outcomes across exposed, investing, and trust-moat positions (columns s0=(0.28,0.38,0.34), s1=(0.22,0.40,0.38), s2=(0.16,0.40,0.44)), making its telemetry broadly diagnostic. Competing on features stalls an exposed vendor (s0=0.78), distracts a hardening vendor (0.44 s0, 0.44 s1), and leverages an established trust moat with s2=0.69 while still leaking some trust to s1 (0.26) and s0 (0.05).
+- **Prior (`D`):** D=(0.58, 0.26, 0.16) starts mostly on the exposed and distrusted state with smaller mass on security investment and an established trust moat, reflecting the essay's premise that most systems were protected by obscurity before capable AI attackers.
+- **Key tradeoff:** Investing in security and earning durable customer trust versus cutting security spend or competing on copyable features while autonomous attacks get cheaper; relying on obscurity is a deliberately dominated status-quo foil.
 - **Horizon:** 16 steps
 
 ### Hidden states (`s`)
@@ -157,44 +314,23 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether security becomes the new moat.
 - The model represents trust and security posture with only three hidden states and collapses security investment, obscurity, and feature competition into three actions.
-- Matrix entries are illustrative priors chosen in the v2 Active Inference refinement to encode state-contingent trust building: security investment builds a moat, feature competition leverages but can erode it, and obscurity loses trust under autonomous attacks; they are not estimates fitted to security or market data.
+- Rely on obscurity (u0) is a deliberately dominated illustrative status-quo foil: it drives probability toward breach/trust loss, is never optimal on the 21x21 belief simplex (grid best-EFE count 0/231), and is included to represent the pre-Mythos approach rather than a recommended strategy.
+- Matrix entries are illustrative priors authored for the v2/v3 Active Inference refinement, with observation noise and transition geometry specific to this idea; seeds 0-4 were checked and all pass, but the numbers are not estimates fitted to security or market data.
 - The model does not represent the specific Mythos release or the behavior of any particular vendor, attacker, or open-weight model.
-
-## Active inference evidence (v2)
-
-| Diagnostic | Value |
-| --- | --- |
-| Distinct actions (of 3) | 2 of 3 |
-| Action counts (u0 / u1 / u2) | 0 / 7 / 9 |
-| Normalized action entropy | 0.624 |
-| Max single-action share | 0.562 |
-| Preference gain | +1.276 |
-| Mean chosen expected utility (EU) | 1.225 |
-| Mean chosen information gain (IG) | 0.200 |
-| Policy entropy (normalized mean) | 0.304 |
-| Belief entropy, initial → final | 0.866 → 0.258 (reduction +0.608) |
-| EFE recomputation max abs error | 2.15e-07 |
-| Thresholds | **PASS** (4 of 4 checks) |
-| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
-
-Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
-rollout: model mechanics, not an empirical forecast. Definitions and sign
-conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
-the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
-
-Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
-
-Per-model analysis: [`evidence/active_inference/M24.json`](../../evidence/active_inference/M24.json). Recomputed from `evidence/models/M24/extracted.json`, `evidence/models/M24/simulation.json`.
 
 ## Evidence
 
 Repository-relative paths for the raw records behind the diagnostics above:
 
-- Evidence guide: `evidence/README.md`
-- Extracted GNN matrices: `evidence/models/M24/extracted.json`
-- Seeded PyMDP rollout: `evidence/models/M24/simulation.json`
-- Model evidence summary: `evidence/models/M24/summary.json`
-- Active-inference analysis: `evidence/active_inference/M24.json`
+- Evidence guide: [`evidence/README.md`](../../evidence/README.md)
+- Extracted GNN matrices: [`evidence/models/M24/extracted.json`](../../evidence/models/M24/extracted.json)
+- Seeded PyMDP rollout: [`evidence/models/M24/simulation.json`](../../evidence/models/M24/simulation.json)
+- Model evidence summary: [`evidence/models/M24/summary.json`](../../evidence/models/M24/summary.json)
+- Active-inference analysis: [`evidence/active_inference/M24.json`](../../evidence/active_inference/M24.json)
+- Worked one-step example: [`evidence/worked_examples/M24.json`](../../evidence/worked_examples/M24.json)
+- Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
+- State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
+- Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)
 
 Diagnostics are copied from the committed analysis files rather than recomputed by
 the catalog builder. Read the files for full records, see

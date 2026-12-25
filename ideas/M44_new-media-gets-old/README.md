@@ -2,13 +2,15 @@
 
 # M44 — New media gets old (and that’s a good thing)
 
-> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
-> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
-> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
-> matrices), then rerun the builder.
+> **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
+> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
+> v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
+> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
+> edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
+> the builder.
 
-[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
+[Ideas catalog](../README.md) · [Formalisms](../../docs/formalisms.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Robustness](../../docs/robustness_analysis.md) · [State contingency](../../docs/state_contingency_analysis.md) · [Visualization](../../docs/visualization.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -29,32 +31,185 @@
 
 ## Figure
 
-![Model 44 (M44) — Media-Cycle Position Tracker](../../manuscript/figures/models/M44.png)
+![Model 44 (M44) — Media-Cycle Position Tracker: six-panel evidence figure](../../manuscript/figures/models/M44.png)
 
-[Figure file](../../manuscript/figures/models/M44.png) · Six-panel evidence-grounded
-visualization of the GNN generative model, closed-loop belief updating, and
-active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+**Model 44 (M44) — Media-Cycle Position Tracker.** Six-panel evidence figure for the Big Idea “New media gets old (and that’s a good thing)” (Elena Burger; What We Buy, Watch, and Play), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M44/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — likelihood `A[o,s]`; **B** — dynamics `B[u,s′,s]` (action slices u0–u2; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0 = Emerging format; s1 = Cycle apex; s2 = Democratized and renewed; o0 = Novelty signal; o1 = Apex saturation signal; o2 = Democratization and renewal signal; u0 = Ride the current format; u1 = Explain and democratize; u2 = Recycle and pioneer. The model is a coarse illustrative 3×3×3 categorical POMDP with hand-authored priors, not an empirical forecast, fitted model, or test of the a16z thesis.
+
+[PNG](../../manuscript/figures/models/M44.png) · [vector PDF](../../manuscript/figures/models_pdf/M44.pdf) · [Visualization format](../../docs/visualization.md)
+
+## Auto-numbered formal model
+
+These equations instantiate the shared family definitions for this model from `evidence/models/M44/extracted.json` (`A`, `B`, `C`, `D`, `E`) and the recorded precision `gamma` and first posterior belief `q0 = simulation.beliefs[0]` in `evidence/models/M44/simulation.json`. Numbers (M44.1)–(M44.5) are generated automatically by `gnn_a16z_2027.formalisms.model_equations_for`; shared definitions, the symbol table, and global equations live in [`docs/formalisms.md`](../../docs/formalisms.md) and the paper.
+
+### Instantiated one-step EFE equations for M44
+
+These equations instantiate the shared family definitions for **M44: Media-Cycle Position Tracker** at the recorded or supplied belief $q_0$; they are not a fitted model-specific law. The policy precision is $\gamma = 16$.
+
+*Index legend:* `s_0 = Emerging format`; `s_1 = Cycle apex`; `s_2 = Democratized and renewed`; `o_0 = Novelty signal`; `o_1 = Apex saturation signal`; `o_2 = Democratization and renewal signal`; `u_0 = Ride the current format`; `u_1 = Explain and democratize`; `u_2 = Recycle and pioneer`
+
+**M44.1 Prediction and observation prediction.**
+
+At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Ride the current format`, `Explain and democratize`, and `Recycle and pioneer`.
+
+$$
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.0424028, 0.936985, 0.0206125)
+\qquad \text{(M44.1)}
+$$
+
+**M44.2 Bayesian belief update.**
+
+The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
+
+$$
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.16, 0.74, 0.1)
+\qquad \text{(M44.2)}
+$$
+
+**M44.3 Expected utility.**
+
+The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
+
+$$
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.6, -1.2, 2.8)
+\qquad \text{(M44.3)}
+$$
+
+**M44.4 Expected state information gain.**
+
+This is the mutual information between the predicted next state and the predicted observation under action $u$; zero-probability terms contribute 0.
+
+$$
+IG(u) = \sum_{s'=0}^{2}\sum_{o=0}^{2} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
+\qquad \text{(M44.4)}
+$$
+
+**M44.5 Negative expected free energy and policy posterior.**
+
+The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
+
+$$
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.36, 0.34, 0.3)
+\qquad \text{(M44.5)}
+$$
+
+## Worked one-step example (t = 0)
+
+At `t = 0` the observation is `o1` — “Apex saturation signal” (index 1, C = -1.200); the prior is `D = (0.1600, 0.7400, 0.1000)` and the posterior after that observation is `q0 = (0.0424, 0.9370, 0.0206)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.725. Values are copied from [`evidence/worked_examples/M44.json`](../../evidence/worked_examples/M44.json).
+
+| Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| u0 — Ride the current format | (0.066, 0.807, 0.127) | (0.121, 0.724, 0.155) | -0.627 | +0.247 | -0.380 | 0.360 | 1.66e-12 | yes (max \|Δ\| = 1.09e-07) |
+| **u1 — Explain and democratize** (selected) | (0.077, 0.256, 0.668) | (0.117, 0.327, 0.556) | +0.975 | +0.344 | +1.319 | 0.340 | 1.0000 | yes (max \|Δ\| = 9.09e-08) |
+| u2 — Recycle and pioneer | (0.244, 0.459, 0.297) | (0.235, 0.480, 0.285) | -0.155 | +0.457 | +0.302 | 0.300 | 7.60e-08 | yes (max \|Δ\| = 1.32e-09) |
+
+Highest policy probability at t = 0: u1 — Explain and democratize, `q(π=u1) = 1.0000`, with EU = +0.975, IG = +0.344, and neg-EFE = +1.319 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Explain and democratize (matches highest-probability action: yes). Max |Δneg-EFE| = 1.09e-07; max |Δq(π)| = 4.33e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 ## Active inference reading
 
-This reading is the model author's explanation of how the illustrative model performs
-Active Inference; it is design intent, not a result.
+This reading is the model author's design intent for how the illustrative model is meant
+to perform Active Inference; it is authored prose, not an observed result or an empirical
+claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The cycle position of a format is hidden: it may be emerging (s0), at its apex (s1), or democratized and renewed (s2), and the operator only sees noisy novelty, saturation, and renewal signals (o0/o1/o2). The position is uncertain because timeline ubiquity, explainers, and familiarity arrive after the cycle has already turned, so observation is a lagging and noisy likelihood.
+The cycle position of a format is hidden — emerging (s0), at its apex (s1), or democratized and renewed (s2) — and the creator only sees noisy novelty (o0), saturation (o1), and renewal (o2) signals. The position is uncertain because explainers, timeline ubiquity, and familiarity arrive after the cycle has already turned; likelihoods overlap (especially novelty versus renewal), so the observation is a lagging noisy readout.
 
 ### Epistemic value
 
-Observations o0/o1/o2 and the state-contingent transitions B[u] resolve which cycle position holds. Expected state information gain IG(u) = I(S';O) makes probing moves such as explaining and democratizing attractive when the belief is split between apex saturation and renewal, and reduces uncertainty as the cycle turn becomes observable.
+Expected state information gain I(S';O) is secondary to the strong pragmatic preference. On a 21x21 simplex grid, explaining and democratizing u1 is IG-maximal on 136 beliefs and recycling/pioneering u2 on 95, while riding u0 is never IG-maximal; mean IG is 0.43 for u1, 0.43 for u2, and 0.35 for u0. At the prior D=(0.16, 0.74, 0.10), IG is 0.467 for u2, 0.413 for u1, and 0.289 for u0, yet u1 dominates neg-EFE because its EU (0.674) is much higher than u2's (-0.166). Information gain reinforces the explanatory probe on mixed beliefs but does not create a separate exploration detour.
 
 ### Pragmatic value
 
-C favors o2 (democratization and renewal) over o1 (apex saturation) over o0 (novelty), with log-preference values (-1.5, 0.1, 1.9). Riding (u0) moves an emerging format toward the apex, explaining and democratizing (u1) turns apex saturation into renewed accessibility, and recycling and pioneering (u2) sustains the democratized-and-renewed state and occasionally starts the next cycle.
+C=(-1.6, -1.2, 2.8) strongly prefers democratization and renewal o2 over apex saturation o1 and novelty o0. Riding (u0) moves an emerging format toward the apex (0.72), explaining and democratizing (u1) converts apex saturation into renewal (0.70), and recycling and pioneering (u2) sustains renewal (0.66) and starts a new emerging cycle (0.22). At pure hidden states the neg-EFE argmax is u0 at s0, u1 at s1, and u2 at s2.
 
 ### Policy reading
 
-The policy should read as a state-contingent cycle: ride the current format (u0) when belief favors the emerging state s0, explain and democratize (u1) when belief favors apex saturation s1, and recycle and pioneer (u2) when belief favors democratized renewal s2. When the cycle turns back to a new emerging format, the policy should switch to riding again; when the position is ambiguous, information gain should keep the explanatory probe in play rather than collapsing onto a single action.
+Design intent: ride the current format (u0) when belief favors an emerging cycle s0, explain and democratize (u1) when belief favors apex saturation s1, and recycle and pioneer (u2) when belief favors democratized renewal s2, returning to riding if a new cycle emerges. Observed seed-0 rollout: the trace is u1,u1,u1,u2,u2,u0,u1,u1,u2,u1,u1,u1 with counts u0/u1/u2 = 1/8/3, using all three actions. It begins with explain-and-democratize from the apex prior (p(u1) above 0.99), switches to recycle-and-pioneer when renewal signals dominate (p(u2) about 0.99), briefly selects ride at the cycle turn when a novelty signal shifts belief toward s0 (p(u0)=0.50 at t=5), and returns to explaining. Across seeds 0-4 the policy uses all three actions and preference gain remains comfortably positive (0.36 to 2.16 in the seeded runs); belief entropy is not always reduced because observations are noisy.
+
+## Active inference evidence (v3)
+
+### Seed-0 official rollout (v3)
+
+| Diagnostic | Value |
+| --- | --- |
+| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
+| Action counts (seed 0) | u0 Ride the current format = 1; u1 Explain and democratize = 8; u2 Recycle and pioneer = 3 |
+| Distinct actions (of 3, descriptive) | 3 |
+| Normalized action entropy | 0.750 |
+| Max single-action share | 0.667 |
+| Preference gain | +0.358 |
+| Mean chosen expected utility (EU) | 0.245 |
+| Mean chosen information gain (IG) | 0.404 |
+| Mean chosen neg-EFE | 0.649 |
+| Policy entropy (normalized mean) | 0.229 |
+| Belief entropy, initial → final | 0.250 → 0.341 (reduction -0.091) |
+| EFE recomputation max abs error | 1.95e-07 |
+
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.667 ≤ 0.8); preference-gain check met (PG +0.358 > 0); EFE-consistency check met (max |Δneg-EFE| 1.95e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
+are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus dashboard is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast (`v1_baseline` -> v3 refined, seed 0; raw EU/PG are in arbitrary
+per-model nats, so compare directions and scale-free values rather than raw magnitudes):
+
+| Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
+| --- | --- | --- |
+| Distinct actions (of 3) | 2 | 3 |
+| Max single-action share (behavioral criterion) | 0.833 (not met) | 0.667 (met) |
+| Normalized action entropy | 0.410 | 0.750 |
+| Preference gain (raw nats) | +0.067 | +0.358 |
+| Mean chosen EU (raw nats) | 0.583 | 0.245 |
+| Mean chosen IG | 0.324 | 0.404 |
+
+Per-model analysis: [`evidence/active_inference/M44.json`](../../evidence/active_inference/M44.json). Recomputed from `evidence/models/M44/extracted.json`, `evidence/models/M44/simulation.json`.
+
+### Multi-seed robustness (seeds 0–4)
+
+Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
+
+Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.750–0.921 (mean 0.807); preference gain +0.358–+2.158 (mean +1.111); max action share 0.500–0.667 (mean 0.600).
+
+| Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0 | 1 / 8 / 3 | 3 | 0.750 | +0.358 | 0.667 | met |
+| 1 | 2 / 4 / 6 | 3 | 0.921 | +1.425 | 0.500 | met |
+| 2 | 1 / 7 / 4 | 3 | 0.808 | +0.825 | 0.583 | met |
+| 3 | 1 / 7 / 4 | 3 | 0.808 | +0.791 | 0.583 | met |
+| 4 | 1 / 3 / 8 | 3 | 0.750 | +2.158 | 0.667 | met |
+
+Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
+
+### State contingency (belief-simplex grid)
+
+Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not a gate:
+
+| Grid diagnostic | u0 — Ride the current format | u1 — Explain and democratize | u2 — Recycle and pioneer |
+| --- | ---: | ---: | ---: |
+| Policy-argmax grid points (of 231) | 11 (4.8%) | 149 (64.5%) | 71 (30.7%) |
+| Best-IG grid points | 0 | 136 | 95 |
+| Observed seed-0 action counts | 1 | 8 | 3 |
+
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.719); grid-optimal actions: u0 (Ride the current format), u1 (Explain and democratize), u2 (Recycle and pioneer); observed seed-0 actions: u0 (Ride the current format), u1 (Explain and democratize), u2 (Recycle and pioneer); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+
+Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+### Scale-free payoff
+
+| Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
+| --- | ---: | ---: | ---: |
+| Normalized preference gain `PG / range(C)` | 0.020 | 0.081 | +0.062 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.613 | 0.419 | -0.193 |
+| Preference range `max C - min C` (raw nats) | 3.400 | 4.400 | +1.000 |
+
+Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+### Parameter sensitivity (seed 0)
+
+Met recorded criteria under all seed-0 parameter perturbations (7 one-factor conditions: `a_mix_uniform_0.2`, `b_mix_uniform_0.2`, `c_scale_0.5`, `c_scale_1.5`, `d_mix_uniform_0.3`, `gamma_32`, `gamma_8`). Conditions: C salience scaled, A/B/D mixed toward uniform, and gamma overridden one at a time; this is a selected fragility screen, not a global sensitivity analysis or posterior predictive check. See [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
 ## Idea and request
 
@@ -91,11 +246,11 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** A media creator or strategy lead choosing a cycle move for a format as it matures.
-- **Preference (`C`):** C favors o2 (democratization and renewal) over o1 (apex saturation) over o0 (novelty), with log-preference values (-1.5, 0.1, 1.9), consistent with the essay's claim that getting old is a good thing.
-- **Dynamics (`B`):** B is stage-matched to the cycle. Riding (u0) is best from the emerging state (s0), moving a format toward the apex (s1) with probability 0.55 and holding apex saturation with 0.82 from s1. Explaining and democratizing (u1) is the strongest route from the apex to democratized-and-renewed (s2) at 0.55, while staying emerging with 0.70 from s0. Recycling and pioneering (u2) best sustains democratization and renewal (0.80 at s2) and occasionally turns the cycle into a new emerging format (0.17 to s0), but is mostly ineffective at s0 and s1. Democratized formats can drift back to saturation under u0 (0.30) or u1 (0.45).
-- **Prior (`D`):** D places most mass on the apex state because the essay predicts that 2027 marks the apex of the current new media cycle.
-- **Key tradeoff:** Exploiting the current format at its apex versus spending effort explaining and democratizing it or recycling and pioneering the next cycle; the model also trades immediate cycle gains against information gained by probing whether the apex has already turned.
+- **Decision maker:** An illustrative media creator or programming lead choosing how to position a format in the cycle described by the essay: ride the current format, explain and democratize it, or recycle and pioneer. The source essay is a prediction about media cycles with no named individual actor; this decision maker is an illustrative stand-in for the creators the essay discusses.
+- **Preference (`C`):** C favors o2 democratization and renewal over o1 apex saturation over o0 novelty, with log-preference values (-1.6, -1.2, 2.8), encoding the essay's claim that getting old is good.
+- **Dynamics (`B`):** B is stage-matched to the media cycle. Riding (u0) grows an emerging format s0 toward the apex s1 (0.72, stays s0 0.20), holds apex saturation from s1 (0.82, s2 0.12), and regresses a renewed format toward saturation from s2 (s1 0.40, stays s2 0.54). Explaining and democratizing (u1) mostly leaves s0 at s0 (0.68, s1 0.24), converts apex saturation s1 to renewed accessibility s2 (0.70, s1 0.25), and pushes an already renewed format back toward saturation from s2 (s1 0.54, s2 0.40). Recycling and pioneering (u2) sustains renewal from s2 (0.66) while often starting a new emerging cycle s0 (0.22), and from s1 holds saturation (0.48) while reviving renewal s2 (0.30) or seeding s0 (0.22); from s0 it stays emerging (0.78, s1 0.16).
+- **Prior (`D`):** D=(0.16, 0.74, 0.10) places most mass on the apex state s1 because the essay predicts 2027 marks the apex of the current new-media cycle.
+- **Key tradeoff:** Exploiting or explaining the current format at its apex versus recycling and pioneering the next cycle, and judging when saturation has already turned into democratized renewal; preference strongly favors renewal, while information gain is modest and secondary, and the action mix depends on cycle-turn drift rather than a fixed script.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -156,46 +311,25 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP, refined in the v2 Active Inference pass to make cycle moves state-contingent; it is not an empirical forecast or a test of the thesis.
+- This is a coarse 3x3x3 categorical POMDP, remediated in the v3 pass to make cycle moves state-contingent and narrative-aligned; it is not an empirical forecast or a test of the thesis.
+- The source essay is a prediction about media cycles and names no decision maker; the creator or programming lead is an illustrative stand-in used to operationalize cycle positioning, not a claim about a specific actor or firm.
 - The media cycle is compressed to three states and three actions; historical examples such as New Journalism and repeated pivots to video are not modeled separately.
-- The preference ordering treats democratization and renewal as preferred to apex saturation and novelty, following the essay's claim that getting old is good.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to media-audience data.
-
-## Active inference evidence (v2)
-
-| Diagnostic | Value |
-| --- | --- |
-| Distinct actions (of 3) | 3 of 3 |
-| Action counts (u0 / u1 / u2) | 2 / 5 / 5 |
-| Normalized action entropy | 0.936 |
-| Max single-action share | 0.417 |
-| Preference gain | +0.217 |
-| Mean chosen expected utility (EU) | 0.496 |
-| Mean chosen information gain (IG) | 0.310 |
-| Policy entropy (normalized mean) | 0.368 |
-| Belief entropy, initial → final | 0.423 → 0.540 (reduction -0.117) |
-| EFE recomputation max abs error | 1.70e-07 |
-| Thresholds | **PASS** (4 of 4 checks) |
-| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
-
-Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
-rollout: model mechanics, not an empirical forecast. Definitions and sign
-conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
-the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
-
-Baseline contrast: v1 baseline: 2 distinct actions, gates FAIL → v2: 3 distinct actions, gates PASS.
-
-Per-model analysis: [`evidence/active_inference/M44.json`](../../evidence/active_inference/M44.json). Recomputed from `evidence/models/M44/extracted.json`, `evidence/models/M44/simulation.json`.
+- The preference ordering treats democratization and renewal as strongly preferred to apex saturation and novelty, following the essay's claim that getting old is good; matrix entries are illustrative priors chosen to encode qualitative claims, not estimates fitted to media-audience data.
+- All reported rollout diagnostics, including preference gain, come from seeded illustrative runs (seeds 0-4 checked) and are not empirical measurements.
 
 ## Evidence
 
 Repository-relative paths for the raw records behind the diagnostics above:
 
-- Evidence guide: `evidence/README.md`
-- Extracted GNN matrices: `evidence/models/M44/extracted.json`
-- Seeded PyMDP rollout: `evidence/models/M44/simulation.json`
-- Model evidence summary: `evidence/models/M44/summary.json`
-- Active-inference analysis: `evidence/active_inference/M44.json`
+- Evidence guide: [`evidence/README.md`](../../evidence/README.md)
+- Extracted GNN matrices: [`evidence/models/M44/extracted.json`](../../evidence/models/M44/extracted.json)
+- Seeded PyMDP rollout: [`evidence/models/M44/simulation.json`](../../evidence/models/M44/simulation.json)
+- Model evidence summary: [`evidence/models/M44/summary.json`](../../evidence/models/M44/summary.json)
+- Active-inference analysis: [`evidence/active_inference/M44.json`](../../evidence/active_inference/M44.json)
+- Worked one-step example: [`evidence/worked_examples/M44.json`](../../evidence/worked_examples/M44.json)
+- Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
+- State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
+- Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)
 
 Diagnostics are copied from the committed analysis files rather than recomputed by
 the catalog builder. Read the files for full records, see
