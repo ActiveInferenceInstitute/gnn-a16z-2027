@@ -24,6 +24,7 @@
     "mechanism",
     "bottleneck",
     "gnn_model",
+    "active_inference",
     "interoperability",
     "evaluation",
     "assumptions_and_limits"
@@ -108,6 +109,18 @@
         "prior": { "type": "string", "minLength": 20 },
         "key_tradeoff": { "type": "string", "minLength": 20 },
         "horizon": { "type": "integer", "minimum": 5, "maximum": 40 }
+      }
+    },
+    "active_inference": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How this model performs genuine Active Inference: what must be inferred, where epistemic and pragmatic value come from, and how the resulting policy should be read.",
+      "required": ["inference_problem", "epistemic_value", "pragmatic_value", "policy_reading"],
+      "properties": {
+        "inference_problem": { "type": "string", "minLength": 60 },
+        "epistemic_value": { "type": "string", "minLength": 50 },
+        "pragmatic_value": { "type": "string", "minLength": 50 },
+        "policy_reading": { "type": "string", "minLength": 50 }
       }
     },
     "interoperability": {
