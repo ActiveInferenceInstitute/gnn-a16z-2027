@@ -1,0 +1,3326 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T02:08:07Z",
+  "source": {
+    "gnn_version": "2026.12.16",
+    "gnn_commit": "e218900b5a9950947a1a50b26655b19c6347f6e9",
+    "pymdp_version": "1.0.5",
+    "evidence_summary_sha256": "13871bb2d3ece5257c42b914b553ee59fb9e69c06795b0f6029f71092859a009",
+    "evidence_generated_at": "2026-12-25T01:02:36Z",
+    "active_inference_summary_sha256": "fe45bcc88dbeac13d430b73925acb5abb445526554d7cd2ad88c5d68d0ce03c3",
+    "gamma_default": 16.0,
+    "simplex_step": 0.05,
+    "grid_points": 231,
+    "evidence_dir": "evidence",
+    "model_evidence": "models/{code}/extracted.json + models/{code}/simulation.json",
+    "active_inference_summary": "active_inference_summary.json",
+    "baseline_v1_summary": "baseline_v1_active_inference.json"
+  },
+  "thresholds_or_definitions": {
+    "simplex_step": 0.05,
+    "grid_points": 231,
+    "gamma_default": 16.0,
+    "tie_tolerance": 1e-09,
+    "tie_rule": "Actions within tie_tolerance of the maximum value are treated as tied; the lowest action index wins deterministically. tie_points counts grid beliefs where more than one action's policy probability is within tie_tolerance of the maximum.",
+    "best_ig_tie_rule": "Same deterministic lowest-index rule applied to info_gain; best_ig_tie_points counts grid beliefs with more than one IG within tie_tolerance of the maximum.",
+    "optimal_action_rule": "argmax policy_prob from decompose_efe with gamma from simulation.json (default 16) and E from extracted.json",
+    "best_ig_action_rule": "argmax info_gain from decompose_efe at each grid belief",
+    "entropy_definition": "simplex_action_entropy_normalized = Shannon entropy of optimal-action frequencies divided by log(3); 0 for a single action, 1 for uniform",
+    "faithful_observation_definition": "observed_actions, unused_actions, never_optimal_on_grid_but_observed, and never_observed_but_optimal_on_grid compare seed-0 simulation actions with the set of actions optimal somewhere on the belief grid",
+    "diagnostic_not_gate": "Grid-optimal action counts are a post-hoc diagnostic of belief-contingent choice over the simplex; they are not part of the four recorded gates."
+  },
+  "models": {
+    "M01": {
+      "code": "M01",
+      "section": "Intelligence Gets Physical",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        99,
+        75,
+        57
+      ],
+      "optimal_action_fractions": [
+        0.42857142857142855,
+        0.3246753246753247,
+        0.24675324675324675
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.9772899509635595,
+      "best_ig_action_counts": [
+        131,
+        67,
+        33
+      ],
+      "best_ig_action_fractions": [
+        0.5670995670995671,
+        0.29004329004329005,
+        0.14285714285714285
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        4,
+        2,
+        6
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M02": {
+      "code": "M02",
+      "section": "Intelligence Gets Physical",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 14,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        96,
+        70,
+        65
+      ],
+      "optimal_action_fractions": [
+        0.4155844155844156,
+        0.30303030303030304,
+        0.2813852813852814
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.9862549407568468,
+      "best_ig_action_counts": [
+        113,
+        91,
+        27
+      ],
+      "best_ig_action_fractions": [
+        0.48917748917748916,
+        0.3939393939393939,
+        0.11688311688311688
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        4,
+        3,
+        7
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M03": {
+      "code": "M03",
+      "section": "Intelligence Gets Physical",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 16,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        96,
+        70,
+        65
+      ],
+      "optimal_action_fractions": [
+        0.4155844155844156,
+        0.30303030303030304,
+        0.2813852813852814
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.9862549407568468,
+      "best_ig_action_counts": [
+        129,
+        81,
+        21
+      ],
+      "best_ig_action_fractions": [
+        0.5584415584415584,
+        0.35064935064935066,
+        0.09090909090909091
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        4,
+        3,
+        9
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M04": {
+      "code": "M04",
+      "section": "Intelligence Gets Physical",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 14,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        112,
+        44,
+        75
+      ],
+      "optimal_action_fractions": [
+        0.48484848484848486,
+        0.19047619047619047,
+        0.3246753246753247
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.939440430539709,
+      "best_ig_action_counts": [
+        116,
+        42,
+        73
+      ],
+      "best_ig_action_fractions": [
+        0.5021645021645021,
+        0.18181818181818182,
+        0.31601731601731603
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        5,
+        5,
+        4
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M05": {
+      "code": "M05",
+      "section": "Intelligence Gets Physical",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 18,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        110,
+        60,
+        61
+      ],
+      "optimal_action_fractions": [
+        0.47619047619047616,
+        0.2597402597402597,
+        0.26406926406926406
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.9603680767477283,
+      "best_ig_action_counts": [
+        135,
+        74,
+        22
+      ],
+      "best_ig_action_fractions": [
+        0.5844155844155844,
+        0.3203463203463203,
+        0.09523809523809523
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        5,
+        4,
+        9
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M06": {
+      "code": "M06",
+      "section": "The Company That Learns",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 20,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        82,
+        95,
+        54
+      ],
+      "optimal_action_fractions": [
+        0.354978354978355,
+        0.41125541125541126,
+        0.23376623376623376
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.9765332878230351,
+      "best_ig_action_counts": [
+        27,
+        125,
+        79
+      ],
+      "best_ig_action_fractions": [
+        0.11688311688311688,
+        0.5411255411255411,
+        0.341991341991342
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        12,
+        4,
+        4
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M07": {
+      "code": "M07",
+      "section": "The Company That Learns",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        62,
+        103,
+        66
+      ],
+      "optimal_action_fractions": [
+        0.2683982683982684,
+        0.4458874458874459,
+        0.2857142857142857
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.9749484110336087,
+      "best_ig_action_counts": [
+        0,
+        89,
+        142
+      ],
+      "best_ig_action_fractions": [
+        0.0,
+        0.3852813852813853,
+        0.6147186147186147
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        3,
+        5,
+        4
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M08": {
+      "code": "M08",
+      "section": "The Company That Learns",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        51,
+        180
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.22077922077922077,
+        0.7792207792207793
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.48050839474823376,
+      "best_ig_action_counts": [
+        68,
+        10,
+        153
+      ],
+      "best_ig_action_fractions": [
+        0.2943722943722944,
+        0.04329004329004329,
+        0.6623376623376623
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        4,
+        8
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M09": {
+      "code": "M09",
+      "section": "The Company That Learns",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        69,
+        162
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.2987012987012987,
+        0.7012987012987013
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5550273762800416,
+      "best_ig_action_counts": [
+        74,
+        7,
+        150
+      ],
+      "best_ig_action_fractions": [
+        0.3203463203463203,
+        0.030303030303030304,
+        0.6493506493506493
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        4,
+        8
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M10": {
+      "code": "M10",
+      "section": "The Company That Learns",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        57,
+        0,
+        174
+      ],
+      "optimal_action_fractions": [
+        0.24675324675324675,
+        0.0,
+        0.7532467532467533
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5085870922829097,
+      "best_ig_action_counts": [
+        65,
+        64,
+        102
+      ],
+      "best_ig_action_fractions": [
+        0.2813852813852814,
+        0.27705627705627706,
+        0.44155844155844154
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        4,
+        0,
+        8
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        0,
+        2
+      ],
+      "unused_actions": [
+        1
+      ],
+      "grid_optimal_actions": [
+        0,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        1
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M11": {
+      "code": "M11",
+      "section": "The Company That Learns",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        12,
+        219
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.05194805194805195,
+        0.948051948051948
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.18588149910092985,
+      "best_ig_action_counts": [
+        67,
+        10,
+        154
+      ],
+      "best_ig_action_fractions": [
+        0.29004329004329005,
+        0.04329004329004329,
+        0.6666666666666666
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        4,
+        8
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M12": {
+      "code": "M12",
+      "section": "The Company That Learns",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        47,
+        109,
+        75
+      ],
+      "optimal_action_fractions": [
+        0.20346320346320346,
+        0.47186147186147187,
+        0.3246753246753247
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.9499312766379119,
+      "best_ig_action_counts": [
+        2,
+        87,
+        142
+      ],
+      "best_ig_action_fractions": [
+        0.008658008658008658,
+        0.37662337662337664,
+        0.6147186147186147
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        3,
+        3,
+        6
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M13": {
+      "code": "M13",
+      "section": "The Company That Learns",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        33,
+        120,
+        78
+      ],
+      "optimal_action_fractions": [
+        0.14285714285714285,
+        0.5194805194805194,
+        0.33766233766233766
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.8964140088246771,
+      "best_ig_action_counts": [
+        124,
+        55,
+        52
+      ],
+      "best_ig_action_fractions": [
+        0.5367965367965368,
+        0.23809523809523808,
+        0.22510822510822512
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        7,
+        4,
+        1
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M14": {
+      "code": "M14",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        39,
+        68,
+        124
+      ],
+      "optimal_action_fractions": [
+        0.16883116883116883,
+        0.2943722943722944,
+        0.5367965367965368
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.905030565269617,
+      "best_ig_action_counts": [
+        99,
+        0,
+        132
+      ],
+      "best_ig_action_fractions": [
+        0.42857142857142855,
+        0.0,
+        0.5714285714285714
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        5,
+        3,
+        4
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M15": {
+      "code": "M15",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        51,
+        48,
+        132
+      ],
+      "optimal_action_fractions": [
+        0.22077922077922077,
+        0.2077922077922078,
+        0.5714285714285714
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.8918290730397521,
+      "best_ig_action_counts": [
+        21,
+        28,
+        182
+      ],
+      "best_ig_action_fractions": [
+        0.09090909090909091,
+        0.12121212121212122,
+        0.7878787878787878
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        3,
+        5,
+        4
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M16": {
+      "code": "M16",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        141,
+        90
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.6103896103896104,
+        0.38961038961038963
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.6085618167467401,
+      "best_ig_action_counts": [
+        65,
+        0,
+        166
+      ],
+      "best_ig_action_fractions": [
+        0.2813852813852814,
+        0.0,
+        0.7186147186147186
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        6,
+        6
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M17": {
+      "code": "M17",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        151,
+        80
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.6536796536796536,
+        0.3463203463203463
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5872308086555186,
+      "best_ig_action_counts": [
+        27,
+        0,
+        204
+      ],
+      "best_ig_action_fractions": [
+        0.11688311688311688,
+        0.0,
+        0.8831168831168831
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        7,
+        5
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M18": {
+      "code": "M18",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        55,
+        40,
+        136
+      ],
+      "optimal_action_fractions": [
+        0.23809523809523808,
+        0.17316017316017315,
+        0.5887445887445888
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.8713035400589405,
+      "best_ig_action_counts": [
+        43,
+        145,
+        43
+      ],
+      "best_ig_action_fractions": [
+        0.18614718614718614,
+        0.6277056277056277,
+        0.18614718614718614
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        3,
+        4,
+        5
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M19": {
+      "code": "M19",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        18,
+        71,
+        142
+      ],
+      "optimal_action_fractions": [
+        0.07792207792207792,
+        0.30735930735930733,
+        0.6147186147186147
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.7833340914900913,
+      "best_ig_action_counts": [
+        125,
+        15,
+        91
+      ],
+      "best_ig_action_fractions": [
+        0.5411255411255411,
+        0.06493506493506493,
+        0.3939393939393939
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        4,
+        2,
+        6
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M20": {
+      "code": "M20",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 10,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        5,
+        21,
+        205
+      ],
+      "optimal_action_fractions": [
+        0.021645021645021644,
+        0.09090909090909091,
+        0.8874458874458875
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.3703975591594763,
+      "best_ig_action_counts": [
+        156,
+        20,
+        55
+      ],
+      "best_ig_action_fractions": [
+        0.6753246753246753,
+        0.08658008658008658,
+        0.23809523809523808
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        4,
+        0,
+        6
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        0,
+        2
+      ],
+      "unused_actions": [
+        1
+      ],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [
+        1
+      ],
+      "observed_and_grid_optimal_actions": [
+        0,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 0.6666666666666666,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M21": {
+      "code": "M21",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 20,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        128,
+        103
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.5541125541125541,
+        0.4458874458874459
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.6255886307633435,
+      "best_ig_action_counts": [
+        141,
+        0,
+        90
+      ],
+      "best_ig_action_fractions": [
+        0.6103896103896104,
+        0.0,
+        0.38961038961038963
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        14,
+        6
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M22": {
+      "code": "M22",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        98,
+        133
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.42424242424242425,
+        0.5757575757575758
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.620441297312579,
+      "best_ig_action_counts": [
+        117,
+        0,
+        114
+      ],
+      "best_ig_action_fractions": [
+        0.5064935064935064,
+        0.0,
+        0.4935064935064935
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        5,
+        7
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M23": {
+      "code": "M23",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        3,
+        124,
+        104
+      ],
+      "optimal_action_fractions": [
+        0.012987012987012988,
+        0.5367965367965368,
+        0.45021645021645024
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.6823684673507705,
+      "best_ig_action_counts": [
+        182,
+        1,
+        48
+      ],
+      "best_ig_action_fractions": [
+        0.7878787878787878,
+        0.004329004329004329,
+        0.2077922077922078
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        4,
+        3,
+        5
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M24": {
+      "code": "M24",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 16,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        214,
+        17
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.9264069264069265,
+        0.0735930735930736
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.2392431687221989,
+      "best_ig_action_counts": [
+        144,
+        0,
+        87
+      ],
+      "best_ig_action_fractions": [
+        0.6233766233766234,
+        0.0,
+        0.37662337662337664
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        7,
+        9
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M25": {
+      "code": "M25",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        32,
+        86,
+        113
+      ],
+      "optimal_action_fractions": [
+        0.13852813852813853,
+        0.3722943722943723,
+        0.48917748917748916
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.9024618087178012,
+      "best_ig_action_counts": [
+        44,
+        169,
+        18
+      ],
+      "best_ig_action_fractions": [
+        0.19047619047619047,
+        0.7316017316017316,
+        0.07792207792207792
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        3,
+        4,
+        5
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M26": {
+      "code": "M26",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 14,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        46,
+        80,
+        105
+      ],
+      "optimal_action_fractions": [
+        0.19913419913419914,
+        0.3463203463203463,
+        0.45454545454545453
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.9530047848136479,
+      "best_ig_action_counts": [
+        32,
+        67,
+        132
+      ],
+      "best_ig_action_fractions": [
+        0.13852813852813853,
+        0.29004329004329005,
+        0.5714285714285714
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        2,
+        8,
+        4
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M27": {
+      "code": "M27",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 10,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        109,
+        122
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.47186147186147187,
+        0.5281385281385281
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.6294875792127019,
+      "best_ig_action_counts": [
+        107,
+        0,
+        124
+      ],
+      "best_ig_action_fractions": [
+        0.46320346320346323,
+        0.0,
+        0.5367965367965368
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        7,
+        3
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M28": {
+      "code": "M28",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 10,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        103,
+        128
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.4458874458874459,
+        0.5541125541125541
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.6255886307633435,
+      "best_ig_action_counts": [
+        188,
+        0,
+        43
+      ],
+      "best_ig_action_fractions": [
+        0.8138528138528138,
+        0.0,
+        0.18614718614718614
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        7,
+        3
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M29": {
+      "code": "M29",
+      "section": "The New Founder Class",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 18,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        85,
+        146
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.36796536796536794,
+        0.6320346320346321
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5988135538027703,
+      "best_ig_action_counts": [
+        185,
+        0,
+        46
+      ],
+      "best_ig_action_fractions": [
+        0.8008658008658008,
+        0.0,
+        0.19913419913419914
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        12,
+        6
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M30": {
+      "code": "M30",
+      "section": "The New Founder Class",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 16,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        104,
+        127
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.45021645021645024,
+        0.5497835497835498
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.6264103918938057,
+      "best_ig_action_counts": [
+        126,
+        0,
+        105
+      ],
+      "best_ig_action_fractions": [
+        0.5454545454545454,
+        0.0,
+        0.45454545454545453
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        10,
+        6
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M31": {
+      "code": "M31",
+      "section": "The New Founder Class",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        148,
+        83
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.6406926406926406,
+        0.3593073593073593
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5944031752515212,
+      "best_ig_action_counts": [
+        90,
+        0,
+        141
+      ],
+      "best_ig_action_fractions": [
+        0.38961038961038963,
+        0.0,
+        0.6103896103896104
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        6,
+        6
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M32": {
+      "code": "M32",
+      "section": "The New Founder Class",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 10,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        154,
+        77
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.6666666666666666,
+        0.3333333333333333
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5793801642856949,
+      "best_ig_action_counts": [
+        90,
+        0,
+        141
+      ],
+      "best_ig_action_fractions": [
+        0.38961038961038963,
+        0.0,
+        0.6103896103896104
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        5,
+        5
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M33": {
+      "code": "M33",
+      "section": "The New Founder Class",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 8,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        171,
+        60
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.7402597402597403,
+        0.2597402597402597
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5213714315164664,
+      "best_ig_action_counts": [
+        0,
+        164,
+        67
+      ],
+      "best_ig_action_fractions": [
+        0.0,
+        0.70995670995671,
+        0.29004329004329005
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        6,
+        2
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M34": {
+      "code": "M34",
+      "section": "The New Founder Class",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 14,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        152,
+        79
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.658008658008658,
+        0.341991341991342
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5846898881463052,
+      "best_ig_action_counts": [
+        90,
+        0,
+        141
+      ],
+      "best_ig_action_fractions": [
+        0.38961038961038963,
+        0.0,
+        0.6103896103896104
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        8,
+        6
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M35": {
+      "code": "M35",
+      "section": "The New Founder Class",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 16,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        140,
+        91
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.6060606060606061,
+        0.3939393939393939
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.6102950565119215,
+      "best_ig_action_counts": [
+        90,
+        0,
+        141
+      ],
+      "best_ig_action_fractions": [
+        0.38961038961038963,
+        0.0,
+        0.6103896103896104
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        10,
+        6
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M36": {
+      "code": "M36",
+      "section": "The New Founder Class",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 9,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        144,
+        87
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.6233766233766234,
+        0.37662337662337664
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.6029305229103779,
+      "best_ig_action_counts": [
+        90,
+        0,
+        141
+      ],
+      "best_ig_action_fractions": [
+        0.38961038961038963,
+        0.0,
+        0.6103896103896104
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        5,
+        4
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M37": {
+      "code": "M37",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        175,
+        56
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.7575757575757576,
+        0.24242424242424243
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5041434864740976,
+      "best_ig_action_counts": [
+        33,
+        0,
+        198
+      ],
+      "best_ig_action_fractions": [
+        0.14285714285714285,
+        0.0,
+        0.8571428571428571
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        9,
+        3
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M38": {
+      "code": "M38",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 10,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        169,
+        62
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.7316017316017316,
+        0.2683982683982684
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5294490252377282,
+      "best_ig_action_counts": [
+        27,
+        0,
+        204
+      ],
+      "best_ig_action_fractions": [
+        0.11688311688311688,
+        0.0,
+        0.8831168831168831
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        5,
+        5
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M39": {
+      "code": "M39",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        166,
+        65
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.7186147186147186,
+        0.2813852813852814
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5409159482457626,
+      "best_ig_action_counts": [
+        33,
+        0,
+        198
+      ],
+      "best_ig_action_fractions": [
+        0.14285714285714285,
+        0.0,
+        0.8571428571428571
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        8,
+        4
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M40": {
+      "code": "M40",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 15,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        75,
+        0,
+        156
+      ],
+      "optimal_action_fractions": [
+        0.3246753246753247,
+        0.0,
+        0.6753246753246753
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5737633680664285,
+      "best_ig_action_counts": [
+        0,
+        17,
+        214
+      ],
+      "best_ig_action_fractions": [
+        0.0,
+        0.0735930735930736,
+        0.9264069264069265
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        5,
+        0,
+        10
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        0,
+        2
+      ],
+      "unused_actions": [
+        1
+      ],
+      "grid_optimal_actions": [
+        0,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        1
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M41": {
+      "code": "M41",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        190,
+        41
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.8225108225108225,
+        0.1774891774891775
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.42559579785485663,
+      "best_ig_action_counts": [
+        27,
+        0,
+        204
+      ],
+      "best_ig_action_fractions": [
+        0.11688311688311688,
+        0.0,
+        0.8831168831168831
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        8,
+        4
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M42": {
+      "code": "M42",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 14,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        0,
+        192,
+        39
+      ],
+      "optimal_action_fractions": [
+        0.0,
+        0.8311688311688312,
+        0.16883116883116883
+      ],
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.41327412514859974,
+      "best_ig_action_counts": [
+        30,
+        0,
+        201
+      ],
+      "best_ig_action_fractions": [
+        0.12987012987012986,
+        0.0,
+        0.8701298701298701
+      ],
+      "n_best_ig_actions": 2,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": false,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        0,
+        10,
+        4
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
+        1,
+        2
+      ],
+      "unused_actions": [
+        0
+      ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M43": {
+      "code": "M43",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        72,
+        101,
+        58
+      ],
+      "optimal_action_fractions": [
+        0.3116883116883117,
+        0.43722943722943725,
+        0.2510822510822511
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.9758302919832189,
+      "best_ig_action_counts": [
+        17,
+        116,
+        98
+      ],
+      "best_ig_action_fractions": [
+        0.0735930735930736,
+        0.5021645021645021,
+        0.42424242424242425
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        4,
+        2,
+        6
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M44": {
+      "code": "M44",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        50,
+        133,
+        48
+      ],
+      "optimal_action_fractions": [
+        0.21645021645021645,
+        0.5757575757575758,
+        0.2077922077922078
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.8880280429816535,
+      "best_ig_action_counts": [
+        24,
+        100,
+        107
+      ],
+      "best_ig_action_fractions": [
+        0.1038961038961039,
+        0.4329004329004329,
+        0.46320346320346323
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        2,
+        5,
+        5
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M45": {
+      "code": "M45",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        38,
+        50,
+        143
+      ],
+      "optimal_action_fractions": [
+        0.1645021645021645,
+        0.21645021645021645,
+        0.6190476190476191
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.8419999893286585,
+      "best_ig_action_counts": [
+        139,
+        14,
+        78
+      ],
+      "best_ig_action_fractions": [
+        0.6017316017316018,
+        0.06060606060606061,
+        0.33766233766233766
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        4,
+        4,
+        4
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
+    "M46": {
+      "code": "M46",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        46,
+        74,
+        111
+      ],
+      "optimal_action_fractions": [
+        0.19913419913419914,
+        0.3203463203463203,
+        0.4805194805194805
+      ],
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.9450029478134917,
+      "best_ig_action_counts": [
+        129,
+        19,
+        83
+      ],
+      "best_ig_action_fractions": [
+        0.5584415584415584,
+        0.08225108225108226,
+        0.3593073593073593
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        4,
+        4,
+        4
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        2
+      ],
+      "unused_actions": [],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        2
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
+      "observed_actions_grid_optimal_fraction": 1.0
+    }
+  },
+  "aggregates": {
+    "models": 46,
+    "grid_points": 231,
+    "optimal_action_count_histogram": {
+      "1": 0,
+      "2": 25,
+      "3": 21
+    },
+    "best_ig_action_count_histogram": {
+      "1": 0,
+      "2": 23,
+      "3": 23
+    },
+    "mean_n_optimal_actions": 2.4565217391304346,
+    "mean_simplex_action_entropy_normalized": 0.6962958416527374,
+    "mean_n_best_ig_actions": 2.5,
+    "mean_tie_points": 0.0,
+    "total_tie_points": 0,
+    "models_with_tie_points": [],
+    "models_with_effectively_single_optimal_action": [],
+    "models_with_all_actions_ever_optimal": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M18",
+      "M19",
+      "M20",
+      "M23",
+      "M25",
+      "M26",
+      "M43",
+      "M44",
+      "M45",
+      "M46"
+    ],
+    "models_unexercised_grid_optimal_actions": [
+      "M20"
+    ],
+    "models_with_never_observed_grid_optimal_actions": [
+      "M20"
+    ],
+    "unexercised_grid_optimal_actions_by_model": {
+      "M20": [
+        1
+      ]
+    },
+    "models_with_never_optimal_on_grid_but_observed": [],
+    "never_optimal_on_grid_but_observed_by_model": {},
+    "models_with_zero_grid_optimal_but_observed": [],
+    "observed_distinct_actions_histogram": {
+      "1": 0,
+      "2": 26,
+      "3": 20
+    },
+    "observed_unused_actions_histogram": {
+      "0": 20,
+      "1": 26,
+      "2": 0,
+      "3": 0
+    },
+    "mean_observed_distinct_actions": 2.4347826086956523,
+    "mean_observed_unused_actions": 0.5652173913043478,
+    "models_with_unused_actions": [
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M16",
+      "M17",
+      "M20",
+      "M21",
+      "M22",
+      "M24",
+      "M27",
+      "M28",
+      "M29",
+      "M30",
+      "M31",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M36",
+      "M37",
+      "M38",
+      "M39",
+      "M40",
+      "M41",
+      "M42"
+    ],
+    "models_with_all_observed_actions_grid_optimal": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26",
+      "M27",
+      "M28",
+      "M29",
+      "M30",
+      "M31",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M36",
+      "M37",
+      "M38",
+      "M39",
+      "M40",
+      "M41",
+      "M42",
+      "M43",
+      "M44",
+      "M45",
+      "M46"
+    ],
+    "mean_grid_optimal_observed_fraction": 0.9927536231884058,
+    "mean_observed_actions_grid_optimal_fraction": 1.0
+  },
+  "groups": {
+    "Intelligence Gets Physical": {
+      "part": 1,
+      "codes": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "models": 5,
+      "optimal_action_count_histogram": {
+        "1": 0,
+        "2": 0,
+        "3": 5
+      },
+      "best_ig_action_count_histogram": {
+        "1": 0,
+        "2": 0,
+        "3": 5
+      },
+      "mean_n_optimal_actions": 3.0,
+      "mean_simplex_action_entropy_normalized": 0.9699216679529382,
+      "mean_n_best_ig_actions": 3.0,
+      "observed_distinct_actions_histogram": {
+        "1": 0,
+        "2": 0,
+        "3": 5
+      },
+      "mean_observed_distinct_actions": 3.0,
+      "mean_grid_optimal_observed_fraction": 1.0,
+      "models_with_effectively_single_optimal_action": [],
+      "models_unexercised_grid_optimal_actions": []
+    },
+    "The Company That Learns": {
+      "part": 1,
+      "codes": [
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "models": 8,
+      "optimal_action_count_histogram": {
+        "1": 0,
+        "2": 4,
+        "3": 4
+      },
+      "best_ig_action_count_histogram": {
+        "1": 0,
+        "2": 1,
+        "3": 7
+      },
+      "mean_n_optimal_actions": 2.5,
+      "mean_simplex_action_entropy_normalized": 0.6909789183414184,
+      "mean_n_best_ig_actions": 2.875,
+      "observed_distinct_actions_histogram": {
+        "1": 0,
+        "2": 4,
+        "3": 4
+      },
+      "mean_observed_distinct_actions": 2.5,
+      "mean_grid_optimal_observed_fraction": 1.0,
+      "models_with_effectively_single_optimal_action": [],
+      "models_unexercised_grid_optimal_actions": []
+    },
+    "Life, Reengineered": {
+      "part": 1,
+      "codes": [
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18",
+        "M19",
+        "M20",
+        "M21"
+      ],
+      "models": 8,
+      "optimal_action_count_histogram": {
+        "1": 0,
+        "2": 3,
+        "3": 5
+      },
+      "best_ig_action_count_histogram": {
+        "1": 0,
+        "2": 4,
+        "3": 4
+      },
+      "mean_n_optimal_actions": 2.625,
+      "mean_simplex_action_entropy_normalized": 0.7054095106479349,
+      "mean_n_best_ig_actions": 2.5,
+      "observed_distinct_actions_histogram": {
+        "1": 0,
+        "2": 4,
+        "3": 4
+      },
+      "mean_observed_distinct_actions": 2.5,
+      "mean_grid_optimal_observed_fraction": 0.9583333333333334,
+      "models_with_effectively_single_optimal_action": [],
+      "models_unexercised_grid_optimal_actions": [
+        "M20"
+      ]
+    },
+    "Trust Under Fire": {
+      "part": 2,
+      "codes": [
+        "M22",
+        "M23",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28"
+      ],
+      "models": 7,
+      "optimal_action_count_histogram": {
+        "1": 0,
+        "2": 4,
+        "3": 3
+      },
+      "best_ig_action_count_histogram": {
+        "1": 0,
+        "2": 4,
+        "3": 3
+      },
+      "mean_n_optimal_actions": 2.4285714285714284,
+      "mean_simplex_action_entropy_normalized": 0.6646565338418633,
+      "mean_n_best_ig_actions": 2.4285714285714284,
+      "observed_distinct_actions_histogram": {
+        "1": 0,
+        "2": 4,
+        "3": 3
+      },
+      "mean_observed_distinct_actions": 2.4285714285714284,
+      "mean_grid_optimal_observed_fraction": 1.0,
+      "models_with_effectively_single_optimal_action": [],
+      "models_unexercised_grid_optimal_actions": []
+    },
+    "The New Founder Class": {
+      "part": 2,
+      "codes": [
+        "M29",
+        "M30",
+        "M31",
+        "M32",
+        "M33",
+        "M34",
+        "M35",
+        "M36"
+      ],
+      "models": 8,
+      "optimal_action_count_histogram": {
+        "1": 0,
+        "2": 8,
+        "3": 0
+      },
+      "best_ig_action_count_histogram": {
+        "1": 0,
+        "2": 8,
+        "3": 0
+      },
+      "mean_n_optimal_actions": 2.0,
+      "mean_simplex_action_entropy_normalized": 0.5897867730398578,
+      "mean_n_best_ig_actions": 2.0,
+      "observed_distinct_actions_histogram": {
+        "1": 0,
+        "2": 8,
+        "3": 0
+      },
+      "mean_observed_distinct_actions": 2.0,
+      "mean_grid_optimal_observed_fraction": 1.0,
+      "models_with_effectively_single_optimal_action": [],
+      "models_unexercised_grid_optimal_actions": []
+    },
+    "What We Buy, Watch, and Play": {
+      "part": 2,
+      "codes": [
+        "M37",
+        "M38",
+        "M39",
+        "M40",
+        "M41",
+        "M42",
+        "M43",
+        "M44",
+        "M45",
+        "M46"
+      ],
+      "models": 10,
+      "optimal_action_count_histogram": {
+        "1": 0,
+        "2": 6,
+        "3": 4
+      },
+      "best_ig_action_count_histogram": {
+        "1": 0,
+        "2": 6,
+        "3": 4
+      },
+      "mean_n_optimal_actions": 2.4,
+      "mean_simplex_action_entropy_normalized": 0.6638003023134496,
+      "mean_n_best_ig_actions": 2.4,
+      "observed_distinct_actions_histogram": {
+        "1": 0,
+        "2": 6,
+        "3": 4
+      },
+      "mean_observed_distinct_actions": 2.4,
+      "mean_grid_optimal_observed_fraction": 1.0,
+      "models_with_effectively_single_optimal_action": [],
+      "models_unexercised_grid_optimal_actions": []
+    }
+  }
+}
