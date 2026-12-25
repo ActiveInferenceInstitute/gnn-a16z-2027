@@ -2,12 +2,13 @@
 
 # M39 — Agents and devices unlock ‘proactive commerce’: buy before you ask
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--22) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 39 (M39) — Pre-Intent Proactive Commerce](../../manuscript/figures/models/M39.png)
+
+[Figure file](../../manuscript/figures/models/M39.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The proactive shopping agent cannot directly observe whether its context is under-informed s[0], signal-rich but ambiguous s[1], or confirmed s[2]; it must infer context sufficiency from noisy device-derived observations o[0..2] before acting without an explicit request.
+
+### Epistemic value
+
+Suggesting from device signals (u[1]) elicits and reveals whether an inferred need is plausible, while proactive buying (u[2]) reveals a match or mismatch; expected state information gain IG(u)=I(S';O) rewards actions that reduce ambiguity about context before or during purchase.
+
+### Pragmatic value
+
+C prefers well-matched proactive purchase o[2] over plausible suggestion o[1] over mismatched or uncertain need o[0]; u[1] builds context toward confirmation, u[2] converts confirmed needs into matched purchases, and waiting u[0] lets context decay.
+
+### Policy reading
+
+A reader should see the agent alternate between u[1] to gather and clarify device context and u[2] to execute purchases once the need is likely confirmed; an agent that only waited or bought blindly would not be using the belief-contingent policy that the C ordering and transition structure imply.
 
 ## Idea and request
 
@@ -61,10 +91,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A proactive shopping agent acting for a person, choosing whether to wait for an explicit request, suggest a product from device signals, or buy proactively based on inferred need.
-- **Preference (`C`):** C favors well-matched proactive purchases: o2 (well-matched proactive purchase) is preferred to o1 (plausible product suggestion), which is preferred to o0 (mismatched or uncertain need).
-- **Dynamics (`B`):** B encodes that waiting for explicit requests leaves context sparse or lets it decay, suggesting products improves context and moves the need toward confirmation, and buying proactively converts confirmed inferred needs reliably into matched purchases while early buying on thin context risks mismatch.
-- **Prior (`D`):** D starts mostly in the under-informed state, echoing the essay's premise that agents are only as good as the context they have and that most current agent use runs through a chat window.
-- **Key tradeoff:** Capturing more personal data through devices to make the agent effective and acting before intent versus respecting privacy concerns and avoiding mismatched or unwanted proactive purchases.
+- **Preference (`C`):** C is a log-preference over observations with the ordering o0 < o1 < o2: o2 (well-matched proactive purchase) is preferred to o1 (plausible product suggestion), which is preferred to o0 (mismatched or uncertain need), so a purchase that fits the inferred need is the pragmatic target.
+- **Dynamics (`B`):** B is state-contingent: waiting for explicit requests (u[0]) keeps context sparse or lets it decay toward under-informed s[0]; suggesting from device signals (u[1]) builds context from s[0] toward ambiguous or confirmed need, clarifies s[1], and can occasionally confirm strongly enough to support a purchase; buying proactively (u[2]) reliably converts confirmed s[2] into a matched purchase, mostly persists in confirmed context, is risky from ambiguous s[1], and mostly mismatches from under-informed s[0].
+- **Prior (`D`):** D places most mass on the under-informed state, echoing the essay's premise that agents are only as good as the context they have and that most current agent use runs through a chat window, but it leaves meaningful mass on signal-rich and confirmed-context states so the agent must infer how much it actually knows.
+- **Key tradeoff:** Capturing more personal data through devices to make the agent effective and acting before intent versus respecting privacy concerns and avoiding mismatched or unwanted proactive purchases. The timing is state contingent: suggesting is the informative way to test an inferred need, while buying only pays off once device evidence has actually confirmed that need. Acting before intent therefore requires inferring whether device context is truly confirmed or still ambiguous.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -129,15 +159,45 @@ thesis if someone tested it. They are not results observed by this project.
 - Privacy costs and device adoption are represented implicitly in the prior, habit prior, and tradeoff rather than as explicit states or observations.
 - The model omits the merchant-side feedback loop in which brands redesign products around agent signals, as well as payments, trust, and data governance.
 - Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to consumer or retail data.
+- The v2 refinement adds context-building, purchase-reset, and ambiguity-risk dynamics plus the active_inference reading, so the policy switches between suggesting and proactive buying as beliefs change; the entries remain illustrative priors rather than fitted estimates.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 8 / 4 |
+| Normalized action entropy | 0.579 |
+| Max single-action share | 0.667 |
+| Preference gain | +0.594 |
+| Mean chosen expected utility (EU) | 0.866 |
+| Mean chosen information gain (IG) | 0.262 |
+| Policy entropy (normalized mean) | 0.219 |
+| Belief entropy, initial → final | 0.796 → 0.669 (reduction +0.127) |
+| EFE recomputation max abs error | 3.14e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M39.json`](../../evidence/active_inference/M39.json). Recomputed from `evidence/models/M39/extracted.json`, `evidence/models/M39/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M39/summary.json`
+- Extracted GNN matrices: `evidence/models/M39/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M39/simulation.json`
+- Model evidence summary: `evidence/models/M39/summary.json`
+- Active-inference analysis: `evidence/active_inference/M39.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

@@ -2,12 +2,13 @@
 
 # M38 — From your imagination to real products almost instantly with AI
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--21) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 38 (M38) — Imagine-to-Make Custom Product](../../manuscript/figures/models/M38.png)
+
+[Figure file](../../manuscript/figures/models/M38.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The shopper cannot directly see whether the product is still vague or generic s[0], a refined custom design s[1], or a realized one-of-a-kind product s[2]; they must infer manufacturing progress from noisy observations o[0..2] because design previews and delivered items are imperfect readouts of a custom build.
+
+### Epistemic value
+
+AI visualization and customization (u[1]) produce previews that clarify whether the design has converged, and ordering custom make (u[2]) reveals routing and delivery success, so expected state information gain IG(u)=I(S';O) matters when belief is split between a refined design and a misrouted or stalled one.
+
+### Pragmatic value
+
+C prefers custom product delivered o[2] over fitting design preview o[1] over generic or stalled outcome o[0]; u[1] moves a vague idea toward a buildable design, u[2] converts a refined design into delivery with remake risk, and picking an in-stock item u[0] keeps the product generic.
+
+### Policy reading
+
+The expected trajectory alternates between customizing (u[1]) when belief says the design is vague or an order stalled, and ordering (u[2]) when belief says the design is refined; occasional returns to customization reflect realistic misroutes and remakes rather than one globally dominant fallback action.
 
 ## Idea and request
 
@@ -61,10 +91,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A shopper-creator deciding whether to fall back on an in-stock mass-produced item, iterate on a custom design with AI, or order a one-of-a-kind product to be made and shipped.
-- **Preference (`C`):** C favors a delivered one-of-a-kind product: o2 (custom product delivered) is preferred to o1 (fitting design preview), which is preferred to o0 (generic or stalled outcome).
-- **Dynamics (`B`):** B encodes that choosing an in-stock item keeps the product in the vague or generic state, AI visualization and customization transitions the idea toward a refined design, and ordering custom make moves a refined design with high probability to a realized one-of-a-kind product while early ordering on a vague idea is often misrouted.
-- **Prior (`D`):** D starts mostly in the vague or generic state, reflecting the essay's starting point that products are still mostly designed by someone else, made in bulk, and held in inventory.
-- **Key tradeoff:** Accepting a known in-stock mass-produced item now versus spending iterations refining a custom design and ordering it to be made, risking production or routing failure in exchange for infinite one-of-a-kind options.
+- **Preference (`C`):** C is a log-preference over observations with the ordering o0 < o1 < o2: o2 (custom product delivered) is preferred to o1 (fitting design preview), which is preferred to o0 (generic or stalled outcome), so delivery of a one-of-a-kind product is the pragmatic target.
+- **Dynamics (`B`):** B is state-contingent: picking an in-stock item (u[0]) keeps or pulls the product toward vague/generic s[0]; AI visualization and customization (u[1]) moves vague s[0] toward refined design s[1], iterates on s[1], and starts a fresh design from a delivered product; ordering custom make (u[2]) misroutes from vague s[0], converts refined s[1] to realized s[2] only partially with remakes and stalls, and repeats or extends a delivered item.
+- **Prior (`D`):** D places most mass on the vague or generic state, reflecting the essay's starting point that products are still mostly designed by someone else, made in bulk, and held in inventory, but it leaves meaningful mass on refined and realized states so production readiness must be inferred from previews rather than assumed.
+- **Key tradeoff:** Accepting a known in-stock mass-produced item now versus spending iterations refining a custom design and ordering it to be made. The tradeoff is state contingent: customization is the informative way to learn whether an idea is buildable, while ordering before that refinement risks misrouting and delays the one-of-a-kind outcome the shopper wants. The shopper must also infer whether a design is truly refined enough to order or whether an order has been misrouted and needs another customization pass.
 - **Horizon:** 10 steps
 
 ### Hidden states (`s`)
@@ -129,15 +159,45 @@ thesis if someone tested it. They are not results observed by this project.
 - The model compresses visualization, customization, pattern generation, supply selection, and factory routing into three hidden states and three actions.
 - It does not represent factory capacity, materials costs, returns, shipping logistics, or design intellectual property.
 - Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative mechanism, not estimates fitted to manufacturing or retail data.
+- The v2 refinement adds state-contingent order conversion, misroute, and remake dynamics plus the active_inference reading, so the policy switches between customizing and ordering as beliefs change; the entries remain illustrative priors rather than fitted estimates.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 5 / 5 |
+| Normalized action entropy | 0.631 |
+| Max single-action share | 0.500 |
+| Preference gain | +1.515 |
+| Mean chosen expected utility (EU) | 0.933 |
+| Mean chosen information gain (IG) | 0.272 |
+| Policy entropy (normalized mean) | 0.157 |
+| Belief entropy, initial → final | 0.204 → 0.141 (reduction +0.064) |
+| EFE recomputation max abs error | 2.23e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M38.json`](../../evidence/active_inference/M38.json). Recomputed from `evidence/models/M38/extracted.json`, `evidence/models/M38/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M38/summary.json`
+- Extracted GNN matrices: `evidence/models/M38/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M38/simulation.json`
+- Model evidence summary: `evidence/models/M38/summary.json`
+- Active-inference analysis: `evidence/active_inference/M38.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

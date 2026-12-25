@@ -2,12 +2,13 @@
 
 # M09 — Human coordination becomes a model capability
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/anish-acharya-apps-human-coordination-becomes-a-model-capability) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `thesis` |
 | Call to builders | no |
+
+## Figure
+
+![Model 9 (M09) — Coordination-Aware Change Agent](../../manuscript/figures/models/M09.png)
+
+[Figure file](../../manuscript/figures/models/M09.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The change agent must infer whether the organization is coordination blocked (s[0]), in human coordination in progress (s[1]), or coordination unlocked and diffusing (s[2]), observing only noisy signals of stalled and misaligned stakeholders (o[0]), responsive engagement (o[1]), or aligned adoption (o[2]). A single meeting or reply does not prove that authority and incentives have actually shifted, so the coordination state remains uncertain.
+
+### Epistemic value
+
+Human outreach and requests for access generate observations that distinguish refusal from responsive engagement and real adoption. Information gain IG(u)=I(S';O) rewards calls and parallel outreach whose responses reduce uncertainty about whether the bottleneck is authority, incentives, or merely missing contact rather than pushing tools that produce little new evidence.
+
+### Pragmatic value
+
+C prefers aligned adoption o[2] over responsive engagement o[1] and stalled misalignment o[0]. Calling the right human u[1] moves blocked s[0] into engagement s[1] and advances adoption, while parallel stakeholder outreach u[2] sustains diffusion from s[2] and helps turn engagement into adoption.
+
+### Policy reading
+
+A reader should expect autonomous pushing u[0] to be forgone, the policy to call the right human u[1] while belief is concentrated on blocked s[0] and early engagement s[1], and then switch toward parallel stakeholder outreach u[2] as belief shifts to diffusing s[2]. Switching back to u[1] should occur if the belief falls back to blockage, showing that the policy follows inferred coordination state rather than a fixed habit.
 
 ## Idea and request
 
@@ -62,10 +92,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** An enterprise change agent (a model pursuing a long-horizon reorganization or diffusion objective) choosing how to overcome an organizational coordination bottleneck.
-- **Preference (`C`):** C favors aligned adoption: o2 (aligned adoption) is preferred to o1 (responsive engagement), which is preferred to o0 (stalled and misaligned).
-- **Dynamics (`B`):** B makes autonomous pushing mostly stall in the blocked state, makes calling the right human the strongest single route from blocked to engagement and from engagement to aligned adoption, and makes parallel stakeholder outreach especially effective at turning engagement into diffusion while remaining modest when no human has engaged yet.
-- **Prior (`D`):** D starts with most mass on the coordination-blocked state, matching the premise that enterprises face coordination-bound work that existing model intelligence alone does not unlock.
-- **Key tradeoff:** Continuing to push autonomously through software tools versus spending model capability on persuading and coordinating the humans who hold authority and can change incentives.
+- **Preference (`C`):** C = (-2.2, 0.0, 2.2) favors aligned adoption: o[2] (aligned adoption) is most preferred, o[1] (responsive engagement) is intermediate, and o[0] (stalled and misaligned) is least preferred.
+- **Dynamics (`B`):** B makes autonomous pushing u[0] mostly stall in blocked s[0] (0.88 stays s[0]), and weak after engagement. Calling the right human u[1] is the strongest route from blocked s[0] to engagement s[1] (0.52) and remains a strong route from engagement s[1] to aligned adoption s[2] (0.46), though weak at sustaining s[2]. Parallel stakeholder outreach u[2] is weak from blocked s[0] (0.62 stays s[0]), competitive from engagement s[1] (0.43 to s[2]), and strongest at sustaining diffusing s[2] (0.87).
+- **Prior (`D`):** D = (0.66, 0.21, 0.13) starts with most mass on the coordination-blocked state s[0], matching the premise that enterprises face coordination-bound work that existing model intelligence alone does not unlock, while keeping uncertainty over engagement and diffusion.
+- **Key tradeoff:** Continuing to push autonomously through software tools versus spending model capability on persuading and coordinating the humans who hold authority, then parallelizing stakeholder outreach as engagement turns into diffusion.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -129,16 +159,45 @@ thesis if someone tested it. They are not results observed by this project.
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - The model treats persuasiveness, conscientiousness, openness, and risk appetite only implicitly through transition probabilities; it does not model the model mind directly.
 - Human responses are compressed into three stochastic state transitions, ignoring organizational politics, legal constraints, and multi-company diffusion.
-- Matrix entries are hand-set illustrative priors, not estimates from enterprise change programs or diffusion studies.
+- In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so calling a human, parallel outreach, and autonomous pushing have state-contingent suitability; the matrix entries remain hand-set illustrative priors, not estimates from enterprise change programs or diffusion studies.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 4 / 8 |
+| Normalized action entropy | 0.579 |
+| Max single-action share | 0.667 |
+| Preference gain | +0.894 |
+| Mean chosen expected utility (EU) | 0.562 |
+| Mean chosen information gain (IG) | 0.307 |
+| Policy entropy (normalized mean) | 0.078 |
+| Belief entropy, initial → final | 0.230 → 0.819 (reduction -0.589) |
+| EFE recomputation max abs error | 1.43e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 2 distinct actions, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M09.json`](../../evidence/active_inference/M09.json). Recomputed from `evidence/models/M09/extracted.json`, `evidence/models/M09/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M09/summary.json`
+- Extracted GNN matrices: `evidence/models/M09/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M09/simulation.json`
+- Model evidence summary: `evidence/models/M09/summary.json`
+- Active-inference analysis: `evidence/active_inference/M09.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

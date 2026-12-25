@@ -2,12 +2,13 @@
 
 # M04 — The next killer model use case is physical design
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/shangda-xu-growth-the-next-killer-model-use-case-is-physical-design) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 4 (M04) — Physical Design Verification Loop](../../manuscript/figures/models/M04.png)
+
+[Figure file](../../manuscript/figures/models/M04.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The design agent cannot directly know whether a design is truly verified or merely passing digital checks: observations are verification failures, digital checks pass, or physical test confirmation, and physical non-determinism keeps the stage uncertain until the relevant evidence actually arrives.
+
+### Epistemic value
+
+The AI edit-and-check loop is the informative action while failure modes are unknown, because its outcome separates a design with rule-level errors from one that only lacks physics; expected state information gain is what keeps cheap digital iteration ahead of premature fabrication in s0.
+
+### Pragmatic value
+
+C ranks o2 above o1 above o0, so expected utility rewards physical confirmation: build-measure-test converts a digitally verified design into a validated prototype, and once validated the calibrated world model preserves that state at lower information cost than another build.
+
+### Policy reading
+
+Expect edit-and-check CAD loops while the design is unverified or failures dominate, build-measure-test once digital checks pass and fabrication is warranted, and simulation-led iteration at the validated frontier with a soft tail of re-verification builds; the visible signature is a switch in action when the inferred verification stage changes.
 
 ## Idea and request
 
@@ -62,11 +92,11 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Physical-design engineer or AI design agent choosing which verification step to take next in the edit-check-test loop for an electrical or mechanical design.
-- **Preference (`C`):** C favors a verified, working design: o2 (physical test confirms) is preferred to o1 (digital checks pass), which is preferred to o0 (verification failures).
-- **Dynamics (`B`):** B makes the AI edit-and-check loop move unverified designs strongly to digitally verified and rarely straight to physical validation, makes simulation improve digital verification and some robustness, and makes physical build-measure-test move digitally verified designs strongly to physically validated while wasting iterations if started from an unverified design; validated prototypes persist.
-- **Prior (`D`):** D starts mostly unverified with some digitally verified designs and few validated prototypes, reflecting an early design before the loop has run.
-- **Key tradeoff:** Spending fast, cheap digital edit-and-check and simulation iterations to filter defects versus committing to slow, costly, and nondeterministic physical builds and tests with human expertise.
-- **Horizon:** 10 steps
+- **Preference (`C`):** C = (-1.15, 0.14, 1.15) ranks o2 (physical test confirms) above o1 (digital checks pass) above o0 (verification failures), so pragmatic value rewards a design that survives real-world test rather than one that only passes digital checks.
+- **Dynamics (`B`):** B makes the AI edit-and-check CAD loop the lever that resolves rule failures and moves an unverified design to digitally verified (0.66), while simulation (0.89 on s0) or physical build-measure-test (0.86 on s0) before the rules are right mostly burns effort in place. From s1 physical build-measure-test converts digital verification into physical validation (0.53) and simulation only partially does (0.37); at s2 the calibrated world model holds the validated frontier (0.69), while repeated builds mostly re-verify (0.60) with drift back to digital checks, and the CAD loop adds little (0.38 on s2).
+- **Prior (`D`):** D = (0.66, 0.26, 0.08) starts mostly unverified before the edit-check-test loop has run, with meaningful mass on digitally verified designs so the first observations decide whether to edit, simulate, or build.
+- **Key tradeoff:** Spending fast, cheap AI edit-and-check and simulation cycles to filter defects and avoid wasteful physical builds (high expected information gain while failure modes are unclear) versus committing to slow, costly, non-deterministic build-measure-test loops that are the only route to physical validation.
+- **Horizon:** 14 steps
 
 ### Hidden states (`s`)
 
@@ -74,7 +104,7 @@ model card is the structured summary from `section.yaml`.
 | ---: | --- | --- |
 | 0 | Unverified design | Design has unresolved rule violations, collisions, timing, or thermal risks and would likely fail if built. |
 | 1 | Digitally verified design | Spelled-out CAD and electrical rules and simulation checks pass, bringing the design close to a working prototype while physical uncertainty remains. |
-| 2 | Physically validated prototype | Real-world build, measurement, and test confirm a working prototype robust to physical non-determinism. |
+| 2 | Physically validated prototype | Real-world build, measurement, and test confirm a working prototype robust to physical non-determinism, and a calibrated physical baseline exists for further iteration. |
 
 ### Observations (`o`)
 
@@ -131,16 +161,46 @@ thesis if someone tested it. They are not results observed by this project.
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical design-productivity model or a forecast for any engineering domain.
 - It collapses electrical and mechanical design, CAD rule checks, simulation, and physical testing into three actions and three observation classes.
 - Physical non-determinism and expensive human expertise appear only as noisy observation and transition probabilities, not as explicit physical-process models.
-- Matrix entries and the 10-step horizon are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to engineering workflow data.
+- Matrix entries and the 14-step horizon are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to engineering workflow data.
+- The v2 Active Inference refinement makes edit-and-check, simulation, and physical build-test actions state-contingent and adds an explicit pragmatic/epistemic decomposition; probabilities remain illustrative priors designed to show belief-contingent switching, not fitted engineering data.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 5 / 5 / 4 |
+| Normalized action entropy | 0.995 |
+| Max single-action share | 0.357 |
+| Preference gain | +0.540 |
+| Mean chosen expected utility (EU) | 0.282 |
+| Mean chosen information gain (IG) | 0.374 |
+| Policy entropy (normalized mean) | 0.593 |
+| Belief entropy, initial → final | 0.238 → 0.247 (reduction -0.009) |
+| EFE recomputation max abs error | 2.19e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M04.json`](../../evidence/active_inference/M04.json). Recomputed from `evidence/models/M04/extracted.json`, `evidence/models/M04/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M04/summary.json`
+- Extracted GNN matrices: `evidence/models/M04/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M04/simulation.json`
+- Model evidence summary: `evidence/models/M04/summary.json`
+- Active-inference analysis: `evidence/active_inference/M04.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

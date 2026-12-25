@@ -2,12 +2,13 @@
 
 # M27 — AI-native programming changes how we design and verify software (but leave more room for human programmers)
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--8) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 27 (M27) — Spec-Led Verification Workflow](../../manuscript/figures/models/M27.png)
+
+[Figure file](../../manuscript/figures/models/M27.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The software lead cannot directly observe whether code is unverified AI slop, a machine-checked implementation, or grounded in a human-reviewed reusable specification; bug reports, proof checks, and spec-adoption signals are noisy indicators that must be integrated into a belief over workflow posture.
+
+### Epistemic value
+
+Generating a proof and authoring or gatekeeping a spec yield different verification readouts, so information gain rewards moves that reveal whether the missing ingredient is a machine-checkable proof or a reviewed specification; failed checks and spec gaps point directly at what must be fixed next.
+
+### Pragmatic value
+
+C ranks o[2] reviewed spec adoption above o[1] a successful proof check above o[0] a bug or spec gap; generating implementation and proof moves unverified code to a checked implementation, authoring and gatekeeping specs creates reusable ground truth, and proof generation from that spec sustains verification.
+
+### Policy reading
+
+The policy should generate implementation-plus-proof when belief is dominated by unverified code, author and gatekeep a reusable spec when only a checked implementation is believed, and return to proof generation once the spec is reviewed; unverified shipping should remain a dominated shortcut while switching tracks observed proof and spec evidence.
 
 ## Idea and request
 
@@ -63,7 +93,7 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Software team lead choosing how a component is specified, implemented, and verified in an AI-native programming workflow.
 - **Preference (`C`):** C favors a reviewed reusable specification as ground truth: o2 (spec adopted and reviewed) is preferred to o1 (proof check succeeds), which is preferred to o0 (bug or spec gap).
-- **Dynamics (`B`):** B makes shipping unverified code keep or pull the workflow toward unverified code, drives generation of an implementation with proof toward the machine-checked state, and moves authoring or gatekeeping a spec toward the reviewed reusable specification state; reviewed specs persist under continued work.
+- **Dynamics (`B`):** B makes shipping unverified code erode checked implementations and reviewed specs, makes generating an implementation plus proof move unverified code toward the machine-checked state and sustain verification from a reviewed spec with occasional drift to checked-only posture, and makes authoring or gatekeeping a spec turn a checked implementation into a reviewed reusable specification.
 - **Prior (`D`):** D starts mostly in unverified AI-generated code with smaller mass on machine-checked implementations and reviewed specs, reflecting the essay's starting pressure of AI-multiplied code volume and emerging formal verification.
 - **Key tradeoff:** Shipping AI-written code quickly without verification versus investing in precise specifications, machine-checkable proofs, and human gatekeeping that keeps the spec trustworthy as ground truth.
 - **Horizon:** 10 steps
@@ -125,18 +155,47 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 illustrative model of the decision structure in the essay, not an empirical forecast or a test of the 2027 prediction.
+- This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference behavior with state-contingent verification actions and belief-driven switching; it is not an empirical forecast or a test of the 2027 prediction.
 - The model collapses AI-native practices (spec authoring, proof generation, library gatekeeping, and tooling change) into three actions and three states and does not model proof-assistant or language semantics.
 - Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to software-engineering or verification data.
 
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 7 / 3 |
+| Normalized action entropy | 0.556 |
+| Max single-action share | 0.700 |
+| Preference gain | +0.936 |
+| Mean chosen expected utility (EU) | 0.755 |
+| Mean chosen information gain (IG) | 0.256 |
+| Policy entropy (normalized mean) | 0.222 |
+| Belief entropy, initial → final | 0.248 → 0.309 (reduction -0.060) |
+| EFE recomputation max abs error | 1.77e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M27.json`](../../evidence/active_inference/M27.json). Recomputed from `evidence/models/M27/extracted.json`, `evidence/models/M27/simulation.json`.
+
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M27/summary.json`
+- Extracted GNN matrices: `evidence/models/M27/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M27/simulation.json`
+- Model evidence summary: `evidence/models/M27/summary.json`
+- Active-inference analysis: `evidence/active_inference/M27.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

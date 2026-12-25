@@ -2,12 +2,13 @@
 
 # M11 — The agentic watercooler engineers serendipity
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/maggie-hsu-frontier-the-agentic-watercooler-engineers-serendipity) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 11 (M11) — Engineered Serendipity Broker](../../manuscript/figures/models/M11.png)
+
+[Figure file](../../manuscript/figures/models/M11.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The serendipity broker must infer whether the agent is confined to a narrow retrieval loop (s[0]), circulating in loose shared-space exposure (s[1]), or in a fruitful unexpected connection (s[2]), observing only noisy readouts: exact echo only (o[0]), an adjacent half-relevant signal (o[1]), or an unexpected fruitful connection (o[2]). An adjacent match may be useful or noise, so the environment state is uncertain.
+
+### Epistemic value
+
+Fuzzy adjacent search and watercooler release generate observations that reveal whether an item is merely an adjacent echo or a genuinely cross-context match. Information gain IG(u)=I(S';O) rewards exposure to loose shared spaces where the returned signal separates narrow retrieval, loose exposure, and fruitful connection, rather than precision retrieval that repeats what was already known.
+
+### Pragmatic value
+
+C prefers unexpected fruitful connection o[2] over an adjacent signal o[1] and an exact echo o[0]. Fuzzy search u[1] moves narrow s[0] into loose exposure s[1], watercooler release u[2] moves s[1] into fruitful s[2] and sustains it, while precision retrieval u[0] preserves or restores the narrow loop.
+
+### Policy reading
+
+A reader should expect the broker to choose fuzzy adjacent search while belief is concentrated on narrow s[0], switch to watercooler release once loose exposure s[1] or fruitful connection s[2] is credible, and return to fuzzy search if precision retrieval or a noisy observation collapses the belief back to narrow. Precision-only retrieval at every step would indicate the model ignored the value of engineered serendipity.
 
 ## Idea and request
 
@@ -62,10 +92,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** An agentic serendipity broker (a routing layer or shared-space platform) deciding how to expose an agent's request to information and other agents.
-- **Preference (`C`):** C favors fruitful serendipity: o2 (unexpected fruitful connection) is preferred to o1 (adjacent half-relevant signal), which is preferred to o0 (exact echo only).
-- **Dynamics (`B`):** B makes direct precision retrieval keep or return the agent to the narrow retrieval loop, makes fuzzy adjacent search the main path from narrow retrieval into loose exposure and sometimes into fruitful connection, and makes release into a shared watercooler space the strongest route from loose exposure to fruitful unexpected connection.
-- **Prior (`D`):** D starts with most mass on the narrow retrieval loop, matching the claim that most agents today are built for precision and retrieve exactly what they were asked for.
-- **Key tradeoff:** Precise, predictable retrieval that answers the stated request versus exposing agents to loose, fuzzy, agent-to-agent environments where unexpected encounters may be fruitful but are less controlled.
+- **Preference (`C`):** C = (-2.1, 0.2, 2.3) favors fruitful serendipity: o[2] (unexpected fruitful connection) is most preferred, o[1] (adjacent half-relevant signal) is intermediate, and o[0] (exact echo only) is least preferred.
+- **Dynamics (`B`):** B makes direct precision retrieval u[0] keep or return the agent to the narrow retrieval loop s[0] (0.86 from s[0]) and collapse exposure or connection. Fuzzy adjacent search u[1] is the strongest path from narrow s[0] into loose exposure s[1] (0.34) and can occasionally reach fruitful connection s[2] (0.28 from s[1]), but it disturbs s[2]. Release into the shared watercooler u[2] is weak from narrow s[0] (0.70 stays s[0]), is the strongest path from loose exposure s[1] to fruitful connection s[2] (0.55), and strongly maintains s[2] (0.84).
+- **Prior (`D`):** D = (0.68, 0.20, 0.12) starts with most mass on the narrow retrieval loop s[0], matching the claim that most agents today are built for precision and retrieve exactly what they were asked for, while allowing uncertainty over loose exposure and fruitful connection.
+- **Key tradeoff:** Precise, predictable retrieval that answers the stated request versus fuzzy search and loose agent-to-agent watercooler exposure where unexpected encounters may be fruitful but are less controlled.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -129,16 +159,45 @@ thesis if someone tested it. They are not results observed by this project.
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - The essay's caution that unexpected encounters can be for better and for worse is represented only by an intermediate, less-preferred adjacent-signal observation; noise and harm are not separately modeled.
 - Whether an encounter is fruitful is treated as an observable state of the moment rather than a long-horizon outcome judged later.
-- Matrix entries are hand-set illustrative priors, not measured retrieval or serendipity rates.
+- In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so fuzzy search, watercooler release, and precision retrieval have state-contingent suitability; the entries remain hand-set illustrative priors, not measured retrieval or serendipity rates.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 4 / 8 |
+| Normalized action entropy | 0.579 |
+| Max single-action share | 0.667 |
+| Preference gain | +0.701 |
+| Mean chosen expected utility (EU) | 0.474 |
+| Mean chosen information gain (IG) | 0.303 |
+| Policy entropy (normalized mean) | 0.146 |
+| Belief entropy, initial → final | 0.220 → 0.514 (reduction -0.294) |
+| EFE recomputation max abs error | 2.06e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M11.json`](../../evidence/active_inference/M11.json). Recomputed from `evidence/models/M11/extracted.json`, `evidence/models/M11/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M11/summary.json`
+- Extracted GNN matrices: `evidence/models/M11/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M11/simulation.json`
+- Model evidence summary: `evidence/models/M11/summary.json`
+- Active-inference analysis: `evidence/active_inference/M11.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

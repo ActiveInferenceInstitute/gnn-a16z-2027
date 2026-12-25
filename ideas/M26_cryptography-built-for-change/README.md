@@ -2,12 +2,13 @@
 
 # M26 — Cryptography gets built for change
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--7) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 26 (M26) — Crypto-Agility Upgrade Planner](../../manuscript/figures/models/M26.png)
+
+[Figure file](../../manuscript/figures/models/M26.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The cryptography owner cannot directly see whether a deployed system is a rigid assumption-bound design, hardened but not agile, or genuinely agile with flexible hardware; it must infer posture from noisy signals of assumptions under stress, hedges absorbing pressure, and upgrades absorbed cleanly.
+
+### Epistemic value
+
+Margins, layering, and agility build generate different stress readouts, so information gain favors probes that distinguish a rigid design from a hardened one and a hardened design from an agile one; observing whether a hedge holds or an upgrade is absorbed resolves where the next investment belongs.
+
+### Pragmatic value
+
+C prefers o[2] clean upgrade absorption over o[1] hedge absorbing pressure over o[0] assumption under stress; widening margins moves a rigid design to hardened, building agility and flexible hardware moves hardened to agile, and layering sustains resilient absorption once agile.
+
+### Policy reading
+
+The policy should widen margins when belief is rigid, invest in algorithm agility and flexible hardware when belief is hardened but not agile, and layer defense in depth when belief is agile; switches occur as noisy stress observations change which posture is credible, producing a staged hardening-then-agility cycle.
 
 ## Idea and request
 
@@ -63,7 +93,7 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Cryptography platform owner or security architect deciding how to harden a deployed cryptographic system against assumption failure.
 - **Preference (`C`):** C favors cleanly absorbed changes: o2 (upgrade absorbed cleanly) is preferred to o1 (hedge absorbing pressure), which is preferred to o0 (assumption under stress).
-- **Dynamics (`B`):** B makes widening margins mostly harden a rigid design into the hardened state, layering defense in depth moves it further toward hardened resilience, and building agility and flexible hardware moves both rigid and hardened systems toward the agile state; agile designs persist under every action.
+- **Dynamics (`B`):** B makes widening margins harden a rigid design into the hardened state, makes building agility and flexible hardware move a hardened design into the agile state (while remaining slow from rigid), and makes layering defense in depth sustain layered resilience once agile; agile designs persist but drift slightly under less-suited actions.
 - **Prior (`D`):** D starts mostly in the rigid assumption-bound state, reflecting the essay's premise that cryptographic assumptions and designs were historically chosen once and left alone for decades, with smaller mass on hardened and agile designs.
 - **Key tradeoff:** Paying now to widen margins, layer defenses, and especially build algorithm agility and flexible hardware before an assumption breaks, versus keeping a fixed-algorithm design whose hardware cannot be patched if it does.
 - **Horizon:** 14 steps
@@ -125,18 +155,47 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 illustrative model of the decision structure in the essay, not an empirical forecast or a test of the 2027 prediction.
+- This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference behavior with state-contingent hardening actions and belief-driven switching; it is not an empirical forecast or a test of the 2027 prediction.
 - The model collapses three design responses (margins, defense in depth, and agility with flexible hardware) into three actions and cannot represent the cryptographic or hardware details of any real deployment.
 - Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to cryptanalysis or hardware adoption data.
 
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 2 / 8 / 4 |
+| Normalized action entropy | 0.870 |
+| Max single-action share | 0.571 |
+| Preference gain | +1.204 |
+| Mean chosen expected utility (EU) | 1.163 |
+| Mean chosen information gain (IG) | 0.194 |
+| Policy entropy (normalized mean) | 0.498 |
+| Belief entropy, initial → final | 0.792 → 0.180 (reduction +0.612) |
+| EFE recomputation max abs error | 1.68e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M26.json`](../../evidence/active_inference/M26.json). Recomputed from `evidence/models/M26/extracted.json`, `evidence/models/M26/simulation.json`.
+
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M26/summary.json`
+- Extracted GNN matrices: `evidence/models/M26/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M26/simulation.json`
+- Model evidence summary: `evidence/models/M26/summary.json`
+- Active-inference analysis: `evidence/active_inference/M26.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

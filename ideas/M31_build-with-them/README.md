@@ -2,12 +2,13 @@
 
 # M31 — Build with them, not for them
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--13) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prescription` |
 | Call to builders | yes |
+
+## Figure
+
+![Model 31 (M31) — Design-Partner Discovery Loop](../../manuscript/figures/models/M31.png)
+
+[Figure file](../../manuscript/figures/models/M31.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The founder cannot directly observe whether the product is still a whiteboard guess, is being shaped by a committed design partner's real workflow, or has reached validated pull with paid contracts and expansion; partner and prospect responses are noisy, delayed signals (o0, o1, o2), so the evidence position must be inferred before choosing the next loop action.
+
+### Epistemic value
+
+Co-building with a design partner (u1) produces real documents, edge cases, bug reports, and fast iteration evidence whose outcomes separate speculative, partner-shaped, and validated states; the expected state information gain IG(u)=I(S';O) rewards actions that reduce uncertainty about which evidence position the loop is actually in.
+
+### Pragmatic value
+
+C=(-2.4, 0.3, 2.1) prefers paid pull and expansion (o2) over partner engagement (o1) and penalizes thin or no sign-up (o0); co-building moves mass from speculative build into partner-shaped learning, testing paid pull converts partner engagement into validated pull, and co-building sustains validated pull, whereas whiteboard building stays or regresses toward speculative build.
+
+### Policy reading
+
+The policy should read as a state-contingent discovery loop: when belief is dominated by speculative build the founder co-builds with a design partner (u1); once partner engagement is established the policy shifts to testing paid pull (u2) against agreed success metrics; once validated pull is established it largely returns to co-building (u1) to sustain the loop, switching back to paid-pull testing (u2) when evidence decays toward partner-shaped learning. Whiteboard-only building (u0) should rarely be selected because it keeps the loop stuck in low-preference speculation.
 
 ## Idea and request
 
@@ -63,9 +93,9 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Founder of a pre-seed or seed-stage startup choosing how to run the next cycle of the design-partner discovery loop.
 - **Preference (`C`):** C favors validated pull: o2 (paid pull and expansion) is most preferred, o1 (partner engagement) next, and o0 (thin or no sign-up) least, consistent with C=(-2.4, 0.3, 2.1).
-- **Dynamics (`B`):** B makes whiteboard building conservative and prone to stay in or regress toward speculative build, co-building with a design partner shift probability mass into partner-shaped learning, and testing paid pull convert partner engagement into validated pull; validated pull decays toward earlier states under sustained solo building.
-- **Prior (`D`):** D starts skeptical, placing most initial mass on the speculative-build state because the founder begins without a committed design partner or real customer evidence.
-- **Key tradeoff:** Shipping fast alongside a partner yields real evidence and references but risks letting one loud partner capture the roadmap or creating one-off custom work, while whiteboard-only building avoids those dependencies but risks months spent on a product nobody wants.
+- **Dynamics (`B`):** B makes whiteboard building (u0) conservative and prone to stay in or regress toward speculative build; co-building with a design partner (u1) shifts speculative build strongly into partner-shaped learning (0.78) and sustains validated pull (0.54) while partly renewing partner-shaped learning (0.42); testing paid pull (u2) stalls from speculative build (0.70 back to s0), converts partner-shaped learning into validated pull (0.80), and, when pressed again on already validated pull, erodes back toward partner-shaped learning (0.55).
+- **Prior (`D`):** D=(0.68, 0.22, 0.10) starts skeptical, placing most initial mass on the speculative-build state with meaningful uncertainty because the founder begins without a committed design partner or real customer evidence.
+- **Key tradeoff:** Shipping fast alongside a partner yields real evidence and references and co-building sustains validated pull, but repeated paid-pull conversion can overrun the partner loop and erode validated pull back into partner-shaped learning; whiteboard-only building avoids those dependencies but stays stuck in speculative build and risks months spent on a product nobody wants.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -129,17 +159,47 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether design-partner-first building outperforms other approaches.
 - The model collapses the founder's many levers (recruiting partners, scoping pilots, pricing, saying no, and protecting the roadmap) into three actions and three latent states.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to startup or product-discovery data.
+- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and were re-parameterized in the v2 Active Inference refinement so that the chosen loop action is contingent on the inferred evidence position; they are not estimates fitted to startup or product-discovery data.
 - The essay's four design-partner risks—the loudest partner quietly taking over the roadmap, one-off custom work leaving a tool nobody else wants, friendly partners who give generous feedback but never sign a contract, and a Fortune 500 partner whose procurement cycle and security review can eat a quarter or two—are represented only indirectly as transition and observation uncertainty.
+- The v2 Active Inference refinement makes action appropriateness state-contingent rather than globally ranked and adds explicit expected utility and information-gain equations; all entries remain illustrative, and validated pull is assumed to decay unless sustained by partner contact or pitching, a simplifying assumption about churn and attention.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 6 / 6 |
+| Normalized action entropy | 0.631 |
+| Max single-action share | 0.500 |
+| Preference gain | +0.601 |
+| Mean chosen expected utility (EU) | 0.653 |
+| Mean chosen information gain (IG) | 0.257 |
+| Policy entropy (normalized mean) | 0.081 |
+| Belief entropy, initial → final | 0.256 → 0.392 (reduction -0.136) |
+| EFE recomputation max abs error | 2.97e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 2 distinct actions, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M31.json`](../../evidence/active_inference/M31.json). Recomputed from `evidence/models/M31/extracted.json`, `evidence/models/M31/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M31/summary.json`
+- Extracted GNN matrices: `evidence/models/M31/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M31/simulation.json`
+- Model evidence summary: `evidence/models/M31/summary.json`
+- Active-inference analysis: `evidence/active_inference/M31.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

@@ -551,6 +551,68 @@ def test_render_idea_readme_is_deterministic_and_complete() -> None:
         render_idea_readme(incomplete)
 
 
+def test_render_idea_readme_includes_evidence_baseline_and_figure_note() -> None:
+    section = _make_section(31)
+    active = _make_active_model(31, 2, True)
+    baseline = _compact(_make_active_model(31, 1, False))
+    thresholds = {
+        "min_distinct_actions": 2,
+        "max_single_action_share": 0.8,
+        "min_preference_gain_exclusive": 0.0,
+        "max_efe_recomputation_error": 0.01,
+    }
+
+    text = render_idea_readme(
+        section,
+        active_inference=active,
+        baseline_model=baseline,
+        thresholds=thresholds,
+        figure_available=False,
+    )
+    assert render_idea_readme(
+        section,
+        active_inference=active,
+        baseline_model=baseline,
+        thresholds=thresholds,
+        figure_available=False,
+    ) == text
+
+    assert "![Model 31" not in text
+    assert "is not built in this" in text
+    assert "scripts/build_visualizations.py" in text
+    assert "## Active inference evidence (v2)" in text
+    assert "| Distinct actions (of 3) | 2 of 3 |" in text
+    assert "| Action counts (u0 / u1 / u2) | 6 / 6 / 0 |" in text
+    assert "| Normalized action entropy | 0.693 |" in text
+    assert "| Max single-action share | 0.500 |" in text
+    assert "| Mean chosen expected utility (EU) | 0.310 |" in text
+    assert "| Mean chosen information gain (IG) | 0.231 |" in text
+    assert "| Policy entropy (normalized mean) | 0.300 |" in text
+    assert "| Belief entropy, initial \u2192 final | 0.200 \u2192 0.100 (reduction +0.100) |" in text
+    assert "| EFE recomputation max abs error | 1.25e-07 |" in text
+    assert "**PASS** (4 of 4 checks)" in text
+    assert "distinct actions >= 2: pass" in text
+    assert "max action share <= 0.8: pass" in text
+    assert "preference gain > 0: pass" in text
+    assert "EFE recomputation <= 0.01: pass" in text
+    assert (
+        "Baseline contrast: v1 baseline: 1 distinct action, gates FAIL \u2192 "
+        "v2: 2 distinct actions, gates PASS."
+    ) in text
+    assert "`evidence/models/M31/extracted.json`" in text
+    assert "`evidence/models/M31/simulation.json`" in text
+    assert "](../../evidence/active_inference/M31.json)" in text
+    assert "fig_active_inference_dashboard.png" in text
+
+
+def test_render_idea_readme_omits_evidence_and_baseline_when_missing() -> None:
+    text = render_idea_readme(_make_section(2))
+    assert "| Distinct actions (of 3) |" not in text
+    assert "Baseline contrast" not in text
+    assert "No per-model active-inference analysis file" in text
+    assert "`evidence/active_inference/M02.json`" in text
+
+
 def test_markdown_tables_escape_pipes_and_collapse_newlines(tmp_path: Path) -> None:
     section = _make_section(
         1,
@@ -731,6 +793,13 @@ def test_real_corpus_index_includes_all_46_planned_codes_and_names(tmp_path: Pat
         assert f"M{int(idea['number']):02d}_{idea['slug']}/model.gnn.md" in index
         assert f"M{int(idea['number']):02d}_{idea['slug']}/section.yaml" in index
     assert "[M01](M01_cost-down-everything/README.md)" in index
+    # No evidence or figures in this fixture: the index says so instead of inventing values.
+    assert "Active Inference summaries are not present in this" in index
+    assert "| Distinct / 3 |" in index
+    readme = (root / "ideas" / "M01_cost-down-everything" / "README.md").read_text(encoding="utf-8")
+    assert "is not built in this" in readme
+    assert "No per-model active-inference analysis file" in readme
+    assert "## Active inference reading" in readme
 
 
 def test_build_is_deterministic_and_only_existing_matches_full_when_complete(tmp_path: Path) -> None:
@@ -770,6 +839,95 @@ def test_build_is_deterministic_and_only_existing_matches_full_when_complete(tmp
     assert render_ideas_index(
         ideas, state.sections, refined=evidence.refined, baseline=evidence.baseline
     ) == index
+
+
+def test_index_renders_glance_figures_and_v2_columns(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    _write_complete_fixture(root)
+    result = build_repo(root)
+    assert result.ok, result.errors
+    index = (root / "ideas" / "README.md").read_text(encoding="utf-8")
+
+    assert "## Active inference at a glance" in index
+    assert "| Models evaluated | 46 | 46 |" in index
+    assert "| Gates passed | 6 | 46 |" in index
+    assert "| Distinct actions 1 / 2 / 3 | 23 / 23 / 0 | 0 / 23 / 23 |" in index
+    assert "| Mean normalized action entropy |" in index
+    assert "| Mean max single-action share |" in index
+    assert "| Mean preference gain |" in index
+    assert "| Mean chosen expected utility (EU) |" in index
+    assert "| Mean chosen information gain (IG) |" in index
+    assert "| Mean belief entropy reduction (initial - final) |" in index
+    assert "| Max EFE recomputation error | 1.25e-07 | 1.25e-07 |" in index
+    assert "not empirical validation" in index
+
+    assert "[![Corpus map" in index
+    assert "(../manuscript/figures/fig_corpus_map.png)" in index
+    assert "[![Active inference dashboard" in index
+    assert "(../manuscript/figures/fig_active_inference_dashboard.png)" in index
+    assert "[![Interoperability chains" in index
+    assert "(../manuscript/figures/fig_interop_chains.png)" in index
+    assert "[`docs/active_inference_metrics.md`](../docs/active_inference_metrics.md)" in index
+    assert "[`docs/visualization.md`](../docs/visualization.md)" in index
+
+    header = next(line for line in index.splitlines() if line.startswith("| # | Code |"))
+    assert _split_row(header) == [
+        "#",
+        "Code",
+        "GNN model name",
+        "Big Idea title",
+        "Contributors",
+        "Team",
+        "Section",
+        "Distinct / 3",
+        "Gates",
+        "Files",
+    ]
+    row1 = _split_row(next(line for line in index.splitlines() if line.startswith("| 1 | [M01]")))
+    assert row1[7] == "3 / 3"
+    assert row1[8] == "PASS"
+    row2 = _split_row(next(line for line in index.splitlines() if line.startswith("| 2 | [M02]")))
+    assert row2[7] == "2 / 3"
+    assert row2[8] == "PASS"
+
+    m01 = (root / "ideas" / "M01_synthetic-idea-01" / "README.md").read_text(encoding="utf-8")
+    assert "![Model 1 (M01) \u2014 Synthetic Model 01](../../manuscript/figures/models/M01.png)" in m01
+    assert "| Distinct actions (of 3) | 3 of 3 |" in m01
+    assert "## Active inference reading" in m01
+
+
+def test_index_reports_negative_belief_entropy_reduction_honestly(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    ideas = _write_corpus(root)
+    _write_evidence(root, ideas)
+    evidence = load_active_inference_evidence(root)
+    refined = copy.deepcopy(evidence.refined)
+    assert refined is not None
+    refined["counts"]["mean_belief_entropy_reduction"] = -0.023191457407084594
+    index = render_ideas_index(
+        ideas,
+        {},
+        refined=refined,
+        baseline=evidence.baseline,
+    )
+    assert "| Mean belief entropy reduction (initial - final) |" in index
+    assert "| -0.023 |" in index
+
+
+def test_index_without_evidence_omits_glance_but_keeps_columns(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    _write_complete_fixture(root, evidence=False, figures=False)
+    result = build_repo(root)
+    assert result.ok, result.errors
+    assert any("no active-inference evidence" in warning for warning in result.warnings)
+    index = (root / "ideas" / "README.md").read_text(encoding="utf-8")
+    assert "## Active inference at a glance" in index
+    assert "Active Inference summaries are not present in this" in index
+    assert "| Distinct actions 1 / 2 / 3 |" not in index
+    assert "| Distinct / 3 |" in index
+    row1 = _split_row(next(line for line in index.splitlines() if line.startswith("| 1 | [M01]")))
+    assert row1[7] == "\u2014"
+    assert row1[8] == "\u2014"
 
 
 def test_check_detects_stale_and_missing_without_writing(tmp_path: Path) -> None:

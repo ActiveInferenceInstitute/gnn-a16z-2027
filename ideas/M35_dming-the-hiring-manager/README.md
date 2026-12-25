@@ -2,12 +2,13 @@
 
 # M35 — 2027 will be the year of “DMing the hiring manager"
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--17) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 35 (M35) — Hiring-Manager Honeypot](../../manuscript/figures/models/M35.png)
+
+[Figure file](../../manuscript/figures/models/M35.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The hiring manager cannot directly observe whether the role is unseen behind a conventional job description, has become a public honeypot drawing top-talent attention, or is moving into upside-down hiring through direct DMs; inbound slop, social attention, and DMs are noisy signals (o0, o1, o2), so the hiring funnel state must be inferred before choosing how to show up.
+
+### Epistemic value
+
+Becoming the public honeypot (u1) and posting new-media-native pitches produces attention and engagement whose outcomes reveal whether top talent actually notices the role; information gain IG(u)=I(S';O) rewards actions that distinguish buried, attention-drawing, and DM-active funnel states.
+
+### Pragmatic value
+
+C=(-2.3, 0.2, 2.6) prefers a direct DM from a top candidate (o2) over top-talent attention (o1) and penalizes AI slop and silence (o0); becoming the public honeypot moves the unseen role into attention, running upside-down hiring converts attention into direct candidate conversations, and maintaining public presence sustains those conversations, while a conventional JD keeps or regresses to being unseen.
+
+### Policy reading
+
+The policy should behave like a honeypot funnel: when belief is dominated by being unseen it chooses becoming the public honeypot (u1) instead of publishing a conventional JD (u0); once top-talent attention is inferred it shifts to upside-down hiring through DMs (u2); once conversations are underway it returns to public honeypot presence (u1) to keep replenishing attention, switching back to DM hiring (u2) whenever attention fades. Conventional JD publishing (u0) should rarely be selected because it keeps the role buried in AI slop.
 
 ## Idea and request
 
@@ -63,9 +93,9 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A hiring manager choosing how to show up to attract top talent: publish a conventional job description, become a public honeypot on socials, or run upside-down hiring through direct DMs.
 - **Preference (`C`):** C favors direct candidate DMs: o2 (direct DM from a top candidate) is most preferred, o1 (top-talent attention) next, and o0 (AI slop and silence) least, consistent with C=(-2.3, 0.2, 2.6).
-- **Dynamics (`B`):** B encodes the attention funnel: publishing a conventional JD (u0) keeps or regresses the role in the unseen state, becoming the public honeypot (u1) shifts probability mass into honeypot attention, and upside-down hiring through DMs (u2) converts attention into direct conversations and makes that state persist.
-- **Prior (`D`):** D starts with most mass on the unseen state, reflecting the essay's starting point of companies writing JDs and updating careers pages while struggling to get top talent's attention.
-- **Key tradeoff:** A conventional job description and careers page scale cheaply but are ignored and buried in AI slop, while becoming a public face and hiring upside-down through DMs and socials wins attention and fit at the cost of sustained public presence and shaping roles around people rather than fixed openings.
+- **Dynamics (`B`):** B encodes the attention funnel: publishing a conventional JD (u0) keeps or regresses the role toward being unseen; becoming the public honeypot (u1) shifts an unseen role strongly into honeypot attention (0.78) and sustains upside-down hiring (0.54) while partly renewing attention (0.42); running upside-down hiring (u2) stalls from an unseen state (0.70 back to s0), converts honeypot attention into direct candidate DMs (0.80), and, when run again without replenishing public presence, erodes back toward attention (0.55).
+- **Prior (`D`):** D=(0.74, 0.18, 0.08) starts with most mass on the unseen state and meaningful uncertainty, reflecting the essay's starting point of companies writing JDs and updating careers pages while struggling to get top talent's attention.
+- **Key tradeoff:** A conventional job description and careers page scale cheaply but are ignored and buried in AI slop, while becoming a public face and hiring upside-down through DMs and socials wins attention and fit at the cost of sustained public presence; repeated DM hiring without replenishing attention erodes the funnel back toward mere attention.
 - **Horizon:** 16 steps
 
 ### Hidden states (`s`)
@@ -129,17 +159,46 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast of hiring outcomes.
 - The model compresses the essay's social media, DM, group chat, thread, and careers-page tactics into three actions and three latent states.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to recruiting or labor-market data.
+- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and were re-parameterized in the v2 Active Inference refinement so that hiring actions depend on the inferred attention-funnel state; they are not estimates fitted to recruiting or labor-market data.
 - The model does not represent candidate quality beyond a three-state attention funnel and treats "the top 0.01% of engineers and operators" as the essay's descriptive phrase rather than a measured threshold.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 10 / 6 |
+| Normalized action entropy | 0.602 |
+| Max single-action share | 0.625 |
+| Preference gain | +1.486 |
+| Mean chosen expected utility (EU) | 0.891 |
+| Mean chosen information gain (IG) | 0.256 |
+| Policy entropy (normalized mean) | 0.058 |
+| Belief entropy, initial → final | 0.209 → 0.428 (reduction -0.219) |
+| EFE recomputation max abs error | 2.27e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M35.json`](../../evidence/active_inference/M35.json). Recomputed from `evidence/models/M35/extracted.json`, `evidence/models/M35/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M35/summary.json`
+- Extracted GNN matrices: `evidence/models/M35/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M35/simulation.json`
+- Model evidence summary: `evidence/models/M35/summary.json`
+- Active-inference analysis: `evidence/active_inference/M35.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

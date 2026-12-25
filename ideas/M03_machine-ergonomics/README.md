@@ -2,12 +2,13 @@
 
 # M03 — Machine ergonomics
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/will-bitsky-american-dynamism-machine-ergonomics) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | no |
+
+## Figure
+
+![Model 3 (M03) — Machine-Ergonomic Factory Retrofitter](../../manuscript/figures/models/M03.png)
+
+[Figure file](../../manuscript/figures/models/M03.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The operations lead cannot directly observe machine-ergonomic readiness: retrofit work lands unevenly, technician productivity is a noisy readout, and sensor coverage can look good while process knowledge stays tacit, so the belief over s0/s1/s2 must be inferred before the next phase of capital is committed.
+
+### Epistemic value
+
+Instrumentation is the informative action while the plant looks legacy: its outcome reveals how much of the process is already machine-readable, so expected state information gain keeps data collection ahead of premature cell redesign or encoding.
+
+### Pragmatic value
+
+C ranks o2 above o1 above o0, so expected utility rewards the levers that move the plant toward cellular, machine-ergonomic readiness: teaming redesign from s1 and encoded production logic from s2, while redesign in a legacy plant buys friction.
+
+### Policy reading
+
+Expect an instrumentation-led policy while s0 dominates the belief, a switch to teaming redesign once the plant is instrumented, and an encoding-led policy with a substantial teaming tail at s2, because redesign remains within a small expected-free energy margin of encoding but carries the risk of disturbing working cells.
 
 ## Idea and request
 
@@ -62,10 +92,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Factory operations lead choosing which retrofitting lever to apply next to make a plant ready for intelligent machines and eventual robotic automation.
-- **Preference (`C`):** C favors machine-ergonomic readiness: o2 (machine-ergonomic readiness) is preferred to o1 (partial instrumentation and teaming), which is preferred to o0 (human-centric friction).
-- **Dynamics (`B`):** B makes instrumentation move a legacy plant strongly toward partial instrumentation, makes human-machine teaming redesign strengthen and extend teaming cells, and makes encoding production logic move an instrumented plant strongly into a machine-ergonomic cellular state; legacy plants are sticky and machine-ergonomic plants tend to persist under every action.
-- **Prior (`D`):** D starts mostly in the human-ergonomic legacy state because existing factories, tools, and hardware were built around human use rather than modern production logic.
-- **Key tradeoff:** Spending on data instrumentation, cell redesign, and process encoding now while robotic models and deployment motions are still maturing, rather than waiting or forcing automation prematurely before the factory is ready.
+- **Preference (`C`):** C = (-1.20, 0.08, 1.08) ranks o2 (machine-ergonomic readiness) above o1 (partial instrumentation and teaming) above o0 (human-centric friction), so pragmatic value rewards a plant that machines can actually work in, not merely one that is wired.
+- **Dynamics (`B`):** B makes instrumentation the only lever that reliably leaves s0 (0.63 into s1), while redesigning cells (0.85 on s0) or encoding production logic (0.88 on s0) before data exists mostly leaves the legacy plant unchanged. From s1 teaming redesign reaches s2 with 0.53 and encoding with 0.38; at s2 encoded production logic holds readiness with 0.78, teaming redesign with 0.53 (it can disturb working cells), and instrumentation with only 0.35.
+- **Prior (`D`):** D = (0.75, 0.19, 0.06) starts mostly in the human-ergonomic legacy state because existing factories, tools, and hardware were built around human use rather than modern production logic.
+- **Key tradeoff:** Instrumenting for data now (cheap, high expected information gain while readiness is unknown) versus redesigning cells and encoding production logic (higher expected utility once instrumentation exists) versus waiting for robot models to mature before paying for retrofits that may be obsolete.
 - **Horizon:** 16 steps
 
 ### Hidden states (`s`)
@@ -73,7 +103,7 @@ model card is the structured summary from `section.yaml`.
 | Index | Name | Meaning |
 | ---: | --- | --- |
 | 0 | Human-ergonomic legacy plant | Layout, tools, and sensor coverage are designed around human operators, process knowledge is tacit, and little production data is machine-readable. |
-| 1 | Instrumented human-machine teaming plant | Sensors, cameras, cellular modules, and technician workflows begin capturing process knowledge and encoding parts of production logic. |
+| 1 | Instrumented human-machine teaming plant | Sensors, cameras, and cellular modules make production data machine-readable, and layouts and technician workflows are being rebuilt into human-machine teams. |
 | 2 | Machine-ergonomic cellular plant | Production logic is embodied in composable, extensible cells with data pipelines ready for RL, model training, and fleet management. |
 
 ### Observations (`o`)
@@ -131,15 +161,45 @@ thesis if someone tested it. They are not results observed by this project.
 - It collapses overlapping retrofit levers—sensor placement, cellular layout, human-machine teaming, process encoding, and fleet management—into three actions and three hidden states.
 - The readiness ladder is monotone, whereas the essay stresses that automation comes last and that v1 factories mix craftsmanship and brute force; state s2 represents machine-ergonomic readiness, not full autonomy.
 - Matrix entries and the 16-step horizon are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to factory or labor data.
+- The v2 Active Inference refinement makes the retrofit policy readiness-contingent (instrument, then redesign, then encode); its rollout statistics describe that illustrative decision architecture rather than measured plant behavior.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 4 / 3 / 9 |
+| Normalized action entropy | 0.896 |
+| Max single-action share | 0.562 |
+| Preference gain | +0.567 |
+| Mean chosen expected utility (EU) | 0.218 |
+| Mean chosen information gain (IG) | 0.295 |
+| Policy entropy (normalized mean) | 0.538 |
+| Belief entropy, initial → final | 0.206 → 0.202 (reduction +0.004) |
+| EFE recomputation max abs error | 2.74e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M03.json`](../../evidence/active_inference/M03.json). Recomputed from `evidence/models/M03/extracted.json`, `evidence/models/M03/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M03/summary.json`
+- Extracted GNN matrices: `evidence/models/M03/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M03/simulation.json`
+- Model evidence summary: `evidence/models/M03/summary.json`
+- Active-inference analysis: `evidence/active_inference/M03.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

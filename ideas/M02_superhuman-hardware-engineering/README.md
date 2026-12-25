@@ -2,12 +2,13 @@
 
 # M02 — Superhuman hardware engineering
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/christian-keil-american-dynamism-superhuman-hardware-engineering) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | no |
+
+## Figure
+
+![Model 2 (M02) — Atoms-in-the-Loop Hardware Studio](../../manuscript/figures/models/M02.png)
+
+[Figure file](../../manuscript/figures/models/M02.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The studio lead cannot observe how tightly the design-build-test loop is actually closed: build outcomes arrive late, measurements are sparse, and a fast simulated result can mask a loop that has drifted away from the atoms, so the belief over s0/s1/s2 must be inferred from noisy feedback before capacity is committed.
+
+### Epistemic value
+
+Simulation is the informative action while the loop is decoupled because its outcome separates a studio that can iterate digitally from one that cannot; expected state information gain is what keeps simulation attractive in s0 instead of a premature test pipeline.
+
+### Pragmatic value
+
+C ranks o2 above o1 above o0, so expected utility rewards the actions that actually close the loop: the physical test pipeline from s1 and codified process knowledge and supply capacity from s2, while pure simulation at s2 drifts back toward o1 and o0.
+
+### Policy reading
+
+Expect simulation-heavy investment while s0 is believed, a switch to the physical test pipeline when partial closure is inferred, and a codification-led policy with a soft tail of testing at s2; the readable Active Inference signature is that the action changes when the inferred loop state changes, not that one lever always wins.
 
 ## Idea and request
 
@@ -62,10 +92,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Hardware studio engineering lead choosing where to invest the next iteration to tighten the design-build-test-iterate loop with atoms in the loop.
-- **Preference (`C`):** C favors tight atoms-in-the-loop feedback: o2 (tight physical feedback) is preferred to o1 (partial loop closure), which is preferred to o0 (lossy physical feedback).
-- **Dynamics (`B`):** B makes simulation improvements mostly advance design-only work toward partial closure, makes physical test pipelines move the studio strongly from decoupled to partially instrumented, and makes process-knowledge codification and supply capacity shift partially instrumented loops into a tight scalable cycle; each state is somewhat sticky and the tight loop tends to persist under every action.
-- **Prior (`D`):** D starts mostly in the design-decoupled state because frontier design tools are already strong while physical feedback remains the lossy bottleneck.
-- **Key tradeoff:** Investing in faster digital simulation versus paying the slow, expensive cost of physical builds and measurements versus codifying technician knowledge and supply capacity that convert a partial loop into a durable scalable one.
+- **Preference (`C`):** C = (-1.20, 0.10, 1.10) ranks o2 (tight physical feedback) above o1 (partial loop closure) above o0 (lossy physical feedback), so pragmatic value rewards a genuinely closed loop rather than fast digital iteration.
+- **Dynamics (`B`):** B makes simulation the only action that reliably leaves s0 (0.66 into s1), while a premature test pipeline (0.84 on s0) or premature codification (0.87 on s0) mostly burns budget in place. From s1 the physical test pipeline closes the loop with 0.55 and codification with 0.38; at s2 codification holds the tight cycle with 0.75, testing with 0.54, and simulation-only iteration is penalized because it drifts back toward decoupled design (0.20 on s0, 0.48 on s1, only 0.32 on s2).
+- **Prior (`D`):** D = (0.68, 0.25, 0.07) starts mostly decoupled from atoms because frontier design tools are already strong while physical feedback remains the lossy bottleneck, and it keeps enough mass off s0 that belief updating can redirect investment.
+- **Key tradeoff:** Investing in faster digital simulation (cheap, high expected information gain while the loop is open) versus paying the slow, expensive cost of physical builds and measurements (higher expected utility once instrumentation exists) versus codifying technician knowledge and supply capacity that convert a partial loop into a durable scalable one.
 - **Horizon:** 14 steps
 
 ### Hidden states (`s`)
@@ -73,7 +103,7 @@ model card is the structured summary from `section.yaml`.
 | Index | Name | Meaning |
 | ---: | --- | --- |
 | 0 | Design decoupled from atoms | Digital design is strong but builds, measurements, and physical feedback are slow, sparse, or absent, so the loop barely closes. |
-| 1 | Partially instrumented loop | Builds, tests, and vendor feedback begin returning to design, with some test data and process knowledge captured but not yet fast or scalable. |
+| 1 | Partially closed loop | Simulation and the first physical builds and tests begin returning evidence into design, but coverage is partial, slow, and not yet repeatable at scale. |
 | 2 | Tight atoms-in-the-loop cycle | Simulation, manufacturing capacity, and process-knowledge pipelines make design-build-test-iterate fast, rich, and repeatable at scale. |
 
 ### Observations (`o`)
@@ -131,15 +161,45 @@ thesis if someone tested it. They are not results observed by this project.
 - The model treats simulation, physical test pipelines, and process codification as three separable actions even though they overlap and reinforce one another in practice.
 - It collapses heterogeneous bits-to-atoms frictions (vendor navigation, part procurement, non-uniform materials, qualitative customer preferences, and long physical lead times) into three noisy observation classes.
 - Matrix entries and the 14-step horizon are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to manufacturing or test data.
+- The v2 Active Inference refinement makes the investment policy loop-state contingent (simulate while decoupled, test while partially closed, codify while tight) and its rollout statistics describe that illustrative decision architecture, not measured studio behavior.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 4 / 3 / 7 |
+| Normalized action entropy | 0.942 |
+| Max single-action share | 0.500 |
+| Preference gain | +0.378 |
+| Mean chosen expected utility (EU) | 0.211 |
+| Mean chosen information gain (IG) | 0.336 |
+| Policy entropy (normalized mean) | 0.482 |
+| Belief entropy, initial → final | 0.242 → 0.381 (reduction -0.139) |
+| EFE recomputation max abs error | 2.13e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M02.json`](../../evidence/active_inference/M02.json). Recomputed from `evidence/models/M02/extracted.json`, `evidence/models/M02/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M02/summary.json`
+- Extracted GNN matrices: `evidence/models/M02/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M02/simulation.json`
+- Model evidence summary: `evidence/models/M02/summary.json`
+- Active-inference analysis: `evidence/active_inference/M02.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

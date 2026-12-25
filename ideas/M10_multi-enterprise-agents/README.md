@@ -2,12 +2,13 @@
 
 # M10 — Unlocking multi-enterprise agents
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/christian-crowley-frontier-unlocking-multi-enterprise-agents) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | no |
+
+## Figure
+
+![Model 10 (M10) — Verifiable Cross-Enterprise Delegation](../../manuscript/figures/models/M10.png)
+
+[Figure file](../../manuscript/figures/models/M10.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The authorization gate must infer whether the presented authority is invalid or revoked (s[0]), ambiguous or partial (s[1]), or verifiably authorized within limits (s[2]), observing only noisy verification outcomes: verification failure (o[0]), a partial or ambiguous credential (o[1]), or valid delegation (o[2]). Evidence can be missing, stale, or only partially presented across company boundaries, so the true authority status is uncertain.
+
+### Epistemic value
+
+Verification checks and requests for complete credentials produce observations that separate stale or out-of-scope authority from genuinely delegated authority. Information gain IG(u)=I(S';O) rewards clarification that reduces ambiguity, while accepting self-reported authority produces little resolving evidence and risks treating an unverified claim as authorized.
+
+### Pragmatic value
+
+C prefers valid delegation o[2] over ambiguous credentials o[1] and verification failure o[0]. Denying or requesting proof u[0] moves invalid s[0] toward resolvable ambiguity s[1], and cryptographic verification u[2] moves ambiguous s[1] to verified s[2] and maintains s[2], while accepting self-report u[1] cannot reach preferred observations reliably.
+
+### Policy reading
+
+A reader should expect the gate to deny or require manual approval while belief is concentrated on invalid s[0], then switch to verifying signed delegation and enforcing limits as soon as ambiguity s[1] or valid delegation s[2] becomes credible, with occasional returns to denial if verification indicates stale authority. The risky shortcut u[1] should not be selected, showing that the policy is driven by inferred authority status rather than speed alone.
 
 ## Idea and request
 
@@ -62,10 +92,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** The receiving enterprise's authorization gate, enforcing customer-granted policy, deciding how to handle an inbound cross-enterprise agent action request.
-- **Preference (`C`):** C favors valid verifiable delegation: o2 (valid delegation) is preferred to o1 (partial or ambiguous credential), which is preferred to o0 (verification failure).
-- **Dynamics (`B`):** B makes denying or requiring manual approval slow to resolve ambiguity and likely to keep expired authority blocked, makes accepting self-reported authority fast but prone to leave invalid or ambiguous authority unverified, and makes cryptographic verification the strongest route from partial authority to verifiably authorized execution while correctly keeping invalid authority blocked.
-- **Prior (`D`):** D starts with substantial mass on invalid and ambiguous authority because existing identity systems were built for a single organization and break down across company boundaries.
-- **Key tradeoff:** Fast autonomous execution based on provider claims or blanket denial versus cryptographic verification of delegated authority and limits that enables safe action without waiting for a human.
+- **Preference (`C`):** C = (-2.3, -0.2, 2.4) favors valid verifiable delegation: o[2] (valid delegation) is most preferred, o[1] (partial or ambiguous credential) is intermediate, and o[0] (verification failure) is least preferred.
+- **Dynamics (`B`):** B makes denying or requiring manual approval u[0] the favored response to invalid authority s[0], prompting a fuller credential or review that moves s[0] toward ambiguous s[1] (0.52) while being slow on s[1] and blocking verified s[2]. Accepting self-reported authority u[1] leaves invalid and ambiguous claims largely unresolved while risking superficial acceptance. Verifying signed delegation and enforcing limits u[2] keeps invalid s[0] blocked (0.88 stay), is the strongest route from ambiguous s[1] to verified s[2] (0.52), and maintains verified s[2] (0.88).
+- **Prior (`D`):** D = (0.66, 0.22, 0.12) starts with substantial mass on invalid and ambiguous authority, reflecting that existing identity systems were built for a single organization and break down across company boundaries, while allowing a small chance that authority is already valid.
+- **Key tradeoff:** Blocking and escalating to manual approval when authority looks invalid or questionable versus running cryptographic verification that resolves ambiguity and enables safe autonomous action without waiting for a human, while never trusting an unverified self-report.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -88,7 +118,7 @@ model card is the structured summary from `section.yaml`.
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Deny or require manual approval | Block the action and wait for a human to approve it, which is safe but slow and prevents autonomous overnight work. |
+| 0 | Deny or require manual approval | Block the action and wait for a human to approve it or for a complete credential, which is safe but slow and prevents autonomous overnight work. |
 | 1 | Accept self-reported authority | Allow the action based on the provider agent's unverified claim, which is fast but risky when authority is revoked or overbroad. |
 | 2 | Verify signed delegation and enforce limits | Check cryptographic delegation, scope, validity, and the shared permission record, then allow only if authority verifies. |
 
@@ -129,16 +159,45 @@ thesis if someone tested it. They are not results observed by this project.
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - The model compresses cryptographic signing, delegated credentials, and shared permission records into a single verifiable-authority observation and does not represent any specific technical standard.
 - The receiving gate is treated as a single decision maker, whereas real delegation involves customers, providers, and receiving systems as distinct parties with different information.
-- Matrix entries are hand-set illustrative priors chosen to encode the contrast between unverified self-report and verifiable delegation, not measured security outcomes.
+- In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so denying, self-report acceptance, and cryptographic verification are state-contingent; the matrix entries remain hand-set illustrative priors chosen to encode the contrast between unverified self-report and verifiable delegation, not measured security outcomes.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 4 / 0 / 8 |
+| Normalized action entropy | 0.579 |
+| Max single-action share | 0.667 |
+| Preference gain | +1.058 |
+| Mean chosen expected utility (EU) | 0.458 |
+| Mean chosen information gain (IG) | 0.332 |
+| Policy entropy (normalized mean) | 0.174 |
+| Belief entropy, initial → final | 0.210 → 0.313 (reduction -0.103) |
+| EFE recomputation max abs error | 3.26e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 2 distinct actions, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M10.json`](../../evidence/active_inference/M10.json). Recomputed from `evidence/models/M10/extracted.json`, `evidence/models/M10/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M10/summary.json`
+- Extracted GNN matrices: `evidence/models/M10/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M10/simulation.json`
+- Model evidence summary: `evidence/models/M10/summary.json`
+- Active-inference analysis: `evidence/active_inference/M10.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

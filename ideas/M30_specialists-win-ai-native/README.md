@@ -2,12 +2,13 @@
 
 # M30 — Why specialists will win in AI-native startups
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--12) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | yes |
+
+## Figure
+
+![Model 30 (M30) — Spiky-Specialist Team Assembly](../../manuscript/figures/models/M30.png)
+
+[Figure file](../../manuscript/figures/models/M30.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The startup founder cannot directly observe whether the team is a consensus generalist group, a spiky specialist hire, or an AI-leveraged specialist team; consensus-sounding output, a visible narrow spike, and broad outperformance are noisy readouts of the hidden team configuration.
+
+### Epistemic value
+
+Consensus hiring, specialist hiring, and AI leverage yield different output signals, so information gain rewards moves that reveal whether the team lacks a spike or has a spike whose weaknesses are not yet covered; observing where output is merely consensus versus visibly spiky or broadly outperforming locates the missing support.
+
+### Pragmatic value
+
+C prefers o[2] specialist-as-generalist outperformance over o[1] a visible specialist edge over o[0] consensus output; hiring a spiky specialist moves a consensus team to a specialist hire, equipping that hire with AI leverage moves to the leveraged team, and further spiky hiring sustains the leveraged team.
+
+### Policy reading
+
+The policy should hire a spiky specialist when belief is dominated by consensus output, equip with AI leverage when only a specialist edge is visible, and keep hiring spiky specialists to sustain an AI-leveraged team; consensus hiring should remain dominated while switches follow observed output evidence.
 
 ## Idea and request
 
@@ -63,7 +93,7 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** AI-native startup founder deciding whom to hire and how to support a spiky specialist with AI leverage.
 - **Preference (`C`):** C favors specialist-as-generalist outperformance: o2 (specialist-as-generalist outperformance) is preferred to o1 (specialist edge visible), which is preferred to o0 (consensus output).
-- **Dynamics (`B`):** B makes consensus hiring keep or return the team to the consensus state, makes hiring a spiky specialist move toward the spiky-specialist state, and makes equipping that specialist with AI leverage move toward the AI-leveraged team state; AI-leveraged specialist teams persist under continued support.
+- **Dynamics (`B`):** B makes consensus hiring keep or return the team to the consensus state, makes hiring a spiky specialist move a consensus team toward the spiky-specialist state, makes equipping that specialist with AI leverage move toward the AI-leveraged team state, and makes further spiky hiring sustain the leveraged team with occasional drift to the specialist-only state.
 - **Prior (`D`):** D starts mostly in the consensus generalist state with some probability on a spiky hire and little on an AI-leveraged team, reflecting typical startup teams before founders deliberately hire and support spiky specialists.
 - **Key tradeoff:** Hiring consensus generalists through a safe, balanced process versus tolerating glaring weaknesses to hire a spiky specialist and then investing in AI leverage so their exceptional strength can operate at generalist breadth.
 - **Horizon:** 16 steps
@@ -125,18 +155,47 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 illustrative model of the decision structure in the essay, not an empirical forecast or a test of the prediction that 2027 will be the year of the specialist.
+- This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference behavior with state-contingent specialist-hiring actions and belief-driven switching; it is not an empirical forecast or a test of the prediction that 2027 will be the year of the specialist.
 - The model collapses team composition, hiring process, and AI leverage into three actions and three states and cannot represent individual personalities, org design, or labor-market dynamics.
 - Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to team-performance or hiring data.
 
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 10 / 6 |
+| Normalized action entropy | 0.602 |
+| Max single-action share | 0.625 |
+| Preference gain | +1.252 |
+| Mean chosen expected utility (EU) | 1.069 |
+| Mean chosen information gain (IG) | 0.226 |
+| Policy entropy (normalized mean) | 0.311 |
+| Belief entropy, initial → final | 0.804 → 0.430 (reduction +0.374) |
+| EFE recomputation max abs error | 2.52e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 2 distinct actions, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M30.json`](../../evidence/active_inference/M30.json). Recomputed from `evidence/models/M30/extracted.json`, `evidence/models/M30/simulation.json`.
+
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M30/summary.json`
+- Extracted GNN matrices: `evidence/models/M30/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M30/simulation.json`
+- Model evidence summary: `evidence/models/M30/summary.json`
+- Active-inference analysis: `evidence/active_inference/M30.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

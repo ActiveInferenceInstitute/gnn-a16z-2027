@@ -2,12 +2,13 @@
 
 # M19 — AI will start to see straight to the answer
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/scott-duke-kominers-frontier-ai-will-start-to-see-straight-to-the-answer) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 19 (M19) — Inverse-Question World Model](../../manuscript/figures/models/M19.png)
+
+[Figure file](../../manuscript/figures/models/M19.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The research lead must infer how far an AI world model's answer is actually grounded against the physical world: whether it is an unverified guess, a checkable candidate, or a verified insight. The true grounding status is hidden because observations are noisy readouts of the answer and cannot directly distinguish a plausible artifact from a real lead.
+
+### Epistemic value
+
+Inverse questions cheaply surface whether a vague intuition can be turned into a concrete testable lead, and fast physical checks resolve whether a candidate is real; expected state information gain rewards actions whose observations would sharply separate unverified guesses from verified insights.
+
+### Pragmatic value
+
+C prefers verified answers (o2) over testable leads (o1) over ungrounded answers (o0). Inverse questions move unverified guesses toward checkable candidates, physical checks move candidates to verified insights, and grounded forward simulation keeps verified insights stable.
+
+### Policy reading
+
+The policy should switch with belief rather than lock onto one tool: ask an inverse question when grounding is uncertain, pay for a fast physical check once a candidate is testable, and refine with forward simulation when an insight is already verified, returning to checks if verification slips.
 
 ## Idea and request
 
@@ -62,9 +92,9 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A scientific research lead using an AI world model to turn a question into a verified discovery.
 - **Preference (`C`):** C favors verified answers over testable leads over ungrounded answers: o2 (verified answer) is preferred to o1 (testable lead), which is preferred to o0 (ungrounded answer).
-- **Dynamics (`B`):** B makes forward simulation slow and mostly stuck in unverified or checkable states, inverse questions cheaply generate checkable candidates, and fast physical checks convert candidates into verified insights; verified insights tend to persist under every action.
+- **Dynamics (`B`):** B makes forward simulation preserve a verified insight while leaving unverified guesses stuck, inverse questions cheaply convert unverified guesses into checkable candidates, and fast physical checks convert checkable candidates into verified insights while mostly failing on ungrounded guesses; from a verified insight, grounded forward simulation maintains verification best while inverse questions and repeated checks branch back toward checkable candidates.
 - **Prior (`D`):** D starts mostly on the unverified-guess state with some mass on checkable candidates, reflecting that a world model's intuition must still be grounded before it can be trusted.
-- **Key tradeoff:** Trusting the world model's cheap inverse answers and searching over them versus spending on physical verification to make sure the answers are actually right.
+- **Key tradeoff:** Using cheap inverse questions to generate and search over candidates when grounding is uncertain versus paying for fast physical checks to turn candidates into verified insights, then maintaining verified insights through grounded forward simulation.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -127,17 +157,46 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether AI will develop trustworthy world-model intuition.
 - The model collapses forward simulation, inverse questioning, and physical verification into three actions and represents trust in a world model with only three hidden states.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims about verification speed and grounding, not estimates fitted to scientific discovery data.
+- Matrix entries are illustrative priors chosen in the v2 Active Inference refinement to encode state-contingent verification: inverse questions generate checkable candidates, fast physical checks verify them, and grounded forward simulation maintains verified insights; they are not estimates fitted to scientific discovery data.
 - The model does not represent the specific domains Kominers names (preference simulation, self-driving labs, drug discovery, dark matter); it stays at the level of a generic research question.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 4 / 2 / 6 |
+| Normalized action entropy | 0.921 |
+| Max single-action share | 0.500 |
+| Preference gain | +0.795 |
+| Mean chosen expected utility (EU) | 1.122 |
+| Mean chosen information gain (IG) | 0.263 |
+| Policy entropy (normalized mean) | 0.226 |
+| Belief entropy, initial → final | 0.791 → 0.928 (reduction -0.137) |
+| EFE recomputation max abs error | 2.16e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M19.json`](../../evidence/active_inference/M19.json). Recomputed from `evidence/models/M19/extracted.json`, `evidence/models/M19/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M19/summary.json`
+- Extracted GNN matrices: `evidence/models/M19/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M19/simulation.json`
+- Model evidence summary: `evidence/models/M19/summary.json`
+- Active-inference analysis: `evidence/active_inference/M19.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

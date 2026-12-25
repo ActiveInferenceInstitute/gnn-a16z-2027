@@ -2,12 +2,13 @@
 
 # M18 — The brain’s breakout year
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/zak-doric-bio-health-the-brains-breakout-year) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 18 (M18) — Brain-Interface Translation Cycle](../../manuscript/figures/models/M18.png)
+
+[Figure file](../../manuscript/figures/models/M18.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The neurotechnology developer cannot directly observe how far the brain's access barriers have opened; access-barrier reports, early human evidence, and scaled translation signals are noisy readouts of whether each modality is still at the fortress, has early human evidence, or is scaling.
+
+### Epistemic value
+
+Advancing delivery medicine, invasive implants, and noninvasive interfaces each generate different human evidence, and the information-gain term rewards the modality whose results most sharply distinguish a closed fortress from genuine early target engagement.
+
+### Pragmatic value
+
+C ranks scaled translation above early human evidence and above access barriers; actions achieve it by using brain-delivery medicine to seed early evidence, invasive implants to generate high-resolution data, and noninvasive decoding to widen access.
+
+### Policy reading
+
+The expected policy begins with delivery medicine to open the fortress, concentrates on invasive implants once early human evidence appears, then scales through noninvasive interfaces and returns to delivery or implant work when the cycle decays. A policy that advances one modality forever, or scales before human evidence exists, would show the model is not inferring translation maturity from observations.
 
 ## Idea and request
 
@@ -62,9 +92,9 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A neurotechnology company or brain-interface developer deciding which modality of the brain translation cycle to advance.
 - **Preference (`C`):** C favors scaled translation: o2 (scaled translation) is most preferred, o1 (early human evidence) next, and o0 (access barrier) least preferred.
-- **Dynamics (`B`):** B encodes action-conditioned progress along the translation cycle: advancing brain-delivery medicine moves s0 strongly to s1; advancing invasive BCI implants moves s1 strongly to s2 through high-resolution data; advancing noninvasive interfaces moves s0 to s1 and s1 toward s2, with s2 sticky under all actions.
+- **Dynamics (`B`):** B encodes action-conditioned progress along the translation cycle: advancing brain-delivery medicine opens s0 toward s1 but cannot hold scaled translation; advancing invasive BCI implants is risky from s0, converts s1 strongly to s2 through high-resolution data, and only partly sustains s2; advancing noninvasive interfaces is slower from s0, competitive from s1, and is the modality that sustains s2 through consumer adoption and better AI decoding.
 - **Prior (`D`):** D starts mostly in the fortress-closed state, reflecting the essay's premise that the brain has been hard to access and treat.
-- **Key tradeoff:** Concentrating investment in one modality (delivery medicine, invasive implants, or noninvasive interfaces) versus the long, risky path from early human evidence to scaled translation and discovery.
+- **Key tradeoff:** Concentrating investment in one modality (delivery medicine, invasive implants, or noninvasive interfaces) versus the long, risky path from early human evidence to scaled translation and discovery; each stage of that path favors a different modality, so sequencing matters more than picking a single winner in advance.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -125,19 +155,48 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP that formalizes the essay's translation-cycle logic; it is not an empirical forecast of neurotechnology adoption or a test of the thesis.
+- This is a coarse 3x3x3 categorical POMDP that formalizes the essay's translation-cycle logic; it is not an empirical forecast of neurotechnology adoption or a test of the thesis. Its v2 refinement makes action suitability state-contingent, so the simulated policy switches among delivery, implant, and noninvasive bets as beliefs about translation maturity change.
 - The model collapses drug delivery, chemogenetics, invasive BCIs, noninvasive decoding, and neuroscience discovery into three states and three actions.
 - Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to clinical, neural, or market data.
 - Company names, the 2026 Nobel Prize, and specific trial expectations in the essay are not represented numerically in the model.
 
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 3 / 4 / 5 |
+| Normalized action entropy | 0.981 |
+| Max single-action share | 0.417 |
+| Preference gain | +0.487 |
+| Mean chosen expected utility (EU) | 0.690 |
+| Mean chosen information gain (IG) | 0.394 |
+| Policy entropy (normalized mean) | 0.443 |
+| Belief entropy, initial → final | 0.627 → 0.343 (reduction +0.284) |
+| EFE recomputation max abs error | 2.21e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 2 distinct actions, gates PASS → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M18.json`](../../evidence/active_inference/M18.json). Recomputed from `evidence/models/M18/extracted.json`, `evidence/models/M18/simulation.json`.
+
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M18/summary.json`
+- Extracted GNN matrices: `evidence/models/M18/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M18/simulation.json`
+- Model evidence summary: `evidence/models/M18/summary.json`
+- Active-inference analysis: `evidence/active_inference/M18.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

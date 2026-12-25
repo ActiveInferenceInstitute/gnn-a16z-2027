@@ -2,12 +2,13 @@
 
 # M29 — The billion $ lemonade stand
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--11) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | yes |
+
+## Figure
+
+![Model 29 (M29) — AI-Native Student Venture Launch](../../manuscript/figures/models/M29.png)
+
+[Figure file](../../manuscript/figures/models/M29.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The student founder cannot directly observe whether the venture is still a passion experiment, has launched a niche product with real traction, or has broken out globally; tiny local sales, niche adoption, and breakout signals are noisy readouts of the hidden traction stage.
+
+### Epistemic value
+
+Building a small stand, launching a niche passion product, and scaling globally generate different market feedback, so information gain favors launches that distinguish local lemonade-stand traction from genuine niche pull and then from global breakout; observations rapidly resolve whether scaling effort is warranted.
+
+### Pragmatic value
+
+C ranks o[2] breakout traction above o[1] niche traction above o[0] lemonade-stand traction; launching a niche product with the agent fleet moves a passion experiment toward niche traction, scaling moves a launched niche toward breakout, and launching adjacent niches sustains breakout.
+
+### Policy reading
+
+The policy should launch a niche passion product when belief is dominated by the passion experiment, scale globally when niche traction is believed, and keep launching adjacent niches when breakout is believed; the safe small lemonade stand should stay dominated, and action switches should track observed traction rather than a fixed plan.
 
 ## Idea and request
 
@@ -63,7 +93,7 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Young AI-native founder (student) deciding what kind of venture to pursue and when to scale it with a fleet of agents.
 - **Preference (`C`):** C favors breakout traction: o2 (breakout traction) is preferred to o1 (niche traction), which is preferred to o0 (lemonade-stand traction).
-- **Dynamics (`B`):** B makes a small lemonade stand stay in the passion-experiment state, makes launching a niche product from personal passion move toward the niche-launched state, and makes scaling push a niche product toward the global breakout state; breakout businesses persist under continued effort.
+- **Dynamics (`B`):** B makes a small lemonade stand keep the venture in the passion-experiment state, makes launching a niche product move a passion experiment toward the niche-launched state, makes scaling push a launched niche toward global breakout, and makes launching adjacent niches sustain breakout traction with occasional drift back to niche-only or experiment states.
 - **Prior (`D`):** D starts mostly in the passion-experiment state, reflecting a student who has a great idea and a fleet of agents but has not yet launched a product to the world.
 - **Key tradeoff:** Staying with a small, safe local lemonade stand versus using agents to launch a niche passion product and then committing to scale it into a global market.
 - **Horizon:** 18 steps
@@ -125,18 +155,47 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 illustrative model of the decision structure in the essay, not an empirical forecast or a test of whether a high school student will create a $1B business.
+- This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference behavior with state-contingent launch and scaling actions and belief-driven switching; it is not an empirical forecast or a test of whether a high school student will create a $1B business.
 - The model collapses several distinct venture paths (hardware, vertical models, dev tools, micro-apps, mods, fan worlds) into one niche-launch action and cannot represent team, cap table, or product specifics.
 - Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to startup or market data.
 
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 12 / 6 |
+| Normalized action entropy | 0.579 |
+| Max single-action share | 0.667 |
+| Preference gain | +1.327 |
+| Mean chosen expected utility (EU) | 1.258 |
+| Mean chosen information gain (IG) | 0.221 |
+| Policy entropy (normalized mean) | 0.497 |
+| Belief entropy, initial → final | 0.233 → 0.272 (reduction -0.039) |
+| EFE recomputation max abs error | 2.60e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M29.json`](../../evidence/active_inference/M29.json). Recomputed from `evidence/models/M29/extracted.json`, `evidence/models/M29/simulation.json`.
+
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M29/summary.json`
+- Extracted GNN matrices: `evidence/models/M29/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M29/simulation.json`
+- Model evidence summary: `evidence/models/M29/summary.json`
+- Active-inference analysis: `evidence/active_inference/M29.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

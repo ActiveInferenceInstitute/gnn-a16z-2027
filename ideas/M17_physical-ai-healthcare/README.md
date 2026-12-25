@@ -2,12 +2,13 @@
 
 # M17 — The physical AI revolution
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/eva-steinman-and-daisy-wolf-bio-health-the-physical-ai-revolution) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | yes |
+
+## Figure
+
+![Model 17 (M17) — Hospital Physical-AI Task Router](../../manuscript/figures/models/M17.png)
+
+[Figure file](../../manuscript/figures/models/M17.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The hospital operations leader cannot directly observe how automatable each hands-on task currently is; staffing constraints, partial automation value, and expanded care supply are noisy signals of whether a task is human-only, partially assisted, or scaled across tasks.
+
+### Epistemic value
+
+Deploying partial physical AI generates observations about robot reliability and staffing relief, and the information-gain term rewards partial deployments that most clearly reveal whether a task is ready to scale across clinical and behind-the-scenes settings.
+
+### Pragmatic value
+
+C ranks expanded care supply above partial automation value and above staffing constraints; actions achieve it by deploying partial physical AI to return physician hours and then scaling tasks once reliability is demonstrated.
+
+### Policy reading
+
+The expected policy deploys partial physical AI from the human-only bottleneck, scales across tasks once partial automation value is observed, then returns to partial deployment to sustain coverage and reliability; keeping every task human-only is a dominated fallback. A trajectory that never leaves human-only staffing despite staffing pressure, or scales immediately without partial evidence, would indicate poor state inference.
 
 ## Idea and request
 
@@ -62,9 +92,9 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A hospital operations leader or task router deciding whether to keep a hands-on care task human-only, deploy partial physical AI, or scale physical AI across tasks.
 - **Preference (`C`):** C favors expanded care supply: o2 (expanded care supply) is most preferred, o1 (partial automation value) next, and o0 (staffing constraint) least preferred.
-- **Dynamics (`B`):** B encodes action-conditioned automation progress: keeping tasks human-only holds s0; deploying partial physical AI moves s0 to s1 and can reach s2; scaling across tasks moves s1 strongly to s2 and makes s2 sticky.
+- **Dynamics (`B`):** B encodes action-conditioned automation progress: keeping tasks human-only holds s0 but collapses partial and scaled coverage; deploying partial physical AI moves s0 to s1 and is also what sustains s2 with a human in the loop; scaling across tasks moves s1 strongly to s2 but delivers little value from a human-only start and degrades s2 when it outruns oversight.
 - **Prior (`D`):** D starts mostly in the human-only bottleneck state, reflecting the essay's starting point that care still depends on scarce hands-on staff.
-- **Key tradeoff:** Deploying physical AI into varied hands-on tasks before it is fully reliable versus staying with human-only staffing that is expensive and hard to staff and caps care supply.
+- **Key tradeoff:** Deploying physical AI into varied hands-on tasks before it is fully reliable versus staying with human-only staffing that is expensive and hard to staff and caps care supply; partial deployment is both the entry move and the maintenance move, while human-only routing remains a dominated fallback.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -125,19 +155,48 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP that formalizes the essay's task-automation logic; it is not an empirical forecast of hospital robotics adoption or a test of the thesis.
+- This is a coarse 3x3x3 categorical POMDP that formalizes the essay's task-automation logic; it is not an empirical forecast of hospital robotics adoption or a test of the thesis. Its v2 refinement makes action suitability state-contingent, so the simulated policy switches between partial deployment and scaling as beliefs change, while human-only routing remains a deliberately dominated fallback.
 - The model collapses many clinical and behind-the-scenes tasks, robot capability, hardware cost, and staffing constraints into three states and three actions.
 - Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to hospital operations or robotics data.
 - The essay's invitation to builders is represented as a call to action, not as an additional modeled agent.
 
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 7 / 5 |
+| Normalized action entropy | 0.618 |
+| Max single-action share | 0.583 |
+| Preference gain | +0.767 |
+| Mean chosen expected utility (EU) | 0.661 |
+| Mean chosen information gain (IG) | 0.409 |
+| Policy entropy (normalized mean) | 0.191 |
+| Belief entropy, initial → final | 0.637 → 0.321 (reduction +0.316) |
+| EFE recomputation max abs error | 1.57e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 2 distinct actions, gates PASS → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M17.json`](../../evidence/active_inference/M17.json). Recomputed from `evidence/models/M17/extracted.json`, `evidence/models/M17/simulation.json`.
+
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M17/summary.json`
+- Extracted GNN matrices: `evidence/models/M17/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M17/simulation.json`
+- Model evidence summary: `evidence/models/M17/summary.json`
+- Active-inference analysis: `evidence/active_inference/M17.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

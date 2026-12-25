@@ -2,12 +2,13 @@
 
 # M33 — The fundraise becomes a function call
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--15) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 33 (M33) — Permissioned Seed-Round Matching](../../manuscript/figures/models/M33.png)
+
+[Figure file](../../manuscript/figures/models/M33.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The founder cannot directly observe whether the round is unmatched and invisible to matching capital, in a private permissioned match with verified information, or answered by terms and bidders; silence, qualified engagement, and bids are noisy and delayed market readouts (o0, o1, o2), so the round's stage must be inferred before choosing a route to market.
+
+### Epistemic value
+
+Invoking the permissioned call (u1) and observing qualified investor responses reveal whether verification and staging are actually producing investor attention or only silence; information gain IG(u)=I(S';O) rewards actions whose outcomes clarify whether the round is truly unmatched, in a verified match, or clearing with terms and bidders.
+
+### Pragmatic value
+
+C=(-2.6, 0.4, 2.2) prefers terms and bidders (o2) over qualified investor engagement (o1) and penalizes silence or a slow pipeline (o0); public listing (u2) can quickly create engagement from an unmatched state but leaks the for-sale signal and erodes a private match, while the permissioned call (u1) converts qualified engagement into terms and renews staging toward the next piece, and manual list-building (u0) keeps or regresses toward silence.
+
+### Policy reading
+
+The policy should switch with inferred round stage: when belief is strongly unmatched it may use public listing (u2) as a fast discover tactic to break into attention, but that leakage immediately gives way to the permissioned call (u1) once qualified engagement is inferred; the call then dominates through staging and clearing, and when a milestone resets the next stage toward unmatched the policy can briefly return to public exposure before renewing with the permissioned call. Manual list-building (u0) should rarely be selected because it stays slow and silent.
 
 ## Idea and request
 
@@ -62,10 +92,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Founder of a seed-stage company choosing how to bring her round to market: manual outreach, a private permissioned matching call, or a public listing.
-- **Preference (`C`):** C favors a cleared round: o2 (terms and bidders) is most preferred, o1 (qualified investor engagement) next, and o0 (silence or slow pipeline) least, consistent with C=(-2.8, 0.5, 2.3).
-- **Dynamics (`B`):** B encodes how market actions move the round: manual outreach (u0) is slow and drifts back toward silence, the permissioned call (u1) shifts probability mass into match-in-progress and onward to a cleared round, and public listing (u2) generates some engagement but leaks the for-sale signal and erodes the private-match state more than a permissioned call.
-- **Prior (`D`):** D starts with most mass on the unmatched state, reflecting the manual list-and-email starting point of a seed round before any matching call exists.
-- **Key tradeoff:** A public listing maximizes exposure but signals that the company is visibly for sale, whereas the permissioned call keeps the raise private and verified at the cost of relying on a matching layer that must still be built; manual outreach avoids both but stays slow.
+- **Preference (`C`):** C favors a cleared round: o2 (terms and bidders) is most preferred, o1 (qualified investor engagement) next, and o0 (silence or slow pipeline) least, consistent with C=(-2.6, 0.4, 2.2).
+- **Dynamics (`B`):** B encodes the round's staging cycle: working the manual list (u0) keeps or regresses toward silence and an unmatched round; invoking the permissioned call (u1) moves an unmatched round into a permissioned match (0.62) and converts a match in progress into terms and bidders (0.57), and after capital answers at a milestone it renews the next stage by returning mass to unmatched (0.45) and match in progress (0.30) while sustaining cleared terms (0.25); public listing (u2) rapidly turns an unmatched round into qualified engagement (0.74) but leaks the for-sale signal, eroding a private match (0.32 toward unmatched) and cleared terms (0.50 toward unmatched).
+- **Prior (`D`):** D=(0.86, 0.10, 0.04) starts with most mass on the unmatched state and meaningful uncertainty, reflecting the manual list-and-email starting point of a seed round before any matching call exists.
+- **Key tradeoff:** A public listing produces fast qualified engagement from an unmatched round but signals that the company is visibly for sale and erodes a private match, whereas the permissioned call keeps the raise private and verified and converts engagement into terms at the cost of relying on a matching layer that must still be built; manual outreach avoids both but stays slow and silent.
 - **Horizon:** 8 steps
 
 ### Hidden states (`s`)
@@ -129,17 +159,47 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast of fundraising outcomes.
 - The model collapses the essay's discover, verify, stage, and close workflow into three actions and three latent states and does not model individual investor agents.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to fundraising or venture data.
+- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and were re-parameterized in the v2 Active Inference refinement so that the chosen route depends on the inferred stage of the round; they are not estimates fitted to fundraising or venture data.
 - The Demo Day prototype figures cited in the essay (roughly 2K investors, 9K+ introductions, and 80 companies) describe the author's event and are not encoded as model parameters.
+- The v2 Active Inference refinement makes action appropriateness state-contingent and adds explicit expected utility and information-gain equations; all matrix entries remain illustrative, and a cleared round is modeled as decaying under sustained public exposure to encode the essay's claim that being visibly for sale is a bad signal.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 6 / 2 |
+| Normalized action entropy | 0.512 |
+| Max single-action share | 0.750 |
+| Preference gain | +1.079 |
+| Mean chosen expected utility (EU) | 0.226 |
+| Mean chosen information gain (IG) | 0.321 |
+| Policy entropy (normalized mean) | 0.033 |
+| Belief entropy, initial → final | 0.118 → 0.593 (reduction -0.475) |
+| EFE recomputation max abs error | 4.95e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M33.json`](../../evidence/active_inference/M33.json). Recomputed from `evidence/models/M33/extracted.json`, `evidence/models/M33/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M33/summary.json`
+- Extracted GNN matrices: `evidence/models/M33/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M33/simulation.json`
+- Model evidence summary: `evidence/models/M33/summary.json`
+- Active-inference analysis: `evidence/active_inference/M33.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

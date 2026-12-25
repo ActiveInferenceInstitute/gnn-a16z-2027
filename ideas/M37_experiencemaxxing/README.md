@@ -2,12 +2,13 @@
 
 # M37 — Experiencemaxxing
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--20) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 37 (M37) — Experience-Seeking Consumer Choice](../../manuscript/figures/models/M37.png)
+
+[Figure file](../../manuscript/figures/models/M37.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The consumer cannot directly observe whether the current session is a shallow utility task, a responsive solo experience, or a genuinely shared immersive experience; engagement, adaptivity, and social presence are noisy signals, so experience depth has to be inferred from what the session returns.
+
+### Epistemic value
+
+Solo AI engagement is the informative action: it reveals whether the experience responds to choices and remembers prior interactions, giving its policy the largest expected state information gain while depth is uncertain. Inviting friends yields little new evidence about responsiveness and becomes epistemic only after a solo session has already shown adaptive behavior.
+
+### Pragmatic value
+
+C ranks a shared story worth remembering above an engaging adaptive experience and both above a flat utilitarian outcome. Solo engagement moves the consumer from shallow toward responsive experience, and inviting friends converts a responsive solo experience into the shared state that C most prefers.
+
+### Policy reading
+
+Read the rollout as a consumer who opens with solo engagement while experience depth is uncertain, switches to inviting friends once the session looks responsive, and returns to solo engagement if a shared session decays. A policy that ignored the inferred state and repeated one globally safest action would not be doing the Active Inference this model describes.
 
 ## Idea and request
 
@@ -61,10 +91,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A consumer choosing how to spend their next block of attention and participation among efficient utility work, solo AI experiences, and shared AI experiences.
-- **Preference (`C`):** C favors shared story-worthy experiences: o2 (shared story worth remembering) is preferred to o1 (engaging adaptive experience), which is preferred to o0 (flat or utilitarian outcome).
-- **Dynamics (`B`):** B encodes that efficient utility use keeps or pulls the experience toward the shallow state, solo immersive engagement builds the responsive solo state, and inviting friends shifts probability mass further into the shared immersive state; shared experiences tend to persist once friends are present.
-- **Prior (`D`):** D starts mostly in the shallow single-player state, reflecting the contributor's observation that early AI entertainment has been largely single-player, focused on one medium, and less immersive than desired.
-- **Key tradeoff:** Spending attention on a familiar efficient utility task versus investing time and social effort in an immersive solo or shared experience whose payoffs depend on memory, friends, and whether the experience actually becomes absorbing.
+- **Preference (`C`):** C is a log-preference over observations that favors shared story-worthy experiences with the ordering o0 < o1 < o2: o2 (shared story worth remembering) is preferred to o1 (engaging adaptive experience), which is preferred to o0 (flat or utilitarian outcome).
+- **Dynamics (`B`):** B encodes a state-contingent progression. Efficient utility use keeps the experience shallow or pulls it back toward shallow. Solo AI engagement raises the chance of a responsive solo experience and, once the experience is already responsive, can tip it toward a shared one. Inviting friends pays off mainly from the responsive state, where it consolidates a shared immersive experience; inviting from the shallow state is usually premature and leaves the session shallow. Shared sessions mostly persist, with occasional slippage back to solo engagement when the group's attention lapses.
+- **Prior (`D`):** D places most mass on the shallow single-player state, reflecting the contributor's observation that early AI entertainment has been largely single-player, focused on one medium, and less immersive than desired, but it leaves meaningful mass on responsive and shared states so experience depth must be inferred from noisy engagement rather than assumed.
+- **Key tradeoff:** Spending attention on a familiar efficient utility task versus investing time and social effort in a solo or shared experience whose payoffs are state contingent: solo engagement is the informative way to test whether an experience can become responsive, while inviting friends only compounds value once that responsiveness exists and otherwise risks a premature, forgettable session.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -129,15 +159,45 @@ thesis if someone tested it. They are not results observed by this project.
 - The model compresses fun, status, community, agency, healthier bodies, longer lives, and memorable stories into three hidden states and three observation classes.
 - Inviting friends is treated as an action one consumer can take, ignoring network effects, platform design, and multi-user coordination complexity.
 - Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to consumer engagement data.
+- The v2 refinement adds state-contingent solo-to-shared progression plus the active_inference reading, so the policy switches between solo engagement and shared co-creation as beliefs change; the entries remain illustrative priors rather than fitted estimates.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 9 / 3 |
+| Normalized action entropy | 0.512 |
+| Max single-action share | 0.750 |
+| Preference gain | +0.780 |
+| Mean chosen expected utility (EU) | 0.615 |
+| Mean chosen information gain (IG) | 0.232 |
+| Policy entropy (normalized mean) | 0.253 |
+| Belief entropy, initial → final | 0.195 → 0.716 (reduction -0.521) |
+| EFE recomputation max abs error | 1.48e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M37.json`](../../evidence/active_inference/M37.json). Recomputed from `evidence/models/M37/extracted.json`, `evidence/models/M37/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M37/summary.json`
+- Extracted GNN matrices: `evidence/models/M37/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M37/simulation.json`
+- Model evidence summary: `evidence/models/M37/summary.json`
+- Active-inference analysis: `evidence/active_inference/M37.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.
