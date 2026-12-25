@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M29",
+  "number": 29,
+  "model_name": "AI-Native Student Venture Launch",
+  "section": "The New Founder Class",
+  "title": "The billion $ lemonade stand",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Passion experiment",
+      "Niche product launched",
+      "Global breakout business"
+    ],
+    "observations": [
+      "Lemonade-stand traction",
+      "Niche traction",
+      "Breakout traction"
+    ],
+    "actions": [
+      "Build a small lemonade stand",
+      "Launch a niche passion product",
+      "Scale the niche product globally"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Lemonade-stand traction",
+    "prior_D": [
+      0.66,
+      0.22,
+      0.12
+    ],
+    "posterior_q0": [
+      0.9421669840812683,
+      0.04026354104280472,
+      0.017569541931152344
+    ],
+    "prior_predictive_expected_preference": -0.47119999999999995,
+    "observed_preference_C_o0": -2.0,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Build a small lemonade stand",
+        "predicted_next_state": [
+          0.78158131852746,
+          0.1630453957617283,
+          0.05537335276603699
+        ],
+        "predicted_observation": [
+          0.6303678362488747,
+          0.23241289806962012,
+          0.1372193327367306
+        ],
+        "expected_utility": -0.7877589583474398,
+        "info_gain": 0.20833493678257348,
+        "neg_efe": -0.5794240215648663,
+        "policy_probability": 5.116700317913683e-10,
+        "pymdp_neg_efe": -0.5794242024421692,
+        "pymdp_policy_probability": 5.116692625151131e-10
+      },
+      {
+        "index": 1,
+        "action_label": "Launch a niche passion product",
+        "predicted_next_state": [
+          0.11698390305042267,
+          0.7816545219719411,
+          0.10136164203286172
+        ],
+        "predicted_observation": [
+          0.17752182793915275,
+          0.5797537745326757,
+          0.24272446458339697
+        ],
+        "expected_utility": 0.5659168393048646,
+        "info_gain": 0.18998783529473243,
+        "neg_efe": 0.755904674599597,
+        "policy_probability": 0.8264623149788813,
+        "pymdp_neg_efe": 0.7559046149253845,
+        "pymdp_policy_probability": 0.8264622092247009
+      },
+      {
+        "index": 2,
+        "action_label": "Scale the niche product globally",
+        "predicted_next_state": [
+          0.3238067595660687,
+          0.44465596184134487,
+          0.2315373456478119
+        ],
+        "predicted_observation": [
+          0.31555785629749306,
+          0.3936380949318409,
+          0.2908041158258915
+        ],
+        "expected_utility": 0.32179403601825224,
+        "info_gain": 0.35332966632325297,
+        "neg_efe": 0.6751237023415052,
+        "policy_probability": 0.17353768450944862,
+        "pymdp_neg_efe": 0.6751236915588379,
+        "pymdp_policy_probability": 0.17353783547878265
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Launch a niche passion product",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Launch a niche passion product",
+    "max_abs_efe_error": 1.8087730291327375e-07,
+    "max_abs_policy_probability_error": 1.5096933403402346e-07,
+    "interpretation": "At t=0 the observation o_0='Lemonade-stand traction' (C=-2.0000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.9422, 0.0403, 0.0176). Action u_1='Launch a niche passion product' has the highest computed policy probability (0.826462), combining EU=+0.565917 and IG=+0.189988 (neg-EFE=+0.755905). The sampled action was the same, u_1='Launch a niche passion product' (policy probability 0.826462). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M29/extracted.json",
+    "simulation": "models/M29/simulation.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M05",
+  "number": 5,
+  "model_name": "Bits-to-Atoms Crossing",
+  "section": "Intelligence Gets Physical",
+  "title": "Bits are the wedge, atoms are the prize",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Bits-only wedge",
+      "Assisted atoms deployment",
+      "Owned autonomous operations"
+    ],
+    "observations": [
+      "Bits-only traction",
+      "Partial-autonomy atoms",
+      "Autonomous physical work"
+    ],
+    "actions": [
+      "Deepen the bits operating system",
+      "Deploy glasses and teleoperation",
+      "Deploy autonomous machine fleet"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Bits-only traction",
+    "prior_D": [
+      0.75,
+      0.18,
+      0.07
+    ],
+    "posterior_q0": [
+      0.9600000381469727,
+      0.028800001367926598,
+      0.01119999773800373
+    ],
+    "prior_predictive_expected_preference": -0.51941,
+    "observed_preference_C_o0": -1.15,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Deepen the bits operating system",
+        "predicted_next_state": [
+          0.32699201254174115,
+          0.6253120236471296,
+          0.047696001064032316
+        ],
+        "predicted_observation": [
+          0.3288944125045091,
+          0.5377184202782811,
+          0.13338720447011293
+        ],
+        "expected_utility": -0.1427582621051557,
+        "info_gain": 0.3290245820919643,
+        "neg_efe": 0.1862663199868086,
+        "policy_probability": 0.9999369780562065,
+        "pymdp_neg_efe": 0.18626633286476135,
+        "pymdp_policy_probability": 0.9999370574951172
+      },
+      {
+        "index": 1,
+        "action_label": "Deploy glasses and teleoperation",
+        "predicted_next_state": [
+          0.8379840329848229,
+          0.1213280039653182,
+          0.0406880003027618
+        ],
+        "predicted_observation": [
+          0.6865888268146664,
+          0.18492960650101303,
+          0.12848160393722358
+        ],
+        "expected_utility": -0.6193789854794927,
+        "info_gain": 0.19489985700758009,
+        "neg_efe": -0.4244791284719126,
+        "policy_probability": 4.6164507412991704e-05,
+        "pymdp_neg_efe": -0.42447906732559204,
+        "pymdp_policy_probability": 4.616455044015311e-05
+      },
+      {
+        "index": 2,
+        "action_label": "Deploy autonomous machine fleet",
+        "predicted_next_state": [
+          0.8590560340881348,
+          0.10217600362375379,
+          0.03876799954101443
+        ],
+        "predicted_observation": [
+          0.7013392275869846,
+          0.17152320626191797,
+          0.1271376034040004
+        ],
+        "expected_utility": -0.6400725549841858,
+        "info_gain": 0.17439888381879365,
+        "neg_efe": -0.46567367116539216,
+        "policy_probability": 1.6857436380543478e-05,
+        "pymdp_neg_efe": -0.46567362546920776,
+        "pymdp_policy_probability": 1.6857449736562558e-05
+      }
+    ],
+    "selected_action_index": 0,
+    "selected_action_label": "Deepen the bits operating system",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Deepen the bits operating system",
+    "max_abs_efe_error": 6.114632056242186e-08,
+    "max_abs_policy_probability_error": 7.943891067174746e-08,
+    "interpretation": "At t=0 the observation o_0='Bits-only traction' (C=-1.1500) updates the prior D=(0.7500, 0.1800, 0.0700) to q_0=(0.9600, 0.0288, 0.0112). Action u_0='Deepen the bits operating system' has the highest computed policy probability (0.999937), combining EU=-0.142758 and IG=+0.329025 (neg-EFE=+0.186266). The sampled action was the same, u_0='Deepen the bits operating system' (policy probability 0.999937). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M05/extracted.json",
+    "simulation": "models/M05/simulation.json"
+  }
+}

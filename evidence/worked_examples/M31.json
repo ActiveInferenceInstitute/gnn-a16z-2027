@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M31",
+  "number": 31,
+  "model_name": "Design-Partner Discovery Loop",
+  "section": "The New Founder Class",
+  "title": "Build with them, not for them",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Speculative build",
+      "Partner-shaped learning",
+      "Validated pull"
+    ],
+    "observations": [
+      "Thin or no sign-up",
+      "Partner engagement",
+      "Paid pull and expansion"
+    ],
+    "actions": [
+      "Build from the whiteboard",
+      "Co-build with a design partner",
+      "Test paid pull"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Thin or no sign-up",
+    "prior_D": [
+      0.68,
+      0.22,
+      0.1
+    ],
+    "posterior_q0": [
+      0.9295478463172913,
+      0.06168944761157036,
+      0.008762705139815807
+    ],
+    "prior_predictive_expected_preference": -0.9756600000000002,
+    "observed_preference_C_o0": -2.4,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Build from the whiteboard",
+        "predicted_next_state": [
+          0.7549982478376478,
+          0.18787591918371618,
+          0.05712583204731345
+        ],
+        "predicted_observation": [
+          0.6218150719851256,
+          0.26581671862537043,
+          0.11236820845818148
+        ],
+        "expected_utility": -1.1766379194145093,
+        "info_gain": 0.210140503053104,
+        "neg_efe": -0.9664974163614053,
+        "policy_probability": 6.820555473949806e-09,
+        "pymdp_neg_efe": -0.9664974808692932,
+        "pymdp_policy_probability": 6.820555675801643e-09
+      },
+      {
+        "index": 1,
+        "action_label": "Co-build with a design partner",
+        "predicted_next_state": [
+          0.13418857354670763,
+          0.7706764806620777,
+          0.09513494485989213
+        ],
+        "predicted_observation": [
+          0.23273207151535902,
+          0.5630450049793349,
+          0.2042229225739837
+        ],
+        "expected_utility": 0.03922466726230464,
+        "info_gain": 0.18519280296321522,
+        "neg_efe": 0.22441747022551986,
+        "policy_probability": 0.9999988364960689,
+        "pymdp_neg_efe": 0.22441735863685608,
+        "pymdp_policy_probability": 0.9999988079071045
+      },
+      {
+        "index": 2,
+        "action_label": "Test paid pull",
+        "predicted_next_state": [
+          0.6540273408405483,
+          0.21919032563455404,
+          0.12678233259357513
+        ],
+        "predicted_observation": [
+          0.551550894586835,
+          0.28178706591529773,
+          0.16666203856654466
+        ],
+        "expected_utility": -0.8891957462440708,
+        "info_gain": 0.2942171629896095,
+        "neg_efe": -0.5949785832544614,
+        "policy_probability": 1.1566833754780114e-06,
+        "pymdp_neg_efe": -0.5949785113334656,
+        "pymdp_policy_probability": 1.1566869488888187e-06
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Co-build with a design partner",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Co-build with a design partner",
+    "max_abs_efe_error": 1.1158866378147003e-07,
+    "max_abs_policy_probability_error": 2.8588964418041485e-08,
+    "interpretation": "At t=0 the observation o_0='Thin or no sign-up' (C=-2.4000) updates the prior D=(0.6800, 0.2200, 0.1000) to q_0=(0.9295, 0.0617, 0.0088). Action u_1='Co-build with a design partner' has the highest computed policy probability (0.999999), combining EU=+0.039225 and IG=+0.185193 (neg-EFE=+0.224417). The sampled action was the same, u_1='Co-build with a design partner' (policy probability 0.999999). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M31/extracted.json",
+    "simulation": "models/M31/simulation.json"
+  }
+}

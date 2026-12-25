@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M15",
+  "number": 15,
+  "model_name": "Bio-Computing Validation Gate",
+  "section": "Life, Reengineered",
+  "title": "We’ll see early commercial applications of bio-computing",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Fragile tissue demo",
+      "Viable large-scale assay",
+      "Commercial bio-computing architecture"
+    ],
+    "observations": [
+      "Viability failure",
+      "Validation signal",
+      "Commercial traction"
+    ],
+    "actions": [
+      "Sustain and stabilize cultures",
+      "Validate in drug discovery and testing",
+      "Scale toward new architecture"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Validation signal",
+    "prior_D": [
+      0.55,
+      0.3,
+      0.15
+    ],
+    "posterior_q0": [
+      0.1254071742296219,
+      0.8403909206390381,
+      0.03420194610953331
+    ],
+    "prior_predictive_expected_preference": -0.4743500000000002,
+    "observed_preference_C_o0": 0.1,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Sustain and stabilize cultures",
+        "predicted_next_state": [
+          0.23688926231116056,
+          0.6502280423045158,
+          0.11288273636251688
+        ],
+        "predicted_observation": [
+          0.2621027811322361,
+          0.583680156289041,
+          0.15421710355691612
+        ],
+        "expected_utility": -0.06798393742453311,
+        "info_gain": 0.49201925629795507,
+        "neg_efe": 0.42403531887342194,
+        "policy_probability": 9.948249528384179e-07,
+        "pymdp_neg_efe": 0.42403537034988403,
+        "pymdp_policy_probability": 9.948267916115583e-07
+      },
+      {
+        "index": 1,
+        "action_label": "Validate in drug discovery and testing",
+        "predicted_next_state": [
+          0.1735342113301158,
+          0.6264658272266388,
+          0.2000000024214387
+        ],
+        "predicted_observation": [
+          0.2060333981756121,
+          0.5649080063775183,
+          0.22905863642506302
+        ],
+        "expected_utility": 0.1620487727643922,
+        "info_gain": 0.5269346355877786,
+        "neg_efe": 0.6889834083521709,
+        "policy_probability": 6.51584850469697e-05,
+        "pymdp_neg_efe": 0.6889834403991699,
+        "pymdp_policy_probability": 6.515858694911003e-05
+      },
+      {
+        "index": 2,
+        "action_label": "Scale toward new architecture",
+        "predicted_next_state": [
+          0.16270359121263028,
+          0.30171010959893463,
+          0.5355863401666283
+        ],
+        "predicted_observation": [
+          0.18362052996829153,
+          0.3083509894516319,
+          0.5080285215582698
+        ],
+        "expected_utility": 0.7022964419566093,
+        "info_gain": 0.5969235296265651,
+        "neg_efe": 1.2992199715831745,
+        "policy_probability": 0.9999338466900002,
+        "pymdp_neg_efe": 1.2992199659347534,
+        "pymdp_policy_probability": 0.9999338388442993
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Scale toward new architecture",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Scale toward new architecture",
+    "max_abs_efe_error": 5.147646209291423e-08,
+    "max_abs_policy_probability_error": 7.845700866759842e-09,
+    "interpretation": "At t=0 the observation o_1='Validation signal' (C=+0.1000) updates the prior D=(0.5500, 0.3000, 0.1500) to q_0=(0.1254, 0.8404, 0.0342). Action u_2='Scale toward new architecture' has the highest computed policy probability (0.999934), combining EU=+0.702296 and IG=+0.596924 (neg-EFE=+1.299220). The sampled action was the same, u_2='Scale toward new architecture' (policy probability 0.999934). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M15/extracted.json",
+    "simulation": "models/M15/simulation.json"
+  }
+}

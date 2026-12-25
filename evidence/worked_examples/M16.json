@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M16",
+  "number": 16,
+  "model_name": "Phase-Infinity Evidence Loop",
+  "section": "Life, Reengineered",
+  "title": "Phase ∞: The science + services convergence",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Siloed handoff",
+      "Real-world signal captured",
+      "Perpetual evidence-generation machine"
+    ],
+    "observations": [
+      "Blind handoff",
+      "Real-world signal",
+      "Validated real-world evidence"
+    ],
+    "actions": [
+      "Keep siloed handoff",
+      "Mine real-world data",
+      "Build Phase ∞ bridge"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Real-world signal",
+    "prior_D": [
+      0.55,
+      0.3,
+      0.15
+    ],
+    "posterior_q0": [
+      0.19359999895095825,
+      0.7487999796867371,
+      0.0575999915599823
+    ],
+    "prior_predictive_expected_preference": -0.44675000000000004,
+    "observed_preference_C_o0": 0.3,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Keep siloed handoff",
+        "predicted_next_state": [
+          0.428479990363121,
+          0.46967998445034026,
+          0.10183999538421631
+        ],
+        "predicted_observation": [
+          0.4236247898042202,
+          0.42570398625731465,
+          0.15067119413614274
+        ],
+        "expected_utility": -0.3212427973449229,
+        "info_gain": 0.424818202460416,
+        "neg_efe": 0.10357540511549312,
+        "policy_probability": 1.7754875248934533e-07,
+        "pymdp_neg_efe": 0.10357537865638733,
+        "pymdp_policy_probability": 1.77548713509168e-07
+      },
+      {
+        "index": 1,
+        "action_label": "Mine real-world data",
+        "predicted_next_state": [
+          0.1197119978070259,
+          0.5998399844765663,
+          0.2804479879140854
+        ],
+        "predicted_observation": [
+          0.18214943591058252,
+          0.5146972662001849,
+          0.30315326808691023
+        ],
+        "expected_utility": 0.3904310213685036,
+        "info_gain": 0.4062549864401222,
+        "neg_efe": 0.7966860078086258,
+        "policy_probability": 0.009137092808699798,
+        "pymdp_neg_efe": 0.796686053276062,
+        "pymdp_policy_probability": 0.009137103334069252
+      },
+      {
+        "index": 2,
+        "action_label": "Build Phase ∞ bridge",
+        "predicted_next_state": [
+          0.18596799671649936,
+          0.2791519910097122,
+          0.5348799824714661
+        ],
+        "predicted_observation": [
+          0.2076174356043339,
+          0.3023806305229664,
+          0.49000190407037736
+        ],
+        "expected_utility": 0.6197679759562016,
+        "info_gain": 0.4871596245336614,
+        "neg_efe": 1.106927600489863,
+        "policy_probability": 0.9908627296425477,
+        "pymdp_neg_efe": 1.1069276332855225,
+        "pymdp_policy_probability": 0.9908627271652222
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Build Phase ∞ bridge",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Build Phase ∞ bridge",
+    "max_abs_efe_error": 4.546743626043792e-08,
+    "max_abs_policy_probability_error": 1.052536945447824e-08,
+    "interpretation": "At t=0 the observation o_1='Real-world signal' (C=+0.3000) updates the prior D=(0.5500, 0.3000, 0.1500) to q_0=(0.1936, 0.7488, 0.0576). Action u_2='Build Phase ∞ bridge' has the highest computed policy probability (0.990863), combining EU=+0.619768 and IG=+0.487160 (neg-EFE=+1.106928). The sampled action was the same, u_2='Build Phase ∞ bridge' (policy probability 0.990863). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M16/extracted.json",
+    "simulation": "models/M16/simulation.json"
+  }
+}

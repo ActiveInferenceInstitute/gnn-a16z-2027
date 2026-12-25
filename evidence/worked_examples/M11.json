@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M11",
+  "number": 11,
+  "model_name": "Engineered Serendipity Broker",
+  "section": "The Company That Learns",
+  "title": "The agentic watercooler engineers serendipity",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Narrow retrieval loop",
+      "Loose shared-space exposure",
+      "Fruitful unexpected connection"
+    ],
+    "observations": [
+      "Exact echo only",
+      "Adjacent half-relevant signal",
+      "Unexpected fruitful connection"
+    ],
+    "actions": [
+      "Direct precision retrieval",
+      "Fuzzy adjacent search",
+      "Release into watercooler space"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Exact echo only",
+    "prior_D": [
+      0.68,
+      0.2,
+      0.12
+    ],
+    "posterior_q0": [
+      0.943134605884552,
+      0.04854368418455124,
+      0.008321775123476982
+    ],
+    "prior_predictive_expected_preference": -0.7755200000000001,
+    "observed_preference_C_o0": -2.1,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Direct precision retrieval",
+        "predicted_next_state": [
+          0.8388350093737245,
+          0.13779473571106793,
+          0.023370320107787848
+        ],
+        "predicted_observation": [
+          0.6912940833028407,
+          0.22303121970575304,
+          0.08567476218398662
+        ],
+        "expected_utility": -1.2100593779716455,
+        "info_gain": 0.15604178994265355,
+        "neg_efe": -1.054017588028992,
+        "policy_probability": 2.2176892330690854e-05,
+        "pymdp_neg_efe": -1.0540177822113037,
+        "pymdp_policy_probability": 2.217685141658876e-05
+      },
+      {
+        "index": 1,
+        "action_label": "Fuzzy adjacent search",
+        "predicted_next_state": [
+          0.5729542719013988,
+          0.3539528640732169,
+          0.07309292921796441
+        ],
+        "predicted_observation": [
+          0.510840535660088,
+          0.337595027737692,
+          0.15156450179480016
+        ],
+        "expected_utility": -0.6566477652106062,
+        "info_gain": 0.30235384678137134,
+        "neg_efe": -0.35429391842923486,
+        "policy_probability": 0.9418799215695042,
+        "pymdp_neg_efe": -0.3542940020561218,
+        "pymdp_policy_probability": 0.9418797492980957
+      },
+      {
+        "index": 2,
+        "action_label": "Release into watercooler space",
+        "predicted_next_state": [
+          0.6634397161751985,
+          0.2557143013179302,
+          0.08084604769945145
+        ],
+        "predicted_observation": [
+          0.5697856170326472,
+          0.28552858947739,
+          0.14468585868254305
+        ],
+        "expected_utility": -0.8066666029032321,
+        "info_gain": 0.2878978363660233,
+        "neg_efe": -0.5187687665372088,
+        "policy_probability": 0.058097901538165055,
+        "pymdp_neg_efe": -0.5187687277793884,
+        "pymdp_policy_probability": 0.05809798836708069
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Fuzzy adjacent search",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Fuzzy adjacent search",
+    "max_abs_efe_error": 1.9418231178569556e-07,
+    "max_abs_policy_probability_error": 1.7227140847175804e-07,
+    "interpretation": "At t=0 the observation o_0='Exact echo only' (C=-2.1000) updates the prior D=(0.6800, 0.2000, 0.1200) to q_0=(0.9431, 0.0485, 0.0083). Action u_1='Fuzzy adjacent search' has the highest computed policy probability (0.941880), combining EU=-0.656648 and IG=+0.302354 (neg-EFE=-0.354294). The sampled action was the same, u_1='Fuzzy adjacent search' (policy probability 0.941880). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M11/extracted.json",
+    "simulation": "models/M11/simulation.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M18",
+  "number": 18,
+  "model_name": "Brain-Interface Translation Cycle",
+  "section": "Life, Reengineered",
+  "title": "The brain’s breakout year",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Fortress closed",
+      "Early human evidence",
+      "Scaled translation"
+    ],
+    "observations": [
+      "Access barrier",
+      "Early human evidence",
+      "Scaled translation"
+    ],
+    "actions": [
+      "Advance brain-delivery medicine",
+      "Advance invasive BCI implants",
+      "Advance noninvasive interfaces"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Early human evidence",
+    "prior_D": [
+      0.55,
+      0.3,
+      0.15
+    ],
+    "posterior_q0": [
+      0.19453376531600952,
+      0.7524115443229675,
+      0.05305466055870056
+    ],
+    "prior_predictive_expected_preference": -0.2541,
+    "observed_preference_C_o0": 0.5,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Advance brain-delivery medicine",
+        "predicted_next_state": [
+          0.13448552787303925,
+          0.42869773954153056,
+          0.4368167027831078
+        ],
+        "predicted_observation": [
+          0.18188424026966094,
+          0.39722748221457005,
+          0.42088824771344663
+        ],
+        "expected_utility": 0.6173970010712744,
+        "info_gain": 0.45496650794053445,
+        "neg_efe": 1.0723635090118089,
+        "policy_probability": 0.22838395864734967,
+        "pymdp_neg_efe": 1.0723634958267212,
+        "pymdp_policy_probability": 0.22838379442691803
+      },
+      {
+        "index": 1,
+        "action_label": "Advance invasive BCI implants",
+        "predicted_next_state": [
+          0.17202572375535966,
+          0.272990345954895,
+          0.5549839004874229
+        ],
+        "predicted_observation": [
+          0.1994598054885864,
+          0.2929035285115242,
+          0.5076366361975669
+        ],
+        "expected_utility": 0.6794266544878483,
+        "info_gain": 0.46456575527803856,
+        "neg_efe": 1.143992409765887,
+        "policy_probability": 0.6428201744750139,
+        "pymdp_neg_efe": 1.1439924240112305,
+        "pymdp_policy_probability": 0.6428203582763672
+      },
+      {
+        "index": 2,
+        "action_label": "Advance noninvasive interfaces",
+        "predicted_next_state": [
+          0.13754019290208816,
+          0.4393890544772148,
+          0.42307072281837466
+        ],
+        "predicted_observation": [
+          0.18518327748775482,
+          0.4043906632214785,
+          0.41042602948844437
+        ],
+        "expected_utility": 0.5996203903093935,
+        "info_gain": 0.4560295019227213,
+        "neg_efe": 1.0556498922321147,
+        "policy_probability": 0.12879586687763642,
+        "pymdp_neg_efe": 1.0556498765945435,
+        "pymdp_policy_probability": 0.12879587709903717
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Advance invasive BCI implants",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Advance invasive BCI implants",
+    "max_abs_efe_error": 1.5637571237903103e-08,
+    "max_abs_policy_probability_error": 1.8380135324846947e-07,
+    "interpretation": "At t=0 the observation o_1='Early human evidence' (C=+0.5000) updates the prior D=(0.5500, 0.3000, 0.1500) to q_0=(0.1945, 0.7524, 0.0531). Action u_1='Advance invasive BCI implants' has the highest computed policy probability (0.642820), combining EU=+0.679427 and IG=+0.464566 (neg-EFE=+1.143992). The sampled action was the same, u_1='Advance invasive BCI implants' (policy probability 0.642820). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M18/extracted.json",
+    "simulation": "models/M18/simulation.json"
+  }
+}

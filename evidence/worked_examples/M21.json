@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M21",
+  "number": 21,
+  "model_name": "Anomaly-Replication Paradigm Probe",
+  "section": "Life, Reengineered",
+  "title": "Cracks in the scientific paradigm begin to show",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Dismissed fringe anomaly",
+      "Independently replicated result",
+      "Paradigm-crack anomaly"
+    ],
+    "observations": [
+      "Dismissible anomaly",
+      "Replication in progress",
+      "Firm replicated result"
+    ],
+    "actions": [
+      "Dismiss as fringe",
+      "Attempt independent replication",
+      "Seek theoretical reconciliation"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Dismissible anomaly",
+    "prior_D": [
+      0.65,
+      0.25,
+      0.1
+    ],
+    "posterior_q0": [
+      0.9285714626312256,
+      0.06410256773233414,
+      0.007326008751988411
+    ],
+    "prior_predictive_expected_preference": -0.62725,
+    "observed_preference_C_o0": -2.0,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Dismiss as fringe",
+        "predicted_next_state": [
+          0.7921062570251525,
+          0.171428578812629,
+          0.03646520327776671
+        ],
+        "predicted_observation": [
+          0.6433014896444977,
+          0.25509396636616444,
+          0.10160458310488613
+        ],
+        "expected_utility": -0.955846829896141,
+        "info_gain": 0.1804290742099585,
+        "neg_efe": -0.7754177556861825,
+        "policy_probability": 5.147085966527342e-10,
+        "pymdp_neg_efe": -0.7754175662994385,
+        "pymdp_policy_probability": 5.14709108667688e-10
+      },
+      {
+        "index": 1,
+        "action_label": "Attempt independent replication",
+        "predicted_next_state": [
+          0.1427838881313801,
+          0.6842491103336215,
+          0.17296704065054655
+        ],
+        "predicted_observation": [
+          0.21408498981520535,
+          0.5104710819326341,
+          0.2754439673677087
+        ],
+        "expected_utility": 0.3779534960713238,
+        "info_gain": 0.22605227225755092,
+        "neg_efe": 0.6040057683288746,
+        "policy_probability": 0.9902567723536132,
+        "pymdp_neg_efe": 0.6040058135986328,
+        "pymdp_policy_probability": 0.9902567863464355
+      },
+      {
+        "index": 2,
+        "action_label": "Seek theoretical reconciliation",
+        "predicted_next_state": [
+          0.3287912210077047,
+          0.5228937926702202,
+          0.1483150254376233
+        ],
+        "predicted_observation": [
+          0.33559488437734547,
+          0.43066741582117984,
+          0.23373773891702299
+        ],
+        "expected_utility": 0.011619416989944953,
+        "info_gain": 0.3035493585234555,
+        "neg_efe": 0.31516877551340045,
+        "policy_probability": 0.009743227131678224,
+        "pymdp_neg_efe": 0.3151687979698181,
+        "pymdp_policy_probability": 0.009743223898112774
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Attempt independent replication",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Attempt independent replication",
+    "max_abs_efe_error": 1.893867440649899e-07,
+    "max_abs_policy_probability_error": 1.3992822345265665e-08,
+    "interpretation": "At t=0 the observation o_0='Dismissible anomaly' (C=-2.0000) updates the prior D=(0.6500, 0.2500, 0.1000) to q_0=(0.9286, 0.0641, 0.0073). Action u_1='Attempt independent replication' has the highest computed policy probability (0.990257), combining EU=+0.377953 and IG=+0.226052 (neg-EFE=+0.604006). The sampled action was the same, u_1='Attempt independent replication' (policy probability 0.990257). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M21/extracted.json",
+    "simulation": "models/M21/simulation.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M01",
+  "number": 1,
+  "model_name": "Cost-Down Learning Curve",
+  "section": "Intelligence Gets Physical",
+  "title": "Cost down everything",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Early and expensive",
+      "Learning rate proven, volume scaling",
+      "Mature low-cost equilibrium"
+    ],
+    "observations": [
+      "High cost pressure",
+      "Emerging cost decline",
+      "Low-cost equilibrium"
+    ],
+    "actions": [
+      "Pilot small batch",
+      "Commit volume",
+      "Verticalize and automate"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "High cost pressure",
+    "prior_D": [
+      0.79,
+      0.16,
+      0.05
+    ],
+    "posterior_q0": [
+      0.9638667106628418,
+      0.027530111372470856,
+      0.00860316026955843
+    ],
+    "prior_predictive_expected_preference": -0.6690250000000001,
+    "observed_preference_C_o0": -1.28,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Pilot small batch",
+        "predicted_next_state": [
+          0.3171437452174723,
+          0.6358908063266426,
+          0.046965430760756134
+        ],
+        "predicted_observation": [
+          0.3224863073492423,
+          0.5360468382923864,
+          0.14146683666324245
+        ],
+        "expected_utility": -0.25918003161130754,
+        "info_gain": 0.2964642441832088,
+        "neg_efe": 0.03728421257190129,
+        "policy_probability": 0.9998361345811067,
+        "pymdp_neg_efe": 0.037284255027770996,
+        "pymdp_policy_probability": 0.9998362064361572
+      },
+      {
+        "index": 1,
+        "action_label": "Commit volume",
+        "predicted_next_state": [
+          0.8311621927656233,
+          0.1287752209790051,
+          0.04006256856024265
+        ],
+        "predicted_observation": [
+          0.6668786672065035,
+          0.19627939610946923,
+          0.1368419189888984
+        ],
+        "expected_utility": -0.7114687679233478,
+        "info_gain": 0.18253779585972385,
+        "neg_efe": -0.5289309720636239,
+        "policy_probability": 0.00011626868060680917,
+        "pymdp_neg_efe": -0.5289309024810791,
+        "pymdp_policy_probability": 0.00011626874766079709
+      },
+      {
+        "index": 2,
+        "action_label": "Verticalize and automate",
+        "predicted_next_state": [
+          0.8525903168972582,
+          0.11104645546525717,
+          0.03636320994235575
+        ],
+        "predicted_observation": [
+          0.6812355103746989,
+          0.18440112321525812,
+          0.13436334871491418
+        ],
+        "expected_utility": -0.7325864486132462,
+        "info_gain": 0.1635414102262763,
+        "neg_efe": -0.5690450383869698,
+        "policy_probability": 4.7596738286426185e-05,
+        "pymdp_neg_efe": -0.5690449476242065,
+        "pymdp_policy_probability": 4.759679359267466e-05
+      }
+    ],
+    "selected_action_index": 0,
+    "selected_action_label": "Pilot small batch",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Pilot small batch",
+    "max_abs_efe_error": 9.07627633051078e-08,
+    "max_abs_policy_probability_error": 7.185505057627495e-08,
+    "interpretation": "At t=0 the observation o_0='High cost pressure' (C=-1.2800) updates the prior D=(0.7900, 0.1600, 0.0500) to q_0=(0.9639, 0.0275, 0.0086). Action u_0='Pilot small batch' has the highest computed policy probability (0.999836), combining EU=-0.259180 and IG=+0.296464 (neg-EFE=+0.037284). The sampled action was the same, u_0='Pilot small batch' (policy probability 0.999836). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M01/extracted.json",
+    "simulation": "models/M01/simulation.json"
+  }
+}

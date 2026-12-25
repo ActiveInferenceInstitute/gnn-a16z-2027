@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M33",
+  "number": 33,
+  "model_name": "Permissioned Seed-Round Matching",
+  "section": "The New Founder Class",
+  "title": "The fundraise becomes a function call",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Unmatched round",
+      "Permissioned match in progress",
+      "Capital answers at the milestone"
+    ],
+    "observations": [
+      "Silence or slow pipeline",
+      "Qualified investor engagement",
+      "Terms and bidders"
+    ],
+    "actions": [
+      "Work the manual list",
+      "Invoke the permissioned call",
+      "List publicly for sale"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Silence or slow pipeline",
+    "prior_D": [
+      0.86,
+      0.1,
+      0.04
+    ],
+    "posterior_q0": [
+      0.9738675951957703,
+      0.023228803649544716,
+      0.0029036004561930895
+    ],
+    "prior_predictive_expected_preference": -1.5040400000000003,
+    "observed_preference_C_o0": -2.6,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Work the manual list",
+        "predicted_next_state": [
+          0.7303890819731168,
+          0.207404181023594,
+          0.06220673630479723
+        ],
+        "predicted_observation": [
+          0.605998489718046,
+          0.27577613220328934,
+          0.11822537738017272
+        ],
+        "expected_utility": -1.2051897901492241,
+        "info_gain": 0.22410695381525825,
+        "neg_efe": -0.9810828363339659,
+        "policy_probability": 6.871858039133955e-11,
+        "pymdp_neg_efe": -0.9810828566551208,
+        "pymdp_policy_probability": 6.87187320935756e-11
+      },
+      {
+        "index": 1,
+        "action_label": "Invoke the permissioned call",
+        "predicted_next_state": [
+          0.27515098704257984,
+          0.6134959345450625,
+          0.1113530777138658
+        ],
+        "predicted_observation": [
+          0.3183447733061156,
+          0.48288292649923825,
+          0.1987722994961543
+        ],
+        "expected_utility": -0.19724418110466582,
+        "info_gain": 0.2671642688514822,
+        "neg_efe": 0.06992008774681638,
+        "policy_probability": 0.0006428746131733002,
+        "pymdp_neg_efe": 0.06992022693157196,
+        "pymdp_policy_probability": 0.0006428769556805491
+      },
+      {
+        "index": 2,
+        "action_label": "List publicly for sale",
+        "predicted_next_state": [
+          0.06731707310769706,
+          0.729488965831697,
+          0.20319396036211404
+        ],
+        "predicted_observation": [
+          0.17938524957518093,
+          0.5420393724554219,
+          0.2785753772709053
+        ],
+        "expected_utility": 0.36327993008269005,
+        "info_gain": 0.20268418510604969,
+        "neg_efe": 0.5659641151887398,
+        "policy_probability": 0.999357125318108,
+        "pymdp_neg_efe": 0.5659640431404114,
+        "pymdp_policy_probability": 0.9993571639060974
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "List publicly for sale",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "List publicly for sale",
+    "max_abs_efe_error": 1.3918475558205579e-07,
+    "max_abs_policy_probability_error": 3.858798935940655e-08,
+    "interpretation": "At t=0 the observation o_0='Silence or slow pipeline' (C=-2.6000) updates the prior D=(0.8600, 0.1000, 0.0400) to q_0=(0.9739, 0.0232, 0.0029). Action u_2='List publicly for sale' has the highest computed policy probability (0.999357), combining EU=+0.363280 and IG=+0.202684 (neg-EFE=+0.565964). The sampled action was the same, u_2='List publicly for sale' (policy probability 0.999357). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M33/extracted.json",
+    "simulation": "models/M33/simulation.json"
+  }
+}

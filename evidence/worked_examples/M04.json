@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M04",
+  "number": 4,
+  "model_name": "Physical Design Verification Loop",
+  "section": "Intelligence Gets Physical",
+  "title": "The next killer model use case is physical design",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Unverified design",
+      "Digitally verified design",
+      "Physically validated prototype"
+    ],
+    "observations": [
+      "Verification failures",
+      "Digital checks pass",
+      "Physical test confirms"
+    ],
+    "actions": [
+      "Run AI edit-and-check CAD loop",
+      "Run simulation and world model",
+      "Build, measure, and test"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Verification failures",
+    "prior_D": [
+      0.66,
+      0.26,
+      0.08
+    ],
+    "posterior_q0": [
+      0.9395018219947815,
+      0.04626334831118584,
+      0.014234875328838825
+    ],
+    "prior_predictive_expected_preference": -0.42742,
+    "observed_preference_C_o0": -1.15,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Run AI edit-and-check CAD loop",
+        "predicted_next_state": [
+          0.3053736794553697,
+          0.6360498508065939,
+          0.05857651537284255
+        ],
+        "predicted_observation": [
+          0.31376158018223943,
+          0.5452349001280964,
+          0.14100356532447042
+        ],
+        "expected_utility": -0.12233883106850083,
+        "info_gain": 0.3315837882633313,
+        "neg_efe": 0.20924495719483047,
+        "policy_probability": 0.999874392561348,
+        "pymdp_neg_efe": 0.20924495160579681,
+        "pymdp_policy_probability": 0.9998743534088135
+      },
+      {
+        "index": 1,
+        "action_label": "Run simulation and world model",
+        "predicted_next_state": [
+          0.8442705010715872,
+          0.11000000527128577,
+          0.04572953929193318
+        ],
+        "predicted_observation": [
+          0.6909893553135917,
+          0.17700000825338066,
+          0.13201068206783384
+        ],
+        "expected_utility": -0.6180454730771483,
+        "info_gain": 0.19017807989053073,
+        "neg_efe": -0.4278673931866176,
+        "policy_probability": 3.428047532339824e-05,
+        "pymdp_neg_efe": -0.42786717414855957,
+        "pymdp_policy_probability": 3.428059062571265e-05
+      },
+      {
+        "index": 2,
+        "action_label": "Build, measure, and test",
+        "predicted_next_state": [
+          0.8114235243573785,
+          0.13672598503530026,
+          0.05185053624212742
+        ],
+        "predicted_observation": [
+          0.6679964716136457,
+          0.19570819408819082,
+          0.13629537993296983
+        ],
+        "expected_utility": -0.5840571082604306,
+        "info_gain": 0.22133911933304828,
+        "neg_efe": -0.3627179889273823,
+        "policy_probability": 9.132696332856885e-05,
+        "pymdp_neg_efe": -0.3627181053161621,
+        "pymdp_policy_probability": 9.132680861512199e-05
+      }
+    ],
+    "selected_action_index": 0,
+    "selected_action_label": "Run AI edit-and-check CAD loop",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Run AI edit-and-check CAD loop",
+    "max_abs_efe_error": 2.190380580247009e-07,
+    "max_abs_policy_probability_error": 3.915253454778167e-08,
+    "interpretation": "At t=0 the observation o_0='Verification failures' (C=-1.1500) updates the prior D=(0.6600, 0.2600, 0.0800) to q_0=(0.9395, 0.0463, 0.0142). Action u_0='Run AI edit-and-check CAD loop' has the highest computed policy probability (0.999874), combining EU=-0.122339 and IG=+0.331584 (neg-EFE=+0.209245). The sampled action was the same, u_0='Run AI edit-and-check CAD loop' (policy probability 0.999874). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M04/extracted.json",
+    "simulation": "models/M04/simulation.json"
+  }
+}

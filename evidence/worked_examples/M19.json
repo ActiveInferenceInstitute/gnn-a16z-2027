@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M19",
+  "number": 19,
+  "model_name": "Inverse-Question World Model",
+  "section": "Life, Reengineered",
+  "title": "AI will start to see straight to the answer",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Unverified guess",
+      "Checkable candidate",
+      "Verified insight"
+    ],
+    "observations": [
+      "Ungrounded answer",
+      "Testable lead",
+      "Verified answer"
+    ],
+    "actions": [
+      "Run forward simulation",
+      "Ask inverse question",
+      "Run fast physical check"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Testable lead",
+    "prior_D": [
+      0.55,
+      0.3,
+      0.15
+    ],
+    "posterior_q0": [
+      0.31147536635398865,
+      0.6080477237701416,
+      0.08047690987586975
+    ],
+    "prior_predictive_expected_preference": -0.29500000000000004,
+    "observed_preference_C_o0": 0.5,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Run forward simulation",
+        "predicted_next_state": [
+          0.43481368660926817,
+          0.38512668788433074,
+          0.18005962550640106
+        ],
+        "predicted_observation": [
+          0.39928105690479276,
+          0.3769114808082581,
+          0.22380746228694914
+        ],
+        "expected_utility": -0.05058771768808368,
+        "info_gain": 0.33585330109787004,
+        "neg_efe": 0.28526558340978636,
+        "policy_probability": 3.059781683246559e-07,
+        "pymdp_neg_efe": 0.28526556491851807,
+        "pymdp_policy_probability": 3.0597914246754954e-07
+      },
+      {
+        "index": 1,
+        "action_label": "Ask inverse question",
+        "predicted_next_state": [
+          0.09779433816671372,
+          0.6011326286196709,
+          0.3010730332136154
+        ],
+        "predicted_observation": [
+          0.18254783891439438,
+          0.4815442576915026,
+          0.33590790339410304
+        ],
+        "expected_utility": 0.7154462095022202,
+        "info_gain": 0.2626934920320134,
+        "neg_efe": 0.9781397015342336,
+        "policy_probability": 0.013310111080061651,
+        "pymdp_neg_efe": 0.9781396985054016,
+        "pymdp_policy_probability": 0.013310156762599945
+      },
+      {
+        "index": 2,
+        "action_label": "Run fast physical check",
+        "predicted_next_state": [
+          0.23688521981239322,
+          0.18919522762298585,
+          0.573919552564621
+        ],
+        "predicted_observation": [
+          0.23326078557968144,
+          0.2769664660096169,
+          0.48977274841070184
+        ],
+        "expected_utility": 0.8963935328722001,
+        "info_gain": 0.36225573510872683,
+        "neg_efe": 1.258649267980927,
+        "policy_probability": 0.9866895829417701,
+        "pymdp_neg_efe": 1.2586491107940674,
+        "pymdp_policy_probability": 0.986689567565918
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Run fast physical check",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Run fast physical check",
+    "max_abs_efe_error": 1.5718685952847977e-07,
+    "max_abs_policy_probability_error": 4.5682538293845276e-08,
+    "interpretation": "At t=0 the observation o_1='Testable lead' (C=+0.5000) updates the prior D=(0.5500, 0.3000, 0.1500) to q_0=(0.3115, 0.6080, 0.0805). Action u_2='Run fast physical check' has the highest computed policy probability (0.986690), combining EU=+0.896394 and IG=+0.362256 (neg-EFE=+1.258649). The sampled action was the same, u_2='Run fast physical check' (policy probability 0.986690). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M19/extracted.json",
+    "simulation": "models/M19/simulation.json"
+  }
+}

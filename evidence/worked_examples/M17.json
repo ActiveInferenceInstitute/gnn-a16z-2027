@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M17",
+  "number": 17,
+  "model_name": "Hospital Physical-AI Task Router",
+  "section": "Life, Reengineered",
+  "title": "The physical AI revolution",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Human-only bottleneck",
+      "Partial physical-AI assistance",
+      "Scaled physical-AI task coverage"
+    ],
+    "observations": [
+      "Staffing constraint",
+      "Partial automation value",
+      "Expanded care supply"
+    ],
+    "actions": [
+      "Keep human-only",
+      "Deploy partial physical AI",
+      "Scale across tasks"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Partial automation value",
+    "prior_D": [
+      0.6,
+      0.28,
+      0.12
+    ],
+    "posterior_q0": [
+      0.22177419066429138,
+      0.7338709235191345,
+      0.044354841113090515
+    ],
+    "prior_predictive_expected_preference": -0.42495999999999995,
+    "observed_preference_C_o0": 0.6,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Keep human-only",
+        "predicted_next_state": [
+          0.5165322366356849,
+          0.3923386906087399,
+          0.09112902805209161
+        ],
+        "predicted_observation": [
+          0.4888669148549437,
+          0.37286691779047254,
+          0.13826612265110017
+        ],
+        "expected_utility": -0.3160076498965919,
+        "info_gain": 0.4182753745067708,
+        "neg_efe": 0.10226772461017891,
+        "policy_probability": 3.7151304460856443e-07,
+        "pymdp_neg_efe": 0.10226771235466003,
+        "pymdp_policy_probability": 3.7151349374653364e-07
+      },
+      {
+        "index": 1,
+        "action_label": "Deploy partial physical AI",
+        "predicted_next_state": [
+          0.13104838207364083,
+          0.634475776553154,
+          0.2344757966697216
+        ],
+        "predicted_observation": [
+          0.19456249184906482,
+          0.53509876537323,
+          0.2703386980742216
+        ],
+        "expected_utility": 0.407689698754251,
+        "info_gain": 0.39743255406949435,
+        "neg_efe": 0.8051222528237454,
+        "policy_probability": 0.021328917858572275,
+        "pymdp_neg_efe": 0.8051221966743469,
+        "pymdp_policy_probability": 0.02132892794907093
+      },
+      {
+        "index": 2,
+        "action_label": "Scale across tasks",
+        "predicted_next_state": [
+          0.1851209628582001,
+          0.2612499904632568,
+          0.5536290019750595
+        ],
+        "predicted_observation": [
+          0.20531168734431268,
+          0.2850374886929989,
+          0.5096507792592048
+        ],
+        "expected_utility": 0.576566053162217,
+        "info_gain": 0.49025274846270234,
+        "neg_efe": 1.0668188016249194,
+        "policy_probability": 0.978670710628383,
+        "pymdp_neg_efe": 1.0668187141418457,
+        "pymdp_policy_probability": 0.9786706566810608
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Scale across tasks",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Scale across tasks",
+    "max_abs_efe_error": 8.748307367412167e-08,
+    "max_abs_policy_probability_error": 5.394732216501552e-08,
+    "interpretation": "At t=0 the observation o_1='Partial automation value' (C=+0.6000) updates the prior D=(0.6000, 0.2800, 0.1200) to q_0=(0.2218, 0.7339, 0.0444). Action u_2='Scale across tasks' has the highest computed policy probability (0.978671), combining EU=+0.576566 and IG=+0.490253 (neg-EFE=+1.066819). The sampled action was the same, u_2='Scale across tasks' (policy probability 0.978671). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M17/extracted.json",
+    "simulation": "models/M17/simulation.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M46",
+  "number": 46,
+  "model_name": "Voice-to-Writing Thought Loop",
+  "section": "What We Buy, Watch, and Play",
+  "title": "We’re entering the fourth age of orality",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Spoken thought",
+      "Machine-mediated writing",
+      "Analytically distanced writing"
+    ],
+    "observations": [
+      "Oral signal",
+      "Machine-mediated signal",
+      "Analytical signal"
+    ],
+    "actions": [
+      "Dictate freely",
+      "Let the machine compose",
+      "Step back and edit"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Machine-mediated signal",
+    "prior_D": [
+      0.55,
+      0.25,
+      0.2
+    ],
+    "posterior_q0": [
+      0.26324787735939026,
+      0.6068375706672668,
+      0.12991450726985931
+    ],
+    "prior_predictive_expected_preference": -0.43170000000000003,
+    "observed_preference_C_o0": 0.3,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Dictate freely",
+        "predicted_next_state": [
+          0.4150256380438805,
+          0.40070083513855936,
+          0.18427348211407663
+        ],
+        "predicted_observation": [
+          0.3910177715495229,
+          0.37761314387619493,
+          0.23136903987079863
+        ],
+        "expected_utility": -0.2434944858200848,
+        "info_gain": 0.3545853943535103,
+        "neg_efe": 0.11109090853342549,
+        "policy_probability": 0.0005673963414066272,
+        "pymdp_neg_efe": 0.11109088361263275,
+        "pymdp_policy_probability": 0.0005673955893144011
+      },
+      {
+        "index": 1,
+        "action_label": "Let the machine compose",
+        "predicted_next_state": [
+          0.17897435873746873,
+          0.5885982662439346,
+          0.23242733031511306
+        ],
+        "predicted_observation": [
+          0.23185315783321858,
+          0.4871223720163107,
+          0.28102442544698714
+        ],
+        "expected_utility": 0.15033766567558046,
+        "info_gain": 0.2954964669646868,
+        "neg_efe": 0.4458341326402673,
+        "policy_probability": 0.09349238160397938,
+        "pymdp_neg_efe": 0.4458341598510742,
+        "pymdp_policy_probability": 0.09349238872528076
+      },
+      {
+        "index": 2,
+        "action_label": "Step back and edit",
+        "predicted_next_state": [
+          0.20794872418045998,
+          0.36581194669008255,
+          0.4262392844259739
+        ],
+        "predicted_observation": [
+          0.23740940223783258,
+          0.369824767576158,
+          0.39276578548252583
+        ],
+        "expected_utility": 0.2727591844685374,
+        "info_gain": 0.349994270604595,
+        "neg_efe": 0.6227534550731324,
+        "policy_probability": 0.9059402220546139,
+        "pymdp_neg_efe": 0.6227535009384155,
+        "pymdp_policy_probability": 0.9059402346611023
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Step back and edit",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Step back and edit",
+    "max_abs_efe_error": 4.586528312700011e-08,
+    "max_abs_policy_probability_error": 1.2606488408728467e-08,
+    "interpretation": "At t=0 the observation o_1='Machine-mediated signal' (C=+0.3000) updates the prior D=(0.5500, 0.2500, 0.2000) to q_0=(0.2632, 0.6068, 0.1299). Action u_2='Step back and edit' has the highest computed policy probability (0.905940), combining EU=+0.272759 and IG=+0.349994 (neg-EFE=+0.622753). The sampled action was the same, u_2='Step back and edit' (policy probability 0.905940). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M46/extracted.json",
+    "simulation": "models/M46/simulation.json"
+  }
+}

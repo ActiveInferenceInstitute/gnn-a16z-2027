@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M08",
+  "number": 8,
+  "model_name": "Sovereign Enterprise Reward Model",
+  "section": "The Company That Learns",
+  "title": "In 2027, enterprises will take back ownership of their intelligence",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Generic and moat-exposed",
+      "Proprietary reward model in calibration",
+      "Sovereign specialized intelligence"
+    ],
+    "observations": [
+      "Data and rubric gap",
+      "Specialization gains emerging",
+      "Defensible performance"
+    ],
+    "actions": [
+      "Share data or rent generic AI",
+      "Build proprietary reward model",
+      "Deploy and refine in production"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Data and rubric gap",
+    "prior_D": [
+      0.67,
+      0.21,
+      0.12
+    ],
+    "posterior_q0": [
+      0.9346120953559875,
+      0.054925888776779175,
+      0.010462073609232903
+    ],
+    "prior_predictive_expected_preference": -0.9787499999999998,
+    "observed_preference_C_o0": -2.3,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Share data or rent generic AI",
+        "predicted_next_state": [
+          0.867959950491786,
+          0.10589363778010011,
+          0.026146469470113516
+        ],
+        "predicted_observation": [
+          0.7115593295339495,
+          0.19982337463013827,
+          0.08861735357791185
+        ],
+        "expected_utility": -1.4616106175196915,
+        "info_gain": 0.13514982681774523,
+        "neg_efe": -1.3264607907019461,
+        "policy_probability": 7.471709138646808e-07,
+        "pymdp_neg_efe": -1.326460838317871,
+        "pymdp_policy_probability": 7.47170929571439e-07
+      },
+      {
+        "index": 1,
+        "action_label": "Build proprietary reward model",
+        "predicted_next_state": [
+          0.4570880856737494,
+          0.47656497858464714,
+          0.066346993483603
+        ],
+        "predicted_observation": [
+          0.4404725650008767,
+          0.40820333596095437,
+          0.1513241567801684
+        ],
+        "expected_utility": -0.7209940881817414,
+        "info_gain": 0.2961086832483793,
+        "neg_efe": -0.4248854049333621,
+        "policy_probability": 0.9997805876231483,
+        "pymdp_neg_efe": -0.4248853921890259,
+        "pymdp_policy_probability": 0.9997805953025818
+      },
+      {
+        "index": 2,
+        "action_label": "Deploy and refine in production",
+        "predicted_next_state": [
+          0.7404010950773955,
+          0.1887096870690584,
+          0.07088927559554577
+        ],
+        "predicted_observation": [
+          0.6241717929020525,
+          0.24709521835446357,
+          0.12873304648548364
+        ],
+        "expected_utility": -1.177091943242103,
+        "info_gain": 0.2434523364981384,
+        "neg_efe": -0.9336396067439645,
+        "policy_probability": 0.0002186652059378919,
+        "pymdp_neg_efe": -0.9336397647857666,
+        "pymdp_policy_probability": 0.0002186647179769352
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Build proprietary reward model",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Build proprietary reward model",
+    "max_abs_efe_error": 1.5804180208967011e-07,
+    "max_abs_policy_probability_error": 7.67943353352507e-09,
+    "interpretation": "At t=0 the observation o_0='Data and rubric gap' (C=-2.3000) updates the prior D=(0.6700, 0.2100, 0.1200) to q_0=(0.9346, 0.0549, 0.0105). Action u_1='Build proprietary reward model' has the highest computed policy probability (0.999781), combining EU=-0.720994 and IG=+0.296109 (neg-EFE=-0.424885). The sampled action was the same, u_1='Build proprietary reward model' (policy probability 0.999781). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M08/extracted.json",
+    "simulation": "models/M08/simulation.json"
+  }
+}

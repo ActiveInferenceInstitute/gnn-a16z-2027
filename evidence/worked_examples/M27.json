@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M27",
+  "number": 27,
+  "model_name": "Spec-Led Verification Workflow",
+  "section": "Trust Under Fire",
+  "title": "AI-native programming changes how we design and verify software (but leave more room for human programmers)",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Unverified AI-generated code",
+      "Machine-checked implementation",
+      "Reviewed reusable specification"
+    ],
+    "observations": [
+      "Bug or spec gap",
+      "Proof check succeeds",
+      "Spec adopted and reviewed"
+    ],
+    "actions": [
+      "Ship AI-written code unverified",
+      "Generate implementation and proof",
+      "Author and gatekeep reusable spec"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Bug or spec gap",
+    "prior_D": [
+      0.64,
+      0.2,
+      0.16
+    ],
+    "posterior_q0": [
+      0.9383459091186523,
+      0.03759398311376572,
+      0.024060146883130074
+    ],
+    "prior_predictive_expected_preference": -0.8460800000000002,
+    "observed_preference_C_o0": -2.6,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Ship AI-written code unverified",
+        "predicted_next_state": [
+          0.7939549211971461,
+          0.14387970235198735,
+          0.06216541556641459
+        ],
+        "predicted_observation": [
+          0.6386460420142859,
+          0.22469354115165768,
+          0.1366604559496045
+        ],
+        "expected_utility": -1.292418643802516,
+        "info_gain": 0.205672999664531,
+        "neg_efe": -1.086745644137985,
+        "policy_probability": 4.2375953245400205e-11,
+        "pymdp_neg_efe": -1.0867455005645752,
+        "pymdp_policy_probability": 4.2376078340788936e-11
+      },
+      {
+        "index": 1,
+        "action_label": "Generate implementation and proof",
+        "predicted_next_state": [
+          0.1360902314633131,
+          0.7640000325441361,
+          0.09990977510809898
+        ],
+        "predicted_observation": [
+          0.19054316580444575,
+          0.5851182198539376,
+          0.22433865345716475
+        ],
+        "expected_utility": 0.17366827247038483,
+        "info_gain": 0.21068931391276613,
+        "neg_efe": 0.384357586383151,
+        "policy_probability": 0.9426065701976855,
+        "pymdp_neg_efe": 0.38435763120651245,
+        "pymdp_policy_probability": 0.942606508731842
+      },
+      {
+        "index": 2,
+        "action_label": "Author and gatekeep reusable spec",
+        "predicted_next_state": [
+          0.39951881516724824,
+          0.2946767035871744,
+          0.3058045203611255
+        ],
+        "predicted_observation": [
+          0.3655567078180611,
+          0.3170285839639604,
+          0.3174147473335266
+        ],
+        "expected_utility": -0.15702642100401223,
+        "info_gain": 0.3844441899093761,
+        "neg_efe": 0.2274177689053639,
+        "policy_probability": 0.05739342975993862,
+        "pymdp_neg_efe": 0.22741784155368805,
+        "pymdp_policy_probability": 0.057393454015254974
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Generate implementation and proof",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Generate implementation and proof",
+    "max_abs_efe_error": 1.4357340982762423e-07,
+    "max_abs_policy_probability_error": 6.14658434150428e-08,
+    "interpretation": "At t=0 the observation o_0='Bug or spec gap' (C=-2.6000) updates the prior D=(0.6400, 0.2000, 0.1600) to q_0=(0.9383, 0.0376, 0.0241). Action u_1='Generate implementation and proof' has the highest computed policy probability (0.942607), combining EU=+0.173668 and IG=+0.210689 (neg-EFE=+0.384358). The sampled action was the same, u_1='Generate implementation and proof' (policy probability 0.942607). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M27/extracted.json",
+    "simulation": "models/M27/simulation.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M20",
+  "number": 20,
+  "model_name": "Model-Formulation Search Loop",
+  "section": "Life, Reengineered",
+  "title": "AI-assisted mathematical modeling",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Ill-posed or bloated formulation",
+      "Promising candidate formulation",
+      "Balanced model"
+    ],
+    "observations": [
+      "Intractable or uninformative",
+      "Partial promise",
+      "Tractable and sharp"
+    ],
+    "actions": [
+      "Hand-formulate from experience",
+      "AI-generate alternatives",
+      "Stress-test against the problem"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Partial promise",
+    "prior_D": [
+      0.55,
+      0.3,
+      0.15
+    ],
+    "posterior_q0": [
+      0.3347826302051544,
+      0.591304361820221,
+      0.07391304522752762
+    ],
+    "prior_predictive_expected_preference": -0.6900000000000001,
+    "observed_preference_C_o0": 0.0,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Hand-formulate from experience",
+        "predicted_next_state": [
+          0.41265219427645206,
+          0.42982609957456586,
+          0.15752174340188502
+        ],
+        "predicted_observation": [
+          0.386309147862345,
+          0.4057174048870802,
+          0.2079734845034778
+        ],
+        "expected_utility": -0.44583915839716803,
+        "info_gain": 0.30492784791347916,
+        "neg_efe": -0.14091131048368888,
+        "policy_probability": 3.1746587408260077e-09,
+        "pymdp_neg_efe": -0.14091145992279053,
+        "pymdp_policy_probability": 3.174656315607649e-09
+      },
+      {
+        "index": 1,
+        "action_label": "AI-generate alternatives",
+        "predicted_next_state": [
+          0.11039130859076977,
+          0.586130457893014,
+          0.30347827076911926
+        ],
+        "predicted_observation": [
+          0.19650565973743797,
+          0.4733421922020615,
+          0.3301521853134036
+        ],
+        "expected_utility": 0.3341163139399142,
+        "info_gain": 0.26956376083641576,
+        "neg_efe": 0.60368007477633,
+        "policy_probability": 0.0004146254721129996,
+        "pymdp_neg_efe": 0.6036800146102905,
+        "pymdp_policy_probability": 0.0004146256542298943
+      },
+      {
+        "index": 2,
+        "action_label": "Stress-test against the problem",
+        "predicted_next_state": [
+          0.13369565941393374,
+          0.29130436219275,
+          0.5750000156462193
+        ],
+        "predicted_observation": [
+          0.17720653032138944,
+          0.3239130574278534,
+          0.49888044950366023
+        ],
+        "expected_utility": 0.8041847979556769,
+        "info_gain": 0.30725730457311157,
+        "neg_efe": 1.1114421025287884,
+        "policy_probability": 0.9995853713532282,
+        "pymdp_neg_efe": 1.1114420890808105,
+        "pymdp_policy_probability": 0.9995853304862976
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Stress-test against the problem",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Stress-test against the problem",
+    "max_abs_efe_error": 1.4943910164877394e-07,
+    "max_abs_policy_probability_error": 4.086693061733371e-08,
+    "interpretation": "At t=0 the observation o_1='Partial promise' (C=+0.0000) updates the prior D=(0.5500, 0.3000, 0.1500) to q_0=(0.3348, 0.5913, 0.0739). Action u_2='Stress-test against the problem' has the highest computed policy probability (0.999585), combining EU=+0.804185 and IG=+0.307257 (neg-EFE=+1.111442). The sampled action was the same, u_2='Stress-test against the problem' (policy probability 0.999585). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M20/extracted.json",
+    "simulation": "models/M20/simulation.json"
+  }
+}

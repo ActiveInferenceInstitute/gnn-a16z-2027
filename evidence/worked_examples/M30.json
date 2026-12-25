@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M30",
+  "number": 30,
+  "model_name": "Spiky-Specialist Team Assembly",
+  "section": "The New Founder Class",
+  "title": "Why specialists will win in AI-native startups",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Consensus generalist team",
+      "Spiky specialist hired",
+      "AI-leveraged specialist team"
+    ],
+    "observations": [
+      "Consensus output",
+      "Specialist edge visible",
+      "Specialist-as-generalist outperformance"
+    ],
+    "actions": [
+      "Hire a consensus generalist",
+      "Hire a spiky specialist",
+      "Equip the specialist with AI leverage"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Specialist edge visible",
+    "prior_D": [
+      0.58,
+      0.26,
+      0.16
+    ],
+    "posterior_q0": [
+      0.3143630921840668,
+      0.5989159941673279,
+      0.08672085404396057
+    ],
+    "prior_predictive_expected_preference": -0.47695999999999983,
+    "observed_preference_C_o0": 0.3,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Hire a consensus generalist",
+        "predicted_next_state": [
+          0.49154467046260836,
+          0.40607045233249667,
+          0.10238481760025026
+        ],
+        "predicted_observation": [
+          0.42237178019285204,
+          0.3711566256761551,
+          0.20647153452634814
+        ],
+        "expected_utility": -0.3655192949914931,
+        "info_gain": 0.3043301563720081,
+        "neg_efe": -0.061189138619484995,
+        "policy_probability": 3.2286200256916355e-09,
+        "pymdp_neg_efe": -0.061189115047454834,
+        "pymdp_policy_probability": 3.2286255891023075e-09
+      },
+      {
+        "index": 1,
+        "action_label": "Hire a spiky specialist",
+        "predicted_next_state": [
+          0.1378861728310585,
+          0.6488346463441849,
+          0.21327912122011183
+        ],
+        "predicted_observation": [
+          0.1867392856836319,
+          0.497394006562233,
+          0.31586664814949034
+        ],
+        "expected_utility": 0.5222972015166283,
+        "info_gain": 0.24188427866333947,
+        "neg_efe": 0.7641814801799678,
+        "policy_probability": 0.0014207218087348128,
+        "pymdp_neg_efe": 0.7641814947128296,
+        "pymdp_policy_probability": 0.0014207250205799937
+      },
+      {
+        "index": 2,
+        "action_label": "Equip the specialist with AI leverage",
+        "predicted_next_state": [
+          0.1860433351993561,
+          0.23200539588928223,
+          0.581951209306717
+        ],
+        "predicted_observation": [
+          0.21114957108497623,
+          0.2806427963256836,
+          0.5082075729846955
+        ],
+        "expected_utility": 0.8987735580539707,
+        "info_gain": 0.29687512084796513,
+        "neg_efe": 1.1956486789019358,
+        "policy_probability": 0.9985792749626452,
+        "pymdp_neg_efe": 1.1956485509872437,
+        "pymdp_policy_probability": 0.9985792636871338
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Equip the specialist with AI leverage",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Equip the specialist with AI leverage",
+    "max_abs_efe_error": 1.279146921717711e-07,
+    "max_abs_policy_probability_error": 1.1275511413444406e-08,
+    "interpretation": "At t=0 the observation o_1='Specialist edge visible' (C=+0.3000) updates the prior D=(0.5800, 0.2600, 0.1600) to q_0=(0.3144, 0.5989, 0.0867). Action u_2='Equip the specialist with AI leverage' has the highest computed policy probability (0.998579), combining EU=+0.898774 and IG=+0.296875 (neg-EFE=+1.195649). The sampled action was the same, u_2='Equip the specialist with AI leverage' (policy probability 0.998579). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M30/extracted.json",
+    "simulation": "models/M30/simulation.json"
+  }
+}

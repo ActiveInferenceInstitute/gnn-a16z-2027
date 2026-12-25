@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M45",
+  "number": 45,
+  "model_name": "Taste-Details Craft Loop",
+  "section": "What We Buy, Watch, and Play",
+  "title": "We move from vibe-coding to vibe-crafting",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Default AI output",
+      "Details in progress",
+      "Crafted work"
+    ],
+    "observations": [
+      "Slop signal",
+      "Iteration signal",
+      "Finished craft signal"
+    ],
+    "actions": [
+      "Accept and ship current draft",
+      "Push model out of default",
+      "Carve and finish details"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Iteration signal",
+    "prior_D": [
+      0.6,
+      0.3,
+      0.1
+    ],
+    "posterior_q0": [
+      0.25657889246940613,
+      0.6710526943206787,
+      0.07236842811107635
+    ],
+    "prior_predictive_expected_preference": -0.7385999999999999,
+    "observed_preference_C_o0": -0.1,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Accept and ship current draft",
+        "predicted_next_state": [
+          0.43026313111186026,
+          0.4020395018160344,
+          0.16769738197326658
+        ],
+        "predicted_observation": [
+          0.4129012992605567,
+          0.3662144923135639,
+          0.2208842233270407
+        ],
+        "expected_utility": -0.42354231583774077,
+        "info_gain": 0.3351910394068829,
+        "neg_efe": -0.08835127643085788,
+        "policy_probability": 0.00013926694052018442,
+        "pymdp_neg_efe": -0.0883512794971466,
+        "pymdp_policy_probability": 0.00013926687825005502
+      },
+      {
+        "index": 1,
+        "action_label": "Push model out of default",
+        "predicted_next_state": [
+          0.22480261713266372,
+          0.5598684340715409,
+          0.21532896369695664
+        ],
+        "predicted_observation": [
+          0.27458880700170996,
+          0.45730724740922457,
+          0.2681039604902268
+        ],
+        "expected_utility": -0.08486232916176314,
+        "info_gain": 0.295775577826974,
+        "neg_efe": 0.21091324866521086,
+        "policy_probability": 0.011149610240608877,
+        "pymdp_neg_efe": 0.21091312170028687,
+        "pymdp_policy_probability": 0.011149588041007519
+      },
+      {
+        "index": 2,
+        "action_label": "Carve and finish details",
+        "predicted_next_state": [
+          0.21006575390696525,
+          0.3861842270195484,
+          0.40375003397464754
+        ],
+        "predicted_observation": [
+          0.24616773887723686,
+          0.3787388298556209,
+          0.3750934461683035
+        ],
+        "expected_utility": 0.1695756162506341,
+        "info_gain": 0.3330450833071419,
+        "neg_efe": 0.502620699557776,
+        "policy_probability": 0.9887111228188709,
+        "pymdp_neg_efe": 0.5026206970214844,
+        "pymdp_policy_probability": 0.9887111186981201
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Carve and finish details",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Carve and finish details",
+    "max_abs_efe_error": 1.26964923991002e-07,
+    "max_abs_policy_probability_error": 2.2199601358574572e-08,
+    "interpretation": "At t=0 the observation o_1='Iteration signal' (C=-0.1000) updates the prior D=(0.6000, 0.3000, 0.1000) to q_0=(0.2566, 0.6711, 0.0724). Action u_2='Carve and finish details' has the highest computed policy probability (0.988711), combining EU=+0.169576 and IG=+0.333045 (neg-EFE=+0.502621). The sampled action was the same, u_2='Carve and finish details' (policy probability 0.988711). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M45/extracted.json",
+    "simulation": "models/M45/simulation.json"
+  }
+}

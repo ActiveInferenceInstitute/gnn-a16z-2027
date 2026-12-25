@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M41",
+  "number": 41,
+  "model_name": "Tiny-Network Trust Filter",
+  "section": "What We Buy, Watch, and Play",
+  "title": "The rise of the tiny social network",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Stranger or broadcast context",
+      "Ambiguous acquaintance context",
+      "Trusted-circle context"
+    ],
+    "observations": [
+      "Attention-grabbing noise",
+      "Useful information",
+      "Decisive trusted signal"
+    ],
+    "actions": [
+      "Expand reach and broadcast",
+      "Scroll the global feed",
+      "Share within tiny circle"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Useful information",
+    "prior_D": [
+      0.52,
+      0.32,
+      0.16
+    ],
+    "posterior_q0": [
+      0.33407822251319885,
+      0.5899441242218018,
+      0.0759776383638382
+    ],
+    "prior_predictive_expected_preference": -0.51002,
+    "observed_preference_C_o0": 0.25,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Expand reach and broadcast",
+        "predicted_next_state": [
+          0.6192402191460132,
+          0.2898659147322178,
+          0.09089385122060775
+        ],
+        "predicted_observation": [
+          0.4996748558506369,
+          0.3491887088343501,
+          0.15113642041385175
+        ],
+        "expected_utility": -0.7991625534247606,
+        "info_gain": 0.23837833201557995,
+        "neg_efe": -0.5607842214091807,
+        "policy_probability": 1.0180716979388268e-08,
+        "pymdp_neg_efe": -0.5607842803001404,
+        "pymdp_policy_probability": 1.0180737142206908e-08
+      },
+      {
+        "index": 1,
+        "action_label": "Scroll the global feed",
+        "predicted_next_state": [
+          0.16301676109433175,
+          0.5487039059400558,
+          0.28827931806445123
+        ],
+        "predicted_observation": [
+          0.2250656979009509,
+          0.44864591704308987,
+          0.32628837015479806
+        ],
+        "expected_utility": 0.3325893228799105,
+        "info_gain": 0.27566978660116,
+        "neg_efe": 0.6082591094810705,
+        "policy_probability": 0.9996420883279422,
+        "pymdp_neg_efe": 0.6082589626312256,
+        "pymdp_policy_probability": 0.9996421337127686
+      },
+      {
+        "index": 2,
+        "action_label": "Share within tiny circle",
+        "predicted_next_state": [
+          0.39250279501080515,
+          0.381497203707695,
+          0.22599998638033866
+        ],
+        "predicted_observation": [
+          0.3587565363571048,
+          0.3804837949842215,
+          0.2607596537575126
+        ],
+        "expected_utility": -0.1759472231286765,
+        "info_gain": 0.3214396734547113,
+        "neg_efe": 0.1454924503260348,
+        "policy_probability": 0.00035790149134084885,
+        "pymdp_neg_efe": 0.14549235999584198,
+        "pymdp_policy_probability": 0.0003579019394237548
+      }
+    ],
+    "selected_action_index": 1,
+    "selected_action_label": "Scroll the global feed",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Scroll the global feed",
+    "max_abs_efe_error": 1.4684984495083597e-07,
+    "max_abs_policy_probability_error": 4.53848263415324e-08,
+    "interpretation": "At t=0 the observation o_1='Useful information' (C=+0.2500) updates the prior D=(0.5200, 0.3200, 0.1600) to q_0=(0.3341, 0.5899, 0.0760). Action u_1='Scroll the global feed' has the highest computed policy probability (0.999642), combining EU=+0.332589 and IG=+0.275670 (neg-EFE=+0.608259). The sampled action was the same, u_1='Scroll the global feed' (policy probability 0.999642). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M41/extracted.json",
+    "simulation": "models/M41/simulation.json"
+  }
+}

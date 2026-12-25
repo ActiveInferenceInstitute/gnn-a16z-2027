@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M03",
+  "number": 3,
+  "model_name": "Machine-Ergonomic Factory Retrofitter",
+  "section": "Intelligence Gets Physical",
+  "title": "Machine ergonomics",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Human-ergonomic legacy plant",
+      "Instrumented human-machine teaming plant",
+      "Machine-ergonomic cellular plant"
+    ],
+    "observations": [
+      "Human-centric friction",
+      "Partial instrumentation and teaming",
+      "Machine-ergonomic readiness"
+    ],
+    "actions": [
+      "Instrument for data collection",
+      "Redesign for human-machine teaming",
+      "Encode production logic"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Human-centric friction",
+    "prior_D": [
+      0.75,
+      0.19,
+      0.06
+    ],
+    "posterior_q0": [
+      0.9500000476837158,
+      0.03800000250339508,
+      0.012000001035630703
+    ],
+    "prior_predictive_expected_preference": -0.5296000000000001,
+    "observed_preference_C_o0": -1.2,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Instrument for data collection",
+        "predicted_next_state": [
+          0.3355400170851499,
+          0.61162003101781,
+          0.05284000311978161
+        ],
+        "predicted_observation": [
+          0.33474561708122497,
+          0.5114368259981275,
+          0.1538176081433892
+        ],
+        "expected_utility": -0.1946567776227594,
+        "info_gain": 0.2797841188412828,
+        "neg_efe": 0.08512734121852339,
+        "policy_probability": 0.9994248892287353,
+        "pymdp_neg_efe": 0.08512742817401886,
+        "pymdp_policy_probability": 0.999424934387207
+      },
+      {
+        "index": 1,
+        "action_label": "Redesign for human-machine teaming",
+        "predicted_next_state": [
+          0.8107200407702475,
+          0.14378000762313606,
+          0.04550000282935798
+        ],
+        "predicted_observation": [
+          0.6388608322396875,
+          0.21201921102553606,
+          0.1491200079575181
+        ],
+        "expected_utility": -0.5886218532114624,
+        "info_gain": 0.18145258446118592,
+        "neg_efe": -0.4071692687502765,
+        "policy_probability": 0.0004461737507154407,
+        "pymdp_neg_efe": -0.4071694612503052,
+        "pymdp_policy_probability": 0.00044617170351557434
+      },
+      {
+        "index": 2,
+        "action_label": "Encode production logic",
+        "predicted_next_state": [
+          0.8416800423432141,
+          0.11552000616677106,
+          0.0428000027127564
+        ],
+        "predicted_observation": [
+          0.658675233246386,
+          0.19393281009346247,
+          0.14739200788289308
+        ],
+        "expected_utility": -0.6157122865746616,
+        "info_gain": 0.15788042636766916,
+        "neg_efe": -0.4578318602069924,
+        "policy_probability": 0.00012893702054924387,
+        "pymdp_neg_efe": -0.45783185958862305,
+        "pymdp_policy_probability": 0.000128936895634979
+      }
+    ],
+    "selected_action_index": 0,
+    "selected_action_label": "Instrument for data collection",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Instrument for data collection",
+    "max_abs_efe_error": 1.925000286950862e-07,
+    "max_abs_policy_probability_error": 4.5158471739803474e-08,
+    "interpretation": "At t=0 the observation o_0='Human-centric friction' (C=-1.2000) updates the prior D=(0.7500, 0.1900, 0.0600) to q_0=(0.9500, 0.0380, 0.0120). Action u_0='Instrument for data collection' has the highest computed policy probability (0.999425), combining EU=-0.194657 and IG=+0.279784 (neg-EFE=+0.085127). The sampled action was the same, u_0='Instrument for data collection' (policy probability 0.999425). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M03/extracted.json",
+    "simulation": "models/M03/simulation.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M22",
+  "number": 22,
+  "model_name": "Continuous-Efficacy Defense Stack",
+  "section": "Trust Under Fire",
+  "title": "The cyber stack (finally) gets rebuilt for efficacy",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Bloated unproven stack",
+      "Continuously tested stack",
+      "Lean efficacy-proven stack"
+    ],
+    "observations": [
+      "Unproven coverage or expanding exposure",
+      "Gaps exposed by testing",
+      "Efficacy demonstrated and exposure contained"
+    ],
+    "actions": [
+      "Buy another tool",
+      "Deploy defensive swarm to test",
+      "Subtract and narrow"
+    ]
+  },
+  "t0": {
+    "observation_index": 1,
+    "observation_label": "Gaps exposed by testing",
+    "prior_D": [
+      0.6,
+      0.25,
+      0.15
+    ],
+    "posterior_q0": [
+      0.3931357264518738,
+      0.5226209163665771,
+      0.08424336463212967
+    ],
+    "prior_predictive_expected_preference": -0.73875,
+    "observed_preference_C_o0": 0.0,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Buy another tool",
+        "predicted_next_state": [
+          0.5241029661148786,
+          0.3573478983342647,
+          0.11854914300143718
+        ],
+        "predicted_observation": [
+          0.44618034539520735,
+          0.3708235605083406,
+          0.18299610154703258
+        ],
+        "expected_utility": -0.657960609620437,
+        "info_gain": 0.2889754620046487,
+        "neg_efe": -0.3689851476157883,
+        "policy_probability": 1.560815034457413e-10,
+        "pymdp_neg_efe": -0.36898529529571533,
+        "pymdp_policy_probability": 1.560811896395009e-10
+      },
+      {
+        "index": 1,
+        "action_label": "Deploy defensive swarm to test",
+        "predicted_next_state": [
+          0.09319812871515751,
+          0.5534165424853564,
+          0.35338533625006674
+        ],
+        "predicted_observation": [
+          0.1661145100720227,
+          0.45397005102038396,
+          0.3799154463581741
+        ],
+        "expected_utility": 0.5345023407153784,
+        "info_gain": 0.2592534452609626,
+        "neg_efe": 0.793755785976341,
+        "policy_probability": 0.014282481464596873,
+        "pymdp_neg_efe": 0.793755829334259,
+        "pymdp_policy_probability": 0.014282511547207832
+      },
+      {
+        "index": 2,
+        "action_label": "Subtract and narrow",
+        "predicted_next_state": [
+          0.14828393198549747,
+          0.31567862816154957,
+          0.5360374473035335
+        ],
+        "predicted_observation": [
+          0.17852340178564188,
+          0.3391310470998287,
+          0.48234555856510997
+        ],
+        "expected_utility": 0.7595553919486704,
+        "info_gain": 0.3118238610259667,
+        "neg_efe": 1.071379252974637,
+        "policy_probability": 0.9857175183793215,
+        "pymdp_neg_efe": 1.0713791847229004,
+        "pymdp_policy_probability": 0.9857175350189209
+      }
+    ],
+    "selected_action_index": 2,
+    "selected_action_label": "Subtract and narrow",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Subtract and narrow",
+    "max_abs_efe_error": 1.4767992700948085e-07,
+    "max_abs_policy_probability_error": 3.008261095956144e-08,
+    "interpretation": "At t=0 the observation o_1='Gaps exposed by testing' (C=+0.0000) updates the prior D=(0.6000, 0.2500, 0.1500) to q_0=(0.3931, 0.5226, 0.0842). Action u_2='Subtract and narrow' has the highest computed policy probability (0.985718), combining EU=+0.759555 and IG=+0.311824 (neg-EFE=+1.071379). The sampled action was the same, u_2='Subtract and narrow' (policy probability 0.985718). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M22/extracted.json",
+    "simulation": "models/M22/simulation.json"
+  }
+}

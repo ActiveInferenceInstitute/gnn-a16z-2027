@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "code": "M10",
+  "number": 10,
+  "model_name": "Verifiable Cross-Enterprise Delegation",
+  "section": "The Company That Learns",
+  "title": "Unlocking multi-enterprise agents",
+  "gamma": 16.0,
+  "labels": {
+    "states": [
+      "Invalid or revoked authority",
+      "Ambiguous or partial authority",
+      "Verifiably authorized within limits"
+    ],
+    "observations": [
+      "Verification failure",
+      "Partial or ambiguous credential",
+      "Valid delegation"
+    ],
+    "actions": [
+      "Deny or require manual approval",
+      "Accept self-reported authority",
+      "Verify signed delegation and enforce limits"
+    ]
+  },
+  "t0": {
+    "observation_index": 0,
+    "observation_label": "Verification failure",
+    "prior_D": [
+      0.66,
+      0.22,
+      0.12
+    ],
+    "posterior_q0": [
+      0.9467211961746216,
+      0.045081961899995804,
+      0.008196721784770489
+    ],
+    "prior_predictive_expected_preference": -1.00752,
+    "observed_preference_C_o0": -2.3,
+    "actions": [
+      {
+        "index": 0,
+        "action_label": "Deny or require manual approval",
+        "predicted_next_state": [
+          0.4118032287061214,
+          0.5203687897697091,
+          0.06782786138355731
+        ],
+        "predicted_observation": [
+          0.4110720813408493,
+          0.432221259444952,
+          0.15670653907358645
+        ],
+        "expected_utility": -0.6558143451963363,
+        "info_gain": 0.35633943234154614,
+        "neg_efe": -0.29947491285479017,
+        "policy_probability": 0.9999078776287534,
+        "pymdp_neg_efe": -0.299474835395813,
+        "pymdp_policy_probability": 0.9999078512191772
+      },
+      {
+        "index": 1,
+        "action_label": "Accept self-reported authority",
+        "predicted_next_state": [
+          0.6874589327629655,
+          0.2513524288963527,
+          0.061188518200069666
+        ],
+        "predicted_observation": [
+          0.6100753357164561,
+          0.2708114429209382,
+          0.11911310122199358
+        ],
+        "expected_utility": -1.171464117799252,
+        "info_gain": 0.31506853145322344,
+        "neg_efe": -0.8563955863460285,
+        "policy_probability": 9.199142840830789e-05,
+        "pymdp_neg_efe": -0.8563957214355469,
+        "pymdp_policy_probability": 9.199115447700024e-05
+      },
+      {
+        "index": 2,
+        "action_label": "Verify signed delegation and enforce limits",
+        "predicted_next_state": [
+          0.8388523569330574,
+          0.11155736364424229,
+          0.04959015928208828
+        ],
+        "predicted_observation": [
+          0.7200064698323607,
+          0.1869344037696719,
+          0.09305900625735522
+        ],
+        "expected_utility": -1.4700601463507112,
+        "info_gain": 0.21294025000055183,
+        "neg_efe": -1.2571198963501593,
+        "policy_probability": 1.3094283822020705e-07,
+        "pymdp_neg_efe": -1.25711989402771,
+        "pymdp_policy_probability": 1.3094251016809721e-07
+      }
+    ],
+    "selected_action_index": 0,
+    "selected_action_label": "Deny or require manual approval",
+    "selected_action_is_highest_probability": true,
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Deny or require manual approval",
+    "max_abs_efe_error": 1.350895183493961e-07,
+    "max_abs_policy_probability_error": 2.640957619259865e-08,
+    "interpretation": "At t=0 the observation o_0='Verification failure' (C=-2.3000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.9467, 0.0451, 0.0082). Action u_0='Deny or require manual approval' has the highest computed policy probability (0.999908), combining EU=-0.655814 and IG=+0.356339 (neg-EFE=-0.299475). The sampled action was the same, u_0='Deny or require manual approval' (policy probability 0.999908). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+  },
+  "check": {
+    "pymdp_efe_within_tolerance": true,
+    "pymdp_policy_within_tolerance": true,
+    "tolerance": 1e-05,
+    "all_finite": true
+  },
+  "sources": {
+    "extracted": "models/M10/extracted.json",
+    "simulation": "models/M10/simulation.json"
+  }
+}
