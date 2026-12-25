@@ -14,20 +14,20 @@ Conversational Offline Marketplace
 
 ## ModelAnnotation
 
-A compact categorical Active Inference model of the offline-world-online thesis in "AI will bring the rest of the offline world online", whose decision maker is an AI procurement agent choosing between requiring formal vendor onboarding, contacting vendors on existing channels, and coordinating a purchase with existing tools. Hidden state s tracks the transaction state: offline unlisted supply (s0), conversational quote in progress (s1), or coordinated offline purchase (s2), while observations o are noisy readouts: unlisted or stalled response (o0), quote and availability gathered (o1), or purchase completed with offline vendor (o2). Actions u are require formal onboarding (u0), contact on existing channels (u1), and coordinate purchase (u2). The preference vector C favors completed offline purchases (o2 > o1 > o0), and D starts mostly offline unlisted because a huge part of the economy never moved onto online platforms. This is a coarse illustrative decision architecture, not an empirical forecast.
+An AI procurement agent acting for a customer chooses whether to require formal vendor onboarding, contact vendors on their existing channels, or coordinate a purchase, while the true state of an offline transaction is hidden. State s[0] is offline unlisted supply with prices and availability locked in conversations, s[1] is a conversational quote in progress across email, SMS, or phone, and s[2] is a coordinated offline purchase using the tools the vendor already has. Observations o[0] (unlisted or stalled response), o[1] (quote and availability gathered), and o[2] (purchase completed with an offline vendor) are noisy because a slow vendor can look unwilling and a promising quote can still fail to close. Actions u[0] require formal onboarding, u[1] contact on existing channels, and u[2] coordinate the purchase; C prefers o[2] over o[1] over o[0], and D starts mostly unlisted while allowing that some vendor conversations may already be underway. B is state-contingent: demanding onboarding leaves offline vendors stuck, contacting existing channels is the informative route into conversational quoting, and coordinating can close a gathered quote, though follow-up is often needed, while coordinating an uncontacted vendor stalls. The intended policy is to contact vendors while availability is unknown, coordinate once a quote is in hand, and return to contacting if a purchase stalls. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of offline-commerce adoption.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]      # Likelihood P(o | s): rows observations, columns hidden states
-B[3,3,3,type=float]    # Transition tensor: action, next state, previous state
-C[3,type=float]        # Log-preference vector over observations
-D[3,1,type=float]      # Prior over initial hidden states
-E[3,type=float]        # Habit prior over actions
-s[3,1,type=float]      # Current hidden-state belief
-s_prime[3,1,type=float] # Next hidden-state belief
-o[3,1,type=int]        # Observation
-u[1,type=int]          # Chosen action index
-π[3,type=float]        # Policy over the three actions
+A[3,3,type=float]      # A[o,s]=P(o|s); o[0]=unlisted/stalled, o[1]=quote gathered, o[2]=purchase completed; s[0]=offline unlisted, s[1]=conversational quote, s[2]=coordinated purchase
+B[3,3,3,type=float]    # B[u,next,prev]; u[0]=require onboarding, u[1]=contact existing channels, u[2]=coordinate purchase
+C[3,type=float]        # Log preferences C[o]: o[0] < o[1] < o[2], completed offline purchase most preferred
+D[3,1,type=float]      # Prior D[s]: s[0]=offline unlisted, s[1]=conversational quote, s[2]=coordinated purchase
+E[3,type=float]        # Habit prior E[u] over u[0]=onboarding, u[1]=contact, u[2]=coordinate
+s[3,1,type=float]      # Current belief q(s); s[0]=unlisted, s[1]=quote in progress, s[2]=coordinated purchase
+s_prime[3,1,type=float] # Predicted next-state belief q(s')
+o[3,1,type=int]        # Observation o[0]=unlisted/stalled, o[1]=quote gathered, o[2]=purchase completed
+u[1,type=int]          # Chosen action u[0]=require onboarding, u[1]=contact, u[2]=coordinate
+π[3,type=float]        # Policy posterior over u[0], u[1], u[2]
 G[π,type=float]        # Expected free energy per policy
 t[1,type=int]          # Discrete time step
 
@@ -47,44 +47,68 @@ u>s_prime
 
 ## InitialParameterization
 
-# A: noisy readout of the offline transaction state; columns are P(o | s) and sum to 1.
+# A: P(o | s); rows are observations o[0]=unlisted/stalled, o[1]=quote gathered, o[2]=purchase completed;
+# columns are hidden states s[0]=offline unlisted, s[1]=conversational quote, s[2]=coordinated purchase. Every column sums to 1.
 A={
-  (0.81, 0.15, 0.05),
-  (0.15, 0.69, 0.17),
-  (0.04, 0.16, 0.78)
+  (0.73, 0.15, 0.04),
+  (0.22, 0.67, 0.16),
+  (0.05, 0.18, 0.80)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states and columns are previous states; every column sums to 1.
+# rows are next states s[0]=offline unlisted, s[1]=conversational quote, s[2]=coordinated purchase,
+# and columns are previous states; every column sums to 1.
 # Action 0 = require formal onboarding, action 1 = contact on existing channels, action 2 = coordinate purchase.
 B={
-  ( (0.78, 0.38, 0.25),
-    (0.15, 0.45, 0.35),
-    (0.07, 0.17, 0.40) ),
-  ( (0.18, 0.06, 0.04),
-    (0.64, 0.58, 0.26),
-    (0.18, 0.36, 0.70) ),
-  ( (0.36, 0.06, 0.03),
-    (0.42, 0.28, 0.12),
-    (0.22, 0.66, 0.85) )
+  ( (0.78, 0.55, 0.45),
+    (0.17, 0.35, 0.35),
+    (0.05, 0.10, 0.20) ),
+  ( (0.30, 0.08, 0.04),
+    (0.58, 0.60, 0.30),
+    (0.12, 0.32, 0.66) ),
+  ( (0.55, 0.32, 0.03),
+    (0.32, 0.48, 0.10),
+    (0.13, 0.20, 0.87) )
 }
 
 # C: log preferences that favor a completed offline purchase: o0 < o1 < o2.
-C={(-2.1, 0.7, 2.1)}
+C={(-2.2, 0.50, 2.2)}
 
-# D: start in the offline unlisted state, since much of the economy never onboarded.
-D={(0.70, 0.22, 0.08)}
+# D: start in the offline unlisted state, since much of the economy never onboarded,
+# with some chance that a vendor conversation is already in progress.
+D={(0.76, 0.18, 0.06)}
 
 # E: habit prior favors requiring formal onboarding as past marketplaces did.
-E={(0.46, 0.34, 0.20)}
+E={(0.48, 0.32, 0.20)}
 
 ## Equations
 
 # Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
 # A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).
-# Belief update: q(s_t) = sigma(log(A^T o_t) + log E_{q(s_{t-1})} B[:, s_{t-1}, u_{t-1}]).
-# Policy posterior: q(pi) = sigma(-G(pi)); action selection: u_t ~ q(pi).
-# B for this idea separates requiring onboarding, contacting vendors on existing channels, and coordinating a conversational purchase.
+#
+# Prediction from the current belief q(s):
+#   q(s') = B[u] q(s)          for u in {require onboarding, contact, coordinate}
+#   q(o)  = A q(s')
+#
+# Bayesian belief update after observing o_t following u_{t-1}:
+#   q(s_t) proportional to A[o_t, :] .* (B[u_{t-1}] q(s_{t-1}))
+#
+# Pragmatic value, expected utility of action u:
+#   EU(u) = sum_o q(o | u) C[o]
+#
+# Epistemic value, expected state information gain:
+#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u))
+#
+# One-step negative expected free energy (PyMDP 1.0 convention):
+#   neg-EFE(u) = EU(u) + IG(u)
+#
+# Policy posterior and action selection with gamma = 16:
+#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u));  u_t ~ q(pi)
+#
+# Interpretation for this idea: contacting vendors on their existing channels is the
+# epistemically useful action that turns unlisted supply into comparable quotes,
+# while C makes a completed offline purchase the pragmatic target. Coordinating is
+# pragmatic mainly once a quote exists; coordinating an uncontacted vendor stalls.
 
 ## Time
 
@@ -117,10 +141,12 @@ num_hidden_states: 3
 num_obs: 3
 num_actions: 3
 num_timesteps: 14
+gamma: 16.0
 
 ## Footer
 
-Conversational Offline Marketplace v1 - GNN representation of a16z Big Ideas 2027 idea M42 (Kenan Saleh, Speedrun: "AI will bring the rest of the offline world online").
+Conversational Offline Marketplace v2 - GNN representation of a16z Big Ideas 2027 idea M42 (Kenan Saleh, Speedrun: "AI will bring the rest of the offline world online").
+Refined for the v2 Active Inference pass with semantics-named state/observation/action comments, state-contingent transitions, model-specific equations, and an explicit active-inference reading.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature
