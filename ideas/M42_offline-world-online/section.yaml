@@ -14,197 +14,88 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--25
   published: '2026-12-16'
   heading: AI will bring the rest of the offline world online
-  excerpt: 'In 2027, AI will use these existing channels to bring the rest of the economy online. An agent will take a request, contact vendors over email, SMS, or phone, clarify the details, compare quotes, and coordinate a purchase.'
+  excerpt: In 2027, AI will use these existing channels to bring the rest of the economy online. An agent will take a request, contact vendors over email, SMS, or phone, clarify the details, compare quotes, and coordinate a purchase.
 idea_kind: prediction
 call_to_builders: false
-thesis: >-
-  AI can bring the large part of the economy that never moved online into digital
-  marketplaces by using the communication channels every offline business already
-  has, such as email, SMS, and phone, instead of requiring new software adoption.
-request_or_prediction: >-
-  The contributor predicts that in 2027 AI agents will take customer requests,
-  contact vendors over existing channels, clarify details, compare quotes, and
-  coordinate purchases, opening AI-enabled marketplaces whose supply extends far
-  beyond formally onboarded businesses.
+thesis: AI can bring the large part of the economy that never moved online into digital marketplaces by using the communication channels every offline business already has, such as email, SMS, and phone, instead of requiring new software adoption.
+request_or_prediction: The contributor predicts that in 2027 AI agents will take customer requests, contact vendors over existing channels, clarify details, compare quotes, and coordinate purchases, opening AI-enabled marketplaces whose supply extends far beyond formally onboarded businesses.
 mechanism:
-  - >-
-    Prior internet marketplaces made fragmented supply discoverable and comparable
-    only by onboarding sellers, creating listings, and moving transactions onto a
-    new platform, which much of the economy never did.
-  - >-
-    Prices, availability, and transactions for local vendors live in conversations,
-    emails, and text threads, and every business already has a phone number or email
-    address as a universal API.
-  - >-
-    An AI agent takes a customer request, contacts vendors over email, SMS, or
-    phone, clarifies details, compares quotes, and coordinates a purchase while
-    vendors use tools they already use.
-  - >-
-    Customers gain access to goods and services that previously took hours of
-    legwork, creating AI-enabled marketplaces whose supply includes businesses that
-    never formally onboarded.
-bottleneck: >-
-  Coordinating messy, multi-channel conversations with offline vendors over email,
-  SMS, or phone, clarifying details and comparing quotes, without requiring those
-  vendors to adopt new software.
+- Prior internet marketplaces made fragmented supply discoverable and comparable only by onboarding sellers, creating listings, and moving transactions onto a new platform, which much of the economy never did.
+- Prices, availability, and transactions for local vendors live in conversations, emails, and text threads, and every business already has a phone number or email address as a universal API.
+- An AI agent takes a customer request, contacts vendors over email, SMS, or phone, clarifies details, compares quotes, and coordinates a purchase while vendors use tools they already use.
+- Customers gain access to goods and services that previously took hours of legwork, creating AI-enabled marketplaces whose supply includes businesses that never formally onboarded.
+bottleneck: Coordinating messy, multi-channel conversations with offline vendors over email, SMS, or phone, clarifying details and comparing quotes, without requiring those vendors to adopt new software.
 gnn_model:
   name: Conversational Offline Marketplace
   model_class: categorical_pomdp_3x3x3
-  decision_maker: >-
-    An AI procurement agent acting for a customer, choosing whether to require
-    formal vendor onboarding, contact vendors on their existing channels, or
-    coordinate the purchase using the vendors' existing tools.
+  decision_maker: An AI procurement agent acting for a customer, choosing whether to require formal vendor onboarding, contact vendors on their existing channels, or coordinate the purchase using the vendors' existing tools.
   hidden_states:
   - index: 0
     name: Offline unlisted supply
-    meaning: >-
-      A local vendor is discoverable through a website or contact information, but
-      prices and availability live in conversations and no quote or listing exists.
+    meaning: A local vendor is discoverable through a website or contact information, but prices and availability live in conversations and no quote or listing exists.
   - index: 1
     name: Conversational quote in progress
-    meaning: >-
-      Details, prices, and availability are being clarified and compared across
-      vendor email, SMS, or phone conversations.
+    meaning: Details, prices, and availability are being clarified and compared across vendor email, SMS, or phone conversations.
   - index: 2
     name: Coordinated offline purchase
-    meaning: >-
-      A vendor is selected and the purchase or booking is coordinated using the
-      tools the vendor already uses.
+    meaning: A vendor is selected and the purchase or booking is coordinated using the tools the vendor already uses.
   observations:
   - index: 0
     name: Unlisted or stalled response
-    meaning: >-
-      Supply cannot be discovered or compared, or vendors give little response,
-      leaving the transaction stuck in legwork and follow-up.
+    meaning: Supply cannot be discovered or compared, or vendors give little response, leaving the transaction stuck in legwork and follow-up.
   - index: 1
     name: Quote and availability gathered
-    meaning: >-
-      A vendor responds over an existing channel with price and availability
-      details that allow comparison.
+    meaning: A vendor responds over an existing channel with price and availability details that allow comparison.
   - index: 2
     name: Purchase completed with offline vendor
-    meaning: >-
-      The agent coordinates a purchase or booking with a local vendor that never
-      had to adopt new software.
+    meaning: The agent coordinates a purchase or booking with a local vendor that never had to adopt new software.
   actions:
   - index: 0
     name: Require formal onboarding
-    meaning: >-
-      Ask the vendor to join a platform, create a listing, and adopt new software
-      before the transaction can proceed.
+    meaning: Ask the vendor to join a platform, create a listing, and adopt new software before the transaction can proceed.
   - index: 1
     name: Contact on existing channels
-    meaning: >-
-      Reach vendors over email, SMS, or phone to clarify details and compare
-      quotes and availability.
+    meaning: Reach vendors over email, SMS, or phone to clarify details and compare quotes and availability.
   - index: 2
     name: Coordinate purchase
-    meaning: >-
-      Close the transaction and coordinate the purchase with the chosen vendor
-      using the tools they already use.
-  preference: >-
-    C is a log-preference over observations with the ordering o0 < o1 < o2: o2
-    (purchase completed with offline vendor) is preferred to o1 (quote and
-    availability gathered), which is preferred to o0 (unlisted or stalled response),
-    so a coordinated purchase with a vendor that never onboarded is the pragmatic
-    target.
-  dynamics: >-
-    B is state-contingent: requiring formal onboarding (u[0]) leaves offline vendors
-    stalled in unlisted s[0] or partially stuck; contacting vendors on existing
-    channels (u[1]) moves unlisted s[0] into conversational quoting s[1], clarifies
-    s[1], and can begin a fresh request from a completed purchase; coordinating the
-    purchase (u[2]) stalls from unlisted s[0], converts a gathered quote s[1] to
-    completed s[2] only partially with follow-up remaining, and repeats or extends a
-    coordinated purchase.
-  prior: >-
-    D places most mass on the offline unlisted state, reflecting the essay's claim
-    that a huge part of the economy never made the transition to online onboarding
-    and listings, but it leaves meaningful mass on in-progress quotes and coordinated
-    purchases so the agent must infer how far a transaction has actually progressed.
-  key_tradeoff: >-
-    Requiring vendors to onboard onto new software for a clean listing versus using
-    their existing email, SMS, and phone channels to move quickly with messier
-    conversational data. The tradeoff is state contingent: contacting existing
-    channels is the informative way to learn price and availability, while
-    coordinating only pays off once a quote has actually been gathered. The agent
-    must also infer when a conversational quote is complete enough to coordinate a
-    purchase rather than contact another vendor.
+    meaning: Close the transaction and coordinate the purchase with the chosen vendor using the tools they already use.
+  preference: C=(-1.9, 0.45, 2.2) ranks a purchase completed with an offline vendor (o2) above a quote and availability gathered (o1) and both above an unlisted or stalled response (o0).
+  dynamics: B captures conversational quote-gathering and follow-up. Requiring formal onboarding (u0) keeps unlisted vendors stalled in s0 (0.86 from s0), pushes active conversations back toward s0 (0.42 from s1), and degrades a coordinated purchase toward unlisted/quote states. Contacting vendors on existing channels (u1) turns unlisted s0 into conversational quoting s1 (0.60), clarifies and extends s1 (0.54 stays s1, 0.28 toward s2), and reopens conversations with a new request or follow-up from s2 (0.54 to s1, 0.26 to s0, 0.20 retained in s2). Coordinating the purchase (u2) stalls from unlisted s0 (0.70 stays s0), converts a gathered quote s1 into completed s2 (0.54 to s2, 0.32 stays s1, 0.14 to s0), and sustains completion s2 only partly (0.38 stays s2) while resetting part of the pipeline to unlisted s0 (0.38) or quote s1 (0.24) for a new customer request.
+  prior: D=(0.78, 0.16, 0.06) places most mass on offline unlisted supply, reflecting the essay's claim that a huge part of the economy never made the transition to online onboarding and listings, while leaving meaningful mass on in-progress quotes and coordinated purchases so the agent must infer transaction progress.
+  key_tradeoff: Contacting on existing channels is EFE-optimal over unlisted/missing-quote beliefs (105 of 231 grid beliefs) and is slightly more informative only at the pure unlisted corner (IG 0.138 versus 0.129 for coordinating at s0). Coordinating is EFE-optimal over gathered-quote and completed beliefs (126 of 231) and IG-maximal across most of the simplex (225 of 231), but coordinating an uncontacted vendor stalls; requiring formal onboarding u0 is a deliberately dominated incumbent foil.
   horizon: 14
 active_inference:
-  inference_problem: >-
-    The procurement agent cannot directly observe whether a local vendor is
-    offline-unlisted s[0], mid-conversation on a quote s[1], or ready for a
-    coordinated purchase s[2]; it must infer transaction progress from noisy
-    responses o[0..2] arriving over email, SMS, and phone.
-  epistemic_value: >-
-    Contacting vendors on existing channels (u[1]) reveals prices and availability,
-    and coordinating a purchase (u[2]) reveals whether the vendor will close without
-    formal onboarding, so expected state information gain IG(u)=I(S';O) rewards
-    actions that clarify quote completeness and vendor responsiveness.
-  pragmatic_value: >-
-    C prefers purchase completed with an offline vendor o[2] over quote and
-    availability gathered o[1] over unlisted or stalled response o[0]; u[1] moves
-    unlisted supply into conversational quoting, u[2] converts gathered quotes into
-    purchases, and requiring onboarding u[0] leaves vendors stalled.
-  policy_reading: >-
-    The expected trajectory alternates between contacting vendors (u[1]) when quotes
-    are missing or incomplete and coordinating purchases (u[2]) when a quote is
-    likely gathered; returns to contacting after a completed purchase represent new
-    customer requests rather than a single dominant action.
+  inference_problem: The procurement agent cannot directly observe whether a local vendor is still offline-unlisted s0, mid-conversation on a quote s1, or ready for a coordinated purchase s2; responses over email, SMS, and phone are noisy observations o0/o1/o2 because a slow vendor can look unwilling, a promising quote can stall, and a completed purchase can look delayed during follow-up, so transaction progress must be inferred.
+  epistemic_value: Coordinating the purchase is the IG-maximal action across most of the belief simplex (225 of 231 grid beliefs; one-hot IG 0.221 at s2 versus 0.170 for contacting, and 0.171 at s1 versus 0.168 for contacting), because completion and stall outcomes separate coordinated purchases from conversational quotes. Contacting on existing channels is only slightly more informative at the pure unlisted corner (IG 0.138 versus 0.129 for coordinating at s0; 2 of 231 grid beliefs IG-best) and is selected from unlisted beliefs mainly for its pragmatic move into conversational quoting. Requiring formal onboarding is never EFE- or EU-optimal and is a deliberately dominated incumbent foil.
+  pragmatic_value: C ranks purchase completed with an offline vendor o2 above quote and availability gathered o1 above unlisted or stalled response o0. Contacting on existing channels moves unlisted s0 into conversational quoting s1 (0.60) and clarifies quotes, coordinating converts a gathered quote s1 into completed s2 (0.54) with follow-up risk, and requiring onboarding keeps vendors stalled.
+  policy_reading: 'Design intent: contact vendors on their existing channels while supply is unlisted or a quote is incomplete, coordinate the purchase once a quote is credible, and return to contacting after a stall or a new customer request; requiring formal onboarding u0 is a deliberately dominated incumbent foil. Observed seed-0 rollout: actions [1,1,2,2,2,1,1,1,2,1,1,2,2,2], counts u1 contact=7, u2 coordinate=7, u0 onboarding=0 (max share 0.500; mean chosen IG 0.185; preference gain 0.769). Across seeds 0-4 the u1/u2 counts are [7,7], [6,8], [6,8], [6,8], [5,9], all passing with max share at most 0.643; the observed contacts and coordinations follow inferred quote readiness from vendor observations rather than a fixed cycle.'
 interoperability:
   consumes:
   - port: vendor_channel_signal
     semantic_type: information
-    description: >-
-      Observation of vendor responses, prices, and availability arriving over
-      email, SMS, or phone conversations.
+    description: Observation of vendor responses, prices, and availability arriving over email, SMS, or phone conversations.
   - port: request_details_signal
     semantic_type: state
-    description: >-
-      Observation of the customer's request details and the clarifications needed
-      to compare quotes and coordinate a purchase.
+    description: Observation of the customer's request details and the clarifications needed to compare quotes and coordinate a purchase.
   exposes:
   - port: vendor_engagement_choice
     semantic_type: option
-    description: >-
-      Three-level engagement decision (require onboarding, contact vendors,
-      coordinate purchase) that marketplace models can treat as an observation.
+    description: Three-level engagement decision (require onboarding, contact vendors, coordinate purchase) that marketplace models can treat as an observation.
   - port: offline_quote_signal
     semantic_type: market
-    description: >-
-      Gathered quotes and availability from offline vendors exposed to downstream
-      commerce and pricing models.
+    description: Gathered quotes and availability from offline vendors exposed to downstream commerce and pricing models.
 evaluation:
-  success_signal: >-
-    Customers complete purchases from local offline vendors such as caterers,
-    roofers, and mechanics through an agent over existing channels without vendors
-    adopting new software, saving hours of legwork and expanding marketplace supply
-    beyond onboarded businesses.
-  failure_signal: >-
-    Vendors do not respond or transactions still require customer calls, texts,
-    emails, and follow-up, so onboarding remains necessary and AI-enabled
-    marketplaces cannot extend supply beyond listed businesses.
+  success_signal: Customers complete purchases from local offline vendors such as caterers, roofers, and mechanics through an agent over existing channels without vendors adopting new software, saving hours of legwork and expanding marketplace supply beyond onboarded businesses.
+  failure_signal: Vendors do not respond or transactions still require customer calls, texts, emails, and follow-up, so onboarding remains necessary and AI-enabled marketplaces cannot extend supply beyond listed businesses.
   observable_metrics:
   - time from customer request to coordinated purchase
   - share of completed purchases with vendors that never formally onboarded
   - vendor response rate and quote completeness over email, SMS, and phone
   - customer legwork hours saved per transaction
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of
-    the essay; it is not an empirical forecast or a test of whether AI brings the
-    offline economy online in 2027.
-  - >-
-    The model collapses email, SMS, and phone conversations and vendor behavior
-    into three hidden states and three actions.
-  - >-
-    It abstracts away payments, trust, scheduling conflicts, disputes, regulation,
-    and vendors' willingness to respond to agents.
-  - >-
-    Matrix entries are explicit illustrative priors chosen to encode the essay's
-    qualitative claims, not estimates fitted to local-commerce data.
-  - >-
-    The v2 refinement adds state-contingent channel contact, quote-to-purchase
-    partial conversion, and reset dynamics plus the active_inference reading, so the
-    policy switches between contacting and coordinating as beliefs change; the
-    entries remain illustrative priors rather than fitted estimates.
+- This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not an empirical forecast or a test of whether AI brings the offline economy online in 2027.
+- The model collapses email, SMS, and phone conversations and vendor behavior into three hidden states and three actions.
+- It abstracts away payments, trust, scheduling conflicts, disputes, regulation, and vendors' willingness to respond to agents.
+- Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to local-commerce data.
+- Requiring formal onboarding u0 is a deliberately dominated incumbent foil and is never selected on seeds 0-4; the v3 remediation keeps contacting and coordinating exercised and all entries illustrative.
+- On the seed-0 rollout normalized belief entropy rises from 0.31 to 0.53 because slow or stalled vendor responses and new-request resets are noisy and the one-step policy does not plan future information.

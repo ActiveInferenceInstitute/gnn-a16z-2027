@@ -14,198 +14,88 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--24
   published: '2026-12-16'
   heading: The rise of the tiny social network
-  excerpt: 'As polished content becomes easier to produce, I expect people to place a greater premium on who chose to send them something, and why.'
+  excerpt: As polished content becomes easier to produce, I expect people to place a greater premium on who chose to send them something, and why.
 idea_kind: prediction_and_prescription
 call_to_builders: true
-thesis: >-
-  In 2027 a new wave of social products will be built around the handful of people
-  who matter most, because relationship context and trust make content more
-  valuable as AI-polished content becomes abundant.
-request_or_prediction: >-
-  The contributor predicts a new wave of social products for tiny networks of close
-  friends and invites builders building for the five or fifteen people someone most
-  wants to hear from to get in touch.
+thesis: In 2027 a new wave of social products will be built around the handful of people who matter most, because relationship context and trust make content more valuable as AI-polished content becomes abundant.
+request_or_prediction: The contributor predicts a new wave of social products for tiny networks of close friends and invites builders building for the five or fifteen people someone most wants to hear from to get in touch.
 mechanism:
-  - >-
-    Social products have rewarded expanding reach, but sharing is moving toward a
-    barbell between global entertainment feeds and a few close friends who know
-    taste, history, and humor.
-  - >-
-    The same content means something different depending on the sender: a
-    recommendation from a friend who knows your taste can settle plans in a way a
-    stranger's post cannot.
-  - >-
-    As AI makes polished content abundant, people place a greater premium on who
-    chose to send something and why, making trust, shared experience, and personal
-    attention more valuable.
-  - >-
-    Products built around small trusted networks turn messages, inside jokes, and
-    recommendations into decisions and meetups while keeping each person's network
-    deliberately small.
-bottleneck: >-
-  Designing social products that capture the relationship context and trust of a
-  deliberately small network and turn it into useful decisions, plans, and shared
-  history, without reverting to reach-maximizing feeds.
+- Social products have rewarded expanding reach, but sharing is moving toward a barbell between global entertainment feeds and a few close friends who know taste, history, and humor.
+- 'The same content means something different depending on the sender: a recommendation from a friend who knows your taste can settle plans in a way a stranger''s post cannot.'
+- As AI makes polished content abundant, people place a greater premium on who chose to send something and why, making trust, shared experience, and personal attention more valuable.
+- Products built around small trusted networks turn messages, inside jokes, and recommendations into decisions and meetups while keeping each person's network deliberately small.
+bottleneck: Designing social products that capture the relationship context and trust of a deliberately small network and turn it into useful decisions, plans, and shared history, without reverting to reach-maximizing feeds.
 gnn_model:
   name: Tiny-Network Trust Filter
   model_class: categorical_pomdp_3x3x3
-  decision_maker: >-
-    A person, or a tiny-network product acting for them, deciding whether to
-    broadcast for reach, consume the global feed, or share and act within a small
-    trusted circle.
+  decision_maker: A person, or a tiny-network product acting for them, deciding whether to broadcast for reach, consume the global feed, or share and act within a small trusted circle.
   hidden_states:
   - index: 0
     name: Stranger or broadcast context
-    meaning: >-
-      Content comes from a distant or unknown source or a global feed, with no
-      relationship context and mainly competes for attention.
+    meaning: Content comes from a distant or unknown source or a global feed, with no relationship context and mainly competes for attention.
   - index: 1
     name: Ambiguous acquaintance context
-    meaning: >-
-      Content comes from the sprawling middle of friends, acquaintances, and
-      former coworkers whose taste and intent are not clearly known.
+    meaning: Content comes from the sprawling middle of friends, acquaintances, and former coworkers whose taste and intent are not clearly known.
   - index: 2
     name: Trusted-circle context
-    meaning: >-
-      Content comes from a few close friends who know the person's taste, history,
-      and sense of humor, supplying trust and shared context.
+    meaning: Content comes from a few close friends who know the person's taste, history, and sense of humor, supplying trust and shared context.
   observations:
   - index: 0
     name: Attention-grabbing noise
-    meaning: >-
-      Polished content competes for attention or feels irrelevant, with low trust
-      and no relational context.
+    meaning: Polished content competes for attention or feels irrelevant, with low trust and no relational context.
   - index: 1
     name: Useful information
-    meaning: >-
-      Content is informative, such as a recommendation or event listing, but does
-      not carry enough relationship context to settle a decision.
+    meaning: Content is informative, such as a recommendation or event listing, but does not carry enough relationship context to settle a decision.
   - index: 2
     name: Decisive trusted signal
-    meaning: >-
-      A friend's recommendation, invitation, or inside joke settles plans or
-      organizes a weekend because of who sent it.
+    meaning: A friend's recommendation, invitation, or inside joke settles plans or organizes a weekend because of who sent it.
   actions:
   - index: 0
     name: Expand reach and broadcast
-    meaning: >-
-      Optimize for more friends, followers, and views by sharing widely to a broad
-      audience.
+    meaning: Optimize for more friends, followers, and views by sharing widely to a broad audience.
   - index: 1
     name: Scroll the global feed
-    meaning: >-
-      Consume entertainment from creators you may never meet at the global-feed
-      end of the barbell.
+    meaning: Consume entertainment from creators you may never meet at the global-feed end of the barbell.
   - index: 2
     name: Share within tiny circle
-    meaning: >-
-      Send and engage with content among the handful of close friends who matter
-      most and know the person's taste and history.
-  preference: >-
-    C is a log-preference over observations with the ordering o0 < o1 < o2: o2
-    (decisive trusted signal) is preferred to o1 (useful information), which is
-    preferred to o0 (attention-grabbing noise), so content that settles plans
-    because of who sent it is the pragmatic target.
-  dynamics: >-
-    B is state-contingent: broadcasting for reach (u[0]) pulls context toward
-    stranger/broadcast s[0]; scrolling the global feed (u[1]) surfaces useful
-    information and acquaintances from s[0] toward s[1], holds s[1], and scatters a
-    trusted circle; sharing within the tiny circle (u[2]) partially converts
-    ambiguous s[1] and occasional stranger context into trusted-circle s[2], and
-    sustains s[2] with drift as attention moves on.
-  prior: >-
-    D places most mass on stranger and acquaintance contexts, reflecting the past
-    fifteen years in which social products rewarded expanding reach and feeds grew
-    abundant, but it leaves meaningful mass on trusted-circle context so trust must
-    be inferred from who sent something and why.
-  key_tradeoff: >-
-    Pursuing broad reach and abundant global-feed content versus investing in a
-    deliberately small trusted circle whose relationship context makes content more
-    decisive and valuable. The tradeoff is state contingent: scrolling is the
-    exploratory route that can reveal trusted context, while tiny-circle sharing only
-    compounds value once that context exists; broadcasting preserves reach but keeps
-    relationships thin. The person must also infer whether content has crossed from
-    noisy stranger information into trusted-circle context.
+    meaning: Send and engage with content among the handful of close friends who matter most and know the person's taste and history.
+  preference: C=(-1.8, 0.30, 2.0) ranks a decisive trusted signal (o2) above useful information (o1) and both above attention-grabbing noise (o0).
+  dynamics: B is barbell-shaped rather than a generic three-stage ladder. Broadcasting (u0) pulls any context toward stranger/broadcast s0 (0.82 from s0, 0.48 from s1, 0.54 from s2). Scrolling the global feed (u1) lifts stranger s0 into acquaintance s1 (0.64), holds s1 (0.64), and scatters a trusted circle s2 back toward stranger/acquaintance (0.30 to s0, 0.54 to s1, only 0.16 retained in s2). Sharing within the tiny circle (u2) mostly leaves stranger s0 noisy (0.78 stays s0), consolidates acquaintance s1 into trusted s2 (0.42, with 0.40 staying s1 and 0.18 to s0), and from trusted s2 sustains trust only partly (0.32 stays s2) because attention drift cools the thread back to stranger s0 (0.46) or acquaintance s1 (0.22).
+  prior: D=(0.68, 0.27, 0.05) places most mass on stranger and acquaintance contexts after fifteen years in which social products rewarded expanding reach, while leaving room for trusted-circle context that must be inferred from who sent something and why.
+  key_tradeoff: Scrolling the global feed is EFE-optimal over stranger/ambiguous beliefs (135 of 231 grid beliefs) and is slightly more informative only at the pure stranger corner (IG 0.160 versus 0.112 for tiny-circle sharing at s0). Tiny-circle sharing is EFE-optimal over trusted beliefs (96 of 231) and IG-maximal across most of the simplex (222 of 231), but sharing from stranger s0 is mostly noise; broadcasting u0 is a deliberately dominated reach-maximizing incumbent foil.
   horizon: 12
 active_inference:
-  inference_problem: >-
-    The person or tiny-network product cannot directly see whether content sits in
-    stranger/broadcast context s[0], ambiguous acquaintance context s[1], or
-    trusted-circle context s[2]; it must infer relationship context from noisy
-    observations o[0..2] where polished content makes noise and useful information
-    hard to distinguish.
-  epistemic_value: >-
-    Scrolling the global feed (u[1]) can surface useful information that clarifies
-    whether context is merely noisy or genuinely acquaintance-level, and sharing
-    within the tiny circle (u[2]) reveals whether a trusted signal lands, so
-    expected state information gain IG(u)=I(S';O) rewards actions that resolve
-    relationship context.
-  pragmatic_value: >-
-    C prefers decisive trusted signal o[2] over useful information o[1] over
-    attention-grabbing noise o[0]; u[1] filters the feed toward useful context, u[2]
-    converts that context into trusted-circle decisions, and broadcasting u[0] pulls
-    back toward stranger reach.
-  policy_reading: >-
-    The policy should alternate between scrolling and filtering the feed (u[1]) when
-    context is stranger or ambiguous and sharing within the tiny circle (u[2]) once
-    trusted context is likely; a rollout staying in one action would fail to show
-    the barbell tradeoff between reach and trust.
+  inference_problem: The person or tiny-network product cannot directly see whether content sits in stranger/broadcast context s0, ambiguous acquaintance context s1, or trusted-circle context s2; polished content blurs attention noise, useful information, and trusted signals across noisy observations o0/o1/o2, so relationship context must be inferred before choosing an audience or feed posture.
+  epistemic_value: Sharing within the tiny circle is the IG-maximal action across most of the belief simplex (222 of 231 grid beliefs; one-hot IG 0.271 at s2 versus 0.190 for scrolling and 0.194 for broadcast), because trusted-circle outcomes separate close-friend context from acquaintance noise. Scrolling is only slightly more informative near the pure stranger corner (IG 0.160 versus 0.112 for tiny-circle sharing at s0; 9 of 231 grid beliefs IG-best) and is selected from stranger and ambiguous beliefs mainly for its pragmatic move toward useful information and acquaintance context. Broadcasting is never IG-optimal and is a deliberately dominated reach foil.
+  pragmatic_value: C ranks decisive trusted signal o2 above useful information o1 above attention noise o0. Scrolling the global feed lifts stranger s0 into acquaintance s1 (0.64) and holds s1 while scattering a trusted circle; sharing within the tiny circle consolidates s1 into trusted s2 (0.42) and sustains s2 only partly because attention drift cools trust; broadcasting pushes context back toward stranger noise s0.
+  policy_reading: 'Design intent: scroll the global feed while relationship context is stranger or ambiguous, share within the tiny circle once trusted context is believed, and return to scrolling when attention drift cools the trusted thread; broadcasting is a deliberately dominated reach-maximizing incumbent foil. Observed seed-0 rollout: actions [1,1,2,2,2,1,1,1,2,1,1,2], counts u1 scroll=7, u2 tiny-circle=5, u0 broadcast=0 (max share 0.583; mean chosen IG 0.205; preference gain 0.298). Across seeds 0-4 the u1/u2 counts are [7,5], [5,7], [5,7], [6,6], [3,9], all passing with max share at most 0.750; switches follow belief changes from noisy observations and cooling trust rather than fixed cycling.'
 interoperability:
   consumes:
   - port: relationship_context_signal
     semantic_type: trust
-    description: >-
-      Observation of whether a sender is a stranger, acquaintance, or close
-      trusted friend with shared taste, history, and humor.
+    description: Observation of whether a sender is a stranger, acquaintance, or close trusted friend with shared taste, history, and humor.
   - port: content_abundance_signal
     semantic_type: attention
-    description: >-
-      Observation of the volume of polished AI-generated content competing for
-      attention in feeds.
+    description: Observation of the volume of polished AI-generated content competing for attention in feeds.
   exposes:
   - port: sharing_audience_choice
     semantic_type: attention
-    description: >-
-      Three-level sharing or filtering choice (broadcast, global feed, tiny circle)
-      that social product models can treat as an observation.
+    description: Three-level sharing or filtering choice (broadcast, global feed, tiny circle) that social product models can treat as an observation.
   - port: trusted_circle_signal
     semantic_type: trust
-    description: >-
-      Trusted-network membership and relationship context exposed to downstream
-      recommendation and planning models.
+    description: Trusted-network membership and relationship context exposed to downstream recommendation and planning models.
 evaluation:
-  success_signal: >-
-    Social products built around small close networks attract sustained use,
-    people place greater weight on who sent content, sharing shifts toward tiny
-    circles, and shared recommendations or inside jokes turn into plans and
-    decisions.
-  failure_signal: >-
-    Reach-driven global feeds remain dominant, tiny-network products fail to reach
-    millions of users while keeping networks small, and sharing stays concentrated
-    in broad audiences.
+  success_signal: Social products built around small close networks attract sustained use, people place greater weight on who sent content, sharing shifts toward tiny circles, and shared recommendations or inside jokes turn into plans and decisions.
+  failure_signal: Reach-driven global feeds remain dominant, tiny-network products fail to reach millions of users while keeping networks small, and sharing stays concentrated in broad audiences.
   observable_metrics:
   - share of shares sent to a small close-friend circle
   - retention and engagement of tiny-network social products
   - share of shared content that leads to a decision or meetup
   - response and acceptance rates for trusted-sender versus stranger content
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of
-    the essay; it is not an empirical forecast or a test of whether tiny social
-    networks succeed in 2027.
-  - >-
-    The model compresses relationship strength, trust, and shared history into
-    three hidden states and treats the tiny circle as fixed rather than forming
-    dynamically across users.
-  - >-
-    It abstracts away multi-user network effects, creator economics, moderation,
-    and product design details.
-  - >-
-    Matrix entries are explicit illustrative priors chosen to encode the essay's
-    qualitative claims, not estimates fitted to social engagement data.
-  - >-
-    This v2 Active Inference refinement adds state-contingent feed filtering,
-    tiny-circle trust building, and reach decay dynamics plus the active_inference
-    reading so the policy switches between feed browsing and tiny-circle sharing as
-    beliefs change; the entries remain illustrative priors rather than fitted
-    estimates.
+- This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not an empirical forecast or a test of whether tiny social networks succeed in 2027.
+- The model compresses relationship strength, trust, and shared history into three hidden states and treats the tiny circle as fixed rather than forming dynamically across users.
+- It abstracts away multi-user network effects, creator economics, moderation, and product design details.
+- Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to social engagement data.
+- Broadcasting for reach u0 is a deliberately dominated incumbent/post-era foil in this model and is never selected on seeds 0-4; the v3 remediation uses barbell feed/trust dynamics and keeps entries illustrative.
+- On the seed-0 rollout normalized belief entropy rises from 0.37 to 0.57 because polished-content noise and cooling trust blur observations and the one-step policy does not plan information retention.
