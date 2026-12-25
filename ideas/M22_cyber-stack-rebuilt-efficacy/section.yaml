@@ -71,20 +71,28 @@ gnn_model:
     name: Subtract and narrow
     meaning: Retire unnecessary products, remove nonessential connections, and narrow what a compromised application can reach.
   preference: >-
-    C favors demonstrated efficacy with contained exposure over exposed gaps over
-    unproven coverage: o2 is preferred to o1, which is preferred to o0.
+    C=(-2.5, 0.0, 2.5) favors demonstrated efficacy with contained exposure over
+    exposed gaps over unproven coverage: o2 is preferred to o1, which is preferred
+    to o0.
   dynamics: >-
-    B makes buying another tool bloat the stack and expand exposure, deploying a
-    defensive swarm moves the stack into continuous testing, and subtracting and
-    narrowing moves a tested stack toward lean proven efficacy; from a lean proven
-    stack, continued testing maintains measurable efficacy, subtraction keeps it
-    narrow, and buying tools degrades back toward bloat.
+    B makes buying another tool bloat the stack and degrade tested or lean postures
+    toward unproven coverage (columns s1 and s2 put 0.48 and 0.58 on s0).
+    Deploying a defensive swarm spreads continuously probed outcomes across all three
+    postures (columns s0=(0.28,0.40,0.32), s1=(0.22,0.42,0.36),
+    s2=(0.26,0.46,0.28)), providing broad diagnostic feedback while occasionally
+    re-exposing gaps in a lean stack. Subtracting and narrowing modestly improves a
+    bloated stack (column s0=(0.42,0.40,0.18)), converts a continuously tested stack
+    into a lean efficacy-proven one with probability 0.76, and over-subtracts a lean
+    stack (column s2=(0.46,0.38,0.16)).
   prior: >-
-    D starts mostly on the bloated unproven stack with some mass on continuous
-    testing, reflecting the legacy stack of overlapping tools the essay describes.
+    D=(0.60, 0.26, 0.14) starts mostly on the bloated unproven stack with smaller
+    shares on continuous testing and lean proven efficacy, reflecting the legacy
+    stack of overlapping tools the essay describes.
   key_tradeoff: >-
-    Adding tools to claim coverage versus subtracting products and connections and
-    continuously testing the remaining stack to prove efficacy and narrow exposure.
+    Adding tools to claim coverage versus continuously testing the stack with
+    defensive swarms and subtracting products and connections to prove efficacy and
+    narrow exposure; buying another tool is a deliberately dominated procurement
+    foil.
   horizon: 12
 active_inference:
   inference_problem: >-
@@ -94,20 +102,32 @@ active_inference:
     products actually stop attacks and contain damage has to be inferred from
     testing evidence.
   epistemic_value: >-
-    Deploying defensive agent swarms produces continuous probing evidence that
-    exposes gaps and reveals whether products stop attacks, contain damage, and
-    close paths; expected state information gain favors testing when efficacy is
-    unmeasured rather than adding more unproven tools.
+    Deploying the defensive swarm (u1) has the highest mean expected state
+    information gain over the 21x21 belief-simplex grid (0.328 versus 0.324 for
+    subtraction u2 and 0.276 for buying-tool u0), because continuous probing spreads
+    the predicted posture across bloated, tested, and lean states. At individual pure
+    states IG differences are small (within 0.01: u2 slightly edges u1 at s0 and s2,
+    u0 at s1), and u2 wins more grid points on narrow margins (160 versus 63 for u1,
+    8 for u0). At the prior D, u2 has slightly higher IG (0.345 vs 0.331) but much
+    lower expected utility, so u1 is chosen on the combined objective rather than
+    being the unique IG maximum.
   pragmatic_value: >-
-    C prefers demonstrated efficacy with contained exposure (o2) over gaps exposed by
-    testing (o1) over unproven coverage or expanding exposure (o0). Continuous testing
-    moves the stack out of bloat, subtracting and narrowing converts a tested stack
-    into a lean proven one, and buying another tool expands exposure.
+    C=(-2.5, 0.0, 2.5) prefers demonstrated efficacy with contained exposure (o2)
+    over gaps exposed by testing (o1) over unproven coverage or expanding exposure
+    (o0). Continuous testing moves the stack out of bloat with probability 0.40 to
+    tested and 0.32 to lean from s0, subtraction converts a tested stack into a lean
+    proven one with probability 0.76, and buying another tool drives mass toward the
+    least-preferred o0 state.
   policy_reading: >-
-    The policy should test continuously while stack efficacy is unproven, subtract
-    and narrow once gaps are exposed, and return to continuous testing whenever the
-    lean stack slips back toward exposed gaps; buying another tool is the habit prior
-    but should be dominated by testing and subtraction because it worsens exposure.
+    Design intent: deploy the defensive swarm at pure bloated s0 (p=0.999) and at
+    pure lean s2 (p=1.000), and subtract and narrow at pure tested s1 (p=1.000);
+    buying another tool (u0) is a deliberately dominated illustrative
+    legacy-procurement foil that is never optimal on the 21x21 grid (best-EFE count
+    0/231) and is not selected on any seed 0-4 rollout. On the seed-0 12-step rollout
+    u1=7 and u2=5 (max share 0.583), switching as telemetry moves the belief between
+    bloated/bloated-gap and lean postures; across seeds 0-4 counts are [0,7,5],
+    [0,8,4], [0,7,5], [0,7,5], [0,9,3], all runs pass the recorded criteria with max
+    share <=0.75, and seed-0 top-versus-second policy margins are at least 0.86.
 interoperability:
   consumes:
   - port: offensive_activity_signal
@@ -148,10 +168,16 @@ assumptions_and_limits:
     The model collapses procurement, continuous testing, and subtraction into three
     actions and represents stack efficacy with only three hidden states.
   - >-
-    Matrix entries are illustrative priors chosen in the v2 Active Inference
-    refinement to encode state-contingent stack evolution: continuous testing moves
-    out of bloat, subtraction produces lean proven efficacy, and buying tools expands
-    exposure; they are not estimates fitted to security incident data.
+    Buy another tool (u0) is a deliberately dominated illustrative legacy-procurement
+    foil: it concentrates probability on unproven coverage/expanded exposure, is
+    never optimal on the 21x21 belief simplex (grid best-EFE count 0/231), and is
+    included to represent the procurement failure mode rather than a recommended
+    strategy.
+  - >-
+    Matrix entries are illustrative priors authored for the v2/v3 Active Inference
+    refinement, with observation noise and transition geometry specific to this
+    idea; seeds 0-4 were checked and all pass, but the numbers are not estimates
+    fitted to security incident data.
   - >-
     The model does not represent the adversarial arms race between offensive and
     defensive swarms beyond the observation and transition probabilities.

@@ -71,45 +71,60 @@ gnn_model:
     name: Seek theoretical reconciliation
     meaning: Try to explain the anomaly within existing theory or build a new theory that accounts for it.
   preference: >-
-    C favors firm replicated anomalies over replication in progress over dismissible
-    anomalies: o2 (firm replicated result) is preferred to o1 (replication in
-    progress), which is preferred to o0 (dismissible anomaly).
+    C=(-2.2, 0.4, 2.2) favors firm replicated anomalies over replication in progress
+    over dismissible anomalies: o2 (firm replicated result) is preferred to o1
+    (replication in progress), which is preferred to o0 (dismissible anomaly).
   dynamics: >-
-    B makes dismissal push anomalies back toward the fringe even when they have been
-    replicated, independent replication converts fringe claims into replicated
-    results and consolidates firm results, and theoretical reconciliation converts
-    replicated results into paradigm cracks while being less effective on dismissed
-    fringe claims.
+    B makes dismissal collapse every state toward dismissed fringe (columns s0, s1,
+    s2 reach s0 at 0.88, 0.60, and 0.50). Independent replication spreads outcomes
+    across all three statuses (columns s0=(0.34,0.36,0.30), s1=(0.24,0.40,0.36),
+    s2=(0.14,0.56,0.30)), and on an established crack it often reopens the
+    replicated-result state s1. Theoretical reconciliation is weak on dismissed
+    fringe (s0=0.42), converts a replicated result into a paradigm crack with
+    probability 0.76, and on an established crack mostly falls back to fringe or
+    replicated states (column s2=(0.36,0.48,0.16)).
   prior: >-
-    D starts mostly on the dismissed-fringe state with some mass on replication in
-    progress, reflecting that the essay's candidate clues are currently dismissed as
-    fringe.
+    D=(0.64, 0.24, 0.12) starts mostly on the dismissed-fringe state with smaller
+    mass on independently replicated results and paradigm cracks, reflecting that
+    the essay's candidate clues are currently dismissed as fringe.
   key_tradeoff: >-
     Dismissing unusual claims to protect normal science versus spending resources on
-    independent replication and theory work that could expose a paradigm crack.
+    independent replication and theory work that could expose a paradigm crack;
+    dismissal is retained as an illustrative dominated status-quo foil.
   horizon: 20
 active_inference:
   inference_problem: >-
     The research lead must infer the epistemic status of an anomalous claim:
     whether it is a dismissible fringe anomaly, an independently replicated result,
     or a paradigm-crack anomaly that resists existing theory. Evidence is noisy and
-    mixed, so the status must be inferred from partial replication signals.
+    mixed, so the status must be inferred from partial replication signals rather
+    than observed directly.
   epistemic_value: >-
-    Independent replication resolves whether a fringe claim is artifact or real,
-    and theoretical reconciliation tests whether a replicated result genuinely
-    resists existing explanations; expected state information gain rewards the
-    probing action that most reduces uncertainty about the anomaly's status.
+    Independent replication (u1) is IG-maximal at pure fringe s0 (0.349) and pure
+    replicated-result s1 (0.333), wins IG on 86 of 231 belief-simplex grid points,
+    and has mean IG 0.322, essentially tied with theoretical reconciliation u2
+    (0.324) while clearly above dominated dismissal u0 (0.248). On mixed beliefs u2
+    is slightly more informative on average because attempting reconciliation can
+    reveal whether a claim resists existing theory; at pure crack s2 the IG maximum
+    is actually u0 (0.315), but u0 is pragmatically dominated and u1 is chosen on
+    expected utility (0.430 versus -0.153 for u2) plus strong IG (0.268).
   pragmatic_value: >-
-    C prefers firm replicated results (o2) over replication in progress (o1) over
-    dismissible anomalies (o0). Replication moves fringe claims to replicated
-    results, theoretical reconciliation moves replicated results to paradigm cracks,
-    and dismissal pulls results back toward the fringe.
+    C=(-2.2, 0.4, 2.2) prefers firm replicated results (o2) over replication in
+    progress (o1) over dismissible anomalies (o0). Replication moves a fringe claim
+    into replicated or crack outcomes (s2=0.30 from s0), theoretical reconciliation
+    converts a replicated result into a paradigm crack with probability 0.76, and
+    dismissal drives almost all mass to o0 (s0=0.88 from s0), making u0 dominated.
   policy_reading: >-
-    The active-inference policy should replicate when the anomaly is still dismissed
-    fringe, shift to theoretical reconciliation once a result is replicated, and
-    continue confirming a paradigm crack rather than dismissing it; dismissal is the
-    habit prior but has low expected utility, so the policy should almost never
-    choose it.
+    Design intent: replicate at pure fringe s0 (p=0.998), seek theoretical
+    reconciliation at pure replicated-result s1 (p=1.000), and continue confirming a
+    paradigm crack with replication at pure s2 (p=1.000); dismiss as fringe (u0) is
+    a deliberately dominated illustrative status-quo foil that is never optimal on
+    the 21x21 grid and is not selected in any seed-0-4 rollout. On the seed-0
+    20-step rollout u1=12 and u2=8 (linear max share 0.60), switching as noisy
+    observations move the belief between replicated-results and crack states; across
+    seeds 0-4 counts are [0,12,8], [0,13,7], [0,11,9], [0,12,8], [0,11,9], all runs
+    pass the recorded criteria with max share <=0.65, and seed-0 top-versus-second
+    policy margins are at least 0.60.
 interoperability:
   consumes:
   - port: anomaly_claim_signal
@@ -147,11 +162,15 @@ assumptions_and_limits:
     The model treats the specific fringe examples named in the essay only as generic
     anomalies and does not evaluate their scientific merit.
   - >-
-    Matrix entries are illustrative priors chosen in the v2 Active Inference
-    refinement to encode state-contingent treatment of anomalies: replication
-    converts fringe claims, theoretical reconciliation produces paradigm cracks, and
-    dismissal pushes results back toward the fringe; they are not estimates fitted to
-    scientific data.
+    Dismiss as fringe (u0) is a deliberately dominated illustrative status-quo foil:
+    it concentrates probability on the least-preferred observation and is never
+    optimal on the 21x21 belief simplex (grid best-EFE count 0/231). It is included
+    to represent paradigm-protective dismissal bias, not as a recommended strategy.
+  - >-
+    Matrix entries are illustrative priors authored for the v2/v3 Active Inference
+    refinement, with observation noise and transition geometry specific to this
+    idea; seeds 0-4 were checked and all pass, but the numbers are not fitted to
+    scientific replication data.
   - >-
     The model collapses a complex social process of scientific attention and theory
     change into three hidden states and three actions.
