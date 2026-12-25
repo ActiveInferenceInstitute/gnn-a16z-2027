@@ -78,10 +78,11 @@ gnn_model:
     C favors breakout traction: o2 (breakout traction) is preferred to o1 (niche
     traction), which is preferred to o0 (lemonade-stand traction).
   dynamics: >-
-    B makes a small lemonade stand stay in the passion-experiment state, makes
-    launching a niche product from personal passion move toward the niche-launched
-    state, and makes scaling push a niche product toward the global breakout state;
-    breakout businesses persist under continued effort.
+    B makes a small lemonade stand keep the venture in the passion-experiment state,
+    makes launching a niche product move a passion experiment toward the
+    niche-launched state, makes scaling push a launched niche toward global breakout,
+    and makes launching adjacent niches sustain breakout traction with occasional
+    drift back to niche-only or experiment states.
   prior: >-
     D starts mostly in the passion-experiment state, reflecting a student who has a
     great idea and a fleet of agents but has not yet launched a product to the world.
@@ -89,6 +90,29 @@ gnn_model:
     Staying with a small, safe local lemonade stand versus using agents to launch a
     niche passion product and then committing to scale it into a global market.
   horizon: 18
+active_inference:
+  inference_problem: >-
+    The student founder cannot directly observe whether the venture is still a
+    passion experiment, has launched a niche product with real traction, or has
+    broken out globally; tiny local sales, niche adoption, and breakout signals are
+    noisy readouts of the hidden traction stage.
+  epistemic_value: >-
+    Building a small stand, launching a niche passion product, and scaling globally
+    generate different market feedback, so information gain favors launches that
+    distinguish local lemonade-stand traction from genuine niche pull and then from
+    global breakout; observations rapidly resolve whether scaling effort is
+    warranted.
+  pragmatic_value: >-
+    C ranks o[2] breakout traction above o[1] niche traction above o[0]
+    lemonade-stand traction; launching a niche product with the agent fleet moves a
+    passion experiment toward niche traction, scaling moves a launched niche toward
+    breakout, and launching adjacent niches sustains breakout.
+  policy_reading: >-
+    The policy should launch a niche passion product when belief is dominated by the
+    passion experiment, scale globally when niche traction is believed, and keep
+    launching adjacent niches when breakout is believed; the safe small lemonade
+    stand should stay dominated, and action switches should track observed traction
+    rather than a fixed plan.
 interoperability:
   consumes:
   - port: niche_passion_signal
@@ -116,9 +140,10 @@ evaluation:
   - count of student-founded businesses reaching a billion-dollar valuation
 assumptions_and_limits:
 - >-
-  This is a coarse 3x3x3 illustrative model of the decision structure in the essay,
-  not an empirical forecast or a test of whether a high school student will create
-  a $1B business.
+  This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference
+  behavior with state-contingent launch and scaling actions and belief-driven
+  switching; it is not an empirical forecast or a test of whether a high school
+  student will create a $1B business.
 - >-
   The model collapses several distinct venture paths (hardware, vertical models,
   dev tools, micro-apps, mods, fan worlds) into one niche-launch action and cannot

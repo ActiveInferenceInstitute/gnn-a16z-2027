@@ -83,9 +83,10 @@ gnn_model:
     to o0 (consensus output).
   dynamics: >-
     B makes consensus hiring keep or return the team to the consensus state, makes
-    hiring a spiky specialist move toward the spiky-specialist state, and makes
-    equipping that specialist with AI leverage move toward the AI-leveraged team
-    state; AI-leveraged specialist teams persist under continued support.
+    hiring a spiky specialist move a consensus team toward the spiky-specialist
+    state, makes equipping that specialist with AI leverage move toward the
+    AI-leveraged team state, and makes further spiky hiring sustain the leveraged
+    team with occasional drift to the specialist-only state.
   prior: >-
     D starts mostly in the consensus generalist state with some probability on a
     spiky hire and little on an AI-leveraged team, reflecting typical startup teams
@@ -95,6 +96,28 @@ gnn_model:
     glaring weaknesses to hire a spiky specialist and then investing in AI leverage
     so their exceptional strength can operate at generalist breadth.
   horizon: 16
+active_inference:
+  inference_problem: >-
+    The startup founder cannot directly observe whether the team is a consensus
+    generalist group, a spiky specialist hire, or an AI-leveraged specialist team;
+    consensus-sounding output, a visible narrow spike, and broad outperformance are
+    noisy readouts of the hidden team configuration.
+  epistemic_value: >-
+    Consensus hiring, specialist hiring, and AI leverage yield different output
+    signals, so information gain rewards moves that reveal whether the team lacks a
+    spike or has a spike whose weaknesses are not yet covered; observing where output
+    is merely consensus versus visibly spiky or broadly outperforming locates the
+    missing support.
+  pragmatic_value: >-
+    C prefers o[2] specialist-as-generalist outperformance over o[1] a visible
+    specialist edge over o[0] consensus output; hiring a spiky specialist moves a
+    consensus team to a specialist hire, equipping that hire with AI leverage moves
+    to the leveraged team, and further spiky hiring sustains the leveraged team.
+  policy_reading: >-
+    The policy should hire a spiky specialist when belief is dominated by consensus
+    output, equip with AI leverage when only a specialist edge is visible, and keep
+    hiring spiky specialists to sustain an AI-leveraged team; consensus hiring should
+    remain dominated while switches follow observed output evidence.
 interoperability:
   consumes:
   - port: candidate_spike_signal
@@ -122,9 +145,10 @@ evaluation:
   - rate of non-consensus answers providing alpha in the startup's target domain
 assumptions_and_limits:
 - >-
-  This is a coarse 3x3x3 illustrative model of the decision structure in the essay,
-  not an empirical forecast or a test of the prediction that 2027 will be the year
-  of the specialist.
+  This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference
+  behavior with state-contingent specialist-hiring actions and belief-driven
+  switching; it is not an empirical forecast or a test of the prediction that 2027
+  will be the year of the specialist.
 - >-
   The model collapses team composition, hiring process, and AI leverage into three
   actions and three states and cannot represent individual personalities, org

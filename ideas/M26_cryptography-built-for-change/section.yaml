@@ -79,10 +79,11 @@ gnn_model:
     C favors cleanly absorbed changes: o2 (upgrade absorbed cleanly) is preferred to
     o1 (hedge absorbing pressure), which is preferred to o0 (assumption under stress).
   dynamics: >-
-    B makes widening margins mostly harden a rigid design into the hardened state,
-    layering defense in depth moves it further toward hardened resilience, and
-    building agility and flexible hardware moves both rigid and hardened systems toward
-    the agile state; agile designs persist under every action.
+    B makes widening margins harden a rigid design into the hardened state, makes
+    building agility and flexible hardware move a hardened design into the agile
+    state (while remaining slow from rigid), and makes layering defense in depth
+    sustain layered resilience once agile; agile designs persist but drift slightly
+    under less-suited actions.
   prior: >-
     D starts mostly in the rigid assumption-bound state, reflecting the essay's premise
     that cryptographic assumptions and designs were historically chosen once and left
@@ -92,6 +93,27 @@ gnn_model:
     agility and flexible hardware before an assumption breaks, versus keeping a
     fixed-algorithm design whose hardware cannot be patched if it does.
   horizon: 14
+active_inference:
+  inference_problem: >-
+    The cryptography owner cannot directly see whether a deployed system is a rigid
+    assumption-bound design, hardened but not agile, or genuinely agile with flexible
+    hardware; it must infer posture from noisy signals of assumptions under stress,
+    hedges absorbing pressure, and upgrades absorbed cleanly.
+  epistemic_value: >-
+    Margins, layering, and agility build generate different stress readouts, so
+    information gain favors probes that distinguish a rigid design from a hardened
+    one and a hardened design from an agile one; observing whether a hedge holds or
+    an upgrade is absorbed resolves where the next investment belongs.
+  pragmatic_value: >-
+    C prefers o[2] clean upgrade absorption over o[1] hedge absorbing pressure over
+    o[0] assumption under stress; widening margins moves a rigid design to hardened,
+    building agility and flexible hardware moves hardened to agile, and layering
+    sustains resilient absorption once agile.
+  policy_reading: >-
+    The policy should widen margins when belief is rigid, invest in algorithm agility
+    and flexible hardware when belief is hardened but not agile, and layer defense in
+    depth when belief is agile; switches occur as noisy stress observations change
+    which posture is credible, producing a staged hardening-then-agility cycle.
 interoperability:
   consumes:
   - port: assumption_risk_signal
@@ -119,8 +141,9 @@ evaluation:
   - security margin maintained against improved attacks
 assumptions_and_limits:
 - >-
-  This is a coarse 3x3x3 illustrative model of the decision structure in the essay,
-  not an empirical forecast or a test of the 2027 prediction.
+  This coarse 3x3x3 illustrative model was refined in v2 for genuine Active Inference
+  behavior with state-contingent hardening actions and belief-driven switching; it
+  is not an empirical forecast or a test of the 2027 prediction.
 - >-
   The model collapses three design responses (margins, defense in depth, and
   agility with flexible hardware) into three actions and cannot represent the
