@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "code": "M40",
+  "metadata": {
+    "code": "M40",
+    "number": 40,
+    "model_name": "Agentic Marketplace Mechanism",
+    "title": "Mechanism design by agents becomes real",
+    "section": "What We Buy, Watch, and Play",
+    "part": 2,
+    "contributors": [
+      "Pranav Garimidi"
+    ],
+    "idea_kind": "prediction_and_prescription"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 15,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2
+    ],
+    "action_counts": [
+      0,
+      0,
+      15
+    ],
+    "observation_counts": [
+      5,
+      2,
+      8
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 0.4133333333333333,
+    "prior_expected_preference": -0.6773600000000002,
+    "preference_gain": 1.0906933333333335,
+    "mean_chosen_expected_utility": 1.0110854552047575,
+    "mean_chosen_info_gain": 0.18631859019036315,
+    "mean_chosen_neg_efe": 1.1974040453951207,
+    "policy_entropy_normalized_mean": 0.023835523483363326,
+    "max_policy_prob_mean": 0.9954234719276428,
+    "belief_entropy_initial": 0.30582455131861264,
+    "belief_entropy_final": 0.14716265114239627,
+    "belief_entropy_mean": 0.48864301369917823,
+    "belief_entropy_reduction": 0.15866190017621637,
+    "efe_recomputation_max_abs_error": 1.9126340722319668e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M40/extracted.json",
+    "simulation": "models/M40/simulation.json"
+  }
+}

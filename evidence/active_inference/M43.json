@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "code": "M43",
+  "metadata": {
+    "code": "M43",
+    "number": 43,
+    "model_name": "Lab-to-Media Distribution Funnel",
+    "title": "Research media as access",
+    "section": "What We Buy, Watch, and Play",
+    "part": 2,
+    "contributors": [
+      "Steven Xiao"
+    ],
+    "idea_kind": "prescription"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 12,
+    "actions": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      0
+    ],
+    "observations": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      2
+    ],
+    "action_counts": [
+      6,
+      0,
+      6
+    ],
+    "observation_counts": [
+      5,
+      1,
+      6
+    ],
+    "distinct_actions": 2,
+    "max_action_share": 0.5,
+    "action_entropy_normalized": 0.6309297535714574,
+    "action_switch_rate": 0.45454545454545453,
+    "mean_observed_preference": 0.008333333333333276,
+    "prior_expected_preference": -0.7566000000000002,
+    "preference_gain": 0.7649333333333335,
+    "mean_chosen_expected_utility": 0.8989433507164778,
+    "mean_chosen_info_gain": 0.15838124555611818,
+    "mean_chosen_neg_efe": 1.057324596272596,
+    "policy_entropy_normalized_mean": 0.835255064146863,
+    "max_policy_prob_mean": 0.5216988325119019,
+    "belief_entropy_initial": 0.28387426891697337,
+    "belief_entropy_final": 0.19603713457173247,
+    "belief_entropy_mean": 0.44873111221969436,
+    "belief_entropy_reduction": 0.0878371343452409,
+    "efe_recomputation_max_abs_error": 1.1679345535142716e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": true,
+      "max_action_share": true,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": true
+  },
+  "thresholds_passed": true,
+  "source": {
+    "extracted": "models/M43/extracted.json",
+    "simulation": "models/M43/simulation.json"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "code": "M07",
+  "metadata": {
+    "code": "M07",
+    "number": 7,
+    "model_name": "Goal-to-Experiment Business Loop",
+    "title": "Every team operates like engineering",
+    "section": "The Company That Learns",
+    "part": 1,
+    "contributors": [
+      "Seema Amble"
+    ],
+    "idea_kind": "prediction_and_prescription"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 12,
+    "actions": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      2
+    ],
+    "observations": [
+      1,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      2
+    ],
+    "action_counts": [
+      0,
+      7,
+      5
+    ],
+    "observation_counts": [
+      4,
+      2,
+      6
+    ],
+    "distinct_actions": 2,
+    "max_action_share": 0.5833333333333334,
+    "action_entropy_normalized": 0.6182283531662821,
+    "action_switch_rate": 0.45454545454545453,
+    "mean_observed_preference": 0.20000000000000007,
+    "prior_expected_preference": -0.9887999999999999,
+    "preference_gain": 1.1888,
+    "mean_chosen_expected_utility": 0.811606057625997,
+    "mean_chosen_info_gain": 0.2316509864186588,
+    "mean_chosen_neg_efe": 1.0432570440446558,
+    "policy_entropy_normalized_mean": 0.40731486159490743,
+    "max_policy_prob_mean": 0.7625926981369654,
+    "belief_entropy_initial": 0.7686871288125595,
+    "belief_entropy_final": 0.30795716946154933,
+    "belief_entropy_mean": 0.5596032142324593,
+    "belief_entropy_reduction": 0.4607299593510102,
+    "efe_recomputation_max_abs_error": 1.6362112381651528e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": true,
+      "max_action_share": true,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": true
+  },
+  "thresholds_passed": true,
+  "source": {
+    "extracted": "models/M07/extracted.json",
+    "simulation": "models/M07/simulation.json"
+  }
+}

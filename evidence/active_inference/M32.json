@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "code": "M32",
+  "metadata": {
+    "code": "M32",
+    "number": 32,
+    "model_name": "Accountable-Cofounder Escalation",
+    "title": "Your agents don’t have skin in the game",
+    "section": "The New Founder Class",
+    "part": 2,
+    "contributors": [
+      "Emily Bennett"
+    ],
+    "idea_kind": "prediction_and_prescription"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 10,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2
+    ],
+    "action_counts": [
+      0,
+      0,
+      10
+    ],
+    "observation_counts": [
+      4,
+      1,
+      5
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 0.10000000000000005,
+    "prior_expected_preference": -1.27406,
+    "preference_gain": 1.37406,
+    "mean_chosen_expected_utility": 1.1224100884106984,
+    "mean_chosen_info_gain": 0.26635152129756545,
+    "mean_chosen_neg_efe": 1.3887616097082638,
+    "policy_entropy_normalized_mean": 0.02740769717143201,
+    "max_policy_prob_mean": 0.9947393834590912,
+    "belief_entropy_initial": 0.1899118418627164,
+    "belief_entropy_final": 0.15807565976155305,
+    "belief_entropy_mean": 0.45679755909069775,
+    "belief_entropy_reduction": 0.031836182101163346,
+    "efe_recomputation_max_abs_error": 2.97238047286541e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M32/extracted.json",
+    "simulation": "models/M32/simulation.json"
+  }
+}

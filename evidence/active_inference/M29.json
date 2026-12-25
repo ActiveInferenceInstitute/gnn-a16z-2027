@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "code": "M29",
+  "metadata": {
+    "code": "M29",
+    "number": 29,
+    "model_name": "AI-Native Student Venture Launch",
+    "title": "The billion $ lemonade stand",
+    "section": "The New Founder Class",
+    "part": 2,
+    "contributors": [
+      "Jonathan Lai"
+    ],
+    "idea_kind": "prediction_and_prescription"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 18,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "action_counts": [
+      0,
+      0,
+      18
+    ],
+    "observation_counts": [
+      5,
+      1,
+      12
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 1.4722222222222223,
+    "prior_expected_preference": -0.367,
+    "preference_gain": 1.8392222222222223,
+    "mean_chosen_expected_utility": 1.6712341384347722,
+    "mean_chosen_info_gain": 0.15303317675145361,
+    "mean_chosen_neg_efe": 1.8242673151862259,
+    "policy_entropy_normalized_mean": 0.3630533811217658,
+    "max_policy_prob_mean": 0.8441208170519935,
+    "belief_entropy_initial": 0.31764000866932196,
+    "belief_entropy_final": 0.10737294910216691,
+    "belief_entropy_mean": 0.38087158963830525,
+    "belief_entropy_reduction": 0.21026705956715505,
+    "efe_recomputation_max_abs_error": 3.096440339689366e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M29/extracted.json",
+    "simulation": "models/M29/simulation.json"
+  }
+}

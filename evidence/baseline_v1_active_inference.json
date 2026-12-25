@@ -1,0 +1,2972 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T00:48:02Z",
+  "label": "v1_baseline",
+  "source": {
+    "evidence_summary_sha256": "f438afb4f1a0f89240179c2a6a3545abf93bf0ec75adb44da69a289a039e948b",
+    "evidence_generated_at": "2026-12-24T22:57:43Z",
+    "gnn_version": "2026.12.16",
+    "gnn_commit": "e218900b5a9950947a1a50b26655b19c6347f6e9",
+    "pymdp_version": "1.0.5"
+  },
+  "thresholds": {
+    "min_distinct_actions": 2,
+    "max_single_action_share": 0.8,
+    "min_preference_gain_exclusive": 0.0,
+    "max_efe_recomputation_error": 0.01
+  },
+  "counts": {
+    "models": 46,
+    "complete": 46,
+    "thresholds_passed": 7,
+    "distinct_actions_1": 30,
+    "distinct_actions_2": 16,
+    "distinct_actions_3": 0,
+    "mean_distinct_actions": 1.3478260869565217,
+    "mean_action_entropy_normalized": 0.15372365176171163,
+    "mean_max_action_share": 0.919211525189786,
+    "mean_preference_gain": 1.1282153692201518,
+    "mean_chosen_expected_utility": 1.0971067308465976,
+    "mean_chosen_info_gain": 0.21830748837899486,
+    "mean_belief_entropy_reduction": 0.1701694137973102,
+    "mean_belief_entropy_final": 0.3188191779112298,
+    "mean_policy_entropy_normalized": 0.34819010429978764,
+    "max_efe_recomputation_error": 3.824289774856382e-07,
+    "checks_failed": {
+      "distinct_actions": 30,
+      "max_action_share": 39,
+      "preference_gain": 0,
+      "efe_recomputed": 0
+    }
+  },
+  "groups": {
+    "Intelligence Gets Physical": {
+      "part": 1,
+      "codes": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "models": 5,
+      "thresholds_passed": 0,
+      "distinct_actions_counts": {
+        "1": 4,
+        "2": 1,
+        "3": 0
+      },
+      "mean_distinct_actions": 1.2,
+      "mean_action_entropy_normalized": 0.03906003189469571,
+      "mean_preference_gain": 1.3157838095238095,
+      "mean_chosen_expected_utility": 1.1477720767201125,
+      "mean_chosen_info_gain": 0.16834844214761768,
+      "mean_belief_entropy_reduction": 0.3495859660467638
+    },
+    "The Company That Learns": {
+      "part": 1,
+      "codes": [
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "models": 8,
+      "thresholds_passed": 2,
+      "distinct_actions_counts": {
+        "1": 4,
+        "2": 4,
+        "3": 0
+      },
+      "mean_distinct_actions": 1.5,
+      "mean_action_entropy_normalized": 0.20653332338509667,
+      "mean_preference_gain": 1.1972570833333334,
+      "mean_chosen_expected_utility": 1.1906644221371152,
+      "mean_chosen_info_gain": 0.2267849422517843,
+      "mean_belief_entropy_reduction": 0.21007509564213975
+    },
+    "Life, Reengineered": {
+      "part": 1,
+      "codes": [
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18",
+        "M19",
+        "M20",
+        "M21"
+      ],
+      "models": 8,
+      "thresholds_passed": 4,
+      "distinct_actions_counts": {
+        "1": 4,
+        "2": 4,
+        "3": 0
+      },
+      "mean_distinct_actions": 1.5,
+      "mean_action_entropy_normalized": 0.28410964012794615,
+      "mean_preference_gain": 0.9004237500000001,
+      "mean_chosen_expected_utility": 0.9347365415416526,
+      "mean_chosen_info_gain": 0.24596752106406292,
+      "mean_belief_entropy_reduction": 0.0203339357907859
+    },
+    "Trust Under Fire": {
+      "part": 2,
+      "codes": [
+        "M22",
+        "M23",
+        "M24",
+        "M25",
+        "M26",
+        "M27",
+        "M28"
+      ],
+      "models": 7,
+      "thresholds_passed": 0,
+      "distinct_actions_counts": {
+        "1": 7,
+        "2": 0,
+        "3": 0
+      },
+      "mean_distinct_actions": 1.0,
+      "mean_action_entropy_normalized": 0.0,
+      "mean_preference_gain": 1.0651779591836736,
+      "mean_chosen_expected_utility": 1.206446752045321,
+      "mean_chosen_info_gain": 0.1566101347673233,
+      "mean_belief_entropy_reduction": 0.41423198648496434
+    },
+    "The New Founder Class": {
+      "part": 2,
+      "codes": [
+        "M29",
+        "M30",
+        "M31",
+        "M32",
+        "M33",
+        "M34",
+        "M35",
+        "M36"
+      ],
+      "models": 8,
+      "thresholds_passed": 0,
+      "distinct_actions_counts": {
+        "1": 5,
+        "2": 3,
+        "3": 0
+      },
+      "mean_distinct_actions": 1.375,
+      "mean_action_entropy_normalized": 0.14079667836131662,
+      "mean_preference_gain": 1.5800227777777778,
+      "mean_chosen_expected_utility": 1.2139009603423467,
+      "mean_chosen_info_gain": 0.24335938402684498,
+      "mean_belief_entropy_reduction": 0.019399447737244703
+    },
+    "What We Buy, Watch, and Play": {
+      "part": 2,
+      "codes": [
+        "M37",
+        "M38",
+        "M39",
+        "M40",
+        "M41",
+        "M42",
+        "M43",
+        "M44",
+        "M45",
+        "M46"
+      ],
+      "models": 10,
+      "thresholds_passed": 1,
+      "distinct_actions_counts": {
+        "1": 6,
+        "2": 4,
+        "3": 0
+      },
+      "mean_distinct_actions": 1.4,
+      "mean_action_entropy_normalized": 0.18244706865703808,
+      "mean_preference_gain": 0.8441113333333334,
+      "mean_chosen_expected_utility": 0.9568506578856761,
+      "mean_chosen_info_gain": 0.23752365325828734,
+      "mean_belief_entropy_reduction": 0.11817714656863379
+    }
+  },
+  "models": {
+    "M01": {
+      "code": "M01",
+      "number": 1,
+      "model_name": "Cost-Down Learning Curve",
+      "title": "Cost down everything",
+      "section": "Intelligence Gets Physical",
+      "part": 1,
+      "contributors": [
+        "Jess Leão"
+      ],
+      "idea_kind": "prescription",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        0,
+        12
+      ],
+      "observation_counts": [
+        5,
+        1,
+        6
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.16666666666666666,
+      "prior_expected_preference": -0.9099999999999999,
+      "preference_gain": 1.0766666666666667,
+      "mean_chosen_expected_utility": 1.0376543110976792,
+      "mean_chosen_info_gain": 0.12349283767410314,
+      "mean_chosen_neg_efe": 1.1611471487717824,
+      "policy_entropy_normalized_mean": 0.5470296351034685,
+      "max_policy_prob_mean": 0.7365372727314631,
+      "belief_entropy_initial": 0.22559600719390988,
+      "belief_entropy_final": 0.10377370179553666,
+      "belief_entropy_mean": 0.3216420298831359,
+      "belief_entropy_reduction": 0.12182230539837322,
+      "efe_recomputation_max_abs_error": 2.297244994231562e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M02": {
+      "code": "M02",
+      "number": 2,
+      "model_name": "Atoms-in-the-Loop Hardware Studio",
+      "title": "Superhuman hardware engineering",
+      "section": "Intelligence Gets Physical",
+      "part": 1,
+      "contributors": [
+        "Christian Keil"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 14,
+      "action_counts": [
+        0,
+        0,
+        14
+      ],
+      "observation_counts": [
+        4,
+        2,
+        8
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.7142857142857143,
+      "prior_expected_preference": -0.8749999999999996,
+      "preference_gain": 1.589285714285714,
+      "mean_chosen_expected_utility": 1.1082710353549918,
+      "mean_chosen_info_gain": 0.17450777279244,
+      "mean_chosen_neg_efe": 1.282778808147432,
+      "policy_entropy_normalized_mean": 0.2793122325040586,
+      "max_policy_prob_mean": 0.9172390231064388,
+      "belief_entropy_initial": 0.7871203409965892,
+      "belief_entropy_final": 0.12023710401221105,
+      "belief_entropy_mean": 0.5118543824319908,
+      "belief_entropy_reduction": 0.6668832369843782,
+      "efe_recomputation_max_abs_error": 1.8265027612596185e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M03": {
+      "code": "M03",
+      "number": 3,
+      "model_name": "Machine-Ergonomic Factory Retrofitter",
+      "title": "Machine ergonomics",
+      "section": "Intelligence Gets Physical",
+      "part": 1,
+      "contributors": [
+        "Will Bitsky"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 16,
+      "action_counts": [
+        0,
+        0,
+        16
+      ],
+      "observation_counts": [
+        5,
+        2,
+        9
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.84375,
+      "prior_expected_preference": -0.47550000000000003,
+      "preference_gain": 1.31925,
+      "mean_chosen_expected_utility": 1.1347774691728876,
+      "mean_chosen_info_gain": 0.1806894569868767,
+      "mean_chosen_neg_efe": 1.3154669261597642,
+      "policy_entropy_normalized_mean": 0.30925296889855636,
+      "max_policy_prob_mean": 0.895928043872118,
+      "belief_entropy_initial": 0.32481784739061675,
+      "belief_entropy_final": 0.22983558014631897,
+      "belief_entropy_mean": 0.5306582304942081,
+      "belief_entropy_reduction": 0.09498226724429779,
+      "efe_recomputation_max_abs_error": 1.8585811600857483e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M04": {
+      "code": "M04",
+      "number": 4,
+      "model_name": "Physical Design Verification Loop",
+      "title": "The next killer model use case is physical design",
+      "section": "Intelligence Gets Physical",
+      "part": 1,
+      "contributors": [
+        "Shangda Xu"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 10,
+      "action_counts": [
+        0,
+        0,
+        10
+      ],
+      "observation_counts": [
+        3,
+        2,
+        5
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.5800000000000001,
+      "prior_expected_preference": -0.3749000000000002,
+      "preference_gain": 0.9549000000000003,
+      "mean_chosen_expected_utility": 1.1351690843740236,
+      "mean_chosen_info_gain": 0.22056985742851293,
+      "mean_chosen_neg_efe": 1.3557389418025365,
+      "policy_entropy_normalized_mean": 0.5562120142066412,
+      "max_policy_prob_mean": 0.7581102252006531,
+      "belief_entropy_initial": 0.7930415468903226,
+      "belief_entropy_final": 0.1543094349974582,
+      "belief_entropy_mean": 0.552559359050332,
+      "belief_entropy_reduction": 0.6387321118928644,
+      "efe_recomputation_max_abs_error": 1.8023992942595157e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M05": {
+      "code": "M05",
+      "number": 5,
+      "model_name": "Bits-to-Atoms Crossing",
+      "title": "Bits are the wedge, atoms are the prize",
+      "section": "Intelligence Gets Physical",
+      "part": 1,
+      "contributors": [
+        "Troy Kirwin"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 18,
+      "action_counts": [
+        0,
+        1,
+        17
+      ],
+      "observation_counts": [
+        5,
+        1,
+        12
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.9444444444444444,
+      "action_entropy_normalized": 0.19530015947347854,
+      "action_switch_rate": 0.058823529411764705,
+      "mean_observed_preference": 1.1166666666666665,
+      "prior_expected_preference": -0.5221500000000002,
+      "preference_gain": 1.6388166666666666,
+      "mean_chosen_expected_utility": 1.3229884836009802,
+      "mean_chosen_info_gain": 0.14248228585615566,
+      "mean_chosen_neg_efe": 1.4654707694571358,
+      "policy_entropy_normalized_mean": 0.5566025659900137,
+      "max_policy_prob_mean": 0.7792836229006449,
+      "belief_entropy_initial": 0.2781203866436447,
+      "belief_entropy_final": 0.05261047792973942,
+      "belief_entropy_mean": 0.3222351278867708,
+      "belief_entropy_reduction": 0.22550990871390528,
+      "efe_recomputation_max_abs_error": 2.283808019365452e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M06": {
+      "code": "M06",
+      "number": 6,
+      "model_name": "Self-Improving Harness",
+      "title": "AI applications will become self-improving harnesses",
+      "section": "The Company That Learns",
+      "part": 1,
+      "contributors": [
+        "Fabrizio Serafini"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 20,
+      "action_counts": [
+        0,
+        0,
+        20
+      ],
+      "observation_counts": [
+        5,
+        2,
+        13
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 1.0799999999999998,
+      "prior_expected_preference": -0.7143200000000001,
+      "preference_gain": 1.79432,
+      "mean_chosen_expected_utility": 1.2018288206298136,
+      "mean_chosen_info_gain": 0.17371028213461853,
+      "mean_chosen_neg_efe": 1.3755391027644321,
+      "policy_entropy_normalized_mean": 0.35241068408606546,
+      "max_policy_prob_mean": 0.8807177364826202,
+      "belief_entropy_initial": 0.25280247680149476,
+      "belief_entropy_final": 0.16090691189686623,
+      "belief_entropy_mean": 0.41179127089509715,
+      "belief_entropy_reduction": 0.09189556490462852,
+      "efe_recomputation_max_abs_error": 2.5880932019717307e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M07": {
+      "code": "M07",
+      "number": 7,
+      "model_name": "Goal-to-Experiment Business Loop",
+      "title": "Every team operates like engineering",
+      "section": "The Company That Learns",
+      "part": 1,
+      "contributors": [
+        "Seema Amble"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        7,
+        5
+      ],
+      "observation_counts": [
+        4,
+        2,
+        6
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.5833333333333334,
+      "action_entropy_normalized": 0.6182283531662821,
+      "action_switch_rate": 0.45454545454545453,
+      "mean_observed_preference": 0.20000000000000007,
+      "prior_expected_preference": -0.9887999999999999,
+      "preference_gain": 1.1888,
+      "mean_chosen_expected_utility": 0.811606057625997,
+      "mean_chosen_info_gain": 0.2316509864186588,
+      "mean_chosen_neg_efe": 1.0432570440446558,
+      "policy_entropy_normalized_mean": 0.40731486159490743,
+      "max_policy_prob_mean": 0.7625926981369654,
+      "belief_entropy_initial": 0.7686871288125595,
+      "belief_entropy_final": 0.30795716946154933,
+      "belief_entropy_mean": 0.5596032142324593,
+      "belief_entropy_reduction": 0.4607299593510102,
+      "efe_recomputation_max_abs_error": 1.6362112381651528e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": true,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": true,
+      "gamma": 16.0
+    },
+    "M08": {
+      "code": "M08",
+      "number": 8,
+      "model_name": "Sovereign Enterprise Reward Model",
+      "title": "In 2027, enterprises will take back ownership of their intelligence",
+      "section": "The Company That Learns",
+      "part": 1,
+      "contributors": [
+        "Angela Strange",
+        "James da Costa"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        0,
+        12
+      ],
+      "observation_counts": [
+        5,
+        1,
+        6
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.09166666666666658,
+      "prior_expected_preference": -0.92031,
+      "preference_gain": 1.0119766666666665,
+      "mean_chosen_expected_utility": 1.0495682354035203,
+      "mean_chosen_info_gain": 0.21915491044283994,
+      "mean_chosen_neg_efe": 1.2687231458463601,
+      "policy_entropy_normalized_mean": 0.3559411767986646,
+      "max_policy_prob_mean": 0.8511243412892023,
+      "belief_entropy_initial": 0.2890734701325431,
+      "belief_entropy_final": 0.23491243750080076,
+      "belief_entropy_mean": 0.48035015038810186,
+      "belief_entropy_reduction": 0.05416103263174232,
+      "efe_recomputation_max_abs_error": 1.8462588347034625e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M09": {
+      "code": "M09",
+      "number": 9,
+      "model_name": "Coordination-Aware Change Agent",
+      "title": "Human coordination becomes a model capability",
+      "section": "The Company That Learns",
+      "part": 1,
+      "contributors": [
+        "Anish Acharya"
+      ],
+      "idea_kind": "thesis",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        1,
+        11
+      ],
+      "observation_counts": [
+        5,
+        1,
+        6
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.9166666666666666,
+      "action_entropy_normalized": 0.2610893633857883,
+      "action_switch_rate": 0.09090909090909091,
+      "mean_observed_preference": 0.14166666666666683,
+      "prior_expected_preference": -0.8102999999999998,
+      "preference_gain": 0.9519666666666666,
+      "mean_chosen_expected_utility": 1.1033696037984237,
+      "mean_chosen_info_gain": 0.2109711106803631,
+      "mean_chosen_neg_efe": 1.3143407144787869,
+      "policy_entropy_normalized_mean": 0.6257738167553676,
+      "max_policy_prob_mean": 0.6601071506738663,
+      "belief_entropy_initial": 0.2783534366265961,
+      "belief_entropy_final": 0.25171509002824,
+      "belief_entropy_mean": 0.4878585527943848,
+      "belief_entropy_reduction": 0.026638346598356122,
+      "efe_recomputation_max_abs_error": 1.2994735565374782e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M10": {
+      "code": "M10",
+      "number": 10,
+      "model_name": "Verifiable Cross-Enterprise Delegation",
+      "title": "Unlocking multi-enterprise agents",
+      "section": "The Company That Learns",
+      "part": 1,
+      "contributors": [
+        "Christian Crowley"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 12,
+      "action_counts": [
+        1,
+        0,
+        11
+      ],
+      "observation_counts": [
+        3,
+        2,
+        7
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.9166666666666666,
+      "action_entropy_normalized": 0.2610893633857883,
+      "action_switch_rate": 0.18181818181818182,
+      "mean_observed_preference": 0.8500000000000001,
+      "prior_expected_preference": -0.4984999999999998,
+      "preference_gain": 1.3484999999999998,
+      "mean_chosen_expected_utility": 1.4162489314776223,
+      "mean_chosen_info_gain": 0.24182182445835484,
+      "mean_chosen_neg_efe": 1.6580707559359773,
+      "policy_entropy_normalized_mean": 0.13265535528554034,
+      "max_policy_prob_mean": 0.9507676313320795,
+      "belief_entropy_initial": 0.6250821075469477,
+      "belief_entropy_final": 0.16387637092097523,
+      "belief_entropy_mean": 0.43729922499759616,
+      "belief_entropy_reduction": 0.4612057366259725,
+      "efe_recomputation_max_abs_error": 2.7422155657319536e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M11": {
+      "code": "M11",
+      "number": 11,
+      "model_name": "Engineered Serendipity Broker",
+      "title": "The agentic watercooler engineers serendipity",
+      "section": "The Company That Learns",
+      "part": 1,
+      "contributors": [
+        "Maggie Hsu"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        0,
+        12
+      ],
+      "observation_counts": [
+        5,
+        1,
+        6
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.4583333333333333,
+      "prior_expected_preference": -0.7046800000000003,
+      "preference_gain": 1.1630133333333337,
+      "mean_chosen_expected_utility": 1.3881365451611896,
+      "mean_chosen_info_gain": 0.24065911500017786,
+      "mean_chosen_neg_efe": 1.6287956601613676,
+      "policy_entropy_normalized_mean": 0.3277180423635867,
+      "max_policy_prob_mean": 0.8764367153247198,
+      "belief_entropy_initial": 0.22642889864761065,
+      "belief_entropy_final": 0.3166495890517432,
+      "belief_entropy_mean": 0.5071761007788463,
+      "belief_entropy_reduction": -0.09022069040413253,
+      "efe_recomputation_max_abs_error": 1.8345664964947161e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M12": {
+      "code": "M12",
+      "number": 12,
+      "model_name": "Mutual-Consent Introduction Agent",
+      "title": "Agents close the gap between people who should know each other",
+      "section": "The Company That Learns",
+      "part": 1,
+      "contributors": [
+        "Erik Torenberg"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        12,
+        0
+      ],
+      "observation_counts": [
+        3,
+        3,
+        6
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.5500000000000002,
+      "prior_expected_preference": -0.81088,
+      "preference_gain": 1.3608800000000003,
+      "mean_chosen_expected_utility": 1.1549644360752886,
+      "mean_chosen_info_gain": 0.27769246248831664,
+      "mean_chosen_neg_efe": 1.4326568985636052,
+      "policy_entropy_normalized_mean": 0.2916109965020071,
+      "max_policy_prob_mean": 0.8076244791348776,
+      "belief_entropy_initial": 0.7361617052526305,
+      "belief_entropy_final": 0.638110365719763,
+      "belief_entropy_mean": 0.5174102699731887,
+      "belief_entropy_reduction": 0.09805133953286749,
+      "efe_recomputation_max_abs_error": 1.6830421278868357e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M13": {
+      "code": "M13",
+      "number": 13,
+      "model_name": "Frontier-Task Swarm Allocator",
+      "title": "A swarm will be useful only at the frontier",
+      "section": "The Company That Learns",
+      "part": 1,
+      "contributors": [
+        "Andrew Tretyakov"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 12,
+      "action_counts": [
+        9,
+        3,
+        0
+      ],
+      "observation_counts": [
+        9,
+        3,
+        0
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.75,
+      "action_entropy_normalized": 0.5118595071429147,
+      "action_switch_rate": 0.45454545454545453,
+      "mean_observed_preference": 1.6500000000000001,
+      "prior_expected_preference": 0.8914000000000002,
+      "preference_gain": 0.7585999999999999,
+      "mean_chosen_expected_utility": 1.3995927469250669,
+      "mean_chosen_info_gain": 0.21861884639094484,
+      "mean_chosen_neg_efe": 1.6182115933160117,
+      "policy_entropy_normalized_mean": 0.7821497189325711,
+      "max_policy_prob_mean": 0.587327150007089,
+      "belief_entropy_initial": 0.6950251485262214,
+      "belief_entropy_final": 0.11688567262954794,
+      "belief_entropy_mean": 0.3155820074818871,
+      "belief_entropy_reduction": 0.5781394758966735,
+      "efe_recomputation_max_abs_error": 2.622641146476923e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": true,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": true,
+      "gamma": 16.0
+    },
+    "M14": {
+      "code": "M14",
+      "number": 14,
+      "model_name": "Scientist-Trace R&D Learner",
+      "title": "Model the scientist, not just the science: AI learns to do R&D",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "contributors": [
+        "Lisha Li"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 12,
+      "action_counts": [
+        3,
+        0,
+        9
+      ],
+      "observation_counts": [
+        4,
+        3,
+        5
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.75,
+      "action_entropy_normalized": 0.5118595071429147,
+      "action_switch_rate": 0.36363636363636365,
+      "mean_observed_preference": 0.1583333333333333,
+      "prior_expected_preference": -0.5840000000000001,
+      "preference_gain": 0.7423333333333334,
+      "mean_chosen_expected_utility": 0.7052969438984243,
+      "mean_chosen_info_gain": 0.25651870725986003,
+      "mean_chosen_neg_efe": 0.9618156511582843,
+      "policy_entropy_normalized_mean": 0.7482701093672598,
+      "max_policy_prob_mean": 0.5684782763322195,
+      "belief_entropy_initial": 0.764789752776115,
+      "belief_entropy_final": 0.8101288178414896,
+      "belief_entropy_mean": 0.5884091492829799,
+      "belief_entropy_reduction": -0.04533906506537455,
+      "efe_recomputation_max_abs_error": 9.491188945887075e-08,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": true,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": true,
+      "gamma": 16.0
+    },
+    "M15": {
+      "code": "M15",
+      "number": 15,
+      "model_name": "Bio-Computing Validation Gate",
+      "title": "We’ll see early commercial applications of bio-computing",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "contributors": [
+        "Guy Wuollet"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        3,
+        9
+      ],
+      "observation_counts": [
+        5,
+        2,
+        5
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.75,
+      "action_entropy_normalized": 0.5118595071429147,
+      "action_switch_rate": 0.2727272727272727,
+      "mean_observed_preference": 0.14166666666666658,
+      "prior_expected_preference": -0.6324000000000002,
+      "preference_gain": 0.7740666666666668,
+      "mean_chosen_expected_utility": 0.4798228392571677,
+      "mean_chosen_info_gain": 0.3125429877371016,
+      "mean_chosen_neg_efe": 0.7923658269942693,
+      "policy_entropy_normalized_mean": 0.5576072305002364,
+      "max_policy_prob_mean": 0.694149469335874,
+      "belief_entropy_initial": 0.27366925566541833,
+      "belief_entropy_final": 0.8539211364163459,
+      "belief_entropy_mean": 0.5520317185893523,
+      "belief_entropy_reduction": -0.5802518807509276,
+      "efe_recomputation_max_abs_error": 1.9954962970913925e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": true,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": true,
+      "gamma": 16.0
+    },
+    "M16": {
+      "code": "M16",
+      "number": 16,
+      "model_name": "Phase-Infinity Evidence Loop",
+      "title": "Phase ∞: The science + services convergence",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "contributors": [
+        "Julie Yoo"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        0,
+        12
+      ],
+      "observation_counts": [
+        4,
+        2,
+        6
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.38333333333333336,
+      "prior_expected_preference": -0.5241,
+      "preference_gain": 0.9074333333333333,
+      "mean_chosen_expected_utility": 0.8816321957762878,
+      "mean_chosen_info_gain": 0.2593230114759579,
+      "mean_chosen_neg_efe": 1.1409552072522458,
+      "policy_entropy_normalized_mean": 0.5932687557392236,
+      "max_policy_prob_mean": 0.6698365956544876,
+      "belief_entropy_initial": 0.7553106370861812,
+      "belief_entropy_final": 0.26305685095545905,
+      "belief_entropy_mean": 0.5262611688618198,
+      "belief_entropy_reduction": 0.4922537861307221,
+      "efe_recomputation_max_abs_error": 1.8453364347692514e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M17": {
+      "code": "M17",
+      "number": 17,
+      "model_name": "Hospital Physical-AI Task Router",
+      "title": "The physical AI revolution",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "contributors": [
+        "Eva Steinman",
+        "Daisy Wolf"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        5,
+        7
+      ],
+      "observation_counts": [
+        5,
+        2,
+        5
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.5833333333333334,
+      "action_entropy_normalized": 0.6182283531662821,
+      "action_switch_rate": 0.36363636363636365,
+      "mean_observed_preference": 0.05833333333333329,
+      "prior_expected_preference": -0.5676200000000001,
+      "preference_gain": 0.6259533333333334,
+      "mean_chosen_expected_utility": 0.6310900638190916,
+      "mean_chosen_info_gain": 0.297860121362648,
+      "mean_chosen_neg_efe": 0.9289501851817397,
+      "policy_entropy_normalized_mean": 0.7340058304268976,
+      "max_policy_prob_mean": 0.5641746297478676,
+      "belief_entropy_initial": 0.22764919784618962,
+      "belief_entropy_final": 0.7663211621904434,
+      "belief_entropy_mean": 0.5247057226960391,
+      "belief_entropy_reduction": -0.5386719643442538,
+      "efe_recomputation_max_abs_error": 2.259996878528625e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": true,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": true,
+      "gamma": 16.0
+    },
+    "M18": {
+      "code": "M18",
+      "number": 18,
+      "model_name": "Brain-Interface Translation Cycle",
+      "title": "The brain’s breakout year",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "contributors": [
+        "Zak Doric"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 12,
+      "action_counts": [
+        6,
+        6,
+        0
+      ],
+      "observation_counts": [
+        5,
+        2,
+        5
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.5,
+      "action_entropy_normalized": 0.6309297535714574,
+      "action_switch_rate": 0.6363636363636364,
+      "mean_observed_preference": 0.16666666666666674,
+      "prior_expected_preference": -0.40502000000000005,
+      "preference_gain": 0.5716866666666668,
+      "mean_chosen_expected_utility": 0.7435018744727387,
+      "mean_chosen_info_gain": 0.28950632834992457,
+      "mean_chosen_neg_efe": 1.0330082028226635,
+      "policy_entropy_normalized_mean": 0.8748611985984399,
+      "max_policy_prob_mean": 0.5146179323395094,
+      "belief_entropy_initial": 0.24512314537251836,
+      "belief_entropy_final": 0.7718723435092327,
+      "belief_entropy_mean": 0.5174534658718997,
+      "belief_entropy_reduction": -0.5267491981367144,
+      "efe_recomputation_max_abs_error": 1.7749808511879905e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": true,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": true,
+      "gamma": 16.0
+    },
+    "M19": {
+      "code": "M19",
+      "number": 19,
+      "model_name": "Inverse-Question World Model",
+      "title": "AI will start to see straight to the answer",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "contributors": [
+        "Scott Duke Kominers"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        0,
+        12
+      ],
+      "observation_counts": [
+        4,
+        2,
+        6
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.6666666666666666,
+      "prior_expected_preference": -0.42099999999999993,
+      "preference_gain": 1.0876666666666666,
+      "mean_chosen_expected_utility": 1.6144187724434957,
+      "mean_chosen_info_gain": 0.17632090972103007,
+      "mean_chosen_neg_efe": 1.7907396821645258,
+      "policy_entropy_normalized_mean": 0.32802243282126,
+      "max_policy_prob_mean": 0.8805628617604574,
+      "belief_entropy_initial": 0.7526302770929775,
+      "belief_entropy_final": 0.1678353587994688,
+      "belief_entropy_mean": 0.5127552426765233,
+      "belief_entropy_reduction": 0.5847949182935087,
+      "efe_recomputation_max_abs_error": 1.6031581595576938e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M20": {
+      "code": "M20",
+      "number": 20,
+      "model_name": "Model-Formulation Search Loop",
+      "title": "AI-assisted mathematical modeling",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "contributors": [
+        "Tim Roughgarden"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 10,
+      "action_counts": [
+        0,
+        0,
+        10
+      ],
+      "observation_counts": [
+        3,
+        2,
+        5
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.5,
+      "prior_expected_preference": -0.6075,
+      "preference_gain": 1.1075,
+      "mean_chosen_expected_utility": 1.275716357607057,
+      "mean_chosen_info_gain": 0.18379969714666927,
+      "mean_chosen_neg_efe": 1.4595160547537263,
+      "policy_entropy_normalized_mean": 0.23420992687624928,
+      "max_policy_prob_mean": 0.9338180422782898,
+      "belief_entropy_initial": 0.8026488532491071,
+      "belief_entropy_final": 0.09785978301914035,
+      "belief_entropy_mean": 0.528261900024199,
+      "belief_entropy_reduction": 0.7047890702299667,
+      "efe_recomputation_max_abs_error": 1.8279171132284944e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M21": {
+      "code": "M21",
+      "number": 21,
+      "model_name": "Anomaly-Replication Paradigm Probe",
+      "title": "Cracks in the scientific paradigm begin to show",
+      "section": "Life, Reengineered",
+      "part": 1,
+      "contributors": [
+        "Tom Hollands"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 20,
+      "action_counts": [
+        0,
+        20,
+        0
+      ],
+      "observation_counts": [
+        5,
+        3,
+        12
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.775,
+      "prior_expected_preference": -0.61175,
+      "preference_gain": 1.3867500000000001,
+      "mean_chosen_expected_utility": 1.1464132850589581,
+      "mean_chosen_info_gain": 0.191868405459312,
+      "mean_chosen_neg_efe": 1.33828169051827,
+      "policy_entropy_normalized_mean": 0.39888029348489457,
+      "max_policy_prob_mean": 0.8025179415941238,
+      "belief_entropy_initial": 0.23438012519199203,
+      "belief_entropy_final": 0.16253430522263207,
+      "belief_entropy_mean": 0.4360659735921062,
+      "belief_entropy_reduction": 0.07184581996935996,
+      "efe_recomputation_max_abs_error": 2.70243481592658e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M22": {
+      "code": "M22",
+      "number": 22,
+      "model_name": "Continuous-Efficacy Defense Stack",
+      "title": "The cyber stack (finally) gets rebuilt for efficacy",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "contributors": [
+        "Stephenie Zhang"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        0,
+        12
+      ],
+      "observation_counts": [
+        4,
+        2,
+        6
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.4166666666666667,
+      "prior_expected_preference": -0.67625,
+      "preference_gain": 1.0929166666666668,
+      "mean_chosen_expected_utility": 1.4414309049357545,
+      "mean_chosen_info_gain": 0.17303999655220423,
+      "mean_chosen_neg_efe": 1.6144709014879588,
+      "policy_entropy_normalized_mean": 0.08638292529213704,
+      "max_policy_prob_mean": 0.9792427023251852,
+      "belief_entropy_initial": 0.8185313010160761,
+      "belief_entropy_final": 0.21500321176011505,
+      "belief_entropy_mean": 0.5296692970851572,
+      "belief_entropy_reduction": 0.603528089255961,
+      "efe_recomputation_max_abs_error": 1.8000733170708827e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M23": {
+      "code": "M23",
+      "number": 23,
+      "model_name": "Containment-and-Monitor Gate",
+      "title": "AI Safety becomes AI Security",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "contributors": [
+        "Owen Colby"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        0,
+        12
+      ],
+      "observation_counts": [
+        4,
+        2,
+        6
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.4166666666666667,
+      "prior_expected_preference": -0.3345,
+      "preference_gain": 0.7511666666666668,
+      "mean_chosen_expected_utility": 1.2418322145662388,
+      "mean_chosen_info_gain": 0.15591843409618625,
+      "mean_chosen_neg_efe": 1.3977506486624252,
+      "policy_entropy_normalized_mean": 0.2737951453648256,
+      "max_policy_prob_mean": 0.9007444183031718,
+      "belief_entropy_initial": 0.7969563590676947,
+      "belief_entropy_final": 0.21701491370964807,
+      "belief_entropy_mean": 0.527645740521106,
+      "belief_entropy_reduction": 0.5799414453580466,
+      "efe_recomputation_max_abs_error": 1.7420184511562908e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M24": {
+      "code": "M24",
+      "number": 24,
+      "model_name": "Trust-Moat Investment Game",
+      "title": "Security is the New Moat",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "contributors": [
+        "Joel de la Garza"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 16,
+      "action_counts": [
+        0,
+        16,
+        0
+      ],
+      "observation_counts": [
+        4,
+        3,
+        9
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.78125,
+      "prior_expected_preference": -0.475,
+      "preference_gain": 1.25625,
+      "mean_chosen_expected_utility": 1.2271896335285128,
+      "mean_chosen_info_gain": 0.19980137798679914,
+      "mean_chosen_neg_efe": 1.426991011515312,
+      "policy_entropy_normalized_mean": 1.0758217921826666e-05,
+      "max_policy_prob_mean": 0.9999991878867149,
+      "belief_entropy_initial": 0.8562106419828297,
+      "belief_entropy_final": 0.16077701383618265,
+      "belief_entropy_mean": 0.5287708123668307,
+      "belief_entropy_reduction": 0.6954336281466471,
+      "efe_recomputation_max_abs_error": 1.860533641595552e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M25": {
+      "code": "M25",
+      "number": 25,
+      "model_name": "Specification-First Software Rebuild",
+      "title": "The models that broke our software will rebuild it",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "contributors": [
+        "Dan Boneh",
+        "Ittai Abraham"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        12,
+        0
+      ],
+      "observation_counts": [
+        5,
+        1,
+        6
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.11666666666666659,
+      "prior_expected_preference": -1.1464000000000003,
+      "preference_gain": 1.263066666666667,
+      "mean_chosen_expected_utility": 1.2767793416905528,
+      "mean_chosen_info_gain": 0.2013318535445234,
+      "mean_chosen_neg_efe": 1.4781111952350763,
+      "policy_entropy_normalized_mean": 0.43692440701666135,
+      "max_policy_prob_mean": 0.8088777512311935,
+      "belief_entropy_initial": 0.17835234933900823,
+      "belief_entropy_final": 0.20183883125975463,
+      "belief_entropy_mean": 0.4500972249069233,
+      "belief_entropy_reduction": -0.0234864819207464,
+      "efe_recomputation_max_abs_error": 2.917860901785474e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M26": {
+      "code": "M26",
+      "number": 26,
+      "model_name": "Crypto-Agility Upgrade Planner",
+      "title": "Cryptography gets built for change",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "contributors": [
+        "Ittai Abraham",
+        "Justin Thaler"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 14,
+      "action_counts": [
+        0,
+        0,
+        14
+      ],
+      "observation_counts": [
+        5,
+        1,
+        8
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.7642857142857143,
+      "prior_expected_preference": -0.45703999999999995,
+      "preference_gain": 1.2213257142857143,
+      "mean_chosen_expected_utility": 1.4149319777307663,
+      "mean_chosen_info_gain": 0.08187436611963995,
+      "mean_chosen_neg_efe": 1.496806343850406,
+      "policy_entropy_normalized_mean": 0.5306544197551032,
+      "max_policy_prob_mean": 0.7482082375458309,
+      "belief_entropy_initial": 0.3872365494857869,
+      "belief_entropy_final": 0.09930810739888431,
+      "belief_entropy_mean": 0.3899810576122259,
+      "belief_entropy_reduction": 0.2879284420869026,
+      "efe_recomputation_max_abs_error": 1.9646162097153308e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M27": {
+      "code": "M27",
+      "number": 27,
+      "model_name": "Spec-Led Verification Workflow",
+      "title": "AI-native programming changes how we design and verify software (but leave more room for human programmers)",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "contributors": [
+        "Joachim Neu"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 10,
+      "action_counts": [
+        0,
+        0,
+        10
+      ],
+      "observation_counts": [
+        3,
+        2,
+        5
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.30000000000000016,
+      "prior_expected_preference": -0.768,
+      "preference_gain": 1.068,
+      "mean_chosen_expected_utility": 1.0496102087990569,
+      "mean_chosen_info_gain": 0.11868017694813289,
+      "mean_chosen_neg_efe": 1.1682903857471898,
+      "policy_entropy_normalized_mean": 0.3162802100179442,
+      "max_policy_prob_mean": 0.8556406497955322,
+      "belief_entropy_initial": 0.8373278440303206,
+      "belief_entropy_final": 0.11818657456804502,
+      "belief_entropy_mean": 0.48444536593376525,
+      "belief_entropy_reduction": 0.7191412694622755,
+      "efe_recomputation_max_abs_error": 1.555243089867986e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M28": {
+      "code": "M28",
+      "number": 28,
+      "model_name": "Deception-Defense Cost Raiser",
+      "title": "Making agentic hacking more costly",
+      "section": "Trust Under Fire",
+      "part": 2,
+      "contributors": [
+        "Matt Gleason"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 10,
+      "action_counts": [
+        0,
+        0,
+        10
+      ],
+      "observation_counts": [
+        4,
+        1,
+        5
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 5.551115123125783e-17,
+      "prior_expected_preference": -0.80352,
+      "preference_gain": 0.80352,
+      "mean_chosen_expected_utility": 0.793352983066365,
+      "mean_chosen_info_gain": 0.16562473812377732,
+      "mean_chosen_neg_efe": 0.9589777211901425,
+      "policy_entropy_normalized_mean": 0.3741145763500699,
+      "max_policy_prob_mean": 0.8408970355987548,
+      "belief_entropy_initial": 0.26898078906398626,
+      "belief_entropy_final": 0.23184327605832242,
+      "belief_entropy_mean": 0.539037428708079,
+      "belief_entropy_reduction": 0.03713751300566384,
+      "efe_recomputation_max_abs_error": 1.2189833276110562e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M29": {
+      "code": "M29",
+      "number": 29,
+      "model_name": "AI-Native Student Venture Launch",
+      "title": "The billion $ lemonade stand",
+      "section": "The New Founder Class",
+      "part": 2,
+      "contributors": [
+        "Jonathan Lai"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 18,
+      "action_counts": [
+        0,
+        0,
+        18
+      ],
+      "observation_counts": [
+        5,
+        1,
+        12
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 1.4722222222222223,
+      "prior_expected_preference": -0.367,
+      "preference_gain": 1.8392222222222223,
+      "mean_chosen_expected_utility": 1.6712341384347722,
+      "mean_chosen_info_gain": 0.15303317675145361,
+      "mean_chosen_neg_efe": 1.8242673151862259,
+      "policy_entropy_normalized_mean": 0.3630533811217658,
+      "max_policy_prob_mean": 0.8441208170519935,
+      "belief_entropy_initial": 0.31764000866932196,
+      "belief_entropy_final": 0.10737294910216691,
+      "belief_entropy_mean": 0.38087158963830525,
+      "belief_entropy_reduction": 0.21026705956715505,
+      "efe_recomputation_max_abs_error": 3.096440339689366e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M30": {
+      "code": "M30",
+      "number": 30,
+      "model_name": "Spiky-Specialist Team Assembly",
+      "title": "Why specialists will win in AI-native startups",
+      "section": "The New Founder Class",
+      "part": 2,
+      "contributors": [
+        "Tom Hammer"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 16,
+      "action_counts": [
+        0,
+        2,
+        14
+      ],
+      "observation_counts": [
+        4,
+        3,
+        9
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.875,
+      "action_entropy_normalized": 0.34295098019812775,
+      "action_switch_rate": 0.26666666666666666,
+      "mean_observed_preference": 1.0125,
+      "prior_expected_preference": -0.40735999999999983,
+      "preference_gain": 1.41986,
+      "mean_chosen_expected_utility": 1.269393056714991,
+      "mean_chosen_info_gain": 0.15050889439385537,
+      "mean_chosen_neg_efe": 1.4199019511088464,
+      "policy_entropy_normalized_mean": 0.23972987780154642,
+      "max_policy_prob_mean": 0.9164724238216877,
+      "belief_entropy_initial": 0.8403440543376348,
+      "belief_entropy_final": 0.12978071334047356,
+      "belief_entropy_mean": 0.4923541128386236,
+      "belief_entropy_reduction": 0.7105633409971612,
+      "efe_recomputation_max_abs_error": 2.466536936918118e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M31": {
+      "code": "M31",
+      "number": 31,
+      "model_name": "Design-Partner Discovery Loop",
+      "title": "Build with them, not for them",
+      "section": "The New Founder Class",
+      "part": 2,
+      "contributors": [
+        "Marcus Segal"
+      ],
+      "idea_kind": "prescription",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        2,
+        10
+      ],
+      "observation_counts": [
+        5,
+        2,
+        5
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.8333333333333334,
+      "action_entropy_normalized": 0.41011848630651804,
+      "action_switch_rate": 0.2727272727272727,
+      "mean_observed_preference": -0.07499999999999993,
+      "prior_expected_preference": -0.9221999999999999,
+      "preference_gain": 0.8472,
+      "mean_chosen_expected_utility": 0.7968337879747386,
+      "mean_chosen_info_gain": 0.27567323893148793,
+      "mean_chosen_neg_efe": 1.0725070269062265,
+      "policy_entropy_normalized_mean": 0.4133936922391283,
+      "max_policy_prob_mean": 0.8083702226479849,
+      "belief_entropy_initial": 0.27556697882551057,
+      "belief_entropy_final": 0.7998237539359515,
+      "belief_entropy_mean": 0.5197162433543567,
+      "belief_entropy_reduction": -0.524256775110441,
+      "efe_recomputation_max_abs_error": 2.853037601724395e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M32": {
+      "code": "M32",
+      "number": 32,
+      "model_name": "Accountable-Cofounder Escalation",
+      "title": "Your agents don’t have skin in the game",
+      "section": "The New Founder Class",
+      "part": 2,
+      "contributors": [
+        "Emily Bennett"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 10,
+      "action_counts": [
+        0,
+        0,
+        10
+      ],
+      "observation_counts": [
+        4,
+        1,
+        5
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.10000000000000005,
+      "prior_expected_preference": -1.27406,
+      "preference_gain": 1.37406,
+      "mean_chosen_expected_utility": 1.1224100884106984,
+      "mean_chosen_info_gain": 0.26635152129756545,
+      "mean_chosen_neg_efe": 1.3887616097082638,
+      "policy_entropy_normalized_mean": 0.02740769717143201,
+      "max_policy_prob_mean": 0.9947393834590912,
+      "belief_entropy_initial": 0.1899118418627164,
+      "belief_entropy_final": 0.15807565976155305,
+      "belief_entropy_mean": 0.45679755909069775,
+      "belief_entropy_reduction": 0.031836182101163346,
+      "efe_recomputation_max_abs_error": 2.97238047286541e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M33": {
+      "code": "M33",
+      "number": 33,
+      "model_name": "Permissioned Seed-Round Matching",
+      "title": "The fundraise becomes a function call",
+      "section": "The New Founder Class",
+      "part": 2,
+      "contributors": [
+        "Andrew Lee"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 8,
+      "action_counts": [
+        0,
+        8,
+        0
+      ],
+      "observation_counts": [
+        3,
+        1,
+        4
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.16249999999999998,
+      "prior_expected_preference": -1.4131299999999998,
+      "preference_gain": 1.5756299999999999,
+      "mean_chosen_expected_utility": 0.9494574898137338,
+      "mean_chosen_info_gain": 0.3006560954379793,
+      "mean_chosen_neg_efe": 1.2501135852517131,
+      "policy_entropy_normalized_mean": 0.04372583835269204,
+      "max_policy_prob_mean": 0.9904701113700867,
+      "belief_entropy_initial": 0.14992054047170433,
+      "belief_entropy_final": 0.4316004624281658,
+      "belief_entropy_mean": 0.47648339863022743,
+      "belief_entropy_reduction": -0.28167992195646147,
+      "efe_recomputation_max_abs_error": 2.0229776653835074e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M34": {
+      "code": "M34",
+      "number": 34,
+      "model_name": "Traction-First Seed Screen",
+      "title": "Revenue is the new pre-seed",
+      "section": "The New Founder Class",
+      "part": 2,
+      "contributors": [
+        "Jacqueline Young"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 14,
+      "action_counts": [
+        0,
+        2,
+        12
+      ],
+      "observation_counts": [
+        5,
+        0,
+        9
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.8571428571428571,
+      "action_entropy_normalized": 0.37330396038588726,
+      "action_switch_rate": 0.23076923076923078,
+      "mean_observed_preference": 0.65,
+      "prior_expected_preference": -1.3578400000000002,
+      "preference_gain": 2.0078400000000003,
+      "mean_chosen_expected_utility": 1.1823006215851464,
+      "mean_chosen_info_gain": 0.26674190380472745,
+      "mean_chosen_neg_efe": 1.449042525389874,
+      "policy_entropy_normalized_mean": 0.10762811587534134,
+      "max_policy_prob_mean": 0.9490258949143546,
+      "belief_entropy_initial": 0.16939943141268546,
+      "belief_entropy_final": 0.15392894549050745,
+      "belief_entropy_mean": 0.4215358637379846,
+      "belief_entropy_reduction": 0.015470485922178007,
+      "efe_recomputation_max_abs_error": 3.824289774856382e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M35": {
+      "code": "M35",
+      "number": 35,
+      "model_name": "Hiring-Manager Honeypot",
+      "title": "2027 will be the year of “DMing the hiring manager\"",
+      "section": "The New Founder Class",
+      "part": 2,
+      "contributors": [
+        "Katie Shwartz"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 16,
+      "action_counts": [
+        0,
+        0,
+        16
+      ],
+      "observation_counts": [
+        4,
+        1,
+        11
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 1.225,
+      "prior_expected_preference": -1.2208999999999999,
+      "preference_gain": 2.4459,
+      "mean_chosen_expected_utility": 1.5083146777252836,
+      "mean_chosen_info_gain": 0.24928075834882799,
+      "mean_chosen_neg_efe": 1.7575954360741115,
+      "policy_entropy_normalized_mean": 0.01887394180041434,
+      "max_policy_prob_mean": 0.9968205504119396,
+      "belief_entropy_initial": 0.1498022249588028,
+      "belief_entropy_final": 0.1469474267101386,
+      "belief_entropy_mean": 0.34174539033618356,
+      "belief_entropy_reduction": 0.002854798248664192,
+      "efe_recomputation_max_abs_error": 3.225856763933166e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M36": {
+      "code": "M36",
+      "number": 36,
+      "model_name": "Revision-History Talent Signal",
+      "title": "The hiring signal is in the edit history",
+      "section": "The New Founder Class",
+      "part": 2,
+      "contributors": [
+        "Charlie Keinath"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 9,
+      "action_counts": [
+        0,
+        0,
+        9
+      ],
+      "observation_counts": [
+        4,
+        1,
+        4
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.15000000000000002,
+      "prior_expected_preference": -0.9804700000000001,
+      "preference_gain": 1.13047,
+      "mean_chosen_expected_utility": 1.2112638220794107,
+      "mean_chosen_info_gain": 0.2846294832488629,
+      "mean_chosen_neg_efe": 1.495893305328274,
+      "policy_entropy_normalized_mean": 0.021848154287555228,
+      "max_policy_prob_mean": 0.996232251326243,
+      "belief_entropy_initial": 0.21731240597029378,
+      "belief_entropy_final": 0.22717199384175552,
+      "belief_entropy_mean": 0.49318518703036546,
+      "belief_entropy_reduction": -0.009859587871461739,
+      "efe_recomputation_max_abs_error": 2.305289317217074e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M37": {
+      "code": "M37",
+      "number": 37,
+      "model_name": "Experience-Seeking Consumer Choice",
+      "title": "Experiencemaxxing",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "contributors": [
+        "Alex Immerman"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        0,
+        12
+      ],
+      "observation_counts": [
+        4,
+        3,
+        5
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.5,
+      "prior_expected_preference": -0.4243999999999999,
+      "preference_gain": 0.9243999999999999,
+      "mean_chosen_expected_utility": 1.27255834558397,
+      "mean_chosen_info_gain": 0.2831947545224403,
+      "mean_chosen_neg_efe": 1.5557531001064102,
+      "policy_entropy_normalized_mean": 0.10199555430644537,
+      "max_policy_prob_mean": 0.972170020143191,
+      "belief_entropy_initial": 0.7517582556159402,
+      "belief_entropy_final": 0.7298924635953087,
+      "belief_entropy_mean": 0.5895424928877726,
+      "belief_entropy_reduction": 0.021865792020631547,
+      "efe_recomputation_max_abs_error": 2.2137982369496711e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M38": {
+      "code": "M38",
+      "number": 38,
+      "model_name": "Imagine-to-Make Custom Product",
+      "title": "From your imagination to real products almost instantly with AI",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "contributors": [
+        "Josh Elman"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 10,
+      "action_counts": [
+        0,
+        0,
+        10
+      ],
+      "observation_counts": [
+        3,
+        2,
+        5
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.46000000000000013,
+      "prior_expected_preference": -0.7472399999999999,
+      "preference_gain": 1.20724,
+      "mean_chosen_expected_utility": 0.9541731312179158,
+      "mean_chosen_info_gain": 0.2468361925919706,
+      "mean_chosen_neg_efe": 1.2010093238098862,
+      "policy_entropy_normalized_mean": 0.0505829549418896,
+      "max_policy_prob_mean": 0.9897955417633056,
+      "belief_entropy_initial": 0.6919300570729521,
+      "belief_entropy_final": 0.13291360987339473,
+      "belief_entropy_mean": 0.5192370770081649,
+      "belief_entropy_reduction": 0.5590164471995573,
+      "efe_recomputation_max_abs_error": 2.6760269355996513e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M39": {
+      "code": "M39",
+      "number": 39,
+      "model_name": "Pre-Intent Proactive Commerce",
+      "title": "Agents and devices unlock ‘proactive commerce’: buy before you ask",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "contributors": [
+        "Noah Levine"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        0,
+        12
+      ],
+      "observation_counts": [
+        4,
+        3,
+        5
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.5333333333333333,
+      "prior_expected_preference": -0.20880000000000007,
+      "preference_gain": 0.7421333333333334,
+      "mean_chosen_expected_utility": 1.1237896623228056,
+      "mean_chosen_info_gain": 0.300162643618649,
+      "mean_chosen_neg_efe": 1.4239523059414545,
+      "policy_entropy_normalized_mean": 0.13680904601836838,
+      "max_policy_prob_mean": 0.9580189834038416,
+      "belief_entropy_initial": 0.7059222742087691,
+      "belief_entropy_final": 0.7957106741182806,
+      "belief_entropy_mean": 0.6065986876330132,
+      "belief_entropy_reduction": -0.08978839990951148,
+      "efe_recomputation_max_abs_error": 1.4966843853159162e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M40": {
+      "code": "M40",
+      "number": 40,
+      "model_name": "Agentic Marketplace Mechanism",
+      "title": "Mechanism design by agents becomes real",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "contributors": [
+        "Pranav Garimidi"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 15,
+      "action_counts": [
+        0,
+        0,
+        15
+      ],
+      "observation_counts": [
+        5,
+        2,
+        8
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.4133333333333333,
+      "prior_expected_preference": -0.6773600000000002,
+      "preference_gain": 1.0906933333333335,
+      "mean_chosen_expected_utility": 1.0110854552047575,
+      "mean_chosen_info_gain": 0.18631859019036315,
+      "mean_chosen_neg_efe": 1.1974040453951207,
+      "policy_entropy_normalized_mean": 0.023835523483363326,
+      "max_policy_prob_mean": 0.9954234719276428,
+      "belief_entropy_initial": 0.30582455131861264,
+      "belief_entropy_final": 0.14716265114239627,
+      "belief_entropy_mean": 0.48864301369917823,
+      "belief_entropy_reduction": 0.15866190017621637,
+      "efe_recomputation_max_abs_error": 1.9126340722319668e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M41": {
+      "code": "M41",
+      "number": 41,
+      "model_name": "Tiny-Network Trust Filter",
+      "title": "The rise of the tiny social network",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "contributors": [
+        "Joshua Lu"
+      ],
+      "idea_kind": "prediction_and_prescription",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        0,
+        12
+      ],
+      "observation_counts": [
+        4,
+        3,
+        5
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.16666666666666655,
+      "prior_expected_preference": -0.54112,
+      "preference_gain": 0.7077866666666666,
+      "mean_chosen_expected_utility": 0.8533950599547505,
+      "mean_chosen_info_gain": 0.2565525837892958,
+      "mean_chosen_neg_efe": 1.1099476437440463,
+      "policy_entropy_normalized_mean": 1.6667118060033102e-05,
+      "max_policy_prob_mean": 0.9999986588954926,
+      "belief_entropy_initial": 0.7409603623994326,
+      "belief_entropy_final": 0.7294532593755287,
+      "belief_entropy_mean": 0.6306261786036766,
+      "belief_entropy_reduction": 0.011507103023903897,
+      "efe_recomputation_max_abs_error": 1.7095052173843328e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M42": {
+      "code": "M42",
+      "number": 42,
+      "model_name": "Conversational Offline Marketplace",
+      "title": "AI will bring the rest of the offline world online",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "contributors": [
+        "Kenan Saleh"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 14,
+      "action_counts": [
+        0,
+        2,
+        12
+      ],
+      "observation_counts": [
+        5,
+        2,
+        7
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.8571428571428571,
+      "action_entropy_normalized": 0.37330396038588726,
+      "action_switch_rate": 0.23076923076923078,
+      "mean_observed_preference": 0.39999999999999997,
+      "prior_expected_preference": -0.81536,
+      "preference_gain": 1.21536,
+      "mean_chosen_expected_utility": 1.102914576110202,
+      "mean_chosen_info_gain": 0.22953748009873912,
+      "mean_chosen_neg_efe": 1.332452056208941,
+      "policy_entropy_normalized_mean": 0.4102569257102802,
+      "max_policy_prob_mean": 0.805530479976109,
+      "belief_entropy_initial": 0.2288334868545884,
+      "belief_entropy_final": 0.13960166681986197,
+      "belief_entropy_mean": 0.46812382854782386,
+      "belief_entropy_reduction": 0.08923182003472643,
+      "efe_recomputation_max_abs_error": 2.0556722923892323e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M43": {
+      "code": "M43",
+      "number": 43,
+      "model_name": "Lab-to-Media Distribution Funnel",
+      "title": "Research media as access",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "contributors": [
+        "Steven Xiao"
+      ],
+      "idea_kind": "prescription",
+      "timesteps": 12,
+      "action_counts": [
+        6,
+        0,
+        6
+      ],
+      "observation_counts": [
+        5,
+        1,
+        6
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.5,
+      "action_entropy_normalized": 0.6309297535714574,
+      "action_switch_rate": 0.45454545454545453,
+      "mean_observed_preference": 0.008333333333333276,
+      "prior_expected_preference": -0.7566000000000002,
+      "preference_gain": 0.7649333333333335,
+      "mean_chosen_expected_utility": 0.8989433507164778,
+      "mean_chosen_info_gain": 0.15838124555611818,
+      "mean_chosen_neg_efe": 1.057324596272596,
+      "policy_entropy_normalized_mean": 0.835255064146863,
+      "max_policy_prob_mean": 0.5216988325119019,
+      "belief_entropy_initial": 0.28387426891697337,
+      "belief_entropy_final": 0.19603713457173247,
+      "belief_entropy_mean": 0.44873111221969436,
+      "belief_entropy_reduction": 0.0878371343452409,
+      "efe_recomputation_max_abs_error": 1.1679345535142716e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": true,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": true,
+      "gamma": 16.0
+    },
+    "M44": {
+      "code": "M44",
+      "number": 44,
+      "model_name": "Media-Cycle Position Tracker",
+      "title": "New media gets old (and that’s a good thing)",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "contributors": [
+        "Elena Burger"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        10,
+        2
+      ],
+      "observation_counts": [
+        4,
+        4,
+        4
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.8333333333333334,
+      "action_entropy_normalized": 0.41011848630651804,
+      "action_switch_rate": 0.2727272727272727,
+      "mean_observed_preference": 0.16666666666666663,
+      "prior_expected_preference": 0.09960000000000002,
+      "preference_gain": 0.06706666666666661,
+      "mean_chosen_expected_utility": 0.5827496007830758,
+      "mean_chosen_info_gain": 0.3240626673796398,
+      "mean_chosen_neg_efe": 0.9068122681627157,
+      "policy_entropy_normalized_mean": 0.4686184470737061,
+      "max_policy_prob_mean": 0.766714965303739,
+      "belief_entropy_initial": 0.4229723529086538,
+      "belief_entropy_final": 0.5850894755037414,
+      "belief_entropy_mean": 0.6207194379873169,
+      "belief_entropy_reduction": -0.16211712259508754,
+      "efe_recomputation_max_abs_error": 1.7528576279346453e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M45": {
+      "code": "M45",
+      "number": 45,
+      "model_name": "Taste-Details Craft Loop",
+      "title": "We move from vibe-coding to vibe-crafting",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "contributors": [
+        "Robert Hackett"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        2,
+        10
+      ],
+      "observation_counts": [
+        4,
+        3,
+        5
+      ],
+      "distinct_actions": 2,
+      "max_action_share": 0.8333333333333334,
+      "action_entropy_normalized": 0.41011848630651804,
+      "action_switch_rate": 0.36363636363636365,
+      "mean_observed_preference": 0.22500000000000006,
+      "prior_expected_preference": -0.8647999999999998,
+      "preference_gain": 1.0897999999999999,
+      "mean_chosen_expected_utility": 0.9703315281995176,
+      "mean_chosen_info_gain": 0.20985245370176542,
+      "mean_chosen_neg_efe": 1.180183981901283,
+      "policy_entropy_normalized_mean": 0.3613773168554182,
+      "max_policy_prob_mean": 0.8247692833344141,
+      "belief_entropy_initial": 0.7343406069354541,
+      "belief_entropy_final": 0.8426602748392112,
+      "belief_entropy_mean": 0.5522956332191343,
+      "belief_entropy_reduction": -0.10831966790375713,
+      "efe_recomputation_max_abs_error": 2.108949705981189e-07,
+      "checks": {
+        "distinct_actions": true,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    },
+    "M46": {
+      "code": "M46",
+      "number": 46,
+      "model_name": "Voice-to-Writing Thought Loop",
+      "title": "We’re entering the fourth age of orality",
+      "section": "What We Buy, Watch, and Play",
+      "part": 2,
+      "contributors": [
+        "Tim Sullivan"
+      ],
+      "idea_kind": "prediction",
+      "timesteps": 12,
+      "action_counts": [
+        0,
+        0,
+        12
+      ],
+      "observation_counts": [
+        4,
+        2,
+        6
+      ],
+      "distinct_actions": 1,
+      "max_action_share": 1.0,
+      "action_entropy_normalized": 0.0,
+      "action_switch_rate": 0.0,
+      "mean_observed_preference": 0.19999999999999998,
+      "prior_expected_preference": -0.43170000000000003,
+      "preference_gain": 0.6317,
+      "mean_chosen_expected_utility": 0.798565868763288,
+      "mean_chosen_info_gain": 0.18033792113389222,
+      "mean_chosen_neg_efe": 0.9789037898971803,
+      "policy_entropy_normalized_mean": 0.3810643106353893,
+      "max_policy_prob_mean": 0.8587128818035126,
+      "belief_entropy_initial": 0.8370539361249064,
+      "belief_entropy_final": 0.22317747683048894,
+      "belief_entropy_mean": 0.5314271536364975,
+      "belief_entropy_reduction": 0.6138764592944175,
+      "efe_recomputation_max_abs_error": 1.6706473326966176e-07,
+      "checks": {
+        "distinct_actions": false,
+        "max_action_share": false,
+        "preference_gain": true,
+        "efe_recomputed": true
+      },
+      "thresholds_passed": false,
+      "gamma": 16.0
+    }
+  },
+  "rankings": {
+    "by_preference_gain": [
+      {
+        "code": "M35",
+        "value": 2.4459
+      },
+      {
+        "code": "M34",
+        "value": 2.0078400000000003
+      },
+      {
+        "code": "M29",
+        "value": 1.8392222222222223
+      },
+      {
+        "code": "M06",
+        "value": 1.79432
+      },
+      {
+        "code": "M05",
+        "value": 1.6388166666666666
+      },
+      {
+        "code": "M02",
+        "value": 1.589285714285714
+      },
+      {
+        "code": "M33",
+        "value": 1.5756299999999999
+      },
+      {
+        "code": "M30",
+        "value": 1.41986
+      },
+      {
+        "code": "M21",
+        "value": 1.3867500000000001
+      },
+      {
+        "code": "M32",
+        "value": 1.37406
+      },
+      {
+        "code": "M12",
+        "value": 1.3608800000000003
+      },
+      {
+        "code": "M10",
+        "value": 1.3484999999999998
+      },
+      {
+        "code": "M03",
+        "value": 1.31925
+      },
+      {
+        "code": "M25",
+        "value": 1.263066666666667
+      },
+      {
+        "code": "M24",
+        "value": 1.25625
+      },
+      {
+        "code": "M26",
+        "value": 1.2213257142857143
+      },
+      {
+        "code": "M42",
+        "value": 1.21536
+      },
+      {
+        "code": "M38",
+        "value": 1.20724
+      },
+      {
+        "code": "M07",
+        "value": 1.1888
+      },
+      {
+        "code": "M11",
+        "value": 1.1630133333333337
+      },
+      {
+        "code": "M36",
+        "value": 1.13047
+      },
+      {
+        "code": "M20",
+        "value": 1.1075
+      },
+      {
+        "code": "M22",
+        "value": 1.0929166666666668
+      },
+      {
+        "code": "M40",
+        "value": 1.0906933333333335
+      },
+      {
+        "code": "M45",
+        "value": 1.0897999999999999
+      },
+      {
+        "code": "M19",
+        "value": 1.0876666666666666
+      },
+      {
+        "code": "M01",
+        "value": 1.0766666666666667
+      },
+      {
+        "code": "M27",
+        "value": 1.068
+      },
+      {
+        "code": "M08",
+        "value": 1.0119766666666665
+      },
+      {
+        "code": "M04",
+        "value": 0.9549000000000003
+      },
+      {
+        "code": "M09",
+        "value": 0.9519666666666666
+      },
+      {
+        "code": "M37",
+        "value": 0.9243999999999999
+      },
+      {
+        "code": "M16",
+        "value": 0.9074333333333333
+      },
+      {
+        "code": "M31",
+        "value": 0.8472
+      },
+      {
+        "code": "M28",
+        "value": 0.80352
+      },
+      {
+        "code": "M15",
+        "value": 0.7740666666666668
+      },
+      {
+        "code": "M43",
+        "value": 0.7649333333333335
+      },
+      {
+        "code": "M13",
+        "value": 0.7585999999999999
+      },
+      {
+        "code": "M23",
+        "value": 0.7511666666666668
+      },
+      {
+        "code": "M14",
+        "value": 0.7423333333333334
+      },
+      {
+        "code": "M39",
+        "value": 0.7421333333333334
+      },
+      {
+        "code": "M41",
+        "value": 0.7077866666666666
+      },
+      {
+        "code": "M46",
+        "value": 0.6317
+      },
+      {
+        "code": "M17",
+        "value": 0.6259533333333334
+      },
+      {
+        "code": "M18",
+        "value": 0.5716866666666668
+      },
+      {
+        "code": "M44",
+        "value": 0.06706666666666661
+      }
+    ],
+    "by_chosen_info_gain": [
+      {
+        "code": "M44",
+        "value": 0.3240626673796398
+      },
+      {
+        "code": "M15",
+        "value": 0.3125429877371016
+      },
+      {
+        "code": "M33",
+        "value": 0.3006560954379793
+      },
+      {
+        "code": "M39",
+        "value": 0.300162643618649
+      },
+      {
+        "code": "M17",
+        "value": 0.297860121362648
+      },
+      {
+        "code": "M18",
+        "value": 0.28950632834992457
+      },
+      {
+        "code": "M36",
+        "value": 0.2846294832488629
+      },
+      {
+        "code": "M37",
+        "value": 0.2831947545224403
+      },
+      {
+        "code": "M12",
+        "value": 0.27769246248831664
+      },
+      {
+        "code": "M31",
+        "value": 0.27567323893148793
+      },
+      {
+        "code": "M34",
+        "value": 0.26674190380472745
+      },
+      {
+        "code": "M32",
+        "value": 0.26635152129756545
+      },
+      {
+        "code": "M16",
+        "value": 0.2593230114759579
+      },
+      {
+        "code": "M41",
+        "value": 0.2565525837892958
+      },
+      {
+        "code": "M14",
+        "value": 0.25651870725986003
+      },
+      {
+        "code": "M35",
+        "value": 0.24928075834882799
+      },
+      {
+        "code": "M38",
+        "value": 0.2468361925919706
+      },
+      {
+        "code": "M10",
+        "value": 0.24182182445835484
+      },
+      {
+        "code": "M11",
+        "value": 0.24065911500017786
+      },
+      {
+        "code": "M07",
+        "value": 0.2316509864186588
+      },
+      {
+        "code": "M42",
+        "value": 0.22953748009873912
+      },
+      {
+        "code": "M04",
+        "value": 0.22056985742851293
+      },
+      {
+        "code": "M08",
+        "value": 0.21915491044283994
+      },
+      {
+        "code": "M13",
+        "value": 0.21861884639094484
+      },
+      {
+        "code": "M09",
+        "value": 0.2109711106803631
+      },
+      {
+        "code": "M45",
+        "value": 0.20985245370176542
+      },
+      {
+        "code": "M25",
+        "value": 0.2013318535445234
+      },
+      {
+        "code": "M24",
+        "value": 0.19980137798679914
+      },
+      {
+        "code": "M21",
+        "value": 0.191868405459312
+      },
+      {
+        "code": "M40",
+        "value": 0.18631859019036315
+      },
+      {
+        "code": "M20",
+        "value": 0.18379969714666927
+      },
+      {
+        "code": "M03",
+        "value": 0.1806894569868767
+      },
+      {
+        "code": "M46",
+        "value": 0.18033792113389222
+      },
+      {
+        "code": "M19",
+        "value": 0.17632090972103007
+      },
+      {
+        "code": "M02",
+        "value": 0.17450777279244
+      },
+      {
+        "code": "M06",
+        "value": 0.17371028213461853
+      },
+      {
+        "code": "M22",
+        "value": 0.17303999655220423
+      },
+      {
+        "code": "M28",
+        "value": 0.16562473812377732
+      },
+      {
+        "code": "M43",
+        "value": 0.15838124555611818
+      },
+      {
+        "code": "M23",
+        "value": 0.15591843409618625
+      },
+      {
+        "code": "M29",
+        "value": 0.15303317675145361
+      },
+      {
+        "code": "M30",
+        "value": 0.15050889439385537
+      },
+      {
+        "code": "M05",
+        "value": 0.14248228585615566
+      },
+      {
+        "code": "M01",
+        "value": 0.12349283767410314
+      },
+      {
+        "code": "M27",
+        "value": 0.11868017694813289
+      },
+      {
+        "code": "M26",
+        "value": 0.08187436611963995
+      }
+    ],
+    "by_action_entropy": [
+      {
+        "code": "M18",
+        "value": 0.6309297535714574
+      },
+      {
+        "code": "M43",
+        "value": 0.6309297535714574
+      },
+      {
+        "code": "M07",
+        "value": 0.6182283531662821
+      },
+      {
+        "code": "M17",
+        "value": 0.6182283531662821
+      },
+      {
+        "code": "M13",
+        "value": 0.5118595071429147
+      },
+      {
+        "code": "M14",
+        "value": 0.5118595071429147
+      },
+      {
+        "code": "M15",
+        "value": 0.5118595071429147
+      },
+      {
+        "code": "M31",
+        "value": 0.41011848630651804
+      },
+      {
+        "code": "M44",
+        "value": 0.41011848630651804
+      },
+      {
+        "code": "M45",
+        "value": 0.41011848630651804
+      },
+      {
+        "code": "M34",
+        "value": 0.37330396038588726
+      },
+      {
+        "code": "M42",
+        "value": 0.37330396038588726
+      },
+      {
+        "code": "M30",
+        "value": 0.34295098019812775
+      },
+      {
+        "code": "M09",
+        "value": 0.2610893633857883
+      },
+      {
+        "code": "M10",
+        "value": 0.2610893633857883
+      },
+      {
+        "code": "M05",
+        "value": 0.19530015947347854
+      },
+      {
+        "code": "M01",
+        "value": 0.0
+      },
+      {
+        "code": "M02",
+        "value": 0.0
+      },
+      {
+        "code": "M03",
+        "value": 0.0
+      },
+      {
+        "code": "M04",
+        "value": 0.0
+      },
+      {
+        "code": "M06",
+        "value": 0.0
+      },
+      {
+        "code": "M08",
+        "value": 0.0
+      },
+      {
+        "code": "M11",
+        "value": 0.0
+      },
+      {
+        "code": "M12",
+        "value": 0.0
+      },
+      {
+        "code": "M16",
+        "value": 0.0
+      },
+      {
+        "code": "M19",
+        "value": 0.0
+      },
+      {
+        "code": "M20",
+        "value": 0.0
+      },
+      {
+        "code": "M21",
+        "value": 0.0
+      },
+      {
+        "code": "M22",
+        "value": 0.0
+      },
+      {
+        "code": "M23",
+        "value": 0.0
+      },
+      {
+        "code": "M24",
+        "value": 0.0
+      },
+      {
+        "code": "M25",
+        "value": 0.0
+      },
+      {
+        "code": "M26",
+        "value": 0.0
+      },
+      {
+        "code": "M27",
+        "value": 0.0
+      },
+      {
+        "code": "M28",
+        "value": 0.0
+      },
+      {
+        "code": "M29",
+        "value": 0.0
+      },
+      {
+        "code": "M32",
+        "value": 0.0
+      },
+      {
+        "code": "M33",
+        "value": 0.0
+      },
+      {
+        "code": "M35",
+        "value": 0.0
+      },
+      {
+        "code": "M36",
+        "value": 0.0
+      },
+      {
+        "code": "M37",
+        "value": 0.0
+      },
+      {
+        "code": "M38",
+        "value": 0.0
+      },
+      {
+        "code": "M39",
+        "value": 0.0
+      },
+      {
+        "code": "M40",
+        "value": 0.0
+      },
+      {
+        "code": "M41",
+        "value": 0.0
+      },
+      {
+        "code": "M46",
+        "value": 0.0
+      }
+    ]
+  }
+}

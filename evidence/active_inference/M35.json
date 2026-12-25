@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "code": "M35",
+  "metadata": {
+    "code": "M35",
+    "number": 35,
+    "model_name": "Hiring-Manager Honeypot",
+    "title": "2027 will be the year of “DMing the hiring manager\"",
+    "section": "The New Founder Class",
+    "part": 2,
+    "contributors": [
+      "Katie Shwartz"
+    ],
+    "idea_kind": "prediction"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 16,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      1,
+      2,
+      2,
+      2,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "action_counts": [
+      0,
+      0,
+      16
+    ],
+    "observation_counts": [
+      4,
+      1,
+      11
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 1.225,
+    "prior_expected_preference": -1.2208999999999999,
+    "preference_gain": 2.4459,
+    "mean_chosen_expected_utility": 1.5083146777252836,
+    "mean_chosen_info_gain": 0.24928075834882799,
+    "mean_chosen_neg_efe": 1.7575954360741115,
+    "policy_entropy_normalized_mean": 0.01887394180041434,
+    "max_policy_prob_mean": 0.9968205504119396,
+    "belief_entropy_initial": 0.1498022249588028,
+    "belief_entropy_final": 0.1469474267101386,
+    "belief_entropy_mean": 0.34174539033618356,
+    "belief_entropy_reduction": 0.002854798248664192,
+    "efe_recomputation_max_abs_error": 3.225856763933166e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M35/extracted.json",
+    "simulation": "models/M35/simulation.json"
+  }
+}

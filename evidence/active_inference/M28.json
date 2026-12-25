@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "code": "M28",
+  "metadata": {
+    "code": "M28",
+    "number": 28,
+    "model_name": "Deception-Defense Cost Raiser",
+    "title": "Making agentic hacking more costly",
+    "section": "Trust Under Fire",
+    "part": 2,
+    "contributors": [
+      "Matt Gleason"
+    ],
+    "idea_kind": "prediction_and_prescription"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 10,
+    "actions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "observations": [
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      2
+    ],
+    "action_counts": [
+      0,
+      0,
+      10
+    ],
+    "observation_counts": [
+      4,
+      1,
+      5
+    ],
+    "distinct_actions": 1,
+    "max_action_share": 1.0,
+    "action_entropy_normalized": 0.0,
+    "action_switch_rate": 0.0,
+    "mean_observed_preference": 5.551115123125783e-17,
+    "prior_expected_preference": -0.80352,
+    "preference_gain": 0.80352,
+    "mean_chosen_expected_utility": 0.793352983066365,
+    "mean_chosen_info_gain": 0.16562473812377732,
+    "mean_chosen_neg_efe": 0.9589777211901425,
+    "policy_entropy_normalized_mean": 0.3741145763500699,
+    "max_policy_prob_mean": 0.8408970355987548,
+    "belief_entropy_initial": 0.26898078906398626,
+    "belief_entropy_final": 0.23184327605832242,
+    "belief_entropy_mean": 0.539037428708079,
+    "belief_entropy_reduction": 0.03713751300566384,
+    "efe_recomputation_max_abs_error": 1.2189833276110562e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": false,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M28/extracted.json",
+    "simulation": "models/M28/simulation.json"
+  }
+}

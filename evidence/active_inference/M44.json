@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "code": "M44",
+  "metadata": {
+    "code": "M44",
+    "number": 44,
+    "model_name": "Media-Cycle Position Tracker",
+    "title": "New media gets old (and that’s a good thing)",
+    "section": "What We Buy, Watch, and Play",
+    "part": 2,
+    "contributors": [
+      "Elena Burger"
+    ],
+    "idea_kind": "prediction"
+  },
+  "metrics": {
+    "source": "gnn_pymdp_inprocess",
+    "timesteps": 12,
+    "actions": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "observations": [
+      1,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      2,
+      1,
+      0,
+      1
+    ],
+    "action_counts": [
+      0,
+      10,
+      2
+    ],
+    "observation_counts": [
+      4,
+      4,
+      4
+    ],
+    "distinct_actions": 2,
+    "max_action_share": 0.8333333333333334,
+    "action_entropy_normalized": 0.41011848630651804,
+    "action_switch_rate": 0.2727272727272727,
+    "mean_observed_preference": 0.16666666666666663,
+    "prior_expected_preference": 0.09960000000000002,
+    "preference_gain": 0.06706666666666661,
+    "mean_chosen_expected_utility": 0.5827496007830758,
+    "mean_chosen_info_gain": 0.3240626673796398,
+    "mean_chosen_neg_efe": 0.9068122681627157,
+    "policy_entropy_normalized_mean": 0.4686184470737061,
+    "max_policy_prob_mean": 0.766714965303739,
+    "belief_entropy_initial": 0.4229723529086538,
+    "belief_entropy_final": 0.5850894755037414,
+    "belief_entropy_mean": 0.6207194379873169,
+    "belief_entropy_reduction": -0.16211712259508754,
+    "efe_recomputation_max_abs_error": 1.7528576279346453e-07,
+    "gamma": 16.0,
+    "checks": {
+      "distinct_actions": true,
+      "max_action_share": false,
+      "preference_gain": true,
+      "efe_recomputed": true
+    },
+    "thresholds_passed": false
+  },
+  "thresholds_passed": false,
+  "source": {
+    "extracted": "models/M44/extracted.json",
+    "simulation": "models/M44/simulation.json"
+  }
+}
