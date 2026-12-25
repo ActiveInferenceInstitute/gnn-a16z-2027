@@ -46,10 +46,11 @@ gnn_model:
   model_class: categorical_pomdp_3x3x3
   decision_maker: >-
     Founder of a pre-seed or seed-stage startup choosing how to run the next cycle of the
-    design-partner discovery loop.
+    design-partner discovery loop: keep building from the whiteboard, co-build with a committed
+    design partner, or test paid pull against agreed success metrics.
   hidden_states:
   - index: 0
-    name: Speculative build
+    name: Speculative whiteboard build
     meaning: >-
       The product is built on the founder's whiteboard assumptions with no committed design
       partner or real workflow evidence yet.
@@ -84,63 +85,67 @@ gnn_model:
     name: Build from the whiteboard
     meaning: >-
       Keep building a speculative MVP on the founder's own assumptions before finding a
-      committed customer.
+      committed customer; an illustrative dominated foil for the old build-first playbook.
   - index: 1
     name: Co-build with a design partner
     meaning: >-
       Recruit committed design partners and ship a working prototype and daily fixes alongside
-      their real workflow.
+      their real workflow; the probe action in the early, uncertain region.
   - index: 2
     name: Test paid pull
     meaning: >-
       Pitch a prototype or free pilot to many prospects and convert committed partners against
       agreed success metrics into paid contracts and rollout.
   preference: >-
-    C favors validated pull: o2 (paid pull and expansion) is most preferred, o1 (partner
-    engagement) next, and o0 (thin or no sign-up) least, consistent with C=(-2.4, 0.3, 2.1).
+    C=(-2.4, 0.3, 2.1) ranks validated pull (o2, paid pull and expansion) above partner
+    engagement (o1) and penalizes thin or no sign-up (o0): o0 < o1 < o2.
   dynamics: >-
-    B makes whiteboard building (u0) conservative and prone to stay in or regress toward
-    speculative build; co-building with a design partner (u1) shifts speculative build strongly
-    into partner-shaped learning (0.78) and sustains validated pull (0.54) while partly renewing
-    partner-shaped learning (0.42); testing paid pull (u2) stalls from speculative build (0.70
-    back to s0), converts partner-shaped learning into validated pull (0.80), and, when pressed
-    again on already validated pull, erodes back toward partner-shaped learning (0.55).
+    B makes whiteboard building (u0) keep speculative build at s0 (0.78) and pull partner-shaped
+    or validated states back to s0 (0.51 and 0.41). Co-building (u1) uses spread, probe-like
+    transitions: from s0 it puts 0.46 on s1 and nonzero mass on all three states, from s1 it
+    puts 0.48 on s1 and 0.47 on s2, and from s2 it renews s1 (0.47) while sustaining s2 (0.41).
+    Testing paid pull (u2) stalls from s0 (0.72 to s0), converts s1 to validated pull (0.76 to
+    s2), and over-pressures s2 back into partner-shaped learning (0.71 to s1). The u1 slice is
+    the most informative on average because its mixed columns preserve spread across states the
+    A matrix can distinguish.
   prior: >-
-    D=(0.68, 0.22, 0.10) starts skeptical, placing most initial mass on the speculative-build
-    state with meaningful uncertainty because the founder begins without a committed design
-    partner or real customer evidence.
+    D=(0.68, 0.22, 0.10) starts near speculative build with meaningful uncertainty because the
+    founder begins without a committed design partner or real workflow evidence.
   key_tradeoff: >-
-    Shipping fast alongside a partner yields real evidence and references and co-building
-    sustains validated pull, but repeated paid-pull conversion can overrun the partner loop and
-    erode validated pull back into partner-shaped learning; whiteboard-only building avoids
-    those dependencies but stays stuck in speculative build and risks months spent on a product
-    nobody wants.
+    Co-building with a partner generates the most state information and sustains validated pull,
+    but converting to paid pull is the pragmatic move once partner-shaped learning is inferred;
+    repeated paid-pull testing without partner renewal erodes validated pull back into
+    partner-shaped learning. Whiteboard building (u0) is a deliberate dominated foil: it is
+    never EFE-optimal on the belief simplex and keeps the loop in low-preference speculation.
   horizon: 12
 active_inference:
   inference_problem: >-
     The founder cannot directly observe whether the product is still a whiteboard guess, is
     being shaped by a committed design partner's real workflow, or has reached validated pull
-    with paid contracts and expansion; partner and prospect responses are noisy, delayed signals
+    with paid contracts and expansion; partner and prospect responses are noisy signals
     (o0, o1, o2), so the evidence position must be inferred before choosing the next loop action.
   epistemic_value: >-
-    Co-building with a design partner (u1) produces real documents, edge cases, bug reports, and
-    fast iteration evidence whose outcomes separate speculative, partner-shaped, and validated
-    states; the expected state information gain IG(u)=I(S';O) rewards actions that reduce
-    uncertainty about which evidence position the loop is actually in.
+    Co-building with a design partner (u1) has the highest mean state information gain over the
+    21x21 belief simplex (mean IG 0.270) and is IG-maximal at pure speculative and
+    partner-learning beliefs and in 112/231 grid beliefs, because its mixed transitions spread
+    predicted state mass across states that A distinguishes. Testing paid pull (u2) is slightly
+    more informative at the skeptical prior D (IG 0.291 vs 0.273) and on 91/231 grid beliefs
+    because it separates stalled, converted, and eroded outcomes; u1 is still selected at D
+    because its pragmatic EU is much higher (0.073 vs -0.245). Whiteboard building (u0) is
+    IG-optimal on 28/231 grid beliefs but is never EFE-optimal.
   pragmatic_value: >-
     C=(-2.4, 0.3, 2.1) prefers paid pull and expansion (o2) over partner engagement (o1) and
-    penalizes thin or no sign-up (o0); co-building moves mass from speculative build into
-    partner-shaped learning, testing paid pull converts partner engagement into validated pull,
-    and co-building sustains validated pull, whereas whiteboard building stays or regresses
-    toward speculative build.
+    penalizes thin or no sign-up (o0). Co-building moves speculative mass toward partner-shaped
+    learning and sustains validated pull, while testing paid pull converts partner-shaped
+    learning into validated pull; u0 keeps or regresses mass toward speculative build.
   policy_reading: >-
-    The policy should read as a state-contingent discovery loop: when belief is dominated by
-    speculative build the founder co-builds with a design partner (u1); once partner engagement
-    is established the policy shifts to testing paid pull (u2) against agreed success metrics;
-    once validated pull is established it largely returns to co-building (u1) to sustain the
-    loop, switching back to paid-pull testing (u2) when evidence decays toward partner-shaped
-    learning. Whiteboard-only building (u0) should rarely be selected because it keeps the loop
-    stuck in low-preference speculation.
+    The intended discovery loop pairs co-building (u1) with early or sustained-pull beliefs and
+    paid-pull testing (u2) with inferred partner-shaped learning; whiteboard building (u0) is a
+    dominated foil. The seed-0 rollout actually took u1 seven times and u2 five times
+    ([1,1,2,2,1,1,1,2,1,2,2,1], max share 0.583, policy entropy 0.26), and its switches track
+    noisy observations that shift belief between speculative/validated and partner-shaped states
+    rather than a fixed cycle. No step selected u0 because it is never EFE-optimal on the
+    231-point simplex grid; across seeds 0-4 the worst single-action share is 0.583.
 interoperability:
   consumes:
   - port: partner_workflow_evidence
@@ -189,17 +194,16 @@ assumptions_and_limits:
     pricing, saying no, and protecting the roadmap) into three actions and three latent states.
   - >-
     Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and
-    were re-parameterized in the v2 Active Inference refinement so that the chosen loop action
-    is contingent on the inferred evidence position; they are not estimates fitted to startup
-    or product-discovery data.
+    were re-authored in v3 with model-specific A/B dynamics and v2 Active Inference terms; they
+    are not estimates fitted to startup or product-discovery data.
   - >-
-    The essay's four design-partner risks—the loudest partner quietly taking over the roadmap,
-    one-off custom work leaving a tool nobody else wants, friendly partners who give generous
-    feedback but never sign a contract, and a Fortune 500 partner whose procurement cycle and
-    security review can eat a quarter or two—are represented only indirectly as transition
-    and observation uncertainty.
+    Whiteboard building (u0) is a deliberate illustrative foil: it is never EFE-optimal on the
+    21x21 belief simplex and is not selected on the seed-0 rollout; the essay's four
+    design-partner risks are represented only indirectly as transition and observation
+    uncertainty.
   - >-
-    The v2 Active Inference refinement makes action appropriateness state-contingent rather
-    than globally ranked and adds explicit expected utility and information-gain equations;
-    all entries remain illustrative, and validated pull is assumed to decay unless sustained
-    by partner contact or pitching, a simplifying assumption about churn and attention.
+    This model card reports one seeded trajectory (seed 0) alongside checks on seeds 0-4 at
+    horizon 12 and gamma 16; the trajectory is illustrative rather than a unique optimum, and
+    validated pull is assumed to decay unless sustained by partner contact or pitching.
+  - >-
+    On seed 0 the posterior belief entropy rises from 0.27 to 0.59 (and varies across seeds 0-4) because partner/prospect readouts are noisy and the horizon-1 policy does not plan to reduce future uncertainty; this is a side effect of exploration and observation noise, not a claim that the founder becomes more certain.
