@@ -154,6 +154,10 @@ def _synthetic_root(tmp_path: Path) -> Path:
         "actions": [0, 0, 0],
         "observations": [0, 0, 0],
         "beliefs": [[1.0, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 0.0, 0.0]],
+        # Degenerate deterministic model: EU = IG = neg-EFE = 0 for every action,
+        # and the habit prior selects u0 at every step.
+        "expected_free_energy": [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]],
+        "policy_posterior": [[1.0, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 0.0, 0.0]],
         "validation": {"all_valid": True, "all_beliefs_valid": True},
         "model_parameters": {"num_states": 3, "num_observations": 3, "num_actions": 3, "gamma": 16.0},
     }
@@ -383,11 +387,11 @@ def test_summarize_interop_evidence_terminology_and_values() -> None:
     assert summary["n_edges"] == 63
     assert summary["steps"] == 24
     assert summary["seeds"] == 8
-    assert math.isclose(summary["mean_edge_rate"], 0.0992063492063492, rel_tol=1e-9)
+    assert math.isclose(summary["mean_edge_rate"], 0.09895833333333333, rel_tol=1e-9)
     assert math.isclose(summary["min_edge_rate"], 0.026041666666666668, rel_tol=1e-9)
-    assert math.isclose(summary["max_edge_rate"], 0.20833333333333334, rel_tol=1e-9)
-    assert math.isclose(summary["min_chain_mean"], 0.07060185185185185, rel_tol=1e-9)
-    assert math.isclose(summary["max_chain_mean"], 0.13392857142857142, rel_tol=1e-9)
+    assert math.isclose(summary["max_edge_rate"], 0.3177083333333333, rel_tol=1e-9)
+    assert math.isclose(summary["min_chain_mean"], 0.06770833333333333, rel_tol=1e-9)
+    assert math.isclose(summary["max_chain_mean"], 0.14285714285714285, rel_tol=1e-9)
     assert summary["covered"] == 46 and summary["total"] == 46
     short_labels = {chain["id"]: chain["short_label"] for chain in chains}
     assert short_labels["section-1-intelligence-gets-physical"] == "S1 Intelligence"
@@ -452,7 +456,8 @@ def test_synthetic_edge_case_data_loads_without_matplotlib(tmp_path: Path) -> No
     assert data["metrics"]["distinct_actions"] == 1
     assert data["metrics"]["action_counts"] == [3, 0, 0]
     assert data["metrics"]["max_action_share"] == 1.0
-    assert data["metrics"]["efe_recomputation_max_abs_error"] is None
+    assert data["metrics"]["efe_recomputation_max_abs_error"] is not None
+    assert math.isclose(data["metrics"]["efe_recomputation_max_abs_error"], 0.0, abs_tol=1e-9)
     assert data["validation"]["all_valid"] is True
     series = viz._behavior_series(data)
     assert series["t"] == [0.0, 1.0, 2.0]
