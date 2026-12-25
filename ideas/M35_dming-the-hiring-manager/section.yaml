@@ -82,7 +82,7 @@ gnn_model:
     name: Publish a conventional JD
     meaning: >-
       Stay behind the scenes: write a job description, update the careers page, and sift
-      through resumes.
+      through resumes; an illustrative dominated old-pipeline foil.
   - index: 1
     name: Become the public honeypot
     meaning: >-
@@ -94,25 +94,28 @@ gnn_model:
       Meet great people over DMs, group chats, and threads and shape the role around them
       instead of filling a fixed opening.
   preference: >-
-    C favors direct candidate DMs: o2 (direct DM from a top candidate) is most preferred,
-    o1 (top-talent attention) next, and o0 (AI slop and silence) least, consistent with
-    C=(-2.3, 0.2, 2.6).
+    C=(-2.3, 0.2, 2.6) ranks a direct DM from a top candidate (o2) above top-talent
+    attention (o1) and penalizes AI slop and silence (o0): o0 < o1 < o2.
   dynamics: >-
-    B encodes the attention funnel: publishing a conventional JD (u0) keeps or regresses the
-    role toward being unseen; becoming the public honeypot (u1) shifts an unseen role strongly
-    into honeypot attention (0.78) and sustains upside-down hiring (0.54) while partly renewing
-    attention (0.42); running upside-down hiring (u2) stalls from an unseen state (0.70 back to
-    s0), converts honeypot attention into direct candidate DMs (0.80), and, when run again
-    without replenishing public presence, erodes back toward attention (0.55).
+    B encodes the attention funnel. Publishing a conventional JD (u0) keeps the role unseen
+    (0.82 from s0); from s1 it regresses to s0 (0.50) or stays in s1 (0.36), and from s2 it
+    regresses to s0 (0.37) or s1 (0.38) with 0.25 left in s2. Becoming the public honeypot
+    (u1) uses spread, probe-like transitions: from s0 it moves 0.52 to attention with nonzero
+    mass on every state, from s1 it keeps 0.43 in attention and 0.44 in conversations, and
+    from s2 it replenishes attention (0.60 to s1) while sustaining conversations (0.31 in
+    s2). Running upside-down DM hiring (u2) stalls from s0 (0.66 back to s0), converts
+    attention into direct candidate conversations (0.83 to s2), and repeated DM hiring
+    without replenishing public presence erodes conversations back to attention (0.62 to s1).
   prior: >-
     D=(0.74, 0.18, 0.08) starts with most mass on the unseen state and meaningful uncertainty,
     reflecting the essay's starting point of companies writing JDs and updating careers pages
     while struggling to get top talent's attention.
   key_tradeoff: >-
-    A conventional job description and careers page scale cheaply but are ignored and buried in
-    AI slop, while becoming a public face and hiring upside-down through DMs and socials wins
-    attention and fit at the cost of sustained public presence; repeated DM hiring without
-    replenishing attention erodes the funnel back toward mere attention.
+    A conventional job description is cheap but buried in AI slop and is EFE-dominated in
+    this model; becoming the public honeypot has the highest mean information gain and wins
+    attention, while upside-down DM hiring converts attention into conversations but erodes
+    when repeated without replenishing public presence. u0 is a deliberate illustrative foil:
+    it is never EFE-optimal on the 21x21 belief simplex (0/231).
   horizon: 16
 active_inference:
   inference_problem: >-
@@ -122,24 +125,26 @@ active_inference:
     noisy signals (o0, o1, o2), so the hiring funnel state must be inferred before choosing how
     to show up.
   epistemic_value: >-
-    Becoming the public honeypot (u1) and posting new-media-native pitches produces attention
-    and engagement whose outcomes reveal whether top talent actually notices the role;
-    information gain IG(u)=I(S';O) rewards actions that distinguish buried, attention-drawing,
-    and DM-active funnel states.
+    Becoming the public honeypot (u1) has the highest mean state information gain over the
+    21x21 belief simplex (mean IG 0.415) and is IG-maximal at the prior D, at pure unseen and
+    attention states, and in a plurality of 103/231 grid beliefs, because its mixed transitions
+    keep predicted state mass across the funnel states that A distinguishes. Upside-down hiring
+    (u2) is IG-optimal on 78/231 grid beliefs and conventional JD publishing (u0) on 50/231
+    (including pure conversations), but u0 is never EFE-optimal.
   pragmatic_value: >-
     C=(-2.3, 0.2, 2.6) prefers a direct DM from a top candidate (o2) over top-talent attention
-    (o1) and penalizes AI slop and silence (o0); becoming the public honeypot moves the unseen
+    (o1) and penalizes AI slop and silence (o0). Becoming the public honeypot moves the unseen
     role into attention, running upside-down hiring converts attention into direct candidate
-    conversations, and maintaining public presence sustains those conversations, while a
-    conventional JD keeps or regresses to being unseen.
+    conversations, and public presence sustains those conversations; a conventional JD keeps
+    or regresses the role toward being unseen.
   policy_reading: >-
-    The policy should behave like a honeypot funnel: when belief is dominated by being unseen
-    it chooses becoming the public honeypot (u1) instead of publishing a conventional JD (u0);
-    once top-talent attention is inferred it shifts to upside-down hiring through DMs (u2);
-    once conversations are underway it returns to public honeypot presence (u1) to keep
-    replenishing attention, switching back to DM hiring (u2) whenever attention fades.
-    Conventional JD publishing (u0) should rarely be selected because it keeps the role buried
-    in AI slop.
+    The intended funnel becomes the public honeypot (u1) while the role is unseen or already in
+    conversations and runs upside-down DM hiring (u2) once top-talent attention is inferred,
+    leaving conventional JD publishing (u0) as a dominated foil. Seed 0 realized
+    [1,1,2,1,2,1,1,2,1,2,2,1,2,1,2,1] (u1=9, u2=7, max share 0.562, policy entropy 0.06), with
+    switches driven by noisy attention/DM observations; u0 was never selected and is
+    EFE-dominated on all 231 grid beliefs. Across seeds 0-4 the largest action share never
+    exceeds 0.562.
 interoperability:
   consumes:
   - port: candidate_attention_signal
@@ -187,10 +192,15 @@ assumptions_and_limits:
     tactics into three actions and three latent states.
   - >-
     Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and
-    were re-parameterized in the v2 Active Inference refinement so that hiring actions depend on
-    the inferred attention-funnel state; they are not estimates fitted to recruiting or
-    labor-market data.
+    were re-authored in v3 with model-specific A/B dynamics and v2 Active Inference terms;
+    they are not estimates fitted to recruiting or labor-market data.
   - >-
-    The model does not represent candidate quality beyond a three-state attention funnel and
-    treats "the top 0.01% of engineers and operators" as the essay's descriptive phrase
-    rather than a measured threshold.
+    Publishing a conventional JD (u0) is a deliberate illustrative foil: it is never
+    EFE-optimal on the 21x21 belief simplex and is not selected on the seed-0 rollout. The
+    sharp o1 likelihood for honeypot attention is a simplifying modeling choice that makes
+    public presence the highest-information action, not an empirical claim about social reach.
+  - >-
+    Results were checked on seeds 0-4 at horizon 16 and gamma 16; the seed-0 rollout is one
+    illustrative draw, not a unique optimum. The model does not represent candidate quality
+    beyond a three-state attention funnel and treats "the top 0.01% of engineers and operators"
+    as the essay's descriptive phrase rather than a measured threshold.

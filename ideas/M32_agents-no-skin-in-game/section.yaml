@@ -83,7 +83,8 @@ gnn_model:
     name: Ask the agent
     meaning: >-
       Delegate the judgment to an AI agent that can write code, run outbound, model finances,
-      or challenge the founder, but has no stake in whether it is heard.
+      or challenge the founder, but has no stake in whether it is heard; an illustrative
+      dominated foil.
   - index: 1
     name: Consult an accountable counterpart
     meaning: >-
@@ -95,55 +96,57 @@ gnn_model:
       Give a trusted counterpart real stakes and room to disagree, through meaningful equity
       or shared commitments, so they live with the consequences alongside the founder.
   preference: >-
-    C favors shared-consequence commitment: o2 (shared decision with stakes) is preferred to
-    o1 (trusted objection raised), which is preferred to o0 (stake-free agreement or
-    avoidance), consistent with C=(-2.6, 0.4, 2.2).
+    C=(-2.6, 0.4, 2.2) ranks a shared decision with stakes (o2) above a trusted objection (o1)
+    and penalizes stake-free agreement or avoidance (o0): o0 < o1 < o2.
   dynamics: >-
-    B models an escalation ladder: asking the agent alone (u0) keeps or regresses the founder
-    toward unchecked assumptions; consulting a counterpart (u1) shifts unchecked assumptions
-    strongly into accountable challenge (0.78) and sustains shared-consequence commitment
-    (0.54) while partly renewing challenge (0.42); binding a counterpart into the outcome (u2)
-    stalls from an unchecked state (0.70 back to s0), converts accountable challenge into
-    shared-consequence commitment (0.80), and, when pressed again on an existing commitment,
-    erodes back toward challenge (0.55) rather than sustaining it.
+    B makes asking the agent (u0) keep unchecked assumptions at s0 (0.83) and erode challenge
+    or commitment back toward s0 (0.45 and 0.39). Consulting an accountable counterpart (u1)
+    uses spread, probe-like transitions: from s0 it moves 0.53 to challenge with nonzero mass
+    on every state, from s1 it deepens or sustains challenge/commitment (0.41 each), and from
+    s2 it sustains shared commitment (0.61) while renewing challenge (0.36). Binding a
+    counterpart into the outcome (u2) stalls from s0 (0.60 back to s0), converts challenge to
+    shared commitment (0.79 to s2), and repeated binding erodes commitment back to challenge
+    (0.71 to s1).
   prior: >-
     D=(0.72, 0.19, 0.09) places most initial mass on the unchecked-assumption state with
     meaningful uncertainty, reflecting that execution agents are the default and no accountable
     counterpart has yet been engaged.
   key_tradeoff: >-
-    Agent-only execution is fast and frictionless but supplies agreement with no stake, while
-    escalation to an accountable human is slower and surfaces unwelcome objections; consulting
-    a counterpart checks untested assumptions before they become products in a weekend, but
-    repeated binding or renegotiation of shared stakes can erode commitment back into mere
-    challenge.
+    Agent-only execution is fast and frictionless but supplies stake-free agreement and never
+    builds accountability; consulting a counterpart yields the highest mean information gain
+    and surfaces objections, while binding converts a real challenge into shared consequences.
+    Repeated binding without renewed consultation erodes commitment back into mere challenge,
+    and asking the agent (u0) is a deliberate EFE-dominated foil (0/231 grid beliefs).
   horizon: 10
 active_inference:
   inference_problem: >-
     The solo founder cannot directly observe whether an assumption remains unchecked and
     avoidant, has been examined by an accountable counterpart willing to object, or has become
-    a shared-consequence commitment; agent agreement and counterpart responses are noisy signals
-    (o0, o1, o2), so accountability status must be inferred before deciding how to pressure-test
-    the decision.
+    a shared-consequence commitment; agent agreement and counterpart responses are noisy
+    signals (o0, o1, o2), so accountability status must be inferred before deciding how to
+    pressure-test the decision.
   epistemic_value: >-
-    Consulting an accountable counterpart (u1) elicits objections, questions, and evidence whose
-    outcomes distinguish stake-free agreement from genuine challenge and shared commitment;
-    information gain IG(u)=I(S';O) rewards probes that resolve whether the founder is hearing a
-    real objection or only stake-free agreement.
+    Consulting an accountable counterpart (u1) has the highest mean state information gain
+    over the 21x21 belief simplex (mean IG 0.207) and is IG-maximal at pure unchecked and
+    accountable-challenge states and in 103/231 grid beliefs, because its spread transitions
+    keep predicted state mass across states A distinguishes. Binding (u2) is slightly more
+    informative at the skeptical prior D (IG 0.231 vs 0.205) and on 98/231 grid beliefs because
+    it separates stalled, converted, and eroded outcomes, but u1 wins at D on pragmatic EU.
+    Asking the agent (u0) is IG-optimal on 30/231 grid beliefs but never EFE-optimal.
   pragmatic_value: >-
     C=(-2.6, 0.4, 2.2) prefers a shared decision with stakes (o2) over a trusted objection (o1)
-    and penalizes stake-free agreement or avoidance (o0); consulting an accountable counterpart
-    moves unchecked assumptions into accountable challenge, binding a counterpart into the
-    outcome converts challenge into shared-consequence commitment, and continued consultation
-    sustains that commitment, while asking the agent alone keeps or regresses to unchecked
-    assumptions.
+    and penalizes stake-free agreement or avoidance (o0). Consulting moves unchecked assumptions
+    into accountable challenge, binding converts challenge into shared-consequence commitment,
+    and consultation sustains commitment when repeated binding would erode it; asking the agent
+    keeps or regresses the founder toward unchecked assumptions.
   policy_reading: >-
-    The policy should escalate and then sustain accountability: from an unchecked assumption it
-    chooses consulting an accountable counterpart (u1) rather than asking the agent (u0); once a
-    trusted objection is inferred it shifts to binding the counterpart into the outcome (u2) so
-    stakes are shared; once shared-consequence commitment is established it returns to
-    consultation (u1) to keep judgment engaged, switching back to binding (u2) when commitment
-    erodes toward mere challenge. Agent-only prompting (u0) should rarely appear because it
-    leaves the founder unchecked.
+    When accountability status is uncertain or already jointly owned, the intended move is
+    consulting a counterpart (u1); once a trusted challenge is inferred, the intended move is
+    binding that counterpart into shared consequences (u2), with agent-only prompting (u0) kept
+    as a dominated foil. On seed 0 the realized sequence was [1,2,1,1,1,2,1,2,1,2] (six u1 and
+    four u2, max share 0.600, policy entropy 0.17), and the switches follow noisy observations
+    rather than a preset alternation; u0 was never chosen and is EFE-dominated on the 231-point
+    grid. Seeds 0-4 all keep the largest action share at or below 0.600.
 interoperability:
   consumes:
   - port: agent_challenge_signal
@@ -191,14 +194,17 @@ assumptions_and_limits:
     latent states.
   - >-
     Matrix entries are illustrative priors that encode the essay's qualitative reasoning and
-    were re-parameterized in the v2 Active Inference refinement so that escalation depends on
-    the inferred accountability state; they are not estimates fitted to founder or startup
-    outcome data.
+    were re-authored in v3 with model-specific A/B dynamics and v2 Active Inference terms; they
+    are not estimates fitted to founder or startup outcome data.
   - >-
-    The model treats skin in the game as a single escalation dimension and does not represent
-    the quality of a counterpart's judgment or the content of the decision being checked.
+    Asking the agent (u0) is a deliberate illustrative foil: it is never EFE-optimal on the
+    21x21 belief simplex and is not selected on the seed-0 rollout. The model treats skin in the
+    game as a single escalation dimension and does not represent the quality of a counterpart's
+    judgment or the content of the decision being checked.
   - >-
-    The v2 Active Inference refinement makes action appropriateness state-contingent and adds
-    explicit expected utility and information-gain equations; all matrix entries remain
-    illustrative, and shared-consequence commitment is modeled as decaying under repeated
-    binding pressure to reflect the fragility of candid accountability relationships.
+    Results are checked on seeds 0-4 at horizon 10 and gamma 16; the seed-0 trajectory shown
+    here is one illustrative draw, not a unique optimum, and shared-consequence commitment is
+    modeled as decaying under repeated binding pressure to reflect the fragility of candid
+    accountability relationships.
+  - >-
+    On seed 0 the posterior belief entropy rises from 0.32 to 0.73 (and varies across seeds 0-4) because observations are noisy and the horizon-1 policy maximizes immediate EU+IG without planning to reduce future uncertainty; this is a side effect of the epistemic term and observation noise, not evidence of accumulating learning.

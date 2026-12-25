@@ -82,7 +82,8 @@ gnn_model:
   - index: 0
     name: Screen on proxies
     meaning: >-
-      Rank or filter companies on name, school, last employer, and who sent the introduction.
+      Rank or filter companies on name, school, last employer, and who sent the introduction;
+      an illustrative dominated legacy foil.
   - index: 1
     name: Verify traction numbers
     meaning: >-
@@ -94,27 +95,28 @@ gnn_model:
       Reveal the founder's name and advance the company to a meeting or earlier first check
       where price pays for risk.
   preference: >-
-    C favors traction-backed advancement: o2 (traction-backed meeting or check) is most
-    preferred, o1 (verified traction numbers) next, and o0 (proxy signals only) least,
-    consistent with C=(-2.5, 0.6, 2.4).
+    C=(-2.5, 0.6, 2.4) ranks a traction-backed meeting or check (o2) above verified traction
+    numbers (o1) and penalizes proxy signals only (o0): o0 < o1 < o2.
   dynamics: >-
-    B encodes the screening path: proxy screening (u0) keeps or regresses the company toward the
-    unverified proxy state; verification (u1) moves an unverified proxy match strongly into
-    verified traction (0.78) and sustains a traction-backed commitment (0.54) while partly
-    renewing verified traction (0.42); committing to a meeting or check (u2) stalls from an
-    unverified state (0.70 back to s0), converts verified traction into a traction-backed
-    commitment (0.80), and, when pressed again without fresh verification, erodes back toward
-    verified traction (0.55).
+    B makes proxy screening (u0) keep unverified matches in s0 (0.82); from s1 it regresses to
+    s0 (0.53) or stays in s1 (0.33), and from s2 it regresses to s0 (0.35) or s1 (0.45).
+    Verifying traction (u1) uses spread, probe-like transitions: from s0 it moves 0.50 to
+    verified traction with nonzero mass on every state, from s1 it keeps 0.43 in s1 and 0.42
+    in s2, and from s2 it re-verifies toward verified traction (0.62 in s1) while sustaining
+    commitment (0.30 in s2). Committing to a meeting or early check (u2) stalls from s0 (0.62
+    back to s0), converts verified traction into commitment (0.80 to s2), and repeated
+    commitment without fresh verification erodes commitment back toward verified traction
+    (0.67 to s1).
   prior: >-
     D=(0.76, 0.17, 0.07) starts with most mass on the unverified proxy state and meaningful
     uncertainty, reflecting the essay's account of today's seed screen as name-, school-,
     employer-, and intro-driven.
   key_tradeoff: >-
-    Legacy proxy screening is cheap and works when a company cannot yet be measured, while
-    verification and numbers-based ranking cost effort but reduce reliance on introductions;
-    committing to a meeting before traction is verified stalls or spends attention on a company
-    the numbers would not support, and repeated commitments without fresh verification erode
-    the traction-backed commitment back to verified traction.
+    Legacy proxy screening is cheap but unmeasured and pragmatically dominated in this model;
+    verifying traction is the most informative action and earns the meeting, while committing
+    before verification stalls and repeated commitment without fresh verification erodes
+    commitment back toward verified traction. u0 is a deliberate illustrative foil: it is
+    never EFE-optimal on the 21x21 belief simplex (0/231).
   horizon: 14
 active_inference:
   inference_problem: >-
@@ -124,24 +126,27 @@ active_inference:
     check; proxy signals and traction readouts are noisy (o0, o1, o2), so the basis of the
     screen must be inferred.
   epistemic_value: >-
-    Verifying traction numbers (u1) reads revenue, cash, ownership, and usage from company
-    systems, producing evidence whose outcomes separate proxy appearance from real traction and
-    commitment; information gain IG(u)=I(S';O) rewards verification that sharpens belief about
-    what the numbers actually support.
+    Verifying traction numbers (u1) has the highest mean state information gain over the 21x21
+    belief simplex (mean IG 0.397) and is IG-maximal at the prior D, at pure proxy and
+    verified-traction states, and in 186/231 grid beliefs, because its mixed transitions keep
+    predicted state mass across the proxy, verified-traction, and commitment states that the
+    sharp traction likelihood distinguishes. Committing (u2) is IG-optimal on 41/231 grid
+    beliefs; proxy screening (u0) is IG-optimal on 4/231 (including pure commitment) but is
+    never EFE-optimal.
   pragmatic_value: >-
     C=(-2.5, 0.6, 2.4) prefers a traction-backed meeting or check (o2) over verified traction
-    numbers (o1) and penalizes proxy signals only (o0); verification moves proxy matches into
-    verified traction, committing converts verified traction into a traction-backed meeting or
-    check, and continued verification sustains commitment, whereas repeated commitment without
-    fresh verification erodes back toward verified traction and proxy screening stays opaque.
+    numbers (o1) and penalizes proxy signals only (o0). Verification moves proxy matches into
+    verified traction, committing converts verified traction into a traction-backed meeting,
+    and re-verification sustains commitment, whereas repeated commitment without fresh
+    verification erodes back toward verified traction and proxy screening stays opaque.
   policy_reading: >-
-    The policy should follow the traction-first screen: from an unverified proxy match it chooses
-    verification (u1) rather than proxy screening (u0) or premature commitment (u2); once
-    verified traction is inferred it shifts to committing to a meeting or early check (u2); once
-    a traction-backed commitment is established it returns to re-verifying numbers (u1),
-    switching back to commitment (u2) when verification decays toward verified traction.
-    Proxy-only screening (u0) should rarely be selected because proxies leave the company
-    unmeasured.
+    The intended screen verifies traction (u1) whenever belief is proxy-based or commitment
+    needs refreshing, commits to a meeting or early check (u2) when verified traction is
+    inferred, and leaves proxy screening (u0) as a dominated legacy foil. The seed-0 run
+    produced [1,1,1,2,1,1,1,2,1,2,2,1,2,1] (9 verification steps, 5 commitments, max share
+    0.643, policy entropy 0.06); switches are belief-driven responses to noisy proxy/traction
+    observations, not mechanical alternation, and u0 never appears because it is EFE-dominated
+    on the 231-point grid. Worst single-action share across seeds 0-4 is 0.643.
 interoperability:
   consumes:
   - port: verified_traction_metrics
@@ -189,9 +194,15 @@ assumptions_and_limits:
     (founder agents and investor agents) into three screening actions and three latent states.
   - >-
     Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and
-    were re-parameterized in the v2 Active Inference refinement so that screening actions depend
-    on inferred verification status; they are not estimates fitted to venture return or
-    fundraising data.
+    were re-authored in v3 with model-specific A/B dynamics and v2 Active Inference terms;
+    they are not estimates fitted to venture return or fundraising data.
   - >-
-    The essay's anecdotal observations—unnamed growth charts drawing DMs and traction blurbs
-    moving intro rates at Speedrun—are cited as motivation, not treated as fitted parameters.
+    Proxy screening (u0) is a deliberate illustrative foil: it is never EFE-optimal on the
+    21x21 belief simplex and is not selected on the seed-0 rollout. The model's sharp o1
+    likelihood for verified traction is a simplifying modeling choice that makes verification
+    the highest-information action, not an empirical claim about verification accuracy.
+  - >-
+    Seeds 0-4 were checked at horizon 14 and gamma 16, and the seed-0 rollout is one seeded
+    draw rather than a unique optimum. The essay's anecdotal observations—unnamed growth
+    charts drawing DMs and traction blurbs moving intro rates at Speedrun—are cited as
+    motivation, not treated as fitted parameters.
