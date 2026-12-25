@@ -50,8 +50,11 @@ gnn_model:
   name: Voice-to-Writing Thought Loop
   model_class: categorical_pomdp_3x3x3
   decision_maker: >-
-    A thinker or writer choosing how much to speak, let the machine mediate, or
-    step back and edit while working in the fourth age of orality.
+    An illustrative voice-first writer or thinker choosing how to dictate, let
+    the machine compose, or step back and edit while working in the fourth age
+    of orality. The essay is a cultural prediction about 'we' and names no
+    individual decision maker; this actor is an illustrative stand-in for the
+    people it describes.
   hidden_states:
   - index: 0
     name: Spoken thought
@@ -100,56 +103,72 @@ gnn_model:
       Apply writing's discipline and analytical distance to shape speech into
       crystalline writing.
   preference: >-
-    C favors o2 (analytical signal) over o1 (machine-mediated signal) over o0 (raw
-    oral signal), with log-preference values (-1.8, 0.3, 1.5), reflecting the
-    essay's attention to writing's analytical distance.
+    C=(-1.9, 0.1, 1.9) favors o2 analytical signal over o1 machine-mediated
+    signal over o0 raw oral signal, reflecting the essay's attention to
+    writing's analytical distance.
   dynamics: >-
-    B is stage-matched to the thought loop. Letting the machine compose (u1) is best
-    from spoken thought (s0), moving it into machine-mediated writing (s1) with
-    probability 0.55; stepping back and editing (u2) is best from s1, moving into
-    analytically distanced writing (s2) with 0.55; dictating freely (u0) is best on
-    established analytical distance, sustaining s2 with 0.85 while occasionally
-    slipping back toward machine-mediated (0.11) or oral (0.04) thought. At the
-    wrong stage dictation stays oral (0.75 from s0) or regresses (0.35 to s0 from
-    s1), while composition or editing rarely create analytical distance from s0:
-    composition reaches s2 only 0.05 and editing stays at s0 with 0.65.
+    B is stage-matched to the thought loop. Dictating freely (u0) loops raw
+    spoken thought at s0 (0.78), regresses from machine-mediated writing s1
+    toward speech (s0 0.30, s1 0.58, s2 0.12), and sustains analytical distance
+    from s2 (0.80, with small slips to s1 0.15 and s0 0.05), as the essay notes
+    Milton dictated Paradise Lost. Letting the machine compose (u1) converts
+    spoken thought s0 into machine-mediated writing s1 with 0.62 (stays s0 0.30,
+    s2 0.08), mostly holds mediation from s1 (0.66) while producing structure s2
+    (0.26), and pulls an analytical draft from s2 back toward machine mediation
+    (s1 0.42, s2 0.48, s0 0.10). Stepping back and editing (u2) rarely creates
+    analytical distance from raw speech s0 (stays s0 0.68), converts
+    machine-mediated writing s1 to analytical distance s2 with 0.58 (s1 0.36, s0
+    0.06), and over-edits analytical work from s2 toward mediation (s1 0.32, s2
+    0.62, s0 0.06).
   prior: >-
-    D starts mostly in spoken thought, because the essay observes that more people
-    are prompting and writing by voice and the fourth age begins with speech
-    becoming writing.
+    D=(0.66, 0.22, 0.12) starts mostly in spoken thought s0 because the essay
+    observes that more prompting and writing happen by voice as speech becomes
+    writing.
   key_tradeoff: >-
     The ease of thinking out loud and letting the machine compose versus the
-    effort of stepping back to edit and preserve writing's analytical distance;
-    the model also trades immediate analytical gains against the information
-    gained by probing an uncertain thought form.
+    discipline of stepping back to edit and preserve writing's analytical
+    distance; the model also trades immediate analytical gains against modest
+    information gain, while the essay's Milton point is encoded as free
+    dictation sustaining s2 for a literate mind.
   horizon: 12
 active_inference:
   inference_problem: >-
-    The thinker cannot directly observe whether thought is still raw spoken thought
-    (s0), machine-mediated writing (s1), or analytically distanced writing (s2),
-    and must infer it from noisy oral, machine-mediated, and analytical signals
-    (o0/o1/o2). The form is uncertain because the machine's composition can mask
-    analytical structure, and spoken output can occasionally look structured.
+    The thinker cannot directly observe whether thought is still raw spoken
+    thought (s0), machine-mediated writing (s1), or analytically distanced
+    writing (s2), and must infer it from noisy oral (o0), machine-mediated (o1),
+    and analytical (o2) signals. The form is uncertain because oral and
+    machine-mediated signals are easily confused (spoken thought leaks into o1
+    and machine composition leaks into o0), while analytical signals arrive only
+    after editing or sustained literate dictation.
   epistemic_value: >-
-    Observations o0/o1/o2 and the state-contingent transitions B[u] resolve which
-    thought form is active. Expected state information gain IG(u) = I(S';O) makes
-    composing and step-back editing attractive when the thinker is unsure whether
-    output is merely machine-mediated or truly analytical, and sharpens the belief
-    before dictating freely from an assumed analytical state.
+    Information gain is modest and secondary here. On a 21x21 simplex grid, free
+    dictation u0 is IG-maximal on 126 beliefs and step-back editing u2 on 97,
+    while letting the machine compose u1 is IG-maximal on only 8 (mean IG 0.29
+    for u0, 0.30 for u2, and 0.23 for u1). At the prior D=(0.66, 0.22, 0.12), IG
+    is 0.320 for u2, 0.272 for u0, and 0.214 for u1. Composing from spoken
+    thought is selected for pragmatic EU gain (moving o0 toward o1), not because
+    composing is the highest-information action; information gain is a secondary
+    term that keeps editing in play under ambiguity.
   pragmatic_value: >-
-    C favors o2 (analytical signal) over o1 (machine-mediated signal) over o0 (raw
-    oral signal), with log-preference values (-1.8, 0.3, 1.5). Letting the machine
-    compose (u1) moves spoken thought into machine-mediated writing, stepping back
-    and editing (u2) moves machine-mediated writing into analytical distance, and
-    dictating freely (u0) sustains analytical distance once a literate mind has it.
+    C=(-1.9, 0.1, 1.9) prefers analytical signal o2 over machine-mediated o1
+    over oral o0. Letting the machine compose (u1) moves spoken thought s0 into
+    machine-mediated writing s1 (0.62), stepping back and editing (u2) converts
+    s1 into analytical distance s2 (0.58), and dictating freely (u0) sustains
+    analytical distance from s2 (0.80), while free dictation from s0 loops
+    orally (0.78). At pure hidden states the neg-EFE argmax is u1 at s0, u2 at
+    s1, and u0 at s2.
   policy_reading: >-
-    The policy should read as a state-contingent thought loop: let the machine
-    compose (u1) when belief favors spoken thought s0, step back and edit (u2) when
-    belief favors machine-mediated writing s1, and dictate freely (u0) once belief
-    favors analytically distanced writing s2. When dictation or over-editing slips
-    back to s1 or s0, the policy should switch back to editing or composition; when
-    thought form is ambiguous, information gain should keep composing and editing
-    probes in play rather than collapsing onto one action.
+    Design intent: let the machine compose (u1) when belief favors spoken
+    thought s0, step back and edit (u2) when belief favors machine-mediated
+    writing s1, and dictate freely (u0) once belief favors analytically
+    distanced writing s2, switching back when dictation or over-editing slips
+    toward s1 or s0. Observed seed-0 rollout: the trace is
+    u1,u2,u0,u2,u0,u2,u1,u2,u0,u0,u2,u1 with counts u0/u1/u2 = 4/3/5, using all
+    three actions and distinct from the craft-loop model. The policy starts with
+    compose from the spoken-thought prior (p(u1)=0.847 at D), edits when
+    machine-mediated signals appear, dictates freely when analytical signals
+    establish s2, and returns to compose or edit after slips; preference gain is
+    positive across seeds 0-4 (0.32 to 1.92).
 interoperability:
   consumes:
   - port: voice_input_signal
@@ -189,18 +208,26 @@ evaluation:
   - volume of voice prompts
 assumptions_and_limits:
   - >-
-    This is a coarse 3x3x3 categorical POMDP, refined in the v2 Active Inference
-    pass to make the thought loop state-contingent and to let free dictation
-    sustain analytical distance for a literate mind; it is not an empirical
-    forecast or a test of the thesis.
+    This is a coarse 3x3x3 categorical POMDP, remediated in the v3 pass to make
+    the thought loop state-contingent and narrative-aligned, including free
+    dictation sustaining analytical distance for a literate mind; it is not an
+    empirical forecast or a test of the thesis.
+  - >-
+    The source essay is a cultural prediction about 'we' and society and names
+    no individual decision maker; the writer or thinker is an illustrative
+    stand-in used to operationalize the choice between speech, machine
+    composition, and editing, not a claim about a specific person or product.
   - >-
     The model compresses the essay's four oralities, Ong's history, and the
-    listening shift into three states and three actions; it does not model a long
-    historical transition.
+    listening shift into three states and three actions; it does not model a
+    long historical transition.
   - >-
-    Preference ordering favors analytical distance, but the essay also notes that
-    the worry is old and that Milton dictated Paradise Lost; the model does not
-    settle that debate.
+    Preference ordering favors analytical distance, but the essay also notes
+    that the worry is old and that Milton dictated Paradise Lost; free dictation
+    sustains s2 from s2 while looping at s0, and the model does not settle that
+    debate.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative
-    claims, not measured estimates of writing quality or thought.
+    Composing (u1) is selected primarily on pragmatic EU even though it is not
+    the global information-gain maximizer; matrix entries are illustrative
+    priors, not measured estimates of writing quality, and diagnostics come from
+    seeded illustrative rollouts (seeds 0-4 checked), not empirical estimates.
