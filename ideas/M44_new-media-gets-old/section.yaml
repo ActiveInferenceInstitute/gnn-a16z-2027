@@ -49,8 +49,11 @@ gnn_model:
   name: Media-Cycle Position Tracker
   model_class: categorical_pomdp_3x3x3
   decision_maker: >-
-    A media creator or strategy lead choosing a cycle move for a format as it
-    matures.
+    An illustrative media creator or programming lead choosing how to position a
+    format in the cycle described by the essay: ride the current format, explain
+    and democratize it, or recycle and pioneer. The source essay is a prediction
+    about media cycles with no named individual actor; this decision maker is an
+    illustrative stand-in for the creators the essay discusses.
   hidden_states:
   - index: 0
     name: Emerging format
@@ -97,55 +100,67 @@ gnn_model:
       Revive an old form or build a next-cycle format, as everything old becomes
       new again.
   preference: >-
-    C favors o2 (democratization and renewal) over o1 (apex saturation) over o0
-    (novelty), with log-preference values (-1.5, 0.1, 1.9), consistent with the
-    essay's claim that getting old is a good thing.
+    C favors o2 democratization and renewal over o1 apex saturation over o0
+    novelty, with log-preference values (-1.6, -1.2, 2.8), encoding the essay's
+    claim that getting old is good.
   dynamics: >-
-    B is stage-matched to the cycle. Riding (u0) is best from the emerging state
-    (s0), moving a format toward the apex (s1) with probability 0.55 and holding
-    apex saturation with 0.82 from s1. Explaining and democratizing (u1) is the
-    strongest route from the apex to democratized-and-renewed (s2) at 0.55, while
-    staying emerging with 0.70 from s0. Recycling and pioneering (u2) best sustains
-    democratization and renewal (0.80 at s2) and occasionally turns the cycle into a
-    new emerging format (0.17 to s0), but is mostly ineffective at s0 and s1.
-    Democratized formats can drift back to saturation under u0 (0.30) or u1 (0.45).
+    B is stage-matched to the media cycle. Riding (u0) grows an emerging format
+    s0 toward the apex s1 (0.72, stays s0 0.20), holds apex saturation from s1
+    (0.82, s2 0.12), and regresses a renewed format toward saturation from s2
+    (s1 0.40, stays s2 0.54). Explaining and democratizing (u1) mostly leaves s0
+    at s0 (0.68, s1 0.24), converts apex saturation s1 to renewed accessibility
+    s2 (0.70, s1 0.25), and pushes an already renewed format back toward
+    saturation from s2 (s1 0.54, s2 0.40). Recycling and pioneering (u2)
+    sustains renewal from s2 (0.66) while often starting a new emerging cycle s0
+    (0.22), and from s1 holds saturation (0.48) while reviving renewal s2 (0.30)
+    or seeding s0 (0.22); from s0 it stays emerging (0.78, s1 0.16).
   prior: >-
-    D places most mass on the apex state because the essay predicts that 2027 marks
-    the apex of the current new media cycle.
+    D=(0.16, 0.74, 0.10) places most mass on the apex state s1 because the essay
+    predicts 2027 marks the apex of the current new-media cycle.
   key_tradeoff: >-
-    Exploiting the current format at its apex versus spending effort explaining and
-    democratizing it or recycling and pioneering the next cycle; the model also
-    trades immediate cycle gains against information gained by probing whether the
-    apex has already turned.
+    Exploiting or explaining the current format at its apex versus recycling and
+    pioneering the next cycle, and judging when saturation has already turned
+    into democratized renewal; preference strongly favors renewal, while
+    information gain is modest and secondary, and the action mix depends on
+    cycle-turn drift rather than a fixed script.
   horizon: 12
 active_inference:
   inference_problem: >-
-    The cycle position of a format is hidden: it may be emerging (s0), at its apex
-    (s1), or democratized and renewed (s2), and the operator only sees noisy
-    novelty, saturation, and renewal signals (o0/o1/o2). The position is uncertain
-    because timeline ubiquity, explainers, and familiarity arrive after the cycle
-    has already turned, so observation is a lagging and noisy likelihood.
+    The cycle position of a format is hidden — emerging (s0), at its apex (s1),
+    or democratized and renewed (s2) — and the creator only sees noisy novelty
+    (o0), saturation (o1), and renewal (o2) signals. The position is uncertain
+    because explainers, timeline ubiquity, and familiarity arrive after the
+    cycle has already turned; likelihoods overlap (especially novelty versus
+    renewal), so the observation is a lagging noisy readout.
   epistemic_value: >-
-    Observations o0/o1/o2 and the state-contingent transitions B[u] resolve which
-    cycle position holds. Expected state information gain IG(u) = I(S';O) makes
-    probing moves such as explaining and democratizing attractive when the belief
-    is split between apex saturation and renewal, and reduces uncertainty as the
-    cycle turn becomes observable.
+    Expected state information gain I(S';O) is secondary to the strong pragmatic
+    preference. On a 21x21 simplex grid, explaining and democratizing u1 is
+    IG-maximal on 136 beliefs and recycling/pioneering u2 on 95, while riding u0
+    is never IG-maximal; mean IG is 0.43 for u1, 0.43 for u2, and 0.35 for u0.
+    At the prior D=(0.16, 0.74, 0.10), IG is 0.467 for u2, 0.413 for u1, and
+    0.289 for u0, yet u1 dominates neg-EFE because its EU (0.674) is much higher
+    than u2's (-0.166). Information gain reinforces the explanatory probe on
+    mixed beliefs but does not create a separate exploration detour.
   pragmatic_value: >-
-    C favors o2 (democratization and renewal) over o1 (apex saturation) over o0
-    (novelty), with log-preference values (-1.5, 0.1, 1.9). Riding (u0) moves an
-    emerging format toward the apex, explaining and democratizing (u1) turns apex
-    saturation into renewed accessibility, and recycling and pioneering (u2)
-    sustains the democratized-and-renewed state and occasionally starts the next
-    cycle.
+    C=(-1.6, -1.2, 2.8) strongly prefers democratization and renewal o2 over
+    apex saturation o1 and novelty o0. Riding (u0) moves an emerging format
+    toward the apex (0.72), explaining and democratizing (u1) converts apex
+    saturation into renewal (0.70), and recycling and pioneering (u2) sustains
+    renewal (0.66) and starts a new emerging cycle (0.22). At pure hidden states
+    the neg-EFE argmax is u0 at s0, u1 at s1, and u2 at s2.
   policy_reading: >-
-    The policy should read as a state-contingent cycle: ride the current format
-    (u0) when belief favors the emerging state s0, explain and democratize (u1)
-    when belief favors apex saturation s1, and recycle and pioneer (u2) when belief
-    favors democratized renewal s2. When the cycle turns back to a new emerging
-    format, the policy should switch to riding again; when the position is
-    ambiguous, information gain should keep the explanatory probe in play rather
-    than collapsing onto a single action.
+    Design intent: ride the current format (u0) when belief favors an emerging
+    cycle s0, explain and democratize (u1) when belief favors apex saturation
+    s1, and recycle and pioneer (u2) when belief favors democratized renewal s2,
+    returning to riding if a new cycle emerges. Observed seed-0 rollout: the
+    trace is u1,u1,u1,u2,u2,u0,u1,u1,u2,u1,u1,u1 with counts u0/u1/u2 = 1/8/3,
+    using all three actions. It begins with explain-and-democratize from the
+    apex prior (p(u1) above 0.99), switches to recycle-and-pioneer when renewal
+    signals dominate (p(u2) about 0.99), briefly selects ride at the cycle turn
+    when a novelty signal shifts belief toward s0 (p(u0)=0.50 at t=5), and
+    returns to explaining. Across seeds 0-4 the policy uses all three actions
+    and preference gain remains comfortably positive (0.36 to 2.16 in the seeded
+    runs); belief entropy is not always reduced because observations are noisy.
 interoperability:
   consumes:
   - port: media_format_saturation_signal
@@ -181,16 +196,24 @@ evaluation:
   - audience familiarity or access with the format
 assumptions_and_limits:
   - >-
-    This is a coarse 3x3x3 categorical POMDP, refined in the v2 Active Inference
-    pass to make cycle moves state-contingent; it is not an empirical forecast or a
-    test of the thesis.
+    This is a coarse 3x3x3 categorical POMDP, remediated in the v3 pass to make
+    cycle moves state-contingent and narrative-aligned; it is not an empirical
+    forecast or a test of the thesis.
+  - >-
+    The source essay is a prediction about media cycles and names no decision
+    maker; the creator or programming lead is an illustrative stand-in used to
+    operationalize cycle positioning, not a claim about a specific actor or
+    firm.
   - >-
     The media cycle is compressed to three states and three actions; historical
     examples such as New Journalism and repeated pivots to video are not modeled
     separately.
   - >-
-    The preference ordering treats democratization and renewal as preferred to apex
-    saturation and novelty, following the essay's claim that getting old is good.
+    The preference ordering treats democratization and renewal as strongly
+    preferred to apex saturation and novelty, following the essay's claim that
+    getting old is good; matrix entries are illustrative priors chosen to encode
+    qualitative claims, not estimates fitted to media-audience data.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative
-    claims, not estimates fitted to media-audience data.
+    All reported rollout diagnostics, including preference gain, come from
+    seeded illustrative runs (seeds 0-4 checked) and are not empirical
+    measurements.
