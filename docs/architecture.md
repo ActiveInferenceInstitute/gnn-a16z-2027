@@ -115,7 +115,8 @@ The v2 data flow extends v1 at the evidence stage: refined `model.gnn.md` and
 | `src/gnn_a16z_2027/state_contingency.py`, `scripts/analyze_state_contingency.py` | Belief-simplex optimal-action/IG diagnostics plus scale-free normalized payoff metrics (`evidence/state_contingency_summary.json`, `evidence/normalized_metrics_summary.json`). |
 | `src/gnn_a16z_2027/interop_sensitivity.py`, `scripts/run_interop_sensitivity.py` | Seed-block and horizon sensitivity of the interoperability chains (`evidence/interop_sensitivity.json`). |
 | `src/gnn_a16z_2027/paper_tables.py` | Per-format `TableSpec` rendering (GFM pipe tables, LaTeX longtable/tabularx, accessible HTML). |
-| `src/gnn_a16z_2027/visualize.py` (v3), `manuscript/figures/models_pdf/`, `manuscript/figures/pdf/` | Print-legible 6.2 in figures: 300 dpi PNG and vector PDF companions for all 46 model and 3 summary figures (98 files). |
+| `src/gnn_a16z_2027/visualize.py` (v3), `manuscript/figures/models_pdf/`, `manuscript/figures/pdf/` | Print-legible 6.2 in main figures: 300 dpi PNG and vector PDF companions for all 46 model and 3 summary figures (98 files). |
+| `src/gnn_a16z_2027/abstracts.py`, `scripts/build_graphical_abstracts.py`, `manuscript/figures/graphical_abstract_cover.{png,pdf}`, `manuscript/figures/abstracts/` | Cover graphical abstract (PDF page 1) and 46 full-page idea graphical abstracts (PDF pages 2–47), each 6.2 × 8.52 in as PNG + vector PDF (94 files); all content derived from committed evidence. |
 | `manuscript/generated/manifest.json` (schema 2.0) | SHA-256 manifest of paper inputs/outputs; `scripts/build_paper.py --check` detects stale or tampered sources and outputs. |
 | `scripts/audit_release.py`, `tests/test_audit_release.py` | Hash/value/invariant release audit with tamper-detection tests. |
 | `src/gnn_a16z_2027/{validate,active_inference,paths,evidence}.py` (hardened) | Fail-closed matrix/metric validation, strict YAML/JSON parsing, deterministic extraction date, and host-path sanitization. |
@@ -123,8 +124,9 @@ The v2 data flow extends v1 at the evidence stage: refined `model.gnn.md` and
 The v3 data flow adds: remediated `model.gnn.md` + `section.yaml` -> strict
 in-repo and GNN validation -> official evidence -> active inference summary ->
 worked examples, robustness/sensitivity, state-contingency/normalized metrics,
-and interop sensitivity -> regenerated figures (PNG + vector PDF) -> catalog and
-manuscript rebuilds -> hash-manifested release audit.
+and interop sensitivity -> regenerated main figures (PNG + vector PDF) and
+full-page graphical abstracts (cover + one plate per idea, PNG + vector PDF) ->
+catalog and manuscript rebuilds -> hash-manifested release audit.
 
 ## Sources of truth and invariants
 

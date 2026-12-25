@@ -30,6 +30,7 @@ if str(SRC) not in sys.path:
 from gnn_a16z_2027.formalisms import build_formalism_registry, model_equations_for  # noqa: E402
 from gnn_a16z_2027.paper import (  # noqa: E402
     EXPECTED_FIGURES,
+    EXPECTED_GRAPHICAL_ABSTRACTS,
     NARRATIVE_FILES,
     PAPER_SLUG,
     SUMMARY_FIGURES,
@@ -1069,6 +1070,12 @@ def _make_fixture(
         for idea in ideas:
             _write_placeholder_png(figures / "models" / f"{idea['code']}.png")
             _write_placeholder_pdf(root / "manuscript" / "figures" / "models_pdf" / f"{idea['code']}.pdf")
+        # Full-page graphical abstract plates: cover + one per idea (PNG + PDF).
+        _write_placeholder_png(figures / "graphical_abstract_cover.png")
+        _write_placeholder_pdf(figures / "graphical_abstract_cover.pdf")
+        for idea in ideas:
+            _write_placeholder_png(figures / "abstracts" / f"{idea['code']}.png")
+            _write_placeholder_pdf(figures / "abstracts" / f"{idea['code']}.pdf")
     mats = _synthetic_matrices()
     evidence_dir = root / "evidence"
     evidence_dir.mkdir(exist_ok=True)
@@ -1300,7 +1307,20 @@ def test_complete_fixture_builds_all_46_models(tmp_path: Path) -> None:
         assert f"](figures/{name})" in md
         assert (out / "figures" / name).exists()
     assert len(re.findall(r"\]\(figures/models/M\d\d\.png\)", md)) == 46
-    assert len(re.findall(r"\\includegraphics", tex)) == EXPECTED_FIGURES
+    # Full-page graphical abstracts: cover + 46 idea plates in MD/HTML/TeX.
+    assert "# Graphical Abstracts" in md
+    assert "](figures/graphical_abstract_cover.png)" in md
+    assert len(re.findall(r"\]\(figures/abstracts/M\d\d\.png\)", md)) == 46
+    assert 'src="figures/graphical_abstract_cover.png"' in html
+    assert 'src="figures/abstracts/M01.png"' in html
+    assert 'src="figures/abstracts/M46.png"' in html
+    assert len(re.findall(r"<img\b", html)) == EXPECTED_FIGURES + EXPECTED_GRAPHICAL_ABSTRACTS
+    assert "figures/graphical_abstract_cover.pdf" in tex
+    assert "figures/abstracts/M01.pdf" in tex and "figures/abstracts/M46.pdf" in tex
+    assert "\\pdfbookmark[1]{Cover graphical abstract}{ga-cover}" in tex
+    assert "\\pdfbookmark[1]{Idea Graphical Abstracts}{ga-section}" in tex
+    assert "\\pdfbookmark[2]{M01 - Cost-Down Learning Curve}{ga-M01}" in tex
+    assert len(re.findall(r"\\includegraphics", tex)) == EXPECTED_FIGURES + EXPECTED_GRAPHICAL_ABSTRACTS
     assert "hidelinks" not in tex
     assert "B00020" in tex and "linkred" in tex
     assert "geometry" in tex or "left=1.15in" in tex
@@ -1354,7 +1374,8 @@ def test_complete_fixture_builds_all_46_models(tmp_path: Path) -> None:
         assert f"](../../figures/models/{code}.png)" in text
 
     manifest = json.loads((out / "generated" / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["schema_version"] == "2.0"
+    assert manifest["schema_version"] == "2.1"
+    assert manifest["paper_version"] == "3.1"
     assert manifest["partial"] is False
     assert manifest["n_models_included"] == 46
     assert manifest["n_models_expected"] == 46
@@ -1363,6 +1384,14 @@ def test_complete_fixture_builds_all_46_models(tmp_path: Path) -> None:
     assert manifest["models"][0]["subsection_heading"] == "## 3.9 Model 1 (M01) — Cost-Down Learning Curve"
     assert manifest["models"][0]["figure_number"] == 4
     assert manifest["figures"]["n_available"] == EXPECTED_FIGURES
+    ga_manifest = manifest["figures"]["graphical_abstracts"]
+    assert ga_manifest["n_expected"] == EXPECTED_GRAPHICAL_ABSTRACTS == 47
+    assert ga_manifest["n_available"] == 47
+    assert ga_manifest["cover_png"] == "figures/graphical_abstract_cover.png"
+    assert ga_manifest["cover_pdf"] == "figures/graphical_abstract_cover.pdf"
+    assert len(ga_manifest["ideas"]) == 46 and len(ga_manifest["ideas_pdf"]) == 46
+    assert ga_manifest["ideas"]["M01"] == "figures/abstracts/M01.png"
+    assert ga_manifest["ideas_pdf"]["M46"] == "figures/abstracts/M46.pdf"
     plist = manifest.get("input_sha256")
     assert isinstance(plist, dict)
     for rel in (
@@ -1386,6 +1415,12 @@ def test_complete_fixture_builds_all_46_models(tmp_path: Path) -> None:
         "manuscript/figures/models_pdf/M01.pdf",
         "manuscript/figures/fig_corpus_map.png",
         "manuscript/figures/pdf/fig_corpus_map.pdf",
+        "manuscript/figures/graphical_abstract_cover.png",
+        "manuscript/figures/graphical_abstract_cover.pdf",
+        "manuscript/figures/abstracts/M01.png",
+        "manuscript/figures/abstracts/M01.pdf",
+        "manuscript/figures/abstracts/M46.png",
+        "manuscript/figures/abstracts/M46.pdf",
     ):
         assert rel in plist, rel
     assert manifest["formalisms"]["counts"]["equation"] == 21
@@ -1547,6 +1582,10 @@ def test_missing_v3_inputs_or_figures_are_rejected(tmp_path: Path) -> None:
         ("manuscript/figures/models/M46.png", "manuscript/figures/models/M46.png"),
         ("manuscript/figures/models_pdf/M46.pdf", "manuscript/figures/models_pdf/M46.pdf"),
         ("manuscript/figures/fig_corpus_map.png", "manuscript/figures/fig_corpus_map.png"),
+        ("manuscript/figures/graphical_abstract_cover.png", "graphical_abstract_cover.png"),
+        ("manuscript/figures/graphical_abstract_cover.pdf", "graphical_abstract_cover.pdf"),
+        ("manuscript/figures/abstracts/M46.png", "manuscript/figures/abstracts/M46.png"),
+        ("manuscript/figures/abstracts/M46.pdf", "manuscript/figures/abstracts/M46.pdf"),
     ]
     for idx, (rel, needle) in enumerate(cases):
         root, _ = _make_fixture(tmp_path / f"case{idx}", complete=True)
@@ -1674,6 +1713,9 @@ def test_repository_inputs_are_complete() -> None:
     assert len(data.simulation_models) == 46
     assert len(data.figures_available) == EXPECTED_FIGURES
     assert len(data.figures_pdf_available) == EXPECTED_FIGURES
+    assert len(data.ga_png_available) == EXPECTED_GRAPHICAL_ABSTRACTS
+    assert len(data.ga_pdf_available) == EXPECTED_GRAPHICAL_ABSTRACTS
+    assert data.graphical_abstract_errors == []
     assert isinstance(data.active_summary, dict)
     assert isinstance(data.baseline_summary, dict)
     assert isinstance(data.robustness, dict)

@@ -59,9 +59,10 @@ at a different commit can behave differently.
 | 6. PyMDP simulation | `"$PY" scripts/collect_evidence.py --codes M01 --out-dir /tmp/evidence-M01 --verbose` | Rendered script executes a seeded rollout in a clean temp cwd and emits simulation outputs/evidence. | Wrong interpreter/imports, cwd inside GNN checkout, timeout, invalid outputs/NaNs. Rollout is not empirical evidence. |
 | 7. Active Inference quality gates | `"$PY" scripts/score_active_inference.py --codes M01,M02 --thresholds` or `--all` | Real GNN parser + PyMDP rollout shows ≥2 actions, max single-action share ≤0.80, preference gain >0, and EU+IG recomputation matching PyMDP neg-EFE within 1e-2. | Single-action collapse, threshold misses, EFE convention/shape errors, GNN interpreter missing. Thresholds are design targets, not empirical truth. |
 | 8. Active Inference analysis | `uv run python scripts/analyze_active_inference.py --label v2_refined --verbose` | Aggregates compact diagnostics into `evidence/active_inference_summary.json` and `evidence/active_inference/Mxx.json` from committed evidence, preserving `baseline_v1_active_inference.json`. | Missing evidence, stale summary, schema drift. Does not rerun simulations. |
-| 9. Visualization build/check | `"$PY" scripts/build_visualizations.py --out-dir manuscript/figures`; `"$PY" scripts/build_visualizations.py --check` | Generates 46 six-panel model figures + 3 summary figures deterministically from matrices and simulation evidence; all 49 PNGs exist and are non-empty. | Missing matplotlib/NumPy, missing extracted/simulation evidence, stale/missing figures. Figures show illustrative mechanics only. |
+| 9. Visualization build/check | `"$PY" scripts/build_visualizations.py --out-dir manuscript/figures`; `"$PY" scripts/build_visualizations.py --check` | Generates 46 six-panel model figures + 3 summary figures deterministically from matrices and simulation evidence; all 49 PNGs and 49 vector PDFs exist and are valid. | Missing matplotlib/NumPy, missing extracted/simulation evidence, stale/missing figures. Figures show illustrative mechanics only. |
+| 9b. Graphical abstracts build/check | `"$PY" scripts/build_graphical_abstracts.py --verbose`; `"$PY" scripts/build_graphical_abstracts.py --check` | Generates the cover + 46 full-page idea graphical abstracts (47 plates = 94 PNG/PDF files) from committed evidence; checks PNG dimensions (1860×2556), signatures, and PDF headers/trailers. | Missing matplotlib/NumPy or evidence; stale/missing plates. Plates are communication devices, not new evidence. |
 | 10. Interoperability runner | `"$PY" scripts/run_interop.py` (see `--help`) | Declared ports connect models into chains; coupled loops run and are compared with autonomous baselines; outputs recorded. | Missing/mismatched ports, missing evidence, skipped chains. Coupling mechanics only, not economic validity. |
-| 11. Paper build | `"$PY" scripts/build_paper.py` (see `--help`) | IMRAD manuscript builds from all 46 sections, evidence, Active Inference analysis, interop results, and 49 figures; `--check` verifies inputs/outputs. | Missing toolchain, missing/stale evidence or figures, unresolved references, embedded-figure failures. A built PDF is not validation. |
+| 11. Paper build | `"$PY" scripts/build_paper.py` (see `--help`) | IMRAD manuscript builds from all 46 sections, evidence, Active Inference analysis, interop results, 49 main figures, and 47 graphical abstract plates (cover + 46 ideas, pages 1–47); `--check` verifies inputs/outputs and manifest schema 2.1. | Missing toolchain, missing/stale evidence or figures, unresolved references, embedded-figure failures. A built PDF is not validation. |
 | 12. Catalog drift gate | `uv run python scripts/build_repo.py --check --verbose` | 47 generated idea/catalog READMEs (including Active Inference evidence and figure links) match deterministic rendering from current sources. | Missing/stale READMEs after edits, unmarked hand-edited targets. Does not check model correctness or evidence. |
 | 13. Release audit (v3 acceptance gate) | `uv run python scripts/audit_release.py [--root PATH] [--json]` (requires Poppler `pdfinfo`, `pdftotext`, `pdfimages`, `pdftohtml`) | Independent hash/value/invariant audit: strict YAML/JSON/schema/section validation, model↔extracted↔provenance↔rendered-script hashes, per-model↔aggregate summary equality, Active Inference/worked-example recomputation, robustness/state-contingency/normalized/interop internal consistency, 49 PNG + 49 vector-PDF figures and paper manifest input/output SHA-256, Markdown/HTML/TeX/PDF content/formalisms/red links/margins, and required docs/links/hygiene. | Any strict parse/schema/non-finite failure, placeholder, hash/provenance/manifest mismatch, recomputed metric mismatch, missing/removed file or doc, broken relative doc link, `hidelinks`/non-red links, margin/overflow failure, or missing Poppler tool. Exits nonzero with failing check details; should report 0 failing checks before handoff. Does not rerun GNN CLI/PyMDP or prove empirical validity. |
 
@@ -377,7 +378,7 @@ counts) on any mismatch. The audit is importable (`audit_release.audit(root=...)
 and the regression suite exercises tamper/staleness mutations on a hardlink-based
 temporary copy of the repository.
 
-What the audit checks (all 86 checks must pass on the integrated release):
+What the audit checks (all 88 checks must pass on the integrated release):
 
 - **Strict inputs and model contract:** `corpus/ideas.yaml` and every
   `section.yaml` load through the duplicate-key-rejecting YAML loader; JSON
@@ -421,20 +422,30 @@ What the audit checks (all 86 checks must pass on the integrated release):
   counts recomputed from committed traces, summary mean/min/max recomputed from
   edge rates, and sensitivity default equality plus all five conditions, deltas,
   Spearman rank correlations, seed-block/horizon ranges and coverage.
-- **Figures, manifest, and manuscript:** all 49 PNGs (1860 px wide, valid
-  signature/size) and 49 vector PDFs exist; `manuscript/generated/manifest.json`
-  (schema 2.0) hashes exactly all 443 expected inputs (corpus, sections/models,
-  evidence, narrative/support sources, 98 figure files) and all 49 deterministic
-  outputs (Markdown/TeX/HTML + 46 model cards), plus the PDF SHA-256, and every
-  recorded digest matches the file on disk; the manifest records toolchain
-  versions and the exact formalism registry numbering. Markdown/HTML/TeX/PDF are
-  checked for all 46 model headings/names/codes/figure references, unresolved
-  placeholders/markers, GFM pipe tables, registry definitions/Gates/Protocols/
-  equations, per-model equations and worked-example blocks, red link settings
-  (zero `hidelinks`), relative lightweight HTML (<2 MB, no base64), TeX geometry
+- **Figures, graphical abstracts, manifest, and manuscript:** all 49 main PNGs
+  (1860 px wide, valid signature/size) and 49 main vector PDFs exist, plus all 47
+  full-page graphical abstract PNG plates (1860×2556 px; cover + 46 ideas) and
+  47 vector PDF plates; `manuscript/generated/manifest.json` (schema 2.1,
+  paper version 3.1) hashes exactly all 537 expected inputs (corpus,
+  sections/models, evidence, narrative/support sources, 98 main figure files,
+  and 94 graphical abstract files) and all 49 deterministic outputs
+  (Markdown/TeX/HTML + 46 model cards), plus the PDF SHA-256, and every recorded
+  digest matches the file on disk; the manifest records toolchain versions,
+  `figures.graphical_abstracts` metadata, and the exact formalism registry
+  numbering. Markdown/HTML/TeX/PDF are checked for all 46 model
+  headings/names/codes/figure references, the `# Graphical Abstracts` section
+  and cover + all 46 idea-plate references/captions (short alt + prose caption
+  in HTML; raw LaTeX pages with `ga-cover`/`ga-section`/`ga-M01`…`ga-M46`
+  bookmarks in TeX), unresolved placeholders/markers, GFM pipe tables, registry
+  definitions/Gates/Protocols/equations, per-model equations and worked-example
+  blocks, red link settings (zero `hidelinks`), relative lightweight HTML
+  (<2 MB, no base64, 96 `<img>` tags = 49 main + 47 plates), TeX geometry
   (1.15 in), PDF pages/images/text/formalisms, `pdftotext -bbox` side margins
   (expected ~82.8 pt = 1.15 in, reported measured values, zero gross overflow),
-  and `pdftohtml` contents-page link colors (dark red `#B00020`-ish).
+  PDF page order (cover graphical abstract on p. 1, idea graphical abstract for
+  Mxx on page 1+xx for x=1..46 so the 46 plates occupy pages 2–47, and Contents
+  on p. 48), and `pdftohtml` contents-page link colors (dark red
+  `#B00020`-ish; Contents page located dynamically after the plates).
 - **Repository completeness:** required docs (including the four
   `docs/red_team_*.md` reports and v3 docs), scripts, tests, no broken relative
   Markdown links in docs/readmes, and no host scratch paths in evidence JSON or
@@ -443,7 +454,7 @@ What the audit checks (all 86 checks must pass on the integrated release):
 Failure modes: missing file/dir; malformed, duplicate-key, or non-finite
 input; schema/metadata/excerpt/placeholder failure; invalid model matrices or
 cross-parse mismatch; stale/tampered model, rendered script, evidence JSON,
-figure, manuscript output, or manifest hash; recomputed metric/worked-example/
+figure, graphical abstract plate or manifest block, manuscript output, or manifest hash; wrong graphical-abstract page order; recomputed metric/worked-example/
 robustness/interop inconsistency; missing required doc or broken relative link;
 `hidelinks` or non-red links; margin/overflow failure; or a missing required
 Poppler executable (the audit fails explicitly; there is no silent skip or
@@ -472,27 +483,34 @@ review.
 `workflow_dispatch`:
 
 - **`tests`** — `ubuntu-latest`, matrix Python `3.12` and `3.14`, `astral-sh/setup-uv`,
-  `uv sync --extra dev`, `uv run ruff check src scripts tests`, `uv run pytest`.
-  No `GNN_HOME` is provided; these are the hermetic unit/integration tests.
+  `uv sync --frozen --extra dev`, `uv run --frozen ruff check src scripts tests`,
+  `uv run --frozen pytest`, then `scripts/build_repo.py --check` and
+  `scripts/build_paper.py --check` (generated catalog and paper manifest), then
+  installs Poppler utilities and runs `scripts/audit_release.py`. No `GNN_HOME`
+  is provided; these are the hermetic unit/integration tests plus the release
+  audit over committed artifacts.
 - **`gnn-validation`** — `ubuntu-latest`, `uv` and Python `3.14`; clones
   `ActiveInferenceInstitute/Generalized_Notation_Notation` at the pinned full SHA
   `e218900b5a9950947a1a50b26655b19c6347f6e9` (GNN version `2026.12.16`), runs
   `uv sync --frozen --python 3.14` inside the GNN checkout, then runs:
   ```sh
-  GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation" "$GITHUB_WORKSPACE/Generalized_Notation_Notation/.venv/bin/python" scripts/validate_repo.py --gnn --verbose
+  GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation"
+  PYTHONPATH=src "$GNN_HOME/.venv/bin/python" scripts/validate_repo.py --gnn --verbose
+  PYTHONPATH=src "$GNN_HOME/.venv/bin/python" scripts/score_active_inference.py --all --thresholds
   ```
   This job requires the full 46-idea tree; it fails on a partial branch with
-  missing/incomplete models by design. It validates sections and GNN models; it
+  missing/incomplete models by design. It validates sections and GNN models and
+  scores the recorded Active Inference criteria with the live parser + PyMDP; it
   does not run `scripts/collect_evidence.py` simulations or the interop runner.
 
 For final release integration, `scripts/audit_release.py` performs the
 independent v3 acceptance audit described above across corpus, idea modules,
-provenance/rendered scripts, evidence, interoperability, figures, manuscript
-manifest/output hashes, PDF layout/links, and required docs (`--root` and
-`--json` available; see `--help`). It requires the Poppler tools and is intended
-for the integrated repository, not partial branches. The CI workflow currently
-runs the unit-test and live-GNN validation jobs only; run the release audit
-locally (or add it to a release job) with the pinned toolchain.
+provenance/rendered scripts, evidence, interoperability, figures, graphical
+abstract plates, manuscript manifest/output hashes, PDF page order/layout/links,
+and required docs (`--root` and `--json` available; see `--help`). It requires
+the Poppler tools and is intended for the integrated repository, not partial
+branches. The CI workflow runs the unit-test + audit job and the live-GNN
+validation/scoring job on every push and pull request.
 
 ## Green is not proof
 

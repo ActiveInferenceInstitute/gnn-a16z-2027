@@ -66,6 +66,8 @@ export PYTHONPATH=src
 "$PY" scripts/run_interop.py
 "$PY" scripts/run_interop_sensitivity.py --verbose
 "$PY" scripts/build_visualizations.py --out-dir manuscript/figures
+"$PY" scripts/build_graphical_abstracts.py --out-dir manuscript/figures --verbose
+"$PY" scripts/build_graphical_abstracts.py --out-dir manuscript/figures --check
 "$PY" scripts/build_repo.py --verbose
 "$PY" scripts/build_paper.py
 "$PY" scripts/build_paper.py --check

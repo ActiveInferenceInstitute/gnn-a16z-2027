@@ -64,6 +64,10 @@ NARRATIVE_FILES = (
 )
 SUPPORT_FILES = ("references.bib", "latex_preamble.tex", "paper.css")
 PNG_WIDTH = 1860
+GRAPHICAL_ABSTRACT_COUNT = 47
+GRAPHICAL_ABSTRACT_PNG_HEIGHT = round(8.52 * 300)  # 2556 px at 300 dpi
+GRAPHICAL_ABSTRACT_COVER_PNG = "manuscript/figures/graphical_abstract_cover.png"
+GRAPHICAL_ABSTRACT_COVER_PDF = "manuscript/figures/graphical_abstract_cover.pdf"
 PDF_TOOLS = ("pdfinfo", "pdftotext", "pdfimages", "pdftohtml")
 BASELINE_V1_SOURCE_SHA256 = (
     "f438afb4f1a0f89240179c2a6a3545abf93bf0ec75adb44da69a289a039e948b"
@@ -3179,6 +3183,8 @@ def _audit_figures_and_paper(
         code = str(idea.get("code"))
         expected_png.append(f"manuscript/figures/models/{code}.png")
         expected_pdf.append(f"manuscript/figures/models_pdf/{code}.pdf")
+    expected_ga_png = [GRAPHICAL_ABSTRACT_COVER_PNG] + [f"manuscript/figures/abstracts/{code}.png" for code in MODEL_CODES]
+    expected_ga_pdf = [GRAPHICAL_ABSTRACT_COVER_PDF] + [f"manuscript/figures/abstracts/{code}.pdf" for code in MODEL_CODES]
     png_dims: dict[str, tuple[int, int]] = {}
     for rel in expected_png:
         info, err = _check_png(a.root / rel)
@@ -3203,6 +3209,31 @@ def _audit_figures_and_paper(
             pdf_errors.append(f"{rel}: {err}")
     a.check("49 vector PDF figures exist with valid PDF signature and non-empty content", not pdf_errors,
             _fmt_errors(pdf_errors) or f"{len(expected_pdf)} vector PDFs")
+    ga_png_errors: list[str] = []
+    for rel in expected_ga_png:
+        info, err = _check_png(a.root / rel)
+        if err:
+            ga_png_errors.append(f"{rel}: {err}")
+        elif info:
+            if info[0] != PNG_WIDTH or abs(info[1] - GRAPHICAL_ABSTRACT_PNG_HEIGHT) > 4:
+                ga_png_errors.append(
+                    f"{rel}: dimensions {info[0]}x{info[1]} != {PNG_WIDTH}x{GRAPHICAL_ABSTRACT_PNG_HEIGHT}"
+                )
+    a.check(
+        "47 full-page graphical abstract PNG plates exist (1860x2556 px; cover + 46 ideas)",
+        not ga_png_errors,
+        _fmt_errors(ga_png_errors) or f"{len(expected_ga_png)} PNG plates",
+    )
+    ga_pdf_errors: list[str] = []
+    for rel in expected_ga_pdf:
+        err = _check_vector_pdf(a.root / rel)
+        if err:
+            ga_pdf_errors.append(f"{rel}: {err}")
+    a.check(
+        "47 vector PDF graphical abstract plates exist (cover + 46 ideas)",
+        not ga_pdf_errors,
+        _fmt_errors(ga_pdf_errors) or f"{len(expected_ga_pdf)} PDF plates",
+    )
 
     # ---- manifest
     manifest_rel = "manuscript/generated/manifest.json"
@@ -3213,9 +3244,9 @@ def _audit_figures_and_paper(
     if not isinstance(manifest, dict):
         m_errors.append("manifest missing/invalid")
     else:
-        if manifest.get("schema_version") != "2.0":
-            m_errors.append("schema_version != 2.0")
-        if manifest.get("paper") != "gnn-a16z-2027" or manifest.get("paper_version") != "3.0":
+        if manifest.get("schema_version") != "2.1":
+            m_errors.append("schema_version != 2.1")
+        if manifest.get("paper") != "gnn-a16z-2027" or manifest.get("paper_version") != "3.1":
             m_errors.append("paper slug/version mismatch")
         if manifest.get("complete_inputs") is not True or manifest.get("partial") is not False:
             m_errors.append("complete_inputs/partial flags invalid")
@@ -3277,6 +3308,21 @@ def _audit_figures_and_paper(
             m_errors.append("manifest figures.models_pdf mismatch")
         if figs.get("n_expected") != 49 or figs.get("n_available") != 49:
             m_errors.append("manifest figures n_expected/n_available != 49")
+        ga_figs = figs.get("graphical_abstracts") if isinstance(figs.get("graphical_abstracts"), dict) else {}
+        if (
+            ga_figs.get("cover_png") != "figures/graphical_abstract_cover.png"
+            or ga_figs.get("cover_pdf") != "figures/graphical_abstract_cover.pdf"
+            or ga_figs.get("n_expected") != GRAPHICAL_ABSTRACT_COUNT
+            or ga_figs.get("n_available") != GRAPHICAL_ABSTRACT_COUNT
+            or ga_figs.get("files_expected") != 2 * GRAPHICAL_ABSTRACT_COUNT
+        ):
+            m_errors.append("manifest figures.graphical_abstracts metadata mismatch")
+        ga_ideas = ga_figs.get("ideas") if isinstance(ga_figs.get("ideas"), dict) else {}
+        ga_ideas_pdf = ga_figs.get("ideas_pdf") if isinstance(ga_figs.get("ideas_pdf"), dict) else {}
+        if set(ga_ideas) != set(MODEL_CODES) or any(ga_ideas[c] != f"figures/abstracts/{c}.png" for c in MODEL_CODES):
+            m_errors.append("manifest graphical_abstracts ideas PNG map mismatch")
+        if set(ga_ideas_pdf) != set(MODEL_CODES) or any(ga_ideas_pdf[c] != f"figures/abstracts/{c}.pdf" for c in MODEL_CODES):
+            m_errors.append("manifest graphical_abstracts ideas PDF map mismatch")
         # software versions / pdf metadata
         sw = manifest.get("software_versions") if isinstance(manifest.get("software_versions"), dict) else {}
         summary = ctx.get("summary") if isinstance(ctx.get("summary"), dict) else {}
@@ -3314,7 +3360,7 @@ def _audit_figures_and_paper(
                     f"evidence/models/{code}/summary.json",
                 ]
             )
-        expected_inputs += expected_png + expected_pdf
+        expected_inputs += expected_png + expected_pdf + expected_ga_png + expected_ga_pdf
         expected_inputs = sorted(set(expected_inputs))
         recorded_inputs = manifest.get("input_sha256") if isinstance(manifest.get("input_sha256"), dict) else {}
         if set(recorded_inputs) != set(expected_inputs):
@@ -3350,8 +3396,13 @@ def _audit_figures_and_paper(
             output_errors.append("gnn-a16z-2027.pdf: stale/tampered PDF hash vs manifest")
     a.check("manuscript manifest schema/formalisms/figures/tables/software metadata valid", not m_errors,
             _fmt_errors(m_errors))
-    a.check("manifest input_sha256 covers all 443 inputs and matches current files (incl. 98 figures)", not input_errors,
-            _fmt_errors(input_errors) or f"{len(expected_png) + len(expected_pdf)} figure files hashed")
+    total_figure_files = len(expected_png) + len(expected_pdf) + len(expected_ga_png) + len(expected_ga_pdf)
+    a.check(
+        f"manifest input_sha256 covers all {len(expected_inputs)} inputs and matches current files "
+        f"(incl. {total_figure_files} figure files)",
+        not input_errors,
+        _fmt_errors(input_errors) or f"{total_figure_files} figure files hashed",
+    )
     a.check("manifest output_sha256 covers md/tex/html + 46 cards and matches disk incl. PDF", not output_errors,
             _fmt_errors(output_errors))
 
@@ -3390,6 +3441,17 @@ def _audit_figures_and_paper(
         missing_sum = [n for n in SUMMARY_FIGURES if f"](figures/{n})" not in md]
         if missing_sum:
             md_errors.append(f"missing summary figure refs: {missing_sum}")
+        if md.count("# Graphical Abstracts") != 1:
+            md_errors.append(f"expected one '# Graphical Abstracts' heading, found {md.count('# Graphical Abstracts')}")
+        if "](figures/graphical_abstract_cover.png)" not in md:
+            md_errors.append("Markdown missing cover graphical abstract reference")
+        missing_ga = [
+            c for c in MODEL_CODES if f"](figures/abstracts/{c}.png)" not in md
+        ]
+        if missing_ga:
+            md_errors.append(f"missing idea graphical abstract refs: {missing_ga[:5]}")
+        if len(re.findall(r"\]\(figures/abstracts/M\d\d\.png\)", md)) != 46:
+            md_errors.append("Markdown graphical abstract image count != 46")
         blocks, table_errs = _check_gfm_tables(md)
         if table_errs:
             md_errors.append(f"GFM table errors: {table_errs[:3]}")
@@ -3435,9 +3497,13 @@ def _audit_figures_and_paper(
             html_errors.append(f"HTML too heavy ({len(html.encode('utf-8'))} bytes > 2 MB)")
         if "data:image" in html or re.search(r"base64,[A-Za-z0-9+/=]{20,}", html):
             html_errors.append("HTML embeds base64 images instead of relative figures")
+        expected_html_imgs = 49 + GRAPHICAL_ABSTRACT_COUNT
         srcs = re.findall(r'<img[^>]+src="([^"]+)"', html)
-        if len(srcs) != 49 or len(set(srcs)) != 49:
-            html_errors.append(f"HTML imgs {len(srcs)} (unique {len(set(srcs))}) != 49")
+        if len(srcs) != expected_html_imgs or len(set(srcs)) != expected_html_imgs:
+            html_errors.append(
+                f"HTML imgs {len(srcs)} (unique {len(set(srcs))}) != {expected_html_imgs} "
+                "(49 main figures + 47 graphical abstract plates)"
+            )
         for src in srcs:
             if not (a.root / "manuscript" / src).exists():
                 html_errors.append(f"HTML image path unresolved: {src}")
@@ -3449,6 +3515,17 @@ def _audit_figures_and_paper(
         for name in SUMMARY_FIGURES:
             if f'src="figures/{name}"' not in html:
                 html_errors.append(f"HTML missing summary figure {name}")
+        if 'src="figures/graphical_abstract_cover.png"' not in html:
+            html_errors.append("HTML missing cover graphical abstract image")
+        missing_html_ga = [c for c in MODEL_CODES if f'src="figures/abstracts/{c}.png"' not in html]
+        if missing_html_ga:
+            html_errors.append(f"HTML missing idea graphical abstract images: {missing_html_ga[:5]}")
+        if html.count('class="graphical-abstract') < GRAPHICAL_ABSTRACT_COUNT:
+            html_errors.append("HTML is missing graphical-abstract figure wrappers")
+        if ".graphical-abstract" not in html:
+            html_errors.append("HTML stylesheet missing graphical-abstract rules")
+        if "Graphical Abstracts" not in _norm_ws(re.sub(r"<[^>]+>", " ", html)):
+            html_errors.append("HTML missing Graphical Abstracts text/section")
         plain_html = _norm_ws(
             html.replace("&amp;", "&")
             .replace("&mdash;", "—")
@@ -3502,6 +3579,23 @@ def _audit_figures_and_paper(
             if f"figures/pdf/{Path(name).stem}.pdf" not in tex:
                 tex_errors.append(f"TeX missing summary figure PDF {name}")
                 break
+        if "figures/graphical_abstract_cover.pdf" not in tex:
+            tex_errors.append("TeX missing cover graphical abstract PDF page")
+        if "\\pdfbookmark[1]{Cover graphical abstract}{ga-cover}" not in tex:
+            tex_errors.append("TeX missing cover graphical abstract bookmark")
+        if "\\pdfbookmark[1]{Idea Graphical Abstracts}{ga-section}" not in tex:
+            tex_errors.append("TeX missing idea graphical abstracts bookmark")
+        for code in MODEL_CODES:
+            if f"figures/abstracts/{code}.pdf" not in tex:
+                tex_errors.append(f"TeX missing graphical abstract PDF page {code}")
+                break
+            if f"{{ga-{code}}}" not in tex:
+                tex_errors.append(f"TeX missing graphical abstract bookmark {code}")
+                break
+        if len(re.findall(r"\\includegraphics", tex)) != 49 + GRAPHICAL_ABSTRACT_COUNT:
+            tex_errors.append(
+                f"TeX includegraphics count {len(re.findall(r'\\\\includegraphics', tex))} != 96"
+            )
         registry = build_formalism_registry()
         for entry in registry.entries:
             if entry.kind in ("definition", "gate", "protocol"):
@@ -3561,6 +3655,37 @@ def _audit_figures_and_paper(
         text_errors.append("pdftotext failed")
     else:
         norm_text = _norm_ws(text_proc.stdout)
+        pages_text = text_proc.stdout.split("\f")
+        if len(pages_text) < GRAPHICAL_ABSTRACT_COUNT + 2:
+            text_errors.append(
+                f"PDF has only {len(pages_text)} text-extractable pages; expected cover + 46 idea plates + contents"
+            )
+        else:
+            cover_norm = _norm_ws(pages_text[0])
+            if "GRAPHICAL ABSTRACT" not in cover_norm or "COVER" not in cover_norm:
+                text_errors.append("PDF page 1 is not the cover graphical abstract")
+            ga_pages: list[int] = []
+            for idx, code in enumerate(MODEL_CODES):
+                page_index = idx + 1
+                page_norm = _norm_ws(pages_text[page_index])
+                if "IDEA GRAPHICAL ABSTRACT" not in page_norm or f"({code})" not in page_norm:
+                    text_errors.append(
+                        f"PDF page {page_index + 1} is not the graphical abstract for {code}"
+                    )
+                    break
+            for page_index, page in enumerate(pages_text):
+                if "IDEA GRAPHICAL ABSTRACT" in _norm_ws(page):
+                    ga_pages.append(page_index + 1)
+            if ga_pages != list(range(2, 2 + len(MODEL_CODES))):
+                text_errors.append(
+                    f"idea graphical abstract plates are not exactly on PDF pages 2-{1 + len(MODEL_CODES)} "
+                    f"(found on {ga_pages[:3]}...{ga_pages[-2:] if ga_pages else []})"
+                )
+            contents_norm = _norm_ws(pages_text[1 + len(MODEL_CODES)])
+            if "Contents" not in contents_norm:
+                text_errors.append(
+                    f"PDF page {2 + len(MODEL_CODES)} (after the 46 idea plates) is not the Contents page"
+                )
         if not norm_text:
             text_errors.append("pdftotext returned empty text")
         if re.search(r"\{\{[^}]*\}\}|\[\[|\bTODO\b|\bTBD\b|\bFIXME\b", norm_text):
@@ -3642,12 +3767,20 @@ def _audit_figures_and_paper(
     a.check("PDF side margins ~1.15in and no gross overflow (pdftotext -bbox)", not layout_errors,
             _fmt_errors(layout_errors) + ("; " + layout_detail if layout_detail else ""))
 
-    # PDF link colors via pdftohtml XML
+    # PDF link colors via pdftohtml XML (locate the Contents page dynamically:
+    # graphical abstract plates precede the TOC).
     link_errors: list[str] = []
     link_detail = ""
+    toc_page = 1
+    if text_proc.returncode == 0:
+        for page_index, page_text in enumerate(text_proc.stdout.split("\f")):
+            page_norm = _norm_ws(page_text)
+            if "Contents" in page_norm[:120] or ("Contents" in page_norm and "Abstract" in page_norm):
+                toc_page = page_index + 1
+                break
     try:
         xml_proc = subprocess.run(
-            ["pdftohtml", "-f", "1", "-l", "5", "-xml", "-stdout", str(pdf_path)],
+            ["pdftohtml", "-f", str(toc_page), "-l", str(toc_page + 2), "-xml", "-stdout", str(pdf_path)],
             capture_output=True, text=True, timeout=120,
         )
     except Exception as exc:  # noqa: BLE001
@@ -3669,7 +3802,7 @@ def _audit_docs(a: Audit, ctx: dict[str, Any]) -> None:
         "docs/model_authoring.md", "docs/claims_and_limits.md", "docs/verification.md",
         "docs/corpus_audit.md", "docs/interoperability.md", "docs/visualization.md",
         "docs/active_inference_metrics.md", "docs/v2_active_inference_refinement.md",
-        "docs/formalisms.md", "docs/robustness_analysis.md",
+        "docs/formalisms.md", "docs/robustness_analysis.md", "docs/graphical_abstracts.md",
         "docs/state_contingency_analysis.md", "docs/interop_sensitivity.md",
         "docs/scholarship_notes.md", "docs/red_team_code.md", "docs/red_team_science.md",
         "docs/red_team_paper.md", "docs/red_team_models.md", "manuscript/README.md",
@@ -3677,6 +3810,7 @@ def _audit_docs(a: Audit, ctx: dict[str, Any]) -> None:
         "schema/section.schema.json", "templates/model_3x3.gnn.md",
         "scripts/score_active_inference.py", "scripts/analyze_active_inference.py",
         "scripts/build_visualizations.py", "scripts/build_paper.py",
+        "scripts/build_graphical_abstracts.py",
         "scripts/build_repo.py", "scripts/build_worked_examples.py",
         "scripts/run_robustness.py", "scripts/analyze_state_contingency.py",
         "scripts/run_interop.py", "scripts/run_interop_sensitivity.py",
@@ -3685,7 +3819,7 @@ def _audit_docs(a: Audit, ctx: dict[str, Any]) -> None:
         "tests/test_active_analysis.py", "tests/test_visualize.py", "tests/test_validate.py",
         "tests/test_hardening.py", "tests/test_formalisms.py", "tests/test_robustness.py",
         "tests/test_state_contingency.py", "tests/test_interop_sensitivity.py",
-        "tests/test_audit_release.py",
+        "tests/test_audit_release.py", "tests/test_abstracts.py",
     ]
     missing = [rel for rel in required if not (a.root / rel).exists()]
     a.check("required docs/scripts/tests exist (incl. red-team and v3 docs)", not missing,

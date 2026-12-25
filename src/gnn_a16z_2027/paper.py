@@ -40,6 +40,8 @@ from typing import Any
 
 import yaml
 
+from .abstracts import COVER_STEM as GRAPHICAL_ABSTRACT_COVER_STEM
+from .abstracts import EXPECTED_PLATES as EXPECTED_GRAPHICAL_ABSTRACT_PLATES
 from .active_inference import validate_matrices
 from .formalisms import (
     DEFAULT_GAMMA,
@@ -62,6 +64,8 @@ from .paths import ROOT
 
 EXPECTED_MODELS = 46
 EXPECTED_FIGURES = 49
+EXPECTED_GRAPHICAL_ABSTRACTS = EXPECTED_GRAPHICAL_ABSTRACT_PLATES  # 1 cover + 46 idea plates
+EXPECTED_GRAPHICAL_ABSTRACT_FILES = 2 * EXPECTED_GRAPHICAL_ABSTRACTS  # PNG + PDF
 SUMMARY_FIGURES = (
     "fig_corpus_map.png",
     "fig_active_inference_dashboard.png",
@@ -83,7 +87,7 @@ FIG_INTEROP_CHAINS = 3
 FIG_MODEL_OFFSET = 3
 PAPER_SLUG = "gnn-a16z-2027"
 PAPER_DATE = "2026-12-24"
-PAPER_VERSION = "3.0"
+PAPER_VERSION = "3.1"
 PAPER_TITLE = (
     "Forty-Six Ideas as Formal Decision Models: A Reproducible GNN Corpus "
     "for a16z Big Ideas 2027"
@@ -506,6 +510,9 @@ class PaperData:
     figures_available: set[str] = field(default_factory=set)
     figures_pdf_available: set[str] = field(default_factory=set)
     figure_errors: list[str] = field(default_factory=list)
+    ga_png_available: set[str] = field(default_factory=set)
+    ga_pdf_available: set[str] = field(default_factory=set)
+    graphical_abstract_errors: list[str] = field(default_factory=list)
     narrative_errors: list[str] = field(default_factory=list)
     consistency_errors: list[str] = field(default_factory=list)
     allow_partial: bool = False
@@ -1358,6 +1365,26 @@ def _validate_model_summary(data: Any, code: str, rel_path: str) -> list[str]:
     return errs
 
 
+def _graphical_abstract_cover_rels() -> tuple[str, str]:
+    return (
+        f"manuscript/figures/{GRAPHICAL_ABSTRACT_COVER_STEM}.png",
+        f"manuscript/figures/{GRAPHICAL_ABSTRACT_COVER_STEM}.pdf",
+    )
+
+
+def _graphical_abstract_idea_rels(code: str) -> tuple[str, str]:
+    return (
+        f"manuscript/figures/abstracts/{code}.png",
+        f"manuscript/figures/abstracts/{code}.pdf",
+    )
+
+
+def _figures_rel_for_html(path_rel: str) -> str:
+    """Convert a manuscript-relative figure path to the HTML output relative path."""
+    prefix = "manuscript/"
+    return path_rel[len(prefix) :] if path_rel.startswith(prefix) else path_rel
+
+
 def collect_data(root: Path, allow_partial: bool = False) -> PaperData:
     """Load all inputs and record completeness problems without inventing data."""
     root = root.resolve()
@@ -1577,6 +1604,21 @@ def collect_data(root: Path, allow_partial: bool = False) -> PaperData:
                 data.figures_pdf_available.add(rel)
     if not figures_dir.exists():
         data.figure_errors.append("manuscript/figures: directory not found")
+    # Full-page graphical abstracts: cover + one plate per idea (PNG and PDF).
+    ga_pairs = [_graphical_abstract_cover_rels()] + [
+        _graphical_abstract_idea_rels(idea["code"]) for idea in ideas
+    ]
+    for png_rel, pdf_rel in ga_pairs:
+        for rel, bucket in ((png_rel, data.ga_png_available), (pdf_rel, data.ga_pdf_available)):
+            path = root / rel
+            if not path.exists():
+                data.graphical_abstract_errors.append(
+                    f"{rel}: file not found (run scripts/build_graphical_abstracts.py)"
+                )
+            elif path.stat().st_size == 0:
+                data.graphical_abstract_errors.append(f"{rel}: file is empty")
+            else:
+                bucket.add(rel)
 
     for rel_name in NARRATIVE_FILES + SUPPORT_FILES:
         path = root / "manuscript" / rel_name
@@ -1678,6 +1720,7 @@ def input_problems(data: PaperData) -> list[str]:
     problems.extend(data.worked_model_errors)
     problems.extend(data.model_evidence_errors)
     problems.extend(data.figure_errors)
+    problems.extend(data.graphical_abstract_errors)
     problems.extend(data.narrative_errors)
     problems.extend(data.consistency_errors)
     return problems
@@ -2790,6 +2833,117 @@ def render_figure(fig: FigureSpec, fmt: str) -> str:
             "\\end{figure}\n"
         )
     raise PaperBuildError(f"unknown figure format {fmt!r}")
+
+
+def _graphical_abstract_cover_caption() -> str:
+    return _norm_ws(
+        "Cover graphical abstract. The corpus pipeline: 46 Big Ideas 2027 contributions "
+        "\u2192 46 structured model cards \u2192 46 GNN 3\u00d73\u00d73 categorical POMDPs \u2192 live "
+        "GNN/PyMDP evidence \u2192 Active Inference, robustness, sensitivity, state-contingency and "
+        "interoperability analyses. The 46-model atlas shows seed-0 action shares and action diversity "
+        "by section group. Every count is computed from committed evidence; illustrative models only, "
+        "not forecasts or empirical validation."
+    )
+
+
+def _graphical_abstract_idea_caption(data: PaperData, idea: dict[str, Any]) -> str:
+    code = str(idea["code"])
+    number = int(idea.get("number", 0))
+    section = data.sections.get(code) or {}
+    model = section.get("gnn_model") if isinstance(section, dict) else {}
+    model_name = str((model or {}).get("name") or idea.get("planned_model_name") or code)
+    title = _norm_ws(section.get("title", "") if isinstance(section, dict) else "")
+    contributors = ", ".join(str(c) for c in (section.get("contributors") or idea.get("contributors") or []))
+    team = _norm_ws(section.get("contributor_team", "") if isinstance(section, dict) else "")
+    part = idea.get("part", section.get("part", ""))
+    section_name = _norm_ws(idea.get("section") or section.get("section") or "")
+    attribution = f'"{title}" by {contributors}' if title and contributors else (title or contributors)
+    if team:
+        attribution += f" ({team})"
+    return _norm_ws(
+        f"Graphical abstract \u2014 Model {number} ({code}) \u2014 {model_name}. Full-page plate: idea in "
+        "brief, decision anatomy, likelihood/transition/prior matrices, closed-loop belief updating, "
+        "chosen EU/IG, t=0 policy probabilities, an evidence-derived decision summary, the full "
+        "state/observation/action vocabulary, and provenance. "
+        f"Source: {attribution}, Part {part}, {section_name}. Illustrative 3\u00d73\u00d73 model, not an "
+        "empirical forecast."
+    )
+
+
+def render_graphical_abstracts_front(data: PaperData, fmt: str) -> str:
+    """Render the graphical-abstracts front section for Markdown or HTML."""
+    if fmt not in {"md", "html"}:
+        raise PaperBuildError(f"graphical abstracts front section has no {fmt!r} variant")
+    cover_png = _figures_rel_for_html(_graphical_abstract_cover_rels()[0])
+    cover_alt = (
+        "Cover graphical abstract: 46 GNN models from a16z Big Ideas 2027 with pipeline, "
+        "model anatomy, key results, and a 46-tile action-share atlas"
+    )
+    cover_caption = _graphical_abstract_cover_caption()
+    intro = (
+        "Full-page graphical abstract plates precede the main text: the cover plate (PDF page 1) and "
+        "one plate per idea (PDF pages 2\u201347), generated deterministically from committed evidence by "
+        f"`scripts/build_graphical_abstracts.py`. They are unnumbered plates, separate from the numbered "
+        f"Figure 1\u2013{_figures_count(data)} sequence; the PDF edition embeds their vector PDFs, while this "
+        "edition uses 300 dpi PNGs with short alt text."
+    )
+    lines: list[str] = ["# Graphical Abstracts", "", intro, ""]
+    if fmt == "md":
+        lines.extend(
+            [
+                '<a id="ga-cover"></a>',
+                "",
+                f"![{cover_alt}]({cover_png})",
+                "",
+                f"**Graphical abstract \u2014 cover.** {cover_caption}",
+                "",
+            ]
+        )
+    else:
+        lines.extend(
+            [
+                '<figure id="ga-cover" class="graphical-abstract ga-cover">',
+                f'<img src="{html_lib.escape(cover_png)}" alt="{html_lib.escape(cover_alt)}" '
+                'width="1860" height="2556" loading="lazy" decoding="async">',
+                f"<figcaption><strong>Graphical abstract \u2014 cover.</strong> {html_lib.escape(cover_caption)}</figcaption>",
+                "</figure>",
+                "",
+            ]
+        )
+    for idea in data.ideas:
+        code = str(idea["code"])
+        if code not in data.sections:
+            continue
+        section = data.sections[code]
+        number = int(idea.get("number", 0))
+        name = str(section["gnn_model"]["name"])
+        png_rel = _figures_rel_for_html(_graphical_abstract_idea_rels(code)[0])
+        alt = f"Full-page graphical abstract for Model {number} ({code}) \u2014 {name}"
+        caption = _graphical_abstract_idea_caption(data, idea)
+        if fmt == "md":
+            lines.extend(
+                [
+                    f'<a id="ga-{code}"></a>',
+                    "",
+                    f"![{alt}]({png_rel})",
+                    "",
+                    f"**Graphical abstract \u2014 Model {number} ({code}) \u2014 {name}.** {caption}",
+                    "",
+                ]
+            )
+        else:
+            lines.extend(
+                [
+                    f'<figure id="ga-{code}" class="graphical-abstract">',
+                    f'<img src="{html_lib.escape(png_rel)}" alt="{html_lib.escape(alt)}" '
+                    'width="1860" height="2556" loading="lazy" decoding="async">',
+                    f"<figcaption><strong>Graphical abstract \u2014 Model {number} ({code}) \u2014 "
+                    f"{html_lib.escape(name)}.</strong> {html_lib.escape(caption)}</figcaption>",
+                    "</figure>",
+                    "",
+                ]
+            )
+    return "\n".join(lines).rstrip() + "\n"
 
 
 # ---------------------------------------------------------------------------
@@ -5114,6 +5268,10 @@ def _replace_markers(
                 return ""
             return "\n" + render_figure(fig, fmt) + "\n"
         if kind == "BLOCK":
+            if ident == "graphical-abstracts":
+                if fmt == "latex":
+                    return ""
+                return "\n" + render_graphical_abstracts_front(data, fmt) + "\n"
             if ident == "formalisms":
                 if fmt == "latex":
                     return "\n" + render_formalisms_block_latex(registry) + "\n"
@@ -5221,12 +5379,72 @@ def _build_env(paper_date: str) -> dict[str, str]:
     return env
 
 
-def _postprocess_tex(tex: str) -> str:
+def _bookmark_label(text: Any) -> str:
+    """ASCII-safe bookmark text without TeX-active characters."""
+    cleaned = _norm_ws(text)
+    out = []
+    for ch in cleaned:
+        if ch.isascii() and (ch.isalnum() or ch in " .,:;()-_/+"):
+            out.append(ch)
+        elif ch in "\u2013\u2014":
+            out.append("-")
+        elif ch == "\u2019":
+            out.append("'")
+        elif ch.isspace():
+            out.append(" ")
+    value = re.sub(r"\s+", " ", "".join(out)).strip()
+    return value or "Model"
+
+
+def _latex_graphical_abstract_pages(data: PaperData) -> str:
+    """Raw LaTeX pages: cover graphical abstract (p. 1) + 46 idea plates (pp. 2-47)."""
+    cover_pdf = f"figures/{GRAPHICAL_ABSTRACT_COVER_STEM}.pdf"
+    lines: list[str] = [
+        r"\thispagestyle{empty}",
+        r"\pdfbookmark[1]{Cover graphical abstract}{ga-cover}",
+        f"\\noindent\\includegraphics[width=\\textwidth]{{{cover_pdf}}}",
+        r"\clearpage",
+    ]
+    idea_by_code = {str(idea["code"]): idea for idea in data.ideas}
+    for index, code in enumerate(data.complete_codes):
+        code = str(code)
+        idea = idea_by_code.get(code, {"code": code})
+        section = data.sections.get(code) or {}
+        model = section.get("gnn_model") if isinstance(section, dict) else {}
+        name = str((model or {}).get("name") or idea.get("planned_model_name") or code)
+        if index == 0:
+            lines.append(r"\pdfbookmark[1]{Idea Graphical Abstracts}{ga-section}")
+        bookmark = _bookmark_label(f"{code} - {name}")
+        lines.extend(
+            [
+                r"\thispagestyle{plain}",
+                f"\\pdfbookmark[2]{{{bookmark}}}{{ga-{code}}}",
+                f"\\noindent\\includegraphics[width=\\textwidth]{{figures/abstracts/{code}.pdf}}",
+                r"\clearpage",
+            ]
+        )
+    return "\n".join(lines) + "\n"
+
+
+def _postprocess_tex(tex: str, data: PaperData | None = None) -> str:
     # Pandoc emits hidelinks after header-includes; strip it so the preamble's
     # dark-red hyperref package options are the only active link policy.
     tex = re.sub(r"\n?\s*hidelinks,?\n?", "\n", tex)
-    # Put the title block, table of contents, and body on separate pages.
-    tex = re.sub(r"(?m)^\\maketitle\s*$", "\\\\maketitle\n\\\\clearpage", tex, count=1)
+    if data is not None:
+        # Replace the standard title page with the cover graphical abstract
+        # (page 1) and the 46 full-page idea plates (pages 2-47), ahead of TOC.
+        ga_pages = _latex_graphical_abstract_pages(data).rstrip()
+        tex, count = re.subn(
+            r"(?m)^\\maketitle\s*$",
+            lambda _match: ga_pages + "\n",
+            tex,
+            count=1,
+        )
+        if count != 1:
+            raise PaperBuildError("Could not locate \\maketitle in generated LaTeX to insert graphical abstracts")
+    else:
+        # Legacy fallback (used only when no PaperData is supplied).
+        tex = re.sub(r"(?m)^\\maketitle\s*$", "\\\\maketitle\n\\\\clearpage", tex, count=1)
     tex = re.sub(r"(\\tableofcontents\s*\n\})", r"\1\n\\clearpage", tex, count=1)
     return tex
 
@@ -5356,6 +5574,9 @@ def _expected_input_rels(root: Path, data: PaperData) -> list[str]:
         code = idea["code"]
         rels.append(f"manuscript/figures/models/{code}.png")
         rels.append(f"manuscript/figures/models_pdf/{code}.pdf")
+    rels.extend(_graphical_abstract_cover_rels())
+    for idea in data.ideas:
+        rels.extend(_graphical_abstract_idea_rels(idea["code"]))
     return sorted(set(rels))
 
 
@@ -5436,6 +5657,17 @@ def _verify_text_outputs(data: PaperData, out_dir: Path, registry: FormalismRegi
         if f"manuscript/figures/{name}" in data.figures_available:
             if f"](figures/{name})" not in md:
                 raise PaperBuildError(f"Generated Markdown is missing summary figure reference {name}")
+    # Graphical abstract plates (cover + one per idea) in Markdown, HTML, TeX.
+    ga_cover_png_rel = _figures_rel_for_html(_graphical_abstract_cover_rels()[0])
+    ga_cover_pdf_rel = _figures_rel_for_html(_graphical_abstract_cover_rels()[1])
+    if f"]({ga_cover_png_rel})" not in md:
+        raise PaperBuildError("Generated Markdown is missing the cover graphical abstract")
+    for code in data.complete_codes:
+        ga_png_rel = _figures_rel_for_html(_graphical_abstract_idea_rels(code)[0])
+        if f"]({ga_png_rel})" not in md:
+            raise PaperBuildError(f"Generated Markdown is missing the graphical abstract for {code}")
+        if not (out_dir / ga_png_rel).exists():
+            raise PaperBuildError(f"Graphical abstract PNG missing next to output: {ga_png_rel}")
     for ext in ("md", "tex", "html"):
         path = out_dir / f"{PAPER_SLUG}.{ext}"
         if not path.exists():
@@ -5465,6 +5697,12 @@ def _verify_text_outputs(data: PaperData, out_dir: Path, registry: FormalismRegi
                 raise PaperBuildError(f"HTML image reference does not resolve next to output: {src}")
         if len(srcs) < len(data.complete_codes):
             raise PaperBuildError("HTML is missing model figure references")
+        if f'src="{html_lib.escape(ga_cover_png_rel)}"' not in html_text:
+            raise PaperBuildError("HTML is missing the cover graphical abstract")
+        for code in data.complete_codes:
+            ga_png_rel = _figures_rel_for_html(_graphical_abstract_idea_rels(code)[0])
+            if f'src="{html_lib.escape(ga_png_rel)}"' not in html_text:
+                raise PaperBuildError(f"HTML is missing the graphical abstract for {code}")
     tex_path = out_dir / f"{PAPER_SLUG}.tex"
     if tex_path.exists():
         tex_text = tex_path.read_text(encoding="utf-8")
@@ -5472,6 +5710,12 @@ def _verify_text_outputs(data: PaperData, out_dir: Path, registry: FormalismRegi
             raise PaperBuildError("Active hidelinks remains in generated LaTeX")
         if "linkred" not in tex_text or "B00020" not in tex_text:
             raise PaperBuildError("Dark-red link settings are missing from generated LaTeX")
+        if ga_cover_pdf_rel not in tex_text:
+            raise PaperBuildError("Generated LaTeX is missing the cover graphical abstract page")
+        for code in data.complete_codes:
+            ga_pdf_rel = _figures_rel_for_html(_graphical_abstract_idea_rels(code)[1])
+            if ga_pdf_rel not in tex_text:
+                raise PaperBuildError(f"Generated LaTeX is missing the graphical abstract page for {code}")
 
 
 def build_paper(
@@ -5492,8 +5736,9 @@ def build_paper(
                 "Paper build requires all 46 complete sections (including active_inference), all v3 evidence "
                 "summaries (summary, validation, interop, interop_sensitivity, active_inference, baseline, "
                 "robustness, state_contingency, normalized_metrics, worked_examples), all 46 per-model "
-                "active/worked/model evidence files, all 49 PNG + 49 vector PDF figures, and complete narrative "
-                "and support sources.\nMissing or incomplete inputs:\n  - " + "\n  - ".join(problems)
+                "active/worked/model evidence files, all 49 PNG + 49 vector PDF figures, all 47 graphical "
+                "abstract plates (cover + 46 ideas, PNG + PDF), and complete narrative and support sources."
+                "\nMissing or incomplete inputs:\n  - " + "\n  - ".join(problems)
             )
     for rel_name in NARRATIVE_FILES + SUPPORT_FILES:
         if not (root / "manuscript" / rel_name).exists():
@@ -5582,7 +5827,7 @@ def build_paper(
         )
         if proc.returncode != 0:
             raise PaperBuildError(f"pandoc LaTeX step failed:\n{proc.stderr.strip()[-2000:]}")
-        tex_text = _postprocess_tex(tex_path.read_text(encoding="utf-8"))
+        tex_text = _postprocess_tex(tex_path.read_text(encoding="utf-8"), data)
         tex_path.write_text(tex_text, encoding="utf-8")
 
         html_body = _render_variant(body, "html", data, tables, figures, registry, eqsets)
@@ -5650,8 +5895,12 @@ def build_paper(
     pdf_engine_version = None
     if engine_used:
         pdf_engine_version = _tool_version([engine_used, "--version"])
+    ga_cover_png_rel = _figures_rel_for_html(_graphical_abstract_cover_rels()[0])
+    ga_cover_pdf_rel = _figures_rel_for_html(_graphical_abstract_cover_rels()[1])
+    ga_ideas_png = {code: _figures_rel_for_html(_graphical_abstract_idea_rels(code)[0]) for code in data.complete_codes}
+    ga_ideas_pdf = {code: _figures_rel_for_html(_graphical_abstract_idea_rels(code)[1]) for code in data.complete_codes}
     manifest = {
-        "schema_version": "2.0",
+        "schema_version": "2.1",
         "paper": PAPER_SLUG,
         "paper_version": PAPER_VERSION,
         "paper_date": data.paper_date,
@@ -5672,6 +5921,15 @@ def build_paper(
             "models_pdf": {code: f"figures/models_pdf/{code}.pdf" for code in data.complete_codes},
             "n_expected": EXPECTED_FIGURES,
             "n_available": _figures_count(data),
+            "graphical_abstracts": {
+                "cover_png": ga_cover_png_rel,
+                "cover_pdf": ga_cover_pdf_rel,
+                "ideas": ga_ideas_png,
+                "ideas_pdf": ga_ideas_pdf,
+                "n_expected": EXPECTED_GRAPHICAL_ABSTRACTS,
+                "n_available": len(data.ga_png_available),
+                "files_expected": 2 * EXPECTED_GRAPHICAL_ABSTRACTS,
+            },
         },
         "inputs": {
             "corpus": "corpus/ideas.yaml",
@@ -5690,6 +5948,7 @@ def build_paper(
             "models_evidence_dir": "evidence/models/",
             "figures_dir": "manuscript/figures/",
             "figures_pdf_dir": "manuscript/figures/models_pdf/ + manuscript/figures/pdf/",
+            "graphical_abstracts_dir": "manuscript/figures/graphical_abstract_cover.* + manuscript/figures/abstracts/",
             "narrative_sources": [f"manuscript/{n}" for n in NARRATIVE_FILES],
             "support_sources": [f"manuscript/{n}" for n in SUPPORT_FILES],
         },
@@ -5819,6 +6078,28 @@ def check_paper(
                 errors.append(
                     f"manifest lists {len(manifest['models'])} models, expected {len(data.complete_codes)}"
                 )
+            figs_block = manifest.get("figures") if isinstance(manifest.get("figures"), dict) else {}
+            ga_block = figs_block.get("graphical_abstracts") if isinstance(figs_block.get("graphical_abstracts"), dict) else None
+            if not isinstance(ga_block, dict):
+                errors.append("manifest missing figures.graphical_abstracts block")
+            else:
+                if ga_block.get("n_expected") != EXPECTED_GRAPHICAL_ABSTRACTS or ga_block.get("n_available") != len(data.complete_codes) + 1:
+                    errors.append(
+                        f"manifest graphical_abstracts counts invalid: expected {EXPECTED_GRAPHICAL_ABSTRACTS}, "
+                        f"available {len(data.complete_codes) + 1}"
+                    )
+                cover_png = _figures_rel_for_html(_graphical_abstract_cover_rels()[0])
+                cover_pdf = _figures_rel_for_html(_graphical_abstract_cover_rels()[1])
+                if ga_block.get("cover_png") != cover_png or ga_block.get("cover_pdf") != cover_pdf:
+                    errors.append("manifest graphical_abstracts cover paths mismatch")
+                expected_ideas = {
+                    code: _figures_rel_for_html(_graphical_abstract_idea_rels(code)[0]) for code in data.complete_codes
+                }
+                expected_ideas_pdf = {
+                    code: _figures_rel_for_html(_graphical_abstract_idea_rels(code)[1]) for code in data.complete_codes
+                }
+                if ga_block.get("ideas") != expected_ideas or ga_block.get("ideas_pdf") != expected_ideas_pdf:
+                    errors.append("manifest graphical_abstracts idea paths mismatch")
 
         for ext in ("md", "tex", "html"):
             path = out_dir / f"{PAPER_SLUG}.{ext}"
@@ -5862,6 +6143,17 @@ def check_paper(
                     errors.append(f"Markdown missing summary figure reference: {name}")
                 if not (out_dir / "figures" / name).exists():
                     errors.append(f"referenced summary figure missing next to output: {name}")
+            ga_cover_md = _figures_rel_for_html(_graphical_abstract_cover_rels()[0])
+            if f"]({ga_cover_md})" not in md_text:
+                errors.append("Markdown missing cover graphical abstract reference")
+            for code in data.complete_codes:
+                ga_rel = _figures_rel_for_html(_graphical_abstract_idea_rels(code)[0])
+                if f"]({ga_rel})" not in md_text:
+                    errors.append(f"Markdown missing graphical abstract reference: {code}")
+                if not (out_dir / ga_rel).exists():
+                    errors.append(f"referenced graphical abstract missing next to output: {ga_rel}")
+            if ga_cover_md and not (out_dir / ga_cover_md).exists():
+                errors.append(f"referenced cover graphical abstract missing next to output: {ga_cover_md}")
         tex_path = out_dir / f"{PAPER_SLUG}.tex"
         if tex_path.exists():
             tex_text = tex_path.read_text(encoding="utf-8")
@@ -5869,12 +6161,22 @@ def check_paper(
                 errors.append("active hidelinks remains in generated LaTeX")
             if "linkred" not in tex_text or "B00020" not in tex_text:
                 errors.append("dark-red link settings missing from generated LaTeX")
+            ga_cover_pdf = _figures_rel_for_html(_graphical_abstract_cover_rels()[1])
+            if ga_cover_pdf not in tex_text:
+                errors.append("LaTeX missing cover graphical abstract page")
+            for code in data.complete_codes:
+                ga_pdf = _figures_rel_for_html(_graphical_abstract_idea_rels(code)[1])
+                if ga_pdf not in tex_text:
+                    errors.append(f"LaTeX missing graphical abstract page: {code}")
+                if f"{{ga-{code}}}" not in tex_text:
+                    errors.append(f"LaTeX missing graphical abstract bookmark: {code}")
         html_path = out_dir / f"{PAPER_SLUG}.html"
         if html_path.exists() and data.complete_codes:
             html_text = html_path.read_text(encoding="utf-8")
             srcs = re.findall(r'<img[^>]+src="([^"]+)"', html_text)
-            if len(srcs) < len(data.complete_codes) + len(SUMMARY_FIGURES):
-                errors.append(f"HTML has only {len(srcs)} figure images; expected at least {len(data.complete_codes) + len(SUMMARY_FIGURES)}")
+            expected_srcs = len(data.complete_codes) + len(SUMMARY_FIGURES) + 1 + len(data.complete_codes)
+            if len(srcs) < expected_srcs:
+                errors.append(f"HTML has only {len(srcs)} figure images; expected at least {expected_srcs}")
             for src in srcs:
                 if src.startswith("data:"):
                     errors.append("HTML still embeds base64 images; expected lightweight relative paths")
@@ -5883,6 +6185,12 @@ def check_paper(
                     errors.append(f"HTML image path does not resolve: {src}")
             if "data:image/png;base64" in html_text:
                 errors.append("HTML contains embedded base64 PNG data")
+            for needed in [_figures_rel_for_html(_graphical_abstract_cover_rels()[0])] + [
+                _figures_rel_for_html(_graphical_abstract_idea_rels(code)[0]) for code in data.complete_codes
+            ]:
+                if f'src="{html_lib.escape(needed)}"' not in html_text:
+                    errors.append(f"HTML missing graphical abstract image: {needed}")
+                    break
     return {
         "ok": not errors,
         "errors": errors,

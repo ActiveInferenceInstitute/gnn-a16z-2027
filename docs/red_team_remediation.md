@@ -143,14 +143,16 @@ findings are resolved as follows.
 | **F02** red hyperlinks | `linkred` `#B00020` with `colorlinks=true` for link/cite/url/file colours in `\AtBeginDocument`; zero `hidelinks` in the generated `.tex`; HTML CSS `--link: #B00020` (visited `#7A0016`), print CSS keeps red links. | Source check; raw PDF colour probe `0.69 0 0.125 rg` = `#B00020`; `pdftohtml` link spans read red vs black body; visual check of TOC/Model Index/references. |
 | **F03, F13, F14, F16, F17, F32** figures & accessibility | Figures redesigned at 6.2 in width with ≥ 7 pt text, colour-blind-safe palette plus redundant hatch/markers, panel letters A–F, no truncation/ellipsis, no in-figure title/footer; 300 dpi PNG + vector PDF for all 46 model and 3 summary figures; prose callouts added in every model subsection; captions carry `Model K (Mxx) — Name`, source/contributors, full s/o/u names, panel key, provenance, and caveat; short alt text in HTML; HTML uses relative `figures/` paths. | 98 figure files checked; 49 vector PDFs embedded (no masks; small heatmap rasters inside the vector PDFs); HTML **1.50 MB** (was 30.6 MB), 49 relative `src`s resolving, 0 base64; captions/alt scanned. |
 | **F05, F06, F25, F26** tables & overflow | New `TableSpec` per-format renderer: GFM pipe tables, LaTeX `longtable`/`tabularx`/`booktabs` with small font and ragged-right columns, accessible HTML tables with scoped headers and notes. 60 tables (59 numbered + unnumbered Model Index). | `pandoc -f gfm` yields 60 `<table>` elements; LaTeX numbering matches Markdown/HTML (1–59); Tectonic log **0 overfull boxes**, 0 missing glyphs; bbox overflow check 0 words. |
-| **F07, F08, F30** navigation & pagination | Separate title page; 3-level TOC; numbered/open PDF bookmarks; linked 46-entry Model Index with page references; float placement reworked. | 9 top-level / **94 total bookmarks**; model-index page refs 46/46; figure-only pages **27/136 → 1/260** (the full-page corpus map on p. 31). |
+| **F07, F08, F30** navigation & pagination | Separate title page; 3-level TOC; numbered/open PDF bookmarks; linked 46-entry Model Index with page references; float placement reworked. | Model-index page refs 46/46; figure-only pages **27/136 → 1/306** (the full-page corpus map in the main body); v3.1 adds `ga-cover`, `ga-section`, and `ga-M01`…`ga-M46` bookmarks for the 47 graphical abstract pages. |
 | **F09, F19, F20, F28** formalisms & notation | Canonical registry integrated in Methods: symbol table, Definitions 1–8, Gate 1, Protocols 1–2, 21 auto-numbered equations; per-model instantiated equations `(Mxx.1)`–`(Mxx.5)` and worked t=0 table for all 46 models; duplicated manual Methods equations removed; `G[π]`/`neg-EFE`, `C` log-preference, `A[o,s]` orientation, `γ=16` and interop temperature `γ=1` documented. | Registry/placeholder resolution tests; all 46 equations and worked tables generated from current matrices/JSON (not hand-typed); 0 unresolved `[[...]]`; cross-format numbers consistent. |
 | **F10, F11, F21–F24, F27, F33** claims, v3 analyses, cross-format | Paper integrates design-seed vs multi-seed results, scale-free payoff, sensitivity, belief-simplex state contingency, worked examples, interop refresh/sensitivity; recasts the "four gates" as recorded design criteria (one behavioral max-share criterion, implied distinct-action statistic, two sanity checks); scientific-notation EFE errors; calibrated wording; honest M23/M45 trace residual; author/ORCID/affiliation, competing interests/non-endorsement, accessibility, data/code availability, version; consistent keywords/metadata; action-count duplication removed. | Paper Methods/Results/Discussion and §2.9 red-team remediation subsection; 40-entry verified bibliography; tests for strict JSON, manifest hashes, determinism; two consecutive rebuilds produced **0 differences** in `.md/.tex/.html/.pdf/manifest.json`/cards. |
 | **F04, F12, F18, F31** scholarship & apparatus | Related-work positioning added across Active Inference/POMDPs, GNN/notation, model cards/datasheets/FAIR/reproducibility, and post-hoc thresholds/epistemic caution; 11 new DOI-verified references (40 entries total); author–date linked citations and unnumbered reference list; funding/COI/non-endorsement and license statements; consistent a16z source URLs. | `docs/scholarship_notes.md`; citation audit "missing refs [] / unused refs []". |
 
 **Paper residuals (documented in `manuscript/README.md`).**
-- PDF is long (260 pages) because every model carries full equations, worked table,
-  evidence, and figure; the prose itself is ~100.9k words including tables.
+- PDF is long (306 pages: cover graphical abstract p. 1, 46 full-page idea
+  graphical abstracts pp. 2–47, then the 260-page main manuscript) because every
+  model carries full equations, worked table, evidence, and figure; the Markdown
+  is ~105.3k words including tables.
 - The PDF is untagged and has no XMP metadata stream; the lightweight HTML edition
   is the accessible/structured reading format.
 - Text outputs and manifest hashes are deterministic across rebuilds; PDF bytes
@@ -176,24 +178,29 @@ The release-audit lane (commit `b61fea0`, merged at `daa4a11`) rewrote
   from matrices and PyMDP evidence, robustness multi-seed/sensitivity/paired
   invariants, state-contingency simplex totals/histograms, normalized paired
   values, and interop results/sensitivity internal consistency.
-- **Figures ↔ manifest ↔ paper integrity:** verifies all 98 figure files (PNG
-  signatures/dimensions, PDF headers, hashes), all 443 input SHA-256 entries and
-  49 output hashes in `manuscript/generated/manifest.json`, current PDF hash,
-  all 46 model headings/worked blocks/equations, formalisms registry counts,
-  markup hygiene (no unresolved placeholders), and HTML lightweight relative
-  images.
+- **Figures ↔ manifest ↔ paper integrity:** verifies all 192 figure files
+  (49 main PNG + 49 main PDF + 47 graphical abstract PNG at 1860×2556 px + 47
+  graphical abstract vector PDFs; signatures/dimensions/headers/hashes), all 537
+  input SHA-256 entries and 49 output hashes in
+  `manuscript/generated/manifest.json`, current PDF hash, all 46 model
+  headings/worked blocks/equations, formalisms registry counts, markup hygiene
+  (no unresolved placeholders), HTML lightweight relative images, and the
+  graphical abstract page order (cover p. 1, 46 idea plates pp. 2–47, Contents
+  pp. 48; bookmarks `ga-cover`/`ga-section`/`ga-M01`…`ga-M46`).
 - **Layout and link requirements:** `pdftotext -bbox` margin/overflow check
   (measured text block 82.80–529.45 pt; 0 overflow words), `.tex` red-link
   settings and zero `hidelinks`, TOC link colour probe (68 red link spans),
   HTML CSS red links incl. print, PDF page count and image objects; missing
   Poppler tools fail explicitly rather than skipping.
-- **Tamper/stale tests (`tests/test_audit_release.py`, 18 tests):** confirmed
+- **Tamper/stale tests (`tests/test_audit_release.py`, 21 tests):** confirmed
   failures on temp copies for: appended model comment (provenance/model hash and
   manifest hash fail), appended rendered-script comment (hash fails), injected
   `NaN` in `evidence/summary.json` (strict JSON + downstream consistency fail),
-  and swapped/copied `M02.png` over `M01.png` (manifest input hash fails).
+  swapped/copied `M02.png` over `M01.png` (manifest input hash fails), tampered
+  graphical abstract plate PNG (manifest input hash fails), tampered graphical
+  abstract manifest metadata, and removed graphical abstract Markdown reference.
 - **Actual run on the final tree:** `scripts/audit_release.py` →
-  **PASS, 86/86 checks, 0 failing**; audit tests 18 passed; audit source/test
+  **PASS, 88/88 checks, 0 failing**; audit tests 21 passed; audit source/test
   lint clean.
 - **Final integration follow-ups from the audit's out-of-scope list:** stale
   numbers in `docs/state_contingency_analysis.md` and `docs/formalisms.md`
@@ -203,6 +210,44 @@ The release-audit lane (commit `b61fea0`, merged at `daa4a11`) rewrote
   now installs with `--frozen`, runs frozen ruff/pytest, checks generated
   catalog and paper manifest, installs Poppler and runs the release audit, and
   the GNN job also scores the recorded criteria with the live parser + PyMDP.
+
+### v3.1 addition: cover and per-idea full-page graphical abstracts
+
+Following the v3 release, the manuscript was extended (paper version 3.1,
+manifest schema 2.1) with 47 full-page graphical abstract plates generated by
+`scripts/build_graphical_abstracts.py` from committed evidence:
+
+- **Cover graphical abstract (PDF page 1):** title/subtitle/author/date,
+  five-stage corpus pipeline, single-model anatomy with the exact EU/IG/neg-EFE
+  policy equations, six verified KPI tiles, and a 46-tile atlas showing seed-0
+  action shares and distinct-action counts coloured by section group.
+- **46 idea graphical abstracts (PDF pages 2–47, one full page per idea):**
+  each plate combines the authored thesis ("idea in brief"), source attribution,
+  panels A–E from the technical figure pipeline (likelihood, dynamics,
+  log-preference/prior/habit, closed-loop beliefs with s/o/u strips, chosen
+  EU/IG and policy confidence), a new evidence-derived panel F ("decision at a
+  glance": t=0 policy-probability bars, selected action, EU/IG/neg-EFE, seed-0
+  counts, 231-point grid-optimal counts, seeds passed, sensitivity conditions
+  passed, preference gain), the full state/observation/action vocabulary, a
+  fixed reading key, a machine-generated evidence reading, and provenance/caveat.
+- **Review and implementation decisions:** the plates were designed for the
+  6.2 in text measure (6.2 × 8.52 in), enforce a ≥7 pt font floor with
+  colour-blind-safe redundant encodings, avoid ellipsis/truncation, keep all
+  numbers tied to JSON evidence, and were visually inspected on cover, M01,
+  M08, M21 (T=20), M32 (longest thesis), M37, M46, and rendered PDF pages. The
+  PDF replaces the separate title page with the cover plate and inserts the 46
+  idea plates immediately before the TOC, so Contents starts on page 48 and no
+  blank pages are introduced (verified by audit: cover text on p. 1, idea plate
+  for Mxx on page 1+xx, Contents on p. 48, 0 overflow words).
+- **Formats and checks:** vector PDFs embedded full-width in LaTeX (with
+  bookmarks) plus 300 dpi PNGs in the Markdown/HTML Graphical Abstracts section
+  (short alt + prose captions, print page-break CSS); manifest SHA-256/hash
+  coverage extended to all 94 plate files (537 inputs total); audit extended to
+  88 checks; `tests/test_abstracts.py` (8 tests) covers dimensions, font floor,
+  text-extent containment and CLI check mode; `tests/test_paper.py` verifies
+  Markdown/HTML/TeX embedding and manifest round-trip; three new audit tamper
+  tests cover plate/manifest/reference tampering. Residuals are unchanged:
+  plates are illustrative-model communication devices, not empirical evidence.
 
 ---
 

@@ -394,3 +394,34 @@ def test_missing_poppler_tools_fails_reporting_missing_tools(
     assert not result.ok
     fails = _failing_names(result)
     assert any("required Poppler PDF tools" in name for name in fails)
+
+
+def test_tamper_graphical_abstract_plate_detected(repo_copy: Path) -> None:
+    first = repo_copy / "manuscript" / "figures" / "abstracts" / "M01.png"
+    second = repo_copy / "manuscript" / "figures" / "abstracts" / "M02.png"
+    _write_bytes(first, second.read_bytes())
+    result = _run(repo_copy)
+    assert not result.ok
+    fails = _failing_names(result)
+    assert any("manifest input_sha256" in name for name in fails)
+
+
+def test_tamper_graphical_abstract_manifest_metadata_detected(repo_copy: Path) -> None:
+    manifest = repo_copy / "manuscript" / "generated" / "manifest.json"
+    _mutate_json(
+        manifest,
+        lambda data: data["figures"]["graphical_abstracts"].__setitem__("n_expected", 46),
+    )
+    result = _run(repo_copy)
+    assert not result.ok
+    fails = _failing_names(result)
+    assert any("manuscript manifest schema" in name for name in fails)
+
+
+def test_tamper_paper_missing_graphical_abstract_reference_detected(repo_copy: Path) -> None:
+    md = repo_copy / "manuscript" / "gnn-a16z-2027.md"
+    _replace_text(md, "](figures/abstracts/M46.png)", "](figures/abstracts/MISSING.png)")
+    result = _run(repo_copy)
+    assert not result.ok
+    fails = _failing_names(result)
+    assert any("manuscript Markdown" in name for name in fails)

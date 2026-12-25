@@ -188,11 +188,16 @@ The following limits still follow directly:
   seed-0 action and observation sequence, so the corpus has 45 distinct seed-0
   traces, not 46.
 
-The 49 figures under `manuscript/figures/` (300 dpi PNGs plus vector PDF
-companions in `models_pdf/` and `pdf/`, 98 files total) visualize the matrices,
-belief updating, chosen EU/IG, action histograms, and diagnostics directly from
-committed evidence. They make the model mechanics auditable and are not empirical
-plots or forecasts.
+The 49 main figures under `manuscript/figures/` (300 dpi PNGs plus vector PDF
+companions in `models_pdf/` and `pdf/`, 98 files) visualize the matrices, belief
+updating, chosen EU/IG, action histograms, and diagnostics directly from
+committed evidence. The 47 full-page graphical abstract plates (cover on PDF
+page 1 plus one plate per idea on pages 2–47; 300 dpi PNG + vector PDF in
+`manuscript/figures/graphical_abstract_cover.*` and `figures/abstracts/`, 94
+files) summarize each idea, its formal model, worked t=0 decision, and v3
+evidence summary on one print-legible page; see `docs/graphical_abstracts.md`.
+Together they make the model mechanics auditable and are not empirical plots
+or forecasts.
 
 ## Source fidelity, attribution, and non-endorsement
 
