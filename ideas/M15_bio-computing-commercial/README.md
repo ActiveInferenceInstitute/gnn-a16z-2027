@@ -5,7 +5,7 @@
 > **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
 > frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
 > v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
-> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> auto-numbered instantiated equations, a worked two-step example, the Active Inference
 > reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
 > edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
 > the builder.
@@ -92,7 +92,7 @@ $$
 \qquad \text{(M15.5)}
 $$
 
-## Worked one-step example (t = 0)
+## Worked two-step example (t = 0 policy, t = 1 belief update)
 
 At `t = 0` the observation is `o1` — “Validation signal” (index 1, C = +0.250); the prior is `D = (0.5200, 0.3100, 0.1700)` and the posterior after that observation is `q0 = (0.1757, 0.7617, 0.0627)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.467. Values are copied from [`evidence/worked_examples/M15.json`](../../evidence/worked_examples/M15.json).
 
@@ -104,6 +104,8 @@ At `t = 0` the observation is `o1` — “Validation signal” (index 1, C = +0.
 
 Highest policy probability at t = 0: u2 — Scale toward new architecture, `q(π=u2) = 1.0000`, with EU = +0.905, IG = +0.478, and neg-EFE = +1.383 (neg-EFE = EU + IG).
 Sampled action at t = 0: u2 — Scale toward new architecture (matches highest-probability action: yes). Max |Δneg-EFE| = 6.42e-08; max |Δq(π)| = 5.65e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+
+At `t = 1`, under the recorded action `u2` (“Scale toward new architecture”) and observation `o0` (“Viability failure”), the predicted next state is `p1 = (0.1739, 0.2386, 0.5875)`, the unnormalized update is `(0.1496, 0.0191, 0.0176)`, and the posterior is `q1 = (0.8029, 0.1024, 0.0946)`. PyMDP's committed `simulation.beliefs[1]` is `(0.8029, 0.1024, 0.0946)`, with maximum absolute error 4.51e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -324,7 +326,7 @@ Repository-relative paths for the raw records behind the diagnostics above:
 - Seeded PyMDP rollout: [`evidence/models/M15/simulation.json`](../../evidence/models/M15/simulation.json)
 - Model evidence summary: [`evidence/models/M15/summary.json`](../../evidence/models/M15/summary.json)
 - Active-inference analysis: [`evidence/active_inference/M15.json`](../../evidence/active_inference/M15.json)
-- Worked one-step example: [`evidence/worked_examples/M15.json`](../../evidence/worked_examples/M15.json)
+- Worked two-step example: [`evidence/worked_examples/M15.json`](../../evidence/worked_examples/M15.json)
 - Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
 - State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
 - Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)

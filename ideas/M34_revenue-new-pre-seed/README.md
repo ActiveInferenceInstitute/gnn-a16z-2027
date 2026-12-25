@@ -5,7 +5,7 @@
 > **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
 > frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
 > v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
-> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> auto-numbered instantiated equations, a worked two-step example, the Active Inference
 > reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
 > edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
 > the builder.
@@ -92,7 +92,7 @@ $$
 \qquad \text{(M34.5)}
 $$
 
-## Worked one-step example (t = 0)
+## Worked two-step example (t = 0 policy, t = 1 belief update)
 
 At `t = 0` the observation is `o0` — “Proxy signals only” (index 0, C = -2.500); the prior is `D = (0.7600, 0.1700, 0.0700)` and the posterior after that observation is `q0 = (0.9673, 0.0112, 0.0215)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.469. Values are copied from [`evidence/worked_examples/M34.json`](../../evidence/worked_examples/M34.json).
 
@@ -104,6 +104,8 @@ At `t = 0` the observation is `o0` — “Proxy signals only” (index 0, C = -2
 
 Highest policy probability at t = 0: u1 — Verify traction numbers, `q(π=u1) = 1.0000`, with EU = +0.317, IG = +0.390, and neg-EFE = +0.707 (neg-EFE = EU + IG).
 Sampled action at t = 0: u1 — Verify traction numbers (matches highest-probability action: yes). Max |Δneg-EFE| = 7.82e-08; max |Δq(π)| = 1.30e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+
+At `t = 1`, under the recorded action `u1` (“Verify traction numbers”) and observation `o0` (“Proxy signals only”), the predicted next state is `p1 = (0.2936, 0.5018, 0.2046)`, the unnormalized update is `(0.1703, 0.0151, 0.0286)`, and the posterior is `q1 = (0.7958, 0.0704, 0.1339)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7958, 0.0704, 0.1339)`, with maximum absolute error 2.07e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -329,7 +331,7 @@ Repository-relative paths for the raw records behind the diagnostics above:
 - Seeded PyMDP rollout: [`evidence/models/M34/simulation.json`](../../evidence/models/M34/simulation.json)
 - Model evidence summary: [`evidence/models/M34/summary.json`](../../evidence/models/M34/summary.json)
 - Active-inference analysis: [`evidence/active_inference/M34.json`](../../evidence/active_inference/M34.json)
-- Worked one-step example: [`evidence/worked_examples/M34.json`](../../evidence/worked_examples/M34.json)
+- Worked two-step example: [`evidence/worked_examples/M34.json`](../../evidence/worked_examples/M34.json)
 - Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
 - State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
 - Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)

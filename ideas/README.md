@@ -157,7 +157,7 @@ The overall level of response is stable across these perturbations, but individu
 
 ### Worked-example verification (t = 0)
 
-Worked one-step examples cover 46 models: 46/46 passed all checks (all_checks_passed = yes). Maximum absolute neg-EFE error against PyMDP float32 output = 4.82e-07; maximum absolute policy-posterior probability error = 7.21e-07 (tolerance = 1.00e-05). Each per-model example recomputes `q(s'|u) = B[u] q0`, `q(o|u) = A q(s'|u)`, EU, IG, `neg-EFE = EU + IG`, and `q(pi=u)` from the committed matrices and `q0 = simulation.beliefs[0]`; it is a numerical consistency check, not a new simulation. See [`docs/formalisms.md`](../docs/formalisms.md) and [`evidence/worked_examples_summary.json`](../evidence/worked_examples_summary.json).
+Worked two-step examples cover 46 models: 46/46 passed all checks (all_checks_passed = yes). Maximum absolute neg-EFE error against PyMDP float32 output = 4.82e-07; maximum absolute policy-posterior probability error = 7.21e-07; maximum absolute t=1 belief-update error = 9.41e-08 (tolerance = 1.00e-05). Each per-model example recomputes `q(s'|u) = B[u] q0`, `q(o|u) = A q(s'|u)`, EU with per-observation terms, IG with per-(s',o) contributions, `neg-EFE = EU + IG`, `q(pi=u)`, and the t=1 update `p1 = B[u0] q0`, `q1 ∝ A[o1] p1` from the committed matrices and rollout; it is a numerical consistency check, not a new simulation. See [`docs/formalisms.md`](../docs/formalisms.md) and [`evidence/worked_examples_summary.json`](../evidence/worked_examples_summary.json).
 
 ### V3 remediation and audit summary
 
@@ -325,7 +325,7 @@ Each idea directory `ideas/Mxx_<slug>/` contains:
 
 - `README.md` — generated v3 overview of the contribution and its model: metadata,
   six-panel figure with short alt text and full caption, auto-numbered instantiated
-  equations, worked one-step (t = 0) EFE example, Active Inference reading, v3 evidence
+  equations, worked two-step (t = 0 policy, t = 1 update) example, Active Inference reading, v3 evidence
   (seed-0 official rollout, v1 baseline contrast, multi-seed robustness, state contingency,
   scale-free payoff, sensitivity), idea and request, GNN model card, interoperability
   ports, evaluation signals, assumptions and limits, and evidence paths. Generated from
@@ -349,7 +349,7 @@ Each idea directory `ideas/Mxx_<slug>/` contains:
 
 Reading order for a section: metadata (attribution and frozen identifiers) → figure
 (six panels A–F with full labels, provenance, and caveat) → auto-numbered formal model
-(instantiated equations) → worked one-step example (t = 0 table and PyMDP agreement) →
+(instantiated equations) → worked two-step example (t = 0 policy table, t = 1 belief update, PyMDP agreement) →
 "active inference reading" (design intent: inference problem, epistemic value, pragmatic
 value, policy reading) → "active inference evidence (v3)" (seed-0 rollout, baseline
 contrast, multi-seed robustness, state contingency, scale-free payoff, sensitivity) →

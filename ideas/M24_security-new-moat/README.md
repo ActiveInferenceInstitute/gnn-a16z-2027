@@ -5,7 +5,7 @@
 > **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
 > frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
 > v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
-> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> auto-numbered instantiated equations, a worked two-step example, the Active Inference
 > reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
 > edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
 > the builder.
@@ -92,7 +92,7 @@ $$
 \qquad \text{(M24.5)}
 $$
 
-## Worked one-step example (t = 0)
+## Worked two-step example (t = 0 policy, t = 1 belief update)
 
 At `t = 0` the observation is `o1` — “Hardening visible but unproven” (index 1, C = +0.200); the prior is `D = (0.5800, 0.2600, 0.1600)` and the posterior after that observation is `q0 = (0.4033, 0.5259, 0.0708)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.566. Values are copied from [`evidence/worked_examples/M24.json`](../../evidence/worked_examples/M24.json).
 
@@ -104,6 +104,8 @@ At `t = 0` the observation is `o1` — “Hardening visible but unproven” (ind
 
 Highest policy probability at t = 0: u1 — Invest in security hardening, `q(π=u1) = 1.0000`, with EU = +0.293, IG = +0.323, and neg-EFE = +0.616 (neg-EFE = EU + IG).
 Sampled action at t = 0: u1 — Invest in security hardening (matches highest-probability action: yes). Max |Δneg-EFE| = 8.57e-08; max |Δq(π)| = 4.41e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+
+At `t = 1`, under the recorded action `u1` (“Invest in security hardening”) and observation `o0` (“Breach or trust loss”), the predicted next state is `p1 = (0.2399, 0.3919, 0.3681)`, the unnormalized update is `(0.1680, 0.0862, 0.0221)`, and the posterior is `q1 = (0.6080, 0.3121, 0.0799)`. PyMDP's committed `simulation.beliefs[1]` is `(0.6080, 0.3121, 0.0799)`, with maximum absolute error 4.03e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -327,7 +329,7 @@ Repository-relative paths for the raw records behind the diagnostics above:
 - Seeded PyMDP rollout: [`evidence/models/M24/simulation.json`](../../evidence/models/M24/simulation.json)
 - Model evidence summary: [`evidence/models/M24/summary.json`](../../evidence/models/M24/summary.json)
 - Active-inference analysis: [`evidence/active_inference/M24.json`](../../evidence/active_inference/M24.json)
-- Worked one-step example: [`evidence/worked_examples/M24.json`](../../evidence/worked_examples/M24.json)
+- Worked two-step example: [`evidence/worked_examples/M24.json`](../../evidence/worked_examples/M24.json)
 - Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
 - State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
 - Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)

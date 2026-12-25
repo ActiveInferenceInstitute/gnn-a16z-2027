@@ -5,7 +5,7 @@
 > **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
 > frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
 > v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
-> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> auto-numbered instantiated equations, a worked two-step example, the Active Inference
 > reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
 > edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
 > the builder.
@@ -92,7 +92,7 @@ $$
 \qquad \text{(M12.5)}
 $$
 
-## Worked one-step example (t = 0)
+## Worked two-step example (t = 0 policy, t = 1 belief update)
 
 At `t = 0` the observation is `o0` — “No overlap or decline” (index 0, C = -2.300); the prior is `D = (0.6800, 0.2000, 0.1200)` and the posterior after that observation is `q0 = (0.9400, 0.0500, 0.0100)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.969. Values are copied from [`evidence/worked_examples/M12.json`](../../evidence/worked_examples/M12.json).
 
@@ -104,6 +104,8 @@ At `t = 0` the observation is `o0` — “No overlap or decline” (index 0, C =
 
 Highest policy probability at t = 0: u0 — Scan for overlaps, `q(π=u0) = 0.9998`, with EU = -0.098, IG = +0.274, and neg-EFE = +0.177 (neg-EFE = EU + IG).
 Sampled action at t = 0: u0 — Scan for overlaps (matches highest-probability action: yes). Max |Δneg-EFE| = 4.82e-07; max |Δq(π)| = 6.07e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+
+At `t = 1`, under the recorded action `u0` (“Scan for overlaps”) and observation `o0` (“No overlap or decline”), the predicted next state is `p1 = (0.2194, 0.6650, 0.1156)`, the unnormalized update is `(0.1821, 0.0998, 0.0058)`, and the posterior is `q1 = (0.6331, 0.3468, 0.0201)`. PyMDP's committed `simulation.beliefs[1]` is `(0.6331, 0.3468, 0.0201)`, with maximum absolute error 3.47e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -325,7 +327,7 @@ Repository-relative paths for the raw records behind the diagnostics above:
 - Seeded PyMDP rollout: [`evidence/models/M12/simulation.json`](../../evidence/models/M12/simulation.json)
 - Model evidence summary: [`evidence/models/M12/summary.json`](../../evidence/models/M12/summary.json)
 - Active-inference analysis: [`evidence/active_inference/M12.json`](../../evidence/active_inference/M12.json)
-- Worked one-step example: [`evidence/worked_examples/M12.json`](../../evidence/worked_examples/M12.json)
+- Worked two-step example: [`evidence/worked_examples/M12.json`](../../evidence/worked_examples/M12.json)
 - Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
 - State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
 - Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)

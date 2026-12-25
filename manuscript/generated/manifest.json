@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1",
   "paper": "gnn-a16z-2027",
-  "paper_version": "3.1",
+  "paper_version": "3.2",
   "paper_date": "2026-12-24",
   "title": "Forty-Six Ideas as Formal Decision Models: A Reproducible GNN Corpus for a16z Big Ideas 2027",
   "author": "Daniel Ari Friedman",
@@ -804,10 +804,10 @@
   ],
   "formalisms": {
     "counts": {
-      "definition": 8,
+      "definition": 9,
       "gate": 1,
       "protocol": 2,
-      "equation": 21,
+      "equation": 23,
       "table": 1
     },
     "definitions": [
@@ -850,6 +850,11 @@
         "number": 8,
         "label": "def:response-rate",
         "id": "response-rate"
+      },
+      {
+        "number": 9,
+        "label": "def:two-step-verification",
+        "id": "two-step-verification"
       }
     ],
     "gates": [
@@ -983,6 +988,16 @@
         "number": 21,
         "label": "eq:coverage",
         "id": "coverage"
+      },
+      {
+        "number": 22,
+        "label": "eq:t1-prediction",
+        "id": "t1-prediction"
+      },
+      {
+        "number": 23,
+        "label": "eq:t1-posterior",
+        "id": "t1-posterior"
       }
     ]
   },
@@ -1063,277 +1078,277 @@
       "label": "tab:worked-M01",
       "number": 13,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 1 (M01) — Cost-Down Learning Curve at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 1 (M01) — Cost-Down Learning Curve."
     },
     {
       "label": "tab:worked-M02",
       "number": 14,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 2 (M02) — Atoms-in-the-Loop Hardware Studio at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 2 (M02) — Atoms-in-the-Loop Hardware Studio."
     },
     {
       "label": "tab:worked-M03",
       "number": 15,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 3 (M03) — Machine-Ergonomic Factory Retrofitter at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 3 (M03) — Machine-Ergonomic Factory Retrofitter."
     },
     {
       "label": "tab:worked-M04",
       "number": 16,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 4 (M04) — Physical Design Verification Loop at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 4 (M04) — Physical Design Verification Loop."
     },
     {
       "label": "tab:worked-M05",
       "number": 17,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 5 (M05) — Bits-to-Atoms Crossing at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 5 (M05) — Bits-to-Atoms Crossing."
     },
     {
       "label": "tab:worked-M06",
       "number": 18,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 6 (M06) — Self-Improving Harness at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 6 (M06) — Self-Improving Harness."
     },
     {
       "label": "tab:worked-M07",
       "number": 19,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 7 (M07) — Goal-to-Experiment Business Loop at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 7 (M07) — Goal-to-Experiment Business Loop."
     },
     {
       "label": "tab:worked-M08",
       "number": 20,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 8 (M08) — Sovereign Enterprise Reward Model at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 8 (M08) — Sovereign Enterprise Reward Model."
     },
     {
       "label": "tab:worked-M09",
       "number": 21,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 9 (M09) — Coordination-Aware Change Agent at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 9 (M09) — Coordination-Aware Change Agent."
     },
     {
       "label": "tab:worked-M10",
       "number": 22,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 10 (M10) — Verifiable Cross-Enterprise Delegation at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 10 (M10) — Verifiable Cross-Enterprise Delegation."
     },
     {
       "label": "tab:worked-M11",
       "number": 23,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 11 (M11) — Engineered Serendipity Broker at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 11 (M11) — Engineered Serendipity Broker."
     },
     {
       "label": "tab:worked-M12",
       "number": 24,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 12 (M12) — Mutual-Consent Introduction Agent at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 12 (M12) — Mutual-Consent Introduction Agent."
     },
     {
       "label": "tab:worked-M13",
       "number": 25,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 13 (M13) — Frontier-Task Swarm Allocator at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 13 (M13) — Frontier-Task Swarm Allocator."
     },
     {
       "label": "tab:worked-M14",
       "number": 26,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 14 (M14) — Scientist-Trace R&D Learner at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 14 (M14) — Scientist-Trace R&D Learner."
     },
     {
       "label": "tab:worked-M15",
       "number": 27,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 15 (M15) — Bio-Computing Validation Gate at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 15 (M15) — Bio-Computing Validation Gate."
     },
     {
       "label": "tab:worked-M16",
       "number": 28,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 16 (M16) — Phase-Infinity Evidence Loop at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 16 (M16) — Phase-Infinity Evidence Loop."
     },
     {
       "label": "tab:worked-M17",
       "number": 29,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 17 (M17) — Hospital Physical-AI Task Router at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 17 (M17) — Hospital Physical-AI Task Router."
     },
     {
       "label": "tab:worked-M18",
       "number": 30,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 18 (M18) — Brain-Interface Translation Cycle at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 18 (M18) — Brain-Interface Translation Cycle."
     },
     {
       "label": "tab:worked-M19",
       "number": 31,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 19 (M19) — Inverse-Question World Model at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 19 (M19) — Inverse-Question World Model."
     },
     {
       "label": "tab:worked-M20",
       "number": 32,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 20 (M20) — Model-Formulation Search Loop at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 20 (M20) — Model-Formulation Search Loop."
     },
     {
       "label": "tab:worked-M21",
       "number": 33,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 21 (M21) — Anomaly-Replication Paradigm Probe at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 21 (M21) — Anomaly-Replication Paradigm Probe."
     },
     {
       "label": "tab:worked-M22",
       "number": 34,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 22 (M22) — Continuous-Efficacy Defense Stack at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 22 (M22) — Continuous-Efficacy Defense Stack."
     },
     {
       "label": "tab:worked-M23",
       "number": 35,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 23 (M23) — Containment-and-Monitor Gate at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 23 (M23) — Containment-and-Monitor Gate."
     },
     {
       "label": "tab:worked-M24",
       "number": 36,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 24 (M24) — Trust-Moat Investment Game at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 24 (M24) — Trust-Moat Investment Game."
     },
     {
       "label": "tab:worked-M25",
       "number": 37,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 25 (M25) — Specification-First Software Rebuild at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 25 (M25) — Specification-First Software Rebuild."
     },
     {
       "label": "tab:worked-M26",
       "number": 38,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 26 (M26) — Crypto-Agility Upgrade Planner at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 26 (M26) — Crypto-Agility Upgrade Planner."
     },
     {
       "label": "tab:worked-M27",
       "number": 39,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 27 (M27) — Spec-Led Verification Workflow at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 27 (M27) — Spec-Led Verification Workflow."
     },
     {
       "label": "tab:worked-M28",
       "number": 40,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 28 (M28) — Deception-Defense Cost Raiser at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 28 (M28) — Deception-Defense Cost Raiser."
     },
     {
       "label": "tab:worked-M29",
       "number": 41,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 29 (M29) — AI-Native Student Venture Launch at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 29 (M29) — AI-Native Student Venture Launch."
     },
     {
       "label": "tab:worked-M30",
       "number": 42,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 30 (M30) — Spiky-Specialist Team Assembly at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 30 (M30) — Spiky-Specialist Team Assembly."
     },
     {
       "label": "tab:worked-M31",
       "number": 43,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 31 (M31) — Design-Partner Discovery Loop at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 31 (M31) — Design-Partner Discovery Loop."
     },
     {
       "label": "tab:worked-M32",
       "number": 44,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 32 (M32) — Accountable-Cofounder Escalation at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 32 (M32) — Accountable-Cofounder Escalation."
     },
     {
       "label": "tab:worked-M33",
       "number": 45,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 33 (M33) — Permissioned Seed-Round Matching at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 33 (M33) — Permissioned Seed-Round Matching."
     },
     {
       "label": "tab:worked-M34",
       "number": 46,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 34 (M34) — Traction-First Seed Screen at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 34 (M34) — Traction-First Seed Screen."
     },
     {
       "label": "tab:worked-M35",
       "number": 47,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 35 (M35) — Hiring-Manager Honeypot at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 35 (M35) — Hiring-Manager Honeypot."
     },
     {
       "label": "tab:worked-M36",
       "number": 48,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 36 (M36) — Revision-History Talent Signal at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 36 (M36) — Revision-History Talent Signal."
     },
     {
       "label": "tab:worked-M37",
       "number": 49,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 37 (M37) — Experience-Seeking Consumer Choice at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 37 (M37) — Experience-Seeking Consumer Choice."
     },
     {
       "label": "tab:worked-M38",
       "number": 50,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 38 (M38) — Imagine-to-Make Custom Product at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 38 (M38) — Imagine-to-Make Custom Product."
     },
     {
       "label": "tab:worked-M39",
       "number": 51,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 39 (M39) — Pre-Intent Proactive Commerce at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 39 (M39) — Pre-Intent Proactive Commerce."
     },
     {
       "label": "tab:worked-M40",
       "number": 52,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 40 (M40) — Agentic Marketplace Mechanism at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 40 (M40) — Agentic Marketplace Mechanism."
     },
     {
       "label": "tab:worked-M41",
       "number": 53,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 41 (M41) — Tiny-Network Trust Filter at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 41 (M41) — Tiny-Network Trust Filter."
     },
     {
       "label": "tab:worked-M42",
       "number": 54,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 42 (M42) — Conversational Offline Marketplace at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 42 (M42) — Conversational Offline Marketplace."
     },
     {
       "label": "tab:worked-M43",
       "number": 55,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 43 (M43) — Lab-to-Media Distribution Funnel at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 43 (M43) — Lab-to-Media Distribution Funnel."
     },
     {
       "label": "tab:worked-M44",
       "number": 56,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 44 (M44) — Media-Cycle Position Tracker at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 44 (M44) — Media-Cycle Position Tracker."
     },
     {
       "label": "tab:worked-M45",
       "number": 57,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 45 (M45) — Taste-Details Craft Loop at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 45 (M45) — Taste-Details Craft Loop."
     },
     {
       "label": "tab:worked-M46",
       "number": 58,
       "numbered": true,
-      "caption": "Worked one-step policy calculation for Model 46 (M46) — Voice-to-Writing Thought Loop at t = 0."
+      "caption": "Worked t=0 policy calculation and t=1 belief update for Model 46 (M46) — Voice-to-Writing Thought Loop."
     },
     {
       "label": "tab:groups",
@@ -1789,53 +1804,53 @@
     "evidence/state_contingency_summary.json": "6c410d35034b09e08b13f3564d410f341368b0037f20ba0d14fa559ce96eb09f",
     "evidence/summary.json": "d956a012e7ee2ea6a7fe68d893a8d7c5dd5dbe73470c457a7ab911c578fe98f3",
     "evidence/validation.json": "fbe42dbd399f31b13c655898823ac7de72effab1ddbe8376f117612b2fbc82e8",
-    "evidence/worked_examples/M01.json": "caadf8d9880429bc3cf38a83dcdb69d50530b1f6ceccd6ee0849d2d432a92c03",
-    "evidence/worked_examples/M02.json": "b4f9ecded48b4ef45329529c374b1b1ffa2e0008296141c077390b9cdfc9a85f",
-    "evidence/worked_examples/M03.json": "dfabef67972de683032722e083f8dfc1f60547ab357f5547711229be9a30c0c4",
-    "evidence/worked_examples/M04.json": "fc9555602e3624293390ce9190d99dc1b094a0ed35d9827397232a1322a74e7f",
-    "evidence/worked_examples/M05.json": "72d16378dc3b61cd4c12c55df28cc18c06c6b187cb3aca78b171f0c13269e4d6",
-    "evidence/worked_examples/M06.json": "2ed6c4725fef0d11fa13abf4487366528df8ec9d8acfb18bb2bdb0d835831201",
-    "evidence/worked_examples/M07.json": "0ec77b4694422ab8a638ebc63240f4b5a36c5cf3e0bef06f7b8957fc5d89e794",
-    "evidence/worked_examples/M08.json": "7500e4e55a943ff32dcd0877e692872af47e41e3fa51b35913fd8a9fadbd47e4",
-    "evidence/worked_examples/M09.json": "890de010809fbc627c0e2b1f5f41a676a91dfb51bee84f1073616f38ae78d8a2",
-    "evidence/worked_examples/M10.json": "19ff85481a77a7b30accf6de3eb0e707bf8d52df3de4f3ca605281335d655876",
-    "evidence/worked_examples/M11.json": "c01f6c688e5dae12899e8e0381fd8c1cebaca8dfd7e0782047c4945765134c3a",
-    "evidence/worked_examples/M12.json": "8608f23c1469f9eebd76f2b38ed12ed28c2b8766530e2fe14ab3c4e507861837",
-    "evidence/worked_examples/M13.json": "abfb432d187d75c5209c570ae74756aaf4cfe4a4b2e777386cff6d9caa51d173",
-    "evidence/worked_examples/M14.json": "40ae45ca1884535fcb8876a56633b637e6a1129a55e21cb9c9ed6755cff85385",
-    "evidence/worked_examples/M15.json": "0b9b2660222fca2d697c5d4734fa1d6dc10782f94345471df0853cc7bd60a60a",
-    "evidence/worked_examples/M16.json": "00b6ad6c5697e8739010a818719c38acf78b819909d7e3ae4c21f20739d95d5f",
-    "evidence/worked_examples/M17.json": "6c67713f0d941e758823f4e3af2be56abb0b45c1357a98e636645ebe76177777",
-    "evidence/worked_examples/M18.json": "adb285c5e61d8e29097984fa3ab788b4a902fa5382623ca56830a9b31014b9a3",
-    "evidence/worked_examples/M19.json": "7cacb6b135a47937465f77ad23f322d7005a311e6007231c293e3b0a23a0fdb4",
-    "evidence/worked_examples/M20.json": "fd3223b22a5559d5bf9e1b9c574b2f1ada03cdcfb7c2fdb19da7e65e56bce757",
-    "evidence/worked_examples/M21.json": "5bce3e47b89db0af9185b198b7b937628415dd9cb8ab9ff4bf32f2f59e152c99",
-    "evidence/worked_examples/M22.json": "1fa2d131a2e2e3577fd073617166d769d04c818666814a280915bfc45a85822f",
-    "evidence/worked_examples/M23.json": "4ace832ec367addecfe10880e4529f6fac3173d5f9dc05fa13161a27302728be",
-    "evidence/worked_examples/M24.json": "e03fc9d68d41f9460fe3b4f802f97a3e3f884f92de530363749a2ef2c7266b23",
-    "evidence/worked_examples/M25.json": "a3bbeeabff3b551c1a3209d71774dfb8979c8f64f4ef8a08f64895c0558dd276",
-    "evidence/worked_examples/M26.json": "dfd589cd0decd195853db0ab5f256256ec52b4a6519263fde7c8d49c97cc1a99",
-    "evidence/worked_examples/M27.json": "af4858fd697118555d2a5b08363cfaf5d3a902a31bfded68020cdec76c869bf2",
-    "evidence/worked_examples/M28.json": "7a18daa0c9f0fac6ad03d60833279579d0cc70cbebf8bd162ef08ef97a978d4d",
-    "evidence/worked_examples/M29.json": "5a7f431ccad0c1c286c0be4d5589c30088ae064aefb0c55cafab5d023ab27ac4",
-    "evidence/worked_examples/M30.json": "368e7f161e5379cafca2c715844695d837a26e11d258f16f5ef5634784c15e72",
-    "evidence/worked_examples/M31.json": "dd7cb4d3d6d82a887097a4e8295df482a04db4a04832bc812f017a023093056e",
-    "evidence/worked_examples/M32.json": "7317bfe5f8c0f23b6dcc11961a6e8697eb56dce65487a99321ae2e90b5c5eda5",
-    "evidence/worked_examples/M33.json": "4857e4d3ad61f74dcbda3c3cc2a8a5a876eaccc57b4f9188e095e3e0513e014e",
-    "evidence/worked_examples/M34.json": "33d441ec5a2f6d48ed87de2bfdc2997ef575263d06bd246d2664a401a3564f2f",
-    "evidence/worked_examples/M35.json": "a30a06b75025ed40c74ad4bc50fa9e98afbe9889d07ddddc85ce8729319af41f",
-    "evidence/worked_examples/M36.json": "5798c495400305a60f95252c7d65c420534e538de8cf98530f80b9fa465c3aaa",
-    "evidence/worked_examples/M37.json": "8034a3c7edce62c544bc639bd7cb1bf3edf4816390a1ac3064e9495808c6b6b1",
-    "evidence/worked_examples/M38.json": "263c49ed8aeec0a9240571d269313df6d55d34ee30d6f755f5e0550c84a16867",
-    "evidence/worked_examples/M39.json": "3ff957e65b4cd3d4c26787b164bdac233bab4933d071b597dff4b156a97dda5c",
-    "evidence/worked_examples/M40.json": "ecf58570f9b505d5834604743166aa65678eddfa633374ebc8d7dbe9e794d83b",
-    "evidence/worked_examples/M41.json": "04e1744a52bf511dac11233ef1971da120c7a548c67dc48c32e44248dc6e1410",
-    "evidence/worked_examples/M42.json": "47de998ab9d6eeacf4ac65ecf3715ecb9e1091426420690e8697347cc8564828",
-    "evidence/worked_examples/M43.json": "d1338e941c3a6c1111b3fc55f35cd6de586398ce0163f02feb40eb62c5b25324",
-    "evidence/worked_examples/M44.json": "901901541f85153d7e4056fdc9cbdd02d5d4afe20d45b4eec962afcdd9449ff2",
-    "evidence/worked_examples/M45.json": "45047ae3ded2313759bacc7ba9f4e2a22b1500820661af8c93d6ec9e85988720",
-    "evidence/worked_examples/M46.json": "3a9066b26914def77046c47bd112aa04ca0e21f876e6a3d0347f5951d6756b2b",
-    "evidence/worked_examples_summary.json": "9347f80001906a6fff142246ca23f6afeb99eb246a0ed6b73d3b417fc6acd331",
+    "evidence/worked_examples/M01.json": "f02b01724327a4ee115e81365aa39235085258c3ef013293476112a6ed8557cd",
+    "evidence/worked_examples/M02.json": "939d61575d5c2e85addc9d9e5080cffe826b2f054d688b30491ecce254b3919c",
+    "evidence/worked_examples/M03.json": "83dfadff4a88b61c9d40416f419f2209662ace15ddce144f7bd151cc93491a7c",
+    "evidence/worked_examples/M04.json": "ad1a0fae75043fd525fad22b576dc872f9c19c6e769d15028df0319805459209",
+    "evidence/worked_examples/M05.json": "bfd7738e41bd90f37a426cc81be0a95fb28e5dc5efb34598cde05d0383845f0d",
+    "evidence/worked_examples/M06.json": "0293418a960b78b3aff284f775b720f0d3a1ede44cdadb917b827a8a99336659",
+    "evidence/worked_examples/M07.json": "a2672d773d8918ef28040929551e8f88ec4b543e13b071e42c1bca26e3b16987",
+    "evidence/worked_examples/M08.json": "412d4eca2166d65af30b213aed294f83e54e6db8556bab0098c49d72fc641928",
+    "evidence/worked_examples/M09.json": "50d5f14c1bd598af6ae4e1e11ddc1c49076886df1e1f8521120325ebb000dde2",
+    "evidence/worked_examples/M10.json": "307c7ddf36932700eee0159d95623eb117cae1ad0e751b0d1675f3cf7dee5dee",
+    "evidence/worked_examples/M11.json": "e331e1b6d16bfcd45fc9937ae8a51a3a08d2a265886af5eaee81ce3f81b134be",
+    "evidence/worked_examples/M12.json": "eb8309588ca5052946e19c185f334d19b816c2535a81e29fef1691c206d79923",
+    "evidence/worked_examples/M13.json": "7f36081805504bace9a092df6b04f5247c1d761adf5d7acfea0c8c1d2601f4ee",
+    "evidence/worked_examples/M14.json": "1e76df01c6906778b990a19097153fa4fe7fd324fc20af2bce3e519a40841136",
+    "evidence/worked_examples/M15.json": "a592d63aebf5ec13528312be9d045d4086ab0b23edb537a1906465b74bbadfad",
+    "evidence/worked_examples/M16.json": "ebbd46c7ff279d88ba2e25c7fbfd60da0ddd261a0cb4f5b98eb85007a5d8a70d",
+    "evidence/worked_examples/M17.json": "de6da90c14602720daed9e80f1b6e0145c230e80b07e77aed4ad99920a1c0d68",
+    "evidence/worked_examples/M18.json": "3031b98ec1652adb14032967d2a0604355a70df3da76d96d44647ea2d78980bb",
+    "evidence/worked_examples/M19.json": "0fb1f540abf2c09db5078001ac9d5de3c9e66875a89e271c2061961258b7e764",
+    "evidence/worked_examples/M20.json": "934d58133a63d62b13be2029a2bd3c361d21d476b5d65a59b17fc9e007098f86",
+    "evidence/worked_examples/M21.json": "3c31afa7d6a58a4c521848967838d238a86afb895c4ad5daf2649ee88e5c9d2b",
+    "evidence/worked_examples/M22.json": "404310ae16f692c92f435384608b2d1695cb5ae6e5566c1d20392eadc2c3b544",
+    "evidence/worked_examples/M23.json": "6415949dd3e8674ec5a7f199fdb279714de719593e555dcaa230e25c2e93b21f",
+    "evidence/worked_examples/M24.json": "bfe8cdb5a20046b7b0fbd5add92517115d8929d7fac231044b261911b8319623",
+    "evidence/worked_examples/M25.json": "7adca249f615512b680fe175c42d94134e52894b59c0f612e92ecde4dfcc5c30",
+    "evidence/worked_examples/M26.json": "8cf792255ad4784892184cbebf376ad53181524d650b3a83dcd67675e958f260",
+    "evidence/worked_examples/M27.json": "dae404917b4ce9b630ba65c7e80f24e792932732e1b5583d3bd40cb888c879b4",
+    "evidence/worked_examples/M28.json": "5d473e1b42d742b3e02d09048b6920700c5fa71bbc13370fa5188a2147b10b02",
+    "evidence/worked_examples/M29.json": "a80c195293fc89303cd80077d7e49c5562c6c692ee1485981bc7080d1fbccda6",
+    "evidence/worked_examples/M30.json": "68ff648db42afb479038cd95ee3a1906de571c24a4ec15a6132c79fb80d218e9",
+    "evidence/worked_examples/M31.json": "8f115a3ca07667502bb0aeaa010b2572218f86e8c3ac7403d54f414e221a486e",
+    "evidence/worked_examples/M32.json": "532869ecab855d2676f21ba3097259d07ac484184f870ecedf5716db97dceeba",
+    "evidence/worked_examples/M33.json": "0029ea89cda1d5d4655da18ec22af02ad70f71d6c40914dcf2013d7f01083110",
+    "evidence/worked_examples/M34.json": "7ff336ea8fb825a275bcb51f865bc55d90588c4d2c02f3b907e2ffad356a7f34",
+    "evidence/worked_examples/M35.json": "fc985b5392619b532f8a3b3cca6566e97c661051a1969e4f66c1dc34631ca361",
+    "evidence/worked_examples/M36.json": "911cac10bd202a02c561791251ac28b6dd5395fc6edba873f93d134985a0d170",
+    "evidence/worked_examples/M37.json": "a4d392789a8982911f0f8029906b1ee27e8771a310a9a679eb5de8ee01678660",
+    "evidence/worked_examples/M38.json": "80f7f3d6672b36a41059180c20611f487754aa706eea639a47dc63c0306a9c0a",
+    "evidence/worked_examples/M39.json": "12edea5a7d51d8d18023f774da0c88724a3870a5762825405e1858c3709c0fbe",
+    "evidence/worked_examples/M40.json": "171621ca7d7b5e8f733f10769d20d382ed050015b54573e565417689f649d456",
+    "evidence/worked_examples/M41.json": "f4c45b90ab6230b89c9b346e895753204344733af3dbef3c02035ebcc21d9ccc",
+    "evidence/worked_examples/M42.json": "caa26ab47ef722f5a96394083c5702ce8418a974e9b71c36a7053e871023c726",
+    "evidence/worked_examples/M43.json": "3a45c8db90126ac6febe83735ae54486f98f039dd812116c278616abbf212a20",
+    "evidence/worked_examples/M44.json": "87bc8d17560b1100521752dd903532f23843e8d3aa938c21d35c5cbbfc027937",
+    "evidence/worked_examples/M45.json": "e8123197330be7b2da154968ddb3c9f38197d4f6e57d6535405dddd6334fd65e",
+    "evidence/worked_examples/M46.json": "bc2311842d129f85ce21b638893c2409645380aece6c69fed22be8c60d3de757",
+    "evidence/worked_examples_summary.json": "c939ba69fc0d7b43e93b0c90814565bf505cda268ec8ead21bd959dc3bf7fddc",
     "ideas/M01_cost-down-everything/model.gnn.md": "c8f1ce551bfc1f2bc196c3221cd5fffb8722522a870d2c1c27d6a11bb6699d17",
     "ideas/M01_cost-down-everything/section.yaml": "234691f94bbc7d5d9847cba9e86d0bd5e6473d5bb80dfb0379f4e61c248acc08",
     "ideas/M02_superhuman-hardware-engineering/model.gnn.md": "feffa1e987cace09979c4ea74ad58be0e69780217b987c5b539432b0277a941e",
@@ -1929,12 +1944,12 @@
     "ideas/M46_fourth-age-of-orality/model.gnn.md": "2d750201bd48dc0bdf6999087a5594c6962d93c48160350d9db7b917c58850f5",
     "ideas/M46_fourth-age-of-orality/section.yaml": "937b8de4e008173739c83d4c7ba4489237c6d38e72180855b26fb406a52f4007",
     "interop/chains.yaml": "be8dad1a6187ba01ed31f63ca9e04fa3e8ce24e53e35add0a736b88db4553ab8",
-    "manuscript/00_abstract.md": "825793714d06ce28b32651711b9111115eae00722053583e53f6b993eaa2bf5d",
-    "manuscript/01_introduction.md": "924c203d06d181b4b5f3972bc8f2ba928ece6d5c5e3b8a9d66b7d76bffff325c",
-    "manuscript/02_methods.md": "bf604f2a333573b8e6485580f5fd589fb80e80bd1a89f0cb07188077b6332c14",
-    "manuscript/04_discussion.md": "83ec8f2447c27878957905fe7354fa2cf7377de53a4b09701f955d1454529eb8",
+    "manuscript/00_abstract.md": "2ae437649e94b2b4b9b592e2c171c10058fa91e4b01c1685d7d2d24c7c54c863",
+    "manuscript/01_introduction.md": "46e3d1abfc60b82f5494829034a7b1a26df2aa7b43795c0d3783745737e53cd2",
+    "manuscript/02_methods.md": "7f5eb665013cc14b700cd05c42b17d9a75b9cbf5c7df23c6d43cb59b1bd54d89",
+    "manuscript/04_discussion.md": "d0d662b90cb77c60b5fa8685d3b1260f37ca35455948f443cdbb05df5d980fc9",
     "manuscript/05_conclusion.md": "6ecd6125184664e342fa2903fded0812f077173e22dfa79957d39215c11579af",
-    "manuscript/06_data_and_code.md": "ee7c51eed79e2fc426c9d75ebdd13134a774415affd002b92b6b423a55a5a97a",
+    "manuscript/06_data_and_code.md": "f232a4623de7119b40494124e9906813090a7fb3a5d987508f116eab79552fcc",
     "manuscript/figures/abstracts/M01.pdf": "8292d74b08c3aa017ea901ac178956f93a52e4a32c00b850b49ba3250d152a05",
     "manuscript/figures/abstracts/M01.png": "1467878f2e884373772a77ea973fa3a0bbe957e1743bbf84a9c9b7ac0977669c",
     "manuscript/figures/abstracts/M02.pdf": "0aa679e05c38ecdaa777b1dde90232273eb8857ff40ad6df69e2d7d17851c99d",
@@ -2127,63 +2142,63 @@
     "manuscript/figures/pdf/fig_active_inference_dashboard.pdf": "b74b6fe4605a5bc4c9447a693c17301b23d011c873e22c42fcb1bc1e75f55548",
     "manuscript/figures/pdf/fig_corpus_map.pdf": "f0e3aaee932630ffd003cf23e0ec5d7ad29805fb68c4e6232f9993626926d500",
     "manuscript/figures/pdf/fig_interop_chains.pdf": "059443facaddde064b5faa130793f3cc4899855b1b42cfbb3e51e595e5d73e25",
-    "manuscript/latex_preamble.tex": "28fc3cc5c4cd50ba1edfa28653ac47da9ab247741777c041d7c27b2c287edfb1",
+    "manuscript/latex_preamble.tex": "37c3f2547ec7cf1309ddba3ce66a26003b4511fde813e4c2b3f652a29ab94b92",
     "manuscript/paper.css": "9f0d05e02bdc13037a150b935bb6ca99d479443c7a9cba922d6f2c67916333af",
-    "manuscript/references.bib": "12fb25d41b40096d21bdc3146a9c3228dd32d0011da641fd288f81ccfe772d99",
+    "manuscript/references.bib": "7049176e14e9e1a05af99477ca30ae7574b65d32d5472389dcdaa446af654a39",
     "schema/section.schema.json": "73c18c43d2a175ecd146e5cd152cebb0465b18a495b4f1bf450efc13e64c252e"
   },
   "output_sha256": {
-    "gnn-a16z-2027.md": "acfec255af1b4e2b99d1d2eee58752b37ccef7b19464bdc46d91d783d7a49b90",
-    "gnn-a16z-2027.tex": "7b059ad46fae2feb4f660332582b8c4b530d7664a0d8428976e7ae70079798f7",
-    "gnn-a16z-2027.html": "eb55783986095063e3170364ef0bcaa38236088047ec8ffb03fb011c86064eec",
-    "generated/models/M01.md": "e6c0e906f6eebb35b726404114f3d3f75a5b01dee3657fa324159bf1fcdc8181",
-    "generated/models/M02.md": "9bd796c11874fcde9842722d4f423c6634b1aafe077c826f37052a082a7c533c",
-    "generated/models/M03.md": "280a9728e65f59ecda85e2c522381dc8afcd65f31e030da52912ca7e5acd515d",
-    "generated/models/M04.md": "5827cf0187f51bc128fee3c78a678000846a86a967b93ebd053dde90e41d93eb",
-    "generated/models/M05.md": "f2db28bf4552647869b7b7d0bc419db35be7d1ae45e700f56268ddd8f016d4b6",
-    "generated/models/M06.md": "35fabc088000f79159c6a6ef9fc1abd3d8d4c3944f297eff627c2edd5bc851ec",
-    "generated/models/M07.md": "18e16ff44c35f0c5d46d311222b17c2d321266981b5bdaf599acf937b25711a4",
-    "generated/models/M08.md": "8496f935ae16293991bfa1e2690537b476f309dd1963a9e3e08f007186aba5c5",
-    "generated/models/M09.md": "8b3e2f40c34b455d41297c15b8075f154fa12d6f33f2881cd36181d5bd22b4b0",
-    "generated/models/M10.md": "d7cdfd0c508d3ca569812c88c9d9b9eaca8a12a59fa1c734665d17328f350b6f",
-    "generated/models/M11.md": "11fcffc9e1a2e04b22d901c306a5fe63afc358a5acda01d946b6481515e29d8a",
-    "generated/models/M12.md": "007212151612d71dd2ff51bb3debcb327767a9e1aa043d36c5405b501bef38d8",
-    "generated/models/M13.md": "e5fe7ec3d2c782782f33e0971d1769a2d3b7cace447dc124e3beeb6263e615a7",
-    "generated/models/M14.md": "f122ddf948662be5ca64bf8b87b7726fabd55c60ef6dd6d569d0ab3302c6c778",
-    "generated/models/M15.md": "6df80a008d14641d00bdd4e1ac3e79bc6b1ebbf15708de9e1a69241e791237d4",
-    "generated/models/M16.md": "03df44f4dc431900ab617e7d8381247e3d1eec60681b3bd0714f43925aa8d20c",
-    "generated/models/M17.md": "aba7575149ea7e2a7f6ea02ce8a0d217ada263ba57aeb2c6372c56378270d598",
-    "generated/models/M18.md": "173dfa484f2402b7b8fb1bee26890020b053122d74936c9a7fecac7aa173a57e",
-    "generated/models/M19.md": "05315ad171798e164904c3e314dea2345407b4a0298e294563f3ea1f6d0f1673",
-    "generated/models/M20.md": "e6c4116c191bfdd60e3daf624af94eabea116a6c6617659e7686306a8e75e8f7",
-    "generated/models/M21.md": "e4d3fc341128c7138937f7842508c05129a5fee05d6391935dd11532caceb34c",
-    "generated/models/M22.md": "abb8461cf8655d0d9708f889a7fb316555a51f60d2669358e4a8d83d92d406e3",
-    "generated/models/M23.md": "f90fd35775349d4d56152fb16d0b2cee1788d6db2128d81b4914b45600bf5808",
-    "generated/models/M24.md": "ede567f5e39867548e0bf539fc2be8ed7385bb9e8e4a6593d5a5573ce3acbb65",
-    "generated/models/M25.md": "c6ab9c80adb626262f5fba797c8a39c27254b6fc75311c432cc39d56b2aaa9fb",
-    "generated/models/M26.md": "dd2ad30e3fdef337d3b0432ece7fb6f35f6ce172708c2d67431880161dd70ef9",
-    "generated/models/M27.md": "eb63b54525bdd459998498449efedf833ac5b37b4754ce1d06c86946aa1062ad",
-    "generated/models/M28.md": "02a3cdc93c2976e2ca8c93166f3eaf60e8ca2f4f09fb212dba2f89ea16c55b43",
-    "generated/models/M29.md": "fc4bb6629db09c39df86d7bca7b9cb1aec79ede0d234d3bcf69a47b9b8574aba",
-    "generated/models/M30.md": "89b46eed69b7ab2ce26ff0d34ab707cccc0af2b61f291382a06e10fa66019ac9",
-    "generated/models/M31.md": "c6d3ace2606d6ed551548f358a87933f722f504fb2c07437f8c3b61636ff3cd6",
-    "generated/models/M32.md": "8cba0ba34946168ecd672c6a3b540b530d1e1c31c53aa57c5d00befc42ef0e21",
-    "generated/models/M33.md": "d7fb3f2a8bf8bf23061cc75e0b635c3675899925c864bd227e921f07936f9f7f",
-    "generated/models/M34.md": "e31d8eedeb98cc9deca69309e9e995e3d7755c1a1a0c2f1932a3e79a1fa9b8ac",
-    "generated/models/M35.md": "f83b1bf3dcc2ce78ddc30b4b2b4813428b06069ed0855405cf3fd7b8f189daac",
-    "generated/models/M36.md": "89eb651797bcc1b1b56f44c0a43b7bff8873f3a609bf238db3041daa44e984e3",
-    "generated/models/M37.md": "071da20555917e5588544b4f9e7c81c31773ec5d00ed7577588ddb309503bb3d",
-    "generated/models/M38.md": "c223064cae8d5859a58b02d50be022151488c4bb62ea8e5e78b34bfdffe5dc45",
-    "generated/models/M39.md": "3aa3ad137bef8da580929e25ae1622dd33c80372c438407e2efbc1f7fcd523cc",
-    "generated/models/M40.md": "006f5335af11e81e14cdcc6d8d41c8532bd73ccf2f41e290ca2413d0886eea1b",
-    "generated/models/M41.md": "b98b2c1ee58b2c8444b49cc8a4300cda08065d8c47f55aae43a7ed7d4cd0d8e3",
-    "generated/models/M42.md": "9cd3b341017fdaf6fd68c8e4f8e7b70a64ae0c2b127f3f673dd91a01c29271ae",
-    "generated/models/M43.md": "e64e240ad9ae7978f105e592548ccc8c90ba3027d06a508342dac362641898e7",
-    "generated/models/M44.md": "84d6dc27630f1455845e891ef7973064ac7d40a257555dc77bbf7d8d18c3351d",
-    "generated/models/M45.md": "a913d7430de1a937c66034370ed4deccb56ff4a565c2581ecea86fe8a14d1210",
-    "generated/models/M46.md": "57d0ac7c9c0530e0c89d14991ee6499e007e6ea2c5c8a8326f2b7e894b66bea3"
+    "gnn-a16z-2027.md": "ba82656c166e7379b58f5f7489195dcf367576200fa7a97ce121b497e0d80a2a",
+    "gnn-a16z-2027.tex": "1050e777272df04c1c9b77f386cb4b7766b94ab789f0a9e3b88e3b18bd3e25cc",
+    "gnn-a16z-2027.html": "8eb234274b3e2088b7ed789a7a8ab92911f69f0ae52756d232ab9eae6c9733b5",
+    "generated/models/M01.md": "fa48705cf7cbdfc270cd5cec498bc060a3f75d4784f11fdbec1a64edec476fff",
+    "generated/models/M02.md": "86d22d65eacd3f9997a2704d0ad3fd6d97a1a841c7918a1f3954637766d2bc03",
+    "generated/models/M03.md": "676fc5f0f2fc9ea4b54d5acd190ff83ed4060c4bc619babe1fb127efc977eda2",
+    "generated/models/M04.md": "76a62aed5b83f16effbd5c40249d115902d70591e2db480a01526737ff368165",
+    "generated/models/M05.md": "e5bb1586b0b72b955a4074902e41f1f8cbe52705fa760550fc98683588aab304",
+    "generated/models/M06.md": "5110b8a5d11a714553b56642fef77bb6a94f202889409cd81c83f53f9bfc4a08",
+    "generated/models/M07.md": "7248147c594b3a10edb0bffa5bc770fe17b1ec5f0cc9825793348c7ca7b6c48d",
+    "generated/models/M08.md": "1d6c6e567e1ee0faaf6b16784d64792793a7edf36ac5636f5a3215c4a8015776",
+    "generated/models/M09.md": "c30c03cb27fc7c4c547b17fbb56b2d3f0931887b084e7506fc916ebbab2c2f79",
+    "generated/models/M10.md": "1e09bda96f22d2952c0855b3e28efc033630cd3d714518be34320a92ad4880d1",
+    "generated/models/M11.md": "7eee7f68541a1b4456efec5a1f091eccdabd0fac32eba8d6b8a52c2be2f0917a",
+    "generated/models/M12.md": "780e126d6d0989a78b98274a1870964aa6c55c6feeb5c176327a866e17dd1229",
+    "generated/models/M13.md": "458759ca65ddd44909e2f0b86d3d35f83e68e5510c2ee07d261a7b40fc27a1aa",
+    "generated/models/M14.md": "fc9ce3d310f0fd44b01c385a39f06b8c404aabc0a7992830101ef41ee7b7fd05",
+    "generated/models/M15.md": "de47847e0cfcf58de50a2671ea4e6b1033c1b3c6063ec8516f29222a2e6695dd",
+    "generated/models/M16.md": "0e26323011ca60fe1465d6ac361ddcdb18ce6e2f2ef3efbb1bb9a1f223ce84d5",
+    "generated/models/M17.md": "45ffe8e7b3475aa635c72dfd21b37e32b229dca8b8e89f8cdd5659eeed87eecb",
+    "generated/models/M18.md": "460f0b1e2c65eeaed7deb711ee0edda896f7bedc7a8dc43b5af0c47842577f09",
+    "generated/models/M19.md": "c58c09028567a34a3882856eb31bed0544765fdeb8b09080ac905d7847b5ca42",
+    "generated/models/M20.md": "5ecf82e87d95fbdb9e4736c3762fb32aa68688f19c3f5d55b250398dda059dc8",
+    "generated/models/M21.md": "920c7ed52a80a6c0a186c50952677ecca5a484d3cea44c38dbe02e75de4a9f8e",
+    "generated/models/M22.md": "4162eabe4e0c4af80370595602d31c6c3e1a9589157cd1f336a08698290a30e9",
+    "generated/models/M23.md": "92b28e45b1ccfffe98132c90b8ba79cb2cc4344c272b5b04e0c4e191ea56f369",
+    "generated/models/M24.md": "5e2fc71410175a0bd3d6f9256a86e454649830a479e9f5189d379b62601726cc",
+    "generated/models/M25.md": "72038afcedb9ad176e08edfbb1a1ca53eb004add255959a6cc513fb60908c848",
+    "generated/models/M26.md": "91020057bb5a274b7c71651bfbf3e21ddf3d4a5fe81a614072b5c0754200094a",
+    "generated/models/M27.md": "e16af591b46a9003d6304a9dabba5567f5ac40a3235bf66c977c59eeba653854",
+    "generated/models/M28.md": "ff60cfbcb60a8bdf67c215b05caa91c5ba961243402f54b7db492d3c6490aa35",
+    "generated/models/M29.md": "57a45a412413dbfae421ac8e5923409980529d124e6c152e0e5522e91ad578fa",
+    "generated/models/M30.md": "0b4b250bc3df36270a759339bcb640ff75f24230684ceef644485207900bd6d8",
+    "generated/models/M31.md": "f32050984ebc64cdfc1ee786007b84ac03a9f772fbe7ebc4216a82aca0146070",
+    "generated/models/M32.md": "353e277fb1bf3d866a7d8096008040bf1707257ba841d2a86ae872c4aa9abd8e",
+    "generated/models/M33.md": "f52246f570503cb66f42e6041572adb026a863371bba7ee84904bdddd9c3d422",
+    "generated/models/M34.md": "4f1f55ea4ea2ee199903bdd534e5251f161e6b20cf9ca49198d308b7afe70abf",
+    "generated/models/M35.md": "704c55effb84c6ee97224c294923b8dfb0cc77c1e363e22fbf2fab1e496073ea",
+    "generated/models/M36.md": "e61fb137b2d9616710e8d0bd5cc73d9a2afb4ff1704ebc6126f4ae8a04d8b37a",
+    "generated/models/M37.md": "7fa93b4078ecadc71930bf3fb9be6ead36f121bb00cfd57cf7b63ddc8d052910",
+    "generated/models/M38.md": "9440ba1eaeaa48b23a45345d8f65d4a21e1c691600f1034836dcb05904e7b76b",
+    "generated/models/M39.md": "cdfe4b03b56f2e9a0267b80c9baf291cfda08888581c26273924454b62811cb4",
+    "generated/models/M40.md": "0ca321614b7a34da3b43fab473389d9df3c3518245085ce2f783b1f5fe25670d",
+    "generated/models/M41.md": "809e8bd8a43380e0926edea0516f469b63a222c086c15b3c6f5b3abc769bc4a8",
+    "generated/models/M42.md": "4cdabfe6cfb079a67eda42596fd5d5b8138a4a93537fa241bc2204145a0cd982",
+    "generated/models/M43.md": "519d3143f93aa22c1cf610bb9bb6acac24d01f8831de3162f5bb997a7b12d6f3",
+    "generated/models/M44.md": "ecf99db1fd1eafab07334652c13bf0c1b80b0e72d9c0e917cc367f86ca22ac7b",
+    "generated/models/M45.md": "d49dccec6176acddfb756a8bdb475c4cae19153fc0a6cde82675daf7992b5bf1",
+    "generated/models/M46.md": "bfbf208ea28469a17de357cb2f5903e9340194bb96e2434a0ef9444e0d400832"
   },
-  "pdf_sha256": "aa26d9abfde4024141511201e76bbc677b63c92fae21a474a0b907fad36da8aa",
+  "pdf_sha256": "22de61878f94beb3ae50842ecf53088bd799e6202b8b504f8c8ceddf0a3d9e65",
   "pdf_determinism_note": "PDF bytes depend on the LaTeX engine and package bundle; text outputs (Markdown, TeX, HTML, model cards) are deterministic and hash-verified by --check.",
   "software_versions": {
     "generated_at": "2026-12-25T02:40:18Z",

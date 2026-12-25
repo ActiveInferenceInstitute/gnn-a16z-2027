@@ -5,7 +5,7 @@
 > **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
 > frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
 > v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
-> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> auto-numbered instantiated equations, a worked two-step example, the Active Inference
 > reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
 > edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
 > the builder.
@@ -92,7 +92,7 @@ $$
 \qquad \text{(M13.5)}
 $$
 
-## Worked one-step example (t = 0)
+## Worked two-step example (t = 0 policy, t = 1 belief update)
 
 At `t = 0` the observation is `o2` — “Repeated single-agent failure” (index 2, C = -1.550); the prior is `D = (0.3200, 0.3100, 0.3700)` and the posterior after that observation is `q0 = (0.0175, 0.0423, 0.9402)` (`simulation.beliefs[0]`). Prior-predictive expected preference = 0.311. Values are copied from [`evidence/worked_examples/M13.json`](../../evidence/worked_examples/M13.json).
 
@@ -104,6 +104,8 @@ At `t = 0` the observation is `o2` — “Repeated single-agent failure” (inde
 
 Highest policy probability at t = 0: u2 — Large coordinated swarm, `q(π=u2) = 1.0000`, with EU = +1.541, IG = +0.355, and neg-EFE = +1.896 (neg-EFE = EU + IG).
 Sampled action at t = 0: u2 — Large coordinated swarm (matches highest-probability action: yes). Max |Δneg-EFE| = 1.02e-07; max |Δq(π)| = 9.88e-09 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+
+At `t = 1`, under the recorded action `u2` (“Large coordinated swarm”) and observation `o0` (“Clean single-agent success”), the predicted next state is `p1 = (0.8321, 0.1311, 0.0368)`, the unnormalized update is `(0.7822, 0.0066, 0.0007)`, and the posterior is `q1 = (0.9908, 0.0083, 0.0009)`. PyMDP's committed `simulation.beliefs[1]` is `(0.9908, 0.0083, 0.0009)`, with maximum absolute error 2.02e-09 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -324,7 +326,7 @@ Repository-relative paths for the raw records behind the diagnostics above:
 - Seeded PyMDP rollout: [`evidence/models/M13/simulation.json`](../../evidence/models/M13/simulation.json)
 - Model evidence summary: [`evidence/models/M13/summary.json`](../../evidence/models/M13/summary.json)
 - Active-inference analysis: [`evidence/active_inference/M13.json`](../../evidence/active_inference/M13.json)
-- Worked one-step example: [`evidence/worked_examples/M13.json`](../../evidence/worked_examples/M13.json)
+- Worked two-step example: [`evidence/worked_examples/M13.json`](../../evidence/worked_examples/M13.json)
 - Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
 - State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
 - Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)

@@ -5,7 +5,7 @@
 > **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
 > frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
 > v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
-> auto-numbered instantiated equations, a worked one-step example, the Active Inference
+> auto-numbered instantiated equations, a worked two-step example, the Active Inference
 > reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
 > edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
 > the builder.
@@ -92,7 +92,7 @@ $$
 \qquad \text{(M29.5)}
 $$
 
-## Worked one-step example (t = 0)
+## Worked two-step example (t = 0 policy, t = 1 belief update)
 
 At `t = 0` the observation is `o1` — “Niche traction” (index 1, C = +0.500); the prior is `D = (0.6000, 0.2400, 0.1600)` and the posterior after that observation is `q0 = (0.4730, 0.4189, 0.1081)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.214. Values are copied from [`evidence/worked_examples/M29.json`](../../evidence/worked_examples/M29.json).
 
@@ -104,6 +104,8 @@ At `t = 0` the observation is `o1` — “Niche traction” (index 1, C = +0.500
 
 Highest policy probability at t = 0: u2 — Scale the niche product globally, `q(π=u2) = 0.5294`, with EU = +0.389, IG = +0.295, and neg-EFE = +0.684 (neg-EFE = EU + IG).
 Sampled action at t = 0: u2 — Scale the niche product globally (matches highest-probability action: yes). Max |Δneg-EFE| = 1.19e-07; max |Δq(π)| = 7.21e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+
+At `t = 1`, under the recorded action `u2` (“Scale the niche product globally”) and observation `o0` (“Lemonade-stand traction”), the predicted next state is `p1 = (0.3692, 0.2751, 0.3557)`, the unnormalized update is `(0.2437, 0.0440, 0.0142)`, and the posterior is `q1 = (0.8071, 0.1458, 0.0471)`. PyMDP's committed `simulation.beliefs[1]` is `(0.8071, 0.1458, 0.0471)`, with maximum absolute error 9.41e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -326,7 +328,7 @@ Repository-relative paths for the raw records behind the diagnostics above:
 - Seeded PyMDP rollout: [`evidence/models/M29/simulation.json`](../../evidence/models/M29/simulation.json)
 - Model evidence summary: [`evidence/models/M29/summary.json`](../../evidence/models/M29/summary.json)
 - Active-inference analysis: [`evidence/active_inference/M29.json`](../../evidence/active_inference/M29.json)
-- Worked one-step example: [`evidence/worked_examples/M29.json`](../../evidence/worked_examples/M29.json)
+- Worked two-step example: [`evidence/worked_examples/M29.json`](../../evidence/worked_examples/M29.json)
 - Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)
 - State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)
 - Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)
