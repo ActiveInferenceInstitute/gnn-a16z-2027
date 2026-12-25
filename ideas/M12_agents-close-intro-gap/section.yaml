@@ -81,7 +81,9 @@ gnn_model:
     match, makes private agent-to-agent comparison the strongest route from
     identified overlap to confirmed mutual consent, and makes making an introduction
     early, without confirmed consent, likely to be declined and regress toward no
-    overlap, while introductions with mutual consent persist.
+    overlap. Introductions with mutual consent persist while drifting back toward an
+    identified overlap as the next person worth knowing comes into view, so discovery
+    keeps cycling.
   prior: >-
     D starts with most mass on the unsurfaced-overlap state, reflecting the claim
     that most people who should know each other have not met and that discovery
@@ -91,6 +93,27 @@ gnn_model:
     versus doing private agent-to-agent consent checks and withholding the intro
     unless both sides would say yes, protecting scarce attention and trust.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The introduction agent must infer whether an overlap is unsurfaced, whether an
+    overlap has been identified but consent is unconfirmed, or whether mutual consent
+    is confirmed, because each person's willingness to connect is private and
+    agent-to-agent signals are noisy or one-sided.
+  epistemic_value: >-
+    Scanning surfaces candidate overlaps, and private agent-to-agent comparison
+    resolves whether the other side would actually say yes. Expected state
+    information gain rewards comparison that distinguishes one-sided interest from
+    mutual consent before either person is contacted.
+  pragmatic_value: >-
+    C prefers a mutual yes (o2) over a one-sided or uncertain signal (o1) and no
+    overlap or a decline (o0). Scanning and private comparison move the agent toward
+    mutual consent, while premature introductions are declined and regress.
+  policy_reading: >-
+    The policy should scan while overlap is unsurfaced, compare privately once a
+    match appears, and make the introduction once mutual consent is credible. After
+    a confirmed introduction the loop can return to an identified overlap for the
+    next connection, so the expected rollout switches across all three actions as
+    the inferred consent state changes.
 interoperability:
   consumes:
   - port: personal_context_profile
@@ -133,3 +156,8 @@ assumptions_and_limits:
   - >-
     Matrix entries are hand-set illustrative priors, not measured introduction or
     consent rates.
+  - >-
+    The v2 Active Inference refinement reshaped the transitions so scanning, private
+    comparison, and introduction each dominate in a different inferred consent
+    state, making the policy state-contingent rather than locked to one action;
+    values remain illustrative.
