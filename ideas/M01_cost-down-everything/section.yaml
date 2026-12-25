@@ -72,47 +72,57 @@ gnn_model:
     name: Verticalize and automate
     meaning: Bring key steps in-house and automate them to remove cost and supplier friction.
   preference: >-
-    C = (-1.28, 0.02, 1.01) ranks o2 (low-cost equilibrium) above o1 (emerging cost
+    C = (-2.00, 0.14, 1.65) ranks o2 (low-cost equilibrium) above o1 (emerging cost
     decline) above o0 (high cost pressure), so pragmatic value rewards genuinely low
     unit cost rather than merely a visible decline.
   dynamics: >-
-    B makes the pilot the only action that reliably leaves s0: from s0 the pilot moves
-    to s1 with probability 0.65, whereas committing volume (0.86 on s0) or
-    verticalizing (0.88 on s0) before the learning rate is proven mostly leaves the
-    program where it is. From s1, committing volume reaches s2 with 0.58 and
-    verticalizing with 0.38; at s2 verticalizing holds the mature state with 0.77 while
-    committing volume holds it with 0.56 and a pilot at scale is mostly wasted (0.18 on
-    s0, 0.45 on s1, 0.37 on s2), so the mature policy concentrates on automation but
-    keeps sampling volume commitment.
+    B makes the pilot the cheap early learning lever: from s0 it moves to s1 with 0.56
+    (stays s0 0.38, reaches s2 0.06), whereas committing volume (stays s0 0.76) or
+    verticalizing (stays s0 0.84) before proof mainly leaves the program expensive. From
+    s1 committing volume advances toward s2 with 0.46 (s1 0.46, s0 0.08), slightly ahead
+    of automation (s2 0.44, s1 0.42, s0 0.14). At s2 automation holds low cost with 0.64
+    (s1 0.30, s0 0.06), committing volume holds s2 0.56 and slips to s1 0.36 (s0 0.08),
+    while a pilot at scale is mostly wasted (s0 0.30, s1 0.48, s2 0.22).
   prior: >-
-    D = (0.79, 0.16, 0.05) starts the program near the early-and-expensive stage while
-    leaving enough uncertainty about whether the learning rate is already proven for
-    belief updating to change the chosen action.
+    D = (0.62, 0.26, 0.12) starts the program mostly in the early-and-expensive stage
+    while leaving substantial mass on a proven learning rate and a small chance the
+    program is already mature, so cost readouts must be used to update the policy.
   key_tradeoff: >-
-    Paying a cheap pilot to learn whether a learning rate exists (high expected state
-    information gain) versus committing capital or automation early to try to move down
-    the curve faster (higher expected utility if the rate is real, stranded cost if not).
+    Paying a cheap pilot to learn whether a learning rate exists versus committing
+    volume or automation early to try to move down the curve faster, with the risk that
+    premature volume or automation strands capital in an expensive configuration.
   horizon: 12
 active_inference:
   inference_problem: >-
     The program lead never observes its learning-curve stage directly: cost readouts are
-    noisy, and an apparent decline can reflect either a proven learning rate or a
-    transient supplier or mix effect, so the belief over s0/s1/s2 must be inferred from
-    repeated cost observations before capital is committed.
+    noisy, and an apparent decline in s1 can leak into either high cost pressure (o0) or
+    low-cost equilibrium (o2) through transient supplier or mix effects, so the belief
+    over s0/s1/s2 must be inferred from repeated observations before capital is committed.
   epistemic_value: >-
-    The pilot is the high-information action: its outcome separates an unproven from a
-    proven learning rate, so expected state information gain is largest while s0 remains
-    plausible and the model pays for a small batch to learn before scaling.
+    Cost readouts make the pilot a genuine early probe: from a pure-s0 belief its
+    state-information gain is 0.319, ahead of commit volume's 0.235 and automation's
+    0.175, and it is also the best expected-utility move there. Once the belief is mixed,
+    however, automation becomes the most frequent information winner (122 of 231 simplex
+    points; commit volume 64, pilot 45). The s1 scaling region is therefore pragmatic
+    rather than information-led: at pure s1 commit volume's EU is 0.504 against 0.386
+    for automation, with close IG values (0.359 versus 0.403).
   pragmatic_value: >-
-    C ranks o2 above o1 above o0, so expected utility rewards actions that move the
-    program into the mature low-cost state; committing volume and verticalizing score
-    highest once scaling is believed, and piloting loses value at maturity.
+    The log-preference vector C = (-2.00, 0.14, 1.65) prices high cost pressure at -2.00,
+    an emerging decline at 0.14, and low-cost equilibrium at 1.65. Reading the matrices at
+    pure states, piloting is least bad in s0 (EU -0.455 vs -1.073 for volume and -1.210
+    for automation), committing volume leads in s1 (0.504 vs 0.386 automation), and
+    automation leads in s2 (0.757 vs 0.627 volume). The seed-0 rollout realizes a
+    preference gain of +0.508 over the prior-predictive mean.
   policy_reading: >-
-    Expect piloting to dominate while s0 is believed, commitment to take over when s1
-    dominates, and a soft automation-first mix at s2 in which commit-volume keeps
-    roughly a quarter to a third of the policy mass because its expected free energy
-    stays within a small margin of verticalizing; the policy should switch as the belief
-    changes, not on a fixed schedule.
+    The intended policy is stage-contingent: pilot from an early/expensive belief, commit
+    volume once scaling is inferred, and automate at maturity. The belief simplex supports
+    all three choices (best neg-EFE counts of 35, 125, 71 over the 21x21 grid; pure-state
+    posterior p(u0|s0)=1.000, p(u1|s1)=0.807, p(u2|s2)=0.775), with clear early and mature
+    basins and softer competition at s1/s2. On the default seed-0 trajectory of 12 steps,
+    the observed policy took u0 three times, u1 six times, and u2 three times along
+    [1,0,1,2,2,1,0,1,2,1,1,0], so every lever is exercised and the switching tracks
+    inferred stages rather than a fixed cycle. Posterior entropy falls 0.73 to 0.37 on
+    that seed, though a late contradictory readout can reverse the trend on other seeds.
 interoperability:
   consumes:
   - port: chemical_supply_signal
@@ -142,9 +152,14 @@ assumptions_and_limits:
     verticalizing, automating, and committing volume) into three actions and represents
     the learning curve with only three hidden states.
   - >-
-    The matrix entries are illustrative priors chosen to encode the essay's qualitative
-    claims, not estimates fitted to manufacturing data.
+    The matrix entries, horizons, and seed-0 policy trace are illustrative priors and
+    consequences of those priors, not estimates fitted to manufacturing data.
   - >-
-    The v2 Active Inference refinement makes the policy state-contingent (pilot while
-    early, commit while scaling, a soft mix at maturity); its rollout statistics describe
-    this illustrative decision architecture, not measured industry behavior.
+    This v3 remediation makes the pilot/commit/automate policy state-contingent and
+    verified across seeds 0-4 (all pass the recorded criteria; seed-0 action counts are
+    u0=3, u1=6, u2=3), but the policy can still use only two actions on some seeds and is
+    not claimed to be an industry forecast.
+  - >-
+    Cost readouts are noisy: seed-0 belief entropy falls from 0.73 to 0.37, but a rare
+    contradictory readout can transiently raise posterior entropy on another seed, so
+    entropy reduction is a possible outcome of inference rather than a guarantee.

@@ -92,50 +92,56 @@ gnn_model:
       Commit to the slow, costly physical loop with real parts, measurements, and
       human expertise.
   preference: >-
-    C = (-1.15, 0.14, 1.15) ranks o2 (physical test confirms) above o1 (digital checks
+    C = (-1.30, 0.12, 1.25) ranks o2 (physical test confirms) above o1 (digital checks
     pass) above o0 (verification failures), so pragmatic value rewards a design that
     survives real-world test rather than one that only passes digital checks.
   dynamics: >-
-    B makes the AI edit-and-check CAD loop the lever that resolves rule failures and
-    moves an unverified design to digitally verified (0.66), while simulation (0.89 on
-    s0) or physical build-measure-test (0.86 on s0) before the rules are right mostly
-    burns effort in place. From s1 physical build-measure-test converts digital
-    verification into physical validation (0.53) and simulation only partially does
-    (0.37); at s2 the calibrated world model holds the validated frontier (0.69), while
-    repeated builds mostly re-verify (0.60) with drift back to digital checks, and the
-    CAD loop adds little (0.38 on s2).
+    B encodes a non-monotone verification loop. The AI edit-and-check CAD loop u0 resolves
+    rule failures and moves s0 to s1 with 0.59 (s0 0.36, s2 0.05), while simulation (s0
+    0.74) or building (s0 0.78) before the rules are right burns effort in place. From s1
+    build-measure-test converts digital verification into physical validation with 0.60
+    to s2 (s1 0.32, s0 0.08), ahead of simulation (s2 0.18, s1 0.72, s0 0.10). At s2 the
+    calibrated world model preserves the validated frontier with 0.72 (s1 0.23, s0 0.05),
+    while repeated builds confirm with 0.58 and risk regression (s1 0.34, s0 0.08) and the
+    CAD loop adds little (s2 0.36, s1 0.48, s0 0.16).
   prior: >-
-    D = (0.66, 0.26, 0.08) starts mostly unverified before the edit-check-test loop has
+    D = (0.64, 0.27, 0.09) starts mostly unverified before the edit-check-test loop has
     run, with meaningful mass on digitally verified designs so the first observations
     decide whether to edit, simulate, or build.
   key_tradeoff: >-
     Spending fast, cheap AI edit-and-check and simulation cycles to filter defects and
-    avoid wasteful physical builds (high expected information gain while failure modes
-    are unclear) versus committing to slow, costly, non-deterministic build-measure-test
-    loops that are the only route to physical validation.
+    avoid wasteful physical builds versus committing to slow, costly, non-deterministic
+    build-measure-test loops that are the only route to physical validation.
   horizon: 14
 active_inference:
   inference_problem: >-
-    The design agent cannot directly know whether a design is truly verified or merely
-    passing digital checks: observations are verification failures, digital checks pass,
-    or physical test confirmation, and physical non-determinism keeps the stage uncertain
-    until the relevant evidence actually arrives.
+    Verification status is hidden: spelled-out CAD checks can pass while a design still
+    fails in a non-uniform physical world, simulated thermal or electrical behavior can
+    mask hardware defects, and build-test outcomes are noisy, so the believed stage among
+    s0/s1/s2 must be updated from failures, digital passes, and physical confirmation.
   epistemic_value: >-
-    The AI edit-and-check loop is the informative action while failure modes are
-    unknown, because its outcome separates a design with rule-level errors from one that
-    only lacks physics; expected state information gain is what keeps cheap digital
-    iteration ahead of premature fabrication in s0.
+    The CAD loop is information-best in the unverified corner (pure s0 IG 0.183 vs 0.175
+    for simulation and 0.164 for build-test) and is also EU-best there. Build-measure-test
+    is information-best at s1 (IG 0.245 vs 0.185 for CAD and 0.181 for simulation) and
+    across the grid (193 of 231 points). At the validated frontier CAD carries the highest
+    raw IG (0.280; build-test 0.248; simulation 0.197), but the policy selects simulation
+    on expected utility (0.536 vs 0.367 for build-test and 0.073 for CAD).
   pragmatic_value: >-
-    C ranks o2 above o1 above o0, so expected utility rewards physical confirmation:
-    build-measure-test converts a digitally verified design into a validated prototype,
-    and once validated the calibrated world model preserves that state at lower
-    information cost than another build.
+    C = (-1.30, 0.12, 1.25) makes physical confirmation the most valuable observation,
+    digital passes second, failures worst. Pure-state EU puts CAD first in s0 (-0.417 vs
+    -0.749 simulation and -0.784 build-test), build-test first in s1 (0.388 vs -0.058
+    simulation and -0.244 CAD), and simulation first in s2 (0.536 vs 0.367 build-test
+    and 0.073 CAD). Seed 0 delivers +0.435 preference gain.
   policy_reading: >-
-    Expect edit-and-check CAD loops while the design is unverified or failures dominate,
-    build-measure-test once digital checks pass and fabrication is warranted, and
-    simulation-led iteration at the validated frontier with a soft tail of re-verification
-    builds; the visible signature is a switch in action when the inferred verification
-    stage changes.
+    The intended loop is CAD edit-check from an unverified design, physical
+    build-measure-test from digital verification, and simulation at the validated
+    frontier. The seed-0 rollout of 14 steps exercises all three actions (u0=2, u1=4,
+    u2=8) along [0,2,1,2,1,2,2,2,1,1,2,2,0,2] without falling into a two-step alternation.
+    Supporting evidence is that all three actions are neg-EFE-best on some beliefs (grid
+    counts 24/61/146 of 231) and pure-state posteriors are 0.994 (u0 at s0), 1.000 (u2 at
+    s1), and 0.874 (u1 at s2). Noisy physical readouts can keep posterior entropy high
+    (seed 0: 0.42 to 0.80), so the signature is state-contingent action switching rather
+    than shrinking uncertainty.
 interoperability:
   consumes:
   - port: cad_rule_check_result
@@ -193,7 +199,8 @@ assumptions_and_limits:
     Matrix entries and the 14-step horizon are illustrative priors chosen to encode the
     essay's qualitative claims, not estimates fitted to engineering workflow data.
   - >-
-    The v2 Active Inference refinement makes edit-and-check, simulation, and physical
-    build-test actions state-contingent and adds an explicit pragmatic/epistemic
-    decomposition; probabilities remain illustrative priors designed to show
-    belief-contingent switching, not fitted engineering data.
+    This v3 remediation makes the CAD/simulate/build-test policy state-contingent and
+    verified across seeds 0-4 (all pass the recorded criteria; seed-0 action counts
+    u0=2, u1=4, u2=8), but mixed beliefs can have moderate policy margins and some seeds
+    use only two actions; seed-0 posterior entropy rises from 0.42 to 0.80 under noisy
+    verification readouts, so entropy reduction is not guaranteed.

@@ -93,45 +93,57 @@ gnn_model:
       Embody process knowledge into the factory itself and build model-training and
       fleet-management infrastructure for future robotic automation.
   preference: >-
-    C = (-1.20, 0.08, 1.08) ranks o2 (machine-ergonomic readiness) above o1 (partial
+    C = (-1.70, 0.12, 1.45) ranks o2 (machine-ergonomic readiness) above o1 (partial
     instrumentation and teaming) above o0 (human-centric friction), so pragmatic value
     rewards a plant that machines can actually work in, not merely one that is wired.
   dynamics: >-
-    B makes instrumentation the only lever that reliably leaves s0 (0.63 into s1), while
-    redesigning cells (0.85 on s0) or encoding production logic (0.88 on s0) before data
-    exists mostly leaves the legacy plant unchanged. From s1 teaming redesign reaches s2
-    with 0.53 and encoding with 0.38; at s2 encoded production logic holds readiness with
-    0.78, teaming redesign with 0.53 (it can disturb working cells), and instrumentation
-    with only 0.35.
+    B makes instrumentation the first lever out of the legacy plant: from s0 it moves
+    to s1 with 0.52 (stays s0 0.40, s2 0.08), while teaming redesign (stays s0 0.80) or
+    encoding (stays s0 0.84) before data exists mostly leaves the plant unchanged. From
+    s1 teaming redesign converts instrumentation into a cellular plant with 0.62 to s2
+    (s1 0.30, s0 0.08), ahead of encoding (s2 0.32, s1 0.56, s0 0.12), while additional
+    instrumentation without redesign mostly stays partial (s1 0.58, s2 0.28). At s2
+    encoded production logic holds readiness with 0.70 (s1 0.24, s0 0.06), whereas
+    teaming redesign risks disturbing working cells (s2 0.44, s1 0.44, s0 0.12).
   prior: >-
-    D = (0.75, 0.19, 0.06) starts mostly in the human-ergonomic legacy state because
+    D = (0.72, 0.20, 0.08) starts mostly in the human-ergonomic legacy state because
     existing factories, tools, and hardware were built around human use rather than
     modern production logic.
   key_tradeoff: >-
-    Instrumenting for data now (cheap, high expected information gain while readiness is
-    unknown) versus redesigning cells and encoding production logic (higher expected
-    utility once instrumentation exists) versus waiting for robot models to mature before
-    paying for retrofits that may be obsolete.
+    Instrumenting for data now versus redesigning cells into human-machine teams and
+    encoding production logic once instrumentation exists, with redesign at maturity
+    carrying risk of disturbing working cells and automation arriving after the retrofit.
   horizon: 16
 active_inference:
   inference_problem: >-
-    The operations lead cannot directly observe machine-ergonomic readiness: retrofit work
-    lands unevenly, technician productivity is a noisy readout, and sensor coverage can
-    look good while process knowledge stays tacit, so the belief over s0/s1/s2 must be
-    inferred before the next phase of capital is committed.
+    Machine-ergonomic readiness is a latent condition, not a dashboard reading: sensor
+    coverage can be high while process knowledge remains tacit, technician-productivity
+    readouts are noisy, and retrofit stages overlap, so the operations lead must update
+    s0/s1/s2 from observations before choosing a lever.
   epistemic_value: >-
-    Instrumentation is the informative action while the plant looks legacy: its outcome
-    reveals how much of the process is already machine-readable, so expected state
-    information gain keeps data collection ahead of premature cell redesign or encoding.
+    At pure s0 instrumentation is the information and utility leader (IG 0.265 vs 0.182
+    for redesign and 0.153 for encoding), since it reveals what is already
+    machine-readable. Teaming redesign owns the broadest information region on the 21x21
+    grid (142 of 231 points versus 16 for instrumentation and 73 for encoding); at pure s2
+    it still produces the highest raw IG (0.281), yet encoding is selected there with EU
+    0.620 against 0.294 for redesign.
   pragmatic_value: >-
-    C ranks o2 above o1 above o0, so expected utility rewards the levers that move the
-    plant toward cellular, machine-ergonomic readiness: teaming redesign from s1 and
-    encoded production logic from s2, while redesign in a legacy plant buys friction.
+    C = (-1.70, 0.12, 1.45) strongly rewards machine-ergonomic readiness over partial
+    instrumentation and human-centric friction. In pure states the EU leaders are
+    instrumentation in s0 (-0.418 vs -0.972 for redesign and -1.034 for encoding), teaming
+    redesign in s1 (0.518 vs 0.179 encoding and 0.115 instrumentation), and encoded
+    production logic in s2 (0.620 vs 0.301 instrumentation and 0.294 redesign). The seed-0
+    rollout earns a preference gain of +1.055.
   policy_reading: >-
-    Expect an instrumentation-led policy while s0 dominates the belief, a switch to
-    teaming redesign once the plant is instrumented, and an encoding-led policy with a
-    substantial teaming tail at s2, because redesign remains within a small expected-free
-    energy margin of encoding but carries the risk of disturbing working cells.
+    The design intends instrumentation to make a legacy plant legible, teaming redesign to
+    convert instrumentation into cellular readiness, and encoded production logic to hold
+    that readiness once cells exist; redesign at maturity is treated as disruptive. On the
+    simplex each lever is optimal somewhere (EFE-optimal counts 82/83/66 out of 231;
+    pure-state posterior probabilities 1.000 for u0, 0.994 for u1, 0.956 for u2). The
+    default seed-0 trajectory over 16 steps used u0 four times, u1 five times, and u2 seven
+    times, following [0,0,1,2,2,1,0,1,2,1,0,1,2,2,2,2]; belief readouts on some seeds
+    remain diffuse, so policy choice is driven by relative state beliefs rather than
+    certainty.
 interoperability:
   consumes:
   - port: factory_data_readiness
@@ -180,13 +192,14 @@ assumptions_and_limits:
     human-machine teaming, process encoding, and fleet management—into three actions
     and three hidden states.
   - >-
-    The readiness ladder is monotone, whereas the essay stresses that automation comes
+    The readiness ladder is coarse, whereas the essay stresses that automation comes
     last and that v1 factories mix craftsmanship and brute force; state s2 represents
     machine-ergonomic readiness, not full autonomy.
   - >-
     Matrix entries and the 16-step horizon are illustrative priors chosen to encode the
     essay's qualitative claims, not estimates fitted to factory or labor data.
   - >-
-    The v2 Active Inference refinement makes the retrofit policy readiness-contingent
-    (instrument, then redesign, then encode); its rollout statistics describe that
-    illustrative decision architecture rather than measured plant behavior.
+    This v3 remediation makes the retrofit policy readiness-contingent and verified
+    across seeds 0-4 (all pass the recorded criteria; seed-0 action counts u0=4, u1=5,
+    u2=7), but noisy readiness readouts can leave posterior entropy high or slightly
+    rising on individual seeds rather than guaranteeing learning.
