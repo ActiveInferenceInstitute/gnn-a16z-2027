@@ -51,7 +51,7 @@ Notation (GNN)** models and an IMRAD research paper.
 ## Commands
 
 ```sh
-export GNN_HOME=/Volumes/GitVault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation
+export GNN_HOME=/path/to/Generalized_Notation_Notation
 PY="$GNN_HOME/.venv/bin/python"
 "$PY" scripts/extract_corpus.py --write-skeletons
 "$PY" scripts/validate_repo.py --codes M01,M02 --gnn --verbose

@@ -551,7 +551,10 @@ def _worked_fixture(idea: dict[str, Any], section: dict[str, Any]) -> dict[str, 
                 "predicted_next_state": [0.45, 0.35, 0.20],
                 "predicted_observation": [0.40, 0.35, 0.25],
                 "expected_utility": eu,
+                "expected_utility_terms": [eu, 0.0, 0.0],
                 "info_gain": ig,
+                "info_gain_terms": [[ig, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]],
+                "info_gain_by_observation": [ig, 0.0, 0.0],
                 "neg_efe": neg,
                 "policy_probability": policy[i],
                 "pymdp_neg_efe": round(neg + 4e-8, 8),
@@ -576,8 +579,21 @@ def _worked_fixture(idea: dict[str, Any], section: dict[str, Any]) -> dict[str, 
         "max_abs_policy_probability_error": 2e-8,
         "interpretation": f"Fixture interpretation for {code}.",
     }
+    t1 = {
+        "action_index": sel,
+        "action_label": actions[sel],
+        "observation_index": 2,
+        "observation_label": obs[2],
+        "predicted_next_state": [0.45, 0.35, 0.20],
+        "predicted_observation": [0.40, 0.35, 0.25],
+        "unnormalized_posterior": [0.45, 0.35, 0.20],
+        "posterior_q1": [0.45, 0.35, 0.20],
+        "pymdp_q1": [0.45, 0.35, 0.20],
+        "max_abs_belief_error": 3e-8,
+        "interpretation": f"Fixture t=1 interpretation for {code}; not an empirical forecast.",
+    }
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "code": code,
         "number": num,
         "model_name": idea["planned_model_name"],
@@ -586,9 +602,11 @@ def _worked_fixture(idea: dict[str, Any], section: dict[str, Any]) -> dict[str, 
         "gamma": 16.0,
         "labels": {"states": states, "observations": obs, "actions": actions},
         "t0": t0,
+        "t1": t1,
         "check": {
             "pymdp_efe_within_tolerance": True,
             "pymdp_policy_within_tolerance": True,
+            "pymdp_t1_belief_within_tolerance": True,
             "tolerance": 1e-5,
             "all_finite": True,
         },
@@ -604,6 +622,7 @@ def _worked_summary_fixture(ideas: list[dict[str, Any]], worked: dict[str, dict[
     for idea in ideas:
         code = idea["code"]
         t0 = worked[code]["t0"]
+        t1 = worked[code]["t1"]
         per_model[code] = {
             "number": int(idea["number"]),
             "model_name": idea["planned_model_name"],
@@ -614,15 +633,19 @@ def _worked_summary_fixture(ideas: list[dict[str, Any]], worked: dict[str, dict[
             "highest_policy_probability_action_label": t0["highest_policy_probability_action_label"],
             "max_abs_efe_error": t0["max_abs_efe_error"],
             "max_abs_policy_probability_error": t0["max_abs_policy_probability_error"],
+            "t1_action": t1["action_index"],
+            "t1_observation": t1["observation_index"],
+            "max_abs_t1_belief_error": t1["max_abs_belief_error"],
             "all_checks": True,
         }
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "generated_at": "2026-12-24T00:00:02Z",
         "models": len(ideas),
         "all_checks_passed": True,
         "max_abs_efe_error": 4e-8,
         "max_abs_policy_probability_error": 2e-8,
+        "max_abs_t1_belief_error": 3e-8,
         "tolerance": 1e-5,
         "per_model": per_model,
     }
@@ -1207,10 +1230,10 @@ def _model_sections(md: str) -> list[str]:
 def test_formalisms_registry_and_model_equations_are_auto_numbered() -> None:
     registry = build_formalism_registry()
     counts = registry.counts()
-    assert counts["definition"] == 8
+    assert counts["definition"] == 9
     assert counts["gate"] == 1
     assert counts["protocol"] == 2
-    assert counts["equation"] == 21
+    assert counts["equation"] == 23
     eq = registry.find("eq:predicted-state")
     assert eq.number == 5
     assert registry.resolve_ref("eq:predicted-state") == "Equation (5)"
@@ -1323,12 +1346,12 @@ def test_complete_fixture_builds_all_46_models(tmp_path: Path) -> None:
     assert len(re.findall(r"\\includegraphics", tex)) == EXPECTED_FIGURES + EXPECTED_GRAPHICAL_ABSTRACTS
     assert "hidelinks" not in tex
     assert "B00020" in tex and "linkred" in tex
-    assert "geometry" in tex or "left=1.15in" in tex
+    assert "geometry" in tex or "left=0.95in" in tex
 
     # Tables and equations.
     assert len(re.findall(r"^\|(?:\s*:?-{3,}:?\s*\|)+$", md, flags=re.M)) == 60
     assert len(re.findall(r"\\text\{\(M\d\d\.\d\)\}", md)) == 230
-    assert len(re.findall(r"\\text\{\(\d+\)\}", md)) == 21
+    assert len(re.findall(r"\\text\{\(\d+\)\}", md)) == 23
     assert html.count("<table") == 60
     tables = re.findall(r"<table.*?</table>", html, re.S)
     assert all("<caption" in t for t in tables)
@@ -1352,7 +1375,7 @@ def test_complete_fixture_builds_all_46_models(tmp_path: Path) -> None:
         assert "PASS" not in flat_sec and "FAIL" not in flat_sec
         assert "gates PASS" not in flat_sec
         assert "Instantiated one-step equations." in flat_sec
-        assert "Worked one-step example." in flat_sec
+        assert "Worked two-step example." in flat_sec
         assert "Ports and evaluation." in flat_sec
         assert "EFE recomputation maximum absolute error" in flat_sec
         assert "Figure " in flat_sec and f"Figure {idx + 3} shows" in flat_sec
@@ -1368,14 +1391,14 @@ def test_complete_fixture_builds_all_46_models(tmp_path: Path) -> None:
         code = card.stem
         text = card.read_text(encoding="utf-8")
         assert "## Active inference reading" in text
-        assert "## Worked one-step example" in text
+        assert "## Worked two-step example" in text
         assert "## Instantiated equations" in text
         assert "## Figure" in text
         assert f"](../../figures/models/{code}.png)" in text
 
     manifest = json.loads((out / "generated" / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["schema_version"] == "2.1"
-    assert manifest["paper_version"] == "3.1"
+    assert manifest["paper_version"] == "3.2"
     assert manifest["partial"] is False
     assert manifest["n_models_included"] == 46
     assert manifest["n_models_expected"] == 46
@@ -1423,7 +1446,7 @@ def test_complete_fixture_builds_all_46_models(tmp_path: Path) -> None:
         "manuscript/figures/abstracts/M46.pdf",
     ):
         assert rel in plist, rel
-    assert manifest["formalisms"]["counts"]["equation"] == 21
+    assert manifest["formalisms"]["counts"]["equation"] == 23
     assert manifest["output_sha256"][f"{PAPER_SLUG}.md"]
     assert manifest["output_sha256"]["generated/models/M01.md"]
     # Worked table values match the JSON source (rounded to 3 decimals).
@@ -1693,8 +1716,8 @@ def test_pdf_compilation_when_tools_available(tmp_path: Path) -> None:
             if m:
                 xs.append((float(m.group(1)), float(m.group(3))))
         assert xs
-        assert min(a for a, _ in xs) >= 82.0
-        assert max(b for _, b in xs) <= 530.0
+        assert min(a for a, _ in xs) >= 68.0
+        assert max(b for _, b in xs) <= 544.0
         text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
         assert "Cost-Down Learning Curve" in text
         assert "References" in text

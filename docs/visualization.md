@@ -116,11 +116,12 @@ so the embedded images match the committed evidence.
 ### How the paper and catalog should embed figures
 
 - **Markdown / HTML / catalog:** reference the PNGs (`figures/models/<code>.png`,
-  `figures/fig_*.png`). At 300 dpi and 6.2 in authored width they print 1:1 at
-  the paper's ~6.2 in text measure, and stay modest in file size (about
+  `figures/fig_*.png`). At 300 dpi and 6.2 in authored width they are authored
+  for the 6.2 in measure and, with the v3.2 0.95 in side margins (6.6 in text
+  measure), scale up about 1.065× in the PDF (effective type ≥7.45 pt), and stay modest in file size (about
   250–280 KB per model PNG, ~0.3–0.6 MB per summary PNG).
 - **LaTeX / PDF:** reference the vector PDFs (`figures/models_pdf/<code>.pdf`,
-  `figures/pdf/fig_*.pdf`) with `width=\linewidth` (6.2 in). The PDF page is
+  `figures/pdf/fig_*.pdf`) with `width=\linewidth` (6.6 in in the v3.2 layout). The PDF page is
   already authored at final size, so text prints at its authored 7–9 pt with no
   rasterisation and tiny files (~40–50 KB per model PDF).
 - Captions carry the identity, provenance, full label names, orientation notes,
@@ -131,7 +132,7 @@ so the embedded images match the committed evidence.
 
 - **Authored at final size.** Model figures are exactly `6.2 x 4.3 in`; summary
   figures are `6.2 in` wide (6.2 x 6.4, 6.2 x 7.8, 6.2 x 5.0 in). At 300 dpi
-  every PNG is exactly 1860 px wide. Never embed them below ~6.2 in or scale them
+  every PNG is exactly 1860 px wide. Never embed them below 6.2 in or scale them
   down; scale-to-fit at full measure keeps text near authored size.
 - **Font floor: 7.0 pt.** `MIN_FONT_SIZE = 7.0` and `BASE_RC` set every text
   element to at least 7.0 pt: ticks, cell annotations, legends, and diagnostics

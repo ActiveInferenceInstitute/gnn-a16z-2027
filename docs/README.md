@@ -16,7 +16,7 @@ Documentation index for `gnn-a16z-2027`. Start with the repository
 | [verification.md](verification.md) | Verification ladder from schema checks to the catalog drift gate: exact commands, environment variables, what each step proves, failure modes, and why "green is not proof". |
 | [interoperability.md](interoperability.md) | Typed cross-model chains, horizon-1 expected-free-energy runtime, response-rate definitions, results, and limits. |
 | [interop_sensitivity.md](interop_sensitivity.md) | Interoperability seed-block and horizon sensitivity analysis, chain-rank stability, and structural-vs-dynamic reading. |
-| [formalisms.md](formalisms.md) | Auto-numbered formalism registry (symbol table, Definitions 1–8, Gate 1, Protocols 1–2, equations) and the worked-example generator/API contract. |
+| [formalisms.md](formalisms.md) | Auto-numbered formalism registry (symbol table, Definitions 1–9, Gate 1, Protocols 1–2, 23 equations) and the two-step worked-example generator/API contract. |
 | [robustness_analysis.md](robustness_analysis.md) | Multi-seed (0–4) robustness, one-factor parameter sensitivity, and paired baseline-vs-refined bootstrap analysis. |
 | [state_contingency_analysis.md](state_contingency_analysis.md) | Gate-independent belief-simplex state-contingency diagnostics, scale-free payoff metrics, and paired normalized comparisons. |
 | [scholarship_notes.md](scholarship_notes.md) | Verified citations added for the v3 scholarly framing, claim-to-source checks, and positioning notes. |

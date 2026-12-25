@@ -5,6 +5,9 @@ This document is the contract for `src/gnn_a16z_2027/formalisms.py` and
 for the family definitions, gates, protocols, symbol table, and display
 equations used by the v3 paper, the catalog, and the worked-example evidence.
 Numbers are generated; callers must not type `Definition 3` or `(7)` by hand.
+Worked examples cover two steps: the t=0 policy arithmetic (with EU and IG term
+decompositions) and the t=1 Bayesian belief update, both checked against the
+committed PyMDP rollout.
 
 > **Epistemic caveat.** Every model is an illustrative 3x3x3 categorical POMDP
 > with hand-authored prior matrices.  The gates and protocols describe the
@@ -19,12 +22,12 @@ numbering counter per display category and a single global equation counter:
 | Category | Count | Numbering | Typical labels |
 | --- | ---: | --- | --- |
 | `table` | 1 | `Table 1` | `table:symbols` |
-| `definition` | 8 | `Definition 1` … `Definition 8` | `def:generative-model`, `def:belief-updating`, … |
+| `definition` | 9 | `Definition 1` … `Definition 9` | `def:generative-model`, `def:belief-updating`, …, `def:two-step-verification` |
 | `gate` | 1 | `Gate 1` | `gate:quality` |
 | `protocol` | 2 | `Protocol 1`, `Protocol 2` | `protocol:refinement-evidence`, `protocol:interop-evaluation` |
-| `equation` | 21 | `(1)` … `(21)`, sequential across the whole registry | `eq:sample-path`, `eq:predicted-state`, … |
+| `equation` | 23 | `(1)` … `(23)`, sequential across the whole registry | `eq:sample-path`, `eq:t1-posterior`, … |
 
-The canonical entry order is: symbol table, Definitions 1–8, Gate 1, Protocols
+The canonical entry order is: symbol table, Definitions 1–9, Gate 1, Protocols
 1–2.  Equations are numbered globally in that order:
 
 | Equations | Definition |
@@ -37,6 +40,7 @@ The canonical entry order is: symbol table, Definitions 1–8, Gate 1, Protocols
 | (14)–(15) | 6. Preference gain |
 | (16)–(18) | 7. Normalized entropy diagnostics |
 | (19)–(21) | 8. Interoperability response rate and coverage |
+| (22)–(23) | 9. Two-step belief update and arithmetic verification |
 
 Filtering a render (`kinds=("gate",)`) never renumbers: Gate 1 remains Gate 1,
 and equations retain their canonical global numbers.  LaTeX rendering therefore
@@ -194,15 +198,15 @@ model-specific laws.  The generated title says so explicitly.  State,
 observation, and action names from `section.yaml` are included as an index
 legend.
 
-## 4. Worked one-step examples
+## 4. Worked two-step examples (t=0 policy and t=1 belief update)
 
 `scripts/build_worked_examples.py` reads committed evidence only; it does not
 re-run PyMDP or import numpy/pandas/matplotlib.  For each model it reads:
 
 - `evidence/models/<code>/extracted.json` for `A`, `B`, `C`, `D`, `E`;
-- `evidence/models/<code>/simulation.json` for the first observation,
-  `beliefs[0]` (posterior after that observation), PyMDP's
-  `expected_free_energy[0]`, `policy_posterior[0]`, the sampled action, and
+- `evidence/models/<code>/simulation.json` for the first two observations,
+  `beliefs[0]` and `beliefs[1]` (posteriors after those observations), PyMDP's
+  `expected_free_energy[0]`, `policy_posterior[0]`, the sampled actions, and
   `model_parameters.gamma` (default 16.0);
 - `ideas/Mxx_<slug>/section.yaml` for labels and metadata.
 
@@ -212,25 +216,41 @@ At `t=0`, for every action `u`, it computes:
 q(s'|u) = B[u] q_0
 q(o|u)  = A q(s'|u)
 EU(u)   = sum_o q(o|u) C[o]
+eu_terms[o] = q(o|u) C[o]
 IG(u)   = sum_{s',o} q(s'|u) A[o,s'] ln(A[o,s'] / q(o|u))
+ig_terms[s'][o] = q(s'|u) A[o,s'] ln(A[o,s'] / q(o|u))     (0 if joint or marginal is 0)
+ig_by_observation[o] = sum_{s'} ig_terms[s'][o]
 neg-EFE(u) = EU(u) + IG(u)
 q(pi=u) = softmax(gamma * neg-EFE + ln E)[u]
 prior-predictive expected preference = sum_o (A D)_o C[o]
 ```
 
-It also records prediction vectors, selected-action labels, whether the sampled
-action is the computed argmax (ties allowed), and a short interpretation
-composed from the real values and labels.  The interpretation explicitly says it
-is a numerical consequence of illustrative matrices, not a forecast.
+At `t=1`, using the recorded first action `u_0 = actions[0]` and second
+observation `o_1 = observations[1]`, it computes:
+
+```
+p_1(s)   = sum_{s_0} B[u_0, s, s_0] q_0(s_0)
+q(o_1|.) = A p_1
+q_1(s)   proportional to A[o_1, s] p_1(s)   (normalized)
+```
+
+These are the two auto-numbered equations (22)–(23) of
+`def:two-step-verification` in the formalism registry.  The builder also records
+prediction vectors, selected-action labels, whether the sampled action is the
+computed argmax (ties allowed), and short interpretations composed from the real
+values and labels.  The interpretations explicitly say these are numerical
+consequences of illustrative matrices, not forecasts.
 
 ### Verification
 
-`expected_free_energy[0]` and `policy_posterior[0]` are PyMDP float32 outputs;
-the recomputation uses float64.  The builder checks both maxima against
-`TOLERANCE = 1e-5` and raises `WorkedExampleError` on any excess.  It also
-rejects non-finite values.  Nothing is clamped, skipped, or silently defaulted.
+`expected_free_energy[0]`, `policy_posterior[0]`, and `beliefs[1]` are PyMDP
+float32 outputs; the recomputation uses float64.  The builder checks the
+t=0 policy maxima and the t=1 belief maximum against `TOLERANCE = 1e-5` and
+raises `WorkedExampleError` on any excess; it also verifies that the EU terms
+sum to `EU(u)` and the IG terms sum to `IG(u)` within `1e-9`, and rejects
+non-finite values.  Nothing is clamped, skipped, or silently defaulted.
 
-Observed on the committed evidence (2026-12-24):
+Observed on the committed evidence (2026-12-25):
 
 | Quantity | Value |
 | --- | ---: |
@@ -238,6 +258,7 @@ Observed on the committed evidence (2026-12-24):
 | `all_checks_passed` | true |
 | max abs neg-EFE error | 4.82e-07 |
 | max abs policy-posterior error | 7.21e-07 |
+| max abs t=1 belief-update error | 9.41e-08 |
 
 ### Commands
 
@@ -259,15 +280,22 @@ CLI options: `--codes/-c`, `--all` (explicit default), `--out-dir`,
 
 ### Per-model JSON
 
-`evidence/worked_examples/Mxx.json` has `schema_version: "1.0"`, model metadata,
-`gamma`, `labels`, `t0`, `check`, and `sources`.  The `t0` object contains
+`evidence/worked_examples/Mxx.json` has `schema_version: "1.1"`, model metadata,
+`gamma`, `labels`, `t0`, `t1`, `check`, and `sources`.  The `t0` object contains
 `prior_D`, `posterior_q0`, `prior_predictive_expected_preference`,
-`observed_preference_C_o0`, one row per action with predictions and values, the
-selected and highest-probability actions, the two maximum errors, and the
-interpretation.  Per-model files contain no timestamps, so they are
-byte-reproducible.  The aggregate
-`evidence/worked_examples_summary.json` adds `generated_at` and per-model
-compact fields; it is the only file with a timestamp.
+`observed_preference_C_o0`, one row per action with predictions, scalar values
+and the `expected_utility_terms`, `info_gain_terms` (3×3), and
+`info_gain_by_observation` decompositions, the selected and
+highest-probability actions, the two maximum errors, and the interpretation.
+The `t1` object contains the recorded `action_index`/`action_label` and
+`observation_index`/`observation_label`, `predicted_next_state`,
+`predicted_observation`, `unnormalized_posterior`, `posterior_q1`, `pymdp_q1`,
+`max_abs_belief_error`, and an interpretation.  Per-model files contain no
+timestamps, so they are byte-reproducible.  The aggregate
+`evidence/worked_examples_summary.json` (schema 1.1) adds `generated_at`,
+`max_abs_t1_belief_error`, and per-model compact fields including `t1_action`,
+`t1_observation`, and `max_abs_t1_belief_error`; it is the only file with a
+timestamp.
 
 ## 5. Tests
 
@@ -278,8 +306,10 @@ compact fields; it is the only file with a timestamp.
 - Markdown and LaTeX rendering, including that no `[[...]]` placeholders leak;
 - filtered rendering preserving canonical numbers;
 - per-model equation numbering, labels, and invalid-matrix rejection;
-- a synthetic worked example checked against an independent hand calculation;
-- loud failure when PyMDP evidence is perturbed beyond tolerance;
+- a synthetic worked two-step example checked against an independent hand
+  calculation (including EU/IG decompositions and the t=1 update);
+- loud failure when PyMDP t=0 EFE evidence or the t=1 prior belief is perturbed
+  beyond tolerance;
 - anti-hardcoding (changing `A` changes the worked numbers);
 - determinism of per-model documents;
 - all 46 real models passing, and committed evidence matching a fresh
@@ -307,6 +337,6 @@ In a GNN checkout environment, the same commands work with
   number.
 - `model_equations_for` defaults `q0=D`.  To match a committed worked example,
   pass the simulation's `beliefs[0]` explicitly.
-- Worked examples are timestep-0 snapshots from the committed seed-0 rollouts.
-  They are consistency evidence for the formulas and matrices, not a new
-  simulation, an empirical validation, or a forecast.
+- Worked examples are t=0 policy and t=1 belief-update snapshots from the
+  committed seed-0 rollouts.  They are consistency evidence for the formulas and
+  matrices, not a new simulation, an empirical validation, or a forecast.

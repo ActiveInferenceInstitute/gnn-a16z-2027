@@ -378,7 +378,7 @@ counts) on any mismatch. The audit is importable (`audit_release.audit(root=...)
 and the regression suite exercises tamper/staleness mutations on a hardlink-based
 temporary copy of the repository.
 
-What the audit checks (all 88 checks must pass on the integrated release):
+What the audit checks (all 90 checks must pass on the integrated release):
 
 - **Strict inputs and model contract:** `corpus/ideas.yaml` and every
   `section.yaml` load through the duplicate-key-rejecting YAML loader; JSON
@@ -426,7 +426,7 @@ What the audit checks (all 88 checks must pass on the integrated release):
   (1860 px wide, valid signature/size) and 49 main vector PDFs exist, plus all 47
   full-page graphical abstract PNG plates (1860×2556 px; cover + 46 ideas) and
   47 vector PDF plates; `manuscript/generated/manifest.json` (schema 2.1,
-  paper version 3.1) hashes exactly all 537 expected inputs (corpus,
+  paper version 3.2) hashes exactly all 537 expected inputs (corpus,
   sections/models, evidence, narrative/support sources, 98 main figure files,
   and 94 graphical abstract files) and all 49 deterministic outputs
   (Markdown/TeX/HTML + 46 model cards), plus the PDF SHA-256, and every recorded
@@ -440,12 +440,16 @@ What the audit checks (all 88 checks must pass on the integrated release):
   definitions/Gates/Protocols/equations, per-model equations and worked-example
   blocks, red link settings (zero `hidelinks`), relative lightweight HTML
   (<2 MB, no base64, 96 `<img>` tags = 49 main + 47 plates), TeX geometry
-  (1.15 in), PDF pages/images/text/formalisms, `pdftotext -bbox` side margins
-  (expected ~82.8 pt = 1.15 in, reported measured values, zero gross overflow),
+  (0.95 in), PDF pages/images/text/formalisms, `pdftotext -bbox` side margins
+  (expected ~68.4 pt = 0.95 in, reported measured values, zero gross overflow),
   PDF page order (cover graphical abstract on p. 1, idea graphical abstract for
   Mxx on page 1+xx for x=1..46 so the 46 plates occupy pages 2–47, and Contents
-  on p. 48), and `pdftohtml` contents-page link colors (dark red
-  `#B00020`-ish; Contents page located dynamically after the plates).
+  on p. 48), `pdftohtml` contents-page link colors, and a whole-document
+  `pdftohtml` scan requiring every alphanumeric body link span (internal
+  citations, cross-references, TOC, Model Index, URLs) to render dark red
+  `#B00020`-ish; Contents page located dynamically after the plates. Worked
+  example checks recompute the t=0 policy, the EU/IG term decompositions, and
+  the t=1 belief update against the committed PyMDP rollout.
 - **Repository completeness:** required docs (including the four
   `docs/red_team_*.md` reports and v3 docs), scripts, tests, no broken relative
   Markdown links in docs/readmes, and no host scratch paths in evidence JSON or

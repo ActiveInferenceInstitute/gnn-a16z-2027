@@ -301,7 +301,7 @@ def _make_active_model(number: int, distinct: int, passed: bool) -> dict:
     meta = _make_meta(number)
     metrics = _make_metrics(number, distinct, passed, include_traces=True)
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "code": meta["code"],
         "metadata": {
             "code": meta["code"],
@@ -331,7 +331,7 @@ def _make_baseline_model(number: int) -> dict:
         distinct = 1 if number % 2 else 2
     metrics = _make_metrics(number, distinct, passed)
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "code": meta["code"],
         "metadata": {
             "code": meta["code"],
@@ -483,7 +483,7 @@ def _make_worked_example(number: int, matrices: dict) -> dict:
         },
     ]
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "code": meta["code"],
         "number": number,
         "model_name": _model_name(number),
@@ -512,10 +512,24 @@ def _make_worked_example(number: int, matrices: dict) -> dict:
             "max_abs_policy_probability_error": 2.34e-07,
             "interpretation": "Synthetic worked-example interpretation.",
         },
+        "t1": {
+            "action_index": 1,
+            "action_label": "Action 1",
+            "observation_index": 2,
+            "observation_label": "Observation 2",
+            "predicted_next_state": [0.4, 0.35, 0.25],
+            "predicted_observation": [0.45, 0.35, 0.2],
+            "unnormalized_posterior": [0.4, 0.35, 0.25],
+            "posterior_q1": [0.4, 0.35, 0.25],
+            "pymdp_q1": [0.4000001, 0.35, 0.25],
+            "max_abs_belief_error": 1.0e-7,
+            "interpretation": "Synthetic t=1 worked-example interpretation.",
+        },
         "check": {
             "all_finite": True,
             "pymdp_efe_within_tolerance": True,
             "pymdp_policy_within_tolerance": True,
+            "pymdp_t1_belief_within_tolerance": True,
             "tolerance": 1e-5,
         },
         "sources": {
@@ -987,11 +1001,12 @@ def _write_v3_evidence(root: Path, ideas: list[dict], compacts: dict[str, dict])
     )
 
     worked_summary = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "models": total_models,
         "all_checks_passed": True,
         "max_abs_efe_error": 1.23e-07,
         "max_abs_policy_probability_error": 2.34e-07,
+        "max_abs_t1_belief_error": 1.0e-07,
         "tolerance": 1e-5,
         "per_model": {},
     }
@@ -1408,7 +1423,7 @@ def test_render_idea_readme_is_deterministic_and_complete_without_evidence() -> 
         "not an empirical forecast",
         "## Auto-numbered formal model",
         "Instantiated equations are unavailable in this checkout",
-        "## Worked one-step example (t = 0)",
+        "## Worked two-step example (t = 0 policy, t = 1 belief update)",
         "No committed worked-example file",
         "## Active inference reading",
         "design intent",
@@ -1453,7 +1468,7 @@ def test_render_idea_readme_is_deterministic_and_complete_without_evidence() -> 
         "- Evidence guide: [`evidence/README.md`](../../evidence/README.md)",
         "- Extracted GNN matrices: [`evidence/models/M01/extracted.json`]"
         "(../../evidence/models/M01/extracted.json)",
-        "- Worked one-step example: [`evidence/worked_examples/M01.json`]"
+        "- Worked two-step example: [`evidence/worked_examples/M01.json`]"
         "(../../evidence/worked_examples/M01.json)",
         "- State-contingency summary: [`evidence/state_contingency_summary.json`]"
         "(../../evidence/state_contingency_summary.json)",
@@ -2433,7 +2448,7 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
         "**Generated file (v3 catalog).**",
         "\\text{(M01.1)}",
         "\\text{(M01.5)}",
-        "Worked one-step example (t = 0)",
+        "Worked two-step example (t = 0 policy, t = 1 belief update)",
         "Recorded design criteria (seed 0): behavioral criterion met",
         "Meets recorded criteria on 5/5 seeds",
         "State contingency (belief-simplex grid)",

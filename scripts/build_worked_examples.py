@@ -1,25 +1,32 @@
 #!/usr/bin/env python3
-"""Build real one-step Active Inference worked examples for every GNN model.
+"""Build real two-step Active Inference worked examples for every GNN model.
 
 The builder reads the committed evidence only: each model's
 ``evidence/models/<code>/extracted.json`` supplies the canonical 3x3x3 matrices,
-``simulation.json`` supplies the first PyMDP observation, posterior belief,
-reported neg-EFE, policy posterior, and sampled action, and
+``simulation.json`` supplies the first two observed transitions, posterior
+beliefs, reported neg-EFE, policy posterior, and sampled actions, and
 ``ideas/Mxx_<slug>/section.yaml`` supplies the human labels.
 
 At timestep 0 it recomputes, for every action ``u``:
 
 * predicted next state ``q(s'|u) = B[u] q_0`` and predicted observation
   ``q(o|u) = A q(s'|u)``;
-* expected utility ``EU(u)``, state information gain ``IG(u)``, and
+* expected utility ``EU(u) = sum_o q(o|u) C[o]`` together with its three
+  per-observation terms, state information gain ``IG(u)`` together with its
+  3x3 per-(s', o) contributions and per-observation sums, and
   ``neg-EFE(u) = EU(u) + IG(u)``;
 * policy posterior ``softmax(gamma * neg-EFE + ln E)[u]``;
 * the prior-predictive expected preference ``sum_o (A D)_o C[o]``.
 
-It compares its recomputation with PyMDP's committed ``expected_free_energy[0]``
-and ``policy_posterior[0]`` and fails loudly if a model exceeds the tolerance;
-nothing is clamped or silently skipped.  The output is real generated evidence,
-not hand-written values.
+At timestep 1 it recomputes the next Bayesian belief update from the recorded
+first action ``u_0`` and second observation ``o_1``:
+``p_1 = B[u_0] q_0``, ``q_1(s) ∝ A[o_1,s] p_1(s)``.
+
+It compares its t=0 recomputation with PyMDP's committed
+``expected_free_energy[0]`` and ``policy_posterior[0]``, and its t=1 posterior
+with PyMDP's committed ``beliefs[1]``, failing loudly if a model exceeds the
+tolerance; nothing is clamped or silently skipped.  The output is real
+generated evidence, not hand-written values.
 
 Examples:
     python scripts/build_worked_examples.py --verbose
@@ -46,7 +53,7 @@ from gnn_a16z_2027.active_inference import decompose_efe, validate_matrices  # n
 from gnn_a16z_2027.formalisms import DEFAULT_GAMMA  # noqa: E402
 from gnn_a16z_2027.paths import corpus_ideas, load_yaml  # noqa: E402
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 TOLERANCE = 1e-5
 N = 3
 
@@ -245,6 +252,10 @@ def load_model_inputs(
             raise MissingWorkedExampleInput(f"{code}: simulation.json has no non-empty {name}")
     if not isinstance(beliefs[0], (list, tuple)) or len(beliefs[0]) != N:
         raise WorkedExampleError(f"{code}: simulation beliefs[0] must have length {N}")
+    if len(beliefs) < 2 or not isinstance(beliefs[1], (list, tuple)) or len(beliefs[1]) != N:
+        raise WorkedExampleError(f"{code}: simulation beliefs[1] must have length {N}")
+    if len(observations) < 2:
+        raise WorkedExampleError(f"{code}: simulation observations must have at least two steps")
     if not isinstance(efe[0], (list, tuple)) or len(efe[0]) != N:
         raise WorkedExampleError(f"{code}: simulation expected_free_energy[0] must have length {N}")
     if not isinstance(policy[0], (list, tuple)) or len(policy[0]) != N:
@@ -263,7 +274,7 @@ def load_model_inputs(
         "simulation": simulation,
         "actions": [int(value) for value in actions],
         "observations": [int(value) for value in observations],
-        "beliefs": [[float(value) for value in belief] for belief in beliefs],
+        "beliefs": [[float(value) for value in belief[:N]] for belief in beliefs[:2]],
         "expected_free_energy": [[float(value) for value in row] for row in efe],
         "policy_posterior": [[float(value) for value in row] for row in policy],
     }
@@ -331,14 +342,20 @@ def build_model_worked_example(
     gamma = inputs["gamma"]
     simulation = inputs["simulation"]
     obs0 = inputs["observations"][0]
+    obs1 = inputs["observations"][1]
     q0 = inputs["beliefs"][0]
+    q1_pymdp = inputs["beliefs"][1]
     selected = inputs["actions"][0]
     if obs0 not in (0, 1, 2):
         raise WorkedExampleError(f"{code}: first observation {obs0} is not in {{0,1,2}}")
+    if obs1 not in (0, 1, 2):
+        raise WorkedExampleError(f"{code}: second observation {obs1} is not in {{0,1,2}}")
     if selected not in (0, 1, 2):
         raise WorkedExampleError(f"{code}: first action {selected} is not in {{0,1,2}}")
     if any(value < 0 for value in q0) or abs(sum(q0) - 1.0) > 1e-5:
         raise WorkedExampleError(f"{code}: beliefs[0] is not a probability vector")
+    if any(value < 0 for value in q1_pymdp) or abs(sum(q1_pymdp) - 1.0) > 1e-5:
+        raise WorkedExampleError(f"{code}: beliefs[1] is not a probability vector")
 
     labels = {
         "states": _labels(section, "hidden_states"),
@@ -356,6 +373,23 @@ def build_model_worked_example(
     for u in range(N):
         q_next, q_obs = _predict(A, B, u, q0)
         row = rows[u]
+        eu_terms = [q_obs[o] * C[o] for o in range(N)]
+        ig_terms = [
+            [
+                q_next[state] * A[o][state] * math.log(A[o][state] / q_obs[o])
+                if q_next[state] * A[o][state] > 0.0 and q_obs[o] > 0.0
+                else 0.0
+                for o in range(N)
+            ]
+            for state in range(N)
+        ]
+        ig_by_obs = [sum(ig_terms[state][o] for state in range(N)) for o in range(N)]
+        eu_sum = sum(eu_terms)
+        ig_sum = sum(ig_by_obs)
+        if abs(eu_sum - float(row["expected_utility"])) > 1e-9:
+            raise WorkedExampleError(f"{code}: EU terms do not sum to expected_utility for u{u}")
+        if abs(ig_sum - float(row["info_gain"])) > 1e-9:
+            raise WorkedExampleError(f"{code}: IG terms do not sum to info_gain for u{u}")
         action_rows.append(
             {
                 "index": u,
@@ -363,13 +397,34 @@ def build_model_worked_example(
                 "predicted_next_state": q_next,
                 "predicted_observation": q_obs,
                 "expected_utility": float(row["expected_utility"]),
+                "expected_utility_terms": eu_terms,
                 "info_gain": float(row["info_gain"]),
+                "info_gain_terms": ig_terms,
+                "info_gain_by_observation": ig_by_obs,
                 "neg_efe": float(row["neg_efe"]),
                 "policy_probability": float(row["policy_prob"]),
                 "pymdp_neg_efe": float(pymdp_efe[u]),
                 "pymdp_policy_probability": float(pymdp_policy[u]),
             }
         )
+
+    # Timestep 1: predict through the recorded first action, then condition on
+    # the recorded second observation and compare with PyMDP's beliefs[1].
+    p1 = [sum(B[selected][nxt][prev] * q0[prev] for prev in range(N)) for nxt in range(N)]
+    q_obs1 = [sum(A[o][s] * p1[s] for s in range(N)) for o in range(N)]
+    unnormalized_q1 = [A[obs1][s] * p1[s] for s in range(N)]
+    normalizer = sum(unnormalized_q1)
+    if normalizer <= 0.0 or not math.isfinite(normalizer):
+        raise WorkedExampleError(f"{code}: t=1 observation normalizer is not positive")
+    posterior_q1 = [value / normalizer for value in unnormalized_q1]
+    max_abs_t1_belief_error = max(abs(posterior_q1[i] - q1_pymdp[i]) for i in range(N))
+    t1_interpretation = (
+        f"At t=1, action u_{selected}='{labels['actions'][selected]}' predicts p_1={_fmt_vector(p1)}; "
+        f"observation o_{obs1}='{labels['observations'][obs1]}' gives unnormalized "
+        f"q_1={_fmt_vector(unnormalized_q1)}/ {normalizer:.6f} = {_fmt_vector(posterior_q1)}, "
+        f"matching PyMDP beliefs[1] to max |Δ| = {max_abs_t1_belief_error:.3e}. "
+        "This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    )
 
     max_abs_efe_error = max(
         abs(row["pymdp_neg_efe"] - row["neg_efe"]) for row in action_rows
@@ -390,11 +445,19 @@ def build_model_worked_example(
             "actions": action_rows,
             "expected_free_energy": pymdp_efe,
             "policy_posterior": pymdp_policy,
+            "t1": {
+                "predicted_next_state": p1,
+                "predicted_observation": q_obs1,
+                "unnormalized_posterior": unnormalized_q1,
+                "posterior_q1": posterior_q1,
+                "pymdp_q1": q1_pymdp,
+            },
         }
     )
     check = {
         "pymdp_efe_within_tolerance": max_abs_efe_error <= tolerance,
         "pymdp_policy_within_tolerance": max_abs_policy_probability_error <= tolerance,
+        "pymdp_t1_belief_within_tolerance": max_abs_t1_belief_error <= tolerance,
         "tolerance": float(tolerance),
         "all_finite": bool(all_finite),
     }
@@ -409,6 +472,11 @@ def build_model_worked_example(
         raise WorkedExampleError(
             f"{code}: recomputed policy posterior differs from PyMDP by "
             f"{max_abs_policy_probability_error:.3e} > tolerance {tolerance:.1e}"
+        )
+    if not check["pymdp_t1_belief_within_tolerance"]:
+        raise WorkedExampleError(
+            f"{code}: recomputed t=1 posterior differs from PyMDP beliefs[1] by "
+            f"{max_abs_t1_belief_error:.3e} > tolerance {tolerance:.1e}"
         )
 
     interpretation = _interpretation(
@@ -439,6 +507,19 @@ def build_model_worked_example(
         "max_abs_policy_probability_error": float(max_abs_policy_probability_error),
         "interpretation": interpretation,
     }
+    t1 = {
+        "action_index": selected,
+        "action_label": labels["actions"][selected],
+        "observation_index": obs1,
+        "observation_label": labels["observations"][obs1],
+        "predicted_next_state": p1,
+        "predicted_observation": q_obs1,
+        "unnormalized_posterior": unnormalized_q1,
+        "posterior_q1": posterior_q1,
+        "pymdp_q1": q1_pymdp,
+        "max_abs_belief_error": float(max_abs_t1_belief_error),
+        "interpretation": t1_interpretation,
+    }
     model_name = str((section.get("gnn_model") or {}).get("name") or simulation.get("model_name") or code)
     return {
         "schema_version": SCHEMA_VERSION,
@@ -450,6 +531,7 @@ def build_model_worked_example(
         "gamma": float(gamma),
         "labels": labels,
         "t0": t0,
+        "t1": t1,
         "check": check,
         "sources": {
             "extracted": f"models/{code}/extracted.json",
@@ -487,22 +569,26 @@ def build_summary(
     per_model: dict[str, dict[str, Any]] = {}
     max_efe = 0.0
     max_policy = 0.0
+    max_t1 = 0.0
     all_checks = True
     for code in sorted(documents):
         document = documents[code]
         t0 = document["t0"]
+        t1 = document["t1"]
         check = document["check"]
         model_all = all(
             bool(check[key])
             for key in (
                 "pymdp_efe_within_tolerance",
                 "pymdp_policy_within_tolerance",
+                "pymdp_t1_belief_within_tolerance",
                 "all_finite",
             )
         )
         all_checks = all_checks and model_all
         max_efe = max(max_efe, float(t0["max_abs_efe_error"]))
         max_policy = max(max_policy, float(t0["max_abs_policy_probability_error"]))
+        max_t1 = max(max_t1, float(t1["max_abs_belief_error"]))
         per_model[code] = {
             "number": int(document.get("number", 0)),
             "model_name": document.get("model_name", ""),
@@ -521,6 +607,9 @@ def build_summary(
             "max_abs_policy_probability_error": float(
                 t0["max_abs_policy_probability_error"]
             ),
+            "t1_action": int(t1["action_index"]),
+            "t1_observation": int(t1["observation_index"]),
+            "max_abs_t1_belief_error": float(t1["max_abs_belief_error"]),
             "all_checks": bool(model_all),
         }
     return {
@@ -530,6 +619,7 @@ def build_summary(
         "all_checks_passed": bool(all_checks),
         "max_abs_efe_error": float(max_efe),
         "max_abs_policy_probability_error": float(max_policy),
+        "max_abs_t1_belief_error": float(max_t1),
         "tolerance": float(tolerance),
         "per_model": per_model,
     }
@@ -631,17 +721,24 @@ def _parse_codes(values: Sequence[str] | None) -> list[str] | None:
 
 def _print_model(code: str, document: Mapping[str, Any]) -> None:
     t0 = document["t0"]
+    t1 = document["t1"]
     check = document["check"]
     status = "PASS" if all(
         bool(check[key])
-        for key in ("pymdp_efe_within_tolerance", "pymdp_policy_within_tolerance", "all_finite")
+        for key in (
+            "pymdp_efe_within_tolerance",
+            "pymdp_policy_within_tolerance",
+            "pymdp_t1_belief_within_tolerance",
+            "all_finite",
+        )
     ) else "FAIL"
     print(
         f"{code:<4} {status} obs={t0['observation_index']} "
         f"selected=u{t0['selected_action_index']} ({t0['selected_action_label']}) "
         f"top=u{t0['highest_policy_probability_action_index']} "
         f"efeErr={t0['max_abs_efe_error']:.2e} "
-        f"polErr={t0['max_abs_policy_probability_error']:.2e}"
+        f"polErr={t0['max_abs_policy_probability_error']:.2e} "
+        f"t1Err={t1['max_abs_belief_error']:.2e}"
     )
 
 

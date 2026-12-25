@@ -50,7 +50,7 @@ manuscript/  IMRAD paper sources and rendered PDF/HTML
 ```
 
 Generated READMEs contain no hand-written results. In v3, per-idea READMEs render
-auto-numbered equations, worked one-step tables, multi-seed/state-contingency/sensitivity
+auto-numbered equations, worked two-step tables, multi-seed/state-contingency/sensitivity
 diagnostics, and scale-free payoff values directly from committed evidence JSON via
 `src/gnn_a16z_2027/catalog.py`; the underlying numbers live only in evidence files
 produced by real runs. `scripts/build_repo.py --check` detects drift between the
@@ -110,7 +110,7 @@ The v2 data flow extends v1 at the evidence stage: refined `model.gnn.md` and
 | --- | --- |
 | `docs/red_team_{science,code,paper,models}.md` | Independent v2 red-team reports (claims/statistics, code/reproducibility, scholarship/layout/figures, models/semantics). |
 | `docs/red_team_remediation.md` | Finding-to-fix mapping, verification, and residual limitations. |
-| `src/gnn_a16z_2027/formalisms.py`, `scripts/build_worked_examples.py` | Single source of truth for auto-numbered definitions/gates/protocols/equations; generated worked one-step EFE calculations for all 46 models (`evidence/worked_examples/`). |
+| `src/gnn_a16z_2027/formalisms.py`, `scripts/build_worked_examples.py` | Single source of truth for auto-numbered definitions/gates/protocols/equations; generated worked two-step (t=0 policy, t=1 belief update) EFE calculations for all 46 models (`evidence/worked_examples/`). |
 | `src/gnn_a16z_2027/robustness.py`, `scripts/run_robustness.py` | Multi-seed (0–4) robustness, one-factor sensitivity perturbations, and paired v1/v3 bootstrap analysis (`evidence/robustness_summary.json`). |
 | `src/gnn_a16z_2027/state_contingency.py`, `scripts/analyze_state_contingency.py` | Belief-simplex optimal-action/IG diagnostics plus scale-free normalized payoff metrics (`evidence/state_contingency_summary.json`, `evidence/normalized_metrics_summary.json`). |
 | `src/gnn_a16z_2027/interop_sensitivity.py`, `scripts/run_interop_sensitivity.py` | Seed-block and horizon sensitivity of the interoperability chains (`evidence/interop_sensitivity.json`). |

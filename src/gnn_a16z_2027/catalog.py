@@ -992,7 +992,7 @@ def _worked_example_lines(
     worked_example: Mapping[str, Any] | None,
     matrices: Mapping[str, Any] | None,
 ) -> list[str]:
-    lines = ["## Worked one-step example (t = 0)", ""]
+    lines = ["## Worked two-step example (t = 0 policy, t = 1 belief update)", ""]
     if not isinstance(worked_example, Mapping):
         lines += [
             f"No committed worked-example file (`evidence/worked_examples/{code}.json`) is present "
@@ -1125,6 +1125,22 @@ def _worked_example_lines(
         f"[`docs/formalisms.md`](../../docs/formalisms.md).",
         "",
     ]
+    t1 = worked_example.get("t1") if isinstance(worked_example.get("t1"), Mapping) else None
+    if isinstance(t1, Mapping):
+        t1_check = check.get("pymdp_t1_belief_within_tolerance") if isinstance(check, Mapping) else None
+        lines += [
+            f"At `t = 1`, under the recorded action `u{_plain(t1.get('action_index'))}` "
+            f"(\u201c{_text(t1.get('action_label', ''))}\u201d) and observation "
+            f"`o{_plain(t1.get('observation_index'))}` (\u201c{_text(t1.get('observation_label', ''))}\u201d), "
+            f"the predicted next state is `p1 = {_vec(t1.get('predicted_next_state'), 4)}`, the "
+            f"unnormalized update is `{_vec(t1.get('unnormalized_posterior'), 4)}`, and the "
+            f"posterior is `q1 = {_vec(t1.get('posterior_q1'), 4)}`. PyMDP's committed "
+            f"`simulation.beliefs[1]` is `{_vec(t1.get('pymdp_q1'), 4)}`, with maximum absolute "
+            f"error {_sci(t1.get('max_abs_belief_error'))} (within tolerance: "
+            f"{_yes_no(t1_check)}). The JSON also stores the per-observation EU terms and the 3\u00d73 "
+            f"IG contribution terms; both decompositions sum to the reported EU and IG.",
+            "",
+        ]
     return lines
 
 
@@ -1669,7 +1685,7 @@ def render_idea_readme(
         "> **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),",
         "> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed",
         "> v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including",
-        "> auto-numbered instantiated equations, a worked one-step example, the Active Inference",
+        "> auto-numbered instantiated equations, a worked two-step example, the Active Inference",
         "> reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:",
         "> edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun",
         "> the builder.",
@@ -1839,7 +1855,7 @@ def render_idea_readme(
         f"- Seeded PyMDP rollout: [`evidence/models/{code}/simulation.json`](../../evidence/models/{code}/simulation.json)",
         f"- Model evidence summary: [`evidence/models/{code}/summary.json`](../../evidence/models/{code}/summary.json)",
         f"- Active-inference analysis: [`evidence/active_inference/{code}.json`](../../evidence/active_inference/{code}.json)",
-        f"- Worked one-step example: [`evidence/worked_examples/{code}.json`](../../evidence/worked_examples/{code}.json)",
+        f"- Worked two-step example: [`evidence/worked_examples/{code}.json`](../../evidence/worked_examples/{code}.json)",
         "- Multi-seed and sensitivity summaries: [`evidence/robustness_summary.json`](../../evidence/robustness_summary.json)",
         "- State-contingency summary: [`evidence/state_contingency_summary.json`](../../evidence/state_contingency_summary.json)",
         "- Normalized-metrics summary: [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)",
@@ -2654,15 +2670,17 @@ def _worked_summary_lines(worked_summary: Mapping[str, Any] | None) -> list[str]
     else:
         passed_count = int(all_checks is True)
     lines += [
-        f"Worked one-step examples cover {_plain(worked_summary.get('models'))} models: "
+        f"Worked two-step examples cover {_plain(worked_summary.get('models'))} models: "
         f"{passed_count}/{_plain(worked_summary.get('models'))} passed all checks "
         f"(all_checks_passed = {_yes_no(all_checks)}). Maximum absolute neg-EFE error against "
         f"PyMDP float32 output = {_sci(worked_summary.get('max_abs_efe_error'))}; maximum absolute "
         f"policy-posterior probability error = "
-        f"{_sci(worked_summary.get('max_abs_policy_probability_error'))} "
+        f"{_sci(worked_summary.get('max_abs_policy_probability_error'))}; maximum absolute t=1 "
+        f"belief-update error = {_sci(worked_summary.get('max_abs_t1_belief_error'))} "
         f"(tolerance = {_sci(worked_summary.get('tolerance'))}). Each per-model example recomputes "
-        "`q(s'|u) = B[u] q0`, `q(o|u) = A q(s'|u)`, EU, IG, `neg-EFE = EU + IG`, and `q(pi=u)` "
-        "from the committed matrices and `q0 = simulation.beliefs[0]`; it is a numerical "
+        "`q(s'|u) = B[u] q0`, `q(o|u) = A q(s'|u)`, EU with per-observation terms, IG with "
+        "per-(s',o) contributions, `neg-EFE = EU + IG`, `q(pi=u)`, and the t=1 update "
+        "`p1 = B[u0] q0`, `q1 ∝ A[o1] p1` from the committed matrices and rollout; it is a numerical "
         "consistency check, not a new simulation. See "
         "[`docs/formalisms.md`](../docs/formalisms.md) and "
         "[`evidence/worked_examples_summary.json`](../evidence/worked_examples_summary.json).",
@@ -3230,7 +3248,7 @@ def render_ideas_index(
         "",
         "- `README.md` \u2014 generated v3 overview of the contribution and its model: metadata,",
         "  six-panel figure with short alt text and full caption, auto-numbered instantiated",
-        "  equations, worked one-step (t = 0) EFE example, Active Inference reading, v3 evidence",
+        "  equations, worked two-step (t = 0 policy, t = 1 update) example, Active Inference reading, v3 evidence",
         "  (seed-0 official rollout, v1 baseline contrast, multi-seed robustness, state contingency,",
         "  scale-free payoff, sensitivity), idea and request, GNN model card, interoperability",
         "  ports, evaluation signals, assumptions and limits, and evidence paths. Generated from",
@@ -3254,7 +3272,7 @@ def render_ideas_index(
         "",
         "Reading order for a section: metadata (attribution and frozen identifiers) \u2192 figure",
         "(six panels A\u2013F with full labels, provenance, and caveat) \u2192 auto-numbered formal model",
-        "(instantiated equations) \u2192 worked one-step example (t = 0 table and PyMDP agreement) \u2192",
+        "(instantiated equations) \u2192 worked two-step example (t = 0 policy table, t = 1 belief update, PyMDP agreement) \u2192",
         "\"active inference reading\" (design intent: inference problem, epistemic value, pragmatic",
         "value, policy reading) \u2192 \"active inference evidence (v3)\" (seed-0 rollout, baseline",
         "contrast, multi-seed robustness, state contingency, scale-free payoff, sensitivity) \u2192",

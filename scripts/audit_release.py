@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 import math
 import re
@@ -69,6 +70,8 @@ GRAPHICAL_ABSTRACT_PNG_HEIGHT = round(8.52 * 300)  # 2556 px at 300 dpi
 GRAPHICAL_ABSTRACT_COVER_PNG = "manuscript/figures/graphical_abstract_cover.png"
 GRAPHICAL_ABSTRACT_COVER_PDF = "manuscript/figures/graphical_abstract_cover.pdf"
 PDF_TOOLS = ("pdfinfo", "pdftotext", "pdfimages", "pdftohtml")
+EXPECTED_MARGIN_IN = 0.95
+EXPECTED_MARGIN_PT = EXPECTED_MARGIN_IN * 72.0  # 68.4 pt
 BASELINE_V1_SOURCE_SHA256 = (
     "f438afb4f1a0f89240179c2a6a3545abf93bf0ec75adb44da69a289a039e948b"
 )
@@ -260,10 +263,10 @@ def _check_tex_links(tex: str) -> list[str]:
     ):
         if token not in compact:
             errs.append(f"missing hyperref setting {token}")
-    if not re.search(r"left\s*=\s*1\.15in", compact):
-        errs.append("missing geometry left=1.15in")
-    if not re.search(r"right\s*=\s*1\.15in", compact):
-        errs.append("missing geometry right=1.15in")
+    if not re.search(r"left\s*=\s*0\.95in", compact):
+        errs.append("missing geometry left=0.95in")
+    if not re.search(r"right\s*=\s*0\.95in", compact):
+        errs.append("missing geometry right=0.95in")
     return errs
 
 
@@ -346,18 +349,20 @@ def _check_pdf_layout(pages: list[dict[str, Any]]) -> tuple[list[str], str]:
     if any(abs(h - 792.0) > 1.0 for h in heights):
         errs.append(f"unexpected page height(s): {heights}")
     page_width = widths[0]
-    expected_margin = 1.15 * 72.0  # 82.8 pt
+    expected_margin = EXPECTED_MARGIN_PT
     all_xmin: list[float] = []
     all_xmax: list[float] = []
     gross_overflow: list[tuple[float, float]] = []
     mild_overflow = 0
+    gross_limit = page_width - expected_margin + 11.0  # > 11 pt beyond the right text edge
+    mild_limit = page_width - expected_margin + 1.5
     for page in pages:
         for xmin, xmax in page["words"]:
             all_xmin.append(xmin)
             all_xmax.append(xmax)
-            if xmax > page_width - 72.0:  # > 1 inch into the right margin
+            if xmax > gross_limit:
                 gross_overflow.append((xmin, xmax))
-            if xmax > page_width - expected_margin + 1.5:
+            if xmax > mild_limit:
                 mild_overflow += 1
     if not all_xmin:
         return ["PDF has no extractable word boxes"], "no words"
@@ -427,6 +432,75 @@ def _check_pdf_links(xml_text: str) -> tuple[list[str], str]:
         if non_red:
             errs.append(f"contents-page link colors are not dark red: {non_red}")
     detail = f"link spans={len(link_colors)}, colors={sorted(set(link_colors))}"
+    return errs, detail
+
+
+def _check_all_pdf_links(xml_text: str) -> tuple[list[str], str]:
+    """Check every body hyperlink span across the whole PDF renders dark red.
+
+    Punctuation-only spans that pdftohtml can attach to a neighbouring link box
+    and running-header/footer artifacts are excluded; every alphanumeric link
+    span in the page body must use the dark-red link colour.
+    """
+    errs: list[str] = []
+    font_colors = dict(
+        re.findall(
+            r'<fontspec id="([^"]+)"[^>]*color="(#[0-9a-fA-F]{6})"',
+            xml_text,
+        )
+    )
+    pages = re.findall(r'<page number="([^"]+)"[^>]*>(.*?)</page>', xml_text, flags=re.S)
+    if not pages:
+        return ["pdftohtml whole-document XML contained no pages"], "no pages"
+    spans = 0
+    external = 0
+    internal = 0
+    link_pages: set[str] = set()
+    colors: set[str] = set()
+    bad: list[str] = []
+    seen_hrefs: set[str] = set()
+    for page_number, body in pages:
+        for match in re.finditer(r'<text([^>]*)>(.*?)</text>', body, flags=re.S):
+            attrs, inner = match.group(1), match.group(2)
+            if "<a href=" not in inner:
+                continue
+            font_match = re.search(r'font="([^"]+)"', attrs)
+            font_id = font_match.group(1) if font_match else ""
+            color = font_colors.get(font_id, "")
+            top_match = re.search(r'top="([0-9.]+)"', attrs)
+            top = float(top_match.group(1)) if top_match else 0.0
+            for href, text_html in re.findall(r'<a href="([^"]*)"[^>]*>(.*?)</a>', inner, flags=re.S):
+                clean = html.unescape(re.sub(r"<[^>]+>", "", text_html)).strip()
+                if not re.search(r"[A-Za-z0-9]", clean):
+                    continue
+                if top < 100.0:  # running header / page-number band
+                    continue
+                spans += 1
+                link_pages.add(page_number)
+                colors.add(color)
+                seen_hrefs.add(href)
+                if href.startswith("http"):
+                    external += 1
+                else:
+                    internal += 1
+                if not _is_redish(color):
+                    if len(bad) < 10:
+                        bad.append(f"p.{page_number} {clean[:40]!r} color={color or 'n/a'}")
+    if bad:
+        errs.append(f"non-dark-red body link spans: {bad}")
+    if spans < 400:
+        errs.append(f"whole-document scan found only {spans} alphanumeric body link spans")
+    if len(link_pages) < 80:
+        errs.append(f"body links appear on only {len(link_pages)} pages")
+    if external < 40 or internal < 100:
+        errs.append(f"link mix unexpected (internal={internal}, external={external})")
+    non_red = sorted(c for c in colors if not _is_redish(c))
+    if non_red:
+        errs.append(f"non-red link colours in whole-document scan: {non_red}")
+    detail = (
+        f"body link spans={spans}, pages={len(link_pages)}, colors={sorted(colors)}, "
+        f"internal={internal}, external={external}, unique targets={len(seen_hrefs)}"
+    )
     return errs, detail
 
 
@@ -1641,10 +1715,11 @@ def _audit_active_inference(
 
 
 def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str, Any]) -> None:
-    a.section("Worked one-step examples")
+    a.section("Worked two-step examples (t = 0 policy, t = 1 belief update)")
     wsum_rel = "evidence/worked_examples_summary.json"
     wsum = a.json(wsum_rel)
     per_errors: list[str] = []
+    t1_errors: list[str] = []
     wsum_errors: list[str] = []
     model_records: dict[str, dict[str, Any]] = {}
     tol = 1e-5
@@ -1666,7 +1741,7 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
         if not (isinstance(ext, dict) and isinstance(sim, dict)):
             per_errors.append(f"{code}: missing extracted/simulation")
             continue
-        if worked.get("schema_version") != "1.0" or worked.get("code") != code:
+        if worked.get("schema_version") != "1.1" or worked.get("code") != code:
             per_errors.append(f"{code}: schema/code mismatch")
         if worked.get("number") != idea.get("number") or worked.get("model_name") != idea.get("planned_model_name"):
             per_errors.append(f"{code}: number/model_name mismatch")
@@ -1764,6 +1839,32 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
                     computed_pol_err,
                     abs(float(row["policy_probability"]) - float(row["pymdp_policy_probability"])),
                 )
+                # EU and IG arithmetic decompositions must recompute and sum to the scalars.
+                try:
+                    eu_terms = [q_obs[o] * C[o] for o in range(3)]
+                    ig_terms = [
+                        [
+                            q_next[state] * A[o][state] * math.log(A[o][state] / q_obs[o])
+                            if q_next[state] * A[o][state] > 0.0 and q_obs[o] > 0.0
+                            else 0.0
+                            for o in range(3)
+                        ]
+                        for state in range(3)
+                    ]
+                    ig_by_obs = [sum(ig_terms[state][o] for state in range(3)) for o in range(3)]
+                except Exception as exc:  # noqa: BLE001
+                    t1_errors.append(f"{code}: term decomposition failed for u{u} ({exc})")
+                else:
+                    if not _same_nested_numbers(row.get("expected_utility_terms"), eu_terms, 1e-9):
+                        t1_errors.append(f"{code}: expected_utility_terms {u} mismatch")
+                    if not _close(sum(eu_terms), row.get("expected_utility"), 1e-9):
+                        t1_errors.append(f"{code}: EU terms do not sum to expected_utility {u}")
+                    if not _same_nested_numbers(row.get("info_gain_by_observation"), ig_by_obs, 1e-9):
+                        t1_errors.append(f"{code}: info_gain_by_observation {u} mismatch")
+                    if not _same_nested_numbers(row.get("info_gain_terms"), ig_terms, 1e-9):
+                        t1_errors.append(f"{code}: info_gain_terms {u} mismatch")
+                    if not _close(sum(ig_by_obs), row.get("info_gain"), 1e-9):
+                        t1_errors.append(f"{code}: IG terms do not sum to info_gain {u}")
             if not _close(t0.get("max_abs_efe_error"), computed_efe_err, 1e-9):
                 per_errors.append(f"{code}: max_abs_efe_error mismatch")
             if not _close(t0.get("max_abs_policy_probability_error"), computed_pol_err, 1e-9):
@@ -1789,8 +1890,56 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
                 per_errors.append(f"{code}: highest_policy_probability_action_index mismatch")
             if best >= len(action_names) or t0.get("highest_policy_probability_action_label") != action_names[best]:
                 per_errors.append(f"{code}: highest_policy_probability_action_label mismatch")
+        # t=1 Bayesian belief update from the recorded first action and second observation.
+        t1 = worked.get("t1") if isinstance(worked.get("t1"), dict) else {}
+        if not t1:
+            t1_errors.append(f"{code}: missing t1 block")
+        else:
+            try:
+                if len(observations) < 2 or len(beliefs) < 2:
+                    raise ValueError("simulation lacks t=1 observation/belief")
+                obs1 = observations[1]
+                q1_pymdp = [float(x) for x in beliefs[1]]
+                p1 = [sum(B[sel][nxt][prev] * q0[prev] for prev in range(3)) for nxt in range(3)]
+                q_obs1 = [sum(A[o][s] * p1[s] for s in range(3)) for o in range(3)]
+                unnorm = [A[int(obs1)][s] * p1[s] for s in range(3)]
+                z = sum(unnorm)
+                if z <= 0:
+                    raise ValueError("non-positive t=1 normalizer")
+                q1 = [x / z for x in unnorm]
+            except Exception as exc:  # noqa: BLE001
+                t1_errors.append(f"{code}: t=1 recompute failed ({exc})")
+            else:
+                if t1.get("action_index") != sel or t1.get("action_label") != t0.get("selected_action_label"):
+                    t1_errors.append(f"{code}: t1 action fields mismatch")
+                if t1.get("observation_index") != obs1:
+                    t1_errors.append(f"{code}: t1 observation_index mismatch")
+                if not (isinstance(obs1, int) and 0 <= obs1 < len(obs_names) and t1.get("observation_label") == obs_names[obs1]):
+                    t1_errors.append(f"{code}: t1 observation_label mismatch")
+                if not _same_nested_numbers(t1.get("predicted_next_state"), p1, 1e-9):
+                    t1_errors.append(f"{code}: t1 predicted_next_state mismatch")
+                if not _same_nested_numbers(t1.get("predicted_observation"), q_obs1, 1e-9):
+                    t1_errors.append(f"{code}: t1 predicted_observation mismatch")
+                if not _same_nested_numbers(t1.get("unnormalized_posterior"), unnorm, 1e-9):
+                    t1_errors.append(f"{code}: t1 unnormalized_posterior mismatch")
+                if not _same_nested_numbers(t1.get("posterior_q1"), q1, 1e-9):
+                    t1_errors.append(f"{code}: t1 posterior_q1 mismatch")
+                if not _same_nested_numbers(t1.get("pymdp_q1"), q1_pymdp, 1e-9):
+                    t1_errors.append(f"{code}: t1 pymdp_q1 mismatch")
+                computed_t1_err = max(abs(q1[i] - q1_pymdp[i]) for i in range(3))
+                if not _close(t1.get("max_abs_belief_error"), computed_t1_err, 1e-9):
+                    t1_errors.append(f"{code}: t1 max_abs_belief_error mismatch")
+                if not (_finite_number(t1.get("max_abs_belief_error")) and float(t1["max_abs_belief_error"]) <= tol):
+                    t1_errors.append(f"{code}: t1 belief error exceeds tolerance")
+                if not isinstance(t1.get("interpretation"), str) or not t1.get("interpretation", "").strip():
+                    t1_errors.append(f"{code}: t1 interpretation missing")
         check = worked.get("check") if isinstance(worked.get("check"), dict) else {}
-        if check.get("all_finite") is not True or check.get("pymdp_efe_within_tolerance") is not True or check.get("pymdp_policy_within_tolerance") is not True:
+        if (
+            check.get("all_finite") is not True
+            or check.get("pymdp_efe_within_tolerance") is not True
+            or check.get("pymdp_policy_within_tolerance") is not True
+            or check.get("pymdp_t1_belief_within_tolerance") is not True
+        ):
             per_errors.append(f"{code}: worked check flags not all true")
         if not _close(check.get("tolerance"), tol, 1e-12):
             per_errors.append(f"{code}: worked check tolerance unexpected")
@@ -1809,16 +1958,20 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
             "highest_policy_probability_action_label": t0.get("highest_policy_probability_action_label"),
             "max_abs_efe_error": t0.get("max_abs_efe_error"),
             "max_abs_policy_probability_error": t0.get("max_abs_policy_probability_error"),
+            "t1_action": t1.get("action_index"),
+            "t1_observation": t1.get("observation_index"),
+            "max_abs_t1_belief_error": t1.get("max_abs_belief_error"),
             "all_checks": all(
-                check.get(k) is True for k in ("all_finite", "pymdp_efe_within_tolerance", "pymdp_policy_within_tolerance")
+                check.get(k) is True
+                for k in ("all_finite", "pymdp_efe_within_tolerance", "pymdp_policy_within_tolerance", "pymdp_t1_belief_within_tolerance")
             ),
         }
 
     if not isinstance(wsum, dict):
         wsum_errors.append("worked_examples_summary.json missing/invalid")
     else:
-        if wsum.get("schema_version") != "1.0":
-            wsum_errors.append("schema_version != 1.0")
+        if wsum.get("schema_version") != "1.1":
+            wsum_errors.append("schema_version != 1.1")
         if wsum.get("models") != 46:
             wsum_errors.append("models != 46")
         if wsum.get("all_checks_passed") is not True:
@@ -1830,11 +1983,14 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
             wsum_errors.append("per_model keys mismatch")
         max_efe = max((float(r["max_abs_efe_error"]) for r in model_records.values() if _finite_number(r.get("max_abs_efe_error"))), default=0.0)
         max_pol = max((float(r["max_abs_policy_probability_error"]) for r in model_records.values() if _finite_number(r.get("max_abs_policy_probability_error"))), default=0.0)
+        max_t1 = max((float(r["max_abs_t1_belief_error"]) for r in model_records.values() if _finite_number(r.get("max_abs_t1_belief_error"))), default=0.0)
         if not _close(wsum.get("max_abs_efe_error"), max_efe, 1e-12):
             wsum_errors.append("max_abs_efe_error != max over models")
         if not _close(wsum.get("max_abs_policy_probability_error"), max_pol, 1e-12):
             wsum_errors.append("max_abs_policy_probability_error != max over models")
-        if max_efe > tol or max_pol > tol:
+        if not _close(wsum.get("max_abs_t1_belief_error"), max_t1, 1e-12):
+            wsum_errors.append("max_abs_t1_belief_error != max over models")
+        if max_efe > tol or max_pol > tol or max_t1 > tol:
             wsum_errors.append("summary max error exceeds tolerance")
         for code in MODEL_CODES:
             entry = per_model.get(code)
@@ -1848,8 +2004,13 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
                     break
             if "all_checks" in entry and entry.get("all_checks") is not True:
                 wsum_errors.append(f"{code}: per_model.all_checks != true")
-    a.check("all 46 worked_examples/<code>.json recompute t=0 math from current evidence", not per_errors,
+    a.check("all 46 worked_examples/<code>.json recompute t=0 policy math from current evidence", not per_errors,
             _fmt_errors(per_errors))
+    a.check(
+        "all 46 worked examples: EU/IG term decompositions sum and t=1 belief updates match PyMDP",
+        not t1_errors,
+        _fmt_errors(t1_errors),
+    )
     a.check("worked_examples_summary.json checks/aggregates match per-model files", not wsum_errors,
             _fmt_errors(wsum_errors))
 
@@ -3246,7 +3407,7 @@ def _audit_figures_and_paper(
     else:
         if manifest.get("schema_version") != "2.1":
             m_errors.append("schema_version != 2.1")
-        if manifest.get("paper") != "gnn-a16z-2027" or manifest.get("paper_version") != "3.1":
+        if manifest.get("paper") != "gnn-a16z-2027" or manifest.get("paper_version") != "3.2":
             m_errors.append("paper slug/version mismatch")
         if manifest.get("complete_inputs") is not True or manifest.get("partial") is not False:
             m_errors.append("complete_inputs/partial flags invalid")
@@ -3475,12 +3636,18 @@ def _audit_figures_and_paper(
             for eq in entry.equations:
                 if md.count(f"\\text{{({eq.number})}}") < 1:
                     md_errors.append(f"missing equation ({eq.number})")
+        expected_formalism_headings = sum(
+            1 for entry in registry.entries if entry.kind in ("definition", "gate", "protocol")
+        )
         md_entry_headings = re.findall(r"^### (?:Definition|Gate|Protocol) \d+:", md, flags=re.M)
-        if len(md_entry_headings) != 11:
-            md_errors.append(f"expected 11 reader-facing formalism headings, found {len(md_entry_headings)}")
-        if md.count("**Worked one-step example.**") != 46:
+        if len(md_entry_headings) != expected_formalism_headings:
+            md_errors.append(
+                f"expected {expected_formalism_headings} reader-facing formalism headings, "
+                f"found {len(md_entry_headings)}"
+            )
+        if md.count("**Worked two-step example.**") != 46:
             md_errors.append("worked example prose count != 46")
-        if len(re.findall(r"Worked one-step policy calculation for Model", md)) != 46:
+        if len(re.findall(r"Worked t=0 policy calculation and t=1 belief update for Model", md)) != 46:
             md_errors.append("worked example table count != 46")
         if len(re.findall(r"#### Instantiated one-step EFE equations for M\d{2}", md)) != 46:
             md_errors.append("instantiated model equation blocks != 46")
@@ -3561,7 +3728,7 @@ def _audit_figures_and_paper(
             else:
                 continue
             break
-        if len(re.findall(r"Worked one-step policy calculation for Model", html)) != 46:
+        if len(re.findall(r"Worked t=0 policy calculation and t=1 belief update for Model", html)) != 46:
             html_errors.append("HTML worked example table count != 46")
         css_errors = _check_html_css_links(html)
         if css_errors:
@@ -3610,7 +3777,7 @@ def _audit_figures_and_paper(
             _fmt_errors(md_errors))
     a.check("manuscript HTML lightweight relative figures, red CSS links, headings/formalisms valid", not html_errors,
             _fmt_errors(html_errors))
-    a.check("manuscript TeX red hyperlinks (no hidelinks), 1.15in geometry, equations/figures valid", not tex_errors,
+    a.check("manuscript TeX red hyperlinks (no hidelinks), 0.95in geometry, equations/figures valid", not tex_errors,
             _fmt_errors(tex_errors))
 
     # ---- PDF tool checks
@@ -3700,7 +3867,7 @@ def _audit_figures_and_paper(
             if name not in norm_text:
                 text_errors.append(f"PDF missing model name for {code}")
                 break
-        if len(re.findall(r"Worked one-step policy calculation for Model", norm_text)) != 46:
+        if len(re.findall(r"Worked t=0 policy calculation and t=1 belief update for Model", norm_text)) != 46:
             text_errors.append("PDF worked-example table count != 46")
         registry = build_formalism_registry()
         for entry in registry.entries:
@@ -3764,7 +3931,7 @@ def _audit_figures_and_paper(
         layout_errors, layout_detail = _check_pdf_layout(pages)
         if page_count is not None and len(pages) != page_count:
             layout_errors.append(f"bbox page count {len(pages)} != pdfinfo pages {page_count}")
-    a.check("PDF side margins ~1.15in and no gross overflow (pdftotext -bbox)", not layout_errors,
+    a.check("PDF side margins ~0.95in and no gross overflow (pdftotext -bbox)", not layout_errors,
             _fmt_errors(layout_errors) + ("; " + layout_detail if layout_detail else ""))
 
     # PDF link colors via pdftohtml XML (locate the Contents page dynamically:
@@ -3793,6 +3960,26 @@ def _audit_figures_and_paper(
             link_errors, link_detail = _check_pdf_links(xml_proc.stdout)
     a.check("PDF contents-page internal links rendered dark red (#B00020-ish)", not link_errors,
             _fmt_errors(link_errors) + ("; " + link_detail if link_detail else ""))
+
+    # Whole-document link colour scan: every alphanumeric body link span
+    # (internal citations, cross-references, TOC, Model Index, URLs) is red.
+    all_link_errors: list[str] = []
+    all_link_detail = ""
+    try:
+        full_xml_proc = subprocess.run(
+            ["pdftohtml", "-xml", "-stdout", "-i", str(pdf_path)],
+            capture_output=True, text=True, timeout=240,
+        )
+    except Exception as exc:  # noqa: BLE001
+        full_xml_proc = None
+        all_link_errors.append(f"whole-document pdftohtml failed to run: {exc}")
+    if full_xml_proc is not None:
+        if full_xml_proc.returncode != 0:
+            all_link_errors.append("whole-document pdftohtml XML failed")
+        else:
+            all_link_errors, all_link_detail = _check_all_pdf_links(full_xml_proc.stdout)
+    a.check("PDF body hyperlinks across all pages rendered dark red", not all_link_errors,
+            _fmt_errors(all_link_errors) + ("; " + all_link_detail if all_link_detail else ""))
 
 
 def _audit_docs(a: Audit, ctx: dict[str, Any]) -> None:

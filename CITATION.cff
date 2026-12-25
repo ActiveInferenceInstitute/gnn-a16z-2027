@@ -2,8 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software or paper, please cite it as below."
 title: "gnn-a16z-2027: Forty-Six Big Ideas 2027 as Standalone and Interoperable Generalized Notation Notation Models"
 type: software
-version: "0.1.0"
+version: "3.2.0"
 license: Apache-2.0
+date-released: 2026-12-25
 authors:
   - family-names: Friedman
     given-names: Daniel Ari

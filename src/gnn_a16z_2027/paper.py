@@ -87,7 +87,7 @@ FIG_INTEROP_CHAINS = 3
 FIG_MODEL_OFFSET = 3
 PAPER_SLUG = "gnn-a16z-2027"
 PAPER_DATE = "2026-12-24"
-PAPER_VERSION = "3.1"
+PAPER_VERSION = "3.2"
 PAPER_TITLE = (
     "Forty-Six Ideas as Formal Decision Models: A Reproducible GNN Corpus "
     "for a16z Big Ideas 2027"
@@ -1190,8 +1190,8 @@ def _validate_worked_model(data: Any, code: str, number: int, rel_path: str) -> 
     errs: list[str] = []
     if not isinstance(data, dict):
         return [f"{rel_path}: top-level JSON value is not an object"]
-    if data.get("schema_version") != "1.0":
-        errs.append(f"{rel_path}: schema_version must be '1.0'")
+    if data.get("schema_version") != "1.1":
+        errs.append(f"{rel_path}: schema_version must be '1.1'")
     if data.get("code") != code:
         errs.append(f"{rel_path}: code does not match {code}")
     if data.get("number") != number:
@@ -1229,19 +1229,55 @@ def _validate_worked_model(data: Any, code: str, number: int, rel_path: str) -> 
                 errs.append(f"{rel_path}: t0.actions[{i}].{key} must be three finite numbers")
         for key in ("expected_utility", "info_gain", "neg_efe", "policy_probability", "pymdp_neg_efe", "pymdp_policy_probability"):
             _check_number_or_int(row.get(key), errs, f"{rel_path}: t0.actions[{i}].{key}")
+        for key in ("expected_utility_terms", "info_gain_by_observation"):
+            vec = row.get(key)
+            if not (isinstance(vec, list) and len(vec) == 3 and all(_as_float(x) is not None for x in vec)):
+                errs.append(f"{rel_path}: t0.actions[{i}].{key} must be three finite numbers")
+        terms = row.get("info_gain_terms")
+        if not (
+            isinstance(terms, list)
+            and len(terms) == 3
+            and all(
+                isinstance(inner, list) and len(inner) == 3 and all(_as_float(x) is not None for x in inner)
+                for inner in terms
+            )
+        ):
+            errs.append(f"{rel_path}: t0.actions[{i}].info_gain_terms must be a 3x3 finite matrix")
     selected = t0.get("selected_action_index")
     if not isinstance(selected, int) or isinstance(selected, bool) or not 0 <= selected <= 2:
         errs.append(f"{rel_path}: t0.selected_action_index must be in 0..2")
+    t1 = data.get("t1")
+    if not isinstance(t1, dict):
+        errs.append(f"{rel_path}: missing 't1' object")
+    else:
+        for key in ("action_index", "action_label", "observation_index", "observation_label", "predicted_next_state", "predicted_observation", "unnormalized_posterior", "posterior_q1", "pymdp_q1", "max_abs_belief_error", "interpretation"):
+            if key not in t1:
+                errs.append(f"{rel_path}: t1 missing '{key}'")
+        for key in ("action_index", "observation_index"):
+            value = t1.get(key)
+            if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 2:
+                errs.append(f"{rel_path}: t1.{key} must be in 0..2")
+        for key in ("predicted_next_state", "predicted_observation", "unnormalized_posterior", "posterior_q1", "pymdp_q1"):
+            vec = t1.get(key)
+            if not (isinstance(vec, list) and len(vec) == 3 and all(_as_float(x) is not None for x in vec)):
+                errs.append(f"{rel_path}: t1.{key} must be three finite numbers")
+        for key in ("predicted_observation", "posterior_q1", "pymdp_q1"):
+            _check_prob_vector(t1.get(key), 3, errs, f"{rel_path}: t1.{key}")
+        _check_number_or_int(t1.get("max_abs_belief_error"), errs, f"{rel_path}: t1.max_abs_belief_error")
     check = data.get("check")
     if not isinstance(check, dict):
         errs.append(f"{rel_path}: missing 'check' object")
     else:
-        for key in ("pymdp_efe_within_tolerance", "pymdp_policy_within_tolerance", "all_finite"):
+        for key in ("pymdp_efe_within_tolerance", "pymdp_policy_within_tolerance", "pymdp_t1_belief_within_tolerance", "all_finite"):
             if key not in check or not isinstance(check[key], bool):
                 errs.append(f"{rel_path}: check.{key} must be a boolean")
         if check.get("all_finite") is not True:
             errs.append(f"{rel_path}: check.all_finite must be true")
-        if check.get("pymdp_efe_within_tolerance") is not True or check.get("pymdp_policy_within_tolerance") is not True:
+        if (
+            check.get("pymdp_efe_within_tolerance") is not True
+            or check.get("pymdp_policy_within_tolerance") is not True
+            or check.get("pymdp_t1_belief_within_tolerance") is not True
+        ):
             errs.append(f"{rel_path}: worked example PyMDP agreement check failed")
         _check_number_or_int(check.get("tolerance"), errs, f"{rel_path}: check.tolerance")
     return errs
@@ -1252,13 +1288,13 @@ def _validate_worked_summary(data: Any, ideas: list[dict[str, Any]]) -> list[str
     errs: list[str] = []
     if not isinstance(data, dict):
         return [f"{prefix}: top-level JSON value is not an object"]
-    if data.get("schema_version") != "1.0":
-        errs.append(f"{prefix}: schema_version must be '1.0'")
+    if data.get("schema_version") != "1.1":
+        errs.append(f"{prefix}: schema_version must be '1.1'")
     if data.get("models") != len(ideas):
         errs.append(f"{prefix}: models={data.get('models')!r} does not match {len(ideas)} ideas")
     if data.get("all_checks_passed") is not True:
         errs.append(f"{prefix}: all_checks_passed must be true")
-    for key in ("max_abs_efe_error", "max_abs_policy_probability_error", "tolerance"):
+    for key in ("max_abs_efe_error", "max_abs_policy_probability_error", "max_abs_t1_belief_error", "tolerance"):
         _check_number_or_int(data.get(key), errs, f"{prefix}: {key}")
     per_model = data.get("per_model")
     if not isinstance(per_model, dict):
@@ -1272,10 +1308,10 @@ def _validate_worked_summary(data: Any, ideas: list[dict[str, Any]]) -> list[str
             entry = per_model.get(code)
             if not isinstance(entry, dict):
                 continue
-            for key in ("number", "model_name", "selected_action", "selected_action_label", "selected_action_is_highest_probability", "highest_policy_probability_action", "max_abs_efe_error", "max_abs_policy_probability_error", "all_checks"):
+            for key in ("number", "model_name", "selected_action", "selected_action_label", "selected_action_is_highest_probability", "highest_policy_probability_action", "max_abs_efe_error", "max_abs_policy_probability_error", "t1_action", "t1_observation", "max_abs_t1_belief_error", "all_checks"):
                 if key not in entry:
                     errs.append(f"{prefix}: per_model.{code} missing '{key}'")
-            for key in ("max_abs_efe_error", "max_abs_policy_probability_error"):
+            for key in ("max_abs_efe_error", "max_abs_policy_probability_error", "max_abs_t1_belief_error"):
                 if key in entry:
                     _check_number_or_int(entry[key], errs, f"{prefix}: per_model.{code}.{key}")
     return errs
@@ -1686,6 +1722,16 @@ def _cross_check_inputs(data: PaperData) -> None:
                 a, b = _as_float(entry.get(key)), _as_float(t0.get(key))
                 if a is not None and b is not None and abs(a - b) > 1e-12:
                     errs.append(f"worked_examples/{code}.json {key} disagrees with worked_examples_summary.json")
+            t1 = payload.get("t1", {}) if isinstance(payload.get("t1"), dict) else {}
+            for entry_key, t1_key in (
+                ("t1_action", "action_index"),
+                ("t1_observation", "observation_index"),
+            ):
+                if entry.get(entry_key) != t1.get(t1_key):
+                    errs.append(f"worked_examples/{code}.json {entry_key} disagrees with worked_examples_summary.json")
+            a, b = _as_float(entry.get("max_abs_t1_belief_error")), _as_float(t1.get("max_abs_belief_error"))
+            if a is not None and b is not None and abs(a - b) > 1e-12:
+                errs.append(f"worked_examples/{code}.json max_abs_t1_belief_error disagrees with worked_examples_summary.json")
 
 
 def input_problems(data: PaperData) -> list[str]:
@@ -2503,7 +2549,7 @@ def build_tables(data: PaperData) -> TableRegistry:
         )
     )
 
-    # Tables 13..58: per-model worked one-step examples.
+    # Tables 13..58: per-model worked t=0 policy and t=1 belief-update examples.
     for idea in data.ideas:
         code = idea["code"]
         number = int(idea["number"])
@@ -2511,6 +2557,7 @@ def build_tables(data: PaperData) -> TableRegistry:
         name = str(data.sections.get(code, {}).get("gnn_model", {}).get("name", idea.get("planned_model_name", "")))
         if isinstance(worked, dict) and code in data.extracted_models:
             t0 = worked.get("t0", {})
+            t1 = worked.get("t1", {}) if isinstance(worked.get("t1"), dict) else {}
             actions = t0.get("actions", [])
             E = data.extracted_models[code].get("E", [0.0, 0.0, 0.0])
             if isinstance(actions, list) and len(actions) == 3:
@@ -2523,7 +2570,9 @@ def build_tables(data: PaperData) -> TableRegistry:
                     ["q(s′|u)"] + [_vec(a.get("predicted_next_state")) for a in actions],
                     ["q(o|u)"] + [_vec(a.get("predicted_observation")) for a in actions],
                     ["EU(u)"] + [_fmt(a.get("expected_utility")) for a in actions],
+                    ["EU terms"] + [_vec(a.get("expected_utility_terms")) for a in actions],
                     ["IG(u)"] + [_fmt(a.get("info_gain")) for a in actions],
+                    ["IG by obs"] + [_vec(a.get("info_gain_by_observation")) for a in actions],
                     ["neg-EFE(u)"] + [_fmt(a.get("neg_efe")) for a in actions],
                     ["Habit E[u]"] + [_fmt(E[i]) for i in range(3)],
                     ["q(π=u)"] + [_fmt(a.get("policy_probability")) for a in actions],
@@ -2533,20 +2582,31 @@ def build_tables(data: PaperData) -> TableRegistry:
                     ["|Δ q(π)|"] + [_act_diff(a, "policy_probability", "pymdp_policy_probability") for a in actions],
                     ["Selected"] + ["yes" if sel == i else "—" for i in range(3)],
                 ]
+                t1_note = ""
+                if t1:
+                    t1_note = (
+                        f" t = 1 update: action u{t1.get('action_index', 'n/a')} = "
+                        f"\"{t1.get('action_label', 'n/a')}\", observation o{t1.get('observation_index', 'n/a')} = "
+                        f"\"{t1.get('observation_label', 'n/a')}\"; p1 = {_vec(t1.get('predicted_next_state'))}; "
+                        f"unnormalized = {_vec(t1.get('unnormalized_posterior'))}; q1 = {_vec(t1.get('posterior_q1'))}; "
+                        f"PyMDP beliefs[1] = {_vec(t1.get('pymdp_q1'))}; max |Δ q1| = "
+                        f"{_fmt_sci(t1.get('max_abs_belief_error'))}."
+                    )
                 work_note = (
                     f"t = 0 observation: o{t0.get('observation_index', 'n/a')} = \"{t0.get('observation_label', 'n/a')}\"; "
                     f"prior D = {_vec(t0.get('prior_D'))}; posterior q0 = {_vec(t0.get('posterior_q0'))}; "
                     f"prior-predictive expected preference = {_fmt(t0.get('prior_predictive_expected_preference'))}; "
                     f"observed C[o0] = {_fmt(t0.get('observed_preference_C_o0'))}. Action columns: "
                     + "; ".join(f"u{i} = \"{labels[i]}\"" for i in range(len(labels)))
-                    + f". Max |Δ neg-EFE| = {_fmt_sci(t0.get('max_abs_efe_error'))}; max |Δ q(π)| = "
-                    f"{_fmt_sci(t0.get('max_abs_policy_probability_error'))}. Values rounded to three decimals; "
+                    + f". EU terms are q(o|u) C[o] and IG by obs sums the per-(s',o) IG contributions; both sum "
+                    f"to the reported EU/IG. Max |Δ neg-EFE| = {_fmt_sci(t0.get('max_abs_efe_error'))}; max |Δ q(π)| = "
+                    f"{_fmt_sci(t0.get('max_abs_policy_probability_error'))}.{t1_note} Values rounded to three decimals; "
                     "agreement is against PyMDP 1.0.5 at tolerance 1e-5."
                 )
                 tables.add(
                     TableSpec(
                         label=f"tab:worked-{code}",
-                        caption=f"Worked one-step policy calculation for Model {number} ({code}) — {name} at t = 0.",
+                        caption=f"Worked t=0 policy calculation and t=1 belief update for Model {number} ({code}) — {name}.",
                         columns=["Quantity", "u0", "u1", "u2"],
                         rows=work_rows,
                         align=["L", "r", "r", "r"],
@@ -2557,7 +2617,7 @@ def build_tables(data: PaperData) -> TableRegistry:
         tables.add(
             TableSpec(
                 label=f"tab:worked-{code}",
-                caption=f"Worked one-step policy calculation for Model {number} ({code}) — {name}.",
+                caption=f"Worked t=0 policy calculation and t=1 belief update for Model {number} ({code}) — {name}.",
                 columns=["Quantity", "u0", "u1", "u2"],
                 rows=[["n/a", "n/a", "n/a", "n/a"] for _ in range(4)],
                 align=["L", "r", "r", "r"],
@@ -2657,7 +2717,7 @@ def build_tables(data: PaperData) -> TableRegistry:
                 code,
                 _latex_text(name),
                 _latex_text(group_name),
-                f"\\S\\,{subsection} (p.~\\pageref{{model-{code}}})",
+                f"\\hyperref[model-{code}]{{\\S\\,{subsection} (p.~\\pageref*{{model-{code}}})}}",
                 str(figure_no),
             ]
         )
@@ -3056,7 +3116,7 @@ def render_model_equations_latex(eqset: Any) -> str:
 
     # Long instantiated equations (belief update and policy posterior) are
     # split on their \qquad separators into gathered lines so nothing overflows
-    # the 6.2in measure.
+    # the 6.6in measure.
     def repl(match: re.Match[str]) -> str:
         body, tag, label = match.group(1).strip(), match.group(2), match.group(3)
         parts = [p.strip() for p in body.split("\\qquad") if p.strip()]
@@ -3362,12 +3422,13 @@ def _observed_run_paragraph(data: PaperData, section: dict[str, Any], code: str)
 def _worked_prose(worked: dict[str, Any] | None) -> str:
     if not isinstance(worked, dict):
         return (
-            "**Worked one-step example.** Worked-example evidence was not available for this build."
+            "**Worked two-step example.** Worked-example evidence was not available for this build."
         )
     t0 = worked.get("t0") if isinstance(worked.get("t0"), dict) else {}
     actions = t0.get("actions") if isinstance(t0.get("actions"), list) else []
     if len(actions) != 3:
-        return "**Worked one-step example.** Worked-example evidence is incomplete for this build."
+        return "**Worked two-step example.** Worked-example evidence is incomplete for this build."
+    t1 = worked.get("t1") if isinstance(worked.get("t1"), dict) else {}
     rows = [a for a in actions if isinstance(a, dict)]
     best = max(rows, key=lambda a: _as_float(a.get("policy_probability")) or -1e9)
     second = sorted(rows, key=lambda a: _as_float(a.get("policy_probability")) or -1e9, reverse=True)[1]
@@ -3379,8 +3440,8 @@ def _worked_prose(worked: dict[str, Any] | None) -> str:
         else "the sampled action does not equal the computed policy argmax"
     )
     code = str(worked.get("code", "Mxx"))
-    return (
-        f"**Worked one-step example.** At t = 0, observation o{t0.get('observation_index', 'n/a')} = "
+    base = (
+        f"**Worked two-step example.** At t = 0, observation o{t0.get('observation_index', 'n/a')} = "
         f"\"{_escape_md(t0.get('observation_label', 'n/a'))}\" updates the prior D = {_vec(t0.get('prior_D'))} to "
         f"q0 = {_vec(t0.get('posterior_q0'))}. Under [[eq:{code}.5]], action "
         f"u{best.get('index')} = \"{_escape_md(best.get('action_label', 'n/a'))}\" has the highest policy "
@@ -3391,8 +3452,18 @@ def _worked_prose(worked: dict[str, Any] | None) -> str:
         f"{_fmt(second.get('policy_probability'))}. The sampled action is u{sel_row.get('index')} = "
         f"\"{_escape_md(sel_row.get('action_label', 'n/a'))}\" ({selected_phrase}). Recomputation versus PyMDP 1.0.5 "
         f"agrees to max |Δ neg-EFE| = {_fmt_sci(t0.get('max_abs_efe_error'))} and max |Δ q(π)| = "
-        f"{_fmt_sci(t0.get('max_abs_policy_probability_error'))}."
+        f"{_fmt_sci(t0.get('max_abs_policy_probability_error'))}; the tabulated EU terms and IG observation terms "
+        "sum to the reported EU and IG."
     )
+    if t1:
+        base += (
+            f" Under [[def:two-step-verification]], the t = 1 update from the recorded action u{t1.get('action_index', 'n/a')} = "
+            f"\"{_escape_md(t1.get('action_label', 'n/a'))}\" and observation o{t1.get('observation_index', 'n/a')} = "
+            f"\"{_escape_md(t1.get('observation_label', 'n/a'))}\" predicts p1 = {_vec(t1.get('predicted_next_state'))} "
+            f"and yields q1 = {_vec(t1.get('posterior_q1'))}, matching PyMDP beliefs[1] = {_vec(t1.get('pymdp_q1'))} "
+            f"to max |Δ q1| = {_fmt_sci(t1.get('max_abs_belief_error'))}."
+        )
+    return base
 
 
 def _ports_evaluation_paragraph(section: dict[str, Any]) -> str:
@@ -3604,7 +3675,7 @@ def render_model_card(
     lines.append("")
     lines.append(_observed_run_paragraph(data, section, code))
     lines.append("")
-    lines.append("## Worked one-step example")
+    lines.append("## Worked two-step example")
     lines.append("")
     lines.append(_worked_prose(data.worked_models.get(code)))
     lines.append("")
@@ -3824,6 +3895,18 @@ def _render_results_pipeline(data: PaperData, tables: TableRegistry) -> list[str
     beliefs = [e.get("all_beliefs_valid") for _, e in entries if isinstance(e.get("all_beliefs_valid"), bool)]
     if beliefs:
         out += [f"All belief trajectories were marked valid in {sum(1 for b in beliefs if b is True)} of {len(beliefs)} models.", ""]
+    worked_sum = data.worked_summary if isinstance(data.worked_summary, dict) else {}
+    if worked_sum.get("all_checks_passed") is True:
+        out += [
+            f"Worked-example verification ({worked_sum.get('models', 'n/a')} models) recomputed the t = 0 policy "
+            f"arithmetic against PyMDP (max |Δ neg-EFE| = {_fmt_sci(worked_sum.get('max_abs_efe_error'))}, "
+            f"max |Δ q(π)| = {_fmt_sci(worked_sum.get('max_abs_policy_probability_error'))}) and the t = 1 belief "
+            f"update from the recorded first action and second observation (max |Δ q1| = "
+            f"{_fmt_sci(worked_sum.get('max_abs_t1_belief_error'))}); every action's EU terms and IG contributions "
+            "summed to its reported EU and IG. These are arithmetic and provenance checks on illustrative matrices, "
+            "not empirical validation.",
+            "",
+        ]
     variables = [e["variables"] for _, e in entries if isinstance(e.get("variables"), (int, float)) and not isinstance(e.get("variables"), bool)]
     connections = [e["connections"] for _, e in entries if isinstance(e.get("connections"), (int, float)) and not isinstance(e.get("connections"), bool)]
     horizons = [e["num_timesteps"] for _, e in entries if isinstance(e.get("num_timesteps"), (int, float)) and not isinstance(e.get("num_timesteps"), bool)]
@@ -4359,7 +4442,7 @@ def render_results(
         "The following model subsections present each completed model in publication order. Each subsection gives "
         "the source attribution, GNN model semantics, authored design intent explicitly labelled as such, the "
         "design-seed observed run with multi-seed/state-contingency/sensitivity context and the v1 baseline, typed "
-        "ports and evaluation signals, auto-numbered instantiated one-step equations, a worked one-step example "
+        "ports and evaluation signals, auto-numbered instantiated one-step equations, a worked two-step example "
         "table, and the model's evidence figure with a prose callout and full caption. Subsection numbers follow "
         "model order; figure numbers continue from Figure 3."
     )
@@ -4550,12 +4633,13 @@ def _remediation_details(data: PaperData) -> str:
         "state-contingency, normalized-metric, interoperability, and figure artifacts were regenerated. In the "
         f"regenerated evidence {pair_phrase}; {dup_phrase}. Model Equations and structured readings were "
         "aligned with the matrices; the paper builder now uses the canonical auto-numbered formalism registry, "
-        "generates per-model instantiated equations and worked one-step examples from committed JSON, rejects "
+        "generates per-model instantiated equations and worked two-step examples from committed JSON, rejects "
         "non-finite JSON and malformed evidence fail-closed, renders per-format tables and vector figures, uses "
-        f"dark-red hyperlinks and 1.15-inch side margins, and verifies SHA-256 input/output manifests in `--check`. "
+        f"dark-red hyperlinks and 0.95-inch side margins, and verifies SHA-256 input/output manifests in `--check`. "
         f"Worked-example recomputation agrees with PyMDP to max |Δ neg-EFE| = "
-        f"{_fmt_sci(worked.get('max_abs_efe_error'))} and max |Δ q(π)| = "
-        f"{_fmt_sci(worked.get('max_abs_policy_probability_error'))} across the 46 models."
+        f"{_fmt_sci(worked.get('max_abs_efe_error'))}, max |Δ q(π)| = "
+        f"{_fmt_sci(worked.get('max_abs_policy_probability_error'))}, and max |Δ q1| = "
+        f"{_fmt_sci(worked.get('max_abs_t1_belief_error'))} across the 46 models."
         "\n\n"
         "What remains uncertain is not hidden. The models are illustrative hand-authored 3×3×3 POMDPs with no "
         "empirical calibration; the five fixed seeds are not a population sample; the one-factor sensitivity screen "

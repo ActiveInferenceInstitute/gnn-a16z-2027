@@ -3,11 +3,27 @@
   "@type": "SoftwareSourceCode",
   "name": "gnn-a16z-2027",
   "description": "46 standalone and interoperable Generalized Notation Notation models covering every contribution in a16z Big Ideas 2027 Parts 1 and 2, with structured sections and an IMRAD paper.",
-  "version": "0.1.0",
+  "version": "3.2.0",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027",
-  "programmingLanguage": ["Python", "Markdown", "YAML", "LaTeX"],
+  "programmingLanguage": [
+    "Python",
+    "Markdown",
+    "YAML",
+    "LaTeX"
+  ],
   "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman",
+      "identifier": "https://orcid.org/0000-0001-6232-9096",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Active Inference Institute",
+        "url": "https://activeinference.institute"
+      }
+    },
     {
       "@type": "Organization",
       "name": "Active Inference Institute",
@@ -20,5 +36,6 @@
     "POMDP",
     "a16z Big Ideas 2027",
     "interoperability"
-  ]
+  ],
+  "datePublished": "2026-12-25"
 }

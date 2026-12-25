@@ -2,7 +2,7 @@
 
 **Forty-six a16z Big Ideas 2027, expressed as forty-six standalone and interoperable
 Generalized Notation Notation models — remediated through independent red-team audit
-into minimal horizon-1 Active Inference models with worked one-step derivations,
+into minimal horizon-1 Active Inference models with worked two-step derivations,
 a cover graphical abstract, one full-page graphical abstract per idea, print-legible
 vector figures, robustness and sensitivity analyses, and an IMRAD research paper.**
 
@@ -19,7 +19,7 @@ idea or request into:
    dynamics and corrected, explicit equations; and
 3. a **print-legible six-panel evidence figure** (`manuscript/figures/models/Mxx.png`
    at 300 dpi plus a vector `models_pdf/Mxx.pdf`) generated from its real GNN matrices
-   and seeded PyMDP rollout, together with an auto-numbered worked one-step example
+   and seeded PyMDP rollout, together with an auto-numbered worked two-step example (t=0 policy and t=1 belief update)
    and a **full-page idea graphical abstract** (`manuscript/figures/abstracts/Mxx.{png,pdf}`).
 
 The same 46 models are composed into explicit cross-model interoperability chains
@@ -42,15 +42,15 @@ auto-numbered formalisms, 59 tables, and 49 main figures.
 
 | What | Where |
 | --- | --- |
-| **IMRAD paper (PDF, 306 pages)** | [`manuscript/gnn-a16z-2027.pdf`](manuscript/gnn-a16z-2027.pdf) · [Markdown](manuscript/gnn-a16z-2027.md) · [HTML (1.5 MB, relative figures)](manuscript/gnn-a16z-2027.html) · [LaTeX](manuscript/gnn-a16z-2027.tex) |
+| **IMRAD paper (PDF, 317 pages)** | [`manuscript/gnn-a16z-2027.pdf`](manuscript/gnn-a16z-2027.pdf) · [Markdown](manuscript/gnn-a16z-2027.md) · [HTML (1.6 MB, relative figures)](manuscript/gnn-a16z-2027.html) · [LaTeX](manuscript/gnn-a16z-2027.tex) |
 | **Cover + 46 full-page idea graphical abstracts** | [cover](manuscript/figures/graphical_abstract_cover.pdf) · [`manuscript/figures/abstracts/`](manuscript/figures/abstracts/) (PDF pages 1 and 2–47) · [`docs/graphical_abstracts.md`](docs/graphical_abstracts.md) |
-| **All 46 ideas catalog** | [`ideas/README.md`](ideas/README.md) (every idea page has its figure, auto-numbered equations, worked t=0 table, v3 evidence, multi-seed/state-contingency/sensitivity diagnostics, and limits) |
+| **All 46 ideas catalog** | [`ideas/README.md`](ideas/README.md) (every idea page has its figure, auto-numbered equations, worked two-step example (t=0 policy and t=1 update), v3 evidence, multi-seed/state-contingency/sensitivity diagnostics, and limits) |
 | **Canonical formalisms** | [`docs/formalisms.md`](docs/formalisms.md) · [`docs/formalisms` registry](src/gnn_a16z_2027/formalisms.py) · [worked examples](evidence/worked_examples_summary.json) |
 | **Visualizations** | [`manuscript/figures/`](manuscript/figures/) · [dashboard](manuscript/figures/fig_active_inference_dashboard.png) · [corpus map](manuscript/figures/fig_corpus_map.png) · [interop chains](manuscript/figures/fig_interop_chains.png) · [protocol](docs/visualization.md) |
 | **Active Inference metrics** | [`docs/active_inference_metrics.md`](docs/active_inference_metrics.md) · [`evidence/active_inference_summary.json`](evidence/active_inference_summary.json) · [`evidence/baseline_v1_active_inference.json`](evidence/baseline_v1_active_inference.json) |
 | **Robustness & sensitivity** | [`docs/robustness_analysis.md`](docs/robustness_analysis.md) · [`docs/state_contingency_analysis.md`](docs/state_contingency_analysis.md) · [`docs/interop_sensitivity.md`](docs/interop_sensitivity.md) |
 | **Red-team audit & remediation** | [`docs/red_team_remediation.md`](docs/red_team_remediation.md) · [science](docs/red_team_science.md) · [code](docs/red_team_code.md) · [paper](docs/red_team_paper.md) · [models](docs/red_team_models.md) |
-| **Scholarship notes** | [`docs/scholarship_notes.md`](docs/scholarship_notes.md) · [`manuscript/references.bib`](manuscript/references.bib) (40 verified author–date entries) |
+| **Scholarship notes** | [`docs/scholarship_notes.md`](docs/scholarship_notes.md) · [`manuscript/references.bib`](manuscript/references.bib) (43 verified author–date entries) |
 | **V2 refinement guide** | [`docs/v2_active_inference_refinement.md`](docs/v2_active_inference_refinement.md) |
 | **Evidence report** | [`evidence/report.md`](evidence/report.md) · [`evidence/summary.json`](evidence/summary.json) · [`evidence/validation.json`](evidence/validation.json) |
 | **Interoperability** | [`docs/interoperability.md`](docs/interoperability.md) · [`interop/chains.yaml`](interop/chains.yaml) · [`evidence/interop_results.json`](evidence/interop_results.json) |
@@ -75,12 +75,12 @@ These are the actual recorded outcomes from the runs committed in this repositor
 | Pragmatic vs epistemic (seed 0) | Mean chosen EU **1.097 → 0.413**; raw preference gain **1.128 → 0.768**; scale-free normalized PG **0.253 → 0.187** (paired CI [−0.086, −0.045], 13 up/33 down); quantile chosen EU **0.741 → 0.592**; mean chosen info gain **0.218 → 0.290**; belief-entropy reduction **+0.170 → −0.054** (not a gate; seed-unstable) |
 | Payoff drop decomposition | Raw PG drop 84.3% within-model normalized change, 15.7% `C`-range scaling (exploratory descriptive decomposition) |
 | Belief-simplex state contingency | 231-point grid (step 0.05, 0 ties): **26** models have 3 EFE-optimal actions, **20** have 2, none has 1; every observed action is grid-optimal; no grid-optimal action is unexercised |
-| EFE consistency & worked examples | Max seed-0 `neg-EFE` recomputation error **4.82 × 10⁻⁷**; 46/46 worked t=0 examples match PyMDP within tolerance (max `|Δneg-EFE|` **4.82 × 10⁻⁷**, max `|Δq(π)|` **7.21 × 10⁻⁷**) |
+| EFE consistency & worked examples | Max seed-0 `neg-EFE` recomputation error **4.82 × 10⁻⁷**; 46/46 worked t=0 policies match PyMDP within tolerance (max `|Δneg-EFE|` **4.82 × 10⁻⁷**, max `|Δq(π)|` **7.21 × 10⁻⁷**), EU/IG term decompositions sum to the reported values, and 46/46 t=1 belief updates match PyMDP `beliefs[1]` (max `|Δq1|` **9.41 × 10⁻⁸**) |
 | Interoperability | **11 chains** (6 section loops + 5 spanning loops), 63 typed edges (0 semantic-type mismatches vs target `consumes`), **46/46 models covered by construction**; default mean edge response rate **0.098958** (min 0.026042, max 0.317708); sensitivity conditions mean 0.0990–0.1037, chain-rank correlation 0.85–1.00, 0 degenerate edges |
 | Visualizations & graphical abstracts | **192 figure files**: **(a)** 98 main-figure files — 46 six-panel per-model figures (6.2×4.3 in, 300 dpi PNG at 1860 px wide + vector PDF) and 3 summary figures (PNG + vector PDF); **(b)** 94 graphical abstract files — cover plate + 46 idea plates (6.2×8.52 in, 300 dpi PNG at 1860×2556 px + vector PDF). Printed text ≥ 7 pt; PDF embeds 49 vector main figures and 47 full-page vector plates |
-| Paper | IMRAD, **306 pages**, **105,419 words** (Markdown), **cover graphical abstract (p. 1) + 46 full-page idea graphical abstracts (pp. 2–47)** with decision situation, benchmark/performance, sensitivity, and state-space matrices, 46 numbered model subsections with auto-numbered equations `(Mxx.1)`–`(Mxx.5)` and worked t=0 tables, canonical formalisms (Table 1, Definitions 1–8, Gate 1, Protocols 1–2, 21 equations), 59 numbered tables, 49 vector main figures, 3-level TOC starting p. 48, open numbered PDF bookmarks incl. `ga-cover`/`ga-section`/`ga-M01`–`ga-M46`, 46-entry linked Model Index, manifest schema 2.1 with 537 input hashes |
-| Layout & links | Side margins **1.15 in** (left/right; text block 82.8–529.2 pt; 0 words outside it), 11 pt type, `linestretch` 1.08; all PDF hyperlinks (internal, citations, URLs) dark red `#B00020`; HTML red links incl. print CSS, relative figures, 1.5 MB |
-| Audit and tests | Corpus audit PASS; release audit **PASS 88/88 checks** (incl. 21 tamper/staleness tests and graphical-abstract plate/page-order/hash checks); full suite with the GNN environment **280 passed, 1 skipped**; project dev environment **270 passed, 11 skipped** (live-GNN/matplotlib checks skip cleanly); `ruff` clean |
+| Paper | IMRAD, **317 pages**, **113,497 words** (Markdown), **cover graphical abstract (p. 1) + 46 full-page idea graphical abstracts (pp. 2–47)** with decision situation, benchmark/performance, sensitivity, and state-space matrices, 46 numbered model subsections with auto-numbered equations `(Mxx.1)`–`(Mxx.5)` and worked t=0 policy / t=1 belief-update tables, canonical formalisms (Table 1, Definitions 1–9, Gate 1, Protocols 1–2, 23 equations), 59 numbered tables, 49 vector main figures, 3-level TOC starting p. 48, open numbered PDF bookmarks incl. `ga-cover`/`ga-section`/`ga-M01`–`ga-M46`, 46-entry linked Model Index, manifest schema 2.1 with 537 input hashes (paper version 3.2, release 3.2.0) |
+| Layout & links | Side margins **0.95 in** (left/right; text block 68.4–543.6 pt; measured 67.8–543.9 pt, 0 words outside it), top 0.9 in / bottom 0.95 in, 11 pt type, `linestretch` 1.08; every alphanumeric body hyperlink across all 317 pages (596 spans: internal, citations, TOC, Model Index, URLs) dark red `#B00020`; HTML red links incl. print CSS, relative figures, 1.6 MB |
+| Audit and tests | Corpus audit PASS; release audit **PASS 90/90 checks** (incl. whole-document red-link scan, worked t=1/EU-IG decomposition recomputation, graphical-abstract plate/page-order/hash checks, and 21 tamper/staleness tests); full suite with the GNN environment **281 passed, 1 skipped** (live-GNN/matplotlib tests exercise the real stack; project dev environment skips those live checks cleanly); `ruff` clean |
 
 The v3 remediation deliberately trades single-minded payoff for adaptive policy:
 balanced, state-contingent models use more actions and more information-seeking, while
@@ -116,7 +116,7 @@ The raw source pages, clean archives, and extracted paragraph-level corpus are i
 | `scripts/` | Thin CLIs: `extract_corpus.py`, `validate_repo.py`, `collect_evidence.py`, `score_active_inference.py`, `analyze_active_inference.py`, `build_worked_examples.py`, `analyze_state_contingency.py`, `run_robustness.py`, `run_interop.py`, `run_interop_sensitivity.py`, `build_visualizations.py`, `build_graphical_abstracts.py`, `build_repo.py`, `build_paper.py`, `audit_release.py`. |
 | `interop/` | Interoperability chains and design notes. |
 | `evidence/` | Official GNN validation/extraction/rendering/PyMDP evidence, Active Inference summaries (v3-remediated refined + v1 baseline), worked examples (46), robustness/sensitivity, state-contingency and normalized payoff summaries, interop results and sensitivity. |
-| `manuscript/` | IMRAD paper sources, narrative, LaTeX, PDF (306 pp; cover GA p. 1, 46 idea GAs pp. 2–47), lightweight HTML (1.5 MB), per-model cards, `generated/manifest.json` (schema 2.1), and `figures/` (98 main PNG/PDF + 94 graphical abstract PNG/PDF files). |
+| `manuscript/` | IMRAD paper sources, narrative, LaTeX, PDF (317 pp; cover GA p. 1, 46 idea GAs pp. 2–47), lightweight HTML (1.6 MB), per-model cards, `generated/manifest.json` (schema 2.1, paper 3.2), and `figures/` (98 main PNG/PDF + 94 graphical abstract PNG/PDF files). |
 | `tests/` | Automated suites covering corpus, sections, models, hardened validation, evidence, active inference, formalisms/worked examples, robustness, state contingency, interop/sensitivity, visualization/catalog, graphical abstracts, paper/manifest, and release audit. |
 
 ## Reproduce
@@ -190,8 +190,8 @@ in which domain semantics vary while the interface is shared:
 - **Active Inference:** each model's transitions make action suitability depend on the
   inferred state; the `Equations` block names `q(s') = B[u]q(s)`, `q(o|u)`, EU with
   explicit `C` substitution, expected state information gain IG = I(S′; O),
-  `neg-EFE = EU + IG`, and the policy posterior with `γ = 16` and `E`. Worked one-step
-  t=0 calculations are generated for all 46 models and cross-checked against PyMDP;
+  `neg-EFE = EU + IG`, and the policy posterior with `γ = 16` and `E`. Worked two-step
+  calculations (t=0 policy arithmetic with EU/IG term decompositions and a t=1 belief update) are generated for all 46 models and cross-checked against PyMDP;
   conventions are in `docs/formalisms.md` and `docs/active_inference_metrics.md`.
 - **Visualized:** each model's six-panel figure is generated from its GNN matrices and
   PyMDP rollout evidence at print size (6.2 in wide, ≥7 pt text, colour-blind-safe

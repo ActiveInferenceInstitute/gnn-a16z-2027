@@ -121,3 +121,26 @@ claim it does not support.
    files, `manuscript/references.bib`, and this new `docs/scholarship_notes.md`.
    Generated manuscript outputs, `paper.py`, evidence, models, figures, and
    abstract were untouched.
+
+## v3.2 addendum: exploratory-study caution and two-step documentation
+
+The v3.2 revision added three DOI-verified references to sharpen the
+epistemological limitations of a small, exploratory, post-hoc model corpus and
+to connect the expanded worked-example arithmetic to reproducibility and
+model-card practice. DOIs were checked on 2026-12-25 by DOI content negotiation
+(`Accept: application/vnd.citationstyles.csl+json`):
+
+| Key | DOI | Checked metadata | Where used |
+| --- | --- | --- | --- |
+| `ioannidis2005` | `10.1371/journal.pmed.0020124` | PLoS Medicine 2(8):e124 (2005) | Multiple analytic degrees of freedom / selective reporting |
+| `nuzzo2014` | `10.1038/506150a` | Nature 506(7487):150–152 (2014) | Statistical errors / uncertainty reporting |
+| `button2013` | `10.1038/nrn3475` | Nature Reviews Neuroscience 14(5):365–376 (2013) | Small-sample fragility and inflated apparent effects |
+
+New narrative in `manuscript/04_discussion.md` §4.9 reads the corpus as an
+exploratory, small-corpus instrumentation study rather than a hypothesis test,
+ties that caution to the post-hoc thresholds and analytic degrees of freedom,
+and notes that the t=1 worked check and per-term EU/IG decompositions are
+documentation and provenance devices rather than additional evidential weight.
+Methods, abstract, data/code availability, and the canonical formalism registry
+(Definition 9, equations 22–23) were updated consistently; all quantitative
+claims remain generated from committed evidence.

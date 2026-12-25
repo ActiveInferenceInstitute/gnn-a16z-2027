@@ -1,4 +1,4 @@
-# Manuscript sources and build (v3.1)
+# Manuscript sources and build (v3.2)
 
 This directory holds the authored narrative sources for the IMRAD manuscript,
 the committed run-grounded figures, and (after a full build) the generated
@@ -38,9 +38,9 @@ exists only for development/tests and marks its outputs partial.
 
 ## Layout, typography, navigation, and links
 
-- **Page geometry:** `geometry` with `left=right=1.15in`, `top=1.0in`,
-  `bottom=1.1in`, `headheight=13.6pt`, `headsep=14pt`, `footskip=24pt`; 11 pt
-  body type with `linestretch=1.08` gives a ~6.2 in measure (~80 characters per
+- **Page geometry:** `geometry` with `left=right=0.95in`, `top=0.9in`,
+  `bottom=0.95in`, `headheight=13.6pt`, `headsep=14pt`, `footskip=24pt`; 11 pt
+  body type with `linestretch=1.08` gives a ~6.6 in measure (~85 characters per
   line). The **cover graphical abstract** is page 1, the **46 full-page idea
   graphical abstracts** are pages 2–47 in idea order, the table of contents
   starts on page 48, and the body follows; running heads carry the short title
@@ -124,13 +124,13 @@ Outputs written to `manuscript/` (or `--out-dir`):
   figures, and no base64 image data.
 - `gnn-a16z-2027.pdf` — compiled PDF containing the cover graphical abstract
   (page 1), 46 full-page idea graphical abstract plates (pages 2–47), the
-  contents/body, and the 49 vector main figures (306 pages in the reference
+  contents/body, and the 49 vector main figures (317 pages in the reference
   build).
 - `generated/models/Mxx.md` — full per-model Markdown cards with observed
   evidence, design intent, worked example, instantiated equations, and relative
   figure links.
 - `generated/manifest.json` — deterministic build manifest (`schema_version`
-  2.1, `paper_version` 3.1) recording SHA-256 hashes of every input (corpus, all
+  2.1, `paper_version` 3.2) recording SHA-256 hashes of every input (corpus, all
   46 sections and model files, narrative/support sources, every evidence JSON,
   all 98 main-figure files, and all 94 graphical abstract files: 537 inputs
   total), SHA-256 hashes of every deterministic text output (Markdown, LaTeX,

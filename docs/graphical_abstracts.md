@@ -23,13 +23,14 @@ methods and per-model analyses.
 | `manuscript/gnn-a16z-2027.pdf` | Embeds the 47 vector PDFs full-width in the text block; page 1 cover, pages 2–47 idea plates, page 48 onward table of contents and body. |
 | `manuscript/gnn-a16z-2027.html` / `.md` | A front `# Graphical Abstracts` section with the cover and all 46 idea PNGs, short alt text, prose captions, and a PDF-style page break per plate in print CSS. |
 
-Each plate is authored at **6.2 × 8.52 in** (the 6.2 in text measure of the
-1.15 in side margins; slightly under the ~8.7 in text height so no blank page is
-produced) and written as both a **300 dpi PNG (1860 × 2556 px)** for
-Markdown/HTML and a **vector PDF** for LaTeX/PDF. LaTeX places each plate at
-`\includegraphics[width=\textwidth]` on its own page with
-`\thispagestyle{plain}` (page number at the foot) and a PDF bookmark
-(`ga-cover`, `ga-section`, `ga-M01` … `ga-M46`).
+Each plate is authored at **6.2 × 8.52 in** and written as both a **300 dpi PNG
+(1860 × 2556 px)** for Markdown/HTML and a **vector PDF** for LaTeX/PDF. Since
+v3.2 the PDF side margins are 0.95 in (6.6 in text measure, 9.15 in text
+height), so LaTeX's `\includegraphics[width=\textwidth]` embeds each plate on
+its own page at 6.6 × 9.07 in (about 1.065×; the ≥7 pt plate type prints at
+≥7.45 pt and the plate height fits the text block). The cover page uses
+`\thispagestyle{empty}`; idea pages use `\thispagestyle{plain}` (page number at
+the foot) with PDF bookmarks (`ga-cover`, `ga-section`, `ga-M01` … `ga-M46`).
 
 ## 2. Cover graphical abstract (page 1)
 

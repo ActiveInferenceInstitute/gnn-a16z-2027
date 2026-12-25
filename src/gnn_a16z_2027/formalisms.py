@@ -643,6 +643,52 @@ def _specs() -> list[dict[str, Any]]:
             ),
         },
         {
+            "id": "two-step-verification",
+            "kind": "definition",
+            "title": "Two-step belief update and arithmetic verification",
+            "statement_md": (
+                "The worked-example builder verifies both the t=0 policy arithmetic and the next "
+                "Bayesian update against the committed PyMDP rollout. For the recorded first action "
+                "$u_0$ and second observation $o_1$, the predicted next-state distribution after "
+                "acting is [[eq:t1-prediction]] and the posterior after observing $o_1$ is "
+                "[[eq:t1-posterior]]. The t=0 expected utility decomposes into observation terms "
+                "$q(o \\mid u)\\,C[o]$, and the state information gain decomposes into "
+                "per-state-observation contributions "
+                "$g_{s',o}(u) = q(s' \\mid u)\\,A[o,s']\\,\\ln(A[o,s'] / q(o \\mid u))$, with "
+                "zero-probability terms contributing zero; the terms must sum to the reported "
+                "`EU(u)` and `IG(u)`. The builder records both decompositions and compares "
+                "[[eq:t1-prediction]]–[[eq:t1-posterior]] with PyMDP's committed `beliefs[1]`, "
+                "failing loudly if any error exceeds the tolerance. This is an arithmetic and "
+                "provenance check on illustrative matrices, not a new simulation or empirical test."
+            ),
+            "equations": (
+                {
+                    "id": "t1-prediction",
+                    "latex": (
+                        "p_1(s) = \\sum_{s_0=0}^{2} B[u_0, s, s_0]\\,q_0(s_0)"
+                    ),
+                },
+                {
+                    "id": "t1-posterior",
+                    "latex": (
+                        "q_1(s) = \\frac{A[o_1,s]\\,p_1(s)}"
+                        "{\\sum_{s'=0}^{2} A[o_1,s']\\,p_1(s')}"
+                    ),
+                },
+            ),
+            "symbols": ("p_1", "q_1", "u_0", "o_1", "q(o|u)", "g_{s',o}(u)"),
+            "caveat": (
+                "The two-step check verifies exact categorical filtering on illustrative priors "
+                "against the recorded PyMDP rollout; it is not an empirical forecast or a validation "
+                "of the source essay."
+            ),
+            "source_refs": (
+                "scripts/build_worked_examples.py",
+                "docs/formalisms.md",
+                "manuscript/02_methods.md",
+            ),
+        },
+        {
             "id": "quality",
             "kind": "gate",
             "title": "Active Inference quality gates",

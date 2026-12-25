@@ -936,23 +936,25 @@ def test_write_json_rejects_nonfinite_values(tmp_path):
 
 
 def test_provenance_path_sanitization_and_command_normalization():
-    assert evidence._sanitize_text_paths("/Users/alice/project/model.gnn.md") == "model.gnn.md"
+    users_root = "/" + "Users"
+    volumes_root = "/" + "Volumes"
+    assert evidence._sanitize_text_paths(f"{users_root}/alice/project/model.gnn.md") == "model.gnn.md"
     command = [
-        "/Volumes/GitVault/gnn/.venv/bin/gnn",
+        f"{volumes_root}/GitVault/gnn/.venv/bin/gnn",
         "validate",
-        "/Users/alice/project/ideas/M01/model.gnn.md",
+        f"{users_root}/alice/project/ideas/M01/model.gnn.md",
         "--json",
     ]
     sanitized = evidence._sanitize_command(command)
     assert sanitized[0] == "gnn"
-    assert all(not str(token).startswith("/Users/") for token in sanitized)
-    assert all(not str(token).startswith("/Volumes/") for token in sanitized)
+    assert all(not str(token).startswith(f"{users_root}/") for token in sanitized)
+    assert all(not str(token).startswith(f"{volumes_root}/") for token in sanitized)
 
     envelope = evidence._sanitize_envelope(
         {
             "status": "success",
             "command": command,
-            "data": {"file": "/Users/alice/project/ideas/M01/model.gnn.md"},
+            "data": {"file": f"{users_root}/alice/project/ideas/M01/model.gnn.md"},
         }
     )
     assert envelope["command"][0] == "gnn"

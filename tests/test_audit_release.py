@@ -347,12 +347,12 @@ def test_layout_and_link_helper_rejects_unexpected_margin() -> None:
         {
             "width": 612.0,
             "height": 792.0,
-            "words": [(82.8, 400.0), (300.0, 529.0)],
+            "words": [(68.4, 400.0), (300.0, 543.6)],
         }
     ]
     errs, detail = audit_release._check_pdf_layout(good_pages)
     assert errs == []
-    assert "left margin=82.80" in detail and "right margin=83.00" in detail
+    assert "left margin=68.40" in detail and "right margin=68.40" in detail
 
     bad_pages = [
         {
@@ -371,6 +371,21 @@ def test_layout_and_link_helper_rejects_unexpected_margin() -> None:
     assert audit_release._is_redish("#b00020")
     assert not audit_release._is_redish("#000000")
     assert not audit_release._is_redish("#1f4e79")
+    # Whole-document link scan: alphanumeric body spans red; punctuation and header excluded.
+    xml = (
+        '<fontspec id="1" size="12" family="x" color="#af001f"/>'
+        '<fontspec id="2" size="12" family="x" color="#000000"/>'
+        '<page number="1"><text top="70" left="1" font="2">'
+        '<a href="https://example.org">Running header</a></text>'
+        '<text top="120" left="1" font="1"><a href="https://example.org">Body link</a></text>'
+        '<text top="140" left="1" font="2"><a href="#x">)</a></text></page>'
+    )
+    link_errs, detail = audit_release._check_all_pdf_links(xml)
+    assert any("only 1 alphanumeric" in e for e in link_errs)
+    assert "body link spans=1" in detail
+    bad_xml = xml.replace('<text top="120" left="1" font="1">', '<text top="120" left="1" font="2">')
+    bad_link_errs, _ = audit_release._check_all_pdf_links(bad_xml)
+    assert any("non-dark-red body link spans" in e for e in bad_link_errs)
     css_errs = audit_release._check_html_css_links(
         ":root { --link: #B00020; } a { color: var(--link); } @media print { a { color: var(--ink); } }"
     )
