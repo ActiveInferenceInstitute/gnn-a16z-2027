@@ -73,47 +73,53 @@ gnn_model:
     name: Parallelize stakeholder outreach
     meaning: "Set up meetings and coordinate across multiple stakeholders, access requests, and persuasion efforts at once."
   preference: >-
-    C favors aligned adoption: o2 (aligned adoption) is preferred to o1 (responsive
-    engagement), which is preferred to o0 (stalled and misaligned).
+    C = (-2.2, 0.0, 2.2) favors aligned adoption: o[2] (aligned adoption) is most
+    preferred, o[1] (responsive engagement) is intermediate, and o[0] (stalled and
+    misaligned) is least preferred.
   dynamics: >-
-    B makes autonomous pushing mostly stall in the blocked state, makes calling the
-    right human the strongest route from blocked coordination into responsive
-    engagement, and makes parallel stakeholder outreach especially effective at
-    turning engagement into aligned adoption and diffusion. Aligned adoption can
-    drift back toward engagement as new stakeholders must be brought in, so the
-    policy must keep re-engaging rather than assuming diffusion is permanent.
+    B makes autonomous pushing u[0] mostly stall in blocked s[0] (0.88 stays s[0]),
+    and weak after engagement. Calling the right human u[1] is the strongest route
+    from blocked s[0] to engagement s[1] (0.52) and remains a strong route from
+    engagement s[1] to aligned adoption s[2] (0.46), though weak at sustaining s[2].
+    Parallel stakeholder outreach u[2] is weak from blocked s[0] (0.62 stays s[0]),
+    competitive from engagement s[1] (0.43 to s[2]), and strongest at sustaining
+    diffusing s[2] (0.87).
   prior: >-
-    D starts with most mass on the coordination-blocked state, matching the premise
-    that enterprises face coordination-bound work that existing model intelligence
-    alone does not unlock.
+    D = (0.66, 0.21, 0.13) starts with most mass on the coordination-blocked state
+    s[0], matching the premise that enterprises face coordination-bound work that
+    existing model intelligence alone does not unlock, while keeping uncertainty over
+    engagement and diffusion.
   key_tradeoff: >-
     Continuing to push autonomously through software tools versus spending model
-    capability on persuading and coordinating the humans who hold authority and can
-    change incentives.
+    capability on persuading and coordinating the humans who hold authority, then
+    parallelizing stakeholder outreach as engagement turns into diffusion.
   horizon: 12
 active_inference:
   inference_problem: >-
-    The change agent must infer whether coordination is blocked, whether human
-    engagement is under way, or whether the change is aligned and diffusing, because
-    human responses are noisy and the model cannot directly observe whether a
-    bottleneck is an authority conflict, an incentive conflict, or simple inertia.
+    The change agent must infer whether the organization is coordination blocked
+    (s[0]), in human coordination in progress (s[1]), or coordination unlocked and
+    diffusing (s[2]), observing only noisy signals of stalled and misaligned
+    stakeholders (o[0]), responsive engagement (o[1]), or aligned adoption (o[2]).
+    A single meeting or reply does not prove that authority and incentives have
+    actually shifted, so the coordination state remains uncertain.
   epistemic_value: >-
-    Escalating to the right human and convening stakeholders produce observations
-    that reveal whether authority or incentives are the real constraint. Expected
-    state information gain favors calling the right human while coordination is
-    blocked, because that action best distinguishes a genuine coordination block
-    from a problem software tools could solve.
+    Human outreach and requests for access generate observations that distinguish
+    refusal from responsive engagement and real adoption. Information gain
+    IG(u)=I(S';O) rewards calls and parallel outreach whose responses reduce
+    uncertainty about whether the bottleneck is authority, incentives, or merely
+    missing contact rather than pushing tools that produce little new evidence.
   pragmatic_value: >-
-    C prefers aligned adoption (o2) over responsive engagement (o1) and stalled
-    misalignment (o0). Calling the right human moves blocked coordination into
-    engagement, and parallel outreach turns engagement into aligned adoption and
-    diffusion.
+    C prefers aligned adoption o[2] over responsive engagement o[1] and stalled
+    misalignment o[0]. Calling the right human u[1] moves blocked s[0] into engagement
+    s[1] and advances adoption, while parallel stakeholder outreach u[2] sustains
+    diffusion from s[2] and helps turn engagement into adoption.
   policy_reading: >-
-    The policy should call the right human while the belief is blocked, then
-    parallelize stakeholder outreach once responsiveness is inferred, with renewed
-    engagement when adoption drifts back. Autonomous pushing should rarely win; the
-    expected pattern is state-contingent switching driven by inferred coordination
-    progress.
+    A reader should expect autonomous pushing u[0] to be forgone, the policy to call
+    the right human u[1] while belief is concentrated on blocked s[0] and early
+    engagement s[1], and then switch toward parallel stakeholder outreach u[2] as
+    belief shifts to diffusing s[2]. Switching back to u[1] should occur if the belief
+    falls back to blockage, showing that the policy follows inferred coordination
+    state rather than a fixed habit.
 interoperability:
   consumes:
   - port: organizational_alignment_signal
@@ -154,10 +160,7 @@ assumptions_and_limits:
     Human responses are compressed into three stochastic state transitions, ignoring
     organizational politics, legal constraints, and multi-company diffusion.
   - >-
-    Matrix entries are hand-set illustrative priors, not estimates from enterprise
-    change programs or diffusion studies.
-  - >-
-    The v2 Active Inference refinement reshaped the transitions so that calling the
-    right human and parallel stakeholder outreach each dominate in a different
-    inferred coordination state, making the policy adaptive rather than converged
-    on one action; values remain illustrative.
+    In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so
+    calling a human, parallel outreach, and autonomous pushing have state-contingent
+    suitability; the matrix entries remain hand-set illustrative priors, not estimates
+    from enterprise change programs or diffusion studies.
