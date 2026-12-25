@@ -96,20 +96,50 @@ gnn_model:
   preference: >-
     C favors a cleared round: o2 (terms and bidders) is most preferred, o1 (qualified investor
     engagement) next, and o0 (silence or slow pipeline) least, consistent with
-    C=(-2.8, 0.5, 2.3).
+    C=(-2.6, 0.5, 2.2).
   dynamics: >-
-    B encodes how market actions move the round: manual outreach (u0) is slow and drifts back
-    toward silence, the permissioned call (u1) shifts probability mass into match-in-progress
-    and onward to a cleared round, and public listing (u2) generates some engagement but
-    leaks the for-sale signal and erodes the private-match state more than a permissioned call.
+    B is state-contingent: working the manual list (u0) is slow and drifts back toward an
+    unmatched round (0.78 stay unmatched from s0); invoking the permissioned call (u1) moves an
+    unmatched round into a permissioned match (0.82) and sustains a cleared round privately best
+    (0.50 stay, 0.46 renew match in progress); public listing (u2) converts a match in progress
+    into terms and bidders (0.76) and draws some attention from unmatched rounds (0.22 to
+    qualified engagement), but leaks the for-sale signal and erodes the private match state
+    (0.56 toward match in progress) when sustained.
   prior: >-
-    D starts with most mass on the unmatched state, reflecting the manual list-and-email
-    starting point of a seed round before any matching call exists.
+    D=(0.72, 0.19, 0.09) starts with most mass on the unmatched state and meaningful
+    uncertainty, reflecting the manual list-and-email starting point of a seed round before any
+    matching call exists.
   key_tradeoff: >-
-    A public listing maximizes exposure but signals that the company is visibly for sale,
-    whereas the permissioned call keeps the raise private and verified at the cost of relying
-    on a matching layer that must still be built; manual outreach avoids both but stays slow.
+    A public listing produces fast qualified engagement from an unmatched round but signals that
+    the company is visibly for sale and erodes a private match, whereas the permissioned call
+    keeps the raise private and verified and converts engagement into terms at the cost of
+    relying on a matching layer that must still be built; manual outreach avoids both but stays
+    slow and silent.
   horizon: 8
+active_inference:
+  inference_problem: >-
+    The founder cannot directly observe whether the round is unmatched and invisible to matching
+    capital, in a private permissioned match with verified information, or answered by terms
+    and bidders; silence, qualified engagement, and bids are noisy and delayed market readouts
+    (o0, o1, o2), so the round's stage must be inferred before choosing a route to market.
+  epistemic_value: >-
+    Invoking the permissioned call (u1) and observing qualified investor responses reveal whether
+    verification and staging are actually producing investor attention or only silence;
+    information gain IG(u)=I(S';O) rewards actions whose outcomes clarify whether the round is
+    truly unmatched, in a verified match, or clearing with terms and bidders.
+  pragmatic_value: >-
+    C=(-2.6, 0.5, 2.2) prefers terms and bidders (o2) over qualified investor engagement (o1)
+    and penalizes silence or a slow pipeline (o0); the permissioned call (u1) moves an
+    unmatched round into verified matching and sustains a cleared round, while public listing
+    (u2) converts qualified engagement into terms and bidders but leaks the for-sale signal and
+    erodes a private match, and manual list-building (u0) keeps or regresses toward silence.
+  policy_reading: >-
+    The policy should alternate between invoking the permissioned call (u1) and exposing the
+    round publicly (u2) around qualified engagement: it starts with the permissioned call when
+    the round is unmatched and to sustain a cleared round, and shifts to public exposure once a
+    match is in progress to convert qualified engagement into terms and bidders, without letting
+    the for-sale signal erode the private match. Manual list-building (u0) should rarely be
+    selected because it stays slow and silent.
 interoperability:
   consumes:
   - port: verified_company_state
@@ -155,9 +185,16 @@ assumptions_and_limits:
     The model collapses the essay's discover, verify, stage, and close workflow into three
     actions and three latent states and does not model individual investor agents.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims,
-    not estimates fitted to fundraising or venture data.
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and
+    were re-parameterized in the v2 Active Inference refinement so that the chosen route depends
+    on the inferred stage of the round; they are not estimates fitted to fundraising or venture
+    data.
   - >-
     The Demo Day prototype figures cited in the essay (roughly 2K investors, 9K+
     introductions, and 80 companies) describe the author's event and are not encoded as
     model parameters.
+  - >-
+    The v2 Active Inference refinement makes action appropriateness state-contingent and adds
+    explicit expected utility and information-gain equations; all matrix entries remain
+    illustrative, and a cleared round is modeled as decaying under sustained public exposure
+    to encode the essay's claim that being visibly for sale is a bad signal.

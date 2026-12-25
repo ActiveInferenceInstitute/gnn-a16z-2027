@@ -96,22 +96,50 @@ gnn_model:
   preference: >-
     C favors direct candidate DMs: o2 (direct DM from a top candidate) is most preferred,
     o1 (top-talent attention) next, and o0 (AI slop and silence) least, consistent with
-    C=(-2.3, 0.2, 2.6).
+    C=(-2.2, 0.35, 2.4).
   dynamics: >-
-    B encodes the attention funnel: publishing a conventional JD (u0) keeps or regresses the
-    role in the unseen state, becoming the public honeypot (u1) shifts probability mass into
-    honeypot attention, and upside-down hiring through DMs (u2) converts attention into direct
-    conversations and makes that state persist.
+    B is state-contingent: publishing a conventional JD (u0) keeps or regresses the role toward
+    being unseen; becoming the public honeypot (u1) shifts an unseen role into honeypot
+    attention (0.80) and sustains upside-down hiring best (0.55 stay, 0.40 renew attention);
+    running upside-down hiring (u2) stalls from an unseen state (0.76 back to s0), converts
+    honeypot attention into direct candidate DMs (0.75), and, when run again without replenishing
+    public presence, erodes back toward attention (0.54).
   prior: >-
-    D starts with most mass on the unseen state, reflecting the essay's starting point of
-    companies writing JDs and updating careers pages while struggling to get top talent's
-    attention.
+    D=(0.72, 0.20, 0.08) starts with most mass on the unseen state and meaningful uncertainty,
+    reflecting the essay's starting point of companies writing JDs and updating careers pages
+    while struggling to get top talent's attention.
   key_tradeoff: >-
-    A conventional job description and careers page scale cheaply but are ignored and buried
-    in AI slop, while becoming a public face and hiring upside-down through DMs and socials
-    wins attention and fit at the cost of sustained public presence and shaping roles around
-    people rather than fixed openings.
+    A conventional job description and careers page scale cheaply but are ignored and buried in
+    AI slop, while becoming a public face and hiring upside-down through DMs and socials wins
+    attention and fit at the cost of sustained public presence; repeated DM hiring without
+    replenishing attention erodes the funnel back toward mere attention.
   horizon: 16
+active_inference:
+  inference_problem: >-
+    The hiring manager cannot directly observe whether the role is unseen behind a conventional
+    job description, has become a public honeypot drawing top-talent attention, or is moving
+    into upside-down hiring through direct DMs; inbound slop, social attention, and DMs are
+    noisy signals (o0, o1, o2), so the hiring funnel state must be inferred before choosing how
+    to show up.
+  epistemic_value: >-
+    Becoming the public honeypot (u1) and posting new-media-native pitches produces attention
+    and engagement whose outcomes reveal whether top talent actually notices the role;
+    information gain IG(u)=I(S';O) rewards actions that distinguish buried, attention-drawing,
+    and DM-active funnel states.
+  pragmatic_value: >-
+    C=(-2.2, 0.35, 2.4) prefers a direct DM from a top candidate (o2) over top-talent attention
+    (o1) and penalizes AI slop and silence (o0); becoming the public honeypot moves the unseen
+    role into attention, running upside-down hiring converts attention into direct candidate
+    conversations, and maintaining public presence sustains those conversations, while a
+    conventional JD keeps or regresses to being unseen.
+  policy_reading: >-
+    The policy should behave like a honeypot funnel: when belief is dominated by being unseen
+    it chooses becoming the public honeypot (u1) instead of publishing a conventional JD (u0);
+    once top-talent attention is inferred it shifts to upside-down hiring through DMs (u2);
+    once conversations are underway it returns to public honeypot presence (u1) to keep
+    replenishing attention, switching back to DM hiring (u2) whenever attention fades.
+    Conventional JD publishing (u0) should rarely be selected because it keeps the role buried
+    in AI slop.
 interoperability:
   consumes:
   - port: candidate_attention_signal
@@ -158,8 +186,10 @@ assumptions_and_limits:
     The model compresses the essay's social media, DM, group chat, thread, and careers-page
     tactics into three actions and three latent states.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims,
-    not estimates fitted to recruiting or labor-market data.
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and
+    were re-parameterized in the v2 Active Inference refinement so that hiring actions depend on
+    the inferred attention-funnel state; they are not estimates fitted to recruiting or
+    labor-market data.
   - >-
     The model does not represent candidate quality beyond a three-state attention funnel and
     treats "the top 0.01% of engineers and operators" as the essay's descriptive phrase
