@@ -2,12 +2,13 @@
 
 # M23 — AI Safety becomes AI Security
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--4) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 23 (M23) — Containment-and-Monitor Gate](../../manuscript/figures/models/M23.png)
+
+[Figure file](../../manuscript/figures/models/M23.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The product or engineering lead must infer the agent's true safety posture: whether it is uncontained and unmonitored, contained and monitored, or verified safe deployment. Telemetry is noisy and escapes are rare, so containment status must be inferred from monitoring and testing signals rather than assumed.
+
+### Epistemic value
+
+Containing and monitoring makes agent behavior observable, and testing and hardening probes containment boundaries and model security; expected state information gain rewards the action that best separates unexpected behavior from verified safe operation before granting broad tool access.
+
+### Pragmatic value
+
+C prefers verified safe operation (o2) over contained with residual uncertainty (o1) over unexpected behavior or escape signals (o0). Containment and monitoring rescues uncontained agents, testing and hardening produces verified safe deployment, and shipping broad access from an unverified state raises escape risk.
+
+### Policy reading
+
+The policy should contain and monitor when uncontained, test and harden when contained, and widen tool access only once safety is verified, returning to containment and hardening whenever telemetry suggests containment slipped; broad shipping should not be chosen from an uncontained belief.
 
 ## Idea and request
 
@@ -62,7 +92,7 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** An AI product or engineering lead deciding how to gate an LLM or agent deployment.
 - **Preference (`C`):** C favors verified safe operation over contained uncertainty over unexpected behavior: o2 (verified safe operation) is preferred to o1 (contained with residual uncertainty), which is preferred to o0 (unexpected behavior or escape signal).
-- **Dynamics (`B`):** B makes shipping with broad tool access raise the chance of escape or unexpected behavior, containing and monitoring moves deployments into monitored containment, and testing and hardening moves contained agents toward verified safe deployment.
+- **Dynamics (`B`):** B makes shipping with broad tool access fail from an uncontained state but productively widen a verified safe deployment while occasionally reopening containment gaps, containing and monitoring moves uncontained deployments into monitored containment, and testing and hardening moves contained agents toward verified safe deployment.
 - **Prior (`D`):** D starts mostly on the uncontained and unmonitored state with some mass on contained and monitored, reflecting that many teams deploy agents before containment and monitoring are fully in place.
 - **Key tradeoff:** Shipping agents quickly with broad tool access versus spending engineering effort on containment, testing, and monitoring that keeps behavior verified as capability and tool access grow.
 - **Horizon:** 12 steps
@@ -127,17 +157,46 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether AI safety will become AI security.
 - The model represents containment, monitoring, and testing with only three hidden states and collapses the developer-stack tooling landscape into three actions.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims about containment, monitoring, and tool access, not estimates fitted to incident data.
+- Matrix entries are illustrative priors chosen in the v2 Active Inference refinement to encode state-contingent gating: containment rescues uncontained agents, testing and hardening verifies safety, and broad tool access widens only a verified deployment while reopening containment gaps; they are not estimates fitted to incident data.
 - The model does not represent the specific OpenAI container-escape incident or the behavior of any particular agent or safety product.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 4 / 3 / 5 |
+| Normalized action entropy | 0.981 |
+| Max single-action share | 0.417 |
+| Preference gain | +0.650 |
+| Mean chosen expected utility (EU) | 1.021 |
+| Mean chosen information gain (IG) | 0.226 |
+| Policy entropy (normalized mean) | 0.531 |
+| Belief entropy, initial → final | 0.797 → 0.554 (reduction +0.242) |
+| EFE recomputation max abs error | 2.30e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M23.json`](../../evidence/active_inference/M23.json). Recomputed from `evidence/models/M23/extracted.json`, `evidence/models/M23/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M23/summary.json`
+- Extracted GNN matrices: `evidence/models/M23/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M23/simulation.json`
+- Model evidence summary: `evidence/models/M23/summary.json`
+- Active-inference analysis: `evidence/active_inference/M23.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

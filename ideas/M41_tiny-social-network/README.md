@@ -2,12 +2,13 @@
 
 # M41 — The rise of the tiny social network
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--24) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | yes |
+
+## Figure
+
+![Model 41 (M41) — Tiny-Network Trust Filter](../../manuscript/figures/models/M41.png)
+
+[Figure file](../../manuscript/figures/models/M41.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The person or tiny-network product cannot directly see whether content sits in stranger/broadcast context s[0], ambiguous acquaintance context s[1], or trusted-circle context s[2]; it must infer relationship context from noisy observations o[0..2] where polished content makes noise and useful information hard to distinguish.
+
+### Epistemic value
+
+Scrolling the global feed (u[1]) can surface useful information that clarifies whether context is merely noisy or genuinely acquaintance-level, and sharing within the tiny circle (u[2]) reveals whether a trusted signal lands, so expected state information gain IG(u)=I(S';O) rewards actions that resolve relationship context.
+
+### Pragmatic value
+
+C prefers decisive trusted signal o[2] over useful information o[1] over attention-grabbing noise o[0]; u[1] filters the feed toward useful context, u[2] converts that context into trusted-circle decisions, and broadcasting u[0] pulls back toward stranger reach.
+
+### Policy reading
+
+The policy should alternate between scrolling and filtering the feed (u[1]) when context is stranger or ambiguous and sharing within the tiny circle (u[2]) once trusted context is likely; a rollout staying in one action would fail to show the barbell tradeoff between reach and trust.
 
 ## Idea and request
 
@@ -61,10 +91,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A person, or a tiny-network product acting for them, deciding whether to broadcast for reach, consume the global feed, or share and act within a small trusted circle.
-- **Preference (`C`):** C favors decisive signals from trusted relationships: o2 (decisive trusted signal) is preferred to o1 (useful information), which is preferred to o0 (attention-grabbing noise).
-- **Dynamics (`B`):** B encodes that broadcasting for reach and scrolling the global feed pull context away from the trusted circle toward stranger or broad-audience states, while sharing within the tiny circle builds trusted-circle context and shared history that tends to persist.
-- **Prior (`D`):** D starts mostly in stranger and acquaintance contexts, reflecting the past fifteen years in which social products rewarded expanding reach and feeds grew abundant.
-- **Key tradeoff:** Pursuing broad reach and abundant global-feed content versus investing in a deliberately small trusted circle whose relationship context makes content more decisive and valuable.
+- **Preference (`C`):** C is a log-preference over observations with the ordering o0 < o1 < o2: o2 (decisive trusted signal) is preferred to o1 (useful information), which is preferred to o0 (attention-grabbing noise), so content that settles plans because of who sent it is the pragmatic target.
+- **Dynamics (`B`):** B is state-contingent: broadcasting for reach (u[0]) pulls context toward stranger/broadcast s[0]; scrolling the global feed (u[1]) surfaces useful information and acquaintances from s[0] toward s[1], holds s[1], and scatters a trusted circle; sharing within the tiny circle (u[2]) partially converts ambiguous s[1] and occasional stranger context into trusted-circle s[2], and sustains s[2] with drift as attention moves on.
+- **Prior (`D`):** D places most mass on stranger and acquaintance contexts, reflecting the past fifteen years in which social products rewarded expanding reach and feeds grew abundant, but it leaves meaningful mass on trusted-circle context so trust must be inferred from who sent something and why.
+- **Key tradeoff:** Pursuing broad reach and abundant global-feed content versus investing in a deliberately small trusted circle whose relationship context makes content more decisive and valuable. The tradeoff is state contingent: scrolling is the exploratory route that can reveal trusted context, while tiny-circle sharing only compounds value once that context exists; broadcasting preserves reach but keeps relationships thin. The person must also infer whether content has crossed from noisy stranger information into trusted-circle context.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -129,15 +159,45 @@ thesis if someone tested it. They are not results observed by this project.
 - The model compresses relationship strength, trust, and shared history into three hidden states and treats the tiny circle as fixed rather than forming dynamically across users.
 - It abstracts away multi-user network effects, creator economics, moderation, and product design details.
 - Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to social engagement data.
+- This v2 Active Inference refinement adds state-contingent feed filtering, tiny-circle trust building, and reach decay dynamics plus the active_inference reading so the policy switches between feed browsing and tiny-circle sharing as beliefs change; the entries remain illustrative priors rather than fitted estimates.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 8 / 4 |
+| Normalized action entropy | 0.579 |
+| Max single-action share | 0.667 |
+| Preference gain | +0.560 |
+| Mean chosen expected utility (EU) | 0.639 |
+| Mean chosen information gain (IG) | 0.268 |
+| Policy entropy (normalized mean) | 0.171 |
+| Belief entropy, initial → final | 0.795 → 0.659 (reduction +0.136) |
+| EFE recomputation max abs error | 2.65e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M41.json`](../../evidence/active_inference/M41.json). Recomputed from `evidence/models/M41/extracted.json`, `evidence/models/M41/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M41/summary.json`
+- Extracted GNN matrices: `evidence/models/M41/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M41/simulation.json`
+- Model evidence summary: `evidence/models/M41/summary.json`
+- Active-inference analysis: `evidence/active_inference/M41.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

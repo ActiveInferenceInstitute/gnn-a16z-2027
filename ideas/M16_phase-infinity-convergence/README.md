@@ -2,12 +2,13 @@
 
 # M16 — Phase ∞: The science + services convergence
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/julie-yoo-bio-health-phase-the-science-services-convergence) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | no |
+
+## Figure
+
+![Model 16 (M16) — Phase-Infinity Evidence Loop](../../manuscript/figures/models/M16.png)
+
+[Figure file](../../manuscript/figures/models/M16.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The company leader cannot directly observe how much real-world performance visibility or evidence infrastructure the organization has; blind handoffs, real-world signals, and validated real-world evidence are noisy readouts of which stage of the science-services loop the company occupies.
+
+### Epistemic value
+
+Mining continuous health data and direct-to-patient channels produces observations that clarify whether real-world signal can support sound study design, and the information-gain term rewards data-mining steps that reduce uncertainty before a costly Phase ∞ bridge is built.
+
+### Pragmatic value
+
+C ranks validated real-world evidence above real-world signal and above blind handoff; mining real-world data first, then embedding research participation in everyday care, and then continuing to mine fresh signal is what generates durable validated evidence.
+
+### Policy reading
+
+The expected policy mines real-world data while the company is siloed, builds the Phase ∞ bridge once real-world signal is captured, then keeps mining new data to sustain validated evidence; because staying siloed erodes visibility, it should never be chosen. A policy stuck in siloed handoff, or one that builds the bridge before any signal appears, would show it is not tracking evidence quality.
 
 ## Idea and request
 
@@ -62,9 +92,9 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A healthcare product or services company leader deciding whether to stay siloed, mine real-world data, or productize the Phase ∞ bridge between science and services.
 - **Preference (`C`):** C favors validated real-world evidence: o2 (validated real-world evidence) is most preferred, o1 (real-world signal) next, and o0 (blind handoff) least preferred.
-- **Dynamics (`B`):** B encodes action-conditioned movement around the evidence loop: staying siloed lets states decay back to s0; mining real-world data moves s0 to s1 and can reach s2; building the Phase ∞ bridge moves s1 strongly to s2 and makes s2 sticky.
+- **Dynamics (`B`):** B encodes action-conditioned movement around the evidence loop: staying siloed lets visibility decay back to s0; mining real-world data moves s0 to s1 and keeps a running s2 loop fed with fresh signal; building the Phase ∞ bridge moves s1 strongly to s2 but yields little validated evidence from a siloed s0 and decays from s2 without new data. The siloed handoff is therefore a dominated status quo rather than a competing strategy.
 - **Prior (`D`):** D starts mostly in the siloed-handoff state, reflecting the essay's description of today's product companies losing sight of real-world performance.
-- **Key tradeoff:** Investing in the data, validated measures, endpoints, and partnerships needed to build the Phase ∞ bridge versus keeping the familiar siloed product handoff and leaving real-world evidence unexploited.
+- **Key tradeoff:** Investing in the data, validated measures, endpoints, and partnerships needed to build the Phase ∞ bridge versus keeping the familiar siloed product handoff and leaving real-world evidence unexploited; once continuous health data exist, the siloed handoff loses visibility faster than it preserves focus.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -125,19 +155,48 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP that formalizes the essay's evidence-loop logic; it is not an empirical forecast of healthcare market structure or a test of the thesis.
+- This is a coarse 3x3x3 categorical POMDP that formalizes the essay's evidence-loop logic; it is not an empirical forecast of healthcare market structure or a test of the thesis. Its v2 refinement makes action suitability state-contingent, so the simulated policy switches between data mining and bridge-building as beliefs change, while the siloed handoff remains a deliberately dominated status quo.
 - The model compresses clinical trial throughput, consumer data streams, direct-to-patient channels, and evidence governance into three states and three actions.
 - Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to clinical or market data.
 - Consent, security, and privacy constraints are treated as background requirements rather than explicit states or actions.
 
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 6 / 6 |
+| Normalized action entropy | 0.631 |
+| Max single-action share | 0.500 |
+| Preference gain | +0.747 |
+| Mean chosen expected utility (EU) | 0.704 |
+| Mean chosen information gain (IG) | 0.411 |
+| Policy entropy (normalized mean) | 0.202 |
+| Belief entropy, initial → final | 0.636 → 0.355 (reduction +0.281) |
+| EFE recomputation max abs error | 2.00e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M16.json`](../../evidence/active_inference/M16.json). Recomputed from `evidence/models/M16/extracted.json`, `evidence/models/M16/simulation.json`.
+
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M16/summary.json`
+- Extracted GNN matrices: `evidence/models/M16/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M16/simulation.json`
+- Model evidence summary: `evidence/models/M16/summary.json`
+- Active-inference analysis: `evidence/active_inference/M16.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

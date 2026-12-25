@@ -2,12 +2,13 @@
 
 # M14 — Model the scientist, not just the science: AI learns to do R&D
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/lisha-li-infra-model-the-scientist-not-just-the-science-ai-learns-to-do-r-and-d) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | no |
+
+## Figure
+
+![Model 14 (M14) — Scientist-Trace R&D Learner](../../manuscript/figures/models/M14.png)
+
+[Figure file](../../manuscript/figures/models/M14.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The platform cannot directly observe whether its model is merely modeling nature, has become a trace-trained R&D apprentice, or is genuinely running closed-loop R&D; it must infer capability stage from noisy progress signals such as physical bottlenecks, expert-trace gains, and R&D outcomes.
+
+### Epistemic value
+
+Trace collection and closed-loop runs produce observations that distinguish nature-only behavior from real R&D judgment, and the information-gain term rewards the investment whose readout most reduces uncertainty about the capability stage, so the platform explores before committing to a costly loop.
+
+### Pragmatic value
+
+C ranks R&D outcome gains above trace-trained progress and above the physical bottleneck; actions reach them by investing in expert-trace data early and then closing the loop with experiments so outcomes compound.
+
+### Policy reading
+
+The expected policy collects expert traces while the platform is near nature-only, shifts into closed-loop R&D once trace-trained capability is evident, then alternates nature modeling and loop runs to consolidate the closed-loop state, returning to trace collection when capability decays. A trajectory stuck in nature-only modeling, or one that runs the loop before traces exist, would show the inference is failing.
 
 ## Idea and request
 
@@ -62,9 +92,9 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** An R&D platform or AI-for-science lead choosing how to invest in modeling nature versus collecting expert R&D traces and running closed-loop experimental programs.
 - **Preference (`C`):** C favors R&D outcome gains: o2 (R&D outcome gains) is most preferred, o1 (trace-trained progress) next, and o0 (physical bottleneck) least preferred.
-- **Dynamics (`B`):** B encodes action-conditioned movement along the R&D learning path: modeling nature alone keeps the system in s0; collecting and training on expert traces moves s0 toward s1 and s1 toward s2; closed-loop R&D with experimental feedback moves s1 strongly to s2 and makes s2 sticky.
+- **Dynamics (`B`):** B encodes action-conditioned movement along the R&D learning path with one deliberate reversal: modeling nature alone holds s0 and lets trace-trained capability decay, but it consolidates s2 because it turns fresh closed-loop outcomes into better physical models; collecting and training on expert traces moves s0 to s1 and sustains s1 as expert grading arrives; closed-loop R&D moves s1 strongly to s2, barely advances from s0, and erodes s2 when repeated without new modeling.
 - **Prior (`D`):** D starts mostly in the nature-only state with some trace activity, reflecting the essay's observation that modeling nature is the natural default and R&D-trace collection has only begun.
-- **Key tradeoff:** Paying the higher cost of collecting expert R&D traces and running feedback-rich programs versus staying with cheaper nature-modeling data that remains bottlenecked by slow physical experiments.
+- **Key tradeoff:** Paying the higher cost of collecting expert R&D traces and running feedback-rich programs versus staying with cheaper nature-modeling data that remains bottlenecked by slow physical experiments; modeling nature is only a consolidating move once the loop is running, so the sequence of investments matters as much as their cost.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -125,19 +155,48 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP that formalizes the essay's R&D-learning logic; it is not an empirical forecast of AI R&D performance or a test of the thesis.
+- This is a coarse 3x3x3 categorical POMDP that formalizes the essay's R&D-learning logic; it is not an empirical forecast of AI R&D performance or a test of the thesis. Its v2 refinement makes action suitability state-contingent, so the simulated policy moves among trace collection, closed-loop R&D, and nature-modeling consolidation as beliefs about capability change.
 - The model compresses a rich data-collection and training pipeline into three states and three actions and does not represent scaling laws, data cost, or experiment design explicitly.
 - Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to lab, fab, or clinical data.
 - The feedback loop between modeling the scientist and modeling the science is represented only as a sticky high-capability state, not as a separate physical-world model.
 
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 5 / 3 / 4 |
+| Normalized action entropy | 0.981 |
+| Max single-action share | 0.417 |
+| Preference gain | +0.704 |
+| Mean chosen expected utility (EU) | 0.655 |
+| Mean chosen information gain (IG) | 0.401 |
+| Policy entropy (normalized mean) | 0.302 |
+| Belief entropy, initial → final | 0.598 → 0.304 (reduction +0.294) |
+| EFE recomputation max abs error | 1.88e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 2 distinct actions, gates PASS → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M14.json`](../../evidence/active_inference/M14.json). Recomputed from `evidence/models/M14/extracted.json`, `evidence/models/M14/simulation.json`.
+
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M14/summary.json`
+- Extracted GNN matrices: `evidence/models/M14/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M14/simulation.json`
+- Model evidence summary: `evidence/models/M14/summary.json`
+- Active-inference analysis: `evidence/active_inference/M14.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

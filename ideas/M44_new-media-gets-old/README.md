@@ -2,12 +2,13 @@
 
 # M44 — New media gets old (and that’s a good thing)
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--27) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 44 (M44) — Media-Cycle Position Tracker](../../manuscript/figures/models/M44.png)
+
+[Figure file](../../manuscript/figures/models/M44.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The cycle position of a format is hidden: it may be emerging (s0), at its apex (s1), or democratized and renewed (s2), and the operator only sees noisy novelty, saturation, and renewal signals (o0/o1/o2). The position is uncertain because timeline ubiquity, explainers, and familiarity arrive after the cycle has already turned, so observation is a lagging and noisy likelihood.
+
+### Epistemic value
+
+Observations o0/o1/o2 and the state-contingent transitions B[u] resolve which cycle position holds. Expected state information gain IG(u) = I(S';O) makes probing moves such as explaining and democratizing attractive when the belief is split between apex saturation and renewal, and reduces uncertainty as the cycle turn becomes observable.
+
+### Pragmatic value
+
+C favors o2 (democratization and renewal) over o1 (apex saturation) over o0 (novelty), with log-preference values (-1.5, 0.1, 1.9). Riding (u0) moves an emerging format toward the apex, explaining and democratizing (u1) turns apex saturation into renewed accessibility, and recycling and pioneering (u2) sustains the democratized-and-renewed state and occasionally starts the next cycle.
+
+### Policy reading
+
+The policy should read as a state-contingent cycle: ride the current format (u0) when belief favors the emerging state s0, explain and democratize (u1) when belief favors apex saturation s1, and recycle and pioneer (u2) when belief favors democratized renewal s2. When the cycle turns back to a new emerging format, the policy should switch to riding again; when the position is ambiguous, information gain should keep the explanatory probe in play rather than collapsing onto a single action.
 
 ## Idea and request
 
@@ -63,9 +93,9 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A media creator or strategy lead choosing a cycle move for a format as it matures.
 - **Preference (`C`):** C favors o2 (democratization and renewal) over o1 (apex saturation) over o0 (novelty), with log-preference values (-1.5, 0.1, 1.9), consistent with the essay's claim that getting old is a good thing.
-- **Dynamics (`B`):** B lets riding the current format hold the apex, while explaining and democratizing and recycling and pioneering both move an apex format toward the democratized-and-renewed state; recycling and pioneering moves renewal back toward an emerging format.
+- **Dynamics (`B`):** B is stage-matched to the cycle. Riding (u0) is best from the emerging state (s0), moving a format toward the apex (s1) with probability 0.55 and holding apex saturation with 0.82 from s1. Explaining and democratizing (u1) is the strongest route from the apex to democratized-and-renewed (s2) at 0.55, while staying emerging with 0.70 from s0. Recycling and pioneering (u2) best sustains democratization and renewal (0.80 at s2) and occasionally turns the cycle into a new emerging format (0.17 to s0), but is mostly ineffective at s0 and s1. Democratized formats can drift back to saturation under u0 (0.30) or u1 (0.45).
 - **Prior (`D`):** D places most mass on the apex state because the essay predicts that 2027 marks the apex of the current new media cycle.
-- **Key tradeoff:** Exploiting the current format at its apex versus spending effort explaining it or recycling and pioneering the next cycle before the turn is clear.
+- **Key tradeoff:** Exploiting the current format at its apex versus spending effort explaining and democratizing it or recycling and pioneering the next cycle; the model also trades immediate cycle gains against information gained by probing whether the apex has already turned.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -126,19 +156,48 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
+- This is a coarse 3x3x3 categorical POMDP, refined in the v2 Active Inference pass to make cycle moves state-contingent; it is not an empirical forecast or a test of the thesis.
 - The media cycle is compressed to three states and three actions; historical examples such as New Journalism and repeated pivots to video are not modeled separately.
 - The preference ordering treats democratization and renewal as preferred to apex saturation and novelty, following the essay's claim that getting old is good.
 - Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to media-audience data.
 
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 2 / 5 / 5 |
+| Normalized action entropy | 0.936 |
+| Max single-action share | 0.417 |
+| Preference gain | +0.217 |
+| Mean chosen expected utility (EU) | 0.496 |
+| Mean chosen information gain (IG) | 0.310 |
+| Policy entropy (normalized mean) | 0.368 |
+| Belief entropy, initial → final | 0.423 → 0.540 (reduction -0.117) |
+| EFE recomputation max abs error | 1.70e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 2 distinct actions, gates FAIL → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M44.json`](../../evidence/active_inference/M44.json). Recomputed from `evidence/models/M44/extracted.json`, `evidence/models/M44/simulation.json`.
+
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M44/summary.json`
+- Extracted GNN matrices: `evidence/models/M44/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M44/simulation.json`
+- Model evidence summary: `evidence/models/M44/summary.json`
+- Active-inference analysis: `evidence/active_inference/M44.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

@@ -2,12 +2,13 @@
 
 # M07 — Every team operates like engineering
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/seema-amble-apps-every-team-operates-like-engineering) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | no |
+
+## Figure
+
+![Model 7 (M07) — Goal-to-Experiment Business Loop](../../manuscript/figures/models/M07.png)
+
+[Figure file](../../manuscript/figures/models/M07.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The agent must infer whether the business goal is actually off-target and uncalibrated (s[0]), has a promising candidate under live test (s[1]), or has a validated outcome (s[2]), but it observes only noisy experiment evidence: a prediction-reality gap (o[0]), an unconfirmed signal (o[1]), or validated progress (o[2]). Simulation and partial pilots make this state genuinely uncertain because predicted and actual outcomes can diverge.
+
+### Epistemic value
+
+Simulating many candidates and running a limited live pilot resolve the ambiguity between uncalibrated hypotheses and genuine lift. Information gain IG(u)=I(S';O) rewards probes that produce observations separating s[0], s[1], and s[2], so the agent keeps testing when the evidence is ambiguous rather than trusting a stale prediction.
+
+### Pragmatic value
+
+C prefers validated goal progress o[2] to a promising unconfirmed signal o[1] and a prediction-reality gap o[0]. Simulation moves s[0] toward s[1], a live pilot moves s[1] toward s[2], and scaling u[2] preserves s[2], while premature scaling from s[0] or s[1] is likely to waste budget and regress.
+
+### Policy reading
+
+A reader should expect a state-contingent loop: simulation while the belief is concentrated on uncalibrated s[0], live piloting once belief shifts to promising s[1], and scaling once s[2] is credible, with occasional returns to simulation when a validated state is disturbed or uncertainty rises. A single action chosen at every timestep would indicate the belief is not driving policy.
 
 ## Idea and request
 
@@ -62,10 +92,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** An experiment-orchestrating agent, or the business experiment system guiding it, that pursues a measurable business goal and chooses how to spend the next unit of effort.
-- **Preference (`C`):** C favors validated progress toward the business goal: o2 (validated goal progress) is preferred to o1 (promising but unconfirmed signal), which is preferred to o0 (prediction-reality gap).
-- **Dynamics (`B`):** B makes simulated experiments strong at exploring from the off-target state but weak at final validation, makes a small live pilot the main path from promising candidate to validated outcome, and makes premature scaling from an unvalidated state likely to waste budget and regress.
-- **Prior (`D`):** D places most mass on the off-target and uncalibrated state because a new business goal begins with untested hypotheses and simulations that are not yet trusted.
-- **Key tradeoff:** Spending cheap simulated iterations to search broadly versus paying for live pilots and full rollouts that can actually validate a move against real customer outcomes.
+- **Preference (`C`):** C = (-2.2, -0.1, 2.2) favors validated progress toward the business goal: o[2] (validated goal progress) is most preferred, o[1] (promising but unconfirmed signal) is intermediate, and o[0] (prediction-reality gap) is least preferred.
+- **Dynamics (`B`):** B makes simulation u[0] the strong probe from off-target s[0] toward promising candidate s[1] (0.78) and keeps a live candidate in s[1] (0.70), but it disturbs a validated outcome s[2] (only 0.35 stay). A small live pilot u[1] is weak from uncalibrated s[0] (0.55 stays s[0]) but strongly validates from s[1] (0.77 to s[2]) while disturbing s[2]. Scaling u[2] is premature from s[0]/s[1] and most often regresses or leaves them unvalidated, but strongly maintains validated s[2] (0.85).
+- **Prior (`D`):** D = (0.66, 0.22, 0.12) places most mass on the off-target and uncalibrated state s[0] because a new business goal begins with untested hypotheses and simulations that are not yet trusted, while retaining meaningful uncertainty over s[1] and s[2].
+- **Key tradeoff:** Spending cheap simulated iterations to search broadly, versus paying for live pilots that validate a candidate, versus avoiding unnecessary simulation or premature scaling once an outcome is validated.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -128,16 +158,45 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - The essay's preconditions (measurable outcomes, enough history for a believable simulation, and more options than anyone has time to try) are assumed rather than modeled.
-- Matrix entries are hand-set illustrative priors, not fitted parameters, and the model collapses diverse business functions and experiment types into three hidden states, three observation classes, and three actions.
+- In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so that simulation, piloting, and scaling have state-contingent suitability; the entries remain hand-set illustrative priors, not fitted parameters, and the model collapses diverse business functions and experiment types into three hidden states, three observation classes, and three actions.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 3 / 5 / 4 |
+| Normalized action entropy | 0.981 |
+| Max single-action share | 0.417 |
+| Preference gain | +0.690 |
+| Mean chosen expected utility (EU) | 0.586 |
+| Mean chosen information gain (IG) | 0.277 |
+| Policy entropy (normalized mean) | 0.109 |
+| Belief entropy, initial → final | 0.246 → 0.355 (reduction -0.109) |
+| EFE recomputation max abs error | 2.77e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 2 distinct actions, gates PASS → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M07.json`](../../evidence/active_inference/M07.json). Recomputed from `evidence/models/M07/extracted.json`, `evidence/models/M07/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M07/summary.json`
+- Extracted GNN matrices: `evidence/models/M07/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M07/simulation.json`
+- Model evidence summary: `evidence/models/M07/summary.json`
+- Active-inference analysis: `evidence/active_inference/M07.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

@@ -2,12 +2,13 @@
 
 # M46 — We’re entering the fourth age of orality
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--29) — [article](https://a16z.com/newsletter/big-ideas-2027-part-2/) — published 2026-12-16 |
 | Idea kind | `prediction` |
 | Call to builders | no |
+
+## Figure
+
+![Model 46 (M46) — Voice-to-Writing Thought Loop](../../manuscript/figures/models/M46.png)
+
+[Figure file](../../manuscript/figures/models/M46.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The thinker cannot directly observe whether thought is still raw spoken thought (s0), machine-mediated writing (s1), or analytically distanced writing (s2), and must infer it from noisy oral, machine-mediated, and analytical signals (o0/o1/o2). The form is uncertain because the machine's composition can mask analytical structure, and spoken output can occasionally look structured.
+
+### Epistemic value
+
+Observations o0/o1/o2 and the state-contingent transitions B[u] resolve which thought form is active. Expected state information gain IG(u) = I(S';O) makes composing and step-back editing attractive when the thinker is unsure whether output is merely machine-mediated or truly analytical, and sharpens the belief before dictating freely from an assumed analytical state.
+
+### Pragmatic value
+
+C favors o2 (analytical signal) over o1 (machine-mediated signal) over o0 (raw oral signal), with log-preference values (-1.8, 0.3, 1.5). Letting the machine compose (u1) moves spoken thought into machine-mediated writing, stepping back and editing (u2) moves machine-mediated writing into analytical distance, and dictating freely (u0) sustains analytical distance once a literate mind has it.
+
+### Policy reading
+
+The policy should read as a state-contingent thought loop: let the machine compose (u1) when belief favors spoken thought s0, step back and edit (u2) when belief favors machine-mediated writing s1, and dictate freely (u0) once belief favors analytically distanced writing s2. When dictation or over-editing slips back to s1 or s0, the policy should switch back to editing or composition; when thought form is ambiguous, information gain should keep composing and editing probes in play rather than collapsing onto one action.
 
 ## Idea and request
 
@@ -63,9 +93,9 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A thinker or writer choosing how much to speak, let the machine mediate, or step back and edit while working in the fourth age of orality.
 - **Preference (`C`):** C favors o2 (analytical signal) over o1 (machine-mediated signal) over o0 (raw oral signal), with log-preference values (-1.8, 0.3, 1.5), reflecting the essay's attention to writing's analytical distance.
-- **Dynamics (`B`):** B makes free dictation preserve spoken thinking, lets the machine mediate speech into machine-mediated writing, and makes stepping back and editing the strongest route to analytically distanced writing; the analytical state persists unless it is deliberately abandoned.
+- **Dynamics (`B`):** B is stage-matched to the thought loop. Letting the machine compose (u1) is best from spoken thought (s0), moving it into machine-mediated writing (s1) with probability 0.55; stepping back and editing (u2) is best from s1, moving into analytically distanced writing (s2) with 0.55; dictating freely (u0) is best on established analytical distance, sustaining s2 with 0.85 while occasionally slipping back toward machine-mediated (0.11) or oral (0.04) thought. At the wrong stage dictation stays oral (0.75 from s0) or regresses (0.35 to s0 from s1), while composition or editing rarely create analytical distance from s0: composition reaches s2 only 0.05 and editing stays at s0 with 0.65.
 - **Prior (`D`):** D starts mostly in spoken thought, because the essay observes that more people are prompting and writing by voice and the fourth age begins with speech becoming writing.
-- **Key tradeoff:** The ease of thinking out loud and letting the machine compose versus the effort of stepping back to edit and preserve writing's analytical distance.
+- **Key tradeoff:** The ease of thinking out loud and letting the machine compose versus the effort of stepping back to edit and preserve writing's analytical distance; the model also trades immediate analytical gains against the information gained by probing an uncertain thought form.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -88,7 +118,7 @@ model card is the structured summary from `section.yaml`.
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Dictate freely | Speak or prompt out loud and let the speech be additive, redundant, and looping. |
+| 0 | Dictate freely | Speak or prompt out loud; from raw spoken thought this loops orally, but once analytical distance is established a literate mind can keep its structure while dictating, as the essay notes Milton did. |
 | 1 | Let the machine compose | Use the model to transcribe, compose, or turn text into audio, producing a fresh performance each time. |
 | 2 | Step back and edit | Apply writing's discipline and analytical distance to shape speech into crystalline writing. |
 
@@ -127,19 +157,48 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
+- This is a coarse 3x3x3 categorical POMDP, refined in the v2 Active Inference pass to make the thought loop state-contingent and to let free dictation sustain analytical distance for a literate mind; it is not an empirical forecast or a test of the thesis.
 - The model compresses the essay's four oralities, Ong's history, and the listening shift into three states and three actions; it does not model a long historical transition.
 - Preference ordering favors analytical distance, but the essay also notes that the worry is old and that Milton dictated Paradise Lost; the model does not settle that debate.
 - Matrix entries are illustrative priors chosen to encode the essay's qualitative claims, not measured estimates of writing quality or thought.
 
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 4 / 4 / 4 |
+| Normalized action entropy | 1.000 |
+| Max single-action share | 0.333 |
+| Preference gain | +0.532 |
+| Mean chosen expected utility (EU) | 0.400 |
+| Mean chosen information gain (IG) | 0.277 |
+| Policy entropy (normalized mean) | 0.415 |
+| Belief entropy, initial → final | 0.837 → 0.567 (reduction +0.270) |
+| EFE recomputation max abs error | 1.82e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M46.json`](../../evidence/active_inference/M46.json). Recomputed from `evidence/models/M46/extracted.json`, `evidence/models/M46/simulation.json`.
+
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M46/summary.json`
+- Extracted GNN matrices: `evidence/models/M46/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M46/simulation.json`
+- Model evidence summary: `evidence/models/M46/summary.json`
+- Active-inference analysis: `evidence/active_inference/M46.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

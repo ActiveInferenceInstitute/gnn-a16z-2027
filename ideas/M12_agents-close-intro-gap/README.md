@@ -2,12 +2,13 @@
 
 # M12 — Agents close the gap between people who should know each other
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/erik-torenberg-new-media-agents-close-the-gap-between-people-who-should-know-each-other) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | no |
+
+## Figure
+
+![Model 12 (M12) — Mutual-Consent Introduction Agent](../../manuscript/figures/models/M12.png)
+
+[Figure file](../../manuscript/figures/models/M12.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The introduction agent must infer whether an overlap is still unsurfaced (s[0]), has been identified while consent remains unconfirmed (s[1]), or has confirmed mutual consent (s[2]), observing only noisy signals: no overlap or decline (o[0]), a one-sided or uncertain signal (o[1]), or a mutual yes (o[2]). A promising overlap in context does not show whether the other person would actually welcome an introduction.
+
+### Epistemic value
+
+Scanning and private agent-to-agent comparison produce observations that separate true mutual interest from a one-sided or uncertain signal. Information gain IG(u)=I(S';O) rewards private comparisons that resolve consent uncertainty and discourages premature introductions that generate only decline evidence.
+
+### Pragmatic value
+
+C prefers a mutual yes o[2] over a one-sided signal o[1] and no overlap or decline o[0]. Scanning u[0] moves unsurfaced s[0] to identified overlap s[1], private comparison u[1] moves s[1] to confirmed mutual consent s[2], and making the introduction u[2] maintains s[2] while early introductions regress.
+
+### Policy reading
+
+A reader should expect the agent to scan while belief is concentrated on unsurfaced overlap s[0], switch to private agent-to-agent comparison once an overlap is identified in s[1], and make the introduction only once mutual consent s[2] is credible, returning to comparison if consent becomes uncertain again. Premature introductions or scanning at every step would indicate the agent is not conditioning on inferred consent.
 
 ## Idea and request
 
@@ -62,9 +92,9 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A personal introduction agent, for one side of a potential match or the brokering layer coordinating both, deciding how to advance a potential introduction.
-- **Preference (`C`):** C favors mutual consent: o2 (mutual yes) is preferred to o1 (one-sided or uncertain signal), which is preferred to o0 (no overlap or decline).
-- **Dynamics (`B`):** B makes broad scanning the main route from unsurfaced overlap to an identified match, makes private agent-to-agent comparison the strongest route from identified overlap to confirmed mutual consent, and makes making an introduction early, without confirmed consent, likely to be declined and regress toward no overlap, while introductions with mutual consent persist.
-- **Prior (`D`):** D starts with most mass on the unsurfaced-overlap state, reflecting the claim that most people who should know each other have not met and that discovery usually depends on luck.
+- **Preference (`C`):** C = (-2.3, 0.1, 2.3) favors mutual consent: o[2] (mutual yes) is most preferred, o[1] (one-sided or uncertain signal) is intermediate, and o[0] (no overlap or decline) is least preferred.
+- **Dynamics (`B`):** B makes broad scanning u[0] the strongest route from unsurfaced overlap s[0] to an identified match s[1] (0.58) and keeps s[1] under review (0.60), though it erodes confirmed consent s[2]. Private agent-to-agent comparison u[1] is modest from s[0] (0.40 to s[1]) but is the strongest route from identified overlap s[1] to confirmed mutual consent s[2] (0.62), while disturbing s[2]. Making the introduction u[2] early from s[0] or s[1] risks decline and regresses (0.40 from s[1] to s[0]), but strongly maintains mutual consent s[2] (0.87).
+- **Prior (`D`):** D = (0.66, 0.22, 0.12) starts with most mass on the unsurfaced-overlap state s[0], reflecting the claim that most people who should know each other have not met and that discovery usually depends on luck, while retaining uncertainty over identified overlap and consent.
 - **Key tradeoff:** Scanning broadly and making introductions quickly to capture opportunities versus doing private agent-to-agent consent checks and withholding the intro unless both sides would say yes, protecting scarce attention and trust.
 - **Horizon:** 12 steps
 
@@ -129,16 +159,45 @@ thesis if someone tested it. They are not results observed by this project.
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - The model assumes both people have agents that know enough context and can speak privately; adoption, privacy, and data-sharing constraints are not modeled.
 - Trust and community values such as invite-only launches and strong community norms are folded into observation probabilities rather than modeled as separate hidden states.
-- Matrix entries are hand-set illustrative priors, not measured introduction or consent rates.
+- In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so scanning, private comparison, and introduction-making have state-contingent suitability; the matrix entries remain hand-set illustrative priors, not measured introduction or consent rates.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 3 of 3 |
+| Action counts (u0 / u1 / u2) | 3 / 3 / 6 |
+| Normalized action entropy | 0.946 |
+| Max single-action share | 0.500 |
+| Preference gain | +1.115 |
+| Mean chosen expected utility (EU) | 0.578 |
+| Mean chosen information gain (IG) | 0.328 |
+| Policy entropy (normalized mean) | 0.269 |
+| Belief entropy, initial → final | 0.233 → 0.814 (reduction -0.581) |
+| EFE recomputation max abs error | 2.54e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 3 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M12.json`](../../evidence/active_inference/M12.json). Recomputed from `evidence/models/M12/extracted.json`, `evidence/models/M12/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M12/summary.json`
+- Extracted GNN matrices: `evidence/models/M12/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M12/simulation.json`
+- Model evidence summary: `evidence/models/M12/summary.json`
+- Active-inference analysis: `evidence/active_inference/M12.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.

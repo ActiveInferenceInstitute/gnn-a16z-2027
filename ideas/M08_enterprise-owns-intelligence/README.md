@@ -2,12 +2,13 @@
 
 # M08 — In 2027, enterprises will take back ownership of their intelligence
 
-> **Generated file.** This page is generated from [`section.yaml`](section.yaml) and
-> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
-> `scripts/build_repo.py`. Do not edit it by hand: edit `section.yaml` (and
-> `model.gnn.md` for GNN matrices) and rerun the builder.
+> **Generated file (v2 catalog).** This page is generated from [`section.yaml`](section.yaml)
+> and frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml) by
+> `scripts/build_repo.py`, including the v2 Active Inference reading and committed
+> diagnostics. Do not edit it by hand: edit `section.yaml` (and `model.gnn.md` for GNN
+> matrices), then rerun the builder.
 
-[Ideas catalog](../README.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md) · [Verification](../../docs/verification.md)
+[Ideas catalog](../README.md) · [Active inference metrics](../../docs/active_inference_metrics.md) · [Visualization](../../docs/visualization.md) · [Authoring guide](../../docs/model_authoring.md) · [Claims and limits](../../docs/claims_and_limits.md)
 
 ## Metadata
 
@@ -25,6 +26,35 @@
 | Source | [source anchor](https://www.a16z.news/i/229501557/angela-strange-and-james-da-costa-apps-in-2027-enterprises-will-take-back-ownership-of-their-intelligence) — [article](https://www.a16z.news/p/big-ideas-2027-part-1) — published 2026-12-16 |
 | Idea kind | `prediction_and_prescription` |
 | Call to builders | no |
+
+## Figure
+
+![Model 8 (M08) — Sovereign Enterprise Reward Model](../../manuscript/figures/models/M08.png)
+
+[Figure file](../../manuscript/figures/models/M08.png) · Six-panel evidence-grounded
+visualization of the GNN generative model, closed-loop belief updating, and
+active-inference diagnostics. Illustrative model mechanics, not an empirical forecast.
+
+## Active inference reading
+
+This reading is the model author's explanation of how the illustrative model performs
+Active Inference; it is design intent, not a result.
+
+### Inference problem
+
+The enterprise AI lead must infer whether the company is still generic and moat-exposed (s[0]), has a proprietary reward model in calibration (s[1]), or has achieved sovereign specialized intelligence (s[2]), observing only noisy signals: a data and rubric gap (o[0]), specialization gains emerging (o[1]), or defensible performance (o[2]). Internal evaluation on the firm's own tasks is uncertain, so the true state of defensibility cannot be read directly.
+
+### Epistemic value
+
+Building the reward model and testing it on the company's own book of business resolve whether apparent gains are real specialization or just a generic baseline. Information gain IG(u)=I(S';O) rewards evaluations and deployments whose observations separate s[0], s[1], and s[2], so the agent does not confuse calibration signals with defensible performance.
+
+### Pragmatic value
+
+C prefers defensible performance o[2] to emerging gains o[1] and a data and rubric gap o[0]. Building the reward model u[1] moves generic s[0] into calibration s[1], production deployment u[2] moves s[1] into sovereign s[2] and preserves it, while sharing data or renting generic AI u[0] preserves or restores the moat-exposed state.
+
+### Policy reading
+
+A reader should expect the policy to build the proprietary reward model while the belief is concentrated on generic s[0], then switch to deploy-and-refine once calibration s[1] or sovereignty s[2] becomes credible, and return to building if the belief slips back toward generic. Rent-or-share u[0] should remain unpursued because it never moves the system toward preferred observations.
 
 ## Idea and request
 
@@ -62,10 +92,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** An enterprise AI lead, working with a vertical AI partner, deciding how to build and deploy intelligence on the company's proprietary data.
-- **Preference (`C`):** C favors defensible specialized performance: o2 (defensible performance) is preferred to o1 (specialization gains emerging), which is preferred to o0 (data and rubric gap).
-- **Dynamics (`B`):** B makes sharing data or renting generic AI likely to keep or return the enterprise to the generic moat-exposed state, makes building a proprietary reward model the main path into calibration, and makes production deployment the strongest path from calibration to sovereign specialized intelligence; premature deployment from the generic state yields only modest gains.
-- **Prior (`D`):** D starts heavily on the generic and moat-exposed state, reflecting the premise that enterprises have abundant intelligence available yet still struggle because agents lack key data and well-defined success rubrics.
-- **Key tradeoff:** Renting generic intelligence quickly by sharing data with an AI lab versus investing in proprietary data preparation, employee-defined rubrics, and a specialized model that keeps the moat and lowers cost.
+- **Preference (`C`):** C = (-2.3, -0.1, 2.2) favors defensible specialized performance: o[2] (defensible performance) is most preferred, o[1] (specialization gains emerging) is intermediate, and o[0] (data and rubric gap) is least preferred.
+- **Dynamics (`B`):** B makes sharing data or renting generic AI u[0] keep or return the enterprise to the generic moat-exposed state s[0] (0.90 from s[0]) and erode calibration and sovereign intelligence. Building a proprietary reward model u[1] is the main path from generic s[0] into calibration s[1] (0.47) and can advance calibration toward s[2] (0.30), but it disturbs s[2]. Deploying and refining in production u[2] is premature from s[0] (0.78 stays s[0]), is the strongest path from calibration s[1] to sovereign intelligence s[2] (0.45), and strongly maintains s[2] (0.84).
+- **Prior (`D`):** D = (0.67, 0.21, 0.12) starts heavily on the generic and moat-exposed state s[0], reflecting the premise that enterprises have abundant intelligence available yet still struggle because agents lack key data and well-defined success rubrics, while leaving uncertainty over calibration and sovereignty.
+- **Key tradeoff:** Renting generic intelligence quickly by sharing data with an AI lab versus investing in proprietary data preparation, employee-defined rubrics, and a specialized model that keeps the moat and lowers cost as calibration progresses into production.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -128,16 +158,45 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - The essay names insurance, legal, compliance, and payments as illustrative verticals; the model abstracts away industry differences and the make-versus- partner choice.
-- Matrix entries are hand-set illustrative priors designed around the essay's claims about data moats, rubrics, and specialization, not fitted to any enterprise dataset or benchmark.
+- In this v2 Active Inference refinement, A, B, C, D, and E were redesigned so building, production deployment, and renting have state-contingent suitability; the entries remain hand-set illustrative priors designed around the essay's claims about data moats, rubrics, and specialization, not fitted to any enterprise dataset or benchmark.
+
+## Active inference evidence (v2)
+
+| Diagnostic | Value |
+| --- | --- |
+| Distinct actions (of 3) | 2 of 3 |
+| Action counts (u0 / u1 / u2) | 0 / 4 / 8 |
+| Normalized action entropy | 0.579 |
+| Max single-action share | 0.667 |
+| Preference gain | +0.737 |
+| Mean chosen expected utility (EU) | 0.229 |
+| Mean chosen information gain (IG) | 0.307 |
+| Policy entropy (normalized mean) | 0.036 |
+| Belief entropy, initial → final | 0.246 → 0.464 (reduction -0.218) |
+| EFE recomputation max abs error | 3.21e-07 |
+| Thresholds | **PASS** (4 of 4 checks) |
+| Gates | distinct actions >= 2: pass; max action share <= 0.8: pass; preference gain > 0: pass; EFE recomputation <= 0.01: pass |
+
+Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
+rollout: model mechanics, not an empirical forecast. Definitions and sign
+conventions are in [`docs/active_inference_metrics.md`](../../docs/active_inference_metrics.md);
+the corpus view is [`fig_active_inference_dashboard.png`](../../manuscript/figures/fig_active_inference_dashboard.png).
+
+Baseline contrast: v1 baseline: 1 distinct action, gates FAIL → v2: 2 distinct actions, gates PASS.
+
+Per-model analysis: [`evidence/active_inference/M08.json`](../../evidence/active_inference/M08.json). Recomputed from `evidence/models/M08/extracted.json`, `evidence/models/M08/simulation.json`.
 
 ## Evidence
 
-Repository-relative paths:
+Repository-relative paths for the raw records behind the diagnostics above:
 
 - Evidence guide: `evidence/README.md`
-- Model evidence path: `evidence/models/M08/summary.json`
+- Extracted GNN matrices: `evidence/models/M08/extracted.json`
+- Seeded PyMDP rollout: `evidence/models/M08/simulation.json`
+- Model evidence summary: `evidence/models/M08/summary.json`
+- Active-inference analysis: `evidence/active_inference/M08.json`
 
-These are paths only. This generated README does not report, summarize, or assert
-any validation, simulation, or interoperability result; read the evidence files
-for outputs of actual runs, and see [`docs/verification.md`](../../docs/verification.md)
-for the verification ladder.
+Diagnostics are copied from the committed analysis files rather than recomputed by
+the catalog builder. Read the files for full records, see
+[`docs/verification.md`](../../docs/verification.md) for the verification ladder, and
+[`docs/claims_and_limits.md`](../../docs/claims_and_limits.md) for scope.
