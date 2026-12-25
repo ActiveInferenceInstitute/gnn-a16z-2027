@@ -150,14 +150,14 @@ POMDP}, \xmpquote{reproducible research}, \xmpquote{a16z Big Ideas
   pdfcreator={LaTeX via pandoc}}
 
 \ifXeTeX
-\special{pdf:trailerid [ <9b1844054a9781dc8003cc1d8a18e5b8> <9b1844054a9781dc8003cc1d8a18e5b8> ]}
+\special{pdf:trailerid [ <80a7685f97d1c01f68357dbd8924d08c> <80a7685f97d1c01f68357dbd8924d08c> ]}
 \fi
 \ifPDFTeX
 \pdftrailerid{}
-\pdftrailer{/ID [ <9b1844054a9781dc8003cc1d8a18e5b8> <9b1844054a9781dc8003cc1d8a18e5b8> ]}
+\pdftrailer{/ID [ <80a7685f97d1c01f68357dbd8924d08c> <80a7685f97d1c01f68357dbd8924d08c> ]}
 \fi
 \ifLuaTeX
-\pdfvariable trailerid {[ <9b1844054a9781dc8003cc1d8a18e5b8> <9b1844054a9781dc8003cc1d8a18e5b8> ]}
+\pdfvariable trailerid {[ <80a7685f97d1c01f68357dbd8924d08c> <80a7685f97d1c01f68357dbd8924d08c> ]}
 \fi
 
 \title{Forty-Six Ideas as Formal Decision Models: A Reproducible GNN
@@ -220,7 +220,7 @@ paper embeds 49 evidence-grounded figures: three summary figures (corpus
 map, active-inference dashboard, and interoperability chains) and one
 six-panel figure for each model. In the interoperability evaluation, 11
 interoperability chains covered 46 of 46 models with mean edge response
-rate 0.081 (range 0.005--0.214).
+rate 0.099 (range 0.026--0.208).
 
 \textbf{Limitations and conclusion.} The models are coarse, illustrative
 formalizations of each essay's decision structure, not empirical
@@ -1136,9 +1136,9 @@ Summary metric & Value \\
 Chains & 11 \\
 Section loops & 6 \\
 Spanning loops & 5 \\
-Mean edge response rate & 0.081 \\
-Minimum edge response rate & 0.005 \\
-Maximum edge response rate & 0.214 \\
+Mean edge response rate & 0.099 \\
+Minimum edge response rate & 0.026 \\
+Maximum edge response rate & 0.208 \\
 \end{longtable}
 }
 
@@ -1151,58 +1151,58 @@ order.
   \texttt{section-1-intelligence-gets-physical} --- \emph{Section 1 ---
   Intelligence Gets Physical: from cost-down volume to bits-to-atoms}
   (section\_loop; 5 models: M01 → M02 → M03 → M04 → M05; 24 steps; seeds
-  0--7; mean response rate 0.059).
+  0--7; mean response rate 0.078).
 \item
   \texttt{section-2-the-company-that-learns} --- \emph{Section 2 --- The
   Company That Learns: from self-improving harnesses to frontier swarms}
   (section\_loop; 8 models: M06 → M07 → M08 → M09 → M10 → M11 → M12 →
-  M13; 24 steps; seeds 0--7; mean response rate 0.069).
+  M13; 24 steps; seeds 0--7; mean response rate 0.134).
 \item
   \texttt{section-3-life-reengineered} --- \emph{Section 3 --- Life,
   Reengineered: from R\&D traces to a paradigm probe} (section\_loop; 8
   models: M14 → M15 → M16 → M17 → M18 → M19 → M20 → M21; 24 steps; seeds
-  0--7; mean response rate 0.092).
+  0--7; mean response rate 0.116).
 \item
   \texttt{section-4-trust-under-fire} --- \emph{Section 4 --- Trust
   Under Fire: from continuous efficacy to costly agentic hacking}
   (section\_loop; 7 models: M22 → M23 → M24 → M25 → M26 → M27 → M28; 24
-  steps; seeds 0--7; mean response rate 0.050).
+  steps; seeds 0--7; mean response rate 0.097).
 \item
   \texttt{section-5-the-new-founder-class} --- \emph{Section 5 --- The
   New Founder Class: from student launch to revision-history hiring}
   (section\_loop; 8 models: M29 → M30 → M31 → M32 → M33 → M34 → M35 →
-  M36; 24 steps; seeds 0--7; mean response rate 0.118).
+  M36; 24 steps; seeds 0--7; mean response rate 0.106).
 \item
   \texttt{section-6-what-we-buy-watch-and-play} --- \emph{Section 6 ---
   What We Buy, Watch, and Play: from immersive experience to thought
   made audible} (section\_loop; 10 models: M37 → M38 → M39 → M40 → M41 →
   M42 → M43 → M44 → M45 → M46; 24 steps; seeds 0--7; mean response rate
-  0.064).
+  0.071).
 \item
   \texttt{spanning-trustworthy-atoms} --- \emph{Trustworthy atoms:
   authority, defense, and moat across the hardware stack}
   (spanning\_loop; 5 models: M01 → M10 → M22 → M28 → M24; 24 steps;
-  seeds 0--7; mean response rate 0.056).
+  seeds 0--7; mean response rate 0.100).
 \item
   \texttt{spanning-science-to-care} --- \emph{From R\&D traces to the
   clinic and back: containment, evidence, and inverse questions}
   (spanning\_loop; 6 models: M14 → M06 → M23 → M16 → M17 → M19; 24
-  steps; seeds 0--7; mean response rate 0.094).
+  steps; seeds 0--7; mean response rate 0.089).
 \item
   \texttt{spanning-agent-economy} --- \emph{The agent-to-agent economy:
   coordination, delegation, marketplaces, and consent} (spanning\_loop;
   6 models: M09 → M10 → M40 → M39 → M41 → M12; 24 steps; seeds 0--7;
-  mean response rate 0.075).
+  mean response rate 0.100).
 \item
   \texttt{spanning-verifiable-software-to-capital} --- \emph{From formal
   specs to fundraise calls: verifiable software as market
   infrastructure} (spanning\_loop; 5 models: M25 → M27 → M10 → M40 →
-  M33; 24 steps; seeds 0--7; mean response rate 0.102).
+  M33; 24 steps; seeds 0--7; mean response rate 0.103).
 \item
   \texttt{spanning-attention-to-capital} --- \emph{Attention, process,
   and capital: how public signals become verified traction}
   (spanning\_loop; 6 models: M35 → M43 → M44 → M36 → M34 → M33; 24
-  steps; seeds 0--7; mean response rate 0.106).
+  steps; seeds 0--7; mean response rate 0.094).
 \end{itemize}
 
 The chains comprise 63 edges in total; edge mappings, rationales, and
@@ -6172,11 +6172,11 @@ forcing every argument into identical prose.
 show}\label{what-response-rates-do-and-do-not-show}
 
 In this build, 11 chains covered 46 of 46 models with a mean edge
-response rate of 0.081 (range 0.005--0.214).
+response rate of 0.099 (range 0.026--0.208).
 
-The rate is modest in absolute terms: averaged over edges, roughly 8.1\%
+The rate is modest in absolute terms: averaged over edges, roughly 9.9\%
 of downstream seed-steps chose a different action than in the matched
-autonomous baseline (edge rates span 0.005--0.214). Even with complete
+autonomous baseline (edge rates span 0.026--0.208). Even with complete
 model coverage, coupling changed downstream actions in a minority of
 steps under this protocol.
 

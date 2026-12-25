@@ -387,9 +387,9 @@ Default output: `evidence/interop_results.json` (`schema_version: "1.0"`).
     "n_chains": 11,
     "section_loops": 6,
     "spanning_loops": 5,
-    "mean_response_rate": 0.08052248677248677,
-    "min_edge_response_rate": 0.005208333333333333,
-    "max_edge_response_rate": 0.21354166666666666
+    "mean_response_rate": 0.0992063492063492,
+    "min_edge_response_rate": 0.026041666666666668,
+    "max_edge_response_rate": 0.20833333333333334
   }
 }
 ```
@@ -422,29 +422,33 @@ The committed `evidence/interop_results.json` was produced by running
 `"$PY" scripts/run_interop.py` against the real 46 merged models. It is not hand-written
 and contains no partial-run or fabricated values. Observed values:
 
+This checked-in run was refreshed after the v2 Active Inference refinement of all 46
+models, so the rates below reflect the refined state-contingent matrices.
+
 | Chain | Kind | Mean response rate |
 | --- | --- | ---: |
-| `section-1-intelligence-gets-physical` | section | 0.058594 |
-| `section-2-the-company-that-learns` | section | 0.069196 |
-| `section-3-life-reengineered` | section | 0.092262 |
-| `section-4-trust-under-fire` | section | 0.050347 |
-| `section-5-the-new-founder-class` | section | 0.118304 |
-| `section-6-what-we-buy-watch-and-play` | section | 0.063657 |
-| `spanning-trustworthy-atoms` | spanning | 0.055990 |
-| `spanning-science-to-care` | spanning | 0.093750 |
-| `spanning-agent-economy` | spanning | 0.075000 |
-| `spanning-verifiable-software-to-capital` | spanning | 0.101562 |
-| `spanning-attention-to-capital` | spanning | 0.106250 |
+| `section-1-intelligence-gets-physical` | section | 0.078125 |
+| `section-2-the-company-that-learns` | section | 0.133929 |
+| `section-3-life-reengineered` | section | 0.116071 |
+| `section-4-trust-under-fire` | section | 0.097222 |
+| `section-5-the-new-founder-class` | section | 0.106399 |
+| `section-6-what-we-buy-watch-and-play` | section | 0.070602 |
+| `spanning-trustworthy-atoms` | spanning | 0.100260 |
+| `spanning-science-to-care` | spanning | 0.088542 |
+| `spanning-agent-economy` | spanning | 0.100000 |
+| `spanning-verifiable-software-to-capital` | spanning | 0.102865 |
+| `spanning-attention-to-capital` | spanning | 0.093750 |
 
 - Chains: **11** (6 section loops, 5 spanning loops); typed edges: **63**; each edge has
   **192** seed-step observations.
 - Coverage: **46/46** models covered, `uncovered: []`, `chains_covering_all: true`.
-- Summary: mean edge response rate **≈ 0.0805** (`0.08052248677248677`), minimum edge
-  **≈ 0.0052** (`0.005208...`, edge `M42->M43`), maximum edge **≈ 0.2135**
-  (`0.213542...`, edge `M18->M19`).
-- All 63 edge response rates are strictly between 0 and 1 (no degenerate zero-response or
-  always-flipping edges at these settings). Four edges are below 0.02 (`M42->M43` 0.0052,
-  `M28->M24` 0.0104, `M17->M18` 0.0156, `M35->M43` 0.0156); these are low-sensitivity
+- Summary: mean edge response rate **≈ 0.0992** (`0.0992063492063492`), minimum edge
+  **≈ 0.0260** (`0.026041...`, edge `M43->M44`), maximum edge **≈ 0.2083**
+  (`0.208333...`, edge `M12->M13`).
+- All 63 chain-edge response rates are strictly between 0 and 1 (no degenerate
+  zero-response or always-flipping edges at these settings). One chain-edge is below
+  0.03 (`M43->M44` 0.0260: five mismatching seed-steps out of 192); the next lowest are
+  `M42->M43` (0.0313) and `M43->M44` in another chain (0.0313). These are low-sensitivity
   couplings under the illustrative priors, not missing edges or errors.
 
 Exact per-edge histograms, rates, and action traces are in the file. Re-running the default
@@ -476,8 +480,8 @@ configuration).
   It is not the real-world causal effect of one domain on another, and it has no sampling
   uncertainty interpretation (the seeds are deterministic streams, not draws from a
   population).
-- **Not a quality or semantic ranking.** Low or near-zero rates (e.g. `0.0052` on
-  `M42->M43`, one mismatching seed-step out of 192) do not mean the ideas are unrelated;
+- **Not a quality or semantic ranking.** Low rates (e.g. `0.0260` on `M43->M44`, five
+  mismatching seed-steps out of 192) do not mean the ideas are unrelated;
   they mean that under these illustrative matrices, this mapping, and this 24-step
   seed set, the downstream policy usually selected the same action as its baseline. A rate
   of 1.0 would similarly mean maximal sensitivity, not truth. Rates depend strongly on

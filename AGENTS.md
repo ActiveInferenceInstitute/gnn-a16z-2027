@@ -14,12 +14,21 @@ Notation (GNN)** models and an IMRAD research paper.
   checkout and use its `.venv/bin/gnn` and `.venv/bin/python`.
 - **All models are 3x3x3 categorical POMDPs** with canonical GNN v1 sections and
   the `action_next_state_previous_state` B convention declared in the file. Follow
-  `templates/model_3x3.gnn.md` and `docs/model_authoring.md`.
+  `templates/model_3x3.gnn.md`, `docs/model_authoring.md`, and the v2 contract in
+  `docs/v2_active_inference_refinement.md`.
+- **Every section carries the v2 `active_inference` reading** (`inference_problem`,
+  `epistemic_value`, `pragmatic_value`, `policy_reading`); every model must pass the
+  Active Inference quality gates (at least 2 actions, max single-action share ≤ 0.80,
+  positive preference gain, EFE recomputation error ≤ 1e-2) and have a six-panel
+  figure generated from its committed evidence.
 - **No fabricated evidence.** Matrix values are explicit illustrative priors.
-  Validation, execution and interoperability numbers come only from real runs and
-  belong under `evidence/`. Do not describe a model as an empirical forecast.
+  Validation, execution, Active Inference diagnostics, and interoperability numbers
+  come only from real runs and belong under `evidence/`. Do not describe a model as
+  an empirical forecast.
 - **Verify, do not assume.** Every model must pass
-  `gnn validate ... --strict` and `scripts/validate_repo.py --codes ... --gnn`.
+  `gnn validate ... --strict`, `scripts/validate_repo.py --codes ... --gnn`, and
+  `scripts/score_active_inference.py --codes ... --thresholds`. Regenerate figures,
+  catalog, and paper with the committed builders; do not hand-edit generated files.
 - **Scoped edits.** Batch authors only touch their assigned `ideas/Mxx_*`
   directories. Integration authors touch only their assigned lane. Do not edit
   another writer's files concurrently.
@@ -47,6 +56,14 @@ PY="$GNN_HOME/.venv/bin/python"
 "$PY" scripts/extract_corpus.py --write-skeletons
 "$PY" scripts/validate_repo.py --codes M01,M02 --gnn --verbose
 "$PY" scripts/validate_repo.py --gnn --verbose
+"$PY" scripts/score_active_inference.py --codes M01,M02 --thresholds
+"$PY" scripts/collect_evidence.py --workers 3
+uv run python scripts/analyze_active_inference.py --label v2_refined --verbose
+"$PY" scripts/build_visualizations.py --out-dir manuscript/figures
+"$PY" scripts/run_interop.py
+uv run python scripts/build_repo.py
+"$PY" scripts/build_paper.py
+uv run python scripts/audit_release.py
 ```
 
 See `docs/model_authoring.md` for the full authoring contract.
