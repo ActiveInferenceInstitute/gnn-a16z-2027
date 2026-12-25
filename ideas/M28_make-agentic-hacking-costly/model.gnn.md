@@ -14,19 +14,19 @@ Deception-Defense Cost Raiser
 
 ## ModelAnnotation
 
-A compact categorical Active Inference model of the active-defense thesis in "Making agentic hacking more costly". The decision maker is a security operations lead choosing countermeasures against automated agentic intrusions whose progress is only partially observable. Hidden state s tracks the defensive equilibrium: a cheap automated intrusion advancing at machine speed (s[0]), an attacker entangled in deception (s[1]), and a tenable equilibrium restored (s[2]). Observations o are noisy readouts of the engagement: an intrusion progressing cheaply (o[0]), an agent entangled or breaking rules (o[1]), and attack cost raised (o[2]). Actions u are passive controls (u[0]), deploy decoys and traps (u[1]), and deploy agent challenges (u[2]). The preference vector C ranks a restored tenable equilibrium above an entangled agent above cheap intrusion (o[0] < o[1] < o[2]), and the prior D starts mostly in cheap automated intrusion because agentic hacking has pushed attacking cost toward zero. Inference is needed because cheap progress, flailing, and raised cost are noisy signals of whether the attacker is still advancing or has actually been entangled. The designed adaptive policy deploys decoys and traps against an intruding agent, escalates to targeted challenges once the agent is entangled, and sustains deception that keeps the equilibrium restored when new entanglement is observed. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+This adversarial model represents the active-defense thesis in "Making agentic hacking more costly". A security operations lead chooses countermeasures against automated agentic intrusions whose engagement state is hidden: a cheap automated intrusion advancing at machine speed (s[0]), an attacker entangled in deception (s[1]), or a tenable equilibrium restored (s[2]). Observations are cheap intrusion progress (o[0]), an agent entangled or breaking rules (o[1]), or attack cost raised (o[2]), with C = (-2.2, 0.6, 2.0) ranking restored cost above entanglement above cheap progress. The actions are passive controls (u[0]), deploy decoys and traps (u[1]), and deploy agent challenges (u[2]); passive controls (u0) serve as a deliberately dominated baseline foil that leaves cheap intrusion advancing, decays entanglement, and erodes a restored equilibrium, while decoys entangle or sustain the equilibrium and challenges convert entanglement into raised attacker cost. The prior D = (0.62, 0.22, 0.16) starts mostly in cheap automated intrusion, and the lead must infer whether the agent is still progressing or already entangled because progress, flailing, and cost signals are noisy. The designed policy deploys decoys against cheap intrusion, escalates to challenges once entanglement is credible, and returns to decoys to keep traps in the field when equilibrium is restored; no grid belief out of 231 makes passive controls neg-EFE-optimal and they never appear in the seed-0 action trace. The model is illustrative only, not a forecast.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]       # Likelihood P(o|s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]     # Transition tensor P(s'|s,u): action, next state, previous state
-C[3,type=float]         # Log-preference over o[0]=cheap intrusion progressing, o[1]=agent entangled or breaking rules, o[2]=attack cost raised
-D[3,1,type=float]       # Prior over s[0]=cheap automated intrusion, s[1]=attacker entangled in deception, s[2]=tenable equilibrium restored
-E[3,type=float]         # Habit prior over u[0]=passive controls, u[1]=decoys and traps, u[2]=agent challenges
+A[3,3,type=float]       # Likelihood P(o|s): rows o[0]=intrusion progressing cheaply, o[1]=agent entangled or breaking rules, o[2]=attack cost raised; cols s[0]=cheap automated intrusion, s[1]=attacker entangled in deception, s[2]=tenable equilibrium restored
+B[3,3,3,type=float]     # Transition tensor P(s'|s,u): action slices u[0]=passive controls (illustrative foil), u[1]=deploy decoys and traps, u[2]=deploy agent challenges; rows s'[0..2], cols s[0..2]
+C[3,type=float]         # Log-preference over observations o[0]=cheap progress, o[1]=agent entangled/breaking rules, o[2]=attack cost raised
+D[3,1,type=float]       # Prior over hidden states s[0]=cheap automated intrusion, s[1]=attacker entangled, s[2]=tenable equilibrium restored
+E[3,type=float]         # Habit prior over actions u[0]=passive controls, u[1]=decoys and traps, u[2]=agent challenges
 s[3,1,type=float]       # Current hidden-state belief over s[0..2]
 s_prime[3,1,type=float] # Next hidden-state belief over s'[0..2]
-o[3,1,type=int]         # Observation index o[0..2]
-u[1,type=int]           # Chosen action index u[0..2]
+o[3,1,type=int]         # Observation index o[0]=cheap progress, o[1]=entangled/rule-breaking, o[2]=cost raised
+u[1,type=int]           # Chosen action index u[0]=passive controls, u[1]=decoys and traps, u[2]=agent challenges
 π[3,type=float]         # Policy posterior over u[0..2]
 G[π,type=float]         # Expected free energy per policy
 t[1,type=int]           # Discrete time step
@@ -47,72 +47,88 @@ u>s_prime
 
 ## InitialParameterization
 
-# A: noisy readout of the defensive equilibrium; columns are P(o|s) and sum to 1.
+# A: noisy likelihood P(o|s); rows are observations and columns are hidden states,
+# every column sums to 1.
 # Hidden states: s[0]=cheap automated intrusion, s[1]=attacker entangled in
 # deception, s[2]=tenable equilibrium restored.
 # Observations: o[0]=intrusion progressing cheaply, o[1]=agent entangled or
 # breaking rules, o[2]=attack cost raised.
 A={
-  (0.78, 0.10, 0.08),
-  (0.14, 0.72, 0.16),
-  (0.08, 0.18, 0.76)
+  (0.70, 0.26, 0.08),
+  (0.22, 0.58, 0.30),
+  (0.08, 0.16, 0.62)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
 # rows are next states s'[0..2] and columns are previous states s[0..2]; every
 # column sums to 1.
-# Action u[0]=passive controls: leaves automated intrusion advancing and does not
-# entangle the attacker; it sustains a restored equilibrium only weakly while
-# keeping deception in place.
-# Action u[1]=deploy decoys and traps: entangles a cheap automated intrusion and
-# sustains a restored equilibrium by keeping traps and challenges in the field.
-# Action u[2]=deploy agent challenges: converts an entangled agent into a restored
-# equilibrium, but is less sustaining once equilibrium already holds.
+# Action u[0]=passive controls (deliberate illustrative foil): leaves cheap
+# intrusion advancing (s0->s0 = 0.78), lets an entangled agent escape
+# (s1->s0 = 0.40, s1->s1 = 0.46), and erodes a restored equilibrium
+# (s2->s0 = 0.28, s2->s1 = 0.32, s2->s2 = 0.40).
+# Action u[1]=deploy decoys and traps: entangles cheap intrusion
+# (s0->s1 = 0.58), keeps an entangled agent engaged (s1->s1 = 0.58) without
+# converting it, and sustains a restored equilibrium with traps in the field
+# (s2->s2 = 0.64).
+# Action u[2]=deploy agent challenges: mostly misses a cheap intrusion that has
+# not been decoyed (s0->s0 = 0.58), converts entanglement into raised cost
+# (s1->s2 = 0.58), and is less sustaining once equilibrium already holds
+# (s2->s1 = 0.38, s2->s2 = 0.38, s2->s0 = 0.24).
 B={
-  ( (0.80, 0.18, 0.06),
-    (0.14, 0.68, 0.30),
-    (0.06, 0.14, 0.64) ),
-  ( (0.12, 0.08, 0.03),
-    (0.78, 0.58, 0.24),
-    (0.10, 0.34, 0.73) ),
-  ( (0.30, 0.05, 0.08),
-    (0.46, 0.16, 0.36),
-    (0.24, 0.79, 0.56) )
+  ( (0.78, 0.40, 0.28),
+    (0.14, 0.46, 0.32),
+    (0.08, 0.14, 0.40) ),
+  ( (0.28, 0.30, 0.14),
+    (0.58, 0.58, 0.22),
+    (0.14, 0.12, 0.64) ),
+  ( (0.58, 0.14, 0.24),
+    (0.28, 0.28, 0.38),
+    (0.14, 0.58, 0.38) )
 }
 
 # C: log preferences favor raising attacker cost: o[0] cheap progress < o[1]
 # agent entangled < o[2] attack cost raised.
-C={(-2.4, 0.4, 2.0)}
+C={(-2.2, 0.6, 2.0)}
 
-# D: start mostly in cheap automated intrusion with attack cost near zero.
-D={(0.68, 0.20, 0.12)}
+# D: start mostly in cheap automated intrusion (0.62), with 0.22 entangled and
+# 0.16 restored.
+D={(0.62, 0.22, 0.16)}
 
-# E: habit prior leans toward passive controls and decoys.
+# E: habit prior leans slightly toward passive controls and decoys.
 E={(0.36, 0.34, 0.30)}
 
 ## Equations
 
 # Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), C[o] log-preference over
-# o[0]=intrusion progressing cheaply, o[1]=agent entangled or breaking rules,
-# o[2]=attack cost raised, and s[0]=cheap automated intrusion,
-# s[1]=attacker entangled in deception, s[2]=tenable equilibrium restored.
-# Prediction: q(s') = B[u] q(s) for u in {passive controls, decoys and traps,
-# agent challenges}; q(o) = A q(s').
+# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over
+# o[0]=cheap progress, o[1]=agent entangled or breaking rules, o[2]=attack cost
+# raised, for s[0]=cheap automated intrusion, s[1]=attacker entangled in
+# deception, s[2]=tenable equilibrium restored.
+# Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and
+# q(o|u) = sum_s' A[o,s'] q(s'|u).
+# Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].
 # Bayesian belief update after observing o_t:
-#   q(s_t) proportional to A[:, s_t] * o_t * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-# Pragmatic value of action u (expected utility of observed engagement status):
-#   EU(u) = sum_o q(o | u) C[o], where q(o | u) = A B[u] q(s).
-# Epistemic value of action u (expected state information gain about equilibrium s'):
-#   IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log( A[o,s'] / q(o | u) ).
-# One-step negative expected free energy (PyMDP 1.0 convention):
+#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),
+#   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).
+# Pragmatic value with C = (-2.2, 0.6, 2.0) substituted:
+#   EU(u) = -2.2 q(o0|u) + 0.6 q(o1|u) + 2.0 q(o2|u).
+# Epistemic value (expected state information gain):
+#   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).
+# One-step negative expected free energy (PyMDP 1.0 sign convention):
 #   neg-EFE(u) = EU(u) + IG(u).
-# Policy posterior with gamma = 16:
-#   q(π = u) proportional to E[u] exp(gamma * neg-EFE(u)).
-# Action selection: u_t ~ q(π). Decoys and traps are pragmatic against cheap
-# intrusion, agent challenges are pragmatic against an entangled agent, and decoys
-# sustain a restored equilibrium; IG rewards probes that reveal whether an agent is
-# actually entangled or simply advancing.
+# Policy posterior with gamma = 16 and E = (0.36, 0.34, 0.30):
+#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).
+# Worked seed-0 t=0 step after observing o[1]=agent entangled or breaking rules
+# and q(s)=(0.437, 0.409, 0.154):
+#   u0 passive:   EU=-0.464, IG=0.186, neg-EFE=-0.278, q(pi)=0.000
+#   u1 decoys:    EU=-0.023, IG=0.179, neg-EFE= 0.156, q(pi)=0.153
+#   u2 challenges: EU=0.038, IG=0.232, neg-EFE= 0.271, q(pi)=0.847
+# Across a 21x21 belief-simplex grid, u0 passive is neg-EFE-optimal on 0/231
+# points (though it is IG-maximal on 56/231 by leaving the attacker unprobed),
+# u1 decoys on 128/231 (IG-maximal on 0/231), and u2 challenges on 103/231
+# (IG-maximal on 175/231, mean IG 0.219 vs 0.187 for decoys and 0.197 for
+# passive). Decoys are primarily the pragmatic entangler, not the
+# information-maximizing probe.
 
 ## Time
 
@@ -149,7 +165,7 @@ gamma: 16.0
 
 ## Footer
 
-Deception-Defense Cost Raiser v1.1 (v2 Active Inference refinement) - GNN representation of a16z Big Ideas 2027 idea M28 (Matt Gleason: "Making agentic hacking more costly").
+Deception-Defense Cost Raiser v1.2 (v3 Active Inference remediation) - GNN representation of a16z Big Ideas 2027 idea M28 (Matt Gleason: "Making agentic hacking more costly").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature
