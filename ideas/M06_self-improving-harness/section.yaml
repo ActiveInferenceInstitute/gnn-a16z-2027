@@ -95,19 +95,22 @@ gnn_model:
       Test a proposed harness change against the live eval set and adopt it only if it
       passes.
   preference: >-
-    C={(-2.0, 0.2, 2.4)} favors a compounding self-improving application: o2
+    C = (-1.30, 0.10, 1.15) favors a compounding self-improving application: o2
     (compounding improvement) is preferred to o1 (eval-gated improvement), which is
     preferred to o0 (repeated failure and stagnation).
   dynamics: >-
     B makes executing with the current harness keep a fixed-logic application stuck
-    while preserving a compounding system best, makes capturing failures and successes
-    move a fixed-logic application strongly into eval-gated learning, and makes
-    eval-gated adoption stall from fixed logic but convert a learning harness strongly
-    into compounding improvement with some regression risk when adopted repeatedly.
+    (0.88 on s0) while harvesting a compounding system at maturity (0.76 on s2);
+    capturing failures and successes moves a fixed-logic application into eval-gated
+    learning (0.65) and is only maintenance once evals exist; eval-gated adoption stalls
+    from fixed logic (0.86 on s0), converts a learning harness into compounding
+    improvement (0.54 from s1), and at s2 still carries regression risk (0.35 back to
+    eval-gated learning) because changes adopted without fresh evidence destabilize.
   prior: >-
-    D={(0.68, 0.23, 0.09)} starts mostly in the fixed-logic application state because
+    D = (0.75, 0.18, 0.07) starts mostly in the fixed-logic application state because
     today most AI applications rely on prompts, skill files, and fixed logic, with
-    residual uncertainty about informal learning.
+    residual uncertainty about informal learning so observation can still redirect the
+    policy.
   key_tradeoff: >-
     Spending effort capturing failures and successes as regression tests, new evals,
     and reusable methods and eval-gating each change, versus simply executing the
@@ -128,17 +131,16 @@ active_inference:
     when harness maturity is ambiguous; eval-gated changes resolve whether
     improvements hold on the live eval set.
   pragmatic_value: >-
-    C={(-2.0, 0.2, 2.4)} prefers compounding improvement over eval-gated improvement
+    C = (-1.30, 0.10, 1.15) prefers compounding improvement over eval-gated improvement
     over repeated failure. Eval-gated adoption converts an eval-gated harness into a
-    compounding system, and executing with the current harness preserves that
-    compounding state; fixed execution in an early state yields the least preferred
-    observation.
+    compounding system, and executing with the current harness harvests that compounding
+    state; fixed execution in an early state yields the least preferred observation.
   policy_reading: >-
-    The model should capture failures and successes when the application is fixed-logic
-    or maturity is uncertain, adopt eval-gated changes once a live eval harness exists,
-    and execute with the current harness to harvest a compounding system, switching
-    back to capture or eval-gated adoption when observations show stagnation or
-    regression.
+    Expect feedback capture to dominate while the application is fixed-logic or its
+    maturity is ambiguous, eval-gated adoption once a live eval harness exists, and
+    plain harness execution at maturity with a residual adoption share, because
+    adoption stays within a small expected-free-energy margin of execution; capture and
+    adoption should return when observations show stagnation or regression.
 interoperability:
   consumes:
   - port: workflow_execution_outcome

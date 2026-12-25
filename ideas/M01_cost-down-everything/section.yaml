@@ -40,10 +40,12 @@ gnn_model:
   hidden_states:
   - index: 0
     name: Early and expensive
-    meaning: Low-volume, high-unit-cost production with most learning still ahead.
+    meaning: Low-volume, high-unit-cost production with an unproven learning rate and most learning still ahead.
   - index: 1
-    name: Scaling under committed volume
-    meaning: Volume commitment is converting cumulative production into falling unit costs.
+    name: Learning rate proven, volume scaling
+    meaning: >-
+      A pilot or first production run has demonstrated a measurable learning rate, and
+      committed volume is converting cumulative output into falling unit costs.
   - index: 2
     name: Mature low-cost equilibrium
     meaning: Automated, verticalized production where costs are low and stable enough to expand demand.
@@ -60,7 +62,9 @@ gnn_model:
   actions:
   - index: 0
     name: Pilot small batch
-    meaning: Fund a limited pilot to learn without committing large production volume.
+    meaning: >-
+      Fund a limited pilot whose main payoff is proving whether a learning rate exists,
+      without committing large production volume.
   - index: 1
     name: Commit volume
     meaning: Place a large enough order to move production down the learning curve.
@@ -68,46 +72,47 @@ gnn_model:
     name: Verticalize and automate
     meaning: Bring key steps in-house and automate them to remove cost and supplier friction.
   preference: >-
-    C={(-2.0, 0.0, 2.0)} favors low-cost observations: o2 (low-cost equilibrium) is
-    preferred to o1 (emerging cost decline), which is preferred to o0 (high cost
-    pressure).
+    C = (-1.28, 0.02, 1.01) ranks o2 (low-cost equilibrium) above o1 (emerging cost
+    decline) above o0 (high cost pressure), so pragmatic value rewards genuinely low
+    unit cost rather than merely a visible decline.
   dynamics: >-
-    B makes a small-batch pilot move an early-and-expensive program toward scaling
-    while churning a mature low-cost line, makes committing volume stall from the
-    early state but convert scaling strongly into mature low cost, and makes
-    verticalizing and automating preserve the mature low-cost equilibrium best;
-    early and mature states remain somewhat sticky and premature commitments stall.
+    B makes the pilot the only action that reliably leaves s0: from s0 the pilot moves
+    to s1 with probability 0.65, whereas committing volume (0.86 on s0) or
+    verticalizing (0.88 on s0) before the learning rate is proven mostly leaves the
+    program where it is. From s1, committing volume reaches s2 with 0.58 and
+    verticalizing with 0.38; at s2 verticalizing holds the mature state with 0.77 while
+    committing volume holds it with 0.56 and a pilot at scale is mostly wasted (0.18 on
+    s0, 0.45 on s1, 0.37 on s2), so the mature policy concentrates on automation but
+    keeps sampling volume commitment.
   prior: >-
-    D={(0.65, 0.25, 0.10)} starts skeptical with most mass on the early-and-expensive
-    state while retaining meaningful uncertainty about scaling so observations update
-    the belief.
+    D = (0.79, 0.16, 0.05) starts the program near the early-and-expensive stage while
+    leaving enough uncertainty about whether the learning rate is already proven for
+    belief updating to change the chosen action.
   key_tradeoff: >-
-    Piloting cheaply to learn while cost pressure or belief uncertainty is high,
-    committing scarce volume before cost decline is established, and verticalizing
-    and automating to consolidate low cost, versus staying stuck in high-cost pilots.
+    Paying a cheap pilot to learn whether a learning rate exists (high expected state
+    information gain) versus committing capital or automation early to try to move down
+    the curve faster (higher expected utility if the rate is real, stranded cost if not).
   horizon: 12
 active_inference:
   inference_problem: >-
-    The program lead cannot directly observe how far a hardware category has moved
-    down its cost-down learning curve; only noisy cost readouts (high cost pressure,
-    emerging decline, or low-cost equilibrium) are observed, so the true production
-    stage must be inferred from cost evidence amid programmatic and market noise.
+    The program lead never observes its learning-curve stage directly: cost readouts are
+    noisy, and an apparent decline can reflect either a proven learning rate or a
+    transient supplier or mix effect, so the belief over s0/s1/s2 must be inferred from
+    repeated cost observations before capital is committed.
   epistemic_value: >-
-    Small-batch pilots and the early cost-decline readouts they generate are the main
-    uncertainty-reducing moves: a pilot spreads predicted outcomes across early and
-    scaling stages, so its expected state information gain I(S';O) is high precisely
-    when the program is unsure whether committed volume is already paying off.
+    The pilot is the high-information action: its outcome separates an unproven from a
+    proven learning rate, so expected state information gain is largest while s0 remains
+    plausible and the model pays for a small batch to learn before scaling.
   pragmatic_value: >-
-    C={(-2.0, 0.0, 2.0)} ranks observations from high cost pressure to low-cost
-    equilibrium. Committing volume converts scaling into mature low cost, while
-    verticalizing and automating preserve that equilibrium; actions that leave the
-    category in early, high-cost production yield the least preferred observations.
+    C ranks o2 above o1 above o0, so expected utility rewards actions that move the
+    program into the mature low-cost state; committing volume and verticalizing score
+    highest once scaling is believed, and piloting loses value at maturity.
   policy_reading: >-
-    A reader should see a state-contingent policy: pilot when the belief says the
-    program is early and expensive or uncertain, commit volume once emerging cost
-    decline indicates scaling, and verticalize/automate when low-cost equilibrium is
-    plausible, with renewed piloting when a cost-pressure readout suggests regression.
-    Collapse onto one action would mean the model is ignoring belief.
+    Expect piloting to dominate while s0 is believed, commitment to take over when s1
+    dominates, and a soft automation-first mix at s2 in which commit-volume keeps
+    roughly a quarter to a third of the policy mass because its expected free energy
+    stays within a small margin of verticalizing; the policy should switch as the belief
+    changes, not on a fixed schedule.
 interoperability:
   consumes:
   - port: chemical_supply_signal
@@ -140,6 +145,6 @@ assumptions_and_limits:
     The matrix entries are illustrative priors chosen to encode the essay's qualitative
     claims, not estimates fitted to manufacturing data.
   - >-
-    This v2 Active Inference refinement makes actions state-contingent and adds an
-    explicit pragmatic/epistemic decomposition; probabilities remain illustrative
-    priors designed to show belief-contingent switching, not fitted cost curves.
+    The v2 Active Inference refinement makes the policy state-contingent (pilot while
+    early, commit while scaling, a soft mix at maturity); its rollout statistics describe
+    this illustrative decision architecture, not measured industry behavior.

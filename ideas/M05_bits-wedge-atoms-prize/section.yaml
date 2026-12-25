@@ -94,20 +94,21 @@ gnn_model:
       Commit to owned and operated machines using robotic foundation models and
       off-the-shelf hardware to perform physical work.
   preference: >-
-    C={(-1.8, 0.3, 2.4)} favors machines doing physical work: o2 (autonomous physical
+    C = (-1.15, 0.17, 1.08) favors machines doing physical work: o2 (autonomous physical
     work) is preferred to o1 (partial-autonomy atoms), which is preferred to o0
     (bits-only traction).
   dynamics: >-
-    B makes deepening the bits operating system mostly keep a bits-only team in its
-    software wedge while preserving and orchestrating owned autonomous operations best;
-    deploying glasses and teleoperation moves a bits-only team strongly toward assisted
-    deployment and physical training data; deploying an autonomous fleet stalls from
-    bits-only, converts an assisted team strongly into owned autonomous operations,
-    and expands a mature fleet with some integration churn.
+    B makes deepening the bits operating system sticky in a bits-only team (0.89 on s0)
+    and a losing move once atoms are owned (only 0.35 on s2, with 0.46 slipping back to
+    assisted deployment); deploying glasses and teleoperation moves a bits-only team
+    into assisted deployment with physical training data (0.64) and tapers at autonomy
+    (0.53 on s2); deploying an autonomous fleet stalls from bits-only (0.47 on s1,
+    only 0.20 on s2), converts an assisted team into owned operations (0.54 on s2 from
+    s1), and expands a mature fleet (0.77 on s2).
   prior: >-
-    D={(0.65, 0.25, 0.10)} starts mostly in the bits-only wedge state because software
+    D = (0.75, 0.18, 0.07) starts mostly in the bits-only wedge state because software
     founding teams begin with software ownership and distribution, with residual
-    uncertainty about field deployment activity.
+    uncertainty about field deployment activity so observation still redirects action.
   key_tradeoff: >-
     Deepening the bits operating system as the native software wedge, deploying glasses
     and teleoperation to accumulate physical data at partial autonomy, and committing
@@ -127,17 +128,17 @@ active_inference:
     field footage and partial-autonomy readouts resolve whether the team is ready to
     own machines.
   pragmatic_value: >-
-    C={(-1.8, 0.3, 2.4)} prefers autonomous physical work over partial-autonomy atoms
-    over bits-only traction. Autonomous fleet deployment converts an assisted team
-    into owned autonomous operations, and deepening the bits operating system
-    maintains orchestration of that fleet; staying in bits alone yields the least
-    preferred observation.
+    C = (-1.15, 0.17, 1.08) prefers autonomous physical work over partial-autonomy atoms
+    over bits-only traction. Autonomous fleet deployment converts an assisted team into
+    owned autonomous operations and expands them once owned, while deepening the bits
+    operating system alone yields the least preferred observation at maturity.
   policy_reading: >-
-    The policy should start by deploying glasses and teleoperation when the team is
-    bits-only or crossing is uncertain, commit to an autonomous fleet once assisted
-    deployment is evidenced, and deepen the bits operating system to orchestrate a
-    mature fleet, with renewed glasses or teleoperation effort if observations revert
-    to bits-only traction.
+    The policy should deploy glasses and teleoperation when the team is bits-only or the
+    crossing is uncertain, commit to an autonomous fleet once assisted deployment is
+    evidenced, and keep expanding owned operations at maturity with a residual
+    teleoperation share, because assisted deployment stays within a small
+    expected-free-energy margin of fleet expansion; renewed bits-OS work should appear
+    only if observations fall back toward bits-only traction.
 interoperability:
   consumes:
   - port: vertical_os_strength
