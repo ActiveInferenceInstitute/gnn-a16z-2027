@@ -75,19 +75,42 @@ gnn_model:
     preferred, o1 (partial progress or small-team gain) next, and o2 (repeated
     single-agent failure) least preferred.
   dynamics: >-
-    B encodes action-conditioned progress: a single agent mostly holds routine tasks in
-    s0 but barely moves s1 or s2; a small swarm converts s1 to s0 and makes some progress
-    on s2; a large swarm converts s2 toward s1 and s0 while adding overhead on already
-    routine s0 tasks.
+    B encodes action-conditioned progress: a single agent holds routine tasks in s0 but
+    barely moves s1 or s2; a small swarm converts s1 to s0 and makes partial progress on
+    s2; a large swarm resolves s2 toward s0 and s1 while adding coordination overhead
+    on routine s0 tasks and confusing near-frontier s1 tasks.
   prior: >-
-    D puts most mass on routine and near-frontier tasks (s0 and s1), reflecting the
-    essay's claim that for most tasks today a single agent is the better choice and
-    frontier tasks are the exception.
+    D spreads prior mass across near-frontier and frontier tasks with routine work still
+    a substantial share, reflecting the essay's claim that the frontier is where swarms
+    matter while routine tasks remain plentiful.
   key_tradeoff: >-
     Paying swarm coordination cost and latency to crack tasks a single agent cannot
     finish versus defaulting to a single agent and leaving frontier problems unsolved,
     or over-provisioning swarms on routine work.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The orchestrator cannot directly observe where a task sits relative to the current
+    model frontier; it must infer whether observed progress signals come from a routine
+    task that a single agent solved cleanly, a near-frontier task yielding partial
+    progress, or a frontier task causing repeated failures, under noisy readouts and
+    shifting model generations.
+  epistemic_value: >-
+    Allocating a small or large swarm produces outcomes that separate the three task
+    states: the information-gain term rewards allocations whose success or failure most
+    sharply distinguishes routine, near-frontier, and frontier work, so the orchestrator
+    probes with the smallest informative allocation before committing.
+  pragmatic_value: >-
+    C ranks clean single-agent success above partial progress and above repeated
+    failure; actions achieve this by matching allocation size to the inferred task state
+    so that routine work stays on a single agent and coordinated swarms resolve
+    near-frontier and frontier tasks.
+  policy_reading: >-
+    A genuine Active Inference policy switches allocation as belief moves down the
+    frontier ladder: a large or small swarm on frontier tasks, a small swarm when
+    near-frontier progress appears, and a return to a single agent once work becomes
+    routine. Persistent single-agent lock-in on frontier failures would indicate the
+    model is not adapting to its observations.
 interoperability:
   consumes:
   - port: task_difficulty_signal
@@ -120,7 +143,9 @@ evaluation:
 assumptions_and_limits:
   - >-
     This is a coarse 3x3x3 categorical POMDP that formalizes the essay's allocation
-    logic; it is not an empirical forecast of agent performance or swarm economics.
+    logic; it is not an empirical forecast of agent performance or swarm economics. Its
+    v2 refinement makes allocation suitability state-contingent so the simulated policy
+    switches as beliefs about task difficulty change.
   - >-
     The model reduces task difficulty to three states and collapses swarm size,
     coordination protocol, and model generation into three actions and a fixed
