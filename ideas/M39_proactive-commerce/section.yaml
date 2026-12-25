@@ -99,23 +99,52 @@ gnn_model:
     meaning: >-
       Execute a purchase or reorder from inferred need before the person asks.
   preference: >-
-    C favors well-matched proactive purchases: o2 (well-matched proactive purchase)
-    is preferred to o1 (plausible product suggestion), which is preferred to o0
-    (mismatched or uncertain need).
+    C is a log-preference over observations with the ordering o0 < o1 < o2: o2
+    (well-matched proactive purchase) is preferred to o1 (plausible product
+    suggestion), which is preferred to o0 (mismatched or uncertain need), so a
+    purchase that fits the inferred need is the pragmatic target.
   dynamics: >-
-    B encodes that waiting for explicit requests leaves context sparse or lets it
-    decay, suggesting products improves context and moves the need toward
-    confirmation, and buying proactively converts confirmed inferred needs reliably
-    into matched purchases while early buying on thin context risks mismatch.
+    B is state-contingent: waiting for explicit requests (u[0]) keeps context sparse
+    or lets it decay toward under-informed s[0]; suggesting from device signals (u[1])
+    builds context from s[0] toward ambiguous or confirmed need, clarifies s[1], and
+    can occasionally confirm strongly enough to support a purchase; buying
+    proactively (u[2]) reliably converts confirmed s[2] into a matched purchase,
+    mostly persists in confirmed context, is risky from ambiguous s[1], and mostly
+    mismatches from under-informed s[0].
   prior: >-
-    D starts mostly in the under-informed state, echoing the essay's premise that
-    agents are only as good as the context they have and that most current agent
-    use runs through a chat window.
+    D places most mass on the under-informed state, echoing the essay's premise that
+    agents are only as good as the context they have and that most current agent use
+    runs through a chat window, but it leaves meaningful mass on signal-rich and
+    confirmed-context states so the agent must infer how much it actually knows.
   key_tradeoff: >-
     Capturing more personal data through devices to make the agent effective and
     acting before intent versus respecting privacy concerns and avoiding mismatched
-    or unwanted proactive purchases.
+    or unwanted proactive purchases. The timing is state contingent: suggesting is
+    the informative way to test an inferred need, while buying only pays off once
+    device evidence has actually confirmed that need. Acting before intent therefore
+    requires inferring whether device context is truly confirmed or still ambiguous.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The proactive shopping agent cannot directly observe whether its context is
+    under-informed s[0], signal-rich but ambiguous s[1], or confirmed s[2]; it must
+    infer context sufficiency from noisy device-derived observations o[0..2] before
+    acting without an explicit request.
+  epistemic_value: >-
+    Suggesting from device signals (u[1]) elicits and reveals whether an inferred
+    need is plausible, while proactive buying (u[2]) reveals a match or mismatch;
+    expected state information gain IG(u)=I(S';O) rewards actions that reduce
+    ambiguity about context before or during purchase.
+  pragmatic_value: >-
+    C prefers well-matched proactive purchase o[2] over plausible suggestion o[1]
+    over mismatched or uncertain need o[0]; u[1] builds context toward confirmation,
+    u[2] converts confirmed needs into matched purchases, and waiting u[0] lets
+    context decay.
+  policy_reading: >-
+    A reader should see the agent alternate between u[1] to gather and clarify device
+    context and u[2] to execute purchases once the need is likely confirmed; an agent
+    that only waited or bought blindly would not be using the belief-contingent
+    policy that the C ordering and transition structure imply.
 interoperability:
   consumes:
   - port: device_context_signal
@@ -168,3 +197,8 @@ assumptions_and_limits:
   - >-
     Matrix entries are explicit illustrative priors chosen to encode the essay's
     qualitative claims, not estimates fitted to consumer or retail data.
+  - >-
+    The v2 refinement adds context-building, purchase-reset, and ambiguity-risk
+    dynamics plus the active_inference reading, so the policy switches between
+    suggesting and proactive buying as beliefs change; the entries remain
+    illustrative priors rather than fitted estimates.

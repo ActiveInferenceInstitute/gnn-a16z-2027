@@ -98,24 +98,52 @@ gnn_model:
       Send the refined design for pattern and supply generation, factory routing,
       making, and quick shipment.
   preference: >-
-    C favors a delivered one-of-a-kind product: o2 (custom product delivered) is
-    preferred to o1 (fitting design preview), which is preferred to o0 (generic or
-    stalled outcome).
+    C is a log-preference over observations with the ordering o0 < o1 < o2: o2
+    (custom product delivered) is preferred to o1 (fitting design preview), which is
+    preferred to o0 (generic or stalled outcome), so delivery of a one-of-a-kind
+    product is the pragmatic target.
   dynamics: >-
-    B encodes that choosing an in-stock item keeps the product in the vague or
-    generic state, AI visualization and customization transitions the idea toward a
-    refined design, and ordering custom make moves a refined design with high
-    probability to a realized one-of-a-kind product while early ordering on a vague
-    idea is often misrouted.
+    B is state-contingent: picking an in-stock item (u[0]) keeps or pulls the product
+    toward vague/generic s[0]; AI visualization and customization (u[1]) moves vague
+    s[0] toward refined design s[1], iterates on s[1], and starts a fresh design from
+    a delivered product; ordering custom make (u[2]) misroutes from vague s[0],
+    converts refined s[1] to realized s[2] only partially with remakes and stalls,
+    and repeats or extends a delivered item.
   prior: >-
-    D starts mostly in the vague or generic state, reflecting the essay's starting
+    D places most mass on the vague or generic state, reflecting the essay's starting
     point that products are still mostly designed by someone else, made in bulk, and
-    held in inventory.
+    held in inventory, but it leaves meaningful mass on refined and realized states
+    so production readiness must be inferred from previews rather than assumed.
   key_tradeoff: >-
     Accepting a known in-stock mass-produced item now versus spending iterations
-    refining a custom design and ordering it to be made, risking production or
-    routing failure in exchange for infinite one-of-a-kind options.
+    refining a custom design and ordering it to be made. The tradeoff is state
+    contingent: customization is the informative way to learn whether an idea is
+    buildable, while ordering before that refinement risks misrouting and delays the
+    one-of-a-kind outcome the shopper wants. The shopper must also infer whether a
+    design is truly refined enough to order or whether an order has been misrouted
+    and needs another customization pass.
   horizon: 10
+active_inference:
+  inference_problem: >-
+    The shopper cannot directly see whether the product is still vague or generic
+    s[0], a refined custom design s[1], or a realized one-of-a-kind product s[2];
+    they must infer manufacturing progress from noisy observations o[0..2] because
+    design previews and delivered items are imperfect readouts of a custom build.
+  epistemic_value: >-
+    AI visualization and customization (u[1]) produce previews that clarify whether
+    the design has converged, and ordering custom make (u[2]) reveals routing and
+    delivery success, so expected state information gain IG(u)=I(S';O) matters when
+    belief is split between a refined design and a misrouted or stalled one.
+  pragmatic_value: >-
+    C prefers custom product delivered o[2] over fitting design preview o[1] over
+    generic or stalled outcome o[0]; u[1] moves a vague idea toward a buildable
+    design, u[2] converts a refined design into delivery with remake risk, and
+    picking an in-stock item u[0] keeps the product generic.
+  policy_reading: >-
+    The expected trajectory alternates between customizing (u[1]) when belief says
+    the design is vague or an order stalled, and ordering (u[2]) when belief says the
+    design is refined; occasional returns to customization reflect realistic
+    misroutes and remakes rather than one globally dominant fallback action.
 interoperability:
   consumes:
   - port: design_preview_signal
@@ -167,3 +195,8 @@ assumptions_and_limits:
   - >-
     Matrix entries are explicit illustrative priors chosen to encode the essay's
     qualitative mechanism, not estimates fitted to manufacturing or retail data.
+  - >-
+    The v2 refinement adds state-contingent order conversion, misroute, and remake
+    dynamics plus the active_inference reading, so the policy switches between
+    customizing and ordering as beliefs change; the entries remain illustrative
+    priors rather than fitted estimates.

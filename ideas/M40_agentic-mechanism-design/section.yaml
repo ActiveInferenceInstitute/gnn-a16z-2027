@@ -100,23 +100,53 @@ gnn_model:
       Build a richer interface for agents, support selective disclosure, and add
       shared communication such as global message boards where agents see offers.
   preference: >-
-    C favors a well-run agent market: o2 (well-run agent market) is preferred to
-    o1 (partial agent fit), which is preferred to o0 (strained agent interaction).
+    C is a log-preference over observations with the ordering o0 < o1 < o2: o2
+    (well-run agent market) is preferred to o1 (partial agent fit), which is
+    preferred to o0 (strained agent interaction), so a market where buyer and seller
+    agents negotiate smoothly is the pragmatic target.
   dynamics: >-
-    B encodes that treating agents like humans preserves legacy friction, blocking
-    agents pushes the market back toward strained interaction, and designing an
-    agent-native mechanism with richer interfaces and shared offer boards shifts
-    probability mass strongly toward a well-run agent market, especially from the
-    partial-fit state.
+    B is state-contingent: treating agents as humans (u[0]) opens a partially rich
+    interface from legacy s[0] toward s[1], preserves partial fit, and erodes an
+    agent-native mechanism; blocking or restricting (u[1]) pushes the market back
+    toward legacy/blocked s[0]; designing an agent-native mechanism (u[2]) from
+    legacy s[0] usually reaches only partial fit s[1], from partial fit adds shared
+    offer visibility toward s[2], and sustains s[2] with experimental churn.
   prior: >-
-    D starts mostly in the legacy or blocked state, reflecting the essay's
+    D places most mass on the legacy or blocked state, reflecting the essay's
     observation that platforms have so far treated agents like humans or tried to
-    block them.
+    block them, but it leaves meaningful mass on partial-fit and agent-native states
+    so the designer must infer how much interface work already exists.
   key_tradeoff: >-
     Experimenting with unfamiliar agent-native interfaces and shared offer boards,
     whose right design is still an open question, versus preserving familiar
-    human-style flows or blocking agents to avoid risk.
+    human-style flows or blocking agents to avoid risk. The tradeoff is state
+    contingent: human-style treatment is the informative way to discover where
+    agents strain, while native design only pays off once partial fit exists;
+    blocking is dominated because it preserves the legacy state and suppresses the
+    evidence needed to learn. The designer must also infer whether the platform is
+    genuinely agent-native or has slipped back to partial fit.
   horizon: 15
+active_inference:
+  inference_problem: >-
+    The platform designer cannot directly observe whether the marketplace sits in a
+    legacy or blocked channel s[0], a rich interface without shared offers s[1], or
+    an agent-native mechanism s[2]; it must infer mechanism quality from noisy
+    observations of agent interaction o[0..2].
+  epistemic_value: >-
+    Treating agents as humans (u[0]) and designing agent-native mechanisms (u[2])
+    produce interaction outcomes that reveal whether agents can transact smoothly,
+    so expected state information gain IG(u)=I(S';O) rewards actions that clarify
+    whether shared offer visibility is actually working before locking in a posture.
+  pragmatic_value: >-
+    C prefers a well-run agent market o[2] over partial fit o[1] over strained
+    interaction o[0]; u[0] opens a partial human-style interface from legacy, u[2]
+    builds shared offer visibility and sustains an agent-native market, and blocking
+    u[1] pushes back toward strain.
+  policy_reading: >-
+    The expected policy alternates between treating agents as humans (u[0]) to open
+    access from legacy context and designing agent-native mechanisms (u[2]) once
+    partial fit is likely; repeated returns to u[0] reflect experimental churn and
+    drift in the mechanism rather than noise for its own sake.
 interoperability:
   consumes:
   - port: agent_interface_signal
@@ -168,3 +198,8 @@ assumptions_and_limits:
   - >-
     Matrix entries are explicit illustrative priors chosen to encode the essay's
     qualitative claims, not estimates fitted to marketplace data.
+  - >-
+    The v2 refinement adds state-contingent interface opening, churn, and blocking
+    dynamics plus the active_inference reading, so the policy switches between
+    human-style access and agent-native design as beliefs change; the entries remain
+    illustrative priors rather than fitted estimates.

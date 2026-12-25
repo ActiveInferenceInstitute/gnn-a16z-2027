@@ -102,23 +102,54 @@ gnn_model:
       Send and engage with content among the handful of close friends who matter
       most and know the person's taste and history.
   preference: >-
-    C favors decisive signals from trusted relationships: o2 (decisive trusted
-    signal) is preferred to o1 (useful information), which is preferred to o0
-    (attention-grabbing noise).
+    C is a log-preference over observations with the ordering o0 < o1 < o2: o2
+    (decisive trusted signal) is preferred to o1 (useful information), which is
+    preferred to o0 (attention-grabbing noise), so content that settles plans
+    because of who sent it is the pragmatic target.
   dynamics: >-
-    B encodes that broadcasting for reach and scrolling the global feed pull
-    context away from the trusted circle toward stranger or broad-audience states,
-    while sharing within the tiny circle builds trusted-circle context and shared
-    history that tends to persist.
+    B is state-contingent: broadcasting for reach (u[0]) pulls context toward
+    stranger/broadcast s[0]; scrolling the global feed (u[1]) surfaces useful
+    information and acquaintances from s[0] toward s[1], holds s[1], and scatters a
+    trusted circle; sharing within the tiny circle (u[2]) partially converts
+    ambiguous s[1] and occasional stranger context into trusted-circle s[2], and
+    sustains s[2] with drift as attention moves on.
   prior: >-
-    D starts mostly in stranger and acquaintance contexts, reflecting the past
+    D places most mass on stranger and acquaintance contexts, reflecting the past
     fifteen years in which social products rewarded expanding reach and feeds grew
-    abundant.
+    abundant, but it leaves meaningful mass on trusted-circle context so trust must
+    be inferred from who sent something and why.
   key_tradeoff: >-
     Pursuing broad reach and abundant global-feed content versus investing in a
     deliberately small trusted circle whose relationship context makes content more
-    decisive and valuable.
+    decisive and valuable. The tradeoff is state contingent: scrolling is the
+    exploratory route that can reveal trusted context, while tiny-circle sharing only
+    compounds value once that context exists; broadcasting preserves reach but keeps
+    relationships thin. The person must also infer whether content has crossed from
+    noisy stranger information into trusted-circle context.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The person or tiny-network product cannot directly see whether content sits in
+    stranger/broadcast context s[0], ambiguous acquaintance context s[1], or
+    trusted-circle context s[2]; it must infer relationship context from noisy
+    observations o[0..2] where polished content makes noise and useful information
+    hard to distinguish.
+  epistemic_value: >-
+    Scrolling the global feed (u[1]) can surface useful information that clarifies
+    whether context is merely noisy or genuinely acquaintance-level, and sharing
+    within the tiny circle (u[2]) reveals whether a trusted signal lands, so
+    expected state information gain IG(u)=I(S';O) rewards actions that resolve
+    relationship context.
+  pragmatic_value: >-
+    C prefers decisive trusted signal o[2] over useful information o[1] over
+    attention-grabbing noise o[0]; u[1] filters the feed toward useful context, u[2]
+    converts that context into trusted-circle decisions, and broadcasting u[0] pulls
+    back toward stranger reach.
+  policy_reading: >-
+    The policy should alternate between scrolling and filtering the feed (u[1]) when
+    context is stranger or ambiguous and sharing within the tiny circle (u[2]) once
+    trusted context is likely; a rollout staying in one action would fail to show
+    the barbell tradeoff between reach and trust.
 interoperability:
   consumes:
   - port: relationship_context_signal
@@ -172,3 +203,9 @@ assumptions_and_limits:
   - >-
     Matrix entries are explicit illustrative priors chosen to encode the essay's
     qualitative claims, not estimates fitted to social engagement data.
+  - >-
+    This v2 Active Inference refinement adds state-contingent feed filtering,
+    tiny-circle trust building, and reach decay dynamics plus the active_inference
+    reading so the policy switches between feed browsing and tiny-circle sharing as
+    beliefs change; the entries remain illustrative priors rather than fitted
+    estimates.

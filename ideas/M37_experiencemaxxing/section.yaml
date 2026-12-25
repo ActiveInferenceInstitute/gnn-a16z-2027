@@ -97,23 +97,55 @@ gnn_model:
       Bring friends into an AI-generated experience so they are present and can
       create and change it together.
   preference: >-
-    C favors shared story-worthy experiences: o2 (shared story worth remembering)
+    C is a log-preference over observations that favors shared story-worthy
+    experiences with the ordering o0 < o1 < o2: o2 (shared story worth remembering)
     is preferred to o1 (engaging adaptive experience), which is preferred to o0
     (flat or utilitarian outcome).
   dynamics: >-
-    B encodes that efficient utility use keeps or pulls the experience toward the
-    shallow state, solo immersive engagement builds the responsive solo state, and
-    inviting friends shifts probability mass further into the shared immersive state;
-    shared experiences tend to persist once friends are present.
+    B encodes a state-contingent progression. Efficient utility use keeps the
+    experience shallow or pulls it back toward shallow. Solo AI engagement raises the
+    chance of a responsive solo experience and, once the experience is already
+    responsive, can tip it toward a shared one. Inviting friends pays off mainly from
+    the responsive state, where it consolidates a shared immersive experience;
+    inviting from the shallow state is usually premature and leaves the session
+    shallow. Shared sessions mostly persist, with occasional slippage back to solo
+    engagement when the group's attention lapses.
   prior: >-
-    D starts mostly in the shallow single-player state, reflecting the contributor's
-    observation that early AI entertainment has been largely single-player, focused
-    on one medium, and less immersive than desired.
+    D places most mass on the shallow single-player state, reflecting the
+    contributor's observation that early AI entertainment has been largely
+    single-player, focused on one medium, and less immersive than desired, but it
+    leaves meaningful mass on responsive and shared states so experience depth must
+    be inferred from noisy engagement rather than assumed.
   key_tradeoff: >-
     Spending attention on a familiar efficient utility task versus investing time
-    and social effort in an immersive solo or shared experience whose payoffs depend
-    on memory, friends, and whether the experience actually becomes absorbing.
+    and social effort in a solo or shared experience whose payoffs are state
+    contingent: solo engagement is the informative way to test whether an experience
+    can become responsive, while inviting friends only compounds value once that
+    responsiveness exists and otherwise risks a premature, forgettable session.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The consumer cannot directly observe whether the current session is a shallow
+    utility task, a responsive solo experience, or a genuinely shared immersive
+    experience; engagement, adaptivity, and social presence are noisy signals, so
+    experience depth has to be inferred from what the session returns.
+  epistemic_value: >-
+    Solo AI engagement is the informative action: it reveals whether the experience
+    responds to choices and remembers prior interactions, giving its policy the
+    largest expected state information gain while depth is uncertain. Inviting
+    friends yields little new evidence about responsiveness and becomes epistemic
+    only after a solo session has already shown adaptive behavior.
+  pragmatic_value: >-
+    C ranks a shared story worth remembering above an engaging adaptive experience
+    and both above a flat utilitarian outcome. Solo engagement moves the consumer
+    from shallow toward responsive experience, and inviting friends converts a
+    responsive solo experience into the shared state that C most prefers.
+  policy_reading: >-
+    Read the rollout as a consumer who opens with solo engagement while experience
+    depth is uncertain, switches to inviting friends once the session looks
+    responsive, and returns to solo engagement if a shared session decays. A policy
+    that ignored the inferred state and repeated one globally safest action would
+    not be doing the Active Inference this model describes.
 interoperability:
   consumes:
   - port: experience_engagement_signal
@@ -165,3 +197,8 @@ assumptions_and_limits:
   - >-
     Matrix entries are explicit illustrative priors chosen to encode the essay's
     qualitative claims, not estimates fitted to consumer engagement data.
+  - >-
+    The v2 refinement adds state-contingent solo-to-shared progression plus the
+    active_inference reading, so the policy switches between solo engagement and
+    shared co-creation as beliefs change; the entries remain illustrative priors
+    rather than fitted estimates.
