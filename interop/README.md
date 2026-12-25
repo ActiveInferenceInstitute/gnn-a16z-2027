@@ -3,8 +3,9 @@
 This directory holds the declarative cross-model interoperability layer for
 `gnn-a16z-2027`. The runtime lives in
 [`src/gnn_a16z_2027/interop.py`](../src/gnn_a16z_2027/interop.py), the CLI in
-[`scripts/run_interop.py`](../scripts/run_interop.py), and the full protocol/equations in
-[`docs/interoperability.md`](../docs/interoperability.md).
+[`scripts/run_interop.py`](../scripts/run_interop.py), the full protocol/equations in
+[`docs/interoperability.md`](../docs/interoperability.md), and the robustness/sensitivity
+analysis in [`docs/interop_sensitivity.md`](../docs/interop_sensitivity.md).
 
 > **Epistemic status.** Response rates are mechanism demonstrations on illustrative
 > 3x3x3 POMDPs, not empirical evidence for a16z's theses, forecasts, or effect sizes.
@@ -12,10 +13,15 @@ This directory holds the declarative cross-model interoperability layer for
 ## What is here
 
 - `chains.yaml` — 6 `section_loop` chains that partition `M01`–`M46` exactly once in
-  narrative order, plus 5 cross-domain `spanning_loop` chains (4–8 nodes each). Together
-  they define 11 chains and 63 typed edges using the section schema's 12 semantic types.
+  narrative order, plus 5 cross-domain `spanning_loop` chains (5–6 nodes each). Together
+  they define 11 chains and 63 typed edges; each edge's `semantic_type` is one of the
+  target model's declared `consumes` port types, and non-identity mappings are documented
+  in their rationales.
 - Results are written to [`../evidence/interop_results.json`](../evidence/interop_results.json)
-  by a real full run of `scripts/run_interop.py`; they are never hand-edited.
+  by a real full run of `scripts/run_interop.py`; they are never hand-edited. The
+  sensitivity conditions are written to
+  [`../evidence/interop_sensitivity.json`](../evidence/interop_sensitivity.json) by
+  `scripts/run_interop_sensitivity.py`.
 
 ## Chain YAML format
 
@@ -88,10 +94,14 @@ PY="$GNN_HOME/.venv/bin/python"
 "$PY" scripts/run_interop.py --steps 12 --seeds 0,1 --out /tmp/interop_probe.json --json-summary
 "$PY" scripts/run_interop.py --allow-partial --out /tmp/interop_partial.json
 
+# Sensitivity evidence and default confirmation
+"$PY" scripts/run_interop_sensitivity.py --verbose
+"$PY" scripts/run_interop_sensitivity.py --check
+
 # Tests and lint
-GNN_HOME="$GNN_HOME" PYTHONPATH=src "$PY" -m pytest tests/test_interop.py -q
+GNN_HOME="$GNN_HOME" PYTHONPATH=src "$PY" -m pytest tests/test_interop.py tests/test_interop_sensitivity.py -q
 uv sync --extra dev
-GNN_HOME="$GNN_HOME" uv run pytest tests/test_interop.py -q
+GNN_HOME="$GNN_HOME" uv run pytest tests/test_interop.py tests/test_interop_sensitivity.py -q
 uv run ruff check src/gnn_a16z_2027/interop.py scripts/run_interop.py tests/test_interop.py
 ```
 

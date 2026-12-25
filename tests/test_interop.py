@@ -229,20 +229,20 @@ def test_parse_m01_matrices() -> None:
     model = parse_model_file(M01_MODEL_PATH, code="M01")
     assert model.code == "M01"
     assert model.name == "Cost-Down Learning Curve"
-    # V2 refined M01 (a state-contingent cost-down model): exact values are
+    # V3 refined M01 (a state-contingent cost-down model): exact values are
     # verified against the authored model file and the live GNN extractor.
     assert model.A == (
-        (0.78, 0.11, 0.11),
-        (0.11, 0.78, 0.11),
-        (0.11, 0.11, 0.78),
+        (0.80, 0.12, 0.04),
+        (0.15, 0.76, 0.14),
+        (0.05, 0.12, 0.82),
     )
     assert len(model.B) == 3
     assert all(len(sl) == 3 and all(len(row) == 3 for row in sl) for sl in model.B)
-    assert model.B[0][0][0] == pytest.approx(0.32)
-    assert model.B[1][1][1] == pytest.approx(0.37)
-    assert model.B[2][2][2] == pytest.approx(0.77)
-    assert model.C == (-1.28, 0.02, 1.01)
-    assert model.D == (0.79, 0.16, 0.05)
+    assert model.B[0][0][0] == pytest.approx(0.38)
+    assert model.B[1][1][1] == pytest.approx(0.46)
+    assert model.B[2][2][2] == pytest.approx(0.64)
+    assert model.C == (-2.0, 0.14, 1.65)
+    assert model.D == (0.62, 0.26, 0.12)
     assert model.E == (0.36, 0.36, 0.28)
 
 
@@ -526,6 +526,25 @@ def test_repo_chains_cover_all_46_once_in_section_narrative_order() -> None:
         "uncovered": [],
         "chains_covering_all": True,
     }
+
+
+def test_edge_semantic_types_match_target_consumes_ports() -> None:
+    chains = load_chains(INTEROP_DIR / "chains.yaml")
+    sections: dict[str, dict[str, Any]] = {}
+    for idea in corpus_ideas():
+        code = idea["code"]
+        section_path = IDEAS_DIR / f"{code}_{idea['slug']}" / "section.yaml"
+        sections[code] = load_yaml(section_path)
+    for chain in chains:
+        for edge in chain.edges:
+            consumes = {
+                port["semantic_type"]
+                for port in sections[edge.to_code]["interoperability"]["consumes"]
+            }
+            assert edge.semantic_type in consumes, (
+                f"{chain.id} {edge.from_code}->{edge.to_code}: "
+                f"semantic_type={edge.semantic_type!r} not in target consumes {sorted(consumes)}"
+            )
 
 
 def test_non_identity_mappings_are_documented_permutations() -> None:

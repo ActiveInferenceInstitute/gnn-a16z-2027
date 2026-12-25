@@ -43,7 +43,7 @@ chains:
     edges:
       - from: M01
         to: M02
-        semantic_type: option
+        semantic_type: evidence
         mapping: [0, 1, 2]
         rationale: >-
           M01's production commitment—pilot a small batch (u0), commit volume (u1), or
@@ -63,7 +63,7 @@ chains:
           or machine-ergonomic readiness (o2).
       - from: M03
         to: M04
-        semantic_type: state
+        semantic_type: evidence
         mapping: [0, 1, 2]
         rationale: >-
           M03's retrofit choice—instrument for data collection (u0), redesign for human-machine
@@ -105,7 +105,7 @@ chains:
           progress (o2).
       - from: M07
         to: M08
-        semantic_type: information
+        semantic_type: outcome
         mapping: [0, 1, 2]
         rationale: >-
           M07's choice to simulate candidates (u0), run a small live pilot (u1), or scale a
@@ -118,43 +118,48 @@ chains:
         semantic_type: coordination
         mapping: [0, 1, 2]
         rationale: >-
-          M08's ownership and reward-model choice—share data or rent generic AI (u0), build a
+          M08's ownership and reward-model choice—make data and rubrics AI-ready (u0), train a
           proprietary reward model (u1), or deploy and refine it in production (u2)—tells M09's
           coordination-aware change agent how much organizational openness and alignment to
           expect when it observes stalled and misaligned adoption (o0), responsive engagement
-          (o1), or aligned adoption (o2).
+          (o1), or aligned adoption (o2): data-readiness work alone still leaves adoption
+          stalled, training the reward model earns responsive engagement, and production
+          deployment achieves aligned adoption.
       - from: M09
         to: M10
         semantic_type: trust
-        mapping: [0, 1, 2]
+        mapping: [2, 1, 0]
         rationale: >-
-          M09's coordination choice—push autonomously (u0), call the right human (u1), or
-          parallelize stakeholder outreach (u2)—produces the authority-and-escalation signal
-          M10's verifiable cross-enterprise delegation observes as verification failure (o0),
-          a partial or ambiguous credential (o1), or valid delegation (o2).
+          M09's coordination choice—phone the human with authority (u0), request access and set
+          up meetings (u1), or parallelize outreach as a swarm (u2)—produces the
+          authority-and-escalation signal M10's verifiable cross-enterprise delegation observes
+          as verification failure (o0), a partial or ambiguous credential (o1), or valid
+          delegation (o2). The [2,1,0] mapping pairs phoning the human with authority (u0) with
+          valid delegation (o2), access requests and meetings (u1) with a partial credential
+          (o1), and unverified parallel swarm outreach (u2) with verification failure (o0).
       - from: M10
         to: M11
-        semantic_type: coordination
+        semantic_type: information
         mapping: [0, 1, 2]
         rationale: >-
-          M10's delegation choice—deny or require manual approval (u0), accept self-reported
-          authority (u1), or verify signed delegation and enforce limits (u2)—sets the sharing
-          posture M11's engineered-serendipity broker observes as exact echo only (o0),
+          M10's delegation choice—deny or require manual approval (u0), challenge and request
+          fresh signed proof (u1), or verify signed delegation and enforce limits (u2)—sets the
+          sharing posture M11's engineered-serendipity broker observes as exact echo only (o0),
           adjacent half-relevant signal (o1), or unexpected fruitful connection (o2): verified,
           enforced delegation lets useful adjacent signals spread, while denial keeps the
           watercooler closed.
       - from: M11
         to: M12
-        semantic_type: attention
+        semantic_type: trust
         mapping: [0, 1, 2]
         rationale: >-
           M11's choice to do direct precision retrieval (u0), fuzzy adjacent search (u1), or
-          release candidates into watercooler space (u2) is an attention signal for M12's
-          mutual-consent introduction agent, which observes it as no overlap or decline (o0),
-          one-sided or uncertain signal (o1), or mutual yes (o2).
+          release candidates into watercooler space (u2) is a trust and consent signal for
+          M12's mutual-consent introduction agent, which observes it as no overlap or decline
+          (o0), one-sided or uncertain signal (o1), or mutual yes (o2).
       - from: M12
         to: M13
-        semantic_type: coordination
+        semantic_type: state
         mapping: [0, 1, 2]
         rationale: >-
           M12's action—scan for overlaps (u0), compare privately agent-to-agent (u1), or make
@@ -185,17 +190,17 @@ chains:
           viability failure (o0), validation signal (o1), or commercial traction (o2).
       - from: M15
         to: M16
-        semantic_type: state
+        semantic_type: evidence
         mapping: [0, 1, 2]
         rationale: >-
-          M15's validation decision—defer and stay silicon (u0), validate in drug discovery and
-          testing (u1), or scale toward a new architecture (u2)—reports the scientific and
-          regulatory readiness of an intervention, which M16's Phase ∞ evidence loop observes
-          as blind handoff (o0), real-world signal (o1), or validated real-world evidence (o2)
-          as it links product development to care delivery.
+          M15's validation decision—sustain and stabilize cultures (u0), validate in drug
+          discovery and testing (u1), or scale toward a new architecture (u2)—reports the
+          scientific and regulatory readiness of an intervention, which M16's Phase ∞ evidence
+          loop observes as blind handoff (o0), real-world signal (o1), or validated real-world
+          evidence (o2) as it links product development to care delivery.
       - from: M16
         to: M17
-        semantic_type: information
+        semantic_type: resource
         mapping: [0, 1, 2]
         rationale: >-
           M16's evidence-loop choice—keep a siloed handoff (u0), mine real-world data (u1), or
@@ -204,7 +209,7 @@ chains:
           automation value (o1), or expanded care supply (o2).
       - from: M17
         to: M18
-        semantic_type: outcome
+        semantic_type: evidence
         mapping: [0, 1, 2]
         rationale: >-
           M17's routing decision—keep tasks human-only (u0), deploy partial physical AI (u1),
@@ -271,7 +276,7 @@ chains:
           loss (o0), hardening visible but unproven (o1), or a trusted protector (o2).
       - from: M24
         to: M25
-        semantic_type: resource
+        semantic_type: risk
         mapping: [0, 2, 1]
         rationale: >-
           M24's actions order as rely on obscurity (u0), invest in security hardening (u1), and
@@ -283,7 +288,7 @@ chains:
           containment signal (o1).
       - from: M25
         to: M26
-        semantic_type: evidence
+        semantic_type: risk
         mapping: [0, 1, 2]
         rationale: >-
           M25's choice to patch vulnerabilities (u0), rebuild from a formal specification (u1),
@@ -305,11 +310,11 @@ chains:
         semantic_type: risk
         mapping: [0, 1, 2]
         rationale: >-
-          M27's verification action—ship AI-written code unverified (u0), generate an
-          implementation and proof (u1), or author and gatekeep a reusable spec (u2)—changes
-          how much exploitable surface remains, which M28's deception-defense cost raiser
-          observes as intrusion progressing cheaply (o0), an agent entangled or breaking rules
-          (o1), or attack cost raised (o2).
+          M27's verification action—reuse and prove open-source fragments (u0), generate an
+          implementation and proof (u1), or author and gatekeep a reusable spec (u2)—increasingly
+          constrains attacker behavior, which M28's deception-defense cost raiser observes as
+          intrusion progressing cheaply (o0), an agent entangled or breaking rules (o1), or
+          attack cost raised (o2).
 
   - id: "section-5-the-new-founder-class"
     title: "Section 5 — The New Founder Class: from student launch to revision-history hiring"
@@ -324,7 +329,7 @@ chains:
     edges:
       - from: M29
         to: M30
-        semantic_type: option
+        semantic_type: capability
         mapping: [0, 1, 2]
         rationale: >-
           M29's launch choice—build a small lemonade stand (u0), launch a niche passion product
@@ -334,7 +339,7 @@ chains:
           outperformance (o2).
       - from: M30
         to: M31
-        semantic_type: capability
+        semantic_type: market
         mapping: [0, 1, 2]
         rationale: >-
           M30's team-assembly choice—hire a consensus generalist (u0), hire a spiky specialist
@@ -352,7 +357,7 @@ chains:
           a trusted objection raised (o1), or a shared decision with stakes (o2).
       - from: M32
         to: M33
-        semantic_type: trust
+        semantic_type: market
         mapping: [0, 1, 2]
         rationale: >-
           M32's action—ask the agent (u0), consult an accountable counterpart (u1), or bind
@@ -361,16 +366,19 @@ chains:
           pipeline (o0), qualified investor engagement (o1), or terms and bidders (o2).
       - from: M33
         to: M34
-        semantic_type: market
-        mapping: [0, 1, 2]
+        semantic_type: evidence
+        mapping: [1, 2, 0]
         rationale: >-
           M33's matching choice—work the manual list (u0), invoke the permissioned call (u1),
           or list publicly for sale (u2)—produces a live market signal that M34's
           traction-first seed screen observes as proxy signals only (o0), verified traction
-          numbers (o1), or a traction-backed meeting or early check (o2).
+          numbers (o1), or a traction-backed meeting or early check (o2). The [1,2,0] mapping
+          pairs manual list-building (u0) with verified traction numbers (o1), the permissioned
+          call (u1) with a traction-backed meeting or check (o2), and public listing (u2) with
+          proxy signals only (o0).
       - from: M34
         to: M35
-        semantic_type: market
+        semantic_type: attention
         mapping: [0, 1, 2]
         rationale: >-
           M34's screen decision—screen on proxies (u0), verify traction numbers (u1), or commit
@@ -380,7 +388,7 @@ chains:
           to pitch roles.
       - from: M35
         to: M36
-        semantic_type: attention
+        semantic_type: evidence
         mapping: [0, 1, 2]
         rationale: >-
           M35's choice to publish a conventional JD (u0), become the public honeypot (u1), or
@@ -401,7 +409,7 @@ chains:
     edges:
       - from: M37
         to: M38
-        semantic_type: attention
+        semantic_type: information
         mapping: [0, 1, 2]
         rationale: >-
           M37's consumer choice—use efficient utility (u0), engage solo with an AI experience
@@ -411,7 +419,7 @@ chains:
           (o2).
       - from: M38
         to: M39
-        semantic_type: option
+        semantic_type: state
         mapping: [0, 1, 2]
         rationale: >-
           M38's choice to pick an in-stock mass-produced item (u0), visualize and customize
@@ -420,7 +428,7 @@ chains:
           (o0), a plausible product suggestion (o1), or a well-matched proactive purchase (o2).
       - from: M39
         to: M40
-        semantic_type: market
+        semantic_type: coordination
         mapping: [0, 1, 2]
         rationale: >-
           M39's choice to wait for an explicit request (u0), suggest from device signals (u1),
@@ -439,14 +447,16 @@ chains:
           noise (o0), useful information (o1), or a decisive trusted signal (o2).
       - from: M41
         to: M42
-        semantic_type: trust
-        mapping: [0, 1, 2]
+        semantic_type: information
+        mapping: [1, 0, 2]
         rationale: >-
           M41's trust-filter action—expand reach and broadcast (u0), scroll the global feed
-          (u1), or share within the tiny circle (u2)—is a trust observation for M42's
-          conversational offline marketplace: a close-circle share reads as the warmest context
-          that helps complete a purchase (o2), while broadcast noise or passive scrolling stalls
-          with offline vendors (o0/o1).
+          (u1), or share within the tiny circle (u2)—sets how much trusted context M42's
+          conversational offline marketplace receives: broadcast reach can at best gather a
+          quote and availability (o1), passive global-feed scrolling leaves vendors unlisted or
+          stalled (o0), and a close-circle share is the warmest context for completing a
+          purchase with an offline vendor (o2). The [1,0,2] mapping swaps u0 and u1 to pair
+          broadcast with quote gathering and passive scrolling with a stalled response.
       - from: M42
         to: M43
         semantic_type: attention
@@ -458,11 +468,11 @@ chains:
           signal (o0), early engagement signal (o1), or strong demand proof (o2).
       - from: M43
         to: M44
-        semantic_type: evidence
+        semantic_type: attention
         mapping: [0, 1, 2]
         rationale: >-
           M43's distribution choice—pitch labs directly (u0), extend the originals format (u1),
-          or collaborate with MTS (u2)—produces reach and saturation evidence that M44's
+          or collaborate with MTS (u2)—produces reach and saturation signals that M44's
           media-cycle position tracker observes as a novelty signal (o0), an apex saturation
           signal (o1), or a democratization and renewal signal (o2).
       - from: M44
@@ -500,7 +510,7 @@ chains:
     edges:
       - from: M01
         to: M10
-        semantic_type: coordination
+        semantic_type: trust
         mapping: [0, 1, 2]
         rationale: >-
           M01's production commitment—pilot a small batch (u0), commit volume (u1), or
@@ -512,14 +522,14 @@ chains:
         semantic_type: risk
         mapping: [0, 1, 2]
         rationale: >-
-          M10's delegation choice—deny or require manual approval (u0), accept self-reported
-          authority (u1), or verify signed delegation and enforce limits (u2)—determines which
-          permissions and connections exist in production, which M22's continuous-efficacy
+          M10's delegation choice—deny or require manual approval (u0), challenge and request
+          fresh signed proof (u1), or verify signed delegation and enforce limits (u2)—determines
+          which permissions and connections exist in production, which M22's continuous-efficacy
           defense stack observes as unproven coverage or expanding exposure (o0), gaps exposed
           by testing (o1), or efficacy demonstrated and exposure contained (o2).
       - from: M22
         to: M28
-        semantic_type: evidence
+        semantic_type: risk
         mapping: [0, 1, 2]
         rationale: >-
           M22's choice to buy another tool (u0), deploy a defensive swarm to test (u1), or
@@ -568,7 +578,7 @@ chains:
           operation (o2).
       - from: M23
         to: M16
-        semantic_type: trust
+        semantic_type: evidence
         mapping: [0, 1, 2]
         rationale: >-
           M23's containment choice—ship with broad tool access (u0), contain and monitor (u1),
@@ -577,7 +587,7 @@ chains:
           a real-world signal (o1), or validated real-world evidence (o2).
       - from: M16
         to: M17
-        semantic_type: information
+        semantic_type: resource
         mapping: [0, 1, 2]
         rationale: >-
           M16's evidence-loop choice—keep a siloed handoff (u0), mine real-world data (u1), or
@@ -586,7 +596,7 @@ chains:
           expanded care supply (o2).
       - from: M17
         to: M19
-        semantic_type: outcome
+        semantic_type: evidence
         mapping: [0, 1, 2]
         rationale: >-
           M17's routing outcome—keep tasks human-only (u0), deploy partial physical AI (u1), or
@@ -607,25 +617,28 @@ chains:
       - from: M09
         to: M10
         semantic_type: trust
-        mapping: [0, 1, 2]
+        mapping: [2, 1, 0]
         rationale: >-
-          M09's decision to push autonomously (u0), call the right human (u1), or parallelize
-          stakeholder outreach (u2) is the coordination signal M10's verifiable cross-enterprise
-          delegation observes as verification failure (o0), a partial or ambiguous credential
-          (o1), or valid delegation (o2).
+          M09's decision to phone the human with authority (u0), request access and set up
+          meetings (u1), or parallelize outreach as a swarm (u2) is the coordination signal
+          M10's verifiable cross-enterprise delegation observes as verification failure (o0), a
+          partial or ambiguous credential (o1), or valid delegation (o2). The [2,1,0] mapping
+          pairs human authority (u0) with valid delegation (o2), access requests (u1) with a
+          partial credential (o1), and parallel swarm outreach (u2) with verification failure
+          (o0).
       - from: M10
         to: M40
         semantic_type: coordination
         mapping: [0, 1, 2]
         rationale: >-
-          M10's delegation choice—deny or require manual approval (u0), accept self-reported
-          authority (u1), or verify signed delegation and enforce limits (u2)—defines what
-          agents may disclose and do on a platform, which M40's agentic marketplace mechanism
-          observes as strained agent interaction (o0), partial agent fit (o1), or a well-run
-          agent market (o2).
+          M10's delegation choice—deny or require manual approval (u0), challenge and request
+          fresh signed proof (u1), or verify signed delegation and enforce limits (u2)—defines
+          what agents may disclose and do on a platform, which M40's agentic marketplace
+          mechanism observes as strained agent interaction (o0), partial agent fit (o1), or a
+          well-run agent market (o2).
       - from: M40
         to: M39
-        semantic_type: market
+        semantic_type: state
         mapping: [0, 1, 2]
         rationale: >-
           M40's mechanism-design choice—treat agents as humans (u0), block or restrict them
@@ -668,7 +681,7 @@ chains:
     edges:
       - from: M25
         to: M27
-        semantic_type: evidence
+        semantic_type: state
         mapping: [0, 1, 2]
         rationale: >-
           M25's choice to patch vulnerabilities (u0), rebuild from a formal specification (u1),
@@ -677,26 +690,27 @@ chains:
           a proof check succeeding (o1), or a spec adopted and reviewed (o2).
       - from: M27
         to: M10
-        semantic_type: information
-        mapping: [0, 1, 2]
-        rationale: >-
-          M27's verification workflow—ship AI-written code unverified (u0), generate an
-          implementation and proof (u1), or author and gatekeep a reusable spec (u2)—produces
-          the attestations M10's verifiable cross-enterprise delegation observes as verification
-          failure (o0), a partial or ambiguous credential (o1), or valid delegation (o2).
-      - from: M10
-        to: M40
         semantic_type: trust
         mapping: [0, 1, 2]
         rationale: >-
-          M10's delegation choice—deny or require manual approval (u0), accept self-reported
-          authority (u1), or verify signed delegation and enforce limits (u2)—gives each agent a
-          verifiable permission level, which M40's agentic marketplace mechanism observes as
-          strained agent interaction (o0), partial agent fit (o1), or a well-run agent market
-          (o2).
+          M27's verification workflow—reuse and prove open-source fragments (u0), generate an
+          implementation and proof (u1), or author and gatekeep a reusable spec (u2)—produces
+          the verification posture M10's verifiable cross-enterprise delegation observes as
+          verification failure (o0), a partial or ambiguous credential (o1), or valid
+          delegation (o2).
+      - from: M10
+        to: M40
+        semantic_type: coordination
+        mapping: [0, 1, 2]
+        rationale: >-
+          M10's delegation choice—deny or require manual approval (u0), challenge and request
+          fresh signed proof (u1), or verify signed delegation and enforce limits (u2)—gives
+          each agent a verifiable permission level, which M40's agentic marketplace mechanism
+          observes as strained agent interaction (o0), partial agent fit (o1), or a well-run
+          agent market (o2).
       - from: M40
         to: M33
-        semantic_type: coordination
+        semantic_type: market
         mapping: [0, 1, 2]
         rationale: >-
           M40's mechanism-design choice—treat agents as humans (u0), block or restrict them
@@ -728,16 +742,16 @@ chains:
           the same feeds.
       - from: M43
         to: M44
-        semantic_type: evidence
+        semantic_type: attention
         mapping: [0, 1, 2]
         rationale: >-
           M43's distribution decision—pitch labs directly (u0), extend the originals format
           (u1), or collaborate with MTS (u2)—yields reach and saturation
-          evidence that M44's media-cycle position tracker observes as a novelty signal (o0),
+          signals that M44's media-cycle position tracker observes as a novelty signal (o0),
           an apex saturation signal (o1), or a democratization and renewal signal (o2).
       - from: M44
         to: M36
-        semantic_type: information
+        semantic_type: evidence
         mapping: [0, 1, 2]
         rationale: >-
           M44's cycle-position choice—ride the current format (u0), explain and democratize it
