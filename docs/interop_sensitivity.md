@@ -4,9 +4,11 @@
 > analysis of a mechanism demonstration** on 46 illustrative 3x3x3 POMDP models.
 > Response rates measure how often a coupled downstream model's sampled action
 > differs from its paired uncoupled baseline under the declared coupling and
-> seeded runtime. They are not empirical effect sizes, forecasts, or population
-> estimates, and the seed blocks and horizons below are not a sampling design for
-> statistical inference. Nothing here is a confirmatory test.
+> seeded runtime. They are a coarse action-disagreement indicator (a policy shift
+> that does not cross the sampled draw is invisible), not empirical effect sizes,
+> forecasts, or population estimates, and the seed blocks and horizons below are
+> not a sampling design for statistical inference. Nothing here is a confirmatory
+> test. Coverage 46/46 is enforced by construction, not an empirical finding.
 
 ## 1. What is analyzed
 
@@ -15,7 +17,10 @@ The main interoperability protocol (`evidence/interop_results.json`, generated b
 covers **46/46 models** at horizon `T=24` with per-chain seeds `0–7`. The
 sensitivity analysis reruns exactly the same chains and model files under
 alternate seed blocks and horizons to ask how stable the response-rate findings
-are.
+are. Both evidence files were refreshed after the v3 model remediation and the
+interoperability chain reconciliation (current action and observation labels,
+target-consumes semantic types, and revised mappings); the default condition
+reproduces the committed `evidence/interop_results.json` field by field.
 
 The implementation lives in:
 
@@ -76,9 +81,9 @@ The exact default confirmation values are:
 
 - coverage `46/46`, `uncovered = []`;
 - `11` chains, `63` chain-edge occurrences;
-- mean response rate `0.0992063492063492`;
+- mean response rate `0.09895833333333333`;
 - minimum edge response rate `0.026041666666666668`;
-- maximum edge response rate `0.20833333333333334`.
+- maximum edge response rate `0.3177083333333333`.
 
 ## 3. Formulas and definitions
 
@@ -154,11 +159,11 @@ occurrences. `matches_committed_default` is `true` and
 
 | Condition | T | Seeds | Mean | Δ mean vs default | Min edge | Max edge | Spearman ρ vs default | Degenerate edges |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `default` | 24 | 0–7 | 0.099206 | 0.000000 | 0.026042 | 0.208333 | 1.000 | 0/63 |
-| `shifted_seeds` | 24 | 8–15 | 0.112434 | +0.013228 | 0.020833 | 0.260417 | 0.782 | 0/63 |
-| `short_horizon` | 12 | 0–7 | 0.102348 | +0.003142 | 0.031250 | 0.250000 | 0.909 | 0/63 |
-| `long_horizon` | 48 | 0–7 | 0.103051 | +0.003844 | 0.039062 | 0.208333 | 0.891 | 0/63 |
-| `third_seed_block` | 24 | 16–23 | 0.108548 | +0.009342 | 0.041667 | 0.255208 | 0.474 | 0/63 |
+| `default` | 24 | 0–7 | 0.098958 | 0.000000 | 0.026042 | 0.317708 | 1.000 | 0/63 |
+| `shifted_seeds` | 24 | 8–15 | 0.103671 | +0.004712 | 0.026042 | 0.281250 | 0.861 | 0/63 |
+| `short_horizon` | 12 | 0–7 | 0.099041 | +0.000083 | 0.010417 | 0.343750 | 0.998 | 0/63 |
+| `long_horizon` | 48 | 0–7 | 0.098669 | -0.000289 | 0.020833 | 0.289062 | 0.932 | 0/63 |
+| `third_seed_block` | 24 | 16–23 | 0.103092 | +0.004134 | 0.010417 | 0.322917 | 0.852 | 0/63 |
 
 All 63 chain-edge rates are strictly between 0 and 1 in every condition
 (`strict_between_0_and_1_edges = 63`, `degenerate_edges = 0`). Edge-level
@@ -166,57 +171,57 @@ movement is summarized below:
 
 | Condition | Mean abs edge Δ | Max abs edge Δ | Edge of max abs Δ | Max abs chain mean Δ | Chain of max abs chain Δ |
 | --- | ---: | ---: | --- | ---: | --- |
-| `shifted_seeds` | 0.031250 | 0.098958 | `section-2-the-company-that-learns:M09->M10` | 0.026042 | `spanning-trustworthy-atoms` |
-| `short_horizon` | 0.015542 | 0.057292 | `section-2-the-company-that-learns:M10->M11` | 0.014583 | `spanning-attention-to-capital` |
-| `long_horizon` | 0.012442 | 0.033854 | `spanning-agent-economy:M40->M39` | 0.012370 | `section-1-intelligence-gets-physical` |
-| `third_seed_block` | 0.022735 | 0.078125 | `spanning-trustworthy-atoms:M01->M10` | 0.032552 | `section-1-intelligence-gets-physical` |
+| `shifted_seeds` | 0.025050 | 0.088542 | `section-4-trust-under-fire:M23->M24` | 0.031250 | `section-4-trust-under-fire` |
+| `short_horizon` | 0.016452 | 0.057292 | `spanning-agent-economy:M09->M10` | 0.023438 | `section-1-intelligence-gets-physical` |
+| `long_horizon` | 0.009714 | 0.033854 | `section-4-trust-under-fire:M23->M24` | 0.012587 | `section-4-trust-under-fire` |
+| `third_seed_block` | 0.025463 | 0.072917 | `spanning-science-to-care:M17->M19` | 0.027199 | `section-6-what-we-buy-watch-and-play` |
 
 Action-count totals (summed across the 63 edge occurrences' downstream nodes)
 are close but not identical across conditions because the coupled and baseline
 action distributions differ only slightly in aggregate; for example, default
-coupled totals are `[3903, 4657, 3536]` versus baseline `[3947, 4635, 3514]`.
+coupled totals are `[4194, 4693, 3209]` versus baseline `[4238, 4665, 3193]`.
 These totals mix reused models and are descriptive only.
 
 ### 5.1 Seed-block stability (`T=24`)
 
 Across `default`, `shifted_seeds`, and `third_seed_block`:
 
-- overall per-edge range: `[0.020833, 0.260417]`;
-- mean per-edge range: `0.040427`; maximum per-edge range: `0.114583`;
-- maximum per-edge SD (population): `0.047035`;
-- maximum chain mean range: `0.032552`
-  (`section-1-intelligence-gets-physical`).
+- overall per-edge range: `[0.010417, 0.322917]`;
+- mean per-edge range: `0.038360`; maximum per-edge range: `0.098958`;
+- maximum per-edge SD (population): `0.040418`;
+- maximum chain mean range: `0.031250`
+  (`section-4-trust-under-fire`).
 
 Widest per-edge seed-block ranges (the most seed-sensitive couplings):
 
 | Chain-edge | default | shifted | third | range | population SD |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `section-3-life-reengineered:M14->M15` | 0.1875 | 0.1198 | 0.2344 | 0.1146 | 0.0470 |
-| `section-2-the-company-that-learns:M09->M10` | 0.1510 | 0.2500 | 0.2188 | 0.0990 | 0.0413 |
-| `spanning-trustworthy-atoms:M22->M28` | 0.0990 | 0.1562 | 0.0573 | 0.0990 | 0.0406 |
-| `spanning-agent-economy:M09->M10` | 0.1562 | 0.2448 | 0.2031 | 0.0885 | 0.0362 |
-| `spanning-trustworthy-atoms:M01->M10` | 0.1771 | 0.2604 | 0.2552 | 0.0833 | 0.0381 |
+| `section-3-life-reengineered:M18->M19` | 0.1615 | 0.2083 | 0.1094 | 0.0990 | 0.0404 |
+| `section-4-trust-under-fire:M23->M24` | 0.0833 | 0.1719 | 0.1510 | 0.0885 | 0.0378 |
+| `spanning-science-to-care:M17->M19` | 0.1667 | 0.1771 | 0.0938 | 0.0833 | 0.0371 |
+| `section-6-what-we-buy-watch-and-play:M42->M43` | 0.0573 | 0.1302 | 0.0729 | 0.0729 | 0.0313 |
+| `spanning-trustworthy-atoms:M22->M28` | 0.0573 | 0.1302 | 0.0625 | 0.0729 | 0.0332 |
 
 ### 5.2 Horizon effect (`seeds 0–7`)
 
 Across `T=12`, `24`, `48`:
 
-- condition means: `0.102348`, `0.099206`, `0.103051` (deltas from default
-  `+0.003142` and `+0.003844`);
-- min edges: `0.031250`, `0.026042`, `0.039062`;
-- max edges: `0.250000`, `0.208333`, `0.208333`;
+- condition means: `0.099041`, `0.098958`, `0.098669` (deltas from default
+  `+0.000083` and `-0.000289`);
+- min edges: `0.010417`, `0.026042`, `0.020833`;
+- max edges: `0.343750`, `0.317708`, `0.289062`;
 - degenerate edges: `0/63` at all three horizons;
-- overall per-edge range: `[0.026042, 0.250000]`;
-- mean per-edge range: `0.022941`; maximum per-edge range: `0.067708` at
-  `section-2-the-company-that-learns:M12->M13`
-  (`T=12: 0.2500`, `T=24: 0.2083`, `T=48: 0.1823`);
-- maximum chain mean range: `0.015104`
-  (`spanning-attention-to-capital`);
-- chain-rank Spearman ρ: `0.909` (`short_horizon`), `1.000` (default),
-  `0.891` (`long_horizon`).
+- overall per-edge range: `[0.010417, 0.343750]`;
+- mean per-edge range: `0.022321`; maximum per-edge range: `0.057292` at
+  `spanning-agent-economy:M09->M10`
+  (`T=12: 0.2292`, `T=24: 0.1719`, `T=48: 0.1719`);
+- maximum chain mean range: `0.027995`
+  (`section-1-intelligence-gets-physical`);
+- chain-rank Spearman ρ: `0.998` (`short_horizon`), `1.000` (default),
+  `0.932` (`long_horizon`).
 
 There is no monotone increase or decrease in response rate with horizon: the
-three condition means lie within 0.004 absolute of one another.
+three condition means lie within 0.0004 absolute of one another.
 
 ## 6. Interpretation
 
@@ -228,39 +233,47 @@ separate reproducibility check that the fresh runtime reproduces committed
 per-edge rates, chain means, and sequences.
 
 **The overall level of response is stable; individual edge rates are not.**
-Condition means range from `0.0992` to `0.1124` (a spread of about 0.013
-absolute, roughly 13% relative to the default mean), and every edge stays
+Condition means range from `0.0987` to `0.1037` (a spread of about 0.0047
+absolute, roughly 5% relative to the default mean), and every edge stays
 strictly between 0 and 1 in every condition. That says the mechanism is active
 across all edges under modest seed and horizon changes. It does **not** say any
 individual edge rate is precisely estimated: the mean per-edge seed-block range
-(`0.0404`) is about 41% of the default mean, and the widest edge
-(`section-3-life-reengineered:M14->M15`) moves by `0.1146`, larger than the
-default mean itself. With `8 seeds × 24 steps = 192` paired observations per
+(`0.0384`) is about 39% of the default mean, and the widest edge
+(`section-3-life-reengineered:M18->M19`) moves by `0.0990`, about the size of
+the default mean itself. With `8 seeds × 24 steps = 192` paired observations per
 edge, an 8-seed block still leaves substantial Monte Carlo variation in a
 rate near 0.1–0.2.
 
 **Chain ranking stability depends on what is perturbed.** Horizon changes leave
-the chain ordering fairly stable (ρ = 0.909 and 0.891), while independent seed
-blocks do not (ρ = 0.782 for seeds 8–15 and ρ = 0.474 for seeds 16–23). The
-broad pattern is visible across all conditions — `section-2-the-company-that-learns`
-is consistently the highest-response section loop (`0.1295–0.1510`) and
-`section-6-what-we-buy-watch-and-play` the lowest (`0.0694–0.0856`) — but the
-mid-table ordering of the remaining chains should not be treated as a stable
-ranking. For example, `section-1-intelligence-gets-physical` has chain mean
-`0.0781` at default, `0.1003` under shifted seeds, and `0.1107` under the third
-seed block; its rank moves accordingly. The low third-block rank correlation is
-therefore driven by mid-table chains moving within a narrow band, not by a
-collapse of the dominant high/low contrast.
+the chain ordering very stable (ρ = 0.998 and 0.932), while independent seed
+blocks are moderately stable (ρ = 0.861 for seeds 8–15 and ρ = 0.852 for seeds
+16–23). The high end is consistently occupied by
+`section-2-the-company-that-learns` (`0.1295–0.1503`) and
+`section-3-life-reengineered` (`0.1243–0.1391`), with
+`spanning-trustworthy-atoms` reaching `0.1393` under shifted seeds; the low end
+is consistently `section-1-intelligence-gets-physical` (`0.0443–0.0723`) and
+`section-6-what-we-buy-watch-and-play` (`0.0660–0.0978`), which swap the bottom
+position across conditions. The mid-table ordering of the remaining chains
+should not be treated as a stable ranking. For example,
+`section-1-intelligence-gets-physical` has chain mean `0.0677` at default,
+`0.0651` under shifted seeds, and `0.0638` under the third seed block, while
+`section-4-trust-under-fire` moves from `0.0816` at default to `0.1128` under
+shifted seeds and `0.1042` under the third seed block. The moderate seed-block
+rank correlations are therefore driven by mid-table chains moving within a
+narrow band, not by a collapse of the broad high/low contrast.
 
 **Which couplings are high-sensitivity.** Recurring high-variance edges are
-`M14->M15`, `M09->M10`, `M22->M28`, `M01->M10`, and `M12->M13`. Several are
-repeated model pairs appearing in multiple chains (`M09->M10` in
-`section-2-the-company-that-learns` and `spanning-agent-economy`), so the same
-underlying coupling sensitivity shows up more than once in the chain-edge
-aggregate. These edges warrant the widest uncertainty bands in any downstream
-report. Horizon effects are smaller and non-monotone; `M12->M13` and `M08->M09`
-are among the most horizon-sensitive edges, while the rank ordering is mostly
-preserved at `T=12` and `T=48`.
+`M18->M19`, `M23->M24`, `M17->M19`, `M42->M43`, `M22->M28`, and `M14->M15`.
+Several are repeated model pairs appearing in multiple chains (`M09->M10` in
+`section-2-the-company-that-learns` and `spanning-agent-economy`; `M16->M17`
+in `section-3-life-reengineered` and `spanning-science-to-care`; `M43->M44`
+in `section-6-what-we-buy-watch-and-play` and `spanning-attention-to-capital`),
+so the same underlying coupling sensitivity shows up more than once in the
+chain-edge aggregate. These edges warrant the widest descriptive uncertainty
+bands in any downstream report. Horizon effects are smaller and non-monotone;
+`M09->M10` (spanning-agent-economy), `M12->M13`, and `M23->M24` are among the
+most horizon-sensitive edges, while the chain rank ordering is mostly preserved
+at `T=12` and `T=48`.
 
 **Seeds and horizons are not fully crossed.** The three seed blocks are only
 observed at `T=24`, and the horizon comparison uses only seeds 0–7. The
@@ -283,13 +296,15 @@ seed × horizon interaction.
    intervals; no hypothesis tests or p-values are reported or appropriate.
 3. **Paired-stream response rates.** Coupled and uncoupled runs share the same
    per-step action RNG stream, so a mismatch reflects a changed policy crossing
-   the same uniform draw. Rates are policy-response indicators, not independent
-   two-sample effect sizes.
+   the same uniform draw. Rates are coarse policy-response indicators, not
+   independent two-sample effect sizes: a policy shift that does not cross the
+   sampled draw is invisible, and a policy-distribution shift (KL or
+   total-variation distance) would measure the mechanism more directly.
 4. **Chain-edge repetitions and non-independence.** The 63 chain-edge
    occurrences are not 63 independent couplings: spanning chains reuse models
-   and repeat some pairs (for example `M09->M10` and `M01->M10`). Condition
-   means weight each occurrence equally, which implicitly double-weights
-   repeated pairs.
+   and repeat some pairs (for example `M09->M10`, `M16->M17`, `M43->M44`, and
+   `M10->M40`). Condition means weight each occurrence equally, which implicitly
+   double-weights repeated pairs.
 5. **Illustrative priors and fixed chains.** Alternate priors, state
    definitions, mappings, or chain topologies were not explored; the sensitivity
    analysis varies only seeds and horizon length. Stability under these
@@ -307,21 +322,27 @@ Report these numbers as a **descriptive sensitivity check**, not as
 confirmatory evidence or a robustness proof:
 
 - State the default result together with the sensitivity band in the same
-  sentence or table, e.g. "mean response rate was 0.0992 in the committed
-  default run (T=24, seeds 0–7), 0.1124 and 0.1085 under independent seed blocks
-  8–15 and 16–23, and 0.1023 / 0.1031 at T=12 / T=48; all 63 chain-edge rates
+  sentence or table, e.g. "mean response rate was 0.0990 in the committed
+  default run (T=24, seeds 0–7), 0.1037 and 0.1031 under independent seed blocks
+  8–15 and 16–23, and 0.0990 / 0.0987 at T=12 / T=48; all 63 chain-edge rates
   remained strictly between 0 and 1 in every condition."
-- Report that chain-rank correlation is high across horizons (ρ = 0.909 at
-  T=12 and 0.891 at T=48) but only moderate across independent seed blocks
-  (ρ = 0.782 and 0.474), and avoid claiming a stable full ranking of the 11
-  chains. The high/low section contrast (section 2 highest, section 6 lowest) is
-  the defensible qualitative pattern.
+- Report that chain-rank correlation is high across horizons (ρ = 0.998 at
+  T=12 and 0.932 at T=48) and moderate across independent seed blocks
+  (ρ = 0.861 and 0.852), and avoid claiming a stable full ranking of the 11
+  chains. The defensible qualitative pattern is a high end occupied by
+  `section-2-the-company-that-learns` and `section-3-life-reengineered` and a
+  low end occupied by `section-1-intelligence-gets-physical` and
+  `section-6-what-we-buy-watch-and-play`; the two low-end chains swap the bottom
+  position across conditions.
 - Give per-edge uncertainty as an observed range across blocks/horizons and
-  name the most seed-sensitive edges (`M14->M15`, `M09->M10`, `M22->M28`,
-  `M01->M10`); do not present a single default per-edge rate as precise.
+  name the most seed-sensitive edges (`M18->M19`, `M23->M24`, `M17->M19`,
+  `M42->M43`, `M22->M28`); do not present a single default per-edge rate as
+  precise.
 - Explicitly note that coverage 46/46 is structural (all conditions use the same
   model set and chains), that the 63 occurrences include repeated pairs, and
-  that horizon and seed block are not fully crossed.
+  that horizon and seed block are not fully crossed. Also note that the response
+  rate is a coarse action-disagreement measure, not a policy-distribution shift
+  or an effect size.
 - Use the words *illustrative*, *mechanism demonstration*, and *descriptive
   sensitivity*; do not call the analysis confirmatory, a validation of the
   theses, a significance test, or an estimate of real-world effects.
