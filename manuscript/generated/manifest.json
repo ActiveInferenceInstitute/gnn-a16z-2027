@@ -14,7 +14,11 @@
       "section_path": "ideas/M01_cost-down-everything/section.yaml",
       "card_path": "generated/models/M01.md",
       "subsection_heading": "### 3.4 Model 1 (M01) — Cost-Down Learning Curve",
-      "evidence_available": true
+      "figure": "figures/models/M01.png",
+      "figure_number": 4,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 2,
@@ -23,7 +27,11 @@
       "section_path": "ideas/M02_superhuman-hardware-engineering/section.yaml",
       "card_path": "generated/models/M02.md",
       "subsection_heading": "### 3.5 Model 2 (M02) — Atoms-in-the-Loop Hardware Studio",
-      "evidence_available": true
+      "figure": "figures/models/M02.png",
+      "figure_number": 5,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 3,
@@ -32,7 +40,11 @@
       "section_path": "ideas/M03_machine-ergonomics/section.yaml",
       "card_path": "generated/models/M03.md",
       "subsection_heading": "### 3.6 Model 3 (M03) — Machine-Ergonomic Factory Retrofitter",
-      "evidence_available": true
+      "figure": "figures/models/M03.png",
+      "figure_number": 6,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 4,
@@ -41,7 +53,11 @@
       "section_path": "ideas/M04_physical-design-loop/section.yaml",
       "card_path": "generated/models/M04.md",
       "subsection_heading": "### 3.7 Model 4 (M04) — Physical Design Verification Loop",
-      "evidence_available": true
+      "figure": "figures/models/M04.png",
+      "figure_number": 7,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 5,
@@ -50,7 +66,11 @@
       "section_path": "ideas/M05_bits-wedge-atoms-prize/section.yaml",
       "card_path": "generated/models/M05.md",
       "subsection_heading": "### 3.8 Model 5 (M05) — Bits-to-Atoms Crossing",
-      "evidence_available": true
+      "figure": "figures/models/M05.png",
+      "figure_number": 8,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 6,
@@ -59,7 +79,11 @@
       "section_path": "ideas/M06_self-improving-harness/section.yaml",
       "card_path": "generated/models/M06.md",
       "subsection_heading": "### 3.9 Model 6 (M06) — Self-Improving Harness",
-      "evidence_available": true
+      "figure": "figures/models/M06.png",
+      "figure_number": 9,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 7,
@@ -68,7 +92,11 @@
       "section_path": "ideas/M07_every-team-like-engineering/section.yaml",
       "card_path": "generated/models/M07.md",
       "subsection_heading": "### 3.10 Model 7 (M07) — Goal-to-Experiment Business Loop",
-      "evidence_available": true
+      "figure": "figures/models/M07.png",
+      "figure_number": 10,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 8,
@@ -77,7 +105,11 @@
       "section_path": "ideas/M08_enterprise-owns-intelligence/section.yaml",
       "card_path": "generated/models/M08.md",
       "subsection_heading": "### 3.11 Model 8 (M08) — Sovereign Enterprise Reward Model",
-      "evidence_available": true
+      "figure": "figures/models/M08.png",
+      "figure_number": 11,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 9,
@@ -86,7 +118,11 @@
       "section_path": "ideas/M09_human-coordination-capability/section.yaml",
       "card_path": "generated/models/M09.md",
       "subsection_heading": "### 3.12 Model 9 (M09) — Coordination-Aware Change Agent",
-      "evidence_available": true
+      "figure": "figures/models/M09.png",
+      "figure_number": 12,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 10,
@@ -95,7 +131,11 @@
       "section_path": "ideas/M10_multi-enterprise-agents/section.yaml",
       "card_path": "generated/models/M10.md",
       "subsection_heading": "### 3.13 Model 10 (M10) — Verifiable Cross-Enterprise Delegation",
-      "evidence_available": true
+      "figure": "figures/models/M10.png",
+      "figure_number": 13,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 11,
@@ -104,7 +144,11 @@
       "section_path": "ideas/M11_agentic-watercooler/section.yaml",
       "card_path": "generated/models/M11.md",
       "subsection_heading": "### 3.14 Model 11 (M11) — Engineered Serendipity Broker",
-      "evidence_available": true
+      "figure": "figures/models/M11.png",
+      "figure_number": 14,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 12,
@@ -113,7 +157,11 @@
       "section_path": "ideas/M12_agents-close-intro-gap/section.yaml",
       "card_path": "generated/models/M12.md",
       "subsection_heading": "### 3.15 Model 12 (M12) — Mutual-Consent Introduction Agent",
-      "evidence_available": true
+      "figure": "figures/models/M12.png",
+      "figure_number": 15,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 13,
@@ -122,7 +170,11 @@
       "section_path": "ideas/M13_swarm-at-frontier/section.yaml",
       "card_path": "generated/models/M13.md",
       "subsection_heading": "### 3.16 Model 13 (M13) — Frontier-Task Swarm Allocator",
-      "evidence_available": true
+      "figure": "figures/models/M13.png",
+      "figure_number": 16,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 14,
@@ -131,7 +183,11 @@
       "section_path": "ideas/M14_model-the-scientist/section.yaml",
       "card_path": "generated/models/M14.md",
       "subsection_heading": "### 3.17 Model 14 (M14) — Scientist-Trace R&D Learner",
-      "evidence_available": true
+      "figure": "figures/models/M14.png",
+      "figure_number": 17,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 15,
@@ -140,7 +196,11 @@
       "section_path": "ideas/M15_bio-computing-commercial/section.yaml",
       "card_path": "generated/models/M15.md",
       "subsection_heading": "### 3.18 Model 15 (M15) — Bio-Computing Validation Gate",
-      "evidence_available": true
+      "figure": "figures/models/M15.png",
+      "figure_number": 18,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 16,
@@ -149,7 +209,11 @@
       "section_path": "ideas/M16_phase-infinity-convergence/section.yaml",
       "card_path": "generated/models/M16.md",
       "subsection_heading": "### 3.19 Model 16 (M16) — Phase-Infinity Evidence Loop",
-      "evidence_available": true
+      "figure": "figures/models/M16.png",
+      "figure_number": 19,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 17,
@@ -158,7 +222,11 @@
       "section_path": "ideas/M17_physical-ai-healthcare/section.yaml",
       "card_path": "generated/models/M17.md",
       "subsection_heading": "### 3.20 Model 17 (M17) — Hospital Physical-AI Task Router",
-      "evidence_available": true
+      "figure": "figures/models/M17.png",
+      "figure_number": 20,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 18,
@@ -167,7 +235,11 @@
       "section_path": "ideas/M18_brain-breakout-year/section.yaml",
       "card_path": "generated/models/M18.md",
       "subsection_heading": "### 3.21 Model 18 (M18) — Brain-Interface Translation Cycle",
-      "evidence_available": true
+      "figure": "figures/models/M18.png",
+      "figure_number": 21,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 19,
@@ -176,7 +248,11 @@
       "section_path": "ideas/M19_world-model-intuition/section.yaml",
       "card_path": "generated/models/M19.md",
       "subsection_heading": "### 3.22 Model 19 (M19) — Inverse-Question World Model",
-      "evidence_available": true
+      "figure": "figures/models/M19.png",
+      "figure_number": 22,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 20,
@@ -185,7 +261,11 @@
       "section_path": "ideas/M20_ai-mathematical-modeling/section.yaml",
       "card_path": "generated/models/M20.md",
       "subsection_heading": "### 3.23 Model 20 (M20) — Model-Formulation Search Loop",
-      "evidence_available": true
+      "figure": "figures/models/M20.png",
+      "figure_number": 23,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 21,
@@ -194,7 +274,11 @@
       "section_path": "ideas/M21_scientific-paradigm-cracks/section.yaml",
       "card_path": "generated/models/M21.md",
       "subsection_heading": "### 3.24 Model 21 (M21) — Anomaly-Replication Paradigm Probe",
-      "evidence_available": true
+      "figure": "figures/models/M21.png",
+      "figure_number": 24,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 22,
@@ -203,7 +287,11 @@
       "section_path": "ideas/M22_cyber-stack-rebuilt-efficacy/section.yaml",
       "card_path": "generated/models/M22.md",
       "subsection_heading": "### 3.25 Model 22 (M22) — Continuous-Efficacy Defense Stack",
-      "evidence_available": true
+      "figure": "figures/models/M22.png",
+      "figure_number": 25,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 23,
@@ -212,7 +300,11 @@
       "section_path": "ideas/M23_ai-safety-becomes-security/section.yaml",
       "card_path": "generated/models/M23.md",
       "subsection_heading": "### 3.26 Model 23 (M23) — Containment-and-Monitor Gate",
-      "evidence_available": true
+      "figure": "figures/models/M23.png",
+      "figure_number": 26,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 24,
@@ -221,7 +313,11 @@
       "section_path": "ideas/M24_security-new-moat/section.yaml",
       "card_path": "generated/models/M24.md",
       "subsection_heading": "### 3.27 Model 24 (M24) — Trust-Moat Investment Game",
-      "evidence_available": true
+      "figure": "figures/models/M24.png",
+      "figure_number": 27,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 25,
@@ -230,7 +326,11 @@
       "section_path": "ideas/M25_models-rebuild-software/section.yaml",
       "card_path": "generated/models/M25.md",
       "subsection_heading": "### 3.28 Model 25 (M25) — Specification-First Software Rebuild",
-      "evidence_available": true
+      "figure": "figures/models/M25.png",
+      "figure_number": 28,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 26,
@@ -239,7 +339,11 @@
       "section_path": "ideas/M26_cryptography-built-for-change/section.yaml",
       "card_path": "generated/models/M26.md",
       "subsection_heading": "### 3.29 Model 26 (M26) — Crypto-Agility Upgrade Planner",
-      "evidence_available": true
+      "figure": "figures/models/M26.png",
+      "figure_number": 29,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 27,
@@ -248,7 +352,11 @@
       "section_path": "ideas/M27_ai-native-programming-verification/section.yaml",
       "card_path": "generated/models/M27.md",
       "subsection_heading": "### 3.30 Model 27 (M27) — Spec-Led Verification Workflow",
-      "evidence_available": true
+      "figure": "figures/models/M27.png",
+      "figure_number": 30,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 28,
@@ -257,7 +365,11 @@
       "section_path": "ideas/M28_make-agentic-hacking-costly/section.yaml",
       "card_path": "generated/models/M28.md",
       "subsection_heading": "### 3.31 Model 28 (M28) — Deception-Defense Cost Raiser",
-      "evidence_available": true
+      "figure": "figures/models/M28.png",
+      "figure_number": 31,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 29,
@@ -266,7 +378,11 @@
       "section_path": "ideas/M29_billion-dollar-lemonade-stand/section.yaml",
       "card_path": "generated/models/M29.md",
       "subsection_heading": "### 3.32 Model 29 (M29) — AI-Native Student Venture Launch",
-      "evidence_available": true
+      "figure": "figures/models/M29.png",
+      "figure_number": 32,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 30,
@@ -275,7 +391,11 @@
       "section_path": "ideas/M30_specialists-win-ai-native/section.yaml",
       "card_path": "generated/models/M30.md",
       "subsection_heading": "### 3.33 Model 30 (M30) — Spiky-Specialist Team Assembly",
-      "evidence_available": true
+      "figure": "figures/models/M30.png",
+      "figure_number": 33,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 31,
@@ -284,7 +404,11 @@
       "section_path": "ideas/M31_build-with-them/section.yaml",
       "card_path": "generated/models/M31.md",
       "subsection_heading": "### 3.34 Model 31 (M31) — Design-Partner Discovery Loop",
-      "evidence_available": true
+      "figure": "figures/models/M31.png",
+      "figure_number": 34,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 32,
@@ -293,7 +417,11 @@
       "section_path": "ideas/M32_agents-no-skin-in-game/section.yaml",
       "card_path": "generated/models/M32.md",
       "subsection_heading": "### 3.35 Model 32 (M32) — Accountable-Cofounder Escalation",
-      "evidence_available": true
+      "figure": "figures/models/M32.png",
+      "figure_number": 35,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 33,
@@ -302,7 +430,11 @@
       "section_path": "ideas/M33_fundraise-function-call/section.yaml",
       "card_path": "generated/models/M33.md",
       "subsection_heading": "### 3.36 Model 33 (M33) — Permissioned Seed-Round Matching",
-      "evidence_available": true
+      "figure": "figures/models/M33.png",
+      "figure_number": 36,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 34,
@@ -311,7 +443,11 @@
       "section_path": "ideas/M34_revenue-new-pre-seed/section.yaml",
       "card_path": "generated/models/M34.md",
       "subsection_heading": "### 3.37 Model 34 (M34) — Traction-First Seed Screen",
-      "evidence_available": true
+      "figure": "figures/models/M34.png",
+      "figure_number": 37,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 35,
@@ -320,7 +456,11 @@
       "section_path": "ideas/M35_dming-the-hiring-manager/section.yaml",
       "card_path": "generated/models/M35.md",
       "subsection_heading": "### 3.38 Model 35 (M35) — Hiring-Manager Honeypot",
-      "evidence_available": true
+      "figure": "figures/models/M35.png",
+      "figure_number": 38,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 36,
@@ -329,7 +469,11 @@
       "section_path": "ideas/M36_hiring-signal-edit-history/section.yaml",
       "card_path": "generated/models/M36.md",
       "subsection_heading": "### 3.39 Model 36 (M36) — Revision-History Talent Signal",
-      "evidence_available": true
+      "figure": "figures/models/M36.png",
+      "figure_number": 39,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 37,
@@ -338,7 +482,11 @@
       "section_path": "ideas/M37_experiencemaxxing/section.yaml",
       "card_path": "generated/models/M37.md",
       "subsection_heading": "### 3.40 Model 37 (M37) — Experience-Seeking Consumer Choice",
-      "evidence_available": true
+      "figure": "figures/models/M37.png",
+      "figure_number": 40,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 38,
@@ -347,7 +495,11 @@
       "section_path": "ideas/M38_imagination-to-products/section.yaml",
       "card_path": "generated/models/M38.md",
       "subsection_heading": "### 3.41 Model 38 (M38) — Imagine-to-Make Custom Product",
-      "evidence_available": true
+      "figure": "figures/models/M38.png",
+      "figure_number": 41,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 39,
@@ -356,7 +508,11 @@
       "section_path": "ideas/M39_proactive-commerce/section.yaml",
       "card_path": "generated/models/M39.md",
       "subsection_heading": "### 3.42 Model 39 (M39) — Pre-Intent Proactive Commerce",
-      "evidence_available": true
+      "figure": "figures/models/M39.png",
+      "figure_number": 42,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 40,
@@ -365,7 +521,11 @@
       "section_path": "ideas/M40_agentic-mechanism-design/section.yaml",
       "card_path": "generated/models/M40.md",
       "subsection_heading": "### 3.43 Model 40 (M40) — Agentic Marketplace Mechanism",
-      "evidence_available": true
+      "figure": "figures/models/M40.png",
+      "figure_number": 43,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 41,
@@ -374,7 +534,11 @@
       "section_path": "ideas/M41_tiny-social-network/section.yaml",
       "card_path": "generated/models/M41.md",
       "subsection_heading": "### 3.44 Model 41 (M41) — Tiny-Network Trust Filter",
-      "evidence_available": true
+      "figure": "figures/models/M41.png",
+      "figure_number": 44,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 42,
@@ -383,7 +547,11 @@
       "section_path": "ideas/M42_offline-world-online/section.yaml",
       "card_path": "generated/models/M42.md",
       "subsection_heading": "### 3.45 Model 42 (M42) — Conversational Offline Marketplace",
-      "evidence_available": true
+      "figure": "figures/models/M42.png",
+      "figure_number": 45,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 43,
@@ -392,7 +560,11 @@
       "section_path": "ideas/M43_research-media-as-access/section.yaml",
       "card_path": "generated/models/M43.md",
       "subsection_heading": "### 3.46 Model 43 (M43) — Lab-to-Media Distribution Funnel",
-      "evidence_available": true
+      "figure": "figures/models/M43.png",
+      "figure_number": 46,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 44,
@@ -401,7 +573,11 @@
       "section_path": "ideas/M44_new-media-gets-old/section.yaml",
       "card_path": "generated/models/M44.md",
       "subsection_heading": "### 3.47 Model 44 (M44) — Media-Cycle Position Tracker",
-      "evidence_available": true
+      "figure": "figures/models/M44.png",
+      "figure_number": 47,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 45,
@@ -410,7 +586,11 @@
       "section_path": "ideas/M45_vibe-coding-to-vibe-crafting/section.yaml",
       "card_path": "generated/models/M45.md",
       "subsection_heading": "### 3.48 Model 45 (M45) — Taste-Details Craft Loop",
-      "evidence_available": true
+      "figure": "figures/models/M45.png",
+      "figure_number": 48,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     },
     {
       "number": 46,
@@ -419,14 +599,79 @@
       "section_path": "ideas/M46_fourth-age-of-orality/section.yaml",
       "card_path": "generated/models/M46.md",
       "subsection_heading": "### 3.49 Model 46 (M46) — Voice-to-Writing Thought Loop",
-      "evidence_available": true
+      "figure": "figures/models/M46.png",
+      "figure_number": 49,
+      "evidence_available": true,
+      "active_inference_available": true,
+      "baseline_available": true
     }
   ],
+  "figures": {
+    "summary": [
+      "figures/fig_corpus_map.png",
+      "figures/fig_active_inference_dashboard.png",
+      "figures/fig_interop_chains.png"
+    ],
+    "models": {
+      "M01": "figures/models/M01.png",
+      "M02": "figures/models/M02.png",
+      "M03": "figures/models/M03.png",
+      "M04": "figures/models/M04.png",
+      "M05": "figures/models/M05.png",
+      "M06": "figures/models/M06.png",
+      "M07": "figures/models/M07.png",
+      "M08": "figures/models/M08.png",
+      "M09": "figures/models/M09.png",
+      "M10": "figures/models/M10.png",
+      "M11": "figures/models/M11.png",
+      "M12": "figures/models/M12.png",
+      "M13": "figures/models/M13.png",
+      "M14": "figures/models/M14.png",
+      "M15": "figures/models/M15.png",
+      "M16": "figures/models/M16.png",
+      "M17": "figures/models/M17.png",
+      "M18": "figures/models/M18.png",
+      "M19": "figures/models/M19.png",
+      "M20": "figures/models/M20.png",
+      "M21": "figures/models/M21.png",
+      "M22": "figures/models/M22.png",
+      "M23": "figures/models/M23.png",
+      "M24": "figures/models/M24.png",
+      "M25": "figures/models/M25.png",
+      "M26": "figures/models/M26.png",
+      "M27": "figures/models/M27.png",
+      "M28": "figures/models/M28.png",
+      "M29": "figures/models/M29.png",
+      "M30": "figures/models/M30.png",
+      "M31": "figures/models/M31.png",
+      "M32": "figures/models/M32.png",
+      "M33": "figures/models/M33.png",
+      "M34": "figures/models/M34.png",
+      "M35": "figures/models/M35.png",
+      "M36": "figures/models/M36.png",
+      "M37": "figures/models/M37.png",
+      "M38": "figures/models/M38.png",
+      "M39": "figures/models/M39.png",
+      "M40": "figures/models/M40.png",
+      "M41": "figures/models/M41.png",
+      "M42": "figures/models/M42.png",
+      "M43": "figures/models/M43.png",
+      "M44": "figures/models/M44.png",
+      "M45": "figures/models/M45.png",
+      "M46": "figures/models/M46.png"
+    },
+    "n_expected": 49,
+    "n_available": 49
+  },
   "inputs": {
     "corpus": "corpus/ideas.yaml",
     "evidence_summary": "evidence/summary.json",
     "interop_results": "evidence/interop_results.json",
     "validation_report": "evidence/validation.json",
+    "active_inference_summary": "evidence/active_inference_summary.json",
+    "baseline_v1_active_inference": "evidence/baseline_v1_active_inference.json",
+    "active_inference_per_model": "evidence/active_inference/",
+    "figures_dir": "manuscript/figures/",
     "narrative_sources": [
       "manuscript/00_abstract.md",
       "manuscript/01_introduction.md",
@@ -437,7 +682,7 @@
     ]
   },
   "software_versions": {
-    "generated_at": "2026-12-24T22:57:43Z",
+    "generated_at": "2026-12-25T01:02:36Z",
     "gnn_version": "2026.12.16",
     "gnn_commit": "e218900b5a9950947a1a50b26655b19c6347f6e9",
     "pymdp_version": "1.0.5"
@@ -445,18 +690,115 @@
   "input_sha256": {
     "corpus/ideas.yaml": "34e0faae2972186adc3101b378f33402bc2080e8f1d8dd99ac7490cbf3965653",
     "corpus/manifest.json": "868f42a55099ef9d49703d80f7248959c766d3e94c336c76de7358b5a8f663dc",
-    "evidence/summary.json": "f438afb4f1a0f89240179c2a6a3545abf93bf0ec75adb44da69a289a039e948b",
+    "evidence/summary.json": "13871bb2d3ece5257c42b914b553ee59fb9e69c06795b0f6029f71092859a009",
     "evidence/interop_results.json": "24926eef530a59bf079e40a0fb0074186bd0a15c9574f13055b63d51696ae7dc",
     "evidence/validation.json": "cc03f1784a822eb347837dd2d2eb29bc0e65d7688d26e9d8f76644f2da8020f4",
-    "manuscript/00_abstract.md": "cabd128a3efd17beb1182afd8f1f072e0ebbd16e906f9dc97461bc65ab856e37",
-    "manuscript/01_introduction.md": "927e15082910e51a81dd05dc13331bb87bad32686ead5e928744e78b0824ddac",
-    "manuscript/02_methods.md": "5045be52de6105fd52b2a76cd785b7187c115cc5786f5715ba0d873a0246ef7f",
-    "manuscript/04_discussion.md": "c65bbb3f79e8fb62910f7fac4fe880d19c075f886504b1dde6b07f28ad08dc57",
-    "manuscript/05_conclusion.md": "218bb5be910f49792a6f7badc59fbeba8fa0f76f6d0975b5c33ba0a3d2a95269",
-    "manuscript/06_data_and_code.md": "0d4025827a6bd8ad297b4d44bb4e50e88fc733c4824a4194e92b01bd61760359",
+    "evidence/active_inference_summary.json": "fe45bcc88dbeac13d430b73925acb5abb445526554d7cd2ad88c5d68d0ce03c3",
+    "evidence/baseline_v1_active_inference.json": "53029f45d04a3af4593bc906ceb2ec6d3519c2cd56e0b16034c8db233018fe79",
+    "manuscript/00_abstract.md": "008a9c85db554219d478ba0b643ecfbeea62689a37d96bd3784071601cf1b121",
+    "manuscript/01_introduction.md": "c3838b78ee9d09fd6ef7a1232c175d0576b946dff965a7e5231747b7e785d9dd",
+    "manuscript/02_methods.md": "d8c18dd65a11895dd9a62c4f5be9a997284499e94cc7ea1f1c3b98ca6d64d239",
+    "manuscript/04_discussion.md": "fb20ede6f021f9d8af7f44d77faad1a9e7e2a5335b6c977bcc8cb8d1acb642ac",
+    "manuscript/05_conclusion.md": "0d2a60b1f741115046a78048ceb5c8e3f79a060b420bfa668c82434f50247206",
+    "manuscript/06_data_and_code.md": "85a5c2e8a4dfa18048ccd91c1dd4a6d49f2a4bc84fe0614b4665e364049e8285",
     "manuscript/references.bib": "f97ddcb7dfed521e6059308a413655c57e320328b8a75b776f25b03ca713f6c7",
-    "manuscript/latex_preamble.tex": "4f772a792e920de2272c9ff4d77ac52349ad9410dad7d9535e94b9b320dcf601",
-    "manuscript/paper.css": "3174b7a4ba4e4159626484bcf83b03f699b88be0b1d4d7fbb571266a47f241ea"
+    "manuscript/latex_preamble.tex": "27ad5180c736cae5dfa37e6f84207da674d40601f4a5faa787ddef80b215d9b7",
+    "manuscript/paper.css": "913163e8855e90f11f92ae5fbc2d9b1077848ea1f0683f3e606986ea79786500",
+    "evidence/active_inference/M01.json": "025e6d8eed68ac3c186daf131dc99121f8cc93b1a9ffb0721f76eb172a8bbf47",
+    "evidence/active_inference/M02.json": "228aa05b91ae07717d660d894ec747c3f252d404fa447e14b9087b8f7728fd77",
+    "evidence/active_inference/M03.json": "b0acda65340a8d80918f3aab94053c96b9546f49fe03aa94ea7290c93fdfefad",
+    "evidence/active_inference/M04.json": "6f7528837a3968a14bc2828e8d7064684ceacf6ef315f4e07a4c881ccd161ee3",
+    "evidence/active_inference/M05.json": "4057134d2f05acfa9be72f2354a25b0ae80d070382534569d4241f6b4f694d23",
+    "evidence/active_inference/M06.json": "93a816221e1abe78a4f7757f3b698e2a589fec974c5705f484820739f83f6743",
+    "evidence/active_inference/M07.json": "2779f756bfff273999bcdbe2f09624af2a6f40badc7ed95efaed930c811f202f",
+    "evidence/active_inference/M08.json": "315187aa9bb703cf393bce4c06d554ec5ed8762cc8ddbc79b6340bc9460e36f5",
+    "evidence/active_inference/M09.json": "8d5770b5adfdaf840e3f01f07ee55f390abc55b7e16f3b81cd78ecc5fd860ca6",
+    "evidence/active_inference/M10.json": "652802f6afd814de14ecf14a2476052a0f0c3372264787ca01a2a29246b950c4",
+    "evidence/active_inference/M11.json": "598150ddbd25db7be4ab45f877ad731a8116eda2b3c64ded0361f083dd703e01",
+    "evidence/active_inference/M12.json": "aa433871910bad75cca65e44bfec32e12916a207a0596d45930e8b242913a3bf",
+    "evidence/active_inference/M13.json": "1bc8381907852de0825402d2359b53bb5568ac0e459346e0fafa49115ddbab62",
+    "evidence/active_inference/M14.json": "55730188e3087490d5a134aa35f8a67e37b1df92927e437d15657dbe4d3d847f",
+    "evidence/active_inference/M15.json": "c6cf6eca302f724bff6bbc656803590cf34decd8737c2a637fc20aa85214cb45",
+    "evidence/active_inference/M16.json": "e64837e151c4f9a0022ba72c3c8e0c0f8945ea87ee0c9bda7f428bb3ac5d8aec",
+    "evidence/active_inference/M17.json": "44e1a56d577f130591e999003d41bd6eb628b49e2eaa740a1f13e28781bb3fc9",
+    "evidence/active_inference/M18.json": "169ef227ae6d3a1e753da413eee3acbc014d1728896492b54c5d08baf87396cd",
+    "evidence/active_inference/M19.json": "bf518ea88b7c2376a42c38948cb9b3371f6d4488eeed41c84fc19259142f1821",
+    "evidence/active_inference/M20.json": "ffbca88003e77c7bb5f37e955b977f4ae8e700175f2585aee1309ab88c6fdc71",
+    "evidence/active_inference/M21.json": "2332315aec8600d56837901b9e14dce81a7a2b2fbff405e50f22340541750a9d",
+    "evidence/active_inference/M22.json": "93c836ca11b71938feb196a35f8eba70950a61a55f9419269fd088fee1e9ce22",
+    "evidence/active_inference/M23.json": "022d211f01c41a1a8a435c406a1d6ccc0b5eab25d63ae4daa890949f1efc20b4",
+    "evidence/active_inference/M24.json": "25e41a7c9be4ef4b4e549a2e42bfd41afa3e24760da305cd190b89db9f3263e9",
+    "evidence/active_inference/M25.json": "d1c330145d7631a050c155ff524ed9c9bc3ad5338142fa27bdb89ffe15ed3bfc",
+    "evidence/active_inference/M26.json": "fbfbd09a8fc2ae05620d0a603410932958b9de841e717ff84bef12c5fa37869f",
+    "evidence/active_inference/M27.json": "e1ca73d9f72a63678217203d93d912da79da057b712a6d6bd68a3b658af38dbe",
+    "evidence/active_inference/M28.json": "bae478610283f63eb8215a809d83c7edc572d2a32b24d5fce0798df23124bd82",
+    "evidence/active_inference/M29.json": "a0d86f62d6799c1ef5690e800ed73a6d1ad4c0d7101f2b4a7f0b33da17f638cd",
+    "evidence/active_inference/M30.json": "5337009302982c288f7866aa458155101d6b0c26cd8f11b56b425c9e792ab053",
+    "evidence/active_inference/M31.json": "c2c891542c33390060f7f0593d6c49a6046b40e5e6b7070495a2cc32196806e3",
+    "evidence/active_inference/M32.json": "799ac659c488e13c1105d126a6c8944041b524a9324d1d779fa18375a2ad446c",
+    "evidence/active_inference/M33.json": "0bf2e29324c1e508089fe48f4a5ac019b30e38e0602225c89f3dd97348e7fadc",
+    "evidence/active_inference/M34.json": "6f2eae1ca09bb13cd5b7de94dca11df2a818b1b4cac81e234a81c277c802962f",
+    "evidence/active_inference/M35.json": "e4f377d247e54c23057d71fcab69faf7f8e1f15e0cf902f0abc9fc44d01a41a0",
+    "evidence/active_inference/M36.json": "c27d849335a052f0ce405bf8caaba2239b8fcfac9d4ab5f63024a1631626f3c7",
+    "evidence/active_inference/M37.json": "ca58309031993e352f7b9840cd8a31ea93b00ca9a5b3092dd9fadbce81df0fcb",
+    "evidence/active_inference/M38.json": "7ffcfded5a75823d27efe7ce0aff0b648b23fefdb9bc50f6e7569db5b850f02f",
+    "evidence/active_inference/M39.json": "675aea63b4ad96c35198cc2bf3a0d406d28d0cb547b0f0dfa8593bbd19b1f10a",
+    "evidence/active_inference/M40.json": "9a6087e98776d43ab0a5d3e6109f055e1636bb0d2a55386bdfe3167bc8876deb",
+    "evidence/active_inference/M41.json": "b7b504a5e1bfa0b4d75b0cff7ef1e6e09c7e600c2f773adfb49ed6375c73a232",
+    "evidence/active_inference/M42.json": "9763a08e078b51c9b357096ff1b95694eb7783191a6806e5a17185cad9ef9be0",
+    "evidence/active_inference/M43.json": "75f43a7700c1c06ab5e30912d23796e0ee2fc000af801e339c91a187f8b2377a",
+    "evidence/active_inference/M44.json": "bfd4822f411bae693ed337f686ce615af41cb215d5fb8803e5fec2eaa91f92ec",
+    "evidence/active_inference/M45.json": "1522ef844c58e6941815541c1420004fc79daeae252790c2a6fcd98ed4be4e91",
+    "evidence/active_inference/M46.json": "67357879f391a1105855889dfe55c970c4e86a5b69de772a7ed2f3a6b3f5910f",
+    "manuscript/figures/fig_active_inference_dashboard.png": "1bfc8e94a58d488c27fe4cc1b7e6cea9ba835480b2237bc4f8351cc65495a5d3",
+    "manuscript/figures/fig_corpus_map.png": "615cfd0618ce59d053228df87a7bce821b6fb192aece9af4aedbd87d25cdf09c",
+    "manuscript/figures/fig_interop_chains.png": "ab8bb03b9f37c8b8f0b46fc3210b289b8dabd67a8ace587f8694bae00c436d20",
+    "manuscript/figures/models/M01.png": "4e98e44f1c0c9a475be02d64003ffb5d4ce02085724a54f0578280c45258477d",
+    "manuscript/figures/models/M02.png": "be4aaf0041a5ad1630d101a17e47f3aa3834628c1f84893ad008a7c4746e0dc9",
+    "manuscript/figures/models/M03.png": "44efd200830b2ef96818e212688052118fff79e8688dba99db8edeb061151ebf",
+    "manuscript/figures/models/M04.png": "42fb1278629cfd4d2989fc039be388a32c5e61a8639e6740b151195fab138d65",
+    "manuscript/figures/models/M05.png": "05bd8e82aba5b0b61e0b69cd3e05b1e0ffd196cdcfa3c2905c453090157ba048",
+    "manuscript/figures/models/M06.png": "8b8a4ddd3b2fa2c61c566e32e7f3f5b21cc8df4421d0d02d3c4b2b729013558f",
+    "manuscript/figures/models/M07.png": "5e0ec516f8eadbd38ce0e6ddcb8ffdbd1af450f02ffd025d76701cb0df8e025b",
+    "manuscript/figures/models/M08.png": "4b83bf42167ec6f363def8fd33cb7d7dbc31767e1f050f1b7cb41da927db616d",
+    "manuscript/figures/models/M09.png": "b0a832cd48574d950d8a9cb25b118741438eca3fd8132d566032657d4dc29fca",
+    "manuscript/figures/models/M10.png": "9f7b499edf7a627671d29b423510557de985ffa75c48e4b64594adf17f2b138d",
+    "manuscript/figures/models/M11.png": "33d7b6952c9786bedce2e371069f09b0036a95756bff5795cc7255871b746646",
+    "manuscript/figures/models/M12.png": "a1c1196ac8ee2310e5710a9b4646a5cc73a71e5c1220f6352518b82d226bda5b",
+    "manuscript/figures/models/M13.png": "310583092362ced125288e5ac5fcb0c509a2036aea7f9459cfd7ad570375974c",
+    "manuscript/figures/models/M14.png": "f07c61d483f7941f9404f5860effcea61be38d1a2897879cd30c06a8a6478d1b",
+    "manuscript/figures/models/M15.png": "e6bb2feb7da922b16abcc4b2a56ddc13b633ea4f34d27cd2d458b4bf48cc08e3",
+    "manuscript/figures/models/M16.png": "9e65fa9e50d27d258653c3ea05bec4e1cdbea76666c8c87c8cdc9eea20366326",
+    "manuscript/figures/models/M17.png": "5f30946510c41765705e2726b26babb5a457a06aebafb48dd82e230b82d1a579",
+    "manuscript/figures/models/M18.png": "de293c65438d3c0f79a206cbccc4d6662e489e18c28241a99c24639c56b8059d",
+    "manuscript/figures/models/M19.png": "773a0110fdff942c7a04a6d8e2192b27d149fd8b4fbddabc22fa9e8a744624db",
+    "manuscript/figures/models/M20.png": "66c535109232e9340ec441ceb9cf036efe83efcd33ab57cb1b7243d5d532afaf",
+    "manuscript/figures/models/M21.png": "7d472b4cff7a5af9c3218244c2b261cb60c9a6f4aa4c94a86f75ee11420ffb6a",
+    "manuscript/figures/models/M22.png": "323f084fb516d7fd2e847dd2e7149c9075a42951d2704b3e25993802b0cba7f9",
+    "manuscript/figures/models/M23.png": "e30839e04270a8575582f4d2c36ad3479112767442779266e63784aa0f578b06",
+    "manuscript/figures/models/M24.png": "81f0c2d9f5dd48c6fbc6eb21ad86de72bbeaadaf15952072f1753296f73b9595",
+    "manuscript/figures/models/M25.png": "77fce258abeeefcb465de03f92f78fff8a6fa618a24ce1aff73c177341242430",
+    "manuscript/figures/models/M26.png": "2d3e3e5db3bc40b663f5a45808d915afe48909570e1916ec82bc72967cb5f4cc",
+    "manuscript/figures/models/M27.png": "1a4f387a13a30dbe7ecea132613b8040c9e955b0222baa583893b1f3b5d2c5ac",
+    "manuscript/figures/models/M28.png": "3fbf623498d9caed6aeef8cd03e2c00fc4b129a13a2e9fc91eca286b12aed04d",
+    "manuscript/figures/models/M29.png": "e9f82abf78f2b3c3d9ec40f4bcb348914eaac7990fa01fec3223ee9abd5e26cf",
+    "manuscript/figures/models/M30.png": "c9a9244f83040f691084d8d19db841017bb1cd8605c30dc9b5e79b1bdad0f50b",
+    "manuscript/figures/models/M31.png": "fa4d03bce22e82fb41866c0b27e94f6fdd7625bc3098ba62230c0ac9b55ac032",
+    "manuscript/figures/models/M32.png": "eb16ec7e9890460d551f08cf6bb5f0bae338230e7a0f201cb478796925a461f6",
+    "manuscript/figures/models/M33.png": "3500269bbce48297715e7c86908327d9ed7c6475fcf2dc1193edc6a53b1ec644",
+    "manuscript/figures/models/M34.png": "7b9f48c62301e6ddfe921bca56735caf3d523c0f5b761ef33fe83c731c4db1ae",
+    "manuscript/figures/models/M35.png": "d387efb27a33e727c61afaf5735e097ea66bedad53df70bbcfb6ca8eb63fc3d5",
+    "manuscript/figures/models/M36.png": "aadd331a96454da7755fb9e9bd576c0ffa530136b621061cee1be1981f329011",
+    "manuscript/figures/models/M37.png": "c408c7e3ab7bf4a4eb69ee87138aeb50be56c88e056405704481995515500217",
+    "manuscript/figures/models/M38.png": "ac2ae45cce7edeb3ef9ee33b54d5ad2e21d617501309cd32e1b2d2d4d13aef04",
+    "manuscript/figures/models/M39.png": "b852a0604d0d4fd4875569d8af646800a6be61d63e8fba9e07db9e6c17db3a25",
+    "manuscript/figures/models/M40.png": "a59f3d1ceecdb0899a57e3a3a18dc9691ed2a89e1385630e4f1d15b32565a8f8",
+    "manuscript/figures/models/M41.png": "7d3e68a1985bc7ce999c4f8d9c2f0abd4c038004fdabcacb5d07996ac822aae2",
+    "manuscript/figures/models/M42.png": "f9f1cead0556f76383610a9a29d7c4dace00589eba6bc0c8a47370b3acd62b47",
+    "manuscript/figures/models/M43.png": "6d5d9a74c67c46de21da2f5b3a607ae15ea62bce0b3594a59a92e403244fb300",
+    "manuscript/figures/models/M44.png": "aeae258432ac4e749fe168d918fe8afae7da84ae241e8a689022651c3d82322f",
+    "manuscript/figures/models/M45.png": "d7f3d0a71c6adaac68de74c59fb6e4b121ce7b1d01380e9e79c34e5315cd9219",
+    "manuscript/figures/models/M46.png": "50ac67c8acd76f91633c602a08a7691e2af6f6c9ece3d9ee1eafe381187983d6"
   },
   "pdf_engine": "tectonic"
 }
