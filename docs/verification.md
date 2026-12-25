@@ -52,8 +52,8 @@ at a different commit can behave differently.
 | Rung | Command (from repository root) | Proves | Main failure modes |
 | --- | --- | --- | --- |
 | 1. Lint and unit tests | `uv run ruff check src scripts tests`; `uv run pytest` | Repository logic (validator, catalog, evidence helpers) works without `GNN_HOME`. | Missing dev dependencies; unit test failure; tests skip live-GNN checks when GNN is unavailable. Does not validate the models with GNN or execute rollouts. |
-| 2. In-repo schema and semantic validator | `uv run python scripts/validate_repo.py --no-gnn --verbose` | Schema conformance, frozen metadata equality, verbatim excerpt, no TODOs, local GNN text structure. | Schema/metadata drift, paraphrased excerpt, leftover `TODO`, wrong section order/name/horizon. Does not parse the model with the live GNN CLI. |
-| 3. GNN strict validation | `"$GNNBIN" validate ideas/M01_cost-down-everything/model.gnn.md --strict --json`; `"$PY" scripts/validate_repo.py --gnn --verbose` | Live GNN syntax/structural compliance under `--strict`. | `GNN_HOME` unset or venv missing (warning, not a GNN pass); GNN version drift; strict parse errors. Does not establish truth or semantic quality. |
+| 2. In-repo schema and semantic validator | `uv run python scripts/validate_repo.py --no-gnn --verbose` | Schema conformance, frozen metadata equality, verbatim excerpt, no placeholders, duplicate-key YAML rejection, local GNN text structure, and strict local A–E matrix/probability validation (shapes, finiteness, non-negativity, column sums, declared B convention). | Schema/metadata drift, paraphrased excerpt, leftover placeholders, duplicate YAML keys, wrong section order/name/horizon, invalid or unparsable matrices. Does not parse the model with the live GNN CLI. |
+| 3. GNN strict validation | `"$GNNBIN" validate ideas/M01_cost-down-everything/model.gnn.md --strict --json`; `"$PY" scripts/validate_repo.py --gnn --verbose` | Live GNN syntax/structural compliance under `--strict`. | `GNN_HOME` unset or venv missing (error and nonzero exit with `gnn_validation_ran: false`; use `--no-gnn` for in-repo checks only); GNN version drift; strict parse errors. Does not establish truth or semantic quality. |
 | 4. Extraction | `"$GNNBIN" extract ideas/M01_cost-down-everything/model.gnn.md --json`; collector | Model extracts to the declared 3x3x3 canonical POMDP with consistent shapes/cardinalities. | Extraction errors; wrong dimensions/shapes/counts. Structural only. |
 | 5. Rendering | `"$GNNBIN" render ideas/M01_cost-down-everything/model.gnn.md --framework pymdp --json`; collector | Live renderer emits a PyMDP script artifact from the model. | Renderer errors, unsupported shapes, missing output. Artifact is not executed inside the GNN checkout. |
 | 6. PyMDP simulation | `"$PY" scripts/collect_evidence.py --codes M01 --out-dir /tmp/evidence-M01 --verbose` | Rendered script executes a seeded rollout in a clean temp cwd and emits simulation outputs/evidence. | Wrong interpreter/imports, cwd inside GNN checkout, timeout, invalid outputs/NaNs. Rollout is not empirical evidence. |
@@ -109,14 +109,24 @@ What it proves: for selected codes (or all 46):
   `ModelParameters` declares `b_tensor_order: action_next_state_previous_state`
   and counts 3/3/3 plus matching timesteps, `ActInfOntologyAnnotation` has all 12
   required keys, and `InitialParameterization` defines `A`, `B`, `C`, `D`, `E`.
+- The numeric parameters parse independently of the GNN CLI into the canonical
+  3x3x3 shapes: all entries are finite numbers, `A` and every `B[u]` slice are
+  non-negative probabilities with columns summing to 1 (B rows are next states
+  and columns are previous states), `D` and `E` are probability vectors summing
+  to 1, and `C` is a finite length-3 log-preference vector (arbitrary real
+  values; not normalized).
 - In a full run: corpus has 46 ideas numbered 1–46 in order, no duplicate
   code/number/slug/model name, and idea directory inventory matches the corpus.
 
 Failure modes: schema violations, metadata drift from corpus, paraphrased or
-invented excerpts, leftover placeholders, wrong section order/name/horizon, or
-missing/malformed parameter blocks. This rung does **not** run the live GNN parser
-and does not check matrix dimensions/normalization or whether the formalization
-makes sense. It is fast enough for batch authors during authoring.
+invented excerpts, leftover placeholders (case-insensitive `TODO`/`TBD`/`FIXME`
+or `{{...}}` markers), duplicate YAML mapping keys, wrong section order/name/
+horizon, or missing/malformed/invalid parameter blocks (including negative or
+non-finite entries, out-of-range entries, non-unit column sums, or the wrong B
+orientation). Unknown or empty `--codes` selections and `--only-existing` runs
+that validate zero ideas are failures too. This rung does **not** run the live
+GNN parser and does not establish that the illustrative numbers are calibrated
+or meaningful. It is fast enough for batch authors during authoring.
 
 ## Rung 3 — Live GNN strict validation
 
@@ -135,18 +145,24 @@ all 46):
 ```
 
 What it proves: the live GNN CLI accepts the model under `--strict` (syntax,
-canonical sections, variables/connections, declared B convention). The validator
-records the GNN result per idea in its JSON report (`ideas[code].gnn`: `ok`,
-`valid`, `compliance`, variable/connection counts, error text) and prints `OK`
-when the run passes. The machine-readable report can be written with
+canonical sections, variables/connections, declared B convention). The same
+strict local matrix/probability validation used by `--no-gnn` also runs in this
+mode before the GNN CLI is invoked. The validator records the GNN result per
+idea in its JSON report (`ideas[code].gnn`: `ok`, `valid`, `compliance`,
+variable/connection counts, error text) and prints `OK` only when every
+requested check ran and passed. The machine-readable report can be written with
 `--write-report <path>` or printed with `--json` (see `--help`).
 
 Failure modes and caveats:
 
-- If the GNN CLI cannot be found, `scripts/validate_repo.py --gnn` emits a
-  warning and records `gnn_validation_ran: false`; it can still return overall
-  `ok` because the in-repo checks passed. **That is not a passed GNN validation.**
-  Always inspect `gnn_validation_ran` and the per-idea `gnn` fields.
+- If the GNN CLI cannot be found, `scripts/validate_repo.py --gnn` records a
+  global error, sets `gnn_validation_ran: false`, prints `FAIL`, and exits
+  nonzero. It never reports an overall pass. Only an explicit `--no-gnn` run
+  skips GNN validation and can pass without the CLI; that report records
+  `gnn_validation_ran: false` and is not a passed GNN validation.
+- Unknown or empty `--codes` selections are errors (nonzero exit), not `OK 0/0`.
+  With `--only-existing`, a selection whose ideas are all skipped fails because
+  zero ideas were validated.
 - A different GNN version/commit may accept or reject different syntax. Compare
   against the pinned CI commit and the GNN commit recorded in evidence provenance.
 - Local model defects (missing sections, wrong variable syntax, undeclared or
@@ -359,7 +375,7 @@ the schema, parse `model.gnn.md`, or verify evidence.
   `e218900b5a9950947a1a50b26655b19c6347f6e9` (GNN version `2026.12.16`), runs
   `uv sync --frozen --python 3.14` inside the GNN checkout, then runs:
   ```sh
-  GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation" uv run python scripts/validate_repo.py --gnn --verbose
+  GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation" "$GITHUB_WORKSPACE/Generalized_Notation_Notation/.venv/bin/python" scripts/validate_repo.py --gnn --verbose
   ```
   This job requires the full 46-idea tree; it fails on a partial branch with
   missing/incomplete models by design. It validates sections and GNN models; it
@@ -376,9 +392,10 @@ Use this checklist whenever results matter:
 
 1. **Read `evidence/validation.json` yourself.** Check `ok`, `counts`
    (`selected`, `passed`, `failed`), `global_errors`, `warnings`,
-   `gnn_validation_ran`, and per-idea `errors` and `gnn` fields. If
-   `gnn_validation_ran` is false, GNN strict validation did not run—even if the
-   report says `ok` because in-repo checks passed.
+   `gnn_validation_ran`, `skipped_codes`, and per-idea `errors` and `gnn`
+   fields. A report with `gnn_validation_ran: false` is either an explicit
+   `--no-gnn` in-repo-only run or a failure; a `--gnn` request never passes when
+   the GNN CLI did not run.
 2. **Read per-model evidence.** Open `evidence/models/<code>/summary.json` and
    `provenance.json` (and `simulation.json`/`run.log` when quoting simulation
    numbers). Confirm the model file hash/provenance, GNN commit/version, PyMDP

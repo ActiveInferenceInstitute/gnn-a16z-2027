@@ -90,3 +90,57 @@ def test_corpus_json_matches_yaml():
     assert json_data["ideas"] == yaml_data["ideas"]
     assert json_data["manifest"]["total_ideas"] == 46
     assert re.fullmatch(r"[0-9a-f]{64}", json_data["manifest"]["sources"][0]["raw_sha256"])
+
+
+def test_extraction_date_is_frozen_and_overridable(tmp_path):
+    import importlib.util
+
+    import pytest
+
+    script = ROOT / "scripts" / "extract_corpus.py"
+    spec = importlib.util.spec_from_file_location("extract_corpus_hardening", script)
+    assert spec is not None and spec.loader is not None
+    extractor = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(extractor)
+
+    committed_date = json.loads((CORPUS_DIR / "manifest.json").read_text(encoding="utf-8"))[
+        "extraction_date"
+    ]
+    assert committed_date == "2026-12-24"
+    assert extractor.DEFAULT_EXTRACTION_DATE == committed_date
+    assert extractor.resolve_extraction_date() == committed_date
+
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"extraction_date": "2021-02-03"}), encoding="utf-8")
+    assert extractor.resolve_extraction_date(None, manifest_path=manifest) == "2021-02-03"
+    assert extractor.resolve_extraction_date("2022-04-05", manifest_path=manifest) == "2022-04-05"
+    for bad in ("not-a-date", "2022-13-01", "2022-1-1"):
+        with pytest.raises(ValueError):
+            extractor.resolve_extraction_date(bad, manifest_path=manifest)
+
+
+def test_extractor_rebuilds_committed_corpus_byte_identically_in_temp(tmp_path):
+    import importlib.util
+    import shutil
+
+    script = ROOT / "scripts" / "extract_corpus.py"
+    spec = importlib.util.spec_from_file_location("extract_corpus_rebuild", script)
+    assert spec is not None and spec.loader is not None
+    extractor = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(extractor)
+
+    temp_root = tmp_path / "repo"
+    shutil.copytree(CORPUS_DIR, temp_root / "corpus")
+    extractor.ROOT = temp_root
+    extractor.RAW = temp_root / "corpus" / "sources" / "raw"
+    extractor.OUT_DIR = temp_root / "corpus"
+    assert extractor.main([]) == 0
+
+    for rel in (
+        "corpus/ideas.yaml",
+        "corpus/ideas.json",
+        "corpus/manifest.json",
+        "corpus/sources/part1_big_ideas_2027.md",
+        "corpus/sources/part2_big_ideas_2027.md",
+    ):
+        assert (temp_root / rel).read_bytes() == (ROOT / rel).read_bytes(), rel

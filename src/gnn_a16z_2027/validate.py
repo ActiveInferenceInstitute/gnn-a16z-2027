@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import re
 from collections import Counter
 from pathlib import Path
@@ -11,11 +10,13 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 from . import gnn
+from .active_inference import validate_matrices as validate_active_matrices
 from .paths import (
     IDEAS_DIR,
     ROOT,
     SCHEMA_DIR,
     corpus_ideas,
+    load_json_strict,
     load_yaml,
     section_path,
 )
@@ -50,17 +51,35 @@ REQUIRED_ONTOLOGY_KEYS = {
     "u",
     "t",
 }
+PLACEHOLDER_RE = re.compile(
+    r"\b(?:TODO|TBD|FIXME)\b|\{\{[^{}\n]*\}\}|\{\{",
+    re.IGNORECASE,
+)
 
 
 def _norm_ws(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def find_placeholder_matches(text: str) -> list[str]:
+    """Return case-insensitive placeholder hits (token plus 1-based line)."""
+    hits: list[str] = []
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        for match in PLACEHOLDER_RE.finditer(line):
+            hits.append(f"{match.group(0)!r} at line {lineno}")
+    return hits
+
+
 def find_todos(obj: Any, path: str = "$") -> list[str]:
     """Return JSON-ish paths of any placeholders left in a structured section."""
     hits: list[str] = []
     if isinstance(obj, str):
-        if "TODO" in obj or obj.strip() in {"", "pending", "TBD"}:
+        stripped = obj.strip()
+        if (
+            PLACEHOLDER_RE.search(obj)
+            or stripped == ""
+            or stripped.casefold() == "pending"
+        ):
             hits.append(f"{path}={obj[:48]!r}")
     elif isinstance(obj, list):
         if not obj:
@@ -103,6 +122,17 @@ def parse_model_parameters(body: str) -> dict[str, str]:
     return out
 
 
+def _unwrap_vector(value: Any) -> Any:
+    """Unwrap GNN's ``{(x, y, z)}`` single-row vector literal to a list."""
+    if (
+        isinstance(value, (list, tuple))
+        and len(value) == 1
+        and isinstance(value[0], (list, tuple))
+    ):
+        return value[0]
+    return value
+
+
 def validate_section_metadata(
     section: dict[str, Any], corpus_idea: dict[str, Any]
 ) -> list[str]:
@@ -136,7 +166,7 @@ def validate_section_metadata(
         )
     # Excerpt must be a verbatim substring of at least one source paragraph.
     excerpt = _norm_ws(str(src.get("excerpt", "")))
-    if excerpt and "TODO" not in excerpt:
+    if excerpt and "TODO" not in excerpt.upper():
         paras = [_norm_ws(p) for p in corpus_idea.get("paragraphs", [])]
         if not any(excerpt in p for p in paras):
             errs.append("source.excerpt is not a verbatim substring of any source paragraph")
@@ -152,10 +182,18 @@ def validate_gnn_text(path: Path, section: dict[str, Any]) -> tuple[list[str], d
     """Fast local checks of the GNN source text; returns errors and parsed sections."""
     errs: list[str] = []
     if not path.exists():
-        return [f"missing model file {path.relative_to(ROOT)}"], {}
+        try:
+            rel = path.relative_to(ROOT)
+        except ValueError:
+            rel = Path(path.name)
+        return [f"missing model file {rel}"], {}
     text = path.read_text(encoding="utf-8")
-    if "TODO" in text:
-        errs.append("model.gnn.md still contains TODO placeholder text")
+    placeholder_hits = find_placeholder_matches(text)
+    if placeholder_hits:
+        errs.append(
+            "model.gnn.md still contains placeholder text: "
+            + ", ".join(placeholder_hits[:8])
+        )
     secs = parse_gnn_sections(text)
     missing = [s for s in CANONICAL_SECTIONS if s not in secs]
     if missing:
@@ -208,7 +246,41 @@ def validate_gnn_text(path: Path, section: dict[str, Any]) -> tuple[list[str], d
     for sym in ("A", "B", "C", "D", "E"):
         if not re.search(rf"^{sym}\s*=", init_body, flags=re.M):
             errs.append(f"InitialParameterization missing {sym}=...")
+    # Independent strict parsing/validation of numeric parameters (no GNN CLI).
+    try:
+        from .interop import parse_parameter_assignments
+
+        assignments = parse_parameter_assignments(init_body)
+    except Exception as exc:  # noqa: BLE001 - parser raises ModelParseError
+        errs.append(f"InitialParameterization parse error: {exc}")
+    else:
+        missing_assignments = [
+            sym for sym in ("A", "B", "C", "D", "E") if sym not in assignments
+        ]
+        if missing_assignments:
+            errs.append(f"InitialParameterization missing parameters: {missing_assignments}")
+        else:
+            try:
+                validate_active_matrices(
+                    assignments["A"],
+                    assignments["B"],
+                    _unwrap_vector(assignments["C"]),
+                    _unwrap_vector(assignments["D"]),
+                    _unwrap_vector(assignments["E"]),
+                )
+            except ValueError as exc:
+                errs.append(f"matrix validation failed: {exc}")
     return errs, secs
+
+
+def _sanitized_gnn_cli(exe: str | None) -> str | None:
+    if not exe:
+        return None
+    p = Path(exe)
+    try:
+        return p.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return p.name
 
 
 def validate_all(
@@ -219,24 +291,55 @@ def validate_all(
     """Validate all ideas (or a subset).
 
     Returns a JSON-serializable report with ``ok``, counts, and per-idea results.
+    Unknown/empty code selections, zero validated ideas, and a missing GNN CLI
+    when GNN validation is requested all make ``ok`` false.
     """
-    schema = json.loads((SCHEMA_DIR / "section.schema.json").read_text(encoding="utf-8"))
+    schema = load_json_strict(SCHEMA_DIR / "section.schema.json")
     validator = Draft202012Validator(schema)
     ideas = corpus_ideas()
-    selected = [x for x in ideas if codes is None or x["code"] in codes]
+    known_codes = [x["code"] for x in ideas]
     gnn_exe = gnn.find_gnn()
-    use_gnn = bool(run_gnn and gnn_exe)
 
     report: dict[str, Any] = {
-        "ok": True,
-        "gnn_cli": gnn_exe,
-        "gnn_validation_requested": run_gnn,
-        "gnn_validation_ran": use_gnn,
-        "selected_codes": [x["code"] for x in selected],
-        "counts": {"selected": len(selected), "passed": 0, "failed": 0},
+        "ok": False,
+        "gnn_cli": _sanitized_gnn_cli(gnn_exe),
+        "gnn_validation_requested": bool(run_gnn),
+        "gnn_validation_ran": False,
+        "selected_codes": [],
+        "counts": {"selected": 0, "passed": 0, "failed": 0},
         "ideas": {},
         "global_errors": [],
+        "skipped_codes": [],
     }
+
+    normalized_codes: list[str] | None = None
+    if codes is not None:
+        normalized_codes = []
+        for raw in codes:
+            code = str(raw).strip().upper()
+            if code and code not in normalized_codes:
+                normalized_codes.append(code)
+        if not normalized_codes:
+            report["global_errors"].append("empty model-code selection")
+        else:
+            unknown = sorted(c for c in normalized_codes if c not in set(known_codes))
+            if unknown:
+                report["global_errors"].append(f"unknown model code(s): {', '.join(unknown)}")
+
+    selected = [
+        x for x in ideas if normalized_codes is None or x["code"] in normalized_codes
+    ]
+    if not selected and not report["global_errors"]:
+        report["global_errors"].append("no ideas selected for validation")
+
+    report["selected_codes"] = [x["code"] for x in selected]
+    report["counts"]["selected"] = len(selected)
+    use_gnn = bool(run_gnn and gnn_exe)
+    if run_gnn and not gnn_exe:
+        report["global_errors"].append(
+            "GNN validation requested but no GNN CLI was found "
+            "(set GNN_HOME or GNN_BIN; use --no-gnn for in-repo checks only)"
+        )
 
     # Corpus-level integrity.
     if len(ideas) != 46:
@@ -249,45 +352,119 @@ def validate_all(
         report["global_errors"].append("corpus numbering is not 1..46 in order")
 
     if codes is None:
-        # Directory inventory.
+        # Directory inventory. With --only-existing, missing directories are
+        # recorded as skipped selected codes instead of global errors.
         dirs = [p for p in IDEAS_DIR.iterdir() if p.is_dir() and not p.name.startswith(".")]
         expected = {f"{x['code']}_{x['slug']}" for x in ideas}
         actual = {p.name for p in dirs}
         missing_dirs = sorted(expected - actual)
         extra_dirs = sorted(name for name in actual - expected if name != "README.md")
-        if missing_dirs:
+        if missing_dirs and not only_existing:
             report["global_errors"].append(f"missing idea directories: {missing_dirs}")
         if extra_dirs:
             report["global_errors"].append(f"unexpected idea directories: {extra_dirs}")
 
-    if not use_gnn and run_gnn:
-        report["warnings"] = [
-            "GNN CLI not found (set GNN_HOME or GNN_BIN); GNN pipeline validation did not run."
-        ]
+    counts = report["counts"]
 
+    def record(code: str, entry: dict[str, Any]) -> None:
+        report["ideas"][code] = entry
+        if entry.get("ok"):
+            counts["passed"] += 1
+        else:
+            counts["failed"] += 1
+
+    gnn_ran = False
     for idea in selected:
         code = idea["code"]
         errs: list[str] = []
         warnings: list[str] = []
         expected_dir = f"{code}_{idea['slug']}"
+        dir_rel = f"ideas/{expected_dir}"
         d = IDEAS_DIR / expected_dir
         if not d.exists():
             if only_existing:
+                report["skipped_codes"].append(code)
                 continue
-            errs.append(f"missing directory ideas/{expected_dir}")
-            report["ideas"][code] = {"ok": False, "errors": errs}
+            errs.append(f"missing directory {dir_rel}")
+            record(
+                code,
+                {
+                    "ok": False,
+                    "errors": errs,
+                    "warnings": warnings,
+                    "dir": dir_rel,
+                    "model_name": idea.get("planned_model_name"),
+                    "gnn": None,
+                },
+            )
             continue
         sp = d / "section.yaml"
         mp = d / "model.gnn.md"
         if not sp.exists():
             errs.append("missing section.yaml")
-            report["ideas"][code] = {"ok": False, "errors": errs}
+            record(
+                code,
+                {
+                    "ok": False,
+                    "errors": errs,
+                    "warnings": warnings,
+                    "dir": dir_rel,
+                    "model_name": idea.get("planned_model_name"),
+                    "gnn": None,
+                },
+            )
             continue
+        try:
+            raw_section = sp.read_text(encoding="utf-8")
+        except OSError as exc:
+            errs.append(f"section.yaml read error: {exc}")
+            record(
+                code,
+                {
+                    "ok": False,
+                    "errors": errs,
+                    "warnings": warnings,
+                    "dir": dir_rel,
+                    "model_name": idea.get("planned_model_name"),
+                    "gnn": None,
+                },
+            )
+            continue
+        section_placeholders = find_placeholder_matches(raw_section)
+        if section_placeholders:
+            errs.append(
+                "section.yaml contains placeholder text: "
+                + ", ".join(section_placeholders[:8])
+            )
         try:
             section = load_yaml(sp)
         except Exception as exc:  # noqa: BLE001
             errs.append(f"section.yaml parse error: {exc}")
-            report["ideas"][code] = {"ok": False, "errors": errs}
+            record(
+                code,
+                {
+                    "ok": False,
+                    "errors": errs,
+                    "warnings": warnings,
+                    "dir": dir_rel,
+                    "model_name": idea.get("planned_model_name"),
+                    "gnn": None,
+                },
+            )
+            continue
+        if not isinstance(section, dict):
+            errs.append("section.yaml must contain a mapping")
+            record(
+                code,
+                {
+                    "ok": False,
+                    "errors": errs,
+                    "warnings": warnings,
+                    "dir": dir_rel,
+                    "model_name": idea.get("planned_model_name"),
+                    "gnn": None,
+                },
+            )
             continue
         schema_errors = sorted(validator.iter_errors(section), key=lambda e: list(e.path))
         for e in schema_errors:
@@ -296,11 +473,12 @@ def validate_all(
         if not schema_errors:
             errs.extend(validate_section_metadata(section, idea))
         errs.extend(find_todos(section))
-        gnn_secs: dict[str, Any] = {}
-        gnn_errs, gnn_secs = validate_gnn_text(mp, section)
+        gnn_errs: list[str] = []
+        gnn_errs, _gnn_secs = validate_gnn_text(mp, section)
         errs.extend(gnn_errs)
         gnn_result = None
         if use_gnn and mp.exists() and not gnn_errs:
+            gnn_ran = True
             try:
                 res = gnn.validate_file(mp, strict=True)
                 payload = res.payload or {}
@@ -321,22 +499,21 @@ def validate_all(
             except Exception as exc:  # noqa: BLE001
                 errs.append(f"GNN validate error: {exc}")
         ok = not errs
-        report["ideas"][code] = {
-            "ok": ok,
-            "errors": errs,
-            "warnings": warnings,
-            "dir": f"ideas/{expected_dir}",
-            "model_name": section.get("gnn_model", {}).get("name") if isinstance(section, dict) else None,
-            "gnn": gnn_result,
-        }
-        if ok:
-            report["counts"]["passed"] += 1
-        else:
-            report["counts"]["failed"] += 1
+        record(
+            code,
+            {
+                "ok": ok,
+                "errors": errs,
+                "warnings": warnings,
+                "dir": dir_rel,
+                "model_name": section.get("gnn_model", {}).get("name"),
+                "gnn": gnn_result,
+            },
+        )
 
     # Cross-idea uniqueness over all sections that parse.
     if codes is None:
-        sections = {}
+        sections: dict[str, Any] = {}
         for idea in ideas:
             sp = section_path(idea["code"])
             if sp.exists():
@@ -354,22 +531,55 @@ def validate_all(
                 if val is not None and count > 1:
                     report["global_errors"].append(f"duplicate {field}: {val!r} ({count}x)")
 
-    report["ok"] = not report["global_errors"] and report["counts"]["failed"] == 0
+    report["gnn_validation_ran"] = bool(use_gnn and gnn_ran)
+    if not report["ideas"]:
+        report["global_errors"].append(
+            f"no ideas were validated (selected {len(selected)}, "
+            f"skipped {len(report['skipped_codes'])})"
+        )
+    if run_gnn and not report["gnn_validation_ran"] and not any(
+        "GNN" in err for err in report["global_errors"]
+    ):
+        report["global_errors"].append(
+            "GNN validation was requested but did not run for any model"
+        )
+    total_accounted = (
+        counts["passed"] + counts["failed"] + len(report["skipped_codes"])
+    )
+    if total_accounted != counts["selected"]:
+        report["global_errors"].append(
+            f"selection accounting mismatch: selected {counts['selected']} != "
+            f"passed {counts['passed']} + failed {counts['failed']} + "
+            f"skipped {len(report['skipped_codes'])}"
+        )
+    report["ok"] = (
+        not report["global_errors"]
+        and counts["failed"] == 0
+        and counts["passed"] > 0
+        and total_accounted == counts["selected"]
+        and ((not run_gnn) or report["gnn_validation_ran"])
+    )
     return report
 
 
 def format_text_report(report: dict[str, Any], verbose: bool = False) -> str:
     lines: list[str] = []
     counts = report["counts"]
+    skipped = report.get("skipped_codes", [])
     header = (
         f"Validated {counts['passed']}/{counts['selected']} ideas "
         f"(GNN CLI: {'ran' if report['gnn_validation_ran'] else 'not run'})"
     )
+    if skipped:
+        header += f" [skipped: {len(skipped)}]"
     lines.append(("OK  " if report["ok"] else "FAIL") + " " + header)
     for err in report.get("global_errors", []):
         lines.append(f"  GLOBAL ERROR: {err}")
     for warn in report.get("warnings", []):
         lines.append(f"  WARNING: {warn}")
+    for code in skipped:
+        if verbose:
+            lines.append(f"  SKIP {code} (directory absent; --only-existing)")
     for code, res in report["ideas"].items():
         if res["ok"]:
             if verbose:

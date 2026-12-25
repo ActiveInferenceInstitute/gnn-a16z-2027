@@ -51,7 +51,7 @@ establish different, bounded properties:
 
 | Check | Establishes | Does not establish |
 | --- | --- | --- |
-| In-repo schema and semantic validator | `section.yaml` conforms to the JSON Schema; metadata matches the frozen corpus; `source.excerpt` is a verbatim substring of the source paragraphs; no `TODO` placeholders remain; `model.gnn.md` has the canonical sections in order, the exact model name, matching horizon, declared B convention, required ontology keys, and `A`–`E` definitions. | That the live GNN parser accepts the file; that dimensions, normalization, or semantics of the numbers are correct; that the interpretation is faithful or complete. |
+| In-repo schema and semantic validator | `section.yaml` conforms to the JSON Schema; metadata matches the frozen corpus; `source.excerpt` is a verbatim substring of the source paragraphs; no placeholder tokens (`TODO`/`TBD`/`FIXME` or `{{...}}`) remain; duplicate YAML mapping keys are rejected; `model.gnn.md` has the canonical sections in order, the exact model name, matching horizon, declared B convention, required ontology keys, `A`–`E` definitions, and strictly valid 3x3x3 numeric parameters (finite non-negative probabilities, unit column sums, normalized `D`/`E`, finite `C`, correct B orientation). | That the live GNN parser accepts the file; that the illustrative numbers are calibrated or meaningful; that the interpretation is faithful or complete. |
 | GNN `validate --strict` | The model is accepted by the live GNN pipeline under strict syntax and structural rules. | Empirical truth, forecast accuracy, calibration, or that the model uniquely or best represents the essay. |
 | GNN extract → render → PyMDP rollout | The model extracts to the declared 3x3x3 canonical POMDP, renders to a PyMDP script, and the rendered script executes a rollout and produces simulable outputs. | That the illustrative priors are realistic; that the rollout says anything about the world; that outcomes generalize beyond the chosen parameterization. |
 | Interoperability runner | Declared ports connect models into executable chains; coupled loops and autonomous baselines produce recorded outputs. | Economic validity, market forecasts, equilibrium behavior, causal effects, or policy efficacy. |
@@ -65,10 +65,13 @@ a usable artifact, not evidence that an essay's claim is true.
 
 **Green is not proof.** In particular:
 
-- A validator run requested with `--gnn` still prints an overall pass if the GNN
-  CLI cannot be found; it emits a warning and records `gnn_validation_ran: false`.
-  That is not a passed GNN validation. Read `evidence/validation.json` and check
-  `gnn_validation_ran`, warnings, per-idea errors, and the `gnn` fields.
+- A validator run requested with `--gnn` fails (global error, `gnn_validation_ran:
+  false`, nonzero exit) if the GNN CLI cannot be found; it does not print an
+  overall pass. Only an explicit `--no-gnn` run skips GNN validation and can
+  pass without the CLI. Unknown or empty `--codes` selections and
+  `--only-existing` runs that validate zero ideas also fail. Read
+  `evidence/validation.json` and check `gnn_validation_ran`, `global_errors`,
+  per-idea errors, and the `gnn` fields.
 - CI's unit-test job runs without `GNN_HOME` and tests repository logic only. The
   separate `gnn-validation` CI job is the one that invokes the live GNN pipeline.
 - A generated README is a derived view of `section.yaml`; it asserts no results

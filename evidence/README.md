@@ -194,4 +194,9 @@ UTC generation timestamp, total wall time, and command. `report.md` also include
 the Python version. Per-model `provenance.json` records the model file path and
 SHA-256, validation compliance fields, extracted cardinalities and matrix shapes,
 rendered artifact SHA-256, execution return code and runtime, simulation validation
-flags, and any errors. Keep these artifacts with the evidence when quoting numbers.
+flags, and any errors. Newly written provenance and envelopes normalize host
+paths: model paths are repository-relative (or a basename), GNN commands use a
+logical `gnn` identifier, rendered-artifact lookup is restricted to the temporary
+render directory, and simulation JSON is parsed with strict rejection of
+non-standard `NaN`/`Infinity` constants. Keep these artifacts with the evidence
+when quoting numbers.

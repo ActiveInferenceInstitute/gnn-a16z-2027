@@ -901,3 +901,88 @@ def test_m01_real_pipeline_integration(tmp_path):
     assert "| M01 | Cost-Down Learning Curve | yes | yes | yes | 12 |" in report
     assert "Repo validation (`validation.json`): **PASS**" in report
     assert "mean_neg_efe" in report and "neg-EFE" in report
+
+
+# ---------------------------------------------------------------------------
+# Hardening regression tests (strict JSON, path hygiene, traversal guards)
+# ---------------------------------------------------------------------------
+
+
+def test_summarize_simulation_rejects_nonfinite_numbers():
+    with pytest.raises(ValueError, match="non-finite"):
+        evidence.summarize_simulation(
+            make_sim(expected_free_energy=[[float("nan"), 1.0, 2.0]])
+        )
+    with pytest.raises(ValueError, match="non-finite"):
+        evidence.summarize_simulation(
+            make_sim(variational_free_energy=[1.0, float("inf")])
+        )
+
+
+def test_strict_json_loader_rejects_nan_and_infinity(tmp_path):
+    for token in ("NaN", "Infinity", "-Infinity"):
+        with pytest.raises(ValueError, match="non-standard JSON constant"):
+            evidence.loads_json_strict(f'{{"value": {token}}}')
+    assert evidence.loads_json_strict('{"value": 1.5}') == {"value": 1.5}
+    path = tmp_path / "bad.json"
+    path.write_text('{"value": NaN}\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="non-standard JSON constant"):
+        evidence.loads_json_strict(path.read_text(encoding="utf-8"))
+
+
+def test_write_json_rejects_nonfinite_values(tmp_path):
+    with pytest.raises(ValueError):
+        evidence.write_json({"mean_neg_efe": float("nan")}, tmp_path / "out.json")
+
+
+def test_provenance_path_sanitization_and_command_normalization():
+    assert evidence._sanitize_text_paths("/Users/alice/project/model.gnn.md") == "model.gnn.md"
+    command = [
+        "/Volumes/GitVault/gnn/.venv/bin/gnn",
+        "validate",
+        "/Users/alice/project/ideas/M01/model.gnn.md",
+        "--json",
+    ]
+    sanitized = evidence._sanitize_command(command)
+    assert sanitized[0] == "gnn"
+    assert all(not str(token).startswith("/Users/") for token in sanitized)
+    assert all(not str(token).startswith("/Volumes/") for token in sanitized)
+
+    envelope = evidence._sanitize_envelope(
+        {
+            "status": "success",
+            "command": command,
+            "data": {"file": "/Users/alice/project/ideas/M01/model.gnn.md"},
+        }
+    )
+    assert envelope["command"][0] == "gnn"
+    assert envelope["data"]["file"] == "model.gnn.md"
+
+
+def test_locate_simulation_file_rejects_traversal_and_accepts_safe_names(tmp_path):
+    run_dir = tmp_path / "run"
+    base = run_dir / "output" / "pymdp_simulations"
+    safe = base / "Cost-Down Learning Curve"
+    safe.mkdir(parents=True)
+    target = safe / "simulation_results.json"
+    target.write_text("{}", encoding="utf-8")
+    assert evidence._locate_simulation_file(run_dir, "Cost-Down Learning Curve") == target
+    for bad_name in ("../evil", "a/b", "a\\b", "..", ".", "", "name\x00x"):
+        assert evidence._locate_simulation_file(run_dir, bad_name) is None
+
+
+def test_locate_rendered_artifact_is_restricted_to_temp_render_dir(tmp_path):
+    render_out = tmp_path / "render"
+    render_out.mkdir()
+    inside = render_out / "model_pymdp.py"
+    inside.write_text("# rendered\n", encoding="utf-8")
+    outside = tmp_path / "outside.py"
+    outside.write_text("# outside\n", encoding="utf-8")
+
+    assert evidence._locate_rendered_artifact({"artifact": str(inside)}, render_out) == inside
+    # An outside artifact path is ignored; the only .py file inside the render dir is used.
+    assert evidence._locate_rendered_artifact({"artifact": str(outside)}, render_out) == inside
+
+    other = tmp_path / "other_render"
+    other.mkdir()
+    assert evidence._locate_rendered_artifact({"artifact": str(outside)}, other) is None
