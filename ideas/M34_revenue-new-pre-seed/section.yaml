@@ -98,20 +98,50 @@ gnn_model:
     preferred, o1 (verified traction numbers) next, and o0 (proxy signals only) least,
     consistent with C=(-2.5, 0.6, 2.4).
   dynamics: >-
-    B encodes the screening path: proxy screening (u0) keeps or regresses the company in the
-    unverified proxy state, verification (u1) moves probability mass into verified traction,
-    and committing to a meeting or check (u2) converts verified traction into a
-    traction-backed commitment, whereas committing from an unverified state rarely produces
-    one.
+    B encodes the screening path: proxy screening (u0) keeps or regresses the company toward the
+    unverified proxy state; verification (u1) moves an unverified proxy match strongly into
+    verified traction (0.78) and sustains a traction-backed commitment (0.54) while partly
+    renewing verified traction (0.42); committing to a meeting or check (u2) stalls from an
+    unverified state (0.70 back to s0), converts verified traction into a traction-backed
+    commitment (0.80), and, when pressed again without fresh verification, erodes back toward
+    verified traction (0.55).
   prior: >-
-    D starts with most mass on the unverified proxy state, reflecting the essay's account of
-    today's seed screen as name-, school-, employer-, and intro-driven.
+    D=(0.76, 0.17, 0.07) starts with most mass on the unverified proxy state and meaningful
+    uncertainty, reflecting the essay's account of today's seed screen as name-, school-,
+    employer-, and intro-driven.
   key_tradeoff: >-
     Legacy proxy screening is cheap and works when a company cannot yet be measured, while
     verification and numbers-based ranking cost effort but reduce reliance on introductions;
-    committing to a meeting before traction is verified risks spending attention on a company
-    the numbers would not support.
+    committing to a meeting before traction is verified stalls or spends attention on a company
+    the numbers would not support, and repeated commitments without fresh verification erode
+    the traction-backed commitment back to verified traction.
   horizon: 14
+active_inference:
+  inference_problem: >-
+    A seed investor's screening agent cannot directly observe whether a company is only a proxy
+    match built on name, school, employer, or introduction, has verified traction measurable
+    from billing, bank, cap table, and product usage, or has earned a traction-backed meeting or
+    check; proxy signals and traction readouts are noisy (o0, o1, o2), so the basis of the
+    screen must be inferred.
+  epistemic_value: >-
+    Verifying traction numbers (u1) reads revenue, cash, ownership, and usage from company
+    systems, producing evidence whose outcomes separate proxy appearance from real traction and
+    commitment; information gain IG(u)=I(S';O) rewards verification that sharpens belief about
+    what the numbers actually support.
+  pragmatic_value: >-
+    C=(-2.5, 0.6, 2.4) prefers a traction-backed meeting or check (o2) over verified traction
+    numbers (o1) and penalizes proxy signals only (o0); verification moves proxy matches into
+    verified traction, committing converts verified traction into a traction-backed meeting or
+    check, and continued verification sustains commitment, whereas repeated commitment without
+    fresh verification erodes back toward verified traction and proxy screening stays opaque.
+  policy_reading: >-
+    The policy should follow the traction-first screen: from an unverified proxy match it chooses
+    verification (u1) rather than proxy screening (u0) or premature commitment (u2); once
+    verified traction is inferred it shifts to committing to a meeting or early check (u2); once
+    a traction-backed commitment is established it returns to re-verifying numbers (u1),
+    switching back to commitment (u2) when verification decays toward verified traction.
+    Proxy-only screening (u0) should rarely be selected because proxies leave the company
+    unmeasured.
 interoperability:
   consumes:
   - port: verified_traction_metrics
@@ -158,8 +188,10 @@ assumptions_and_limits:
     The model collapses the essay's multiple data sources and both sides of the market
     (founder agents and investor agents) into three screening actions and three latent states.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims,
-    not estimates fitted to venture return or fundraising data.
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and
+    were re-parameterized in the v2 Active Inference refinement so that screening actions depend
+    on inferred verification status; they are not estimates fitted to venture return or
+    fundraising data.
   - >-
     The essay's anecdotal observations—unnamed growth charts drawing DMs and traction blurbs
     moving intro rates at Speedrun—are cited as motivation, not treated as fitted parameters.

@@ -101,18 +101,50 @@ gnn_model:
     consistent with C=(-2.2, 0.35, 2.45).
   dynamics: >-
     B encodes the evaluation path: judging only the finished artifact (u0) keeps or regresses
-    the candidate in the opaque-process state, the revision interview (u1) shifts probability
-    mass into observed revision behavior, and centering revision history (u2) converts
-    observed revisions into verified intervention judgment and makes it persist.
+    the candidate toward the opaque-process state; the revision interview (u1) shifts an
+    opaque-process candidate strongly into observed revision behavior (0.78) and sustains
+    verified intervention judgment (0.54) while partly renewing observed revisions (0.42);
+    centering revision history (u2) stalls from an opaque artifact (0.70 back to s0), converts
+    observed revisions into verified intervention judgment (0.80), and, when applied again
+    without a fresh revision interview, erodes back toward observed revisions (0.55).
   prior: >-
-    D starts with most mass on the opaque-process state, reflecting the essay's starting
-    point that candidates present finished products that look the same on paper.
+    D=(0.70, 0.22, 0.08) starts with most mass on the opaque-process state and meaningful
+    uncertainty, reflecting the essay's starting point that candidates present finished
+    products that look the same on paper.
   key_tradeoff: >-
-    Finished artifacts are fast to compare but conceal whether a candidate can reason
-    through consequential flaws, whereas revision interviews and edit-history review cost
-    more effort and process design but distinguish strong from weak candidates as answer
-    production gets cheaper.
+    Finished artifacts are fast to compare but conceal whether a candidate can reason through
+    consequential flaws, whereas revision interviews and edit-history review cost more effort
+    and process design but distinguish strong from weak candidates as answer production gets
+    cheaper; centering revision history without fresh revision interviews erodes verified
+    judgment back to observed behavior.
   horizon: 9
+active_inference:
+  inference_problem: >-
+    A recruiter or hiring manager cannot directly observe whether a candidate's polished artifact
+    conceals an opaque process, whether revision behavior has actually been surfaced under a
+    flawed-answer exercise, or whether intervention judgment is verified; finished outputs and
+    revision moves are noisy readouts (o0, o1, o2), so process evidence must be inferred before
+    choosing an evaluation action.
+  epistemic_value: >-
+    Running a revision interview (u1) with a plausible AI-generated answer containing a
+    consequential flaw exposes what the candidate investigates, keeps, changes, and the tradeoff
+    they accept; information gain IG(u)=I(S';O) measures how much those revision moves and
+    rationale distinguish strong process from a merely polished artifact.
+  pragmatic_value: >-
+    C=(-2.2, 0.35, 2.45) prefers confirmed intervention judgment (o2) over revision moves and
+    rationale (o1) and penalizes the finished product alone (o0); the revision interview shifts
+    the evaluation from opaque output into observed revision behavior, centering revision
+    history converts observed behavior into verified intervention judgment, and continuing
+    interviews sustains verification, while judging the finished artifact keeps or regresses to
+    opaque process.
+  policy_reading: >-
+    The policy should read as a two-stage process evaluation: from polished output with opaque
+    process it runs a revision interview (u1) rather than judging the artifact (u0); once
+    revision moves and rationale are inferred it shifts to centering revision history in hiring
+    (u2); once intervention judgment is verified it returns to revision interviews (u1) to
+    sustain the signal, switching back to centering revision history (u2) when verification
+    erodes toward observed behavior. Finished-artifact judging (u0) should rarely be selected
+    because polished outputs no longer separate candidates.
 interoperability:
   consumes:
   - port: candidate_artifact_signal
@@ -158,8 +190,10 @@ assumptions_and_limits:
     The model compresses several ways of getting at the process behind products into three
     actions and three latent states and treats process quality as a single latent dimension.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims,
-    not estimates fitted to hiring or performance-prediction data.
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and
+    were re-parameterized in the v2 Active Inference refinement so that evaluation actions
+    depend on inferred process-evidence status; they are not estimates fitted to hiring or
+    performance-prediction data.
   - >-
     The model does not address the validity, fairness, or legal constraints of using
     revision history and process data in employment decisions.

@@ -99,18 +99,48 @@ gnn_model:
     C favors validated pull: o2 (paid pull and expansion) is most preferred, o1 (partner
     engagement) next, and o0 (thin or no sign-up) least, consistent with C=(-2.4, 0.3, 2.1).
   dynamics: >-
-    B makes whiteboard building conservative and prone to stay in or regress toward speculative
-    build, co-building with a design partner shift probability mass into partner-shaped
-    learning, and testing paid pull convert partner engagement into validated pull; validated
-    pull decays toward earlier states under sustained solo building.
+    B makes whiteboard building (u0) conservative and prone to stay in or regress toward
+    speculative build; co-building with a design partner (u1) shifts speculative build strongly
+    into partner-shaped learning (0.78) and sustains validated pull (0.54) while partly renewing
+    partner-shaped learning (0.42); testing paid pull (u2) stalls from speculative build (0.70
+    back to s0), converts partner-shaped learning into validated pull (0.80), and, when pressed
+    again on already validated pull, erodes back toward partner-shaped learning (0.55).
   prior: >-
-    D starts skeptical, placing most initial mass on the speculative-build state because the
-    founder begins without a committed design partner or real customer evidence.
+    D=(0.68, 0.22, 0.10) starts skeptical, placing most initial mass on the speculative-build
+    state with meaningful uncertainty because the founder begins without a committed design
+    partner or real customer evidence.
   key_tradeoff: >-
-    Shipping fast alongside a partner yields real evidence and references but risks letting
-    one loud partner capture the roadmap or creating one-off custom work, while whiteboard-only
-    building avoids those dependencies but risks months spent on a product nobody wants.
+    Shipping fast alongside a partner yields real evidence and references and co-building
+    sustains validated pull, but repeated paid-pull conversion can overrun the partner loop and
+    erode validated pull back into partner-shaped learning; whiteboard-only building avoids
+    those dependencies but stays stuck in speculative build and risks months spent on a product
+    nobody wants.
   horizon: 12
+active_inference:
+  inference_problem: >-
+    The founder cannot directly observe whether the product is still a whiteboard guess, is
+    being shaped by a committed design partner's real workflow, or has reached validated pull
+    with paid contracts and expansion; partner and prospect responses are noisy, delayed signals
+    (o0, o1, o2), so the evidence position must be inferred before choosing the next loop action.
+  epistemic_value: >-
+    Co-building with a design partner (u1) produces real documents, edge cases, bug reports, and
+    fast iteration evidence whose outcomes separate speculative, partner-shaped, and validated
+    states; the expected state information gain IG(u)=I(S';O) rewards actions that reduce
+    uncertainty about which evidence position the loop is actually in.
+  pragmatic_value: >-
+    C=(-2.4, 0.3, 2.1) prefers paid pull and expansion (o2) over partner engagement (o1) and
+    penalizes thin or no sign-up (o0); co-building moves mass from speculative build into
+    partner-shaped learning, testing paid pull converts partner engagement into validated pull,
+    and co-building sustains validated pull, whereas whiteboard building stays or regresses
+    toward speculative build.
+  policy_reading: >-
+    The policy should read as a state-contingent discovery loop: when belief is dominated by
+    speculative build the founder co-builds with a design partner (u1); once partner engagement
+    is established the policy shifts to testing paid pull (u2) against agreed success metrics;
+    once validated pull is established it largely returns to co-building (u1) to sustain the
+    loop, switching back to paid-pull testing (u2) when evidence decays toward partner-shaped
+    learning. Whiteboard-only building (u0) should rarely be selected because it keeps the loop
+    stuck in low-preference speculation.
 interoperability:
   consumes:
   - port: partner_workflow_evidence
@@ -158,11 +188,18 @@ assumptions_and_limits:
     The model collapses the founder's many levers (recruiting partners, scoping pilots,
     pricing, saying no, and protecting the roadmap) into three actions and three latent states.
   - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims,
-    not estimates fitted to startup or product-discovery data.
+    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and
+    were re-parameterized in the v2 Active Inference refinement so that the chosen loop action
+    is contingent on the inferred evidence position; they are not estimates fitted to startup
+    or product-discovery data.
   - >-
     The essay's four design-partner risks—the loudest partner quietly taking over the roadmap,
     one-off custom work leaving a tool nobody else wants, friendly partners who give generous
     feedback but never sign a contract, and a Fortune 500 partner whose procurement cycle and
     security review can eat a quarter or two—are represented only indirectly as transition
     and observation uncertainty.
+  - >-
+    The v2 Active Inference refinement makes action appropriateness state-contingent rather
+    than globally ranked and adds explicit expected utility and information-gain equations;
+    all entries remain illustrative, and validated pull is assumed to decay unless sustained
+    by partner contact or pitching, a simplifying assumption about churn and attention.

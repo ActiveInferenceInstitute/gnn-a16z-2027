@@ -99,18 +99,51 @@ gnn_model:
     o1 (trusted objection raised), which is preferred to o0 (stake-free agreement or
     avoidance), consistent with C=(-2.6, 0.4, 2.2).
   dynamics: >-
-    B models an escalation ladder: asking the agent alone (u0) keeps the founder in, or erodes
-    back toward, unchecked assumptions; consulting a counterpart (u1) shifts probability mass
-    into accountable challenge; binding a counterpart into the outcome (u2) converts challenge
-    into shared-consequence commitment and makes that state persist.
+    B models an escalation ladder: asking the agent alone (u0) keeps or regresses the founder
+    toward unchecked assumptions; consulting a counterpart (u1) shifts unchecked assumptions
+    strongly into accountable challenge (0.78) and sustains shared-consequence commitment
+    (0.54) while partly renewing challenge (0.42); binding a counterpart into the outcome (u2)
+    stalls from an unchecked state (0.70 back to s0), converts accountable challenge into
+    shared-consequence commitment (0.80), and, when pressed again on an existing commitment,
+    erodes back toward challenge (0.55) rather than sustaining it.
   prior: >-
-    D places most initial mass on the unchecked-assumption state, reflecting that execution
-    agents are the default and no accountable counterpart has yet been engaged.
+    D=(0.72, 0.19, 0.09) places most initial mass on the unchecked-assumption state with
+    meaningful uncertainty, reflecting that execution agents are the default and no accountable
+    counterpart has yet been engaged.
   key_tradeoff: >-
     Agent-only execution is fast and frictionless but supplies agreement with no stake, while
-    escalation to an accountable human is slower and surfaces unwelcome objections—yet it is
-    the mechanism that checks untested assumptions before they become products in a weekend.
+    escalation to an accountable human is slower and surfaces unwelcome objections; consulting
+    a counterpart checks untested assumptions before they become products in a weekend, but
+    repeated binding or renegotiation of shared stakes can erode commitment back into mere
+    challenge.
   horizon: 10
+active_inference:
+  inference_problem: >-
+    The solo founder cannot directly observe whether an assumption remains unchecked and
+    avoidant, has been examined by an accountable counterpart willing to object, or has become
+    a shared-consequence commitment; agent agreement and counterpart responses are noisy signals
+    (o0, o1, o2), so accountability status must be inferred before deciding how to pressure-test
+    the decision.
+  epistemic_value: >-
+    Consulting an accountable counterpart (u1) elicits objections, questions, and evidence whose
+    outcomes distinguish stake-free agreement from genuine challenge and shared commitment;
+    information gain IG(u)=I(S';O) rewards probes that resolve whether the founder is hearing a
+    real objection or only stake-free agreement.
+  pragmatic_value: >-
+    C=(-2.6, 0.4, 2.2) prefers a shared decision with stakes (o2) over a trusted objection (o1)
+    and penalizes stake-free agreement or avoidance (o0); consulting an accountable counterpart
+    moves unchecked assumptions into accountable challenge, binding a counterpart into the
+    outcome converts challenge into shared-consequence commitment, and continued consultation
+    sustains that commitment, while asking the agent alone keeps or regresses to unchecked
+    assumptions.
+  policy_reading: >-
+    The policy should escalate and then sustain accountability: from an unchecked assumption it
+    chooses consulting an accountable counterpart (u1) rather than asking the agent (u0); once a
+    trusted objection is inferred it shifts to binding the counterpart into the outcome (u2) so
+    stakes are shared; once shared-consequence commitment is established it returns to
+    consultation (u1) to keep judgment engaged, switching back to binding (u2) when commitment
+    erodes toward mere challenge. Agent-only prompting (u0) should rarely appear because it
+    leaves the founder unchecked.
 interoperability:
   consumes:
   - port: agent_challenge_signal
@@ -157,8 +190,15 @@ assumptions_and_limits:
     investor, founder peer, early equity-holding hire) into one escalation action and three
     latent states.
   - >-
-    Matrix entries are illustrative priors that encode the essay's qualitative reasoning, not
-    estimates fitted to founder or startup outcome data.
+    Matrix entries are illustrative priors that encode the essay's qualitative reasoning and
+    were re-parameterized in the v2 Active Inference refinement so that escalation depends on
+    the inferred accountability state; they are not estimates fitted to founder or startup
+    outcome data.
   - >-
     The model treats skin in the game as a single escalation dimension and does not represent
     the quality of a counterpart's judgment or the content of the decision being checked.
+  - >-
+    The v2 Active Inference refinement makes action appropriateness state-contingent and adds
+    explicit expected utility and information-gain equations; all matrix entries remain
+    illustrative, and shared-consequence commitment is modeled as decaying under repeated
+    binding pressure to reflect the fragility of candid accountability relationships.
