@@ -4,7 +4,7 @@
     "file": "ideas/M14_model-the-scientist/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-7tx94oqe",
+    "render_dir": "gnn-render-e6go8sj8",
     "artifact": "Scientist-Trace_R_D_Learner_pymdp.py"
   },
   "error": null,

@@ -82,56 +82,56 @@
           0.07282985281241852
         ],
         "neg_efe": 0.508495560645214,
-        "policy_probability": 0.9713253853718745,
+        "policy_probability": 0.9856709065424685,
         "pymdp_neg_efe": 0.5084954500198364,
-        "pymdp_policy_probability": 0.9713253974914551
+        "pymdp_policy_probability": 0.9856708645820618
       },
       {
         "index": 1,
         "action_label": "Train proprietary reward model",
         "predicted_next_state": [
-          0.416834873855114,
-          0.3129816544055939,
-          0.27018348664045333
+          0.44077982872724536,
+          0.2961926630139351,
+          0.2630275231599808
         ],
         "predicted_observation": [
-          0.3143119338274002,
-          0.3292899136781693,
-          0.3563981673955917
+          0.3247486313939094,
+          0.32976330817937854,
+          0.34548807532787323
         ],
-        "expected_utility": 0.08229576790213573,
+        "expected_utility": 0.03253429851472395,
         "expected_utility_terms": [
-          -0.7072018511116505,
-          -0.06585798273563385,
-          0.85535560174942
+          -0.7306844206362961,
+          -0.06595266163587571,
+          0.8291713807868958
         ],
-        "info_gain": 0.22375285748301818,
+        "info_gain": 0.22690582513079557,
         "info_gain_terms": [
           [
-            0.14811496561357407,
-            0.013380220196471533,
-            -0.04456058150948346
+            0.1482723680563766,
+            0.013920883813500495,
+            -0.04629810887114226
           ],
           [
-            -0.03140371259203782,
-            0.02435322619188268,
-            0.021585276255812184
+            -0.031460703864348086,
+            0.02287666518954326,
+            0.02429507428745888
           ],
           [
-            -0.026846101564370322,
-            -0.026943842475718148,
-            0.14607340736688745
+            -0.026650583263315618,
+            -0.0263057920001897,
+            0.148256021782912
           ]
         ],
         "info_gain_by_observation": [
-          0.08986515145716592,
-          0.010789603912636064,
-          0.12309810211321617
+          0.09016108092871292,
+          0.010491757002854055,
+          0.12625298719922862
         ],
-        "neg_efe": 0.3060486253851539,
-        "policy_probability": 0.027689598028958706,
-        "pymdp_neg_efe": 0.30604851245880127,
-        "pymdp_policy_probability": 0.027689596638083458
+        "neg_efe": 0.2594401236455195,
+        "policy_probability": 0.013329529131424444,
+        "pymdp_neg_efe": 0.25944024324417114,
+        "pymdp_policy_probability": 0.013329576700925827
       },
       {
         "index": 2,
@@ -176,9 +176,9 @@
           0.12597494571344664
         ],
         "neg_efe": 0.11551915452258098,
-        "policy_probability": 0.000985016599166732,
+        "policy_probability": 0.0009995643261071978,
         "pymdp_neg_efe": 0.11551915854215622,
-        "pymdp_policy_probability": 0.000985018559731543
+        "pymdp_policy_probability": 0.0009995661675930023
       }
     ],
     "selected_action_index": 0,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Make data and rubrics AI-ready",
-    "max_abs_efe_error": 1.1292635265780504e-07,
-    "max_abs_policy_probability_error": 1.2119580561353871e-08,
-    "interpretation": "At t=0 the observation o_1='Specialization gains emerging' (C=-0.2000) updates the prior D=(0.5800, 0.2800, 0.1400) to q_0=(0.5986, 0.3211, 0.0803). Action u_0='Make data and rubrics AI-ready' has the highest computed policy probability (0.971325), combining EU=+0.364039 and IG=+0.144456 (neg-EFE=+0.508496). The sampled action was the same, u_0='Make data and rubrics AI-ready' (policy probability 0.971325). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.1959865164890005e-07,
+    "max_abs_policy_probability_error": 4.756950138309901e-08,
+    "interpretation": "At t=0 the observation o_1='Specialization gains emerging' (C=-0.2000) updates the prior D=(0.5800, 0.2800, 0.1400) to q_0=(0.5986, 0.3211, 0.0803). Action u_0='Make data and rubrics AI-ready' has the highest computed policy probability (0.985671), combining EU=+0.364039 and IG=+0.144456 (neg-EFE=+0.508496). The sampled action was the same, u_0='Make data and rubrics AI-ready' (policy probability 0.985671). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,

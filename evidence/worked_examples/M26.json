@@ -36,7 +36,7 @@
       0.12111802399158478,
       0.009316767565906048
     ],
-    "prior_predictive_expected_preference": -0.6779200000000001,
+    "prior_predictive_expected_preference": -0.65968,
     "observed_preference_C_o0": -2.4,
     "actions": [
       {
@@ -49,42 +49,42 @@
         ],
         "predicted_observation": [
           0.3081540498875082,
-          0.5182459839999676,
-          0.173600006159395
+          0.4866037466660143,
+          0.20524224349334835
         ],
-        "expected_utility": -0.06380671294748796,
+        "expected_utility": -0.003686462012976538,
         "expected_utility_terms": [
           -0.7395697197300197,
-          0.2591229919999838,
-          0.416640014782548
+          0.24330187333300715,
+          0.49258138438403604
         ],
-        "info_gain": 0.12858356257812692,
+        "info_gain": 0.11865425110934648,
         "info_gain_terms": [
           [
             0.08190536257301355,
-            -0.025990046667422332,
-            -0.008875472381535873
+            -0.023743964178741073,
+            -0.01006937188989869
           ],
           [
             -0.03494784579162412,
-            0.06952415921321033,
-            -0.023823122574133063
+            0.06223436855225558,
+            -0.018686433305597713
           ],
           [
             -0.005417533915724825,
-            -0.011645511481534159,
-            0.08785357360387741
+            -0.011144016835669674,
+            0.07852368590133343
           ]
         ],
         "info_gain_by_observation": [
           0.041539982865664606,
-          0.031888601064253834,
-          0.05515497864820847
+          0.02734638753784483,
+          0.04976788070583703
         ],
-        "neg_efe": 0.06477684963063896,
-        "policy_probability": 0.833836441002726,
-        "pymdp_neg_efe": 0.0647769644856453,
-        "pymdp_policy_probability": 0.8338366150856018
+        "neg_efe": 0.11496778909636994,
+        "policy_probability": 0.9068323963869012,
+        "pymdp_neg_efe": 0.11496765166521072,
+        "pymdp_policy_probability": 0.9068321585655212
       },
       {
         "index": 1,
@@ -96,89 +96,89 @@
         ],
         "predicted_observation": [
           0.44027703497298054,
-          0.3179900747805834,
-          0.24173293029330672
+          0.3070757886119187,
+          0.2526472164619714
         ],
-        "expected_utility": -0.31751081384092555,
+        "expected_utility": -0.29677367012046263,
         "expected_utility_terms": [
           -1.0566648839351533,
-          0.1589950373902917,
-          0.5801590327039361
+          0.15353789430595935,
+          0.6063533195087314
         ],
-        "info_gain": 0.31777460329697244,
+        "info_gain": 0.3062525026405949,
         "info_gain_terms": [
           [
             0.16732662797434972,
-            -0.03100375577833337,
-            -0.040618719769026694
+            -0.026502476759418043,
+            -0.04175702076815759
           ],
           [
             -0.03736720223782413,
-            0.10394375704353982,
-            -0.02086450090046416
+            0.09180869170194635,
+            -0.016651573716581748
           ],
           [
             -0.020302544206935186,
-            -0.02474697028918161,
-            0.22140791146084804
+            -0.023860077307919853,
+            0.21355807796113538
           ]
         ],
         "info_gain_by_observation": [
           0.1096568815295904,
-          0.04819303097602484,
-          0.15992469079135718
+          0.04144613763460845,
+          0.15514948347639604
         ],
-        "neg_efe": 0.0002637894560468812,
-        "policy_probability": 0.15993845708495205,
-        "pymdp_neg_efe": 0.0002638399600982666,
-        "pymdp_policy_probability": 0.15993833541870117
+        "neg_efe": 0.009478832520132263,
+        "policy_probability": 0.09029617768203525,
+        "pymdp_neg_efe": 0.009478867053985596,
+        "pymdp_policy_probability": 0.09029640257358551
       },
       {
         "index": 2,
         "action_label": "Build agility and flexible hardware",
         "predicted_next_state": [
-          0.5664596498385072,
-          0.26204970018938184,
-          0.1714906900189817
+          0.5713043707981706,
+          0.25962733970955015,
+          0.16906832953915002
         ],
         "predicted_observation": [
-          0.47151430453695353,
-          0.3194236153755337,
-          0.20906212013438347
+          0.47417890106476845,
+          0.30850560248158876,
+          0.21731553650051355
         ],
-        "expected_utility": -0.47017343487840135,
+        "expected_utility": -0.46221927371341737,
         "expected_utility_terms": [
-          -1.1316343308886885,
-          0.15971180768776685,
-          0.5017490883225203
+          -1.1380293625554443,
+          0.15425280124079438,
+          0.5215572876012325
         ],
-        "info_gain": 0.2885792838516172,
+        "info_gain": 0.2772097220257989,
         "info_gain_terms": [
           [
-            0.15667799592306628,
-            -0.03470376127050139,
-            -0.0405190974561354
+            0.15576439953570864,
+            -0.03003334018873818,
+            -0.04197165763667073
           ],
           [
-            -0.04055733522617312,
-            0.099119484460938,
-            -0.01471106700523535
+            -0.04056282353342395,
+            0.08668183102595407,
+            -0.008804180063910797
           ],
           [
-            -0.01692318136800887,
-            -0.020147270100444276,
-            0.2003435158941113
+            -0.01672224567184889,
+            -0.019157097134694864,
+            0.19201483569342362
           ]
         ],
         "info_gain_by_observation": [
-          0.09919747932888429,
-          0.04426845308999233,
-          0.14511335143274057
+          0.09847933033043581,
+          0.037491393702521025,
+          0.1412389979928421
         ],
-        "neg_efe": -0.18159415102678417,
-        "policy_probability": 0.006225101912321872,
-        "pymdp_neg_efe": -0.18159416317939758,
-        "pymdp_policy_probability": 0.0062250904738903046
+        "neg_efe": -0.18500955168761846,
+        "policy_probability": 0.002871425931063624,
+        "pymdp_neg_efe": -0.18500974774360657,
+        "pymdp_policy_probability": 0.00287142232991755
       }
     ],
     "selected_action_index": 0,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Widen security margins",
-    "max_abs_efe_error": 1.1485500633900969e-07,
-    "max_abs_policy_probability_error": 1.7408287578124515e-07,
-    "interpretation": "At t=0 the observation o_0='Assumption under stress' (C=-2.4000) updates the prior D=(0.6400, 0.2400, 0.1200) to q_0=(0.8696, 0.1211, 0.0093). Action u_0='Widen security margins' has the highest computed policy probability (0.833836), combining EU=-0.063807 and IG=+0.128584 (neg-EFE=+0.064777). The sampled action was the same, u_0='Widen security margins' (policy probability 0.833836). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.960559881108992e-07,
+    "max_abs_policy_probability_error": 2.378213799225648e-07,
+    "interpretation": "At t=0 the observation o_0='Assumption under stress' (C=-2.4000) updates the prior D=(0.6400, 0.2400, 0.1200) to q_0=(0.8696, 0.1211, 0.0093). Action u_0='Widen security margins' has the highest computed policy probability (0.906832), combining EU=-0.003686 and IG=+0.118654 (neg-EFE=+0.114968). The sampled action was the same, u_0='Widen security margins' (policy probability 0.906832). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,
@@ -202,8 +202,8 @@
     ],
     "predicted_observation": [
       0.3081540498875082,
-      0.5182459839999676,
-      0.173600006159395
+      0.4866037466660143,
+      0.20524224349334835
     ],
     "unnormalized_posterior": [
       0.09982609100639821,

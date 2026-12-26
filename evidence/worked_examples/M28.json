@@ -36,7 +36,7 @@
       0.056016597896814346,
       0.010373443365097046
     ],
-    "prior_predictive_expected_preference": -0.35808000000000006,
+    "prior_predictive_expected_preference": -0.3648800000000001,
     "observed_preference_C_o0": -2.6,
     "actions": [
       {
@@ -49,42 +49,42 @@
         ],
         "predicted_observation": [
           0.4428049811393023,
-          0.39781576920449735,
-          0.1593792533814907
+          0.3998290472000838,
+          0.1573659753859043
         ],
-        "expected_utility": -0.6017507089206576,
+        "expected_utility": -0.6051732815131545,
         "expected_utility_terms": [
           -1.1512929509621859,
-          0.19890788460224867,
-          0.35063435743927956
+          0.1999145236000419,
+          0.3462051458489895
         ],
-        "info_gain": 0.07865432732040989,
+        "info_gain": 0.07435023485591755,
         "info_gain_terms": [
           [
             0.05224085967398447,
-            -0.014974686931091627,
-            -0.02929045591953007
+            -0.016624554453221307,
+            -0.027978403716294665
           ],
           [
             -0.014035876281887301,
-            0.032658286357309656,
-            0.004067713023363005
+            0.03235076900157951,
+            0.004295482281109193
           ],
           [
             -0.004840423612518771,
-            -0.006922370906243185,
-            0.0597512819170237
+            -0.006165440191280691,
+            0.05510782215444711
           ]
         ],
         "info_gain_by_observation": [
           0.033364559779578404,
-          0.010761228519974844,
-          0.03452853902085664
+          0.009560774357077511,
+          0.031424900719261635
         ],
-        "neg_efe": -0.5230963816002477,
-        "policy_probability": 3.689151235299316e-08,
-        "pymdp_neg_efe": -0.5230963826179504,
-        "pymdp_policy_probability": 3.68915635817757e-08
+        "neg_efe": -0.530823046657237,
+        "policy_probability": 4.2363626278736746e-08,
+        "pymdp_neg_efe": -0.5308228731155396,
+        "pymdp_policy_probability": 4.236380135580475e-08
       },
       {
         "index": 1,
@@ -96,41 +96,41 @@
         ],
         "predicted_observation": [
           0.14874439889341592,
-          0.5986414961203934,
-          0.2526141087114811
+          0.6029618280783297,
+          0.24829377675354483
         ],
-        "expected_utility": 0.46833635010257374,
+        "expected_utility": 0.46099178577408206,
         "expected_utility_terms": [
           -0.38673543712288144,
-          0.2993207480601967,
-          0.5557510391652585
+          0.3014809140391648,
+          0.5462463088577987
         ],
-        "info_gain": 0.10616542758394096,
+        "info_gain": 0.09713903675092493,
         "info_gain_terms": [
           [
             0.059637965329262375,
-            -0.016991199136242946,
-            -0.008787905747888953
+            -0.01726003423751223,
+            -0.008584250421486866
           ],
           [
             -0.020450152244173472,
-            0.06876814481638188,
-            -0.03706883813642085
+            0.06488750007104252,
+            -0.03433081495642416
           ],
           [
             -0.0056741076965868605,
-            -0.02368288354889587,
-            0.09041440394850565
+            -0.023879726799023577,
+            0.08279265770582722
           ]
         ],
         "info_gain_by_observation": [
           0.03351370538850204,
-          0.028094062131243065,
-          0.044557660064195856
+          0.023747739034506714,
+          0.03987759232791619
         ],
-        "neg_efe": 0.5745017776865147,
-        "policy_probability": 0.9999991160680892,
-        "pymdp_neg_efe": 0.5745017528533936,
+        "neg_efe": 0.558130822525007,
+        "policy_probability": 0.9999990906131656,
+        "pymdp_neg_efe": 0.5581307411193848,
         "pymdp_policy_probability": 0.9999991655349731
       },
       {
@@ -143,42 +143,42 @@
         ],
         "predicted_observation": [
           0.3977136945322156,
-          0.405287138389051,
-          0.19699917080402377
+          0.4093717857047916,
+          0.19291452348828317
         ],
-        "expected_utility": -0.3980138608203828,
+        "expected_utility": -0.40495776125714184,
         "expected_utility_terms": [
           -1.0340556057837607,
-          0.2026435691945255,
-          0.4333981757688523
+          0.2046858928523958,
+          0.424411951674223
         ],
-        "info_gain": 0.13463111234593975,
+        "info_gain": 0.12666139391137932,
         "info_gain_terms": [
           [
             0.08609430621917236,
-            -0.018417882000931855,
-            -0.04475192234854173
+            -0.021284703767687384,
+            -0.0428603719302411
           ],
           [
             -0.020929932876459407,
-            0.05122232544438714,
-            0.00044011126285001517
+            0.05022974929487881,
+            0.0010500756751662197
           ],
           [
             -0.00938183416266985,
-            -0.014424491528104629,
-            0.10478043233623771
+            -0.013086838246973173,
+            0.09683094370619284
           ]
         ],
         "info_gain_by_observation": [
           0.0557825391800431,
-          0.018379951915350655,
-          0.060468621250545994
+          0.015858207280218257,
+          0.05502064745111796
         ],
-        "neg_efe": -0.2633827484744431,
-        "policy_probability": 8.470403985294385e-07,
-        "pymdp_neg_efe": -0.26338279247283936,
-        "pymdp_policy_probability": 8.470410648442339e-07
+        "neg_efe": -0.2782963673457625,
+        "policy_probability": 8.670232081169781e-07,
+        "pymdp_neg_efe": -0.2782963812351227,
+        "pymdp_policy_probability": 8.670238003105624e-07
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Deploy decoys and traps",
-    "max_abs_efe_error": 4.399839625968127e-08,
-    "max_abs_policy_probability_error": 4.946688392237775e-08,
-    "interpretation": "At t=0 the observation o_0='Intrusion progressing cheaply' (C=-2.6000) updates the prior D=(0.7200, 0.1800, 0.1000) to q_0=(0.9336, 0.0560, 0.0104). Action u_1='Deploy decoys and traps' has the highest computed policy probability (0.999999), combining EU=+0.468336 and IG=+0.106165 (neg-EFE=+0.574502). The sampled action was the same, u_1='Deploy decoys and traps' (policy probability 0.999999). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.7354169745686931e-07,
+    "max_abs_policy_probability_error": 7.492180753576605e-08,
+    "interpretation": "At t=0 the observation o_0='Intrusion progressing cheaply' (C=-2.6000) updates the prior D=(0.7200, 0.1800, 0.1000) to q_0=(0.9336, 0.0560, 0.0104). Action u_1='Deploy decoys and traps' has the highest computed policy probability (0.999999), combining EU=+0.460992 and IG=+0.097139 (neg-EFE=+0.558131). The sampled action was the same, u_1='Deploy decoys and traps' (policy probability 0.999999). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -202,8 +202,8 @@
     ],
     "predicted_observation": [
       0.14874439889341592,
-      0.5986414961203934,
-      0.2526141087114811
+      0.6029618280783297,
+      0.24829377675354483
     ],
     "unnormalized_posterior": [
       0.049190871529281144,

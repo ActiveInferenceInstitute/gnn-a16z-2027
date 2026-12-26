@@ -32,153 +32,153 @@
       0.06
     ],
     "posterior_q0": [
-      0.8774608373641968,
-      0.10928083211183548,
-      0.01325833797454834
+      0.8777648210525513,
+      0.11175784468650818,
+      0.010477298870682716
     ],
-    "prior_predictive_expected_preference": -0.5353300000000001,
+    "prior_predictive_expected_preference": -0.57975,
     "observed_preference_C_o0": -2.1,
     "actions": [
       {
         "index": 0,
         "action_label": "Treat agents as humans",
         "predicted_next_state": [
-          0.4937002861499787,
-          0.40781840309500694,
-          0.09848131820559501
+          0.49376017231494196,
+          0.4080791451409459,
+          0.09816064715385436
         ],
         "predicted_observation": [
-          0.4259633622989059,
-          0.4062616341128945,
-          0.1677750110387802
+          0.4421238504372537,
+          0.3882966100431979,
+          0.16957950412929057
         ],
-        "expected_utility": -0.26841913557253805,
+        "expected_utility": -0.30790614048417664,
         "expected_utility_terms": [
-          -0.8945230608277025,
-          0.223443898762092,
-          0.4026600264930725
+          -0.9284600859182328,
+          0.21356313552375886,
+          0.40699080991029735
         ],
-        "info_gain": 0.0906481080973901,
+        "info_gain": 0.09647586985898127,
         "info_gain_terms": [
           [
-            0.07563820608804407,
-            -0.02148662748750926,
-            -0.029250645037881527
+            0.07773467478562979,
+            -0.02229826972156996,
+            -0.02967677309987059
           ],
           [
-            -0.03125464171547543,
-            0.04233373765110938,
-            -0.0030961603573578483
+            -0.030187640787222674,
+            0.04152938488552384,
+            -0.003796641210689701
           ],
           [
-            -0.014666431454709776,
-            -0.011954067486705904,
-            0.0843847378978764
+            -0.014062517274923336,
+            -0.010805244000735617,
+            0.08803889628283952
           ]
         ],
         "info_gain_by_observation": [
-          0.029717132917858866,
-          0.008893042676894215,
-          0.052037932502637024
+          0.03348451672348378,
+          0.008425871163218262,
+          0.05456548197227923
         ],
-        "neg_efe": -0.17777102747514795,
-        "policy_probability": 0.24569068514986064,
-        "pymdp_neg_efe": -0.17777100205421448,
-        "pymdp_policy_probability": 0.2456907033920288
+        "neg_efe": -0.21143027062519537,
+        "policy_probability": 0.25413852070799847,
+        "pymdp_neg_efe": -0.21143025159835815,
+        "pymdp_policy_probability": 0.2541387975215912
       },
       {
         "index": 1,
         "action_label": "Block or restrict agents",
         "predicted_next_state": [
-          0.3417918862402439,
-          0.5749618369340896,
-          0.08324628427624703
+          0.3417927685379982,
+          0.5751338580995798,
+          0.08307333797216415
         ],
         "predicted_observation": [
-          0.3960475721225143,
-          0.4313375685825944,
-          0.17261486674547194
+          0.41276459508538244,
+          0.41304212768375875,
+          0.17419324184060098
         ],
-        "expected_utility": -0.18018855854772042,
+        "expected_utility": -0.2215686990357935,
         "expected_utility_terms": [
-          -0.83169990145728,
-          0.23723566272042695,
-          0.41427568018913263
+          -0.8668056496793032,
+          0.22717317022606734,
+          0.41806378041744235
         ],
-        "info_gain": 0.0754183387807956,
+        "info_gain": 0.08009540553013714,
         "info_gain_terms": [
           [
-            0.06630262582899467,
-            -0.022244947489774684,
-            -0.02102802870419141
+            0.06743140091764943,
+            -0.02261483858048923,
+            -0.021276972630428805
           ],
           [
-            -0.029829114472956296,
-            0.04246584559973844,
-            -0.006981333244389396
+            -0.0283186871055277,
+            0.04147493030975132,
+            -0.007821033965666831
           ],
           [
-            -0.011730728124385454,
-            -0.01135125702822748,
-            0.0698152764159872
+            -0.01138736914329256,
+            -0.010427545526251608,
+            0.07303552125439311
           ]
         ],
         "info_gain_by_observation": [
-          0.024742783231652916,
-          0.008869641081736278,
-          0.04180591446740639
+          0.02772534466882917,
+          0.008432546203010483,
+          0.043937514658297476
         ],
-        "neg_efe": -0.10477021976692483,
-        "policy_probability": 0.70687981290309,
-        "pymdp_neg_efe": -0.10477021336555481,
-        "pymdp_policy_probability": 0.7068796753883362
+        "neg_efe": -0.14147329350565635,
+        "policy_probability": 0.6964287385082525,
+        "pymdp_neg_efe": -0.14147339761257172,
+        "pymdp_policy_probability": 0.6964282989501953
       },
       {
         "index": 2,
         "action_label": "Design agent-native mechanism",
         "predicted_next_state": [
-          0.6315789531171322,
-          0.2629168352484703,
-          0.1055042190849781
+          0.6320837995409966,
+          0.2631897443532944,
+          0.10472642071545124
         ],
         "predicted_observation": [
-          0.45468140182942157,
-          0.38520289551764725,
-          0.1601157101035118
+          0.4707822895653546,
+          0.36742117431238297,
+          0.16179650073200463
         ],
-        "expected_utility": -0.358691647058651,
+        "expected_utility": -0.3982495604586229,
         "expected_utility_terms": [
-          -0.9548309438417854,
-          0.21186159253470602,
-          0.38427770424842833
+          -0.9886428080872447,
+          0.20208164587181066,
+          0.3883116017568111
         ],
-        "info_gain": 0.09720516466193438,
+        "info_gain": 0.10357648656024356,
         "info_gain_terms": [
           [
-            0.07368650748113839,
-            -0.015385149317929217,
-            -0.035058700479059214
+            0.07648641328349348,
+            -0.01666898740518753,
+            -0.03561477395245639
           ],
           [
-            -0.02598182438921805,
-            0.03428933780159131,
-            -3.04111390588869e-05
+            -0.025420187031088733,
+            0.03376542923427989,
+            -0.0004701858268851405
           ],
           [
-            -0.01646950666279345,
-            -0.011402613219798342,
-            0.09355752458706183
+            -0.015595099075393358,
+            -0.01008117172927187,
+            0.0971750490627532
           ]
         ],
         "info_gain_by_observation": [
-          0.03123517642912689,
-          0.007501575263863752,
-          0.058468412968943735
+          0.03547112717701139,
+          0.0070152700998204875,
+          0.061090089283411676
         ],
-        "neg_efe": -0.26148648239671657,
-        "policy_probability": 0.04742950194704937,
-        "pymdp_neg_efe": -0.26148635149002075,
-        "pymdp_policy_probability": 0.04742959886789322
+        "neg_efe": -0.2946730738983794,
+        "policy_probability": 0.049432740783749,
+        "pymdp_neg_efe": -0.2946729362010956,
+        "pymdp_policy_probability": 0.04943288490176201
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Block or restrict agents",
-    "max_abs_efe_error": 1.3090669581661274e-07,
-    "max_abs_policy_probability_error": 1.375147538063004e-07,
-    "interpretation": "At t=0 the observation o_0='Strained agent interaction' (C=-2.1000) updates the prior D=(0.7800, 0.1600, 0.0600) to q_0=(0.8775, 0.1093, 0.0133). Action u_1='Block or restrict agents' has the highest computed policy probability (0.706880), combining EU=-0.180189 and IG=+0.075418 (neg-EFE=-0.104770). The sampled action was the same, u_1='Block or restrict agents' (policy probability 0.706880). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.376972837974222e-07,
+    "max_abs_policy_probability_error": 4.395580571747715e-07,
+    "interpretation": "At t=0 the observation o_0='Strained agent interaction' (C=-2.1000) updates the prior D=(0.7800, 0.1600, 0.0600) to q_0=(0.8778, 0.1118, 0.0105). Action u_1='Block or restrict agents' has the highest computed policy probability (0.696429), combining EU=-0.221569 and IG=+0.080095 (neg-EFE=-0.141473). The sampled action was the same, u_1='Block or restrict agents' (policy probability 0.696429). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Strained agent interaction",
     "predicted_next_state": [
-      0.3417918862402439,
-      0.5749618369340896,
-      0.08324628427624703
+      0.3417927685379982,
+      0.5751338580995798,
+      0.08307333797216415
     ],
     "predicted_observation": [
-      0.3960475721225143,
-      0.4313375685825944,
-      0.17261486674547194
+      0.41276459508538244,
+      0.41304212768375875,
+      0.17419324184060098
     ],
     "unnormalized_posterior": [
-      0.19140345629453662,
-      0.19548702455759048,
-      0.009157091270387174
+      0.19823980575203895,
+      0.20704818891584872,
+      0.007476600417494773
     ],
     "posterior_q1": [
-      0.48328400365834695,
-      0.4935948060732413,
-      0.023121190268411737
+      0.48027327952154436,
+      0.5016132473111454,
+      0.018113473167310292
     ],
     "pymdp_q1": [
-      0.48328399658203125,
-      0.49359485507011414,
-      0.023121189326047897
+      0.4802733063697815,
+      0.5016132593154907,
+      0.018113477155566216
     ],
-    "max_abs_belief_error": 4.899687283677068e-08,
-    "interpretation": "At t=1, action u_1='Block or restrict agents' predicts p_1=(0.3418, 0.5750, 0.0832); observation o_0='Strained agent interaction' gives unnormalized q_1=(0.1914, 0.1955, 0.0092)/ 0.396048 = (0.4833, 0.4936, 0.0231), matching PyMDP beliefs[1] to max |Δ| = 4.900e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 2.684823713350326e-08,
+    "interpretation": "At t=1, action u_1='Block or restrict agents' predicts p_1=(0.3418, 0.5751, 0.0831); observation o_0='Strained agent interaction' gives unnormalized q_1=(0.1982, 0.2070, 0.0075)/ 0.412765 = (0.4803, 0.5016, 0.0181), matching PyMDP beliefs[1] to max |Δ| = 2.685e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

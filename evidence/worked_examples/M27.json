@@ -32,153 +32,153 @@
       0.15
     ],
     "posterior_q0": [
-      0.3141228258609772,
-      0.5243825316429138,
-      0.16149461269378662
+      0.3111668527126312,
+      0.519447922706604,
+      0.16938519477844238
     ],
-    "prior_predictive_expected_preference": -1.2033800000000001,
+    "prior_predictive_expected_preference": -1.20968,
     "observed_preference_C_o0": 0.4,
     "actions": [
       {
         "index": 0,
         "action_label": "Reuse and prove open-source fragments",
         "predicted_next_state": [
-          0.2427738904953003,
-          0.4846991670131683,
-          0.272526912689209
+          0.2421831750869751,
+          0.4833375024795532,
+          0.2744792926311493
         ],
         "predicted_observation": [
-          0.3293127135753632,
-          0.48048637304306024,
-          0.19020088357925416
+          0.32884114153385163,
+          0.48556485514640807,
+          0.1855939735174179
         ],
-        "expected_utility": -0.28731011120319366,
+        "expected_utility": -0.2954284345960617,
         "expected_utility_terms": [
-          -0.9550068693685532,
-          0.19219454921722412,
-          0.4755022089481354
+          -0.9536393104481697,
+          0.19422594205856325,
+          0.4639849337935448
         ],
-        "info_gain": 0.2516034896301984,
+        "info_gain": 0.24447839463350662,
         "info_gain_terms": [
           [
-            0.17238964766725362,
-            -0.042713640345565566,
-            -0.015141335029790525
+            0.1722478322803728,
+            -0.043017119901928025,
+            -0.01486696536743134
           ],
           [
-            -0.0483429672008253,
-            0.14114715423190916,
-            -0.03358205843220438
+            -0.048068631423272695,
+            0.13709172795803495,
+            -0.03253962298713795
           ],
           [
-            -0.032635411840181684,
-            -0.03204646831977416,
-            0.14252856889937726
+            -0.032814144981925066,
+            -0.029565586240296877,
+            0.1360109052970908
           ]
         ],
         "info_gain_by_observation": [
-          0.09141126862624663,
-          0.06638704556656944,
-          0.09380517543738236
+          0.09136505587517504,
+          0.06450902181581006,
+          0.08860431694252152
         ],
-        "neg_efe": -0.035706621572995256,
-        "policy_probability": 0.6904817878882151,
-        "pymdp_neg_efe": -0.03570669889450073,
-        "pymdp_policy_probability": 0.6904820203781128
+        "neg_efe": -0.050950039962555094,
+        "policy_probability": 0.6975237695066552,
+        "pymdp_neg_efe": -0.050950199365615845,
+        "pymdp_policy_probability": 0.6975240707397461
       },
       {
         "index": 1,
         "action_label": "Generate implementation and proof",
         "predicted_next_state": [
-          0.26354654371738434,
-          0.525877115726471,
-          0.21057631075382233
+          0.2620075207948685,
+          0.5250689899921418,
+          0.21292345941066743
         ],
         "predicted_observation": [
-          0.3454933416247368,
-          0.4923949159741402,
-          0.16211171259880067
+          0.3444290989518166,
+          0.49662332150936134,
+          0.1589475497364998
         ],
-        "expected_utility": -0.3996934428250789,
+        "expected_utility": -0.40282618401527404,
         "expected_utility_terms": [
-          -1.0019306907117367,
-          0.1969579663896561,
-          0.40527928149700165
+          -0.9988443869602681,
+          0.19864932860374454,
+          0.3973688743412495
         ],
-        "info_gain": 0.24601668006075178,
+        "info_gain": 0.23970348181754336,
         "info_gain_terms": [
           [
-            0.1770270294317847,
-            -0.047400733050825886,
-            -0.014752346979597472
+            0.17663990903372756,
+            -0.04748238711886476,
+            -0.01445961674676117
           ],
           [
-            -0.05749477661613314,
-            0.143868673964705,
-            -0.029712437640970438
+            -0.05708244407780776,
+            0.14041497419986812,
+            -0.0288387899579671
           ],
           [
-            -0.026630813799505867,
-            -0.0265145168713066,
-            0.1276266016226015
+            -0.026835684143713897,
+            -0.024661222840315883,
+            0.12200874346937825
           ]
         ],
         "info_gain_by_observation": [
-          0.09290143901614568,
-          0.06995342404257253,
-          0.0831618170020336
+          0.0927217808122059,
+          0.06827136424068747,
+          0.07871033676464997
         ],
-        "neg_efe": -0.15367676276432712,
-        "policy_probability": 0.22657074280460038,
-        "pymdp_neg_efe": -0.15367695689201355,
-        "pymdp_policy_probability": 0.22657041251659393
+        "neg_efe": -0.16312270219773067,
+        "policy_probability": 0.25112827986363667,
+        "pymdp_neg_efe": -0.16312295198440552,
+        "pymdp_policy_probability": 0.25112804770469666
       },
       {
         "index": 2,
         "action_label": "Author and gatekeep reusable spec",
         "predicted_next_state": [
-          0.37778339087963103,
-          0.2526155751943588,
-          0.3696010041236878
+          0.38780425012111663,
+          0.24627351999282837,
+          0.3659222000837326
         ],
         "predicted_observation": [
-          0.40449396831989287,
-          0.36799289808273317,
-          0.2275131037950516
+          0.41072721210718155,
+          0.37109760644435885,
+          0.21817515164613724
         ],
-        "expected_utility": -0.457052589406967,
+        "expected_utility": -0.4972319934177398,
         "expected_utility_terms": [
-          -1.1730325081276893,
-          0.14719715923309326,
-          0.568782759487629
+          -1.1911089151108265,
+          0.14843904257774354,
+          0.5454378791153431
         ],
-        "info_gain": 0.2888970872257438,
+        "info_gain": 0.2832249806100211,
         "info_gain_terms": [
           [
-            0.20611103299762593,
-            -0.050344310714043876,
-            -0.02626846362030053
+            0.20683383039261335,
+            -0.05220101485784417,
+            -0.026315135801237944
           ],
           [
-            -0.03558441302049722,
-            0.12207775301630004,
-            -0.021122324025018353
+            -0.03544427162529849,
+            0.11752319832248025,
+            -0.019766337357982184
           ],
           [
-            -0.054900243505990466,
-            -0.009942314087988032,
-            0.15887037018565628
+            -0.05513721549660702,
+            -0.003999526431409,
+            0.15173145346530637
           ]
         ],
         "info_gain_by_observation": [
-          0.11562637647113824,
-          0.06179112821426813,
-          0.1114795825403374
+          0.11625234327070784,
+          0.061322657033227077,
+          0.10564998030608624
         ],
-        "neg_efe": -0.16815550218122322,
-        "policy_probability": 0.0829474693071845,
-        "pymdp_neg_efe": -0.16815555095672607,
-        "pymdp_policy_probability": 0.08294753730297089
+        "neg_efe": -0.21400701280771872,
+        "policy_probability": 0.05134795062970828,
+        "pymdp_neg_efe": -0.21400725841522217,
+        "pymdp_policy_probability": 0.05134790390729904
       }
     ],
     "selected_action_index": 0,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Reuse and prove open-source fragments",
-    "max_abs_efe_error": 1.941276864259045e-07,
-    "max_abs_policy_probability_error": 3.3028800644485656e-07,
-    "interpretation": "At t=0 the observation o_1='Proof check succeeds' (C=+0.4000) updates the prior D=(0.6200, 0.2300, 0.1500) to q_0=(0.3141, 0.5244, 0.1615). Action u_0='Reuse and prove open-source fragments' has the highest computed policy probability (0.690482), combining EU=-0.287310 and IG=+0.251603 (neg-EFE=-0.035707). The sampled action was the same, u_0='Reuse and prove open-source fragments' (policy probability 0.690482). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 2.497866748440991e-07,
+    "max_abs_policy_probability_error": 3.0123309091578676e-07,
+    "interpretation": "At t=0 the observation o_1='Proof check succeeds' (C=+0.4000) updates the prior D=(0.6200, 0.2300, 0.1500) to q_0=(0.3112, 0.5194, 0.1694). Action u_0='Reuse and prove open-source fragments' has the highest computed policy probability (0.697524), combining EU=-0.295428 and IG=+0.244478 (neg-EFE=-0.050950). The sampled action was the same, u_0='Reuse and prove open-source fragments' (policy probability 0.697524). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Bug or spec gap",
     "predicted_next_state": [
-      0.2427738904953003,
-      0.4846991670131683,
-      0.272526912689209
+      0.2421831750869751,
+      0.4833375024795532,
+      0.2744792926311493
     ],
     "predicted_observation": [
-      0.3293127135753632,
-      0.48048637304306024,
-      0.19020088357925416
+      0.32884114153385163,
+      0.48556485514640807,
+      0.1855939735174179
     ],
     "unnormalized_posterior": [
-      0.19421911239624023,
-      0.09693983340263367,
-      0.03815376777648926
+      0.1937465400695801,
+      0.09666750049591065,
+      0.038427100968360904
     ],
     "posterior_q1": [
-      0.5897710728735446,
-      0.2943701515503409,
-      0.11585877557611444
+      0.589179745471828,
+      0.2939641312671927,
+      0.1168561232609793
     ],
     "pymdp_q1": [
-      0.5897710919380188,
-      0.2943701446056366,
-      0.1158587858080864
+      0.5891797542572021,
+      0.293964147567749,
+      0.11685613542795181
     ],
-    "max_abs_belief_error": 1.9064474221508476e-08,
-    "interpretation": "At t=1, action u_0='Reuse and prove open-source fragments' predicts p_1=(0.2428, 0.4847, 0.2725); observation o_0='Bug or spec gap' gives unnormalized q_1=(0.1942, 0.0969, 0.0382)/ 0.329313 = (0.5898, 0.2944, 0.1159), matching PyMDP beliefs[1] to max |Δ| = 1.906e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 1.6300556349158057e-08,
+    "interpretation": "At t=1, action u_0='Reuse and prove open-source fragments' predicts p_1=(0.2422, 0.4833, 0.2745); observation o_0='Bug or spec gap' gives unnormalized q_1=(0.1937, 0.0967, 0.0384)/ 0.328841 = (0.5892, 0.2940, 0.1169), matching PyMDP beliefs[1] to max |Δ| = 1.630e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

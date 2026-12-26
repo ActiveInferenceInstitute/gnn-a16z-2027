@@ -82,9 +82,9 @@
           0.0754802140197346
         ],
         "neg_efe": -0.4033637077177932,
-        "policy_probability": 0.19952545760299087,
+        "policy_probability": 0.1996611483539251,
         "pymdp_neg_efe": -0.4033637046813965,
-        "pymdp_policy_probability": 0.1995249092578888
+        "pymdp_policy_probability": 0.19966059923171997
       },
       {
         "index": 1,
@@ -129,56 +129,56 @@
           0.12070795129219458
         ],
         "neg_efe": -0.28722724984708525,
-        "policy_probability": 0.7996079394922765,
+        "policy_probability": 0.8001517267516374,
         "pymdp_neg_efe": -0.2872270345687866,
-        "pymdp_policy_probability": 0.7996084690093994
+        "pymdp_policy_probability": 0.8001522421836853
       },
       {
         "index": 2,
         "action_label": "Make the introduction",
         "predicted_next_state": [
-          0.6678880226612091,
-          0.2411680106818676,
-          0.09094400390982628
+          0.7293120253086091,
+          0.18860800921916962,
+          0.08208000272512435
         ],
         "predicted_observation": [
-          0.5089664179682731,
-          0.37282945454716687,
-          0.118204164737463
+          0.5353088192641735,
+          0.3521600140094757,
+          0.11253120397925376
         ],
-        "expected_utility": -0.9073675185528396,
+        "expected_utility": -0.9858051555854083,
         "expected_utility_terms": [
-          -1.2215194031238554,
-          0.018641472727358343,
-          0.2955104118436575
+          -1.2847411662340165,
+          0.017608000700473785,
+          0.2813280099481344
         ],
-        "info_gain": 0.17240475705964758,
+        "info_gain": 0.1549996179185481,
         "info_gain_terms": [
           [
-            0.11454690079825158,
-            -0.05354646350927163,
-            -0.027172440873702155
+            0.10079192453907258,
+            -0.046823943550379325,
+            -0.027519246888746494
           ],
           [
-            -0.042118089233860345,
-            0.09855590312642819,
-            -0.009811709880303596
+            -0.035413448566046606,
+            0.0843916834529223,
+            -0.0071167760722182
           ],
           [
-            -0.01166650131277498,
-            -0.00961421082376655,
-            0.11323136876864708
+            -0.010777921466249831,
+            -0.007553594157487393,
+            0.10502094062768107
           ]
         ],
         "info_gain_by_observation": [
-          0.060762310251616256,
-          0.03539522879339001,
-          0.07624721801464132
+          0.054600554506776144,
+          0.030014145745055586,
+          0.07038491766671637
         ],
-        "neg_efe": -0.734962761493192,
-        "policy_probability": 0.0008666029047326309,
-        "pymdp_neg_efe": -0.7349628210067749,
-        "pymdp_policy_probability": 0.0008665999630466104
+        "neg_efe": -0.8308055376668602,
+        "policy_probability": 0.00018712489443752987,
+        "pymdp_neg_efe": -0.8308054208755493,
+        "pymdp_policy_probability": 0.00018712476594373584
       }
     ],
     "selected_action_index": 1,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Compare privately agent-to-agent",
     "max_abs_efe_error": 2.1527829863199344e-07,
-    "max_abs_policy_probability_error": 5.483451020749097e-07,
-    "interpretation": "At t=0 the observation o_0='No overlap or decline' (C=-2.4000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.8712, 0.1144, 0.0144). Action u_1='Compare privately agent-to-agent' has the highest computed policy probability (0.799608), combining EU=-0.535214 and IG=+0.247986 (neg-EFE=-0.287227). The sampled action was the same, u_1='Compare privately agent-to-agent' (policy probability 0.799608). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 5.491222051234868e-07,
+    "interpretation": "At t=0 the observation o_0='No overlap or decline' (C=-2.4000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.8712, 0.1144, 0.0144). Action u_1='Compare privately agent-to-agent' has the highest computed policy probability (0.800152), combining EU=-0.535214 and IG=+0.247986 (neg-EFE=-0.287227). The sampled action was the same, u_1='Compare privately agent-to-agent' (policy probability 0.800152). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,

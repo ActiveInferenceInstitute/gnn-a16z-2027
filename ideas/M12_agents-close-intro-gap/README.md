@@ -98,12 +98,12 @@ At `t = 0` the observation is `o0` — “No overlap or decline” (index 0, C =
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Scan for overlaps | (0.333, 0.577, 0.090) | (0.375, 0.507, 0.117) | -0.581 | +0.178 | -0.403 | 0.400 | 0.1995 | yes (max \|Δ\| = 5.48e-07) |
-| **u1 — Compare privately agent-to-agent** (selected) | (0.469, 0.353, 0.177) | (0.412, 0.414, 0.173) | -0.535 | +0.248 | -0.287 | 0.250 | 0.7996 | yes (max \|Δ\| = 5.30e-07) |
-| u2 — Make the introduction | (0.668, 0.241, 0.091) | (0.509, 0.373, 0.118) | -0.907 | +0.172 | -0.735 | 0.350 | 8.67e-04 | yes (max \|Δ\| = 5.95e-08) |
+| u0 — Scan for overlaps | (0.333, 0.577, 0.090) | (0.375, 0.507, 0.117) | -0.581 | +0.178 | -0.403 | 0.400 | 0.1997 | yes (max \|Δ\| = 5.49e-07) |
+| **u1 — Compare privately agent-to-agent** (selected) | (0.469, 0.353, 0.177) | (0.412, 0.414, 0.173) | -0.535 | +0.248 | -0.287 | 0.250 | 0.8002 | yes (max \|Δ\| = 5.15e-07) |
+| u2 — Make the introduction | (0.729, 0.189, 0.082) | (0.535, 0.352, 0.113) | -0.986 | +0.155 | -0.831 | 0.350 | 1.87e-04 | yes (max \|Δ\| = 1.17e-07) |
 
-Highest policy probability at t = 0: u1 — Compare privately agent-to-agent, `q(π=u1) = 0.7996`, with EU = -0.535, IG = +0.248, and neg-EFE = -0.287 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Compare privately agent-to-agent (matches highest-probability action: yes). Max |Δneg-EFE| = 2.15e-07; max |Δq(π)| = 5.48e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Compare privately agent-to-agent, `q(π=u1) = 0.8002`, with EU = -0.535, IG = +0.248, and neg-EFE = -0.287 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Compare privately agent-to-agent (matches highest-probability action: yes). Max |Δneg-EFE| = 2.15e-07; max |Δq(π)| = 5.49e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 At `t = 1`, under the recorded action `u1` (“Compare privately agent-to-agent”) and observation `o0` (“No overlap or decline”), the predicted next state is `p1 = (0.4693, 0.3534, 0.1772)`, the unnormalized update is `(0.3098, 0.0919, 0.0106)`, and the posterior is `q1 = (0.7513, 0.2229, 0.0258)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7513, 0.2229, 0.0258)`, with maximum absolute error 8.43e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
@@ -119,7 +119,7 @@ The introduction agent must infer whether an overlap is unsurfaced (s[0]), ident
 
 ### Epistemic value
 
-Scanning and private comparison produce observations that separate genuine mutual interest from a one-sided signal over time, while an introduction attempt produces the clearest mutual-yes or decline feedback once consent is already credible; exact information-gain values are recomputed from these matrices in evidence rather than assumed, and premature introduction is withheld mainly for pragmatic trust reasons.
+Scanning and private comparison produce observations that separate genuine mutual interest from a one-sided signal over time, while an introduction attempt produces the clearest mutual-yes or decline feedback once consent is already credible; exact information-gain values are recomputed from these matrices in evidence rather than assumed, and premature introduction is withheld mainly for pragmatic trust reasons. Because premature introductions now carry a heavier trust cost (u[2] s[0]->s[0] 0.78, s[1]->s[0] 0.42), the epistemic probe is worth taking only after private comparison has narrowed consent uncertainty.
 
 ### Pragmatic value
 
@@ -127,7 +127,7 @@ C = (-2.4, 0.05, 2.5) prefers a mutual yes o[2] over a one-sided signal o[1] and
 
 ### Policy reading
 
-The intended policy is belief-contingent: scan broadly for overlaps, compare privately agent-to-agent once an overlap is identified, and make the introduction once mutual consent is credible, returning to comparison or scanning if consent drifts; premature introductions or endless scanning without consent confirmation are the diagnostic failure modes. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M12.json and the manuscript table.
+The intended policy is belief-contingent: scan broadly for overlaps, compare privately agent-to-agent once an overlap is identified, and make the introduction once mutual consent is credible, returning to comparison or scanning if consent drifts; premature introductions or endless scanning without consent confirmation are the diagnostic failure modes. For product design this implies a quiet, consent-first agent-to-agent layer with trust earned incrementally, rather than another high-volume outreach channel. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M12.json and the manuscript table.
 
 ## Active inference evidence (v3)
 
@@ -141,14 +141,14 @@ The intended policy is belief-contingent: scan broadly for overlaps, compare pri
 | Normalized action entropy | 0.512 |
 | Max single-action share | 0.750 |
 | Preference gain | +0.482 |
-| Mean chosen expected utility (EU) | 0.125 |
-| Mean chosen information gain (IG) | 0.292 |
-| Mean chosen neg-EFE | 0.417 |
-| Policy entropy (normalized mean) | 0.071 |
-| Belief entropy, initial → final | 0.391 → 0.888 (reduction -0.497) |
-| EFE recomputation max abs error | 3.18e-07 |
+| Mean chosen expected utility (EU) | 0.126 |
+| Mean chosen information gain (IG) | 0.291 |
+| Mean chosen neg-EFE | 0.418 |
+| Policy entropy (normalized mean) | 0.063 |
+| Belief entropy, initial → final | 0.391 → 0.887 (reduction -0.497) |
+| EFE recomputation max abs error | 2.15e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.750 ≤ 0.8); preference-gain check met (PG +0.482 > 0); EFE-consistency check met (max |Δneg-EFE| 3.18e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.750 ≤ 0.8); preference-gain check met (PG +0.482 > 0); EFE-consistency check met (max |Δneg-EFE| 2.15e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -164,8 +164,8 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Max single-action share (behavioral criterion) | 1.000 (not met) | 0.750 (met) |
 | Normalized action entropy | 0.000 | 0.512 |
 | Preference gain (raw nats) | +1.361 | +0.482 |
-| Mean chosen EU (raw nats) | 1.155 | 0.125 |
-| Mean chosen IG | 0.278 | 0.292 |
+| Mean chosen EU (raw nats) | 1.155 | 0.126 |
+| Mean chosen IG | 0.278 | 0.291 |
 
 Per-model analysis: [`evidence/active_inference/M12.json`](../../evidence/active_inference/M12.json). Recomputed from `evidence/models/M12/extracted.json`, `evidence/models/M12/simulation.json`.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Scan for overlaps | u1 — Compare privately agent-to-agent | u2 — Make the introduction |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 19 (8.2%) | 160 (69.3%) | 52 (22.5%) |
-| Best-IG grid points | 0 | 132 | 99 |
+| Policy-argmax grid points (of 231) | 20 (8.7%) | 165 (71.4%) | 46 (19.9%) |
+| Best-IG grid points | 0 | 145 | 86 |
 | Observed seed-0 action counts | 0 | 9 | 3 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.724); grid-optimal actions: u0 (Scan for overlaps), u1 (Compare privately agent-to-agent), u2 (Make the introduction); observed seed-0 actions: u1 (Compare privately agent-to-agent), u2 (Make the introduction); unused in seed 0: u0 (Scan for overlaps); grid-optimal actions never observed (unexercised key actions): u0 (Scan for overlaps); observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.704); grid-optimal actions: u0 (Scan for overlaps), u1 (Compare privately agent-to-agent), u2 (Make the introduction); observed seed-0 actions: u1 (Compare privately agent-to-agent), u2 (Make the introduction); unused in seed 0: u0 (Scan for overlaps); grid-optimal actions never observed (unexercised key actions): u0 (Scan for overlaps); observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -206,7 +206,7 @@ This model uses two of the three actions in its seed-0 rollout; the unused actio
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
 | Normalized preference gain `PG / range(C)` | 0.296 | 0.098 | -0.198 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.773 | 0.515 | -0.257 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.773 | 0.516 | -0.257 |
 | Preference range `max C - min C` (raw nats) | 4.600 | 4.900 | +0.300 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
@@ -252,7 +252,7 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A personal introduction agent, for one side of a potential match or the brokering layer coordinating both, deciding how to discover overlaps, privately check mutual interest, and extend introductions under scarce attention.
 - **Preference (`C`):** C = (-2.4, 0.05, 2.5) favors mutual consent: o[2] (mutual yes) is most preferred, o[1] (one-sided or uncertain signal) is intermediate, and o[0] (no overlap or decline) is least preferred.
-- **Dynamics (`B`):** B encodes a consent-gated introduction pipeline with state-specific risks. Scanning u[0] is the strongest route from unsurfaced overlap s[0] to identified match s[1] (s1=0.58, s0=0.34, s2=0.08), keeps identified overlap under review without confirming consent at s[1] (s1=0.58, s2=0.12, s0=0.30), and dilutes confirmed consent at s[2] (s2=0.44, s1=0.40, s0=0.16). Private agent-to-agent comparison u[1] is noisy from unsurfaced s[0] (s0=0.52, s1=0.36, s2=0.12), is the strongest route from identified s[1] to confirmed mutual consent s[2] (s2=0.58, s1=0.30, s0=0.12), and over-checks confirmed s[2] (s2=0.44, s1=0.38, s0=0.18). Making the introduction u[2] is premature from s[0] (s0=0.72, s1=0.22, s2=0.06) and s[1] (s0=0.34, s1=0.40, s2=0.26), but realizes confirmed consent at s[2] (s2=0.62, s1=0.26, s0=0.12).
+- **Dynamics (`B`):** B encodes a consent-gated introduction pipeline with state-specific risks. Scanning u[0] is the strongest route from unsurfaced overlap s[0] to identified match s[1] (s1=0.58, s0=0.34, s2=0.08), keeps identified overlap under review without confirming consent at s[1] (s1=0.58, s2=0.12, s0=0.30), and dilutes confirmed consent at s[2] (s2=0.44, s1=0.40, s0=0.16). Private agent-to-agent comparison u[1] is noisy from unsurfaced s[0] (s0=0.52, s1=0.36, s2=0.12), is the strongest route from identified s[1] to confirmed mutual consent s[2] (s2=0.58, s1=0.30, s0=0.12), and over-checks confirmed s[2] (s2=0.44, s1=0.38, s0=0.18). Making the introduction u[2] is premature from s[0] (s0=0.78, s1=0.16, s2=0.06) and s[1] (s0=0.42, s1=0.40, s2=0.18), but realizes confirmed consent at s[2] (s2=0.64, s1=0.24, s0=0.12).
 - **Prior (`D`):** D = (0.66, 0.22, 0.12) starts mostly in the unsurfaced-overlap state, reflecting the claim that most people who should know each other have not met and discovery usually depends on luck, while retaining uncertainty over identified overlap and consent.
 - **Key tradeoff:** Scanning finds overlaps and private agent-to-agent comparison confirms mutual consent, but attention is scarce: introducing before both sides have privately said yes burns trust like noisy cold outreach, while over-scanning or over-comparing dilutes confirmed consent.
 - **Horizon:** 12 steps
@@ -280,6 +280,58 @@ model card is the structured summary from `section.yaml`.
 | 0 | Scan for overlaps | Run the standing background job that scans work context and networks for people and opportunities worth knowing; can dilute attention once consent is confirmed. |
 | 1 | Compare privately agent-to-agent | Have my agent talk to yours first and privately compare what each person wants and cares about before either person is contacted. |
 | 2 | Make the introduction | Bring the intro to both people once both sides would say yes, and learn from the outcome; premature introductions under scarce attention risk decline and trust damage. |
+
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Erik Torenberg's prediction and prescription that personal agents can close the gap between people who should know each other but do not: meeting today depends on luck such as who attended a dinner, appeared in a feed, or saw a job listing, while attention is scarce and follows, DMs, and cold outbound are crude and noisy. The essay's better 2027 version runs agent to agent: one agent privately compares what each person wants with the other's agent and brings an introduction only when both sides would say yes, so a great introduction stops depending on already knowing someone who knows someone. It also predicts quiet background products that learn from every yes and no, earn trust one good introduction at a time, and start small and invite-only around community values. The model abstracts away reputation memory, profile privacy, and community governance while focusing on the consent-gated introduction decision.
+
+### Modeling choices
+
+- Decision maker: a personal introduction agent (or brokering layer) deciding whether to scan, compare privately agent-to-agent, or make an introduction, because the essay's unit of action is the agent acting on behalf of a person under scarce attention.
+- States s[0..2]: overlap unsurfaced, overlap identified with consent unconfirmed, and mutual consent confirmed, matching the essay's distinction between discovery, private comparison, and mutual yes.
+- Observations o[0..2]: no overlap or decline, one-sided or uncertain signal, and mutual yes, because one-sided interest and silence are the noisy signals that make consent hard to infer.
+- Actions u[0..2]: scan for overlaps, compare privately agent-to-agent, and make the introduction, directly reflecting the background discovery and mutual-consent gate the essay describes.
+- Preference and priors: C strongly penalizes decline/trust damage and rewards mutual yes; D starts mostly unsurfaced; E favors familiar scanning and direct intros over the novel private comparison step.
+- Horizon 12: lets scanning, private comparison, introduction, and consent drift interact over a modest sequence while remaining a coarse gate model.
+
+### Parameter rationale
+
+- A is an authored illustrative likelihood: one-sided signals dominate identified but unconfirmed overlap (0.68 in s1), genuine mutual yes is rare before confirmation (0.06 in s1), and confirmed consent can still meet decline or cold feet (0.06 in s2); these qualitative confusions are not fitted or estimated rates.
+- B encodes state-specific risks: scanning discovers overlaps but dilutes confirmed consent, private comparison converts identified overlap to mutual consent but over-checks s2, and premature introduction from s0 or s1 carries stronger decline and trust damage (s0 0.78, s1->s0 0.42) while confirmed consent converts to connection (s2 0.64).
+- C = (-2.4, 0.05, 2.5), D = (0.66, 0.22, 0.12), and E = (0.40, 0.25, 0.35) are authored stakes and priors reflecting attention scarcity, mostly-unsurfaced networks, and habit toward scanning/cold outreach rather than estimated utility or population rates.
+- All numbers are illustrative priors chosen to represent consent risk and trust earning; they are not measurements of acceptance rates or fitted behavioral parameters.
+
+### Empirical anchors
+
+- Share of proposed introductions accepted by both sides, decline or no-response rates, and trust or spam reports compared with cold outreach and feed-based discovery.
+- Number of successful introductions per person per period and time from standing request to a mutually welcomed connection.
+- Rate of one-sided interests that fail private comparison and the share of introductions that convert to replied or sustained relationships.
+- Privacy/consent complaints, opt-out rates, and whether matches expand beyond existing contacts or remain homophilous.
+
+### Rival explanations
+
+- Better ranking or search over existing social graphs and warm referrals could capture most value without agent-to-agent private comparison; the model cannot separate discovery quality from consent verification.
+- People may trust human-curated introductions more than agent-mediated ones, or may find agent outreach intrusive regardless of mutual yes; trust dynamics are compressed into observations and transitions.
+- Network density and community structure may dominate introduction success; the model's three states omit supply of candidates, homophily, and community norms.
+- Commercial or status incentives could make agents exaggerate fit or spam requests, requiring reputation and identity mechanisms not modeled here.
+
+### Policy reading
+
+For builders of personal-agent matchmaking, the policy pattern implies investing in quiet background scanning and private agent-to-agent comparison before any human is contacted, and treating premature introductions as costly trust violations rather than cheap experiments. It suggests measuring mutual-yes conversion and decline/trust damage separately, and designing for incremental trust earning in small invite-only communities. These implications break down when one side lacks an informed agent, when privacy rules prevent sharing preferences, or when matching quality is mostly about network supply and homophily; the model is a consent-gate probe, not a social-network theory.
+
+### Revision conditions
+
+- Empirical acceptance and trust data from agent-mediated introduction trials should replace the illustrative A confusions and the heavier premature-introduction penalties in B.
+- If private agent-to-agent comparison proves unnecessary because simple interest signals predict mutual yes, the three-state gate and u[1] action should be simplified or merged.
+- Evidence of spam, manipulation, or privacy violations should add adversarial and governance states and expand reputation/trust memory beyond a single confirmed state.
+- If introduction value depends on long-horizon relationship outcomes, the horizon and observation space should include follow-up quality rather than stopping at mutual yes.
 
 ## Interoperability
 
@@ -318,7 +370,7 @@ thesis if someone tested it. They are not results observed by this project.
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - The model assumes both people have agents that know enough context and can speak privately; adoption, privacy, and data-sharing constraints are not modeled.
 - Trust and community values such as invite-only launches and strong norms are folded into observation probabilities rather than modeled as separate hidden states; silence and no-overlap are conflated in o[0].
-- In this v4 redesign, A, B, C, D, and E are hand-set illustrative priors: one-sided signals are noisy everywhere, decline can occur after consent, and private comparison is the only reliable consent-confirmation route; recorded evidence covers generated rollouts and worked examples, not measured introduction or consent rates.
+- In this v5 refinement, A, B, C, D, and E are hand-set illustrative priors: one-sided signals are noisy everywhere, decline can occur after consent, and private comparison is the only reliable consent-confirmation route; recorded evidence covers generated rollouts and worked examples, not measured introduction or consent rates.
 
 ## Evidence
 

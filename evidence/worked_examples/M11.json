@@ -82,9 +82,9 @@
           0.03581779631584788
         ],
         "neg_efe": -0.4363029225575875,
-        "policy_probability": 3.6701588151813175e-05,
+        "policy_probability": 3.67703552637044e-05,
         "pymdp_neg_efe": -0.4363028407096863,
-        "pymdp_policy_probability": 3.67016218660865e-05
+        "pymdp_policy_probability": 3.677038330351934e-05
       },
       {
         "index": 1,
@@ -129,56 +129,56 @@
           0.03163858348954775
         ],
         "neg_efe": 0.24631407646637132,
-        "policy_probability": 0.9976878124398257,
+        "policy_probability": 0.9995571623204569,
         "pymdp_neg_efe": 0.2463141232728958,
-        "pymdp_policy_probability": 0.997687816619873
+        "pymdp_policy_probability": 0.9995570778846741
       },
       {
         "index": 2,
         "action_label": "Release into watercooler space",
         "predicted_next_state": [
-          0.5787315309792757,
-          0.24776715651154516,
-          0.17350130319595336
+          0.6337793148308993,
+          0.22941789522767067,
+          0.13680278062820433
         ],
         "predicted_observation": [
-          0.41548565993010994,
-          0.4288517773196101,
-          0.15566255343705415
+          0.4459454336613417,
+          0.41453935351818805,
+          0.13951520350724458
         ],
-        "expected_utility": -0.29232729246050115,
+        "expected_utility": -0.3853580471697451,
         "expected_utility_terms": [
-          -0.7478741878741979,
-          0.12865553319588302,
-          0.32689136221781373
+          -0.8027017805904151,
+          0.12436180605545641,
+          0.2929819273652136
         ],
-        "info_gain": 0.18378001502599758,
+        "info_gain": 0.16897940208035062,
         "info_gain_terms": [
           [
-            0.1600151293972688,
-            -0.062039246442032236,
-            -0.03310388282159632
+            0.14653852997754344,
+            -0.06148650031201184,
+            -0.03208808264277134
           ],
           [
-            -0.03773315276448068,
-            0.07766692227456005,
-            0.006478599503578095
+            -0.037211028475108134,
+            0.07721034543006364,
+            0.010521331471572342
           ],
           [
-            -0.020144579146744848,
-            0.013315942786509754,
-            0.07932428223893495
+            -0.016464368165365468,
+            0.01282116933755075,
+            0.06913800545887724
           ]
         ],
         "info_gain_by_observation": [
-          0.10213739748604328,
-          0.028943618619037572,
-          0.05269899892091673
+          0.09286313333706983,
+          0.02854501445560255,
+          0.04757125428767825
         ],
-        "neg_efe": -0.10854727743450357,
-        "policy_probability": 0.002275485972022509,
-        "pymdp_neg_efe": -0.10854732990264893,
-        "pymdp_policy_probability": 0.002275482751429081
+        "neg_efe": -0.21637864508939447,
+        "policy_probability": 0.00040606732427936565,
+        "pymdp_neg_efe": -0.21637868881225586,
+        "pymdp_policy_probability": 0.00040606679976917803
       }
     ],
     "selected_action_index": 1,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Fuzzy adjacent search",
     "max_abs_efe_error": 8.184790123433316e-08,
-    "max_abs_policy_probability_error": 4.1800473082886924e-09,
-    "interpretation": "At t=0 the observation o_0='Exact echo only' (C=-1.8000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.9175, 0.0669, 0.0156). Action u_1='Fuzzy adjacent search' has the highest computed policy probability (0.997688), combining EU=+0.104381 and IG=+0.141933 (neg-EFE=+0.246314). The sampled action was the same, u_1='Fuzzy adjacent search' (policy probability 0.997688). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 8.443578281003283e-08,
+    "interpretation": "At t=0 the observation o_0='Exact echo only' (C=-1.8000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.9175, 0.0669, 0.0156). Action u_1='Fuzzy adjacent search' has the highest computed policy probability (0.999557), combining EU=+0.104381 and IG=+0.141933 (neg-EFE=+0.246314). The sampled action was the same, u_1='Fuzzy adjacent search' (policy probability 0.999557). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,

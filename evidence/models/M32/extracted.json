@@ -24,12 +24,12 @@
     "B_matrix": [
       [
         [
-          0.8,
+          0.75,
           0.54,
           0.08
         ],
         [
-          0.17,
+          0.22,
           0.38,
           0.27
         ],
@@ -312,12 +312,12 @@
       "B": [
         [
           [
-            0.8,
+            0.75,
             0.54,
             0.08
           ],
           [
-            0.17,
+            0.22,
             0.38,
             0.27
           ],
@@ -460,12 +460,12 @@
       "B": [
         [
           [
-            0.8,
+            0.75,
             0.54,
             0.08
           ],
           [
-            0.17,
+            0.22,
             0.38,
             0.27
           ],
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=10",
-    "equations": "# Generative model for Accountable-Cofounder Escalation:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.90 q(o0 | u) +0.60 q(o1 | u) +2.60 q(o2 | u), with C = (-2.90, 0.60, 2.60).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.58, 0.29, 0.13).\n#\n# Asking the agent (u0) is not a dummy foil: inside an already shared commitment (s2) it is\n# the cheap execution move that preserves shared consequences (0.65 s2), while from s0 it\n# rationalizes avoidance (0.80 s0) and from s1 it crowds out the human challenge (0.54 to s0).\n# Consulting (u1) is the candor-probing move that surfaces objections from s0 (0.56 to s1),\n# deepens a live challenge (0.64 s1), and renews candor from s2 (0.39 s1, 0.55 s2). Binding\n# (u2) is the commitment move that converts a live challenge at s1 into shared stakes (0.72\n# to s2), stalls from s0 (0.58 s0), and erodes shared commitment under repeated binding from\n# s2 (0.55 to s1). Unchecked assumptions can sound like objections (A[o1|s0]=0.49) and shared\n# commitments still show disagreement (A[o1|s2]=0.12), so the founder must infer accountability status.\n#\n# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices\n# in evidence/worked_examples/M32.json and the manuscript worked-example table; they\n# are not hand-copied here."
+    "equations": "# Generative model for Accountable-Cofounder Escalation:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.90 q(o0 | u) +0.60 q(o1 | u) +2.60 q(o2 | u), with C = (-2.90, 0.60, 2.60).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.58, 0.29, 0.13).\n#\n# Asking the agent (u0) is not a dummy foil: inside an already shared commitment (s2) it is\n# the cheap execution move that preserves shared consequences (0.65 s2), while from s0 it\n# rationalizes avoidance (0.75 s0, 0.22 to s1 when it catches a real technical flaw) and from s1\n# it crowds out the human challenge (0.54 to s0).\n# Consulting (u1) is the candor-probing move that surfaces objections from s0 (0.56 to s1),\n# deepens a live challenge (0.64 s1), and renews candor from s2 (0.39 s1, 0.55 s2). Binding\n# (u2) is the commitment move that converts a live challenge at s1 into shared stakes (0.72\n# to s2), stalls from s0 (0.58 s0), and erodes shared commitment under repeated binding from\n# s2 (0.55 to s1). Unchecked assumptions can sound like objections (A[o1|s0]=0.49) and shared\n# commitments still show disagreement (A[o1|s2]=0.12), so the founder must infer accountability status.\n#\n# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices\n# in evidence/worked_examples/M32.json and the manuscript worked-example table; they\n# are not hand-copied here."
   },
   "error": null,
   "meta": {

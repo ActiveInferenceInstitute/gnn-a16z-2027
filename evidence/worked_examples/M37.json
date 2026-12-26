@@ -82,9 +82,9 @@
           0.034485236438166846
         ],
         "neg_efe": -0.08443814750233178,
-        "policy_probability": 3.313237368856855e-05,
+        "policy_probability": 3.233377277212715e-05,
         "pymdp_neg_efe": -0.08443807065486908,
-        "pymdp_policy_probability": 3.3132393582491204e-05
+        "pymdp_policy_probability": 3.2333791750716045e-05
       },
       {
         "index": 1,
@@ -129,56 +129,56 @@
           0.0715959564932569
         ],
         "neg_efe": 0.5887236628537132,
-        "policy_probability": 0.9053736270661923,
+        "policy_probability": 0.8835510973828935,
         "pymdp_neg_efe": 0.5887236595153809,
-        "pymdp_policy_probability": 0.9053736329078674
+        "pymdp_policy_probability": 0.8835510611534119
       },
       {
         "index": 2,
         "action_label": "Invite friends to co-create",
         "predicted_next_state": [
-          0.44715335881337526,
-          0.4041509074345231,
-          0.1486956513300538
+          0.4459802660159767,
+          0.39828544344753025,
+          0.15573420811444522
         ],
         "predicted_observation": [
-          0.3897597650120035,
-          0.41741128544956446,
-          0.1928288671163842
+          0.3876364670487121,
+          0.4154170276939869,
+          0.19694642283525318
         ],
-        "expected_utility": 0.29597112208880494,
+        "expected_utility": 0.3060081040633471,
         "expected_utility_terms": [
-          -0.5456636710168048,
-          0.41741128544956446,
-          0.4242235076560453
+          -0.5426910538681968,
+          0.4154170276939869,
+          0.433282130237557
         ],
-        "info_gain": 0.19695099813655004,
+        "info_gain": 0.20141323049692306,
         "info_gain_terms": [
           [
-            0.13527249071296996,
-            -0.04999133413798666,
-            -0.03066551279858098
+            0.13645242167661695,
+            -0.04926214333921988,
+            -0.03143312846183001
           ],
           [
-            -0.0425412163547246,
-            0.09913879014883004,
-            -0.02300320368993142
+            -0.04135813787985147,
+            0.0988825968203562,
+            -0.023679184031401224
           ],
           [
-            -0.008831921816913411,
-            -0.016624037019944957,
-            0.13419694309283206
+            -0.009232969413732917,
+            -0.01720210840602276,
+            0.13824588353200817
           ]
         ],
         "info_gain_by_observation": [
-          0.08389935254133195,
-          0.03252341899089842,
-          0.08052822660431966
+          0.08586131438303256,
+          0.032418345075113555,
+          0.08313357103877694
         ],
-        "neg_efe": 0.492922120225355,
-        "policy_probability": 0.0945932405601192,
-        "pymdp_neg_efe": 0.4929221272468567,
-        "pymdp_policy_probability": 0.09459321945905685
+        "neg_efe": 0.5074213345602702,
+        "policy_probability": 0.11641656884433431,
+        "pymdp_neg_efe": 0.5074213743209839,
+        "pymdp_policy_probability": 0.11641659587621689
       }
     ],
     "selected_action_index": 1,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Engage solo AI experience",
     "max_abs_efe_error": 7.684746269887022e-08,
-    "max_abs_policy_probability_error": 2.1101062341877252e-08,
-    "interpretation": "At t=0 the observation o_0='Flat or utilitarian outcome' (C=-1.4000) updates the prior D=(0.6800, 0.2200, 0.1000) to q_0=(0.8786, 0.1173, 0.0041). Action u_1='Engage solo AI experience' has the highest computed policy probability (0.905374), combining EU=+0.415542 and IG=+0.173182 (neg-EFE=+0.588724). The sampled action was the same, u_1='Engage solo AI experience' (policy probability 0.905374). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 3.622948163695128e-08,
+    "interpretation": "At t=0 the observation o_0='Flat or utilitarian outcome' (C=-1.4000) updates the prior D=(0.6800, 0.2200, 0.1000) to q_0=(0.8786, 0.1173, 0.0041). Action u_1='Engage solo AI experience' has the highest computed policy probability (0.883551), combining EU=+0.415542 and IG=+0.173182 (neg-EFE=+0.588724). The sampled action was the same, u_1='Engage solo AI experience' (policy probability 0.883551). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,

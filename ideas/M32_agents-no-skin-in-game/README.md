@@ -98,12 +98,12 @@ At `t = 0` the observation is `o1` — “Trusted objection raised” (index 1, 
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Ask the agent | (0.691, 0.244, 0.065) | (0.372, 0.507, 0.120) | -0.463 | +0.148 | -0.315 | 0.580 | 4.72e-08 | yes (max \|Δ\| = 4.69e-08) |
+| u0 — Ask the agent | (0.659, 0.276, 0.065) | (0.364, 0.513, 0.124) | -0.425 | +0.149 | -0.276 | 0.580 | 8.77e-08 | yes (max \|Δ\| = 1.03e-07) |
 | u1 — Consult an accountable counterpart | (0.264, 0.582, 0.154) | (0.238, 0.532, 0.231) | +0.229 | +0.216 | +0.445 | 0.290 | 0.0045 | yes (max \|Δ\| = 1.20e-07) |
 | **u2 — Bind a counterpart into the outcome** (selected) | (0.385, 0.268, 0.347) | (0.239, 0.407, 0.354) | +0.473 | +0.360 | +0.833 | 0.130 | 0.9955 | yes (max \|Δ\| = 1.14e-07) |
 
 Highest policy probability at t = 0: u2 — Bind a counterpart into the outcome, `q(π=u2) = 0.9955`, with EU = +0.473, IG = +0.360, and neg-EFE = +0.833 (neg-EFE = EU + IG).
-Sampled action at t = 0: u2 — Bind a counterpart into the outcome (matches highest-probability action: yes). Max |Δneg-EFE| = 1.20e-07; max |Δq(π)| = 2.37e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Sampled action at t = 0: u2 — Bind a counterpart into the outcome (matches highest-probability action: yes). Max |Δneg-EFE| = 1.20e-07; max |Δq(π)| = 5.52e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 At `t = 1`, under the recorded action `u2` (“Bind a counterpart into the outcome”) and observation `o0` (“Stake-free agreement or avoidance”), the predicted next state is `p1 = (0.3848, 0.2681, 0.3471)`, the unnormalized update is `(0.1808, 0.0509, 0.0069)`, and the posterior is `q1 = (0.7575, 0.2134, 0.0291)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7575, 0.2134, 0.0291)`, with maximum absolute error 3.63e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
@@ -119,7 +119,7 @@ The solo founder cannot directly observe whether an assumption remains unchecked
 
 ### Epistemic value
 
-Actions have genuinely different information profiles. Over the 231-point grid at gamma 16, policy argmax splits u0 24, u1 80, u2 127; mean IG is 0.282 for u0, 0.275 for u1, 0.324 for u2; IG-maximal counts are u0 97, u1 1, u2 133. At the prior D the policy posterior is (0.000, 0.082, 0.918).
+Actions have genuinely different information profiles. Over the 231-point grid at gamma 16, policy argmax splits u0 24, u1 80, u2 127; mean IG is 0.281 for u0, 0.275 for u1, 0.324 for u2; IG-maximal counts are u0 94, u1 1, u2 136. At the prior D the policy posterior is (0.000, 0.082, 0.918).
 
 ### Pragmatic value
 
@@ -141,14 +141,14 @@ Design intent: consult an accountable counterpart (u1) while the assumption is u
 | Normalized action entropy | 0.631 |
 | Max single-action share | 0.500 |
 | Preference gain | +1.179 |
-| Mean chosen expected utility (EU) | 0.950 |
+| Mean chosen expected utility (EU) | 0.951 |
 | Mean chosen information gain (IG) | 0.342 |
-| Mean chosen neg-EFE | 1.292 |
-| Policy entropy (normalized mean) | 0.191 |
-| Belief entropy, initial → final | 0.692 → 0.882 (reduction -0.190) |
-| EFE recomputation max abs error | 1.74e-07 |
+| Mean chosen neg-EFE | 1.293 |
+| Policy entropy (normalized mean) | 0.190 |
+| Belief entropy, initial → final | 0.692 → 0.881 (reduction -0.189) |
+| EFE recomputation max abs error | 3.51e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +1.179 > 0); EFE-consistency check met (max |Δneg-EFE| 1.74e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +1.179 > 0); EFE-consistency check met (max |Δneg-EFE| 3.51e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -164,7 +164,7 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Max single-action share (behavioral criterion) | 1.000 (not met) | 0.500 (met) |
 | Normalized action entropy | 0.000 | 0.631 |
 | Preference gain (raw nats) | +1.374 | +1.179 |
-| Mean chosen EU (raw nats) | 1.122 | 0.950 |
+| Mean chosen EU (raw nats) | 1.122 | 0.951 |
 | Mean chosen IG | 0.266 | 0.342 |
 
 Per-model analysis: [`evidence/active_inference/M32.json`](../../evidence/active_inference/M32.json). Recomputed from `evidence/models/M32/extracted.json`, `evidence/models/M32/simulation.json`.
@@ -192,7 +192,7 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 | Grid diagnostic | u0 — Ask the agent | u1 — Consult an accountable counterpart | u2 — Bind a counterpart into the outcome |
 | --- | ---: | ---: | ---: |
 | Policy-argmax grid points (of 231) | 24 (10.4%) | 80 (34.6%) | 127 (55.0%) |
-| Best-IG grid points | 97 | 1 | 133 |
+| Best-IG grid points | 94 | 1 | 136 |
 | Observed seed-0 action counts | 5 | 0 | 5 |
 
 `n_optimal_actions = 3/3` (normalized simplex action entropy 0.848); grid-optimal actions: u0 (Ask the agent), u1 (Consult an accountable counterpart), u2 (Bind a counterpart into the outcome); observed seed-0 actions: u0 (Ask the agent), u2 (Bind a counterpart into the outcome); unused in seed 0: u1 (Consult an accountable counterpart); grid-optimal actions never observed (unexercised key actions): u1 (Consult an accountable counterpart); observed actions never optimal on grid: none.
@@ -252,7 +252,7 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A solo founder deciding how to pressure-test a consequential assumption or avoidant decision: rely on an AI agent, consult an accountable counterpart, or bind a counterpart into shared consequences.
 - **Preference (`C`):** C=(-2.9, 0.6, 2.6) ranks a shared decision with stakes (o2) far above a trusted objection (o1) and heavily penalizes stake-free agreement or avoidance (o0): o0 < o1 < o2. The large negative o0 term reflects the essay's warning that an untested assumption can become a working product in a weekend.
-- **Dynamics (`B`):** B is not a single escalation ladder. Asking the agent (u0) preserves shared commitment from s2 (0.65 staying s2, 0.27 to s1, 0.08 to s0), stays unchecked from s0 (0.80), and erodes an accountable challenge from s1 (0.54 back to s0, 0.38 s1, 0.08 s2). Consulting an accountable counterpart (u1) moves s0 to challenge (0.56 to s1, 0.09 to s2), deepens s1 (0.64 s1, 0.24 s2), and renews candor from s2 (0.39 to s1, 0.55 staying s2, 0.06 s0). Binding a counterpart (u2) stalls from s0 (0.58 s0), converts an engaged challenge into shared commitment from s1 (0.72 to s2, 0.24 s1), and erodes shared commitment under repeated binding from s2 (0.55 to s1, 0.30 s2, 0.15 s0).
+- **Dynamics (`B`):** B is not a single escalation ladder. Asking the agent (u0) preserves shared commitment from s2 (0.65 staying s2, 0.27 to s1, 0.08 to s0), stays unchecked from s0 (0.75, with 0.22 slipping to challenge when an agent catches a real technical flaw), and erodes an accountable challenge from s1 (0.54 back to s0, 0.38 s1, 0.08 s2). Consulting an accountable counterpart (u1) moves s0 to challenge (0.56 to s1, 0.09 to s2), deepens s1 (0.64 s1, 0.24 s2), and renews candor from s2 (0.39 to s1, 0.55 staying s2, 0.06 s0). Binding a counterpart (u2) stalls from s0 (0.58 s0), converts an engaged challenge into shared commitment from s1 (0.72 to s2, 0.24 s1), and erodes shared commitment under repeated binding from s2 (0.55 to s1, 0.30 s2, 0.15 s0).
 - **Prior (`D`):** D=(0.63, 0.25, 0.12) starts mostly on the unchecked-assumption state with meaningful uncertainty, reflecting a solo founder whose default is agent execution but who may already have advisory relationships or a rare shared-consequence commitment.
 - **Key tradeoff:** Agent-only execution is fast and frictionless but carries no stake: asking the agent (u0) rationalizes unchecked assumptions (s0) and erodes live challenges (s1), yet it is the cheapest way to execute inside an existing shared commitment (s2). Consulting a counterpart (u1) is the main way to surface and renew accountable challenge, while binding (u2) converts a live challenge into shared stakes at the risk of stalling from s0 and eroding shared commitment if repeated from s2. Because agent-style challenges can mimic trusted objections and shared commitments still show disagreement, the founder must infer accountability status rather than rely on the surface tone of advice.
 - **Horizon:** 10 steps
@@ -280,6 +280,55 @@ model card is the structured summary from `section.yaml`.
 | 0 | Ask the agent | Delegate technical stress-testing, drafting, or verification to an AI agent; cheap and fast, but it carries no stake. In this model it is the pragmatic execution move inside an already shared commitment (s2), while rationalizing avoidance (s0) and eroding human challenge (s1). |
 | 1 | Consult an accountable counterpart | Bring the assumption to someone whose judgment the founder trusts and who will question the answer; surfaces objections from unchecked assumptions, deepens live challenges, and renews candor after commitment. |
 | 2 | Bind a counterpart into the outcome | Give a trusted counterpart real stakes and room to disagree through meaningful equity or shared commitments; converts an engaged challenge into shared-consequence commitment, but premature binding without candor stalls and repeated binding erodes commitment. |
+
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Emily Bennett's argument that as AI agents absorb coding, outbound, and financial modeling, the cofounder's scarce contribution shifts from complementary skills to independent judgment, accountability, and shared consequences. The source says an agent can challenge a founder's thinking but has no stake in whether it is heard, while a counterpart notices avoidance (such as polishing the product to dodge customer calls), questions a self-justified pivot, and lives with the outcome; it names involved investors, close founder peers, and early hires with meaningful equity and room to disagree as accountability relationships. The model captures that decision situation as a solo founder choosing among asking an agent, consulting an accountable counterpart, and binding shared stakes. It abstracts away legal entity design, the different governance roles of investors versus peers versus employees, counterpart quality and matching, and the content of the decision being checked.
+
+### Modeling choices
+
+- The decision maker is a solo founder because the essay contrasts abundant agent execution with the enduring need for independent human judgment and someone who shares consequences.
+- The three hidden states track accountability regime (unchecked assumption, accountable challenge engaged, shared-consequence commitment) rather than task progress, because the essay's core distinction is whether anyone with a stake is checking the founder's reasoning.
+- The three observations (stake-free agreement/avoidance, trusted objection, shared decision with stakes) reflect the essay's warning that agent challenges can sound like objections, so surface feedback does not reveal whether the challenger has skin in the game.
+- The three actions (ask the agent, consult a counterpart, bind shared stakes) mirror the essay's concrete menu: cheap AI execution/feedback, trusted human judgment, and equity or shared commitments with room to disagree.
+- C ranks shared decisions above trusted objections above stake-free agreement/avoidance to represent the essay's claim that skin in the game and follow-through matter more than frictionless validation; D starts mostly unchecked because agent-first solo building is the baseline; E tilts toward asking the agent because it is always available and habitual.
+
+### Parameter rationale
+
+- The asymmetric likelihood entries are authored illustrative priors: unchecked assumptions emit objection-like agent challenges with probability 0.49 and shared commitments still show disagreement at 0.12, encoding the source's point that tone is a misleading proxy for accountability. These numbers are not fitted or estimated from founder data.
+- The transition probabilities are authored illustrative priors: asking the agent preserves shared commitment (0.65 to s2) but rationalizes unchecked states (0.75 s0 with only 0.22 slipping to challenge), consulting surfaces or renews challenge (0.56 s0 to s1; 0.55 s2), and binding converts engaged challenge to shared commitment (0.72 s1 to s2) while over-binding erodes it (0.55 s2 to s1). They encode qualitative side effects, reversals, and state-dependent utility, not measured transition rates.
+- C=(-2.9, 0.6, 2.6), D=(0.63, 0.25, 0.12), and E=(0.58, 0.29, 0.13) are authored priors that represent the essay's stakes (avoiding an unchecked weekend-build assumption matters most), its default solo execution starting point, and the habit of asking the always-available agent first; none is an estimated parameter.
+- The horizon of 10 and gamma of 16 are modeling conventions for a one-step-horizon categorical POMDP demonstration, chosen to let accountability regimes and recurring failure modes interact; they are not claims about how many weeks a founder decision takes.
+
+### Empirical anchors
+
+- Founder decision logs or CRM/interview records measuring how often a stated assumption is revisited after agent-only feedback versus after a trusted human objection, and whether avoidance behavior (skipped customer calls, delayed pivots) is corrected.
+- Equity and governance records for early hires or advisors with meaningful ownership and explicit room to disagree, paired with retention and decision-reversal outcomes.
+- Coding-agent, outbound, and financial-model transcripts scored for whether challenges carry follow-up consequences, testing the predicted gap between cheap agent objections and accountable human objections.
+- Post-mortems or board/investor review records classifying whether a failed pivot was flagged by a counterpart before a product was built, which could calibrate the unchecked-assumption and challenge states.
+
+### Rival explanations
+
+- A pure information-processing account says agents already provide sufficient technical challenge and the cofounder's value is simply extra bandwidth or complementary taste; this model cannot distinguish accountability effects from skill or attention effects because counterpart quality and task content are abstracted.
+- A principal-agent account treats binding equity as the main mechanism and consultation as cheap talk; the model allows consultation to be informative and renewing on its own, so it cannot separate trust-based candor from formal incentive alignment.
+- A founder-psychology account attributes avoidance to individual traits rather than the presence of stake-free agents; the fixed state space does not include founder personality or stress, so observational data would be needed to separate these explanations.
+
+### Policy reading
+
+The contingent policy implies that a solo founder should not treat agent feedback as accountability: consult a counterpart when the assumption is unchecked or accountability is uncertain, bind shared stakes once a genuine challenge is engaged, and use agents mainly for cheap execution inside an already shared commitment while returning to consultation to renew candor. For institutional design, it suggests pairing heavy agent use with deliberate human review that carries consequences. These implications assume the 0.49 objection-mimicry and 0.75 rationalization entries are roughly right; they break down if agent challenges are actually as reliable as human ones, if binding equity creates lock-in without candor, or if counterpart quality dominates frequency of consultation.
+
+### Revision conditions
+
+- If systematic founder logs show that agent-only challenges are acted on as often as counterpart objections, the claim that stake-free feedback is ignored or rationalized should be weakened and the A and B entries revised.
+- If equity-backed counterparts in practice avoid hard objections because of cap-table or relationship incentives, the binding transition from s1 to s2 and its low erosion rate should be revised downward.
+- If direct measures of counterpart judgment quality predict decisions far better than accountability status, the three-state abstraction should be replaced or augmented with a counterpart-quality dimension.
 
 ## Interoperability
 

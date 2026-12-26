@@ -82,103 +82,103 @@
           0.10225223244177009
         ],
         "neg_efe": 0.20838810216652848,
-        "policy_probability": 0.027694571551892234,
+        "policy_probability": 0.027070548534292874,
         "pymdp_neg_efe": 0.20838813483715057,
-        "pymdp_policy_probability": 0.02769460342824459
+        "pymdp_policy_probability": 0.027070574462413788
       },
       {
         "index": 1,
         "action_label": "Capture failures and successes",
         "predicted_next_state": [
           0.17837838292121888,
-          0.533513523042202,
-          0.2881081089377403
+          0.5362162256240846,
+          0.2854054063558578
         ],
         "predicted_observation": [
-          0.2212324368476868,
-          0.3480756813228131,
-          0.4306918967306614
+          0.2213405449509621,
+          0.3486702758908272,
+          0.42998919405937197
         ],
-        "expected_utility": 0.2879351353693007,
+        "expected_utility": 0.28677297325909135,
         "expected_utility_terms": [
-          -0.3539718989562989,
-          0.017403784066140654,
-          0.624503250259459
+          -0.3541448719215394,
+          0.01743351379454136,
+          0.6234843313860894
         ],
-        "info_gain": 0.14943706388007474,
+        "info_gain": 0.14916103973011097,
         "info_gain_terms": [
           [
-            0.12868165128211853,
-            -0.010869752876635086,
-            -0.021095545740725617
+            0.1286241351711903,
+            -0.010954999431170322,
+            -0.021078069303233676
           ],
           [
-            -0.03417687987704918,
-            0.05501383919001218,
-            -0.005632874134202849
+            -0.0343866901255855,
+            0.05488984288405923,
+            -0.005293662853339974
           ],
           [
-            -0.022877043264403152,
-            -0.02907999740629854,
-            0.08947366670725844
+            -0.022676380164315283,
+            -0.02891436904118203,
+            0.08895123259368819
           ]
         ],
         "info_gain_by_observation": [
-          0.0716277281406662,
-          0.015064088907078556,
-          0.06274524683232997
+          0.07156106488128954,
+          0.01502047441170688,
+          0.06257950043711454
         ],
-        "neg_efe": 0.4373721992493754,
-        "policy_probability": 0.864229555839242,
-        "pymdp_neg_efe": 0.4373721480369568,
-        "pymdp_policy_probability": 0.8642293810844421
+        "neg_efe": 0.4359340129892023,
+        "policy_probability": 0.8255397285224461,
+        "pymdp_neg_efe": 0.4359339773654938,
+        "pymdp_policy_probability": 0.8255396485328674
       },
       {
         "index": 2,
         "action_label": "Eval-gate and adopt a change",
         "predicted_next_state": [
-          0.3454054149985314,
-          0.29297297537326816,
-          0.36162162452936175
+          0.335675685107708,
+          0.2832432454824448,
+          0.38108108431100846
         ],
         "predicted_observation": [
-          0.3051459529042244,
-          0.3051783827602864,
-          0.3896756792366505
+          0.2993081149697304,
+          0.3024540583908558,
+          0.398237841540575
         ],
-        "expected_utility": 0.09205512938439837,
+        "expected_utility": 0.11367458920180781,
         "expected_utility_terms": [
-          -0.48823352464675907,
-          0.015258919138014321,
-          0.5650297348931431
+          -0.4788929839515687,
+          0.015122702919542791,
+          0.5774448702338337
         ],
-        "info_gain": 0.22372497449664935,
+        "info_gain": 0.22292031496861514,
         "info_gain_terms": [
           [
-            0.1758655025338072,
-            -0.008327697584663675,
-            -0.03877459511600315
+            0.17519107451026486,
+            -0.007250306489941622,
+            -0.038120099962442304
           ],
           [
-            -0.03195769381021249,
-            0.047164674650040164,
-            0.009221254708604958
+            -0.030130383949601873,
+            0.046715859948587186,
+            0.0063294167044562945
           ],
           [
-            -0.04034323204715167,
-            -0.02603645413543509,
-            0.1369132152976631
+            -0.04177804661759205,
+            -0.026685738816243948,
+            0.1386485396411286
           ]
         ],
         "info_gain_by_observation": [
-          0.10356457667644303,
-          0.012800522929941398,
-          0.10735987489026491
+          0.10328264394307093,
+          0.012779814642401617,
+          0.1068578563831426
         ],
-        "neg_efe": 0.3157801038810477,
-        "policy_probability": 0.10807587260886577,
-        "pymdp_neg_efe": 0.3157801032066345,
-        "pymdp_policy_probability": 0.10807594656944275
+        "neg_efe": 0.3365949041704229,
+        "policy_probability": 0.14738972294326103,
+        "pymdp_neg_efe": 0.3365948796272278,
+        "pymdp_policy_probability": 0.14738976955413818
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Capture failures and successes",
-    "max_abs_efe_error": 5.121241863914605e-08,
-    "max_abs_policy_probability_error": 1.7475479985318287e-07,
-    "interpretation": "At t=0 the observation o_1='Eval-gated improvement' (C=+0.0500) updates the prior D=(0.4400, 0.3600, 0.2000) to q_0=(0.3784, 0.4865, 0.1351). Action u_1='Capture failures and successes' has the highest computed policy probability (0.864230), combining EU=+0.287935 and IG=+0.149437 (neg-EFE=+0.437372). The sampled action was the same, u_1='Capture failures and successes' (policy probability 0.864230). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 3.5623708538601306e-08,
+    "max_abs_policy_probability_error": 7.998957862742628e-08,
+    "interpretation": "At t=0 the observation o_1='Eval-gated improvement' (C=+0.0500) updates the prior D=(0.4400, 0.3600, 0.2000) to q_0=(0.3784, 0.4865, 0.1351). Action u_1='Capture failures and successes' has the highest computed policy probability (0.825540), combining EU=+0.286773 and IG=+0.149161 (neg-EFE=+0.435934). The sampled action was the same, u_1='Capture failures and successes' (policy probability 0.825540). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -197,31 +197,31 @@
     "observation_label": "Repeated failure and stagnation",
     "predicted_next_state": [
       0.17837838292121888,
-      0.533513523042202,
-      0.2881081089377403
+      0.5362162256240846,
+      0.2854054063558578
     ],
     "predicted_observation": [
-      0.2212324368476868,
-      0.3480756813228131,
-      0.4306918967306614
+      0.2213405449509621,
+      0.3486702758908272,
+      0.42998919405937197
     ],
     "unnormalized_posterior": [
       0.11772973272800447,
-      0.07469189322590829,
-      0.028810810893774033
+      0.07507027158737184,
+      0.02854054063558578
     ],
     "posterior_q1": [
-      0.532154029515385,
-      0.3376172784162381,
-      0.13022869206837687
+      0.5318941125499056,
+      0.3391618630197356,
+      0.1289440244303588
     ],
     "pymdp_q1": [
-      0.5321540236473083,
-      0.33761730790138245,
-      0.1302286833524704
+      0.5318940877914429,
+      0.33916187286376953,
+      0.1289440095424652
     ],
-    "max_abs_belief_error": 2.9485144326102386e-08,
-    "interpretation": "At t=1, action u_1='Capture failures and successes' predicts p_1=(0.1784, 0.5335, 0.2881); observation o_0='Repeated failure and stagnation' gives unnormalized q_1=(0.1177, 0.0747, 0.0288)/ 0.221232 = (0.5322, 0.3376, 0.1302), matching PyMDP beliefs[1] to max |Δ| = 2.949e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 2.4758462724427943e-08,
+    "interpretation": "At t=1, action u_1='Capture failures and successes' predicts p_1=(0.1784, 0.5362, 0.2854); observation o_0='Repeated failure and stagnation' gives unnormalized q_1=(0.1177, 0.0751, 0.0285)/ 0.221341 = (0.5319, 0.3392, 0.1289), matching PyMDP beliefs[1] to max |Δ| = 2.476e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

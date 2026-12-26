@@ -43,15 +43,15 @@ empirical forecast or a test of the thesis (see
 | --- | ---: | ---: |
 | Models evaluated | 46 | 46 |
 | Models meeting recorded criteria (seed 0) | 7 | 46 |
-| Distinct actions 1 / 2 / 3 | 30 / 16 / 0 | 0 / 20 / 26 |
-| Mean distinct actions | 1.348 | 2.565 |
-| Mean normalized action entropy | 0.154 | 0.753 |
-| Mean max single-action share | 0.919 | 0.557 |
-| Mean preference gain (raw nats) | 1.128 | 0.656 |
-| Mean chosen expected utility (raw nats) | 1.097 | 0.505 |
-| Mean chosen information gain (IG) | 0.218 | 0.221 |
-| Mean belief entropy reduction (initial - final) | 0.170 | -0.161 |
-| Max EFE recomputation error | 3.82e-07 | 3.66e-07 |
+| Distinct actions 1 / 2 / 3 | 30 / 16 / 0 | 0 / 19 / 27 |
+| Mean distinct actions | 1.348 | 2.587 |
+| Mean normalized action entropy | 0.154 | 0.761 |
+| Mean max single-action share | 0.919 | 0.553 |
+| Mean preference gain (raw nats) | 1.128 | 0.658 |
+| Mean chosen expected utility (raw nats) | 1.097 | 0.510 |
+| Mean chosen information gain (IG) | 0.218 | 0.223 |
+| Mean belief entropy reduction (initial - final) | 0.170 | -0.155 |
+| Max EFE recomputation error | 3.82e-07 | 3.51e-07 |
 
 Caveat: these are diagnostics of illustrative 3x3x3 models under seed-0 PyMDP
 rollouts, not empirical validation, forecasts, or tests of any Big Idea. Threshold-guided
@@ -68,27 +68,27 @@ criteria are post-hoc design targets, not independent quality gates. Definitions
 
 | Metric | v1 baseline mean | v3 refined mean | Mean diff (v3 − v1) | Bootstrap 95% CI | Up / Down / Tie | Hedges g |
 | --- | ---: | ---: | ---: | --- | --- | ---: |
-| Normalized preference gain `PG / range(C)` | 0.2527 | 0.1473 | -0.1054 | [-0.129, -0.081] | 4 / 42 / 0 | -1.215 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.7412 | 0.5905 | -0.1507 | [-0.172, -0.129] | 0 / 46 / 0 | -1.966 |
-| Preference range `max C - min C` (raw nats) | 4.3989 | 4.5087 | +0.1098 | [-0.135, 0.348] | 25 / 20 / 1 | 0.125 |
+| Normalized preference gain `PG / range(C)` | 0.2527 | 0.1473 | -0.1054 | [-0.128, -0.081] | 3 / 43 / 0 | -1.253 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.7412 | 0.5906 | -0.1507 | [-0.172, -0.129] | 0 / 46 / 0 | -1.961 |
+| Preference range `max C - min C` (raw nats) | 4.3989 | 4.5250 | +0.1261 | [-0.118, 0.364] | 25 / 20 / 1 | 0.144 |
 
-Raw preference gain (arbitrary per-model nats) moved from 1.128 to 0.656 (mean diff -0.472); raw chosen EU moved from 1.097 to 0.505. `C` range changed in 45/46 models (20 compressed, 25 expanded, 1 unchanged), so raw means mix behavioral change with payoff rescaling and are not a common-unit measure.
+Raw preference gain (arbitrary per-model nats) moved from 1.128 to 0.658 (mean diff -0.471); raw chosen EU moved from 1.097 to 0.510. `C` range changed in 45/46 models (20 compressed, 25 expanded, 1 unchanged), so raw means mix behavioral change with payoff rescaling and are not a common-unit measure.
 
-Decomposing the raw mean preference-gain drop (-0.472) on this regenerated evidence: within-model normalized contribution -0.467 (98.9%) and `C`-scale contribution -0.005 (1.1%); Shapley `C`-scale share 0.3% with correlation `0.457` between `ΔPG_raw` and `ΔC_range`. The direction of the trade-off (lower raw payoff, higher action diversity/information gain) is real in these units, but the scale-free values above are the comparable quantities. See [`docs/state_contingency_analysis.md`](../docs/state_contingency_analysis.md) and [`evidence/normalized_metrics_summary.json`](../evidence/normalized_metrics_summary.json).
+Decomposing the raw mean preference-gain drop (-0.471) on this regenerated evidence: within-model normalized contribution -0.469 (99.7%) and `C`-scale contribution -0.001 (0.3%); Shapley `C`-scale share -0.3% with correlation `0.505` between `ΔPG_raw` and `ΔC_range`. The direction of the trade-off (lower raw payoff, higher action diversity/information gain) is real in these units, but the scale-free values above are the comparable quantities. See [`docs/state_contingency_analysis.md`](../docs/state_contingency_analysis.md) and [`evidence/normalized_metrics_summary.json`](../evidence/normalized_metrics_summary.json).
 
 Paired seed-0 recorded-criteria transitions (`v1_baseline` → refined): fail→pass 39, pass→fail 0, both pass 7, both fail 0; exploratory exact McNemar/binomial p = 3.64e-12. This is a descriptive comparison of two committed snapshots, not a hypothesis test.
 
 ### Multi-seed robustness (seeds 0–4)
 
-Meets recorded criteria on 46/46 models across every seed (seeds 0–4): 230/230 model-seeds passed (100.0%; failing models: 0). Gate-failure counts across all model-seeds: distinct actions 0, max share 0, preference gain 0, EFE consistency 0. Distinct-action histogram over model-seeds: 1 action 0, 2 actions 115, 3 actions 115; means: distinct actions 2.500, normalized action entropy 0.723, max share 0.579, preference gain +1.053, chosen IG 0.221, chosen EU 0.560.
+Meets recorded criteria on 46/46 models across every seed (seeds 0–4): 230/230 model-seeds passed (100.0%; failing models: 0). Gate-failure counts across all model-seeds: distinct actions 0, max share 0, preference gain 0, EFE consistency 0. Distinct-action histogram over model-seeds: 1 action 0, 2 actions 104, 3 actions 126; means: distinct actions 2.548, normalized action entropy 0.745, max share 0.567, preference gain +1.063, chosen IG 0.222, chosen EU 0.569.
 
 | Seed | Models meeting recorded criteria | Mean distinct actions | Mean normalized action entropy | Mean max action share | Mean preference gain |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 0 | 46/46 | 2.565 | 0.753 | 0.557 | +0.656 |
-| 1 | 46/46 | 2.457 | 0.712 | 0.590 | +1.155 |
-| 2 | 46/46 | 2.565 | 0.739 | 0.570 | +0.880 |
-| 3 | 46/46 | 2.565 | 0.747 | 0.568 | +0.852 |
-| 4 | 46/46 | 2.348 | 0.661 | 0.611 | +1.721 |
+| 0 | 46/46 | 2.587 | 0.761 | 0.553 | +0.658 |
+| 1 | 46/46 | 2.478 | 0.733 | 0.573 | +1.200 |
+| 2 | 46/46 | 2.630 | 0.777 | 0.541 | +0.869 |
+| 3 | 46/46 | 2.630 | 0.777 | 0.551 | +0.865 |
+| 4 | 46/46 | 2.413 | 0.676 | 0.616 | +1.726 |
 
 Seed-0 robustness validation against official evidence: matches = yes (max seed-0 abs difference 0.00e+00, tolerance 1.00e-05, compared 46 models); 552 simulations, 0 matrix validation errors, 0 simulation errors.
 
@@ -98,18 +98,18 @@ Seeds vary PyMDP/JAX sampling only, not the hand-authored priors. Five seeds are
 
 | Condition | Checks met | Models preserving all criteria | Failing model (criteria lost) | Mean action entropy | Mean preference gain | Δ mean PG vs baseline |
 | --- | ---: | ---: | --- | ---: | ---: | ---: |
-| `baseline` | 184/184 | 46/46 | — | 0.753 | 0.656 | 0.000 |
-| `c_scale_0.5` | 183/184 | 45/46 | M01 (max_action_share) | 0.721 | 0.321 | -0.335 |
-| `c_scale_1.5` | 182/184 | 45/46 | M06 (distinct_actions, max_action_share) | 0.733 | 0.972 | +0.317 |
-| `b_mix_uniform_0.2` | 183/184 | 45/46 | M17 (preference_gain) | 0.740 | 0.620 | -0.036 |
-| `a_mix_uniform_0.2` | 176/184 | 39/46 | M06 (distinct_actions, max_action_share); M09 (max_action_share); M10 (preference_gain); M14 (preference_gain); M37 (preference_gain); M41 (preference_gain); M42 (max_action_share) | 0.728 | 0.424 | -0.232 |
-| `d_mix_uniform_0.3` | 182/184 | 44/46 | M14 (preference_gain); M41 (preference_gain) | 0.735 | 0.523 | -0.133 |
-| `gamma_8` | 184/184 | 46/46 | — | 0.735 | 0.649 | -0.007 |
-| `gamma_32` | 183/184 | 45/46 | M06 (max_action_share) | 0.738 | 0.656 | 0.000 |
+| `baseline` | 184/184 | 46/46 | — | 0.761 | 0.658 | 0.000 |
+| `c_scale_0.5` | 183/184 | 45/46 | M01 (max_action_share) | 0.727 | 0.329 | -0.329 |
+| `c_scale_1.5` | 184/184 | 46/46 | — | 0.761 | 0.988 | +0.331 |
+| `b_mix_uniform_0.2` | 183/184 | 45/46 | M09 (max_action_share) | 0.747 | 0.641 | -0.016 |
+| `a_mix_uniform_0.2` | 177/184 | 40/46 | M09 (max_action_share); M14 (preference_gain); M17 (preference_gain); M37 (preference_gain); M41 (preference_gain); M42 (distinct_actions, max_action_share) | 0.739 | 0.434 | -0.223 |
+| `d_mix_uniform_0.3` | 182/184 | 44/46 | M14 (preference_gain); M41 (preference_gain) | 0.740 | 0.526 | -0.132 |
+| `gamma_8` | 183/184 | 45/46 | M42 (max_action_share) | 0.730 | 0.651 | -0.006 |
+| `gamma_32` | 184/184 | 46/46 | — | 0.760 | 0.661 | +0.003 |
 
-9 of 46 models lose at least one recorded criterion under a perturbation: `M01` under c_scale_0.5 (max_action_share); `M06` under c_scale_1.5 (distinct_actions, max_action_share), a_mix_uniform_0.2 (distinct_actions, max_action_share), gamma_32 (max_action_share); `M09` under a_mix_uniform_0.2 (max_action_share); `M10` under a_mix_uniform_0.2 (preference_gain); `M14` under a_mix_uniform_0.2 (preference_gain), d_mix_uniform_0.3 (preference_gain); `M17` under b_mix_uniform_0.2 (preference_gain); `M37` under a_mix_uniform_0.2 (preference_gain); `M41` under a_mix_uniform_0.2 (preference_gain), d_mix_uniform_0.3 (preference_gain); `M42` under a_mix_uniform_0.2 (max_action_share).
+7 of 46 models lose at least one recorded criterion under a perturbation: `M01` under c_scale_0.5 (max_action_share); `M09` under b_mix_uniform_0.2 (max_action_share), a_mix_uniform_0.2 (max_action_share); `M14` under a_mix_uniform_0.2 (preference_gain), d_mix_uniform_0.3 (preference_gain); `M17` under a_mix_uniform_0.2 (preference_gain); `M37` under a_mix_uniform_0.2 (preference_gain); `M41` under a_mix_uniform_0.2 (preference_gain), d_mix_uniform_0.3 (preference_gain); `M42` under a_mix_uniform_0.2 (distinct_actions, max_action_share), gamma_8 (max_action_share).
 
-Fragility-screen top entries (heuristic ordering score, not a statistic): M06 (max criteria lost 2, screen score 20.371); M09 (max criteria lost 1, screen score 10.425); M42 (max criteria lost 1, screen score 10.328).
+Fragility-screen top entries (heuristic ordering score, not a statistic): M42 (max criteria lost 2, screen score 20.412); M09 (max criteria lost 1, screen score 10.350); M01 (max criteria lost 1, screen score 10.190).
 
 This is a selected one-factor fragility screen (C salience scaled, A/B/D mixed toward uniform, gamma overridden; seed 0), not a global sensitivity analysis, posterior predictive check, or robustness guarantee. See [`docs/robustness_analysis.md`](../docs/robustness_analysis.md).
 
@@ -120,50 +120,50 @@ This is a selected one-factor fragility screen (C salience scaled, A/B/D mixed t
 | Models | 46 |
 | Grid points per model | 231 |
 | Grid-optimal actions per model (1 / 2 / 3) | 0 / 11 / 35 |
-| Best-IG actions per model (1 / 2 / 3) | 1 / 20 / 25 |
+| Best-IG actions per model (1 / 2 / 3) | 1 / 18 / 27 |
 | Mean grid-optimal actions | 2.761 |
-| Mean normalized simplex action entropy | 0.762 |
-| Mean best-IG actions | 2.522 |
-| Observed distinct actions (1 / 2 / 3) | 0 / 20 / 26 |
-| Models with an unused action in seed 0 | 20 (M01, M06–M07, M10, M12, M17, M19, M21–M24, M32–M38, M42, M44) |
-| Models with an unexercised grid-optimal action | 9 (M01, M06–M07, M10, M12, M19, M23, M32–M33) |
+| Mean normalized simplex action entropy | 0.760 |
+| Mean best-IG actions | 2.565 |
+| Observed distinct actions (1 / 2 / 3) | 0 / 19 / 27 |
+| Models with an unused action in seed 0 | 19 (M01, M07, M10, M12, M17, M19, M21–M24, M32–M38, M42, M44) |
+| Models with an unexercised grid-optimal action | 8 (M01, M07, M10, M12, M19, M23, M32–M33) |
 | Mean fraction of observed actions that are grid-optimal | 1.000 |
-| Mean fraction of grid-optimal actions observed | 0.935 |
+| Mean fraction of grid-optimal actions observed | 0.942 |
 | Total tie points across corpus | 0 |
 
-In every model, each seed-0 observed action is policy-optimal somewhere on the grid; the mean fraction of observed actions that are grid-optimal is 1.000 and the mean fraction of grid-optimal actions observed at seed 0 is 0.935. Unused actions differ from grid-never-optimal actions in: M01, M06–M07, M10, M12, M19, M23, M32–M33. 20 models use two actions in seed 0: in 11 the unused action is never policy-optimal on the grid (a documented dominated foil), and in 9 it is grid-optimal somewhere on the simplex but unexercised at seed 0 (M01, M06–M07, M10, M12, M19, M23, M32–M33), while all three actions remain grid-optimal in 35 models. 9 models leave at least one grid-optimal action unexercised at seed 0 (M01, M06–M07, M10, M12, M19, M23, M32–M33).
+In every model, each seed-0 observed action is policy-optimal somewhere on the grid; the mean fraction of observed actions that are grid-optimal is 1.000 and the mean fraction of grid-optimal actions observed at seed 0 is 0.942. Unused actions differ from grid-never-optimal actions in: M01, M07, M10, M12, M19, M23, M32–M33. 19 models use two actions in seed 0: in 11 the unused action is never policy-optimal on the grid (a documented dominated foil), and in 8 it is grid-optimal somewhere on the simplex but unexercised at seed 0 (M01, M07, M10, M12, M19, M23, M32–M33), while all three actions remain grid-optimal in 35 models. 8 models leave at least one grid-optimal action unexercised at seed 0 (M01, M07, M10, M12, M19, M23, M32–M33).
 
 Grid-optimal means policy-probability argmax over the uniform simplex grid (231 points) at each model's gamma and habit prior `E`; best-IG means expected state information gain argmax. This is a post-hoc diagnostic over model primitives, not a gate, reachability claim, or empirical validation. See [`docs/state_contingency_analysis.md`](../docs/state_contingency_analysis.md).
 
 ### Interoperability refreshed results and sensitivity
 
-Refreshed default run: 11 chains (6 section loops + 5 spanning loops), 63 chain-edge occurrences, coverage 46/46 models (`chains_covering_all = yes`; coverage is enforced by construction, not an empirical finding). Mean edge response rate 0.0862 (min edge 0.0052, max edge 0.2448); chain-mean range 0.0378–0.1317; default horizon T = 24, seeds 0–7 (63 edge occurrences; 24 steps × 8 seeds paired per edge).
+Refreshed default run: 11 chains (6 section loops + 5 spanning loops), 63 chain-edge occurrences, coverage 46/46 models (`chains_covering_all = yes`; coverage is enforced by construction, not an empirical finding). Mean edge response rate 0.0915 (min edge 0.0052, max edge 0.2396); chain-mean range 0.0430–0.1324; default horizon T = 24, seeds 0–7 (63 edge occurrences; 24 steps × 8 seeds paired per edge).
 
 | Condition | T | Seeds | Mean edge response rate | Δ mean vs default | Min edge | Max edge | Spearman ρ vs default | Degenerate edges |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `default` | 24 | 0–7 | 0.0862 | 0.0000 | 0.0052 | 0.2448 | 1.000 | 0/63 |
-| `shifted_seeds` | 24 | 8–15 | 0.0896 | +0.0034 | 0.0208 | 0.2240 | 0.791 | 0/63 |
-| `short_horizon` | 12 | 0–7 | 0.0797 | -0.0065 | 0.0000 | 0.2812 | 0.936 | 2/63 |
-| `long_horizon` | 48 | 0–7 | 0.0876 | +0.0014 | 0.0078 | 0.2266 | 0.864 | 0/63 |
-| `third_seed_block` | 24 | 16–23 | 0.0870 | +0.0007 | 0.0104 | 0.2396 | 0.736 | 0/63 |
+| `default` | 24 | 0–7 | 0.0915 | 0.0000 | 0.0052 | 0.2396 | 1.000 | 0/63 |
+| `shifted_seeds` | 24 | 8–15 | 0.0961 | +0.0045 | 0.0156 | 0.2240 | 0.845 | 0/63 |
+| `short_horizon` | 12 | 0–7 | 0.0845 | -0.0070 | 0.0000 | 0.2604 | 0.927 | 1/63 |
+| `long_horizon` | 48 | 0–7 | 0.0919 | +0.0004 | 0.0104 | 0.2188 | 0.955 | 0/63 |
+| `third_seed_block` | 24 | 16–23 | 0.0928 | +0.0013 | 0.0104 | 0.2448 | 0.882 | 0/63 |
 
 Default confirmation matches committed evidence: `committed_default_matches = yes`; all conditions run: yes coverage / yes chains / yes edges; 63/63 edges remain strictly between 0 and 1 in the default condition and degenerate-edge count is zero across all conditions: no.
 
-Seed-block stability at T = 24: seed-block condition means `default` 0.0862, `shifted_seeds` 0.0896, `third_seed_block` 0.0870; chain-rank Spearman ρ vs default `shifted_seeds` 0.791, `third_seed_block` 0.736; mean per-edge range 0.0333, widest edge `section-1-intelligence-gets-physical:M04->M05` range 0.0677 (population SD 0.0295), max chain-mean range 0.0234 (`section-4-trust-under-fire`); overall edge range (0.0052, 0.2448).
+Seed-block stability at T = 24: seed-block condition means `default` 0.0915, `shifted_seeds` 0.0961, `third_seed_block` 0.0928; chain-rank Spearman ρ vs default `shifted_seeds` 0.845, `third_seed_block` 0.882; mean per-edge range 0.0328, widest edge `section-3-life-reengineered:M18->M19` range 0.0781 (population SD 0.0332), max chain-mean range 0.0234 (`spanning-trustworthy-atoms`); overall edge range (0.0052, 0.2448).
 
-Horizon effect at seeds 0–7: means `short_horizon` (T=12) 0.0797, `default` (T=24) 0.0862, `long_horizon` (T=48) 0.0876; chain-rank Spearman ρ vs default `short_horizon` 0.936, `long_horizon` 0.864; mean per-edge range 0.0243, widest edge `section-5-the-new-founder-class:M31->M32` range 0.0703, max chain-mean range 0.0214 (`section-6-what-we-buy-watch-and-play`); overall edge range (0.0000, 0.2812).
+Horizon effect at seeds 0–7: means `short_horizon` (T=12) 0.0845, `default` (T=24) 0.0915, `long_horizon` (T=48) 0.0919; chain-rank Spearman ρ vs default `short_horizon` 0.927, `long_horizon` 0.955; mean per-edge range 0.0250, widest edge `spanning-attention-to-capital:M43->M44` range 0.0703, max chain-mean range 0.0229 (`section-6-what-we-buy-watch-and-play`); overall edge range (0.0000, 0.2604).
 
 The overall level of response is stable across these perturbations, but individual edge rates have substantial seed-block variation and the full chain ranking is only moderately stable across independent seed blocks; do not treat mid-table chain order as stable. Response rates are paired action-disagreement indicators (a policy shift that does not cross the aligned RNG draw is invisible), the chain-edge occurrences include repeated model pairs, seeds and horizons are not fully crossed, and coverage 46/46 is structural. Not a causal effect or forecast. See [`docs/interop_sensitivity.md`](../docs/interop_sensitivity.md) and [`docs/interoperability.md`](../docs/interoperability.md).
 
 ### Worked-example verification (t = 0)
 
-Worked two-step examples cover 46 models: 46/46 passed all checks (all_checks_passed = yes). Maximum absolute neg-EFE error against PyMDP float32 output = 3.04e-07; maximum absolute policy-posterior probability error = 7.49e-07; maximum absolute t=1 belief-update error = 1.05e-07 (tolerance = 1.00e-05). Each per-model example recomputes `q(s'|u) = B[u] q0`, `q(o|u) = A q(s'|u)`, EU with per-observation terms, IG with per-(s',o) contributions, `neg-EFE = EU + IG`, `q(pi=u)`, and the t=1 update `p1 = B[u0] q0`, `q1 ∝ A[o1] p1` from the committed matrices and rollout; it is a numerical consistency check, not a new simulation. See [`docs/formalisms.md`](../docs/formalisms.md) and [`evidence/worked_examples_summary.json`](../evidence/worked_examples_summary.json).
+Worked two-step examples cover 46 models: 46/46 passed all checks (all_checks_passed = yes). Maximum absolute neg-EFE error against PyMDP float32 output = 3.04e-07; maximum absolute policy-posterior probability error = 5.89e-07; maximum absolute t=1 belief-update error = 8.89e-08 (tolerance = 1.00e-05). Each per-model example recomputes `q(s'|u) = B[u] q0`, `q(o|u) = A q(s'|u)`, EU with per-observation terms, IG with per-(s',o) contributions, `neg-EFE = EU + IG`, `q(pi=u)`, and the t=1 update `p1 = B[u0] q0`, `q1 ∝ A[o1] p1` from the committed matrices and rollout; it is a numerical consistency check, not a new simulation. See [`docs/formalisms.md`](../docs/formalisms.md) and [`evidence/worked_examples_summary.json`](../evidence/worked_examples_summary.json).
 
 ### V3 remediation and audit summary
 
 The v3 release addressed four red-team audits: [`docs/red_team_models.md`](../docs/red_team_models.md) (H1–H8, M1–M4, S1–S5, P1–P5 model and prose findings), [`docs/red_team_science.md`](../docs/red_team_science.md) (R1–R12 on seed selection, scale-free units, gate independence, paired reporting, and interpretation), [`docs/red_team_paper.md`](../docs/red_team_paper.md) (F01–F33 on wording, captions, alt text, duplicate counts, tables, and figures), and [`docs/red_team_code.md`](../docs/red_team_code.md) (H-1–H-3, M-1–M-7, L-1–L-3 on verification integrity, fail-closed validation, and reproducibility).
 
-- **Models.** All 46 model pairs now have distinct `A`/`B` matrices (minimum `max(|ΔA|,|ΔB|) = 0.17` between `M12` and `M39`); instantiated equations and t=0 worked examples replace generic equation blocks and make policy claims auditable; 20 models use two actions at seed 0 (11 leave a never-policy-optimal action unused and 9 leave a grid-optimal action unexercised), an explicit structural limit of the illustrative dynamics rather than evidence of three exercised levers in every model. M20 exercises all three actions at seed 0 in this evidence.
+- **Models.** All 46 model pairs now have distinct `A`/`B` matrices (minimum `max(|ΔA|,|ΔB|) = 0.18` between `M12` and `M39`); instantiated equations and t=0 worked examples replace generic equation blocks and make policy claims auditable; 19 models use two actions at seed 0 (11 leave a never-policy-optimal action unused and 8 leave a grid-optimal action unexercised), an explicit structural limit of the illustrative dynamics rather than evidence of three exercised levers in every model. M20 exercises all three actions at seed 0 in this evidence.
 
 - **Science.** Multi-seed evaluation (seeds 0–4), a 231-point state-contingency grid, scale-free `PG_norm`/chosen-EU-quantile metrics with paired bootstrap intervals, a one-factor sensitivity screen, and explicit design-vs-evaluation wording were added; EFE errors are reported in scientific notation. Recorded criteria are described as post-hoc design targets rather than four independent quality gates.
 
@@ -173,7 +173,7 @@ The v3 release addressed four red-team audits: [`docs/red_team_models.md`](../do
 
 - **Trace uniqueness.** Seed-0 action+observation traces number 46 distinct across 46 models in this checkout; trace uniqueness is computed from the loaded per-model evidence, not assumed.
 
-- **Honest residual limitations.** Thresholds and criteria are post-hoc; distinct actions is implied by the max-share bound at T >= 5 and the EFE check is numerical bookkeeping; 20 models use two actions at seed 0 (11 leave a never-policy-optimal foil unused and 9 leave a grid-optimal action unexercised); M20's key action is reached after remediation; the one-factor sensitivity screen is selected, not a global uncertainty analysis; the bootstrap intervals are descriptive of this fixed authored corpus and exploratory; all models are illustrative hand-authored priors, not empirical forecasts or tests of any a16z thesis.
+- **Honest residual limitations.** Thresholds and criteria are post-hoc; distinct actions is implied by the max-share bound at T >= 5 and the EFE check is numerical bookkeeping; 19 models use two actions at seed 0 (11 leave a never-policy-optimal foil unused and 8 leave a grid-optimal action unexercised); M20's key action is reached after remediation; the one-factor sensitivity screen is selected, not a global uncertainty analysis; the bootstrap intervals are descriptive of this fixed authored corpus and exploratory; all models are illustrative hand-authored priors, not empirical forecasts or tests of any a16z thesis.
 
 ## Caveats
 
@@ -205,7 +205,7 @@ The v3 release addressed four red-team audits: [`docs/red_team_models.md`](../do
 
 [![Interoperability chains: chain mean response rates and coverage matrix](../manuscript/figures/fig_interop_chains.png)](../manuscript/figures/fig_interop_chains.png)
 
-**Figure — Interoperability chains.** **(a)** Chain mean response rate for all chains (section loops solid blue; spanning loops hatched orange), sorted descending with the overall mean edge response rate as a dashed guide; **(b)** coverage matrix showing which chains each of the 46 models appears in (split into Part 1 and Part 2 halves), with a `deg` column giving the number of covering chains. Edge response rate is edge-level and chain mean response rate is the unweighted mean of its edges; the two ranges are distinct. The default run has 11 chains (6 section loops + 5 spanning loops) and mean edge response rate 0.0862 (edge-level range 0.0052–0.2448; chain-mean range 0.0378–0.1317). Generated from `evidence/interop_results.json` (GNN 2026.12.16; PyMDP 1.0.5); a mechanism demonstration, not a causal effect or forecast.
+**Figure — Interoperability chains.** **(a)** Chain mean response rate for all chains (section loops solid blue; spanning loops hatched orange), sorted descending with the overall mean edge response rate as a dashed guide; **(b)** coverage matrix showing which chains each of the 46 models appears in (split into Part 1 and Part 2 halves), with a `deg` column giving the number of covering chains. Edge response rate is edge-level and chain mean response rate is the unweighted mean of its edges; the two ranges are distinct. The default run has 11 chains (6 section loops + 5 spanning loops) and mean edge response rate 0.0915 (edge-level range 0.0052–0.2396; chain-mean range 0.0430–0.1324). Generated from `evidence/interop_results.json` (GNN 2026.12.16; PyMDP 1.0.5); a mechanism demonstration, not a causal effect or forecast.
 
 [PNG](../manuscript/figures/fig_interop_chains.png) · [vector PDF](../manuscript/figures/pdf/fig_interop_chains.pdf) · [`docs/visualization.md`](../docs/visualization.md)
 
@@ -273,22 +273,22 @@ and descriptive distinct-actions count; not four independent quality gates).
 | # | Code | Acts v3 (seed 0) | Distinct / 3 | Seeds 0–4 met | Optimal actions (grid) | Criteria (seed 0) |
 | ---: | --- | --- | ---: | ---: | ---: | --- |
 | 1 | [M01](M01_cost-down-everything/README.md) | 0 / 8 / 4 | 2 / 3 | 5/5 | 3 / 3 | met |
-| 2 | [M02](M02_superhuman-hardware-engineering/README.md) | 3 / 5 / 6 | 3 / 3 | 5/5 | 3 / 3 | met |
+| 2 | [M02](M02_superhuman-hardware-engineering/README.md) | 4 / 5 / 5 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 3 | [M03](M03_machine-ergonomics/README.md) | 5 / 4 / 7 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 4 | [M04](M04_physical-design-loop/README.md) | 1 / 4 / 9 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 5 | [M05](M05_bits-wedge-atoms-prize/README.md) | 9 / 5 / 4 | 3 / 3 | 5/5 | 3 / 3 | met |
-| 6 | [M06](M06_self-improving-harness/README.md) | 5 / 15 / 0 | 2 / 3 | 5/5 | 3 / 3 | met |
+| 6 | [M06](M06_self-improving-harness/README.md) | 9 / 8 / 3 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 7 | [M07](M07_every-team-like-engineering/README.md) | 0 / 6 / 6 | 2 / 3 | 5/5 | 3 / 3 | met |
 | 8 | [M08](M08_enterprise-owns-intelligence/README.md) | 5 / 2 / 5 | 3 / 3 | 5/5 | 3 / 3 | met |
-| 9 | [M09](M09_human-coordination-capability/README.md) | 5 / 3 / 4 | 3 / 3 | 5/5 | 3 / 3 | met |
+| 9 | [M09](M09_human-coordination-capability/README.md) | 9 / 2 / 1 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 10 | [M10](M10_multi-enterprise-agents/README.md) | 6 / 6 / 0 | 2 / 3 | 5/5 | 3 / 3 | met |
 | 11 | [M11](M11_agentic-watercooler/README.md) | 2 / 5 / 5 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 12 | [M12](M12_agents-close-intro-gap/README.md) | 0 / 9 / 3 | 2 / 3 | 5/5 | 3 / 3 | met |
 | 13 | [M13](M13_swarm-at-frontier/README.md) | 6 / 5 / 1 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 14 | [M14](M14_model-the-scientist/README.md) | 2 / 3 / 7 | 3 / 3 | 5/5 | 3 / 3 | met |
-| 15 | [M15](M15_bio-computing-commercial/README.md) | 3 / 3 / 6 | 3 / 3 | 5/5 | 3 / 3 | met |
+| 15 | [M15](M15_bio-computing-commercial/README.md) | 3 / 4 / 5 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 16 | [M16](M16_phase-infinity-convergence/README.md) | 1 / 7 / 4 | 3 / 3 | 5/5 | 3 / 3 | met |
-| 17 | [M17](M17_physical-ai-healthcare/README.md) | 0 / 7 / 5 | 2 / 3 | 5/5 | 2 / 3 | met |
+| 17 | [M17](M17_physical-ai-healthcare/README.md) | 0 / 4 / 8 | 2 / 3 | 5/5 | 2 / 3 | met |
 | 18 | [M18](M18_brain-breakout-year/README.md) | 1 / 7 / 4 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 19 | [M19](M19_world-model-intuition/README.md) | 5 / 0 / 7 | 2 / 3 | 5/5 | 3 / 3 | met |
 | 20 | [M20](M20_ai-mathematical-modeling/README.md) | 6 / 3 / 1 | 3 / 3 | 5/5 | 3 / 3 | met |
@@ -296,7 +296,7 @@ and descriptive distinct-actions count; not four independent quality gates).
 | 22 | [M22](M22_cyber-stack-rebuilt-efficacy/README.md) | 0 / 5 / 7 | 2 / 3 | 5/5 | 2 / 3 | met |
 | 23 | [M23](M23_ai-safety-becomes-security/README.md) | 0 / 9 / 3 | 2 / 3 | 5/5 | 3 / 3 | met |
 | 24 | [M24](M24_security-new-moat/README.md) | 0 / 8 / 8 | 2 / 3 | 5/5 | 2 / 3 | met |
-| 25 | [M25](M25_models-rebuild-software/README.md) | 4 / 5 / 3 | 3 / 3 | 5/5 | 3 / 3 | met |
+| 25 | [M25](M25_models-rebuild-software/README.md) | 3 / 5 / 4 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 26 | [M26](M26_cryptography-built-for-change/README.md) | 1 / 7 / 6 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 27 | [M27](M27_ai-native-programming-verification/README.md) | 5 / 3 / 2 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 28 | [M28](M28_make-agentic-hacking-costly/README.md) | 2 / 4 / 4 | 3 / 3 | 5/5 | 3 / 3 | met |
@@ -304,17 +304,17 @@ and descriptive distinct-actions count; not four independent quality gates).
 | 30 | [M30](M30_specialists-win-ai-native/README.md) | 6 / 1 / 9 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 31 | [M31](M31_build-with-them/README.md) | 4 / 3 / 5 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 32 | [M32](M32_agents-no-skin-in-game/README.md) | 5 / 0 / 5 | 2 / 3 | 5/5 | 3 / 3 | met |
-| 33 | [M33](M33_fundraise-function-call/README.md) | 3 / 9 / 0 | 2 / 3 | 5/5 | 3 / 3 | met |
+| 33 | [M33](M33_fundraise-function-call/README.md) | 4 / 8 / 0 | 2 / 3 | 5/5 | 3 / 3 | met |
 | 34 | [M34](M34_revenue-new-pre-seed/README.md) | 0 / 8 / 6 | 2 / 3 | 5/5 | 2 / 3 | met |
-| 35 | [M35](M35_dming-the-hiring-manager/README.md) | 0 / 10 / 6 | 2 / 3 | 5/5 | 2 / 3 | met |
+| 35 | [M35](M35_dming-the-hiring-manager/README.md) | 0 / 9 / 7 | 2 / 3 | 5/5 | 2 / 3 | met |
 | 36 | [M36](M36_hiring-signal-edit-history/README.md) | 0 / 6 / 6 | 2 / 3 | 5/5 | 2 / 3 | met |
 | 37 | [M37](M37_experiencemaxxing/README.md) | 0 / 4 / 8 | 2 / 3 | 5/5 | 2 / 3 | met |
 | 38 | [M38](M38_imagination-to-products/README.md) | 0 / 7 / 3 | 2 / 3 | 5/5 | 2 / 3 | met |
-| 39 | [M39](M39_proactive-commerce/README.md) | 1 / 7 / 4 | 3 / 3 | 5/5 | 3 / 3 | met |
-| 40 | [M40](M40_agentic-mechanism-design/README.md) | 7 / 1 / 7 | 3 / 3 | 5/5 | 3 / 3 | met |
+| 39 | [M39](M39_proactive-commerce/README.md) | 1 / 8 / 3 | 3 / 3 | 5/5 | 3 / 3 | met |
+| 40 | [M40](M40_agentic-mechanism-design/README.md) | 6 / 1 / 8 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 41 | [M41](M41_tiny-social-network/README.md) | 5 / 6 / 1 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 42 | [M42](M42_offline-world-online/README.md) | 0 / 10 / 4 | 2 / 3 | 5/5 | 2 / 3 | met |
-| 43 | [M43](M43_research-media-as-access/README.md) | 1 / 8 / 3 | 3 / 3 | 5/5 | 3 / 3 | met |
+| 43 | [M43](M43_research-media-as-access/README.md) | 3 / 6 / 3 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 44 | [M44](M44_new-media-gets-old/README.md) | 0 / 3 / 9 | 2 / 3 | 5/5 | 2 / 3 | met |
 | 45 | [M45](M45_vibe-coding-to-vibe-crafting/README.md) | 3 / 3 / 6 | 3 / 3 | 5/5 | 3 / 3 | met |
 | 46 | [M46](M46_fourth-age-of-orality/README.md) | 4 / 1 / 7 | 3 / 3 | 5/5 | 3 / 3 | met |

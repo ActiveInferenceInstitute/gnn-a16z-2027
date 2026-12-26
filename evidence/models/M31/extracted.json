@@ -42,34 +42,34 @@
       [
         [
           0.1,
-          0.06,
+          0.04,
           0.06
         ],
         [
           0.78,
-          0.56,
+          0.6,
           0.6
         ],
         [
           0.12,
-          0.38,
+          0.36,
           0.34
         ]
       ],
       [
         [
           0.66,
-          0.08,
+          0.06,
           0.1
         ],
         [
           0.24,
-          0.18,
+          0.24,
           0.62
         ],
         [
           0.1,
-          0.74,
+          0.7,
           0.28
         ]
       ]
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Design-Partner Discovery Loop",
-    "model_annotation": "An illustrative 3x3x3 categorical POMDP of the design-partner-first playbook in \"Build with them, not for them\", where a pre-seed or seed founder chooses the next cycle of the discovery loop. Hidden state s is the product's evidence position: speculative whiteboard build (s[0]), partner-shaped learning with a committed design partner (s[1]), or validated pull with paid contracts and expansion (s[2]); observations o are noisy readouts of thin or no sign-up (o[0]), partner engagement with real documents and fast fixes (o[1]), and paid pull and expansion (o[2]). The likelihood encodes the essay's design-partner risks strongly: friendly uncommitted prospects can emit an engagement-like signal from speculative build (0.34) and free pilots can mimic paid pull (0.12); partner-shaped learning still meets declines from other prospects (0.20) and some early conversions (0.18); validated pull shows ongoing workflow requests (0.18) and occasional churn (0.12). Actions u are whiteboard building from the founder's own product vision (u[0]), co-building with a design partner (u[1]), and testing paid pull against agreed success metrics (u[2]); co-building moves speculative build into partner-shaped learning (0.78), paid-pull testing converts partner learning into validated pull (0.74) but stalls from speculative build (0.66), and vision-led building sustains validated pull against roadmap capture by the loudest partner (0.76) even though it is the old failed playbook before pull exists. C = (-2.6, 0.6, 2.4) orders o[0] < o[1] < o[2], while D = (0.66, 0.20, 0.14) starts near speculative build with meaningful uncertainty; the habit prior E = (0.48, 0.34, 0.18) leans toward the old build-first playbook, and this is an illustrative model, not an empirical forecast.",
+    "model_annotation": "An illustrative 3x3x3 categorical POMDP of the design-partner-first playbook in \"Build with them, not for them\", where a pre-seed or seed founder runs the next cycle of the discovery loop. Hidden state s is the product's evidence position: speculative whiteboard build (s[0]), partner-shaped learning with a committed design partner (s[1]), or validated pull with paid contracts and expansion (s[2]); observations o are noisy readouts of thin or no sign-up (o[0]), partner engagement with real documents and fast fixes (o[1]), and paid pull and expansion (o[2]). The likelihood encodes the essay's partner risks: friendly uncommitted prospects emit engagement-like signals from speculative build (0.34) and free pilots mimic paid pull (0.12), partner-shaped learning still meets declines (0.20) and early conversions (0.18), and validated pull shows ongoing workflow requests (0.18) and occasional churn (0.12). With C = (-2.6, 0.6, 2.4), co-building moves speculative build into partner-shaped learning (s0->s1 = 0.78), paid-pull testing converts partner learning into validated pull (s1->s2 = 0.70) but stalls from speculative guesses (s0->s0 = 0.66), and vision-led whiteboard building sustains validated pull against roadmap capture by the loudest partner (s2->s2 = 0.76) while over-customization erodes it (s2->s1 = 0.60). The prior D = (0.66, 0.20, 0.14) starts near speculative build, E = (0.48, 0.34, 0.18) leans toward the old build-first playbook, and the model is illustrative, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,7 +289,8 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 12
+      "num_timesteps": 12,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
@@ -330,34 +331,34 @@
         [
           [
             0.1,
-            0.06,
+            0.04,
             0.06
           ],
           [
             0.78,
-            0.56,
+            0.6,
             0.6
           ],
           [
             0.12,
-            0.38,
+            0.36,
             0.34
           ]
         ],
         [
           [
             0.66,
-            0.08,
+            0.06,
             0.1
           ],
           [
             0.24,
-            0.18,
+            0.24,
             0.62
           ],
           [
             0.1,
-            0.74,
+            0.7,
             0.28
           ]
         ]
@@ -478,34 +479,34 @@
         [
           [
             0.1,
-            0.06,
+            0.04,
             0.06
           ],
           [
             0.78,
-            0.56,
+            0.6,
             0.6
           ],
           [
             0.12,
-            0.38,
+            0.36,
             0.34
           ]
         ],
         [
           [
             0.66,
-            0.08,
+            0.06,
             0.1
           ],
           [
             0.24,
-            0.18,
+            0.24,
             0.62
           ],
           [
             0.1,
-            0.74,
+            0.7,
             0.28
           ]
         ]
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model for the Design-Partner Discovery Loop:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with s in {s0=speculative whiteboard build, s1=partner-shaped learning, s2=validated pull},\n# o in {o0=thin or no sign-up, o1=partner engagement, o2=paid pull and expansion},\n# u in {u0=build from whiteboard/product vision, u1=co-build with design partner, u2=test paid pull}.\n# A[o, s] = P(o | s) is the noisy readout of the evidence position; B[u, s', s] = P(s' | s, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1})\n#    (equivalently q(s_t) propto A[o_t, :] * B[u_{t-1}] q(s_{t-1}) elementwise).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.6 q(o0 | u) + 0.6 q(o1 | u) + 2.4 q(o2 | u), with C = (-2.6, 0.6, 2.4).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.48, 0.34, 0.18).\n# Mechanism: co-building is the move from speculative build to partner-shaped\n# learning and sustains validated pull when it protects the product vision;\n# testing paid pull converts partner learning into validated contracts but\n# stalls from guesses and erodes pull under repeated selling pressure;\n# vision-led whiteboard building is the old failed playbook before a partner\n# exists yet preserves validated pull once the loudest partner threatens\n# roadmap capture. Exact t=0/t=1 worked values are generated in\n# evidence/worked_examples/M31.json and the manuscript table."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over\n# observations [o0=thin or no sign-up, o1=partner engagement with real documents and fast fixes, o2=paid pull and expansion]\n# for hidden states [s0=speculative whiteboard build, s1=partner-shaped learning, s2=validated pull].\n# Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and\n# q(o|u) = sum_s' A[o,s'] q(s'|u).\n# Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].\n# Bayesian belief update after observing o_t:\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).\n# Pragmatic value with C = (-2.6, 0.6, 2.4) substituted:\n#   EU(u) = -2.6 q(o0|u) + 0.6 q(o1|u) + 2.4 q(o2|u).\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior with gamma = 16 and E = (0.48, 0.34, 0.18):\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).\n# Mechanism: co-building is the move from speculative build to partner-shaped\n# learning and partially converts to paid pull when it protects the product\n# vision; testing paid pull converts partner learning into validated contracts\n# and can stall in procurement or erode pull under repeated selling pressure;\n# vision-led whiteboard building is the old failed playbook before a partner\n# exists yet preserves validated pull once the loudest partner threatens\n# roadmap capture.\n# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M31.json\n# and the manuscript table."
   },
   "error": null,
   "meta": {

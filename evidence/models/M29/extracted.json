@@ -6,12 +6,12 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.66,
+        0.64,
         0.18,
         0.02
       ],
       [
-        0.26,
+        0.28,
         0.62,
         0.16
       ],
@@ -59,23 +59,23 @@
       [
         [
           0.62,
-          0.1,
+          0.08,
           0.16
         ],
         [
           0.26,
-          0.22,
-          0.5
+          0.2,
+          0.54
         ],
         [
           0.12,
-          0.68,
-          0.34
+          0.72,
+          0.3
         ]
       ]
     ],
     "C_vector": [
-      -2.0,
+      -2,
       0.6,
       2.6
     ],
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "AI-Native Student Venture Launch",
-    "model_annotation": "This venture model captures the student-entrepreneurship thesis in \"The billion $ lemonade stand\". A young AI-native founder chooses how to pursue and scale a venture whose attraction state is hidden: a passion experiment before market pull (s[0]), a niche product launched and serving an engaged audience (s[1]), or a global breakout business (s[2]). Observations are tiny lemonade-stand traction (o[0]), niche traction (o[1]), and breakout traction (o[2]); friends-and-family enthusiasm can masquerade as niche traction, niche-community spillover can look like breakout traction, and a breakout leaves a visible niche core. With C = (-2.0, 0.6, 2.6), breakout above niche above local lemonade-stand traction, the actions are build a small lemonade stand (u[0]), launch a niche passion product with the agent fleet (u[1]), and scale the niche product globally (u[2]); a niche launch moves a passion experiment to a launched niche, scaling converts a launched niche into breakout, premature scaling from a passion experiment burns focus, and keeping a community-rooted small stand sustains an already global breakout while over-scaling can fragment it. The prior D = (0.62, 0.24, 0.14) starts mostly in the passion-experiment state with agents ready to launch, and the habit prior E = (0.46, 0.36, 0.18) reflects a student founder's familiarity with small local stands; numbers are illustrative, not a forecast.",
+    "model_annotation": "This venture model captures the student-entrepreneurship thesis in \"The billion $ lemonade stand\". A young AI-native founder chooses how to pursue and scale a venture whose attraction state is a passion experiment before market pull (s[0]), a niche product launched and serving an engaged audience (s[1]), or a global breakout business (s[2]). Observations are tiny lemonade-stand traction (o[0]), niche traction (o[1]), and breakout traction (o[2]); friends-and-family enthusiasm can masquerade as niche traction (0.28), a viral moment can mimic breakout (0.08), niche spillover can mimic breakout (0.20), and a breakout retains a niche core (0.16). With C = (-2.0, 0.6, 2.6), a niche launch converts a passion experiment into a launched niche (s0->s1 = 0.60), scaling converts a launched niche into breakout (s1->s2 = 0.72) but stalls from a passion experiment (s0->s0 = 0.62) and fragments an existing breakout (s2->s1 = 0.54), while a community-rooted small stand sustains breakout (s2->s2 = 0.66) but dilutes earlier-stage ventures. The prior D = (0.62, 0.24, 0.14) starts mostly in the passion-experiment state and E = (0.46, 0.36, 0.18) leans toward niche launching with a local-stand legacy habit; numbers are illustrative, not a forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,12 +295,12 @@
     "matrices": {
       "A": [
         [
-          0.66,
+          0.64,
           0.18,
           0.02
         ],
         [
-          0.26,
+          0.28,
           0.62,
           0.16
         ],
@@ -348,23 +348,23 @@
         [
           [
             0.62,
-            0.1,
+            0.08,
             0.16
           ],
           [
             0.26,
-            0.22,
-            0.5
+            0.2,
+            0.54
           ],
           [
             0.12,
-            0.68,
-            0.34
+            0.72,
+            0.3
           ]
         ]
       ],
       "C": [
-        -2.0,
+        -2,
         0.6,
         2.6
       ],
@@ -443,12 +443,12 @@
     "initial_parameterization": {
       "A": [
         [
-          0.66,
+          0.64,
           0.18,
           0.02
         ],
         [
-          0.26,
+          0.28,
           0.62,
           0.16
         ],
@@ -496,23 +496,23 @@
         [
           [
             0.62,
-            0.1,
+            0.08,
             0.16
           ],
           [
             0.26,
-            0.22,
-            0.5
+            0.2,
+            0.54
           ],
           [
             0.12,
-            0.68,
-            0.34
+            0.72,
+            0.3
           ]
         ]
       ],
       "C": [
-        -2.0,
+        -2,
         0.6,
         2.6
       ],
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=18",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over\n# o[0]=lemonade-stand traction, o[1]=niche traction, o[2]=breakout traction, for\n# s[0]=passion experiment, s[1]=niche product launched, s[2]=global breakout.\n# Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and\n# q(o|u) = sum_s' A[o,s'] q(s'|u).\n# Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].\n# Bayesian belief update after observing o_t:\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).\n# Pragmatic value with C = (-2.0, 0.6, 2.6) substituted:\n#   EU(u) = -2.0 q(o0|u) + 0.6 q(o1|u) + 2.6 q(o2|u).\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior with gamma = 16 and E = (0.46, 0.36, 0.18):\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).\n# Mechanism: niche launches convert a passion experiment into a launched niche,\n# scaling converts a launched niche into global breakout but stalls if premature\n# and fragments an existing breakout, and keeping a community-rooted small\n# lemonade stand sustains a breakout while diluting earlier-stage ventures.\n# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M29.json\n# and the manuscript table."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over\n# observations [o0=lemonade-stand traction, o1=niche traction, o2=breakout traction]\n# for hidden states [s0=passion experiment, s1=niche product launched, s2=global breakout business].\n# Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and\n# q(o|u) = sum_s' A[o,s'] q(s'|u).\n# Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].\n# Bayesian belief update after observing o_t:\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).\n# Pragmatic value with C = (-2, 0.6, 2.6) substituted:\n#   EU(u) = -2 q(o0|u) + 0.6 q(o1|u) + 2.6 q(o2|u).\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior with gamma = 16 and E = (0.46, 0.36, 0.18):\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).\n# Mechanism: niche launches convert a passion experiment into a launched niche,\n# scaling converts a launched niche into global breakout but stalls if premature\n# and fragments an existing breakout, and keeping a community-rooted small\n# lemonade stand sustains a breakout while diluting earlier-stage ventures.\n# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M29.json\n# and the manuscript table."
   },
   "error": null,
   "meta": {

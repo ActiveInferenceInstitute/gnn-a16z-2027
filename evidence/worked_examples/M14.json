@@ -82,9 +82,9 @@
           0.01105704353932403
         ],
         "neg_efe": 0.0879841274914658,
-        "policy_probability": 0.04375310933524401,
+        "policy_probability": 0.03233126233870157,
         "pymdp_neg_efe": 0.08798424899578094,
-        "pymdp_policy_probability": 0.043753184378147125
+        "pymdp_policy_probability": 0.03233131393790245
       },
       {
         "index": 1,
@@ -129,9 +129,9 @@
           0.01449714291542415
         ],
         "neg_efe": 0.2646305846136087,
-        "policy_probability": 0.3492085637377272,
+        "policy_probability": 0.3184232426648178,
         "pymdp_neg_efe": 0.26463058590888977,
-        "pymdp_policy_probability": 0.3492085039615631
+        "pymdp_policy_probability": 0.31842315196990967
       },
       {
         "index": 2,
@@ -176,9 +176,9 @@
           0.013876994207739652
         ],
         "neg_efe": 0.31879184348485745,
-        "policy_probability": 0.6070383269270287,
+        "policy_probability": 0.6492454949964805,
         "pymdp_neg_efe": 0.31879186630249023,
-        "pymdp_policy_probability": 0.6070383191108704
+        "pymdp_policy_probability": 0.6492455005645752
       }
     ],
     "selected_action_index": 2,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 2,
     "highest_policy_probability_action_label": "Run closed-loop R&D",
     "max_abs_efe_error": 1.2150431515089988e-07,
-    "max_abs_policy_probability_error": 7.50429031137756e-08,
-    "interpretation": "At t=0 the observation o_1='Trace-trained progress' (C=+0.2500) updates the prior D=(0.5600, 0.2600, 0.1800) to q_0=(0.3218, 0.4483, 0.2299). Action u_2='Run closed-loop R&D' has the highest computed policy probability (0.607038), combining EU=+0.236223 and IG=+0.082569 (neg-EFE=+0.318792). The sampled action was the same, u_2='Run closed-loop R&D' (policy probability 0.607038). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 9.069490813917724e-08,
+    "interpretation": "At t=0 the observation o_1='Trace-trained progress' (C=+0.2500) updates the prior D=(0.5600, 0.2600, 0.1800) to q_0=(0.3218, 0.4483, 0.2299). Action u_2='Run closed-loop R&D' has the highest computed policy probability (0.649245), combining EU=+0.236223 and IG=+0.082569 (neg-EFE=+0.318792). The sampled action was the same, u_2='Run closed-loop R&D' (policy probability 0.649245). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 2,

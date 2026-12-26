@@ -4,7 +4,7 @@
     "file": "ideas/M13_swarm-at-frontier/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-nb6pct0n",
+    "render_dir": "gnn-render-s1641j_1",
     "artifact": "Frontier-Task_Swarm_Allocator_pymdp.py"
   },
   "error": null,

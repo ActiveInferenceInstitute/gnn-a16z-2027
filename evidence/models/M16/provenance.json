@@ -1,7 +1,7 @@
 {
   "code": "M16",
   "model_file": "ideas/M16_phase-infinity-convergence/model.gnn.md",
-  "model_file_sha256": "c32522b86f722aad9dfcdb3b2731fec0a7cda8ac8dffdc748e926932b82353be",
+  "model_file_sha256": "68614b6c7fb7cf6971db675c25eddfe39d658a2762ae2bf98341dda1a5b660cc",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Phase-Infinity_Evidence_Loop_pymdp.py",
-    "artifact_sha256": "533eb2d35a2bff57d09a0ab637f8a53c0c30f7de0523beafdf87e25bc77452f2",
+    "artifact_sha256": "807994a894b2e61926ed0bee0c3748d7ffe1b9363f8d685847e137c94f6ff3d3",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.5561,
-    "artifact_sha256": "533eb2d35a2bff57d09a0ab637f8a53c0c30f7de0523beafdf87e25bc77452f2",
+    "runtime_seconds": 2.0458,
+    "artifact_sha256": "807994a894b2e61926ed0bee0c3748d7ffe1b9363f8d685847e137c94f6ff3d3",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

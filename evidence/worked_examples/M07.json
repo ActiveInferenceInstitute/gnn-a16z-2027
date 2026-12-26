@@ -43,48 +43,48 @@
         "index": 0,
         "action_label": "Simulate candidates",
         "predicted_next_state": [
-          0.2279663932323456,
-          0.544773125052452,
+          0.2195630317926407,
+          0.553176486492157,
           0.2272605115175247
         ],
         "predicted_observation": [
-          0.27657345350980755,
-          0.5252652255535126,
-          0.1981613507390022
+          0.2740524450778961,
+          0.52761816675663,
+          0.1983294179677963
         ],
-        "expected_utility": -0.25634945205926896,
+        "expected_utility": -0.25125701502680786,
         "expected_utility_terms": [
-          -0.5808042523705959,
-          -0.13131630638837816,
-          0.45577110669970505
+          -0.5755101346635818,
+          -0.1319045416891575,
+          0.45615766132593144
         ],
-        "info_gain": 0.1763175264853759,
+        "info_gain": 0.17536212303980847,
         "info_gain_terms": [
           [
-            0.08236655066594223,
-            -0.024842754370940683,
-            -0.016341593623189342
+            0.0804160162484694,
+            -0.0243195308743987,
+            -0.01575037358005448
           ],
           [
-            -0.018544624170902503,
-            0.09564518600873818,
-            -0.03953113351255834
+            -0.017614985185697516,
+            0.09543929729206435,
+            -0.0401784358528315
           ],
           [
-            -0.023119353973152013,
-            -0.04003235784226899,
-            0.16071760730370735
+            -0.022911252730350787,
+            -0.040316766969305834,
+            0.16059815469191355
           ]
         ],
         "info_gain_by_observation": [
-          0.04070257252188771,
-          0.030770073795528513,
-          0.10484488016795968
+          0.039889778332421105,
+          0.030802999448359816,
+          0.10466934525902757
         ],
-        "neg_efe": -0.08003192557389305,
-        "policy_probability": 0.02827246733044977,
-        "pymdp_neg_efe": -0.0800318717956543,
-        "pymdp_policy_probability": 0.028272489085793495
+        "neg_efe": -0.07589489198699939,
+        "policy_probability": 0.030148889764430798,
+        "pymdp_neg_efe": -0.0758948028087616,
+        "pymdp_policy_probability": 0.030148928984999657
       },
       {
         "index": 1,
@@ -129,9 +129,9 @@
           0.1281121359053129
         ],
         "neg_efe": 0.16206767205567393,
-        "policy_probability": 0.946315964318112,
+        "policy_probability": 0.9444886120558964,
         "pymdp_neg_efe": 0.16206768155097961,
-        "pymdp_policy_probability": 0.9463160037994385
+        "pymdp_policy_probability": 0.9444886445999146
       },
       {
         "index": 2,
@@ -176,9 +176,9 @@
           0.1226170361208495
         ],
         "neg_efe": -0.04059973712770104,
-        "policy_probability": 0.025411568351438152,
+        "policy_probability": 0.025362498179672732,
         "pymdp_neg_efe": -0.040599897503852844,
-        "pymdp_policy_probability": 0.02541150338947773
+        "pymdp_policy_probability": 0.02536243200302124
       }
     ],
     "selected_action_index": 1,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Run small live pilot",
     "max_abs_efe_error": 1.6037615180319875e-07,
-    "max_abs_policy_probability_error": 6.496196042204971e-08,
-    "interpretation": "At t=0 the observation o_1='Promising but unconfirmed signal' (C=-0.2500) updates the prior D=(0.5000, 0.3400, 0.1600) to q_0=(0.4202, 0.4857, 0.0941). Action u_1='Run small live pilot' has the highest computed policy probability (0.946316), combining EU=-0.055678 and IG=+0.217746 (neg-EFE=+0.162068). The sampled action was the same, u_1='Run small live pilot' (policy probability 0.946316). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 6.617665149200036e-08,
+    "interpretation": "At t=0 the observation o_1='Promising but unconfirmed signal' (C=-0.2500) updates the prior D=(0.5000, 0.3400, 0.1600) to q_0=(0.4202, 0.4857, 0.0941). Action u_1='Run small live pilot' has the highest computed policy probability (0.944489), combining EU=-0.055678 and IG=+0.217746 (neg-EFE=+0.162068). The sampled action was the same, u_1='Run small live pilot' (policy probability 0.944489). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,

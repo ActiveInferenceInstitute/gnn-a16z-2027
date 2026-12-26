@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M09: Coordinatio
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Phone the human with authority`, `Request access and set up meetings`, and `Parallelize outreach as a swarm`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.795417, 0.171849, 0.0327332)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.780096, 0.168539, 0.0513644)
 \qquad \text{(M09.1)}
 $$
 
@@ -94,18 +94,18 @@ $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Stalled and misaligned” (index 0, C = -2.200); the prior is `D = (0.5400, 0.3000, 0.1600)` and the posterior after that observation is `q0 = (0.7954, 0.1718, 0.0327)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.594. Values are copied from [`evidence/worked_examples/M09.json`](../../evidence/worked_examples/M09.json).
+At `t = 0` the observation is `o0` — “Stalled and misaligned” (index 0, C = -2.200); the prior is `D = (0.5400, 0.3000, 0.1600)` and the posterior after that observation is `q0 = (0.7801, 0.1685, 0.0514)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.623. Values are copied from [`evidence/worked_examples/M09.json`](../../evidence/worked_examples/M09.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **u0 — Phone the human with authority** (selected) | (0.154, 0.482, 0.363) | (0.283, 0.382, 0.335) | +0.223 | +0.176 | +0.399 | 0.360 | 0.9999 | yes (max \|Δ\| = 6.58e-08) |
-| u1 — Request access and set up meetings | (0.467, 0.341, 0.192) | (0.451, 0.339, 0.210) | -0.448 | +0.210 | -0.238 | 0.420 | 4.34e-05 | yes (max \|Δ\| = 2.66e-07) |
-| u2 — Parallelize outreach as a swarm | (0.542, 0.252, 0.205) | (0.482, 0.315, 0.204) | -0.534 | +0.221 | -0.313 | 0.220 | 6.88e-06 | yes (max \|Δ\| = 1.27e-07) |
+| **u0 — Phone the human with authority** (selected) | (0.155, 0.480, 0.364) | (0.305, 0.367, 0.328) | +0.156 | +0.160 | +0.316 | 0.360 | 0.9999 | yes (max \|Δ\| = 8.53e-08) |
+| u1 — Request access and set up meetings | (0.463, 0.341, 0.196) | (0.460, 0.332, 0.208) | -0.473 | +0.194 | -0.278 | 0.420 | 8.59e-05 | yes (max \|Δ\| = 8.37e-08) |
+| u2 — Parallelize outreach as a swarm | (0.535, 0.254, 0.210) | (0.490, 0.307, 0.203) | -0.556 | +0.204 | -0.353 | 0.220 | 1.36e-05 | yes (max \|Δ\| = 1.28e-07) |
 
-Highest policy probability at t = 0: u0 — Phone the human with authority, `q(π=u0) = 0.9999`, with EU = +0.223, IG = +0.176, and neg-EFE = +0.399 (neg-EFE = EU + IG).
-Sampled action at t = 0: u0 — Phone the human with authority (matches highest-probability action: yes). Max |Δneg-EFE| = 2.66e-07; max |Δq(π)| = 6.58e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u0 — Phone the human with authority, `q(π=u0) = 0.9999`, with EU = +0.156, IG = +0.160, and neg-EFE = +0.316 (neg-EFE = EU + IG).
+Sampled action at t = 0: u0 — Phone the human with authority (matches highest-probability action: yes). Max |Δneg-EFE| = 1.28e-07; max |Δq(π)| = 6.59e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u0` (“Phone the human with authority”) and observation `o0` (“Stalled and misaligned”), the predicted next state is `p1 = (0.1544, 0.4823, 0.3632)`, the unnormalized update is `(0.1112, 0.1351, 0.0363)`, and the posterior is `q1 = (0.3935, 0.4779, 0.1285)`. PyMDP's committed `simulation.beliefs[1]` is `(0.3935, 0.4779, 0.1285)`, with maximum absolute error 5.11e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u0` (“Phone the human with authority”) and observation `o0` (“Stalled and misaligned”), the predicted next state is `p1 = (0.1553, 0.4804, 0.3643)`, the unnormalized update is `(0.1118, 0.1345, 0.0583)`, and the posterior is `q1 = (0.3671, 0.4415, 0.1914)`. PyMDP's committed `simulation.beliefs[1]` is `(0.3671, 0.4415, 0.1914)`, with maximum absolute error 1.76e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,7 +115,7 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The change agent must infer whether the organization is coordination blocked (s[0]), in human coordination in progress (s[1]), or coordination unlocked and diffusing (s[2]), observing only noisy signals of stalled misalignment (o[0]), responsive engagement (o[1]), or aligned adoption (o[2]). Because responsive meetings appear across all three states (0.24/0.52/0.26) and negotiation friction can look stalled, a reply or meeting never proves that authority and incentives have shifted, so the state must be inferred from sequences of signals.
+The change agent must infer whether the organization is coordination blocked (s[0]), in human coordination in progress (s[1]), or coordination unlocked and diffusing (s[2]), observing only noisy signals of stalled misalignment (o[0]), responsive engagement (o[1]), or aligned adoption (o[2]). Because responsive meetings appear across all three states (0.24/0.52/0.22) and diffusing work can still yield stalled readouts (o[0] 0.16 in s2) when credit disputes reopen, a reply or meeting never proves that authority and incentives have shifted, so the state must be inferred from sequences of signals.
 
 ### Epistemic value
 
@@ -127,7 +127,7 @@ C = (-2.2, 0.15, 2.35) prefers aligned adoption o[2] over responsive engagement 
 
 ### Policy reading
 
-The intended policy is belief-contingent: escalate to the human with authority when coordination looks blocked, build alignment through access requests and meetings when engagement is credible but adoption uncertain, and parallelize swarm outreach once diffusion is credible; interrupting diffusion with calls or unaligned swarm outreach from blocked work are the diagnostic failure modes. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M09.json and the manuscript table.
+The intended policy is belief-contingent: escalate to the human with authority when coordination looks blocked, build alignment through access requests and meetings when engagement is credible but adoption uncertain, and parallelize swarm outreach once diffusion is credible; interrupting diffusion with calls or unaligned swarm outreach from blocked work are the diagnostic failure modes. The institutional implication is to give change agents a map of who controls incentives, comp, and access and to protect diffusing periods from unnecessary escalation. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M09.json and the manuscript table.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ The intended policy is belief-contingent: escalate to the human with authority w
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Phone the human with authority = 5; u1 Request access and set up meetings = 3; u2 Parallelize outreach as a swarm = 4 |
+| Action counts (seed 0) | u0 Phone the human with authority = 9; u1 Request access and set up meetings = 2; u2 Parallelize outreach as a swarm = 1 |
 | Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.981 |
-| Max single-action share | 0.417 |
-| Preference gain | +0.681 |
-| Mean chosen expected utility (EU) | 0.293 |
-| Mean chosen information gain (IG) | 0.191 |
-| Mean chosen neg-EFE | 0.485 |
-| Policy entropy (normalized mean) | 0.574 |
-| Belief entropy, initial → final | 0.543 → 0.597 (reduction -0.054) |
-| EFE recomputation max abs error | 2.66e-07 |
+| Normalized action entropy | 0.657 |
+| Max single-action share | 0.750 |
+| Preference gain | +0.711 |
+| Mean chosen expected utility (EU) | 0.209 |
+| Mean chosen information gain (IG) | 0.171 |
+| Mean chosen neg-EFE | 0.380 |
+| Policy entropy (normalized mean) | 0.587 |
+| Belief entropy, initial → final | 0.588 → 0.601 (reduction -0.013) |
+| EFE recomputation max abs error | 2.06e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.417 ≤ 0.8); preference-gain check met (PG +0.681 > 0); EFE-consistency check met (max |Δneg-EFE| 2.66e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.750 ≤ 0.8); preference-gain check met (PG +0.711 > 0); EFE-consistency check met (max |Δneg-EFE| 2.06e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,11 +161,11 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 2 | 3 |
-| Max single-action share (behavioral criterion) | 0.917 (not met) | 0.417 (met) |
-| Normalized action entropy | 0.261 | 0.981 |
-| Preference gain (raw nats) | +0.952 | +0.681 |
-| Mean chosen EU (raw nats) | 1.103 | 0.293 |
-| Mean chosen IG | 0.211 | 0.191 |
+| Max single-action share (behavioral criterion) | 0.917 (not met) | 0.750 (met) |
+| Normalized action entropy | 0.261 | 0.657 |
+| Preference gain (raw nats) | +0.952 | +0.711 |
+| Mean chosen EU (raw nats) | 1.103 | 0.209 |
+| Mean chosen IG | 0.211 | 0.171 |
 
 Per-model analysis: [`evidence/active_inference/M09.json`](../../evidence/active_inference/M09.json). Recomputed from `evidence/models/M09/extracted.json`, `evidence/models/M09/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M09.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.946–0.981 (mean 0.974); preference gain +0.511–+1.636 (mean +0.846); max action share 0.417–0.500 (mean 0.433).
+Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.657–0.946 (mean 0.861); preference gain +0.528–+1.103 (mean +0.721); max action share 0.500–0.750 (mean 0.567).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 5 / 3 / 4 | 3 | 0.981 | +0.681 | 0.417 | met |
-| 1 | 5 / 4 / 3 | 3 | 0.981 | +0.706 | 0.417 | met |
-| 2 | 5 / 4 / 3 | 3 | 0.981 | +0.511 | 0.417 | met |
-| 3 | 5 / 4 / 3 | 3 | 0.981 | +0.694 | 0.417 | met |
-| 4 | 3 / 3 / 6 | 3 | 0.946 | +1.636 | 0.500 | met |
+| 0 | 9 / 2 / 1 | 3 | 0.657 | +0.711 | 0.750 | met |
+| 1 | 7 / 4 / 1 | 3 | 0.808 | +0.736 | 0.583 | met |
+| 2 | 6 / 3 / 3 | 3 | 0.946 | +0.528 | 0.500 | met |
+| 3 | 6 / 3 / 3 | 3 | 0.946 | +0.528 | 0.500 | met |
+| 4 | 6 / 3 / 3 | 3 | 0.946 | +1.103 | 0.500 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Phone the human with authority | u1 — Request access and set up meetings | u2 — Parallelize outreach as a swarm |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 176 (76.2%) | 47 (20.3%) | 8 (3.5%) |
-| Best-IG grid points | 0 | 30 | 201 |
-| Observed seed-0 action counts | 5 | 3 | 4 |
+| Policy-argmax grid points (of 231) | 180 (77.9%) | 45 (19.5%) | 6 (2.6%) |
+| Best-IG grid points | 0 | 33 | 198 |
+| Observed seed-0 action counts | 9 | 2 | 1 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.589); grid-optimal actions: u0 (Phone the human with authority), u1 (Request access and set up meetings), u2 (Parallelize outreach as a swarm); observed seed-0 actions: u0 (Phone the human with authority), u1 (Request access and set up meetings), u2 (Parallelize outreach as a swarm); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.553); grid-optimal actions: u0 (Phone the human with authority), u1 (Request access and set up meetings), u2 (Parallelize outreach as a swarm); observed seed-0 actions: u0 (Phone the human with authority), u1 (Request access and set up meetings), u2 (Parallelize outreach as a swarm); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,19 +203,20 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.212 | 0.150 | -0.062 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.756 | 0.548 | -0.208 |
+| Normalized preference gain `PG / range(C)` | 0.212 | 0.156 | -0.055 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.756 | 0.529 | -0.227 |
 | Preference range `max C - min C` (raw nats) | 4.500 | 4.550 | +0.050 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
 ### Parameter sensitivity (seed 0)
 
-Recorded criteria were not met under 1 of 7 seed-0 one-factor perturbations:
+Recorded criteria were not met under 2 of 7 seed-0 one-factor perturbations:
 
-- `a_mix_uniform_0.2`: lost `max_action_share` (action counts `10 / 2 / 0`, distinct actions 2, max share 0.833, preference gain +0.543).
+- `a_mix_uniform_0.2`: lost `max_action_share` (action counts `11 / 1 / 0`, distinct actions 2, max share 0.917, preference gain +0.370).
+- `b_mix_uniform_0.2`: lost `max_action_share` (action counts `11 / 1 / 0`, distinct actions 2, max share 0.917, preference gain +0.711).
 
-The other 6 perturbation(s) preserved the recorded criteria. This is a selected one-factor fragility screen, not a global sensitivity analysis or posterior predictive check; see [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
+The other 5 perturbation(s) preserved the recorded criteria. This is a selected one-factor fragility screen, not a global sensitivity analysis or posterior predictive check; see [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
 ## Idea and request
 
@@ -283,6 +284,58 @@ model card is the structured summary from `section.yaml`.
 | 1 | Request access and set up meetings | Request access to documents and systems, set up meetings, and persuade stakeholders; slow from blocked work but the strongest alignment route once coordination is under way. |
 | 2 | Parallelize outreach as a swarm | Run parallel outreach across many stakeholders and teams at once; amplifies diffusion once coordination is unlocked but triggers organizational antibodies from a blocked start. |
 
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Anish Acharya's claim that human coordination is a model capability and the most important applied-AI hill climb for 2027: most enterprise work already clears the intelligence threshold, so diffusion depends on model-mind qualities such as persuasiveness, conscientiousness, openness, and appetite for risk. The essay's operating picture is an agent pursuing a long-horizon reorganization that phones the specific person who can change a comp plan or resolve who gets credit for renewals, requests access and sets up meetings, and then parallelizes change like terraforming nanobots. The model keeps the choice among those three coordination levers and the distinction between polite engagement, aligned adoption, and stalled conflict, while abstracting away organizational politics, legal and compliance vetoes, persuasion ethics, and multi-company diffusion.
+
+### Modeling choices
+
+- Decision maker: an enterprise change agent pursuing a long-horizon reorganization or diffusion objective, because the essay's inversion makes the model the actor calling humans and tools rather than a tool waiting to be invoked.
+- States s[0..2]: coordination blocked, human coordination in progress, and coordination unlocked and diffusing, capturing the essay's progression from unresolved comp-plan or credit conflicts to human brokerage to terraform-like parallel spread.
+- Observations o[0..2]: stalled and misaligned, responsive engagement, and aligned adoption, chosen because a reply or meeting is observable but does not establish that authority and incentives have actually shifted.
+- Actions u[0..2]: phone the human with authority, request access and set up meetings, and parallelize outreach as a swarm, matching the three concrete coordination moves the essay names without inventing an autonomous-push action.
+- Preference and priors: C ranks aligned adoption above responsive engagement above stalled misalignment; D starts mostly blocked; E over-weights familiar meetings and access requests because agents and enterprises default to those routines before trusting swarm diffusion.
+- Horizon 12: a medium-horizon decision window long enough for escalation, coalition meetings, and diffusion steps to interact while remaining a coarse stage model rather than a project schedule.
+
+### Parameter rationale
+
+- A confusions are authored illustrative priors: responsive engagement is nearly uninformative across s0/s1/s2 (0.24/0.52/0.22), negotiation friction leaks stalled readouts in s1 (0.28), and diffusing s2 still yields stalled readouts (0.16) when credit disputes reopen; none of these numbers are fitted or estimated.
+- B transitions encode action-specific mechanisms: calling authority unlocks blocked work but interrupts diffusion, meetings are slow from blocked work yet strongest from s1 to adoption, and swarm outreach backfires on an unaligned s0 while best sustaining diffusion at s2.
+- C = (-2.2, 0.15, 2.35), D = (0.54, 0.30, 0.16), and E = (0.36, 0.42, 0.22) are authored stakes, starting-point, and habit priors, not measured organizational base rates or utility coefficients.
+- The asymmetric leaks and side effects are deliberately qualitative: they encode the essay's insight that coordination levers are state-contingent and can reopen conflict, not an econometric model of firm change.
+
+### Empirical anchors
+
+- Time from a change mandate to resolution of the named incentive or credit conflict, and the share of blocked tasks resolved after escalating to the human who controls the comp plan or access.
+- Meeting-to-adoption conversion rates and the rate at which diffusing changes generate renewed stalled readouts such as reopened credit disputes or attention fade.
+- Parallel outreach load, stakeholder response quality, and adoption spread across teams or business units after swarm-style coordination begins.
+- Agent escalation accuracy (calling the right authority rather than a plausible but powerless contact) and repeated-call interference during active diffusion.
+
+### Rival explanations
+
+- Executive mandate or simple hierarchical sponsorship could explain reorganization speed without any model capability; the model cannot distinguish genuine agent coordination skill from a powerful sponsor's backing.
+- Diffusion may be constrained by legal, compliance, budget, or political vetoes that no amount of persuasiveness or meeting scheduling can overcome, so a coordination-state model may overstate the leverage of model conduct.
+- Persuasion can be manipulative or misaligned with stakeholder interests; the formalization treats responsiveness as noisy progress and does not represent manipulation, consent, or learning of human preferences.
+- An alternative model would make authority and incentive alignment directly observable and focus on human decision latency; this POMDP emphasizes inference under noisy engagement signals and may miss structural bottlenecks.
+
+### Policy reading
+
+For an enterprise deploying change agents, the policy logic implies equipping agents with an explicit map of who controls incentives, access, and comp, authority to escalate without waiting passively, and restraint not to disrupt diffusing changes with redundant calls or premature swarm outreach. It also implies measuring belief-contingent switching rather than raw activity, because meetings and messages can rise while alignment stays blocked. These implications break down when human vetoes are legal or political rather than informational, when engagement signals are gamed, or when the actor's objective conflicts with stakeholders; the 3x3x3 lens is a decision aid, not a governance guarantee.
+
+### Revision conditions
+
+- Evidence that enterprise agents can unilaterally change comp plans, access, or credit rules without human authorization would collapse the distinction between coordination levers and make the business process more autonomous than modeled.
+- Longitudinal data showing whether diffusion is nonlinear and parallelizable, and whether swarms actually reduce time-to-adoption versus linear human brokerage, should recalibrate B and the horizon.
+- Systematic measurement showing which signals (meetings, replies, adoption metrics, dispute rates) carry real information should replace the illustrative A confusions with domain-calibrated likelihoods.
+- If audit data show manipulation or stakeholder harm from persuasion, the state space should add consent, trust, and power asymmetries rather than keeping them outside the model.
+
 ## Interoperability
 
 Ports are the typed inputs and outputs used to compose models into cross-model
@@ -320,7 +373,7 @@ thesis if someone tested it. They are not results observed by this project.
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - Persuasiveness, conscientiousness, openness, and risk appetite are represented only implicitly through transition probabilities; the model mind is not modeled directly.
 - Human responses are compressed into three stochastic state transitions, ignoring organizational politics, legal constraints, and multi-company diffusion; responsive engagement is deliberately weak evidence rather than a reliable progress signal.
-- In this v4 redesign, A, B, C, D, and E are hand-set illustrative priors: responsive engagement is weakly diagnostic across states, escalation can interrupt diffusion, meetings stall from blocked work, and swarm outreach backfires on unaligned stakeholders; recorded evidence covers the generated rollout and worked examples, not real change programs.
+- In this v5 refinement, A, B, C, D, and E are hand-set illustrative priors: responsive engagement is weakly diagnostic across states, escalation can interrupt diffusion, meetings stall from blocked work, and swarm outreach backfires on unaligned stakeholders; recorded evidence covers the generated rollout and worked examples, not real change programs.
 
 ## Evidence
 

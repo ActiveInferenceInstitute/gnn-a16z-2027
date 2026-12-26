@@ -1,7 +1,7 @@
 {
   "code": "M24",
   "model_file": "ideas/M24_security-new-moat/model.gnn.md",
-  "model_file_sha256": "865e4105582ec1b9969bb1f78034c08108e0f247c88b6eac729a12b4c2981048",
+  "model_file_sha256": "f610069913cc92a73d1fb63094952d65755a051416f17feb964be0ce4b4da441",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Trust-Moat_Investment_Game_pymdp.py",
-    "artifact_sha256": "2c295ba210254607c824ef71056f419a17ab1f78de8cae8a3b2b4a2ddcb46d41",
+    "artifact_sha256": "f8bc8bf72a0f41303441e7ee3d61097eddfb3f211fbed41873ea892a6c874251",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.622,
-    "artifact_sha256": "2c295ba210254607c824ef71056f419a17ab1f78de8cae8a3b2b4a2ddcb46d41",
+    "runtime_seconds": 2.2564,
+    "artifact_sha256": "f8bc8bf72a0f41303441e7ee3d61097eddfb3f211fbed41873ea892a6c874251",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

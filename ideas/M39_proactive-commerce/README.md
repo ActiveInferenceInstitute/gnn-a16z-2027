@@ -98,14 +98,14 @@ At `t = 0` the observation is `o1` — “Plausible product suggestion” (index
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Wait for explicit request | (0.407, 0.463, 0.130) | (0.379, 0.446, 0.175) | -0.111 | +0.335 | +0.225 | 0.460 | 1.42e-04 | yes (max \|Δ\| = 6.35e-08) |
-| **u1 — Suggest from device signals** (selected) | (0.328, 0.372, 0.300) | (0.309, 0.380, 0.310) | +0.355 | +0.446 | +0.801 | 0.320 | 0.9903 | yes (max \|Δ\| = 6.26e-08) |
-| u2 — Buy proactively | (0.435, 0.308, 0.258) | (0.373, 0.352, 0.275) | +0.104 | +0.430 | +0.534 | 0.220 | 0.0095 | yes (max \|Δ\| = 1.74e-08) |
+| u0 — Wait for explicit request | (0.407, 0.463, 0.130) | (0.379, 0.446, 0.175) | -0.111 | +0.335 | +0.225 | 0.460 | 1.61e-04 | yes (max \|Δ\| = 6.35e-08) |
+| **u1 — Suggest from device signals** (selected) | (0.329, 0.373, 0.297) | (0.310, 0.382, 0.308) | +0.348 | +0.445 | +0.793 | 0.320 | 0.9980 | yes (max \|Δ\| = 4.80e-08) |
+| u2 — Buy proactively | (0.466, 0.300, 0.234) | (0.394, 0.350, 0.256) | +0.008 | +0.415 | +0.424 | 0.220 | 0.0019 | yes (max \|Δ\| = 3.82e-08) |
 
-Highest policy probability at t = 0: u1 — Suggest from device signals, `q(π=u1) = 0.9903`, with EU = +0.355, IG = +0.446, and neg-EFE = +0.801 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Suggest from device signals (matches highest-probability action: yes). Max |Δneg-EFE| = 6.35e-08; max |Δq(π)| = 1.48e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Suggest from device signals, `q(π=u1) = 0.9980`, with EU = +0.348, IG = +0.445, and neg-EFE = +0.793 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Suggest from device signals (matches highest-probability action: yes). Max |Δneg-EFE| = 6.35e-08; max |Δq(π)| = 3.85e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Suggest from device signals”) and observation `o0` (“Mismatched or uncertain need”), the predicted next state is `p1 = (0.3284, 0.3717, 0.2999)`, the unnormalized update is `(0.2364, 0.0669, 0.0060)`, and the posterior is `q1 = (0.7643, 0.2163, 0.0194)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7643, 0.2163, 0.0194)`, with maximum absolute error 2.38e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Suggest from device signals”) and observation `o0` (“Mismatched or uncertain need”), the predicted next state is `p1 = (0.3293, 0.3735, 0.2973)`, the unnormalized update is `(0.2371, 0.0672, 0.0059)`, and the posterior is `q1 = (0.7642, 0.2167, 0.0192)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7642, 0.2167, 0.0192)`, with maximum absolute error 3.52e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -123,11 +123,11 @@ Information gain comes from actions that expose whether context is thick enough:
 
 ### Pragmatic value
 
-C=(-2.2, 0.6, 2.6) ranks matched proactive purchase o2 above plausible suggestion o1 above mismatch o0. Waiting converts sparse s0 into s1 when a request arrives, suggesting converts ambiguous s1 into confirmed s2 and executes well from s2, while buying executes best from confirmed s2 (0.52 stay s2) and risks mismatch/backlash from s0/s1.
+C=(-2.2, 0.6, 2.6) ranks matched proactive purchase o2 above plausible suggestion o1 above mismatch o0. Waiting converts sparse s0 into s1 when a request arrives, suggesting converts ambiguous s1 into confirmed s2 and executes well from s2, while buying executes best from confirmed s2 (0.52 stay s2) and risks mismatch/trust retreat from s0/s1.
 
 ### Policy reading
 
-Design intent: wait for an explicit request when context is sparse s0, suggest from device signals in the ambiguous middle s1, and buy proactively once converging evidence confirms s2, falling back when a suggestion becomes redundant or context goes stale. Observed seed-0 illustrative rollout: observations 101220122101 and actions [1,0,1,2,2,1,1,2,2,1,1,1] with counts u0/wait=1, u1/suggest=7, u2/buy=4 (max single-action share 0.583, preference gain 0.927); all seeds 0-4 pass thresholds in the revised matrices.
+Design intent: wait for an explicit request when context is sparse s0, suggest from device signals in the ambiguous middle s1, and buy proactively once converging evidence confirms s2, falling back when a suggestion becomes redundant or context goes stale. Observed seed-0 illustrative rollout: observations 101220102101 and actions [1,0,1,2,2,1,1,1,2,1,1,1] with counts u0/wait=1, u1/suggest=8, u2/buy=3 (max single-action share 0.667, preference gain 0.527); all seeds 0-4 pass thresholds in the v5 matrices.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: wait for an explicit request when context is sparse s0, suggest f
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Wait for explicit request = 1; u1 Suggest from device signals = 7; u2 Buy proactively = 4 |
+| Action counts (seed 0) | u0 Wait for explicit request = 1; u1 Suggest from device signals = 8; u2 Buy proactively = 3 |
 | Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.808 |
-| Max single-action share | 0.583 |
-| Preference gain | +0.927 |
-| Mean chosen expected utility (EU) | 0.551 |
-| Mean chosen information gain (IG) | 0.428 |
-| Mean chosen neg-EFE | 0.979 |
-| Policy entropy (normalized mean) | 0.167 |
-| Belief entropy, initial → final | 0.743 → 0.692 (reduction +0.051) |
-| EFE recomputation max abs error | 1.86e-07 |
+| Normalized action entropy | 0.750 |
+| Max single-action share | 0.667 |
+| Preference gain | +0.527 |
+| Mean chosen expected utility (EU) | 0.415 |
+| Mean chosen information gain (IG) | 0.422 |
+| Mean chosen neg-EFE | 0.838 |
+| Policy entropy (normalized mean) | 0.200 |
+| Belief entropy, initial → final | 0.743 → 0.689 (reduction +0.053) |
+| EFE recomputation max abs error | 3.03e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.927 > 0); EFE-consistency check met (max |Δneg-EFE| 1.86e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.667 ≤ 0.8); preference-gain check met (PG +0.527 > 0); EFE-consistency check met (max |Δneg-EFE| 3.03e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,11 +161,11 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 1 | 3 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.583 (met) |
-| Normalized action entropy | 0.000 | 0.808 |
-| Preference gain (raw nats) | +0.742 | +0.927 |
-| Mean chosen EU (raw nats) | 1.124 | 0.551 |
-| Mean chosen IG | 0.300 | 0.428 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.667 (met) |
+| Normalized action entropy | 0.000 | 0.750 |
+| Preference gain (raw nats) | +0.742 | +0.527 |
+| Mean chosen EU (raw nats) | 1.124 | 0.415 |
+| Mean chosen IG | 0.300 | 0.422 |
 
 Per-model analysis: [`evidence/active_inference/M39.json`](../../evidence/active_inference/M39.json). Recomputed from `evidence/models/M39/extracted.json`, `evidence/models/M39/simulation.json`.
 
@@ -173,11 +173,11 @@ Per-model analysis: [`evidence/active_inference/M39.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.579–0.873 (mean 0.775); preference gain +0.294–+2.294 (mean +1.027); max action share 0.583–0.667 (mean 0.600).
+Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.579–0.873 (mean 0.764); preference gain +0.294–+2.294 (mean +0.947); max action share 0.583–0.667 (mean 0.617).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 1 / 7 / 4 | 3 | 0.808 | +0.927 | 0.583 | met |
+| 0 | 1 / 8 / 3 | 3 | 0.750 | +0.527 | 0.667 | met |
 | 1 | 1 / 7 / 4 | 3 | 0.808 | +0.694 | 0.583 | met |
 | 2 | 1 / 7 / 4 | 3 | 0.808 | +0.927 | 0.583 | met |
 | 3 | 2 / 7 / 3 | 3 | 0.873 | +0.294 | 0.583 | met |
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Wait for explicit request | u1 — Suggest from device signals | u2 — Buy proactively |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 56 (24.2%) | 93 (40.3%) | 82 (35.5%) |
-| Best-IG grid points | 17 | 58 | 156 |
-| Observed seed-0 action counts | 1 | 7 | 4 |
+| Policy-argmax grid points (of 231) | 62 (26.8%) | 93 (40.3%) | 76 (32.9%) |
+| Best-IG grid points | 19 | 64 | 148 |
+| Observed seed-0 action counts | 1 | 8 | 3 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.981); grid-optimal actions: u0 (Wait for explicit request), u1 (Suggest from device signals), u2 (Buy proactively); observed seed-0 actions: u0 (Wait for explicit request), u1 (Suggest from device signals), u2 (Buy proactively); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.988); grid-optimal actions: u0 (Wait for explicit request), u1 (Suggest from device signals), u2 (Buy proactively); observed seed-0 actions: u0 (Wait for explicit request), u1 (Suggest from device signals), u2 (Buy proactively); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,8 +203,8 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.169 | 0.193 | +0.024 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.664 | 0.573 | -0.091 |
+| Normalized preference gain `PG / range(C)` | 0.169 | 0.110 | -0.059 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.664 | 0.545 | -0.120 |
 | Preference range `max C - min C` (raw nats) | 4.400 | 4.800 | +0.400 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
@@ -249,9 +249,9 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A proactive shopping agent acting for a person, inferring context sufficiency from wearables, smart glasses, mirrors, cameras, and connected appliances before choosing to wait for an explicit request, suggest from device signals, or buy proactively.
 - **Preference (`C`):** C=(-2.2, 0.6, 2.6) puts a well-matched proactive purchase (o2) first, a plausible product suggestion (o1) second, and a mismatched or uncertain need (o0) last, reflecting both the convenience upside and the privacy/trust cost of a wrong proactive purchase.
-- **Dynamics (`B`):** B gives each action a situation-specific causal profile. Waiting (u0) lets an explicit request turn sparse s0 into signal-rich s1 (0.54, s0 0.38) but lets ambiguous s1 and confirmed s2 go stale (s1->s0 0.44; s2->s1 0.40, s2 0.42). Suggesting (u1) mostly stalls in s0 (0.58) via feedback to s1 (0.35), converts ambiguous s1 into confirmed s2 (0.44) through approval, and erodes confirmed s2 toward s1/s0 (0.44/0.24, s2 0.32) as repeated suggestions become redundant. Buying proactively (u2) stays under-informed from s0 (0.74), is risky from s1 (s2 0.36, s1 0.37, s0 0.27), and executes from s2 (0.52) with replenishment-cycle drift to s1 (0.36) and s0 (0.12).
+- **Dynamics (`B`):** B gives each action a situation-specific causal profile. Waiting (u0) lets an explicit request turn sparse s0 into signal-rich s1 (0.54, s0 0.38) but lets ambiguous s1 and confirmed s2 go stale (s1->s0 0.44; s2->s1 0.40, s2 0.42). Suggesting (u1) mostly stalls in s0 (0.58) via feedback to s1 (0.35), converts ambiguous s1 into confirmed s2 (0.44) through approval, and erodes confirmed s2 toward s1/s0 (0.48/0.26, s2 0.26) as repeated suggestions become redundant. Buying proactively (u2) stays under-informed from s0 (0.76 stay s0), is risky from s1 (s0 0.31, s1 0.37, s2 0.32) with trust retreat, and executes from s2 (0.52) with replenishment-cycle drift to s1 (0.36) and s0 (0.12).
 - **Prior (`D`):** D=(0.58, 0.28, 0.14) starts mostly under-informed because the essay says agents are only as good as the context they have, while leaving meaningful mass on signal-rich and confirmed context so the agent must infer sufficiency from device readouts.
-- **Key tradeoff:** Acting proactively before intent is expressed versus risking mismatch, returns, and privacy backlash on thin or conflicting device context; waiting is safe in s0 but lets rich context go stale, suggesting elicits confirming feedback in s1 but becomes nagging in s2, and proactive buying is only well aligned once evidence converges.
+- **Key tradeoff:** Acting proactively before intent is expressed versus risking mismatch, returns, and privacy backlash on thin or conflicting device context; waiting is safe in s0 but lets rich context go stale, suggesting elicits confirming feedback in s1 but fatigues s2, and proactive buying is only well aligned once evidence converges.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -275,8 +275,58 @@ model card is the structured summary from `section.yaml`.
 | Index | Name | Meaning |
 | ---: | --- | --- |
 | 0 | Wait for explicit request | Hold off and work from the chat-window assumption that intent must be stated; an explicit request can clarify sparse context, but waiting lets rich signals and the proactive timing window go stale. |
-| 1 | Suggest from device signals | Use device observations to propose a product or reorder for approval; suggestion elicits feedback that can confirm an ambiguous need, but becomes redundant or nagging once the need is confirmed. |
-| 2 | Buy proactively | Execute a purchase or reorder from inferred need before the person asks; well-matched from confirmed evidence, but a risky mismatch, return, and privacy-trust backlash from thin or ambiguous context. |
+| 1 | Suggest from device signals | Use device observations to propose a product or reorder for approval; suggestion elicits feedback that can confirm an ambiguous need, but repeated suggestions become redundant or nagging once the need is confirmed. |
+| 2 | Buy proactively | Execute a purchase or reorder from inferred need before the person asks; well-matched from confirmed evidence, but a risky mismatch, return, and stronger privacy-trust backlash from thin or ambiguous context. |
+
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+The essay predicts that wearables, smart glasses, smart mirrors, in-home cameras, and connected fridges will give shopping agents a fuller picture of a person's body, home, habits, and wardrobe, so people may embrace data-capturing devices because they make their agents more effective despite privacy concerns. That context enables 'proactive commerce' (a wearable suggests a product for a skin or sleep change, a fridge reorders groceries, a camera proposes fitting furniture) and invites merchants and brands to build bespoke, made-to-order products matched to agent signals. The model formalizes the recurring choice of a shopping agent deciding whether to wait, suggest, or buy under uncertain context sufficiency; it deliberately abstracts heterogeneous devices into one latent context state and leaves out privacy consent dynamics, payments, household politics, and merchant-side product redesign.
+
+### Modeling choices
+
+- Decision maker is the person's proactive shopping agent, matching the essay's claim that the agent (not just the device) becomes the reason to adopt context-capturing hardware.
+- States s0/s1/s2 track context sufficiency rather than device count: sparse telemetry, conflicting multi-modal signals, and converging confirmation are the three qualitatively distinct situations the agent must tell apart.
+- Observations o0/o1/o2 are outcome/readout classes (mismatch, plausible suggestion, matched purchase) because the agent never directly observes the true need; asymmetric likelihoods encode false plausible suggestions and delivery ambiguity.
+- Actions wait, suggest, and buy are the three levers implied by the essay's contrast between chat-window status quo, agent recommendations, and no-intent purchasing; B gives each a distinct temporal side effect and reversal.
+- C ranks matched purchase over plausible suggestion over mismatch to reflect convenience upside versus returns and privacy/trust cost; D starts under-informed because context is the bottleneck, and E carries the chat-window habit of waiting over a 12-step cycle.
+
+### Parameter rationale
+
+- A entries are authored illustrative priors, never fitted or estimated: sparse s0 mostly emits o0 0.72 but false plausible suggestions o1 0.22 occur; ambiguous s1 reads as plausible o1 0.74 with misfires o0 0.18 and rare premature o2 0.08; confirmed s2 emits clean matched o2 0.87 with delivery ambiguity o1 0.11.
+- B mechanisms are authored illustrative priors: waiting clarifies sparse s0 into s1 0.54 but makes s1 stale to s0 0.44 and s2 stale to s1 0.40/s2 0.42; suggesting converts s1 to s2 0.44 but fatigues s2 toward s1 0.48/s0 0.26; buying executes from s2 0.52 but triggers trust retreat from s0 (.76 stay s0) and s1 (s0 0.31, s2 only 0.32).
+- C=(-2.2, 0.6, 2.6) magnitudes are authored to encode a large penalty for mismatch/privacy breach, modest positive value for a plausible suggestion, and strong matched-purchase payoff; D=(0.58, 0.28, 0.14) encodes the essay's under-informed start; E=(0.46, 0.32, 0.22) encodes chat-window waiting habit, all illustrative rather than estimated.
+- The 12-step horizon is an authored convenience that allows suggestion-buy-replenishment cycles and staleness/decay to appear without modeling device adoption, trust accumulation, or seasonal demand over longer periods.
+
+### Empirical anchors
+
+- Device permission/adoption rates and retention for wearables, cameras, mirrors, and smart fridges, plus whether adoption tracks agent effectiveness as the essay predicts.
+- Suggestion acceptance, dismissal, and notification-mute rates, especially after a confirmed need has already produced a purchase, to test suggestion fatigue in B u1.
+- Return/refund rates, 'not as described' complaints, and privacy-permission revocations after proactive purchases from sparse versus confirmed context, to test A confusions and trust retreat in B u2.
+- Time from device signal to purchase compared with explicit-search purchase paths, plus share of agent-initiated orders and acceptance of bespoke or agent-matched merchandise.
+
+### Rival explanations
+
+- Proactive offers could succeed through persuasive marketing, discounts, or default placement rather than accurate latent-need inference; the model cannot distinguish these because both produce matched-purchase readout o2.
+- Explicit search with privacy-preserving local preferences or user-authored rules may outperform proactive agents; the model omits a consent/sensor-accuracy state that would let this alternative dominate.
+- Device adoption may be driven by standalone health, convenience, or home-automation value rather than by agent effectiveness, breaking the essay's proposed causal loop; the model keeps device adoption outside its state space.
+
+### Policy reading
+
+The contingent policy suggests a cautious escalation: wait when context is sparse, suggest when multi-modal ambiguity can be resolved by user feedback, and buy only after converging evidence. For builders this implies designing cheap feedback loops and hard confirmation gates before autonomous purchasing, and for merchants it implies agent-readable context and bespoke options matter more than persuasion. These implications break down if privacy backlash is much steeper than the illustrative B retreat, if returns are driven by sizing/logistics rather than inferred need, if repeated suggestions do not actually fatigue users, or if competitive discounts make price the dominant purchase trigger.
+
+### Revision conditions
+
+- If field telemetry shows proactive purchase acceptance is no better than explicit search or mismatches concentrate in sparse-context episodes, retune A confusions and B/C stakes rather than keeping the current under-informed prior.
+- If a single false proactive purchase causes persistent opt-out, permission revocation, or regulatory complaint, add an explicit trust/consent state or strengthen multi-step lockout in B u2.
+- If merchants' bespoke or agent-matched manufacturing substantially changes return rates or replenishment cycles, add a merchant/fulfillment state or revise s2 drift and observation ambiguity.
+- If device adoption decouples from agent effectiveness, rebuild the model as a coupled adoption-agent loop rather than treating context sufficiency as exogenous.
 
 ## Interoperability
 
@@ -313,10 +363,10 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not an empirical forecast or a test of whether proactive commerce spreads in 2027.
-- Privacy costs, device adoption, and merchant-side reaction are represented only implicitly in the prior, habit prior, tradeoff, and mismatch risk rather than as explicit states or observations.
+- Privacy costs, device adoption, and merchant-side reaction are represented only implicitly in the prior, habit prior, tradeoff, and mismatch/trust-retreat risk rather than as explicit states or observations.
 - The model compresses wearables, glasses, mirrors, cameras, and fridges into one context-sufficiency state and omits payments, data governance, and explicit-request timing details.
 - Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to consumer or retail data.
-- The v4.1 trace-separation revision sharpens A's asymmetric readouts (including a clean o2 signal from confirmed need) while keeping B's stale-context wait, feedback-driven suggestion, and backlash-prone buy mechanisms; all entries remain illustrative and seeded rollout diagnostics are not empirical measurements.
+- The v5.0.0 enrichment sharpens suggestion fatigue from s2 and privacy/trust retreat after premature proactive buying, and adds a structured scholarship rationale; all entries remain illustrative and seeded rollout diagnostics are not empirical measurements.
 
 ## Evidence
 

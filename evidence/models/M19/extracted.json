@@ -6,19 +6,19 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.44,
-        0.3,
+        0.42,
+        0.26,
         0.02
       ],
       [
         0.34,
-        0.58,
-        0.24
+        0.6,
+        0.22
       ],
       [
-        0.22,
-        0.12,
-        0.74
+        0.24,
+        0.14,
+        0.76
       ]
     ],
     "B_matrix": [
@@ -58,7 +58,7 @@
       ],
       [
         [
-          0.74,
+          0.7,
           0.04,
           0.12
         ],
@@ -68,7 +68,7 @@
           0.32
         ],
         [
-          0.06,
+          0.1,
           0.78,
           0.56
         ]
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Inverse-Question World Model",
-    "model_annotation": "This is a compact categorical Active Inference model of the world-model intuition thesis in \"AI will start to see straight to the answer\": the decision maker is a scientific research lead deciding how to turn an AI world model's intuition into a grounded discovery. Hidden states track grounding: s[0] an unverified guess, s[1] a checkable candidate with a concrete prediction, and s[2] a verified insight that survived physical-world checking. Observations are noisy model-and-check readouts: o[0] an ungrounded answer, o[1] a testable lead, and o[2] a verified answer, where fluent world-model outputs can masquerade as verified answers or testable leads from s[0] and verified insights continue to generate testable predictions. Actions differ in mechanism: u[0] conventional forward simulation is slow and assumption-locked, u[1] inverse questioning (\"What would make this happen?\") is a cheap, broad candidate generator that can confabulate and disturb verified insights, and u[2] a fast physical check in a self-driving-lab loop verifies checkable candidates but wastes effort on vague ungrounded guesses. C=(-2.6, 0.3, 2.8) ranks verified answers above testable leads above ungrounded answers, D=(0.60, 0.26, 0.14) starts mostly on unverified guesses, E=(0.50, 0.30, 0.20) reflects conventional-simulation habit, and the intended adaptive policy asks inverse questions while ungrounded, runs a fast physical check once a candidate is testable, and preserves verified insights with forward simulation; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI world-model capability.",
+    "model_annotation": "This is a compact categorical Active Inference model of the world-model intuition thesis in \"AI will start to see straight to the answer\": the decision maker is a scientific research lead deciding how to turn an AI world model's intuition into a grounded discovery. Hidden states track grounding: s[0] an unverified guess, s[1] a checkable candidate with a concrete prediction, and s[2] a verified insight that survived physical-world checking. Observations are noisy model-and-check readouts: o[0] an ungrounded answer, o[1] a testable lead, and o[2] a verified answer, where fluent world-model outputs can masquerade as verified answers or testable leads from s[0] and verified insights continue to generate testable predictions. Actions differ in mechanism: u[0] conventional forward simulation is slow and assumption-locked, u[1] inverse questioning (\"What would make this happen?\") is a cheap, broad candidate generator that can confabulate and disturb verified insights, and u[2] a fast physical check in a self-driving-lab loop verifies checkable candidates but wastes effort on vague ungrounded guesses and can occasionally produce misleading confirmation. C=(-2.6, 0.3, 2.8) ranks verified answers above testable leads above ungrounded answers, D=(0.60, 0.26, 0.14) starts mostly on unverified guesses, E=(0.50, 0.30, 0.20) reflects conventional-simulation habit, and the intended adaptive policy asks inverse questions while ungrounded, runs a fast physical check once a candidate is testable, and preserves verified insights with forward simulation; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI world-model capability.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,19 +295,19 @@
     "matrices": {
       "A": [
         [
-          0.44,
-          0.3,
+          0.42,
+          0.26,
           0.02
         ],
         [
           0.34,
-          0.58,
-          0.24
+          0.6,
+          0.22
         ],
         [
-          0.22,
-          0.12,
-          0.74
+          0.24,
+          0.14,
+          0.76
         ]
       ],
       "B": [
@@ -347,7 +347,7 @@
         ],
         [
           [
-            0.74,
+            0.7,
             0.04,
             0.12
           ],
@@ -357,7 +357,7 @@
             0.32
           ],
           [
-            0.06,
+            0.1,
             0.78,
             0.56
           ]
@@ -443,19 +443,19 @@
     "initial_parameterization": {
       "A": [
         [
-          0.44,
-          0.3,
+          0.42,
+          0.26,
           0.02
         ],
         [
           0.34,
-          0.58,
-          0.24
+          0.6,
+          0.22
         ],
         [
-          0.22,
-          0.12,
-          0.74
+          0.24,
+          0.14,
+          0.76
         ]
       ],
       "B": [
@@ -495,7 +495,7 @@
         ],
         [
           [
-            0.74,
+            0.7,
             0.04,
             0.12
           ],
@@ -505,7 +505,7 @@
             0.32
           ],
           [
-            0.06,
+            0.1,
             0.78,
             0.56
           ]

@@ -82,56 +82,56 @@
           0.030955903347204664
         ],
         "neg_efe": -0.6173677357250129,
-        "policy_probability": 1.256104779199938e-07,
+        "policy_probability": 7.23724243190533e-08,
         "pymdp_neg_efe": -0.6173678040504456,
-        "pymdp_policy_probability": 1.2561034168356855e-07
+        "pymdp_policy_probability": 7.237237298340915e-08
       },
       {
         "index": 1,
         "action_label": "Verify traction numbers",
         "predicted_next_state": [
-          0.1935034877806902,
-          0.6237692730873824,
+          0.15551150150597096,
+          0.6617612593621016,
           0.18272728011012077
         ],
         "predicted_observation": [
-          0.19308944030180575,
-          0.6264105933375658,
+          0.1744733670271933,
+          0.6450266666121781,
           0.18050000733882188
         ],
-        "expected_utility": 0.2058853705522417,
+        "expected_utility": 0.25056394641131163,
         "expected_utility_terms": [
-          -0.4247967686639727,
-          0.12528211866751315,
+          -0.38384140745982526,
+          0.12900533332243563,
           0.5054000205487013
         ],
-        "info_gain": 0.23670091667249019,
+        "info_gain": 0.22648273734942354,
         "info_gain_terms": [
           [
-            0.1193945988388192,
-            -0.03942159780458741,
-            -0.012596367806302891
+            0.10493956951675171,
+            -0.033275647677159695,
+            -0.010123228751823633
           ],
           [
-            -0.04396958928286711,
-            0.1537294980917667,
-            -0.04060509337683853
+            -0.04128042758089609,
+            0.1468134527536604,
+            -0.04307823243131779
           ],
           [
-            -0.0023088317901079495,
-            -0.04141816709392384,
+            0.0010256946668252616,
+            -0.042434910043148664,
             0.14389646689653204
           ]
         ],
         "info_gain_by_observation": [
-          0.07311617776584414,
-          0.07288973319325545,
+          0.06468483660268087,
+          0.07110289503335204,
           0.09069500571339062
         ],
-        "neg_efe": 0.4425862872247319,
-        "policy_probability": 0.9999858003729911,
-        "pymdp_neg_efe": 0.4425863027572632,
-        "pymdp_policy_probability": 0.9999858140945435
+        "neg_efe": 0.47704668376073517,
+        "policy_probability": 0.9999918186647477,
+        "pymdp_neg_efe": 0.4770467281341553,
+        "pymdp_policy_probability": 0.999991774559021
       },
       {
         "index": 2,
@@ -176,9 +176,9 @@
           0.07046486862003387
         ],
         "neg_efe": -0.20355477134883282,
-        "policy_probability": 1.4074016531047975e-05,
+        "policy_probability": 8.10896282798274e-06,
         "pymdp_neg_efe": -0.20355477929115295,
-        "pymdp_policy_probability": 1.4074011232878547e-05
+        "pymdp_policy_probability": 8.108955626084935e-06
       }
     ],
     "selected_action_index": 1,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Verify traction numbers",
     "max_abs_efe_error": 6.832543264501112e-08,
-    "max_abs_policy_probability_error": 1.3721552338807896e-08,
-    "interpretation": "At t=0 the observation o_0='Proxy signals only' (C=-2.2000) updates the prior D=(0.7900, 0.1400, 0.0700) to q_0=(0.9498, 0.0236, 0.0266). Action u_1='Verify traction numbers' has the highest computed policy probability (0.999986), combining EU=+0.205885 and IG=+0.236701 (neg-EFE=+0.442586). The sampled action was the same, u_1='Verify traction numbers' (policy probability 0.999986). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 4.410572673752e-08,
+    "interpretation": "At t=0 the observation o_0='Proxy signals only' (C=-2.2000) updates the prior D=(0.7900, 0.1400, 0.0700) to q_0=(0.9498, 0.0236, 0.0266). Action u_1='Verify traction numbers' has the highest computed policy probability (0.999992), combining EU=+0.250564 and IG=+0.226483 (neg-EFE=+0.477047). The sampled action was the same, u_1='Verify traction numbers' (policy probability 0.999992). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Proxy signals only",
     "predicted_next_state": [
-      0.1935034877806902,
-      0.6237692730873824,
+      0.15551150150597096,
+      0.6617612593621016,
       0.18272728011012077
     ],
     "predicted_observation": [
-      0.19308944030180575,
-      0.6264105933375658,
+      0.1744733670271933,
+      0.6450266666121781,
       0.18050000733882188
     ],
     "unnormalized_posterior": [
-      0.11029698803499341,
-      0.04990154184699059,
+      0.08864155585840344,
+      0.05294090074896813,
       0.032890910419821735
     ],
     "posterior_q1": [
-      0.5712222680981168,
-      0.258437446237312,
-      0.17034028566457107
+      0.5080520733263997,
+      0.30343256194922175,
+      0.18851536472437871
     ],
     "pymdp_q1": [
-      0.5712222456932068,
-      0.2584373950958252,
-      0.17034028470516205
+      0.5080520510673523,
+      0.30343255400657654,
+      0.18851538002490997
     ],
-    "max_abs_belief_error": 5.114148682316966e-08,
-    "interpretation": "At t=1, action u_1='Verify traction numbers' predicts p_1=(0.1935, 0.6238, 0.1827); observation o_0='Proxy signals only' gives unnormalized q_1=(0.1103, 0.0499, 0.0329)/ 0.193089 = (0.5712, 0.2584, 0.1703), matching PyMDP beliefs[1] to max |Δ| = 5.114e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 2.2259047383066388e-08,
+    "interpretation": "At t=1, action u_1='Verify traction numbers' predicts p_1=(0.1555, 0.6618, 0.1827); observation o_0='Proxy signals only' gives unnormalized q_1=(0.0886, 0.0529, 0.0329)/ 0.174473 = (0.5081, 0.3034, 0.1885), matching PyMDP beliefs[1] to max |Δ| = 2.226e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

@@ -36,8 +36,8 @@
       0.9312135577201843,
       0.04153147339820862
     ],
-    "prior_predictive_expected_preference": -0.9545999999999997,
-    "observed_preference_C_o0": -1.9,
+    "prior_predictive_expected_preference": -0.9395199999999999,
+    "observed_preference_C_o0": -2.0,
     "actions": [
       {
         "index": 0,
@@ -52,11 +52,11 @@
           0.6613537117421627,
           0.16260273652374746
         ],
-        "expected_utility": -1.0802660062611102,
+        "expected_utility": -1.0786721060001851,
         "expected_utility_terms": [
-          -0.24646106891274452,
-          -1.2565720523101092,
-          0.4227671149617434
+          -0.21125234478235247,
+          -1.3227074234843255,
+          0.45528766226649287
         ],
         "info_gain": 0.2180292115332574,
         "info_gain_terms": [
@@ -81,57 +81,57 @@
           0.08506977475086622,
           0.0489671537753441
         ],
-        "neg_efe": -0.8622367947278529,
-        "policy_probability": 7.847262263064523e-09,
-        "pymdp_neg_efe": -0.862236738204956,
-        "pymdp_policy_probability": 7.847268612692915e-09
+        "neg_efe": -0.8606428944669278,
+        "policy_probability": 1.8829603013595106e-09,
+        "pymdp_neg_efe": -0.8606427907943726,
+        "pymdp_policy_probability": 1.8829620085369925e-09
       },
       {
         "index": 1,
         "action_label": "Explain and democratize",
         "predicted_next_state": [
           0.08410123951733112,
-          0.2932122207805515,
-          0.6226866086199879
+          0.29513305176049476,
+          0.6207657776400447
         ],
         "predicted_observation": [
-          0.23345465618371963,
-          0.35015602716133,
-          0.41638938557282085
+          0.23314732322692872,
+          0.35142377560809257,
+          0.41542897008284924
         ],
-        "expected_utility": 0.09047943222559979,
+        "expected_utility": 0.18057677714347814,
         "expected_utility_terms": [
-          -0.3268365186572075,
-          -0.665296451606527,
-          1.0826124024893342
+          -0.27977678787231447,
+          -0.7028475512161851,
+          1.1632011162319777
         ],
-        "info_gain": 0.24475090104653974,
+        "info_gain": 0.24545594672936621,
         "info_gain_terms": [
           [
-            0.06819850324482722,
-            -0.01080755194211897,
-            -0.012870140924172428
+            0.06827827102547136,
+            -0.010844024827362204,
+            -0.012839067921370241
           ],
           [
-            -0.02512151368803331,
-            0.20459143794061677,
-            -0.04182527657024736
+            -0.02525498165997885,
+            0.20505709732920807,
+            -0.042031121618209794
           ],
           [
-            0.004132306301439953,
-            -0.07803060561724932,
-            0.13648374230147717
+            0.004315819102795823,
+            -0.07814885112143811,
+            0.13692280642025015
           ]
         ],
         "info_gain_by_observation": [
-          0.047209295858233864,
-          0.11575328038124848,
-          0.08178832480705739
+          0.047339108468288336,
+          0.11606422138040776,
+          0.08205261688067012
         ],
-        "neg_efe": 0.3352303332721395,
-        "policy_probability": 0.9999360414521951,
-        "pymdp_neg_efe": 0.33523038029670715,
-        "pymdp_policy_probability": 0.9999361038208008
+        "neg_efe": 0.42603272387284435,
+        "policy_probability": 0.9999523381090909,
+        "pymdp_neg_efe": 0.42603278160095215,
+        "pymdp_policy_probability": 0.9999523162841797
       },
       {
         "index": 2,
@@ -146,11 +146,11 @@
           0.42524960677996276,
           0.25502039365693924
         ],
-        "expected_utility": -0.592543325247243,
+        "expected_utility": -0.5201181934976578,
         "expected_utility_terms": [
-          -0.4476220958733557,
-          -0.8079742528819293,
-          0.6630530235080421
+          -0.3836760821771621,
+          -0.8504992135599255,
+          0.7140571022394299
         ],
         "info_gain": 0.32882202459967597,
         "info_gain_terms": [
@@ -175,10 +175,10 @@
           0.1371482170342147,
           0.0780893784502355
         ],
-        "neg_efe": -0.263721300647567,
-        "policy_probability": 6.395070054265113e-05,
-        "pymdp_neg_efe": -0.2637213468551636,
-        "pymdp_policy_probability": 6.395062519004568e-05
+        "neg_efe": -0.1912961688979818,
+        "policy_probability": 4.7660007948733835e-05,
+        "pymdp_neg_efe": -0.19129621982574463,
+        "pymdp_policy_probability": 4.7659916162956506e-05
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Explain and democratize",
-    "max_abs_efe_error": 5.652289680746492e-08,
-    "max_abs_policy_probability_error": 6.23686057243944e-08,
-    "interpretation": "At t=0 the observation o_1='Apex saturation signal' (C=-1.9000) updates the prior D=(0.1400, 0.7000, 0.1600) to q_0=(0.0273, 0.9312, 0.0415). Action u_1='Explain and democratize' has the highest computed policy probability (0.999936), combining EU=+0.090479 and IG=+0.244751 (neg-EFE=+0.335230). The sampled action was the same, u_1='Explain and democratize' (policy probability 0.999936). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.0367255520726815e-07,
+    "max_abs_policy_probability_error": 2.1824911211609788e-08,
+    "interpretation": "At t=0 the observation o_1='Apex saturation signal' (C=-2.0000) updates the prior D=(0.1400, 0.7000, 0.1600) to q_0=(0.0273, 0.9312, 0.0415). Action u_1='Explain and democratize' has the highest computed policy probability (0.999952), combining EU=+0.180577 and IG=+0.245456 (neg-EFE=+0.426033). The sampled action was the same, u_1='Explain and democratize' (policy probability 0.999952). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -197,31 +197,31 @@
     "observation_label": "Novelty signal",
     "predicted_next_state": [
       0.08410123951733112,
-      0.2932122207805515,
-      0.6226866086199879
+      0.29513305176049476,
+      0.6207657776400447
     ],
     "predicted_observation": [
-      0.23345465618371963,
-      0.35015602716133,
-      0.41638938557282085
+      0.23314732322692872,
+      0.35142377560809257,
+      0.41542897008284924
     ],
     "unnormalized_posterior": [
       0.0605528924524784,
-      0.023456977662444117,
-      0.1494447860687971
+      0.02361064414083958,
+      0.14898378663361073
     ],
     "posterior_q1": [
-      0.259377531561528,
-      0.1004776603983619,
-      0.6401448080401101
+      0.2597194409714093,
+      0.10126920529925489,
+      0.6390113537293358
     ],
     "pymdp_q1": [
-      0.25937753915786743,
-      0.1004776731133461,
-      0.6401448249816895
+      0.25971946120262146,
+      0.1012692078948021,
+      0.6390113234519958
     ],
-    "max_abs_belief_error": 1.6941579361606784e-08,
-    "interpretation": "At t=1, action u_1='Explain and democratize' predicts p_1=(0.0841, 0.2932, 0.6227); observation o_0='Novelty signal' gives unnormalized q_1=(0.0606, 0.0235, 0.1494)/ 0.233455 = (0.2594, 0.1005, 0.6401), matching PyMDP beliefs[1] to max |Δ| = 1.694e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 3.027733996852078e-08,
+    "interpretation": "At t=1, action u_1='Explain and democratize' predicts p_1=(0.0841, 0.2951, 0.6208); observation o_0='Novelty signal' gives unnormalized q_1=(0.0606, 0.0236, 0.1490)/ 0.233147 = (0.2597, 0.1013, 0.6390), matching PyMDP beliefs[1] to max |Δ| = 3.028e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

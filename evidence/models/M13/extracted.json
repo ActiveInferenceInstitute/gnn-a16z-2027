@@ -7,18 +7,18 @@
     "A_matrix": [
       [
         0.72,
-        0.26,
+        0.24,
         0.06
       ],
       [
         0.23,
         0.58,
-        0.36
+        0.32
       ],
       [
         0.05,
-        0.16,
-        0.58
+        0.18,
+        0.62
       ]
     ],
     "B_matrix": [
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Frontier-Task Swarm Allocator",
-    "model_annotation": "A categorical Active Inference model of Andrew Tretyakov's frontier-swarm thesis, in which the decision maker is an engineering lead or orchestrator deciding how many agents to assign to a task. Hidden state s[0] is a routine task within reliable single-agent capability, s[1] is a near-frontier task at the edge of a single agent, and s[2] is a frontier task beyond single-agent reach; observations o[0] are clean single-agent success, o[1] are partial progress or small-team gain, and o[2] are repeated single-agent failure. Actions u[0] assign a single agent, u[1] a small coordinated swarm, and u[2] a large coordinated swarm. Progress signals are noisy: a capable single agent sometimes solves near-frontier or even frontier work cleanly, while partial progress appears across all difficulty levels and over-provisioning a large swarm on routine work creates coordination churn that makes the task look harder. The log-preference vector C = (2.1, 0.75, -1.65) favors clean resolution over partial progress and penalizes repeated failure, the prior D = (0.10, 0.16, 0.74) weights frontier work heavily because the allocator is invoked when a swarm deployment is under consideration, and the habit prior E = (0.28, 0.32, 0.40) tilts toward the ambitious large swarm; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
+    "model_annotation": "A categorical Active Inference model of Andrew Tretyakov's frontier-swarm thesis, in which the decision maker is an engineering lead or orchestrator deciding how many agents to assign to a task. Hidden state s[0] is a routine task within reliable single-agent capability, s[1] is a near-frontier task at the edge of a single agent, and s[2] is a frontier task beyond single-agent reach; observations o[0] are clean single-agent success, o[1] are partial progress or small-team gain, and o[2] are repeated single-agent failure. Actions u[0] assign a single agent, u[1] a small coordinated swarm, and u[2] a large coordinated swarm. Frontier difficulty leaves a sharper repeated-failure signature (o[2] 0.62 in s2) while luck and noisy partial progress still blur the boundary with near-frontier work (o[2] 0.18 and o[0] 0.24 in s1). Progress signals are noisy: a capable single agent sometimes solves near-frontier or even frontier work cleanly, while partial progress appears across all difficulty levels and over-provisioning a large swarm on routine work creates coordination churn that makes the task look harder. The log-preference vector C = (2.1, 0.75, -1.65) favors clean resolution over partial progress and penalizes repeated failure, the prior D = (0.10, 0.16, 0.74) weights frontier work heavily because the allocator is invoked when a swarm deployment is under consideration, and the habit prior E = (0.28, 0.32, 0.40) tilts toward the ambitious large swarm; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -296,18 +296,18 @@
       "A": [
         [
           0.72,
-          0.26,
+          0.24,
           0.06
         ],
         [
           0.23,
           0.58,
-          0.36
+          0.32
         ],
         [
           0.05,
-          0.16,
-          0.58
+          0.18,
+          0.62
         ]
       ],
       "B": [
@@ -444,18 +444,18 @@
       "A": [
         [
           0.72,
-          0.26,
+          0.24,
           0.06
         ],
         [
           0.23,
           0.58,
-          0.36
+          0.32
         ],
         [
           0.05,
-          0.16,
-          0.58
+          0.18,
+          0.62
         ]
       ],
       "B": [

@@ -25,18 +25,18 @@
       [
         [
           0.42,
-          0.1,
+          0.08,
           0.06
         ],
         [
           0.48,
-          0.56,
-          0.36
+          0.54,
+          0.38
         ],
         [
           0.1,
-          0.34,
-          0.58
+          0.38,
+          0.56
         ]
       ],
       [
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Machine-Ergonomic Factory Retrofitter",
-    "model_annotation": "A factory operations lead chooses the next retrofit lever: instrument the plant for machine-readable data collection (u0), redesign layouts and tools for human-machine teaming cells (u1), or encode production logic for model training and fleet management (u2). Hidden states are s0 a human-ergonomic legacy plant, s1 an instrumented human-machine teaming plant, and s2 a machine-ergonomic cellular plant. Observations are noisy plant readouts: o0 human-centric friction, o1 partial instrumentation and teaming, and o2 machine-ergonomic readiness, where s1 leaks heavily into o2 and s2 into o1 because local readiness pockets coexist with legacy or partially team-based cells. Preferences C = (-1.55, 0.25, 1.35) rank o2 above o1 above o0; prior D = (0.60, 0.28, 0.12) starts mostly legacy with meaningful retrofit already underway, and habit E = (0.31, 0.41, 0.28) tilts toward the human-machine teaming story. Transitions encode the essay's sequencing: instrumentation first makes a legacy plant legible, teaming redesign converts instrumentation into cellular readiness while disturbing working cells at s2, and encoded production logic holds readiness once cells exist. This is an illustrative 3x3x3 categorical POMDP, not an empirical factory model.",
+    "model_annotation": "A factory operations lead chooses the next retrofit lever: instrument the plant for machine-readable data collection (u0), redesign layouts and tools for human-machine teaming cells (u1), or encode production logic for model training and fleet management (u2). Hidden states are s0 a human-ergonomic legacy plant, s1 an instrumented human-machine teaming plant, and s2 a machine-ergonomic cellular plant. Observations are noisy plant readouts: o0 human-centric friction, o1 partial instrumentation and teaming, and o2 machine-ergonomic readiness, where s1 leaks heavily into o2 and s2 into o1 because local readiness pockets coexist with legacy or partially team-based cells. Preferences C = (-1.55, 0.25, 1.35) rank o2 above o1 above o0; prior D = (0.60, 0.28, 0.12) starts mostly legacy with meaningful retrofit already underway, and habit E = (0.31, 0.41, 0.28) tilts toward the human-machine teaming story. Transitions encode the essay's sequencing: instrumentation first makes a legacy plant legible, sensor placement optimized for RL and simulation deepens partial teaming toward readiness but reworking mature sensors disturbs working cells, teaming redesign converts instrumentation into cellular readiness while disturbing working cells at s2, and encoded production logic holds readiness once cells exist. This is an illustrative 3x3x3 categorical POMDP, not an empirical factory model.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -313,18 +313,18 @@
         [
           [
             0.42,
-            0.1,
+            0.08,
             0.06
           ],
           [
             0.48,
-            0.56,
-            0.36
+            0.54,
+            0.38
           ],
           [
             0.1,
-            0.34,
-            0.58
+            0.38,
+            0.56
           ]
         ],
         [
@@ -461,18 +461,18 @@
         [
           [
             0.42,
-            0.1,
+            0.08,
             0.06
           ],
           [
             0.48,
-            0.56,
-            0.36
+            0.54,
+            0.38
           ],
           [
             0.1,
-            0.34,
-            0.58
+            0.38,
+            0.56
           ]
         ],
         [
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=16",
-    "equations": "# Generative model over the factory retrofit:\n#   s_t in {s0 legacy plant, s1 instrumented teaming plant, s2 machine-ergonomic plant}\n#   o_t in {o0 human-centric friction, o1 partial instrumentation/teaming, o2 machine-ergonomic readiness}\n#   u_t in {u0 instrument, u1 redesign for teaming, u2 encode production logic}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) (rows o, columns s) and\n# B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction under action u:\n#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).\n#    Instrumentation u0 is the entry lever from legacy s0; teaming redesign u1\n#    converts instrumented partial readiness into cellular s2 but can disturb\n#    working cells at s2; encoding u2 holds readiness once process knowledge exists.\n#\n# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )\n#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n#    Because s1 reads as o2 0.42 and s2 reads as o1 0.28, readiness must be\n#    inferred from repeated observations and the effect of the chosen lever.\n#\n# 3. Pragmatic term, expected utility of machine-ergonomic readiness with C substituted:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -1.55 q(o0 | u) + 0.25 q(o1 | u) + 1.35 q(o2 | u).\n#    A wired plant that machines cannot actually work in earns only partial value.\n#\n# 4. Epistemic term, expected state information gain about plant readiness:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),\n#    with 0 log 0 = 0. Levers whose transitions spread probability across legacy,\n#    teaming, and cellular states generate more information about where the plant stands.\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.\n#    With precision gamma = 16, habit E = (0.31, 0.41, 0.28), and u_t sampled\n#    from the policy posterior:\n#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).\n#\n# The structure is designed so a legacy belief favors instrumentation u0, a\n# partial instrumentation/teaming belief favors teaming redesign u1, and a\n# cellular belief favors encoding production logic u2. Exact t=0/t=1 worked values\n# are generated from these committed parameters in evidence/worked_examples/M03.json\n# and the manuscript table, not hand-copied here."
+    "equations": "# Generative model over the factory retrofit:\n#   s_t in {s0 legacy plant, s1 instrumented teaming plant, s2 machine-ergonomic plant}\n#   o_t in {o0 human-centric friction, o1 partial instrumentation/teaming, o2 machine-ergonomic readiness}\n#   u_t in {u0 instrument, u1 redesign for teaming, u2 encode production logic}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) (rows o, columns s) and\n# B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction under action u:\n#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).\n#    Instrumentation u0 is the entry lever from legacy s0 and, with sensor\n#    placement optimized for RL/simulation, also tightens partial teaming s1\n#    toward readiness s2 while reworking sensors disturbs mature cells; teaming\n#    redesign u1 converts partial readiness into cellular s2 but can disturb\n#    working cells at s2; encoding u2 holds readiness once process knowledge exists.\n#\n# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )\n#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n#    Because s1 reads as o2 0.42 and s2 reads as o1 0.28, readiness must be\n#    inferred from repeated observations and the effect of the chosen lever.\n#\n# 3. Pragmatic term, expected utility of machine-ergonomic readiness with C substituted:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -1.55 q(o0 | u) + 0.25 q(o1 | u) + 1.35 q(o2 | u).\n#    A wired plant that machines cannot actually work in earns only partial value.\n#\n# 4. Epistemic term, expected state information gain about plant readiness:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),\n#    with 0 log 0 = 0. Levers whose transitions spread probability across legacy,\n#    teaming, and cellular states generate more information about where the plant stands.\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.\n#    With precision gamma = 16, habit E = (0.31, 0.41, 0.28), and u_t sampled\n#    from the policy posterior:\n#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).\n#\n# The structure is designed so a legacy belief favors instrumentation u0, a\n# partial instrumentation/teaming belief favors teaming redesign u1, and a\n# cellular belief favors encoding production logic u2. Exact t=0/t=1 worked values\n# are generated from these committed parameters in evidence/worked_examples/M03.json\n# and the manuscript table, not hand-copied here."
   },
   "error": null,
   "meta": {

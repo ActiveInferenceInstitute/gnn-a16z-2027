@@ -98,12 +98,12 @@ At `t = 0` the observation is `o0` — “Blind handoff” (index 0, C = -1.700)
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **u0 — Keep siloed handoff** (selected) | (0.488, 0.420, 0.093) | (0.442, 0.432, 0.126) | -0.381 | +0.185 | -0.196 | 0.500 | 0.5715 | yes (max \|Δ\| = 3.43e-07) |
-| u1 — Mine real-world data | (0.520, 0.362, 0.118) | (0.457, 0.403, 0.140) | -0.390 | +0.195 | -0.196 | 0.240 | 0.2753 | yes (max \|Δ\| = 7.72e-08) |
-| u2 — Build Phase ∞ bridge | (0.593, 0.258, 0.149) | (0.490, 0.353, 0.158) | -0.433 | +0.195 | -0.237 | 0.260 | 0.1531 | yes (max \|Δ\| = 2.75e-07) |
+| **u0 — Keep siloed handoff** (selected) | (0.488, 0.420, 0.093) | (0.442, 0.432, 0.126) | -0.381 | +0.185 | -0.196 | 0.500 | 0.6093 | yes (max \|Δ\| = 2.61e-07) |
+| u1 — Mine real-world data | (0.520, 0.362, 0.118) | (0.457, 0.403, 0.140) | -0.390 | +0.195 | -0.196 | 0.240 | 0.2935 | yes (max \|Δ\| = 1.11e-07) |
+| u2 — Build Phase ∞ bridge | (0.626, 0.220, 0.154) | (0.505, 0.334, 0.161) | -0.460 | +0.190 | -0.270 | 0.260 | 0.0973 | yes (max \|Δ\| = 1.79e-07) |
 
-Highest policy probability at t = 0: u0 — Keep siloed handoff, `q(π=u0) = 0.5715`, with EU = -0.381, IG = +0.185, and neg-EFE = -0.196 (neg-EFE = EU + IG).
-Sampled action at t = 0: u0 — Keep siloed handoff (matches highest-probability action: yes). Max |Δneg-EFE| = 1.32e-07; max |Δq(π)| = 3.43e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u0 — Keep siloed handoff, `q(π=u0) = 0.6093`, with EU = -0.381, IG = +0.185, and neg-EFE = -0.196 (neg-EFE = EU + IG).
+Sampled action at t = 0: u0 — Keep siloed handoff (matches highest-probability action: yes). Max |Δneg-EFE| = 1.32e-07; max |Δq(π)| = 2.61e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 At `t = 1`, under the recorded action `u0` (“Keep siloed handoff”) and observation `o0` (“Blind handoff”), the predicted next state is `p1 = (0.4876, 0.4197, 0.0927)`, the unnormalized update is `(0.3316, 0.0923, 0.0185)`, and the posterior is `q1 = (0.7494, 0.2087, 0.0419)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7494, 0.2087, 0.0419)`, with maximum absolute error 3.04e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
@@ -127,7 +127,7 @@ C = (-1.7, 0.35, 1.75) prefers validated real-world evidence o[2] over real-worl
 
 ### Policy reading
 
-The intended behavior is a science-services loop: avoid premature bridge-building from a fully siloed state, capture real-world signal, build the Phase ∞ bridge once signal exists, then keep mining fresh real-world data to feed the loop; treating the siloed handoff as a comfortable permanent equilibrium or building the bridge before any signal is captured are the diagnostic failure modes. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M16.json and the manuscript table.
+The intended behavior is a science-services loop: avoid premature bridge-building from a fully siloed state, capture real-world signal, build the Phase ∞ bridge once signal exists, then keep mining fresh real-world data to feed the loop; treating the siloed handoff as a comfortable permanent equilibrium or building the bridge before any signal is captured are the diagnostic failure modes. The institutional implication is to productize consent, validated measures, and clear endpoints as shared infrastructure so research participation can be embedded in care rather than run as a separate campaign. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M16.json and the manuscript table.
 
 ## Active inference evidence (v3)
 
@@ -141,14 +141,14 @@ The intended behavior is a science-services loop: avoid premature bridge-buildin
 | Normalized action entropy | 0.808 |
 | Max single-action share | 0.583 |
 | Preference gain | +0.212 |
-| Mean chosen expected utility (EU) | 0.054 |
-| Mean chosen information gain (IG) | 0.233 |
-| Mean chosen neg-EFE | 0.287 |
-| Policy entropy (normalized mean) | 0.669 |
-| Belief entropy, initial → final | 0.424 → 0.766 (reduction -0.342) |
-| EFE recomputation max abs error | 1.68e-07 |
+| Mean chosen expected utility (EU) | 0.068 |
+| Mean chosen information gain (IG) | 0.230 |
+| Mean chosen neg-EFE | 0.298 |
+| Policy entropy (normalized mean) | 0.638 |
+| Belief entropy, initial → final | 0.424 → 0.761 (reduction -0.337) |
+| EFE recomputation max abs error | 1.82e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.212 > 0); EFE-consistency check met (max |Δneg-EFE| 1.68e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.212 > 0); EFE-consistency check met (max |Δneg-EFE| 1.82e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -164,8 +164,8 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Max single-action share (behavioral criterion) | 1.000 (not met) | 0.583 (met) |
 | Normalized action entropy | 0.000 | 0.808 |
 | Preference gain (raw nats) | +0.907 | +0.212 |
-| Mean chosen EU (raw nats) | 0.882 | 0.054 |
-| Mean chosen IG | 0.259 | 0.233 |
+| Mean chosen EU (raw nats) | 0.882 | 0.068 |
+| Mean chosen IG | 0.259 | 0.230 |
 
 Per-model analysis: [`evidence/active_inference/M16.json`](../../evidence/active_inference/M16.json). Recomputed from `evidence/models/M16/extracted.json`, `evidence/models/M16/simulation.json`.
 
@@ -173,12 +173,12 @@ Per-model analysis: [`evidence/active_inference/M16.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.600); normalized action entropy 0.618–0.836 (mean 0.738); preference gain +0.212–+1.012 (mean +0.637); max action share 0.500–0.583 (mean 0.567).
+Across seeds 0–4: distinct actions 2–3 (mean 2.600); normalized action entropy 0.618–0.836 (mean 0.740); preference gain +0.212–+1.129 (mean +0.660); max action share 0.500–0.583 (mean 0.550).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
 | 0 | 1 / 7 / 4 | 3 | 0.808 | +0.212 | 0.583 | met |
-| 1 | 0 / 5 / 7 | 2 | 0.618 | +1.012 | 0.583 | met |
+| 1 | 0 / 6 / 6 | 2 | 0.631 | +1.129 | 0.500 | met |
 | 2 | 1 / 7 / 4 | 3 | 0.808 | +0.617 | 0.583 | met |
 | 3 | 1 / 6 / 5 | 3 | 0.836 | +0.383 | 0.500 | met |
 | 4 | 0 / 7 / 5 | 2 | 0.618 | +0.958 | 0.583 | met |
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Keep siloed handoff | u1 — Mine real-world data | u2 — Build Phase ∞ bridge |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 10 (4.3%) | 107 (46.3%) | 114 (49.4%) |
-| Best-IG grid points | 3 | 163 | 65 |
+| Policy-argmax grid points (of 231) | 10 (4.3%) | 100 (43.3%) | 121 (52.4%) |
+| Best-IG grid points | 3 | 202 | 26 |
 | Observed seed-0 action counts | 1 | 7 | 4 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.765); grid-optimal actions: u0 (Keep siloed handoff), u1 (Mine real-world data), u2 (Build Phase ∞ bridge); observed seed-0 actions: u0 (Keep siloed handoff), u1 (Mine real-world data), u2 (Build Phase ∞ bridge); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.762); grid-optimal actions: u0 (Keep siloed handoff), u1 (Mine real-world data), u2 (Build Phase ∞ bridge); observed seed-0 actions: u0 (Keep siloed handoff), u1 (Mine real-world data), u2 (Build Phase ∞ bridge); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -204,7 +204,7 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
 | Normalized preference gain `PG / range(C)` | 0.259 | 0.062 | -0.198 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.738 | 0.508 | -0.229 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.738 | 0.512 | -0.225 |
 | Preference range `max C - min C` (raw nats) | 3.500 | 3.450 | -0.050 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
@@ -249,7 +249,7 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A healthcare product or services company leader deciding whether to keep a siloed product handoff, mine real-world health data, or productize the Phase ∞ bridge between science and services.
 - **Preference (`C`):** C = (-1.7, 0.35, 1.75) favors validated real-world evidence: o[2] (validated real-world evidence) most preferred, o[1] (real-world signal) next, and o[0] (blind handoff) least preferred.
-- **Dynamics (`B`):** B encodes action-conditioned movement around the evidence loop. Keeping the siloed handoff u[0] relies on existing direct-to-patient channels from siloed s[0] (next s0=0.50, s1=0.42, s2=0.08), loses momentum from captured signal s[1] (s0=0.46, s1=0.34, s2=0.20), and lets a perpetual loop decay from s[2] (s0=0.30, s1=0.56, s2=0.14). Mining real-world data u[1] is slow from siloed s[0] because consent and endpoints take time (s0=0.58, s1=0.36, s2=0.06), supports captured signal s[1] partially (s1=0.34, s2=0.52, s0=0.14), and keeps a perpetual loop fed from s[2] with fresh data and new hypotheses (s2=0.50, s1=0.44, s0=0.06). Building the Phase ∞ bridge u[2] is premature from s[0] (s0=0.66, s1=0.26, s2=0.08), converts captured signal s[1] strongly into s[2] (s2=0.66, s1=0.22, s0=0.12), and sustains the bridge infrastructure from s[2] (s2=0.54, s1=0.30, s0=0.16).
+- **Dynamics (`B`):** B encodes action-conditioned movement around the evidence loop. Keeping the siloed handoff u[0] relies on existing direct-to-patient channels from siloed s[0] (next s0=0.50, s1=0.42, s2=0.08), loses momentum from captured signal s[1] (s0=0.46, s1=0.34, s2=0.20), and lets a perpetual loop decay from s[2] (s0=0.30, s1=0.56, s2=0.14). Mining real-world data u[1] is slow from siloed s[0] because consent and endpoints take time (s0=0.58, s1=0.36, s2=0.06), supports captured signal s[1] partially (s0=0.14, s1=0.34, s2=0.52), and keeps a perpetual loop fed from s[2] with fresh data and new hypotheses (s0=0.06, s1=0.44, s2=0.50). Building the Phase ∞ bridge u[2] is premature from s[0] (s0=0.70, s1=0.22, s2=0.08), converts captured signal s[1] strongly into s[2] (s0=0.10, s1=0.18, s2=0.72), and sustains the bridge infrastructure from s[2] (s0=0.16, s1=0.30, s2=0.54).
 - **Prior (`D`):** D = (0.68, 0.20, 0.12) starts mostly in the siloed-handoff state, reflecting the essay's description of today's product companies losing sight of real-world performance while retaining some chance that signal or a loop already exists.
 - **Key tradeoff:** Investing in the consent, validated measures, endpoints, and partnerships needed to mine data and build the Phase ∞ bridge versus relying on the low-cost siloed product handoff and existing direct-to-patient channels that leave real-world performance mostly invisible; the bridge is only useful once signal is captured, and a running loop must keep mining fresh data.
 - **Horizon:** 12 steps
@@ -277,6 +277,58 @@ model card is the structured summary from `section.yaml`.
 | 0 | Keep siloed handoff | Keep the siloed product-to-care handoff and rely on existing direct-to-patient channels; low-cost baseline that surfaces some signal from a fully siloed state but lets captured signal and evidence loops decay. |
 | 1 | Mine real-world data | Plug scientific inquiry into continuous health data streams with appropriate consent, security, and privacy; slow to set up from a siloed state, feeds a running evidence loop with fresh data and new hypotheses. |
 | 2 | Build Phase ∞ bridge | Productize the bridge between science and services by embedding research participation in everyday care; premature from a fully siloed state, converts captured signal into a perpetual evidence machine, and sustains its infrastructure. |
+
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Julie Yoo's Phase ∞ convergence thesis: in 2027 healthcare companies should cross the boundary between science and services, collapsing the distance between medical product development and real-world care delivery and turning the care system into a perpetual evidence-generation machine. Today product companies hand approved interventions to a care system they cannot see into, losing real-world performance visibility while rich real-world data goes unexploited; Infinite Healthcare expands research capacity while consumers generate continuous personal health signals through LLMs, wearables, biomarker tracking, and AI-enabled services, and direct-to-patient channels like LillyDirect connect historically siloed manufacturers, patients, and clinicians. Plugging scientific inquiry into those streams promises real-world hypothesis testing beyond narrow trials, and with validated measures, clear endpoints, and sound study design, research participation becomes built into everyday care. The model captures the evidence-loop stages and data/bridge decisions while abstracting privacy, consent governance, reimbursement, and clinical evidence validity into coarse probabilities.
+
+### Modeling choices
+
+- Decision maker: a healthcare product or services company leader choosing whether to keep a siloed handoff, mine real-world data, or build the Phase ∞ bridge, because the essay's prescription is to productize the bridge between science and services.
+- States s[0..2]: siloed handoff, real-world signal captured, and perpetual evidence-generation machine, matching the essay's contrast between invisible handoff, untapped real-world data, and embedded research in care.
+- Observations o[0..2]: blind handoff, real-world signal, and validated real-world evidence, because data streams can surface signals without yet producing validated endpoints and trials/evidence readouts can be confounded.
+- Actions u[0..2]: keep siloed handoff, mine real-world data with consent/security/privacy, and build the Phase ∞ bridge embedding research in care, covering the status quo, data inquiry, and productized bridge.
+- Preference and priors: C values validated real-world evidence over raw signal over blind handoff; D starts mostly siloed; E tilts toward the familiar siloed handoff, reflecting organizational inertia.
+- Horizon 12: enough for signal capture, bridge-building, loop feeding, and decay to interact while remaining a coarse strategic-loop model.
+
+### Parameter rationale
+
+- A is an authored illustrative likelihood: existing direct-to-patient channels can surface real-world signal even from siloed s0 (o[1] 0.24), validated evidence is rare after mere signal capture until endpoints are embedded (o[2] 0.07 in s1), and even a perpetual machine can look blind when consent or endpoints fail (o[0] 0.20 in s2) while showing signal at o[1] 0.18; these are qualitative readout priors, not fitted rates.
+- B encodes action mechanisms and risks: keeping siloed handoff relies on existing direct channels from s0 but loses momentum and decays loops, mining data is slow from s0 because consent/endpoints take time but keeps a loop fed, and bridge-building stalls from s0 (s0 0.70) yet converts captured signal s1 strongly into s2 (s2 0.72).
+- C = (-1.7, 0.35, 1.75), D = (0.68, 0.20, 0.12), and E = (0.50, 0.24, 0.26) are authored stakes, starting-point, and habit priors reflecting evidence value, siloed defaults, and organizational inertia, not estimated market or clinical utilities.
+- All confusion and transition numbers are authored illustrative priors designed to represent consent, endpoint, and evidence-loop friction, never fitted clinical or market parameters.
+
+### Empirical anchors
+
+- Share of products with real-world performance visibility after approval and number of validated real-world evidence studies embedded in care delivery.
+- Volume, completeness, and consent coverage of continuous health signals from wearables, LLMs, biomarker tracking, and care interactions.
+- Time from a real-world signal or product hypothesis to a validated endpoint or study result, and how often real-world evidence changes labels, trials, or clinical practice.
+- Direct-to-patient channel reach and conversion, plus clinical trial enrollment throughput and research participation rates in everyday care.
+
+### Rival explanations
+
+- Traditional randomized controlled trials may remain the only credible validation path and real-world observational data too confounded or biased for causal claims; the model represents confounding only through noisy observations.
+- Value may accrue to care systems, payers, or AI-enabled service providers rather than product manufacturers building the bridge; the model collapses the actor into a single product-or-services leader.
+- Privacy, consent, and security constraints or reimbursement rules may prevent the continuous data aggregation the essay envisions; governance is folded into transition noise rather than modeled as strategic vetoes.
+- Direct-to-patient channels might bypass care systems and disintermediate clinicians rather than create an embedded research loop, which would change the states and actions.
+
+### Policy reading
+
+For healthcare product and services leaders, the model implies productizing consent, validated measures, and clear endpoints as shared infrastructure, starting by capturing real-world signal rather than building a bridge from a fully siloed state, then converting signal into an embedded evidence loop and continuously feeding it with fresh data. It also implies that keeping a siloed handoff can be a reasonable low-cost baseline only when existing direct-to-patient channels are active and belief is strongly siloed, not a permanent equilibrium. These implications break down under confounding and selection bias, privacy regulation, misaligned reimbursement incentives, or when evidence standards require controlled trials; the POMDP is a strategic-loop heuristic, not a clinical evidence standard.
+
+### Revision conditions
+
+- Evidence that real-world evidence studies embedded in care actually change clinical endpoints, labels, or guidelines should calibrate the s1-to-s2 transitions and C stakes.
+- If privacy regulation, consent friction, or data-quality audits show continuous aggregation is infeasible, the model should add governance and trust states and revise the mining and bridge actions.
+- Confounding or selection-bias studies showing real-world signals mislead product decisions should increase observation noise and add a validity state beyond validated/unvalidated.
+- If direct-to-patient channels disintermediate care systems or value accrues mainly to payers or service platforms, the decision maker and state space should be redesigned around that actor.
 
 ## Interoperability
 

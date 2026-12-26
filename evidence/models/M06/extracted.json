@@ -48,28 +48,28 @@
         [
           0.58,
           0.54,
-          0.38
+          0.4
         ],
         [
           0.08,
           0.38,
-          0.54
+          0.52
         ]
       ],
       [
         [
           0.76,
-          0.08,
+          0.06,
           0.14
         ],
         [
           0.18,
-          0.34,
+          0.32,
           0.44
         ],
         [
           0.06,
-          0.58,
+          0.62,
           0.42
         ]
       ]
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Self-Improving Harness",
-    "model_annotation": "An AI application team or harness controller chooses how to handle each workflow execution and its feedback: execute the workflow with the current harness (u0), capture failures and successes as regression tests, evals, and reusable methods (u1), or eval-gate and adopt a proposed change (u2). Hidden states are s0 a fixed-logic application where mistakes repeat, s1 an eval-gated learning harness, and s2 a compounding system of intelligence. Observations are noisy workflow outcomes: o0 repeated failure and stagnation, o1 eval-gated improvement, and o2 compounding improvement, where manual patches at s0 mimic o1 and eval-gated gains at s1 can look like compounding o2. Preferences C = (-1.60, 0.05, 1.45) rank o2 above o1 above o0; prior D = (0.44, 0.36, 0.20) is deliberately mixed because manual patching and informal learning coexist with fixed logic, and habit E = (0.40, 0.32, 0.28) slightly favors simply executing the current harness. Transitions encode the essay's loop: plain execution locks in stagnation at s0 but harvests compounding reliability at s2, capturing outcomes builds evals and reusable methods, and eval-gated adoption converts an eval harness into compounding improvement while carrying regression risk when adopted with stale evals at s2. This is an illustrative 3x3x3 categorical POMDP, not an empirical application-performance model.",
+    "model_annotation": "An AI application team or harness controller chooses how to handle each workflow execution and its feedback: execute the workflow with the current harness (u0), capture failures and successes as regression tests, evals, and reusable methods (u1), or eval-gate and adopt a proposed change (u2). Hidden states are s0 a fixed-logic application where mistakes repeat, s1 an eval-gated learning harness, and s2 a compounding system of intelligence. Observations are noisy workflow outcomes: o0 repeated failure and stagnation, o1 eval-gated improvement, and o2 compounding improvement, where manual patches at s0 mimic o1 and eval-gated gains at s1 can look like compounding o2. Preferences C = (-1.60, 0.05, 1.45) rank o2 above o1 above o0; prior D = (0.44, 0.36, 0.20) is deliberately mixed because manual patching and informal learning coexist with fixed logic, and habit E = (0.40, 0.32, 0.28) slightly favors simply executing the current harness. Transitions encode the essay's loop: plain execution locks in stagnation at s0 but harvests compounding reliability at s2, capturing outcomes builds evals and reusable methods but alone is less sticky at s2, and eval-gated adoption converts an eval harness strongly into compounding improvement while carrying regression risk when adopted with stale evals at s2. This is an illustrative 3x3x3 categorical POMDP, not an empirical application-performance model.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -336,28 +336,28 @@
           [
             0.58,
             0.54,
-            0.38
+            0.4
           ],
           [
             0.08,
             0.38,
-            0.54
+            0.52
           ]
         ],
         [
           [
             0.76,
-            0.08,
+            0.06,
             0.14
           ],
           [
             0.18,
-            0.34,
+            0.32,
             0.44
           ],
           [
             0.06,
-            0.58,
+            0.62,
             0.42
           ]
         ]
@@ -484,28 +484,28 @@
           [
             0.58,
             0.54,
-            0.38
+            0.4
           ],
           [
             0.08,
             0.38,
-            0.54
+            0.52
           ]
         ],
         [
           [
             0.76,
-            0.08,
+            0.06,
             0.14
           ],
           [
             0.18,
-            0.34,
+            0.32,
             0.44
           ],
           [
             0.06,
-            0.58,
+            0.62,
             0.42
           ]
         ]
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=20",
-    "equations": "# Generative model over the self-improving harness:\n#   s_t in {s0 fixed logic, s1 eval-gated harness, s2 compounding system}\n#   o_t in {o0 stagnation, o1 eval-gated improvement, o2 compounding improvement}\n#   u_t in {u0 execute current harness, u1 capture failures/successes, u2 eval-gate and adopt}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) (rows o, columns s) and\n# B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction under action u:\n#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).\n#    Capturing outcomes u1 builds evals and methods out of fixed logic; eval-gated\n#    adoption u2 converts an eval harness into compounding improvement but risks\n#    regression at s2 with stale evals; execution u0 harvests s2 but locks in s0.\n#\n# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )\n#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n#    Manual patches can produce o1 at s0 and selective eval-gated gains can\n#    produce o2 at s1, so compounding maturity must be inferred over time.\n#\n# 3. Pragmatic term, expected utility of compounding improvement with C substituted:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -1.60 q(o0 | u) + 0.05 q(o1 | u) + 1.45 q(o2 | u).\n#    Repeated stagnation is costly; durable compounding improvement is most valued.\n#\n# 4. Epistemic term, expected state information gain about harness maturity:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),\n#    with 0 log 0 = 0. Transitions that spread probability across fixed,\n#    eval-gated, and compounding states yield information about true maturity.\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.\n#    With precision gamma = 16, habit E = (0.40, 0.32, 0.28), and u_t sampled\n#    from the policy posterior:\n#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).\n#\n# The structure is designed so a fixed-logic belief favors capturing feedback u1,\n# an eval-gated belief favors eval-gated adoption u2, and a compounding belief\n# favors executing the harness u0; adoption carries regression risk at s2.\n# Exact t=0/t=1 worked values are generated from these committed parameters in\n# evidence/worked_examples/M06.json and the manuscript table, not hand-copied here."
+    "equations": "# Generative model over the self-improving harness:\n#   s_t in {s0 fixed logic, s1 eval-gated harness, s2 compounding system}\n#   o_t in {o0 stagnation, o1 eval-gated improvement, o2 compounding improvement}\n#   u_t in {u0 execute current harness, u1 capture failures/successes, u2 eval-gate and adopt}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) (rows o, columns s) and\n# B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction under action u:\n#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).\n#    Capturing outcomes u1 builds evals and methods out of fixed logic but does not\n#    itself adopt changes; eval-gated adoption u2 converts an eval harness strongly\n#    into compounding improvement (s2 0.62) but risks regression at s2 with stale\n#    evals; execution u0 harvests s2 but locks in s0.\n#\n# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )\n#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n#    Manual patches can produce o1 at s0 and selective eval-gated gains can\n#    produce o2 at s1, so compounding maturity must be inferred over time.\n#\n# 3. Pragmatic term, expected utility of compounding improvement with C substituted:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -1.60 q(o0 | u) + 0.05 q(o1 | u) + 1.45 q(o2 | u).\n#    Repeated stagnation is costly; durable compounding improvement is most valued.\n#\n# 4. Epistemic term, expected state information gain about harness maturity:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),\n#    with 0 log 0 = 0. Transitions that spread probability across fixed,\n#    eval-gated, and compounding states yield information about true maturity.\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.\n#    With precision gamma = 16, habit E = (0.40, 0.32, 0.28), and u_t sampled\n#    from the policy posterior:\n#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).\n#\n# The structure is designed so a fixed-logic belief favors capturing feedback u1,\n# an eval-gated belief favors eval-gated adoption u2, and a compounding belief\n# favors executing the harness u0; adoption carries regression risk at s2.\n# Exact t=0/t=1 worked values are generated from these committed parameters in\n# evidence/worked_examples/M06.json and the manuscript table, not hand-copied here."
   },
   "error": null,
   "meta": {

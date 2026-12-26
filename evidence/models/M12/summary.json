@@ -21,8 +21,8 @@
     9,
     3
   ],
-  "mean_variational_free_energy": 1.04120838145415,
-  "mean_neg_efe": 0.12449514617522557,
+  "mean_variational_free_energy": 1.0401660998662312,
+  "mean_neg_efe": 0.09135651215910912,
   "all_beliefs_valid": true,
-  "runtime_seconds": 2.3378
+  "runtime_seconds": 2.0518
 }

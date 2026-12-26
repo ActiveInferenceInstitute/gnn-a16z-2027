@@ -1,7 +1,7 @@
 {
   "code": "M19",
   "model_file": "ideas/M19_world-model-intuition/model.gnn.md",
-  "model_file_sha256": "29e193901804f467897ec099c2bd26bf85addeebd77f2a05585d0b0acd28c975",
+  "model_file_sha256": "a8796e9b5179c0015352d813b78cfec5b8779afdb14f73d21b20f50a9c88b7db",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Inverse-Question_World_Model_pymdp.py",
-    "artifact_sha256": "e4b31702f953228b51ebfb3a092998d8829a66b68ea83d92c543ed81d3731452",
+    "artifact_sha256": "f4d2a7e1082f86b57ed24d1fbbced45df7924c9a0f59f22026ccd3e1cbfcf241",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.2587,
-    "artifact_sha256": "e4b31702f953228b51ebfb3a092998d8829a66b68ea83d92c543ed81d3731452",
+    "runtime_seconds": 2.0344,
+    "artifact_sha256": "f4d2a7e1082f86b57ed24d1fbbced45df7924c9a0f59f22026ccd3e1cbfcf241",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

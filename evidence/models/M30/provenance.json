@@ -1,7 +1,7 @@
 {
   "code": "M30",
   "model_file": "ideas/M30_specialists-win-ai-native/model.gnn.md",
-  "model_file_sha256": "0aac487e4f6069ac6a7b391c3de366ba9688762e18f5eca40c00d9f8a6961922",
+  "model_file_sha256": "f9f8d2c7cfad8d8c6160b26d2fd93410f06d4f93744440dcf237300b08dab65e",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Spiky-Specialist_Team_Assembly_pymdp.py",
-    "artifact_sha256": "fc72c27aeeff3deb4fb7f45ae6ea8c50b5a791911dd3c0e97b0da58f13eb00d6",
+    "artifact_sha256": "17e1a3ad6cd466ce010589a84bcb7db7c89ec18ba5e03dba30f4954fb0149850",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.5927,
-    "artifact_sha256": "fc72c27aeeff3deb4fb7f45ae6ea8c50b5a791911dd3c0e97b0da58f13eb00d6",
+    "runtime_seconds": 2.2033,
+    "artifact_sha256": "17e1a3ad6cd466ce010589a84bcb7db7c89ec18ba5e03dba30f4954fb0149850",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

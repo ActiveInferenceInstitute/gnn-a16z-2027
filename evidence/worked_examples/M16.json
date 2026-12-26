@@ -82,9 +82,9 @@
           0.05671727083137415
         ],
         "neg_efe": -0.19590889085913454,
-        "policy_probability": 0.5715407587770223,
+        "policy_probability": 0.6092599256038665,
         "pymdp_neg_efe": -0.1959090232849121,
-        "pymdp_policy_probability": 0.5715404152870178
+        "pymdp_policy_probability": 0.6092596650123596
       },
       {
         "index": 1,
@@ -129,56 +129,56 @@
           0.06795268767653015
         ],
         "neg_efe": -0.19568697840171417,
-        "policy_probability": 0.27531536539713436,
+        "policy_probability": 0.29348496404418295,
         "pymdp_neg_efe": -0.19568705558776855,
-        "pymdp_policy_probability": 0.27531543374061584
+        "pymdp_policy_probability": 0.2934850752353668
       },
       {
         "index": 2,
         "action_label": "Build Phase ∞ bridge",
         "predicted_next_state": [
-          0.5925791880488396,
-          0.25849170170724395,
-          0.14892909906804563
+          0.6257918582856654,
+          0.22030165664851664,
+          0.15390647388994694
         ],
         "predicted_observation": [
-          0.4896078420624137,
-          0.3525553511761129,
-          0.15783679558560254
+          0.5047861228749155,
+          0.334307387509197,
+          0.1609064784400165
         ],
-        "expected_utility": -0.4327245663196593,
+        "expected_utility": -0.45954248598910863,
         "expected_utility_terms": [
-          -0.8323333315061032,
-          0.12339437291163952,
-          0.27621439227480443
+          -0.8581364088873564,
+          0.11700758562821893,
+          0.28158633727002885
         ],
-        "info_gain": 0.1953762074712198,
+        "info_gain": 0.18982228345784025,
         "info_gain_terms": [
           [
-            0.13236552365371201,
-            -0.054692979511132396,
-            -0.03221426033673879
+            0.12679258004266183,
+            -0.049776280657893086,
+            -0.03498410194944419
           ],
           [
-            -0.04549324301993909,
-            0.12848089848113825,
-            -0.01471196272616407
+            -0.040251668238044463,
+            0.11781179545059468,
+            -0.012835427764362356
           ],
           [
-            -0.026666868635875744,
-            -0.01802118664017053,
-            0.12633028620639014
+            -0.02849785996089568,
+            -0.01715114157846387,
+            0.12871438811368738
           ]
         ],
         "info_gain_by_observation": [
-          0.06020541199789718,
-          0.055766732329835325,
-          0.07940406314348727
+          0.05804305184372169,
+          0.05088437321423773,
+          0.08089485839988084
         ],
-        "neg_efe": -0.23734835884843947,
-        "policy_probability": 0.15314387582584338,
-        "pymdp_neg_efe": -0.23734834790229797,
-        "pymdp_policy_probability": 0.15314415097236633
+        "neg_efe": -0.2697202025312684,
+        "policy_probability": 0.09725511035195054,
+        "pymdp_neg_efe": -0.269720196723938,
+        "pymdp_policy_probability": 0.09725528955459595
       }
     ],
     "selected_action_index": 0,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Keep siloed handoff",
     "max_abs_efe_error": 1.3242577756589213e-07,
-    "max_abs_policy_probability_error": 3.434900044396727e-07,
-    "interpretation": "At t=0 the observation o_0='Blind handoff' (C=-1.7000) updates the prior D=(0.6800, 0.2000, 0.1200) to q_0=(0.8718, 0.0830, 0.0452). Action u_0='Keep siloed handoff' has the highest computed policy probability (0.571541), combining EU=-0.380855 and IG=+0.184946 (neg-EFE=-0.195909). The sampled action was the same, u_0='Keep siloed handoff' (policy probability 0.571541). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 2.605915069286979e-07,
+    "interpretation": "At t=0 the observation o_0='Blind handoff' (C=-1.7000) updates the prior D=(0.6800, 0.2000, 0.1200) to q_0=(0.8718, 0.0830, 0.0452). Action u_0='Keep siloed handoff' has the highest computed policy probability (0.609260), combining EU=-0.380855 and IG=+0.184946 (neg-EFE=-0.195909). The sampled action was the same, u_0='Keep siloed handoff' (policy probability 0.609260). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,

@@ -36,7 +36,7 @@
       0.23063458502292633,
       0.03413567319512367
     ],
-    "prior_predictive_expected_preference": -0.29283000000000003,
+    "prior_predictive_expected_preference": -0.28550000000000003,
     "observed_preference_C_o0": -1.25,
     "actions": [
       {
@@ -52,11 +52,11 @@
           0.4289442657291889,
           0.1893521323531866
         ],
-        "expected_utility": -0.16914215106561784,
+        "expected_utility": -0.1621865444990993,
         "expected_utility_terms": [
           -0.47712956293299796,
-          0.04289442657291889,
-          0.26509298529446124
+          0.021447213286459446,
+          0.2934958051474392
         ],
         "info_gain": 0.08351973334148703,
         "info_gain_terms": [
@@ -81,10 +81,10 @@
           0.010755621945539334,
           0.04375211288718536
         ],
-        "neg_efe": -0.0856224177241308,
-        "policy_probability": 0.4936850558542029,
-        "pymdp_neg_efe": -0.08562232553958893,
-        "pymdp_policy_probability": 0.49368566274642944
+        "neg_efe": -0.07866681115761227,
+        "policy_probability": 0.47244677182717415,
+        "pymdp_neg_efe": -0.07866671681404114,
+        "pymdp_policy_probability": 0.47244730591773987
       },
       {
         "index": 1,
@@ -99,11 +99,11 @@
           0.3692906961962581,
           0.1924183913886547
         ],
-        "expected_utility": -0.24154888349108403,
+        "expected_utility": -0.23115065959259867,
         "expected_utility_terms": [
           -0.5478637010548264,
-          0.03692906961962581,
-          0.26938574794411657
+          0.018464534809812905,
+          0.2982485066524148
         ],
         "info_gain": 0.12440095930840496,
         "info_gain_terms": [
@@ -128,10 +128,10 @@
           0.010252357331212443,
           0.06911491567618899
         ],
-        "neg_efe": -0.11714792418267907,
-        "policy_probability": 0.2032623317743897,
-        "pymdp_neg_efe": -0.11714795231819153,
-        "pymdp_policy_probability": 0.20326219499111176
+        "neg_efe": -0.10674970028419371,
+        "policy_probability": 0.20553300104890804,
+        "pymdp_neg_efe": -0.1067497581243515,
+        "pymdp_policy_probability": 0.2055327296257019
       },
       {
         "index": 2,
@@ -146,11 +146,11 @@
           0.35185769764631986,
           0.2072735341787338
         ],
-        "expected_utility": -0.22571730313979088,
+        "expected_utility": -0.2122191578952968,
         "expected_utility_terms": [
           -0.5510860207546502,
-          0.03518576976463199,
-          0.2901829478502273
+          0.017592884882315994,
+          0.3212739779770374
         ],
         "info_gain": 0.14247624475348813,
         "info_gain_terms": [
@@ -175,10 +175,10 @@
           0.00866601903356509,
           0.08177045083262802
         ],
-        "neg_efe": -0.08324105838630275,
-        "policy_probability": 0.3030526123714073,
-        "pymdp_neg_efe": -0.08324111998081207,
-        "pymdp_policy_probability": 0.3030521869659424
+        "neg_efe": -0.06974291314180867,
+        "policy_probability": 0.3220202271239178,
+        "pymdp_neg_efe": -0.06974294781684875,
+        "pymdp_policy_probability": 0.3220199644565582
       }
     ],
     "selected_action_index": 0,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Run AI edit-and-check CAD loop",
-    "max_abs_efe_error": 9.218454187498448e-08,
-    "max_abs_policy_probability_error": 6.068922265289878e-07,
-    "interpretation": "At t=0 the observation o_0='Verification failures' (C=-1.2500) updates the prior D=(0.5600, 0.3100, 0.1300) to q_0=(0.7352, 0.2306, 0.0341). Action u_0='Run AI edit-and-check CAD loop' has the highest computed policy probability (0.493685), combining EU=-0.169142 and IG=+0.083520 (neg-EFE=-0.085622). The sampled action was the same, u_0='Run AI edit-and-check CAD loop' (policy probability 0.493685). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 9.434357113591307e-08,
+    "max_abs_policy_probability_error": 5.340905657180706e-07,
+    "interpretation": "At t=0 the observation o_0='Verification failures' (C=-1.2500) updates the prior D=(0.5600, 0.3100, 0.1300) to q_0=(0.7352, 0.2306, 0.0341). Action u_0='Run AI edit-and-check CAD loop' has the highest computed policy probability (0.472447), combining EU=-0.162187 and IG=+0.083520 (neg-EFE=-0.078667). The sampled action was the same, u_0='Run AI edit-and-check CAD loop' (policy probability 0.472447). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,

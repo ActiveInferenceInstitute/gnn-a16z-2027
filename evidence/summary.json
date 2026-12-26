@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-26T02:48:00Z",
+  "generated_at": "2026-12-26T03:49:26Z",
   "gnn_commit": "2a52a600b3b846574eb1885f2e726ac6265caa37",
   "gnn_version": "2026.12.16",
   "pymdp_version": "1.0.5",
@@ -36,9 +36,9 @@
         4
       ],
       "mean_variational_free_energy": 1.1418121059735615,
-      "mean_neg_efe": 0.33660844879017937,
+      "mean_neg_efe": 0.3287923834804032,
       "all_beliefs_valid": true,
-      "runtime_seconds": 17.3726
+      "runtime_seconds": 2.4157
     },
     "M02": {
       "code": "M02",
@@ -54,19 +54,19 @@
       "simulation_success": true,
       "num_timesteps": 14,
       "observation_counts": [
-        5,
+        6,
         4,
-        5
+        4
       ],
       "action_counts": [
-        3,
+        4,
         5,
-        6
+        5
       ],
-      "mean_variational_free_energy": 1.035126656293869,
-      "mean_neg_efe": 0.1442249993838015,
+      "mean_variational_free_energy": 1.0308278458459037,
+      "mean_neg_efe": 0.11380596742743537,
       "all_beliefs_valid": true,
-      "runtime_seconds": 17.397
+      "runtime_seconds": 2.5273
     },
     "M03": {
       "code": "M03",
@@ -91,10 +91,10 @@
         4,
         7
       ],
-      "mean_variational_free_energy": 1.078562654554844,
-      "mean_neg_efe": 0.5875408885379633,
+      "mean_variational_free_energy": 1.0805269218981266,
+      "mean_neg_efe": 0.5915653478975097,
       "all_beliefs_valid": true,
-      "runtime_seconds": 17.4911
+      "runtime_seconds": 2.6061
     },
     "M04": {
       "code": "M04",
@@ -120,9 +120,9 @@
         9
       ],
       "mean_variational_free_energy": 1.121736935206822,
-      "mean_neg_efe": 0.1866870830279021,
+      "mean_neg_efe": 0.21189991180740653,
       "all_beliefs_valid": true,
-      "runtime_seconds": 3.5261
+      "runtime_seconds": 2.0898
     },
     "M05": {
       "code": "M05",
@@ -147,10 +147,10 @@
         5,
         4
       ],
-      "mean_variational_free_energy": 0.9762735499276055,
-      "mean_neg_efe": 0.4905499633815553,
+      "mean_variational_free_energy": 0.9770514269669851,
+      "mean_neg_efe": 0.49344551508073453,
       "all_beliefs_valid": true,
-      "runtime_seconds": 3.7152
+      "runtime_seconds": 2.2805
     },
     "M06": {
       "code": "M06",
@@ -167,18 +167,18 @@
       "num_timesteps": 20,
       "observation_counts": [
         4,
-        5,
-        11
+        4,
+        12
       ],
       "action_counts": [
-        5,
-        15,
-        0
+        9,
+        8,
+        3
       ],
-      "mean_variational_free_energy": 1.0013232678174973,
-      "mean_neg_efe": 0.49095164438088734,
+      "mean_variational_free_energy": 0.9760437905788422,
+      "mean_neg_efe": 0.49635585993528364,
       "all_beliefs_valid": true,
-      "runtime_seconds": 3.8361
+      "runtime_seconds": 2.3682
     },
     "M07": {
       "code": "M07",
@@ -204,9 +204,9 @@
         6
       ],
       "mean_variational_free_energy": 1.1195998042821884,
-      "mean_neg_efe": 0.1958061187631554,
+      "mean_neg_efe": 0.19671783803237808,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.383
+      "runtime_seconds": 2.0035
     },
     "M08": {
       "code": "M08",
@@ -231,10 +231,10 @@
         2,
         5
       ],
-      "mean_variational_free_energy": 1.1062516470750172,
-      "mean_neg_efe": 0.8092186829696099,
+      "mean_variational_free_energy": 1.1062167833248775,
+      "mean_neg_efe": 0.8040878091835313,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3589
+      "runtime_seconds": 2.0319
     },
     "M09": {
       "code": "M09",
@@ -255,14 +255,14 @@
         5
       ],
       "action_counts": [
-        5,
-        3,
-        4
+        9,
+        2,
+        1
       ],
-      "mean_variational_free_energy": 1.0720388094584148,
-      "mean_neg_efe": 0.35963719131218064,
+      "mean_variational_free_energy": 1.0648202151060104,
+      "mean_neg_efe": 0.2738510521335734,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3484
+      "runtime_seconds": 2.0435
     },
     "M10": {
       "code": "M10",
@@ -287,10 +287,10 @@
         6,
         0
       ],
-      "mean_variational_free_energy": 1.0786832869052887,
-      "mean_neg_efe": 0.07433383001221551,
+      "mean_variational_free_energy": 1.0616159985462825,
+      "mean_neg_efe": 0.03997607115242216,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.4292
+      "runtime_seconds": 2.0399
     },
     "M11": {
       "code": "M11",
@@ -315,10 +315,10 @@
         5,
         5
       ],
-      "mean_variational_free_energy": 1.116044784585635,
-      "mean_neg_efe": 0.311994562132491,
+      "mean_variational_free_energy": 1.1149239887793858,
+      "mean_neg_efe": 0.29937754737006295,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3012
+      "runtime_seconds": 2.0353
     },
     "M12": {
       "code": "M12",
@@ -343,10 +343,10 @@
         9,
         3
       ],
-      "mean_variational_free_energy": 1.04120838145415,
-      "mean_neg_efe": 0.12449514617522557,
+      "mean_variational_free_energy": 1.0401660998662312,
+      "mean_neg_efe": 0.09135651215910912,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3378
+      "runtime_seconds": 2.0518
     },
     "M13": {
       "code": "M13",
@@ -371,10 +371,10 @@
         5,
         1
       ],
-      "mean_variational_free_energy": 1.01644766330719,
-      "mean_neg_efe": 0.8436176917619176,
+      "mean_variational_free_energy": 1.019860843817393,
+      "mean_neg_efe": 0.7963822297751904,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.667
+      "runtime_seconds": 2.0825
     },
     "M14": {
       "code": "M14",
@@ -402,7 +402,7 @@
       "mean_variational_free_energy": 1.111185813943545,
       "mean_neg_efe": 0.26835455124576885,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.6829
+      "runtime_seconds": 2.0636
     },
     "M15": {
       "code": "M15",
@@ -424,13 +424,13 @@
       ],
       "action_counts": [
         3,
-        3,
-        6
+        4,
+        5
       ],
-      "mean_variational_free_energy": 1.0295881628990173,
-      "mean_neg_efe": 0.2948392141196463,
+      "mean_variational_free_energy": 0.9942909081776937,
+      "mean_neg_efe": 0.24162885629468495,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.6695
+      "runtime_seconds": 2.1045
     },
     "M16": {
       "code": "M16",
@@ -455,10 +455,10 @@
         7,
         4
       ],
-      "mean_variational_free_energy": 1.0589756319920223,
-      "mean_neg_efe": 0.15489902016189364,
+      "mean_variational_free_energy": 1.0552893082300823,
+      "mean_neg_efe": 0.15710096516542965,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.5561
+      "runtime_seconds": 2.0458
     },
     "M17": {
       "code": "M17",
@@ -480,13 +480,13 @@
       ],
       "action_counts": [
         0,
-        7,
-        5
+        4,
+        8
       ],
-      "mean_variational_free_energy": 1.1889752795298894,
-      "mean_neg_efe": 0.6685562158624331,
+      "mean_variational_free_energy": 1.158480390906334,
+      "mean_neg_efe": 0.5585325550701883,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.4967
+      "runtime_seconds": 2.0592
     },
     "M18": {
       "code": "M18",
@@ -511,10 +511,10 @@
         7,
         4
       ],
-      "mean_variational_free_energy": 1.0939249843358994,
-      "mean_neg_efe": 0.4044327214360237,
+      "mean_variational_free_energy": 1.0952205012242,
+      "mean_neg_efe": 0.38070466245214146,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.5207
+      "runtime_seconds": 2.0821
     },
     "M19": {
       "code": "M19",
@@ -530,8 +530,8 @@
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        4,
         3,
+        4,
         5
       ],
       "action_counts": [
@@ -539,10 +539,10 @@
         0,
         7
       ],
-      "mean_variational_free_energy": 1.1550654172897339,
-      "mean_neg_efe": 0.7323345664060779,
+      "mean_variational_free_energy": 1.153626635670662,
+      "mean_neg_efe": 0.8881387288371722,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.2587
+      "runtime_seconds": 2.0344
     },
     "M20": {
       "code": "M20",
@@ -567,10 +567,10 @@
         3,
         1
       ],
-      "mean_variational_free_energy": 1.0251598477363586,
-      "mean_neg_efe": 0.5663713400562604,
+      "mean_variational_free_energy": 1.022909665107727,
+      "mean_neg_efe": 0.6129902879397074,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.132
+      "runtime_seconds": 1.9148
     },
     "M21": {
       "code": "M21",
@@ -587,18 +587,18 @@
       "num_timesteps": 20,
       "observation_counts": [
         5,
-        7,
-        8
+        5,
+        10
       ],
       "action_counts": [
         0,
         11,
         9
       ],
-      "mean_variational_free_energy": 1.0153426617383956,
-      "mean_neg_efe": 0.35484408450623356,
+      "mean_variational_free_energy": 1.0021983325481414,
+      "mean_neg_efe": 0.5397341520835955,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.6598
+      "runtime_seconds": 2.3972
     },
     "M22": {
       "code": "M22",
@@ -623,10 +623,10 @@
         5,
         7
       ],
-      "mean_variational_free_energy": 1.0807973047097523,
-      "mean_neg_efe": 0.5447430027027925,
+      "mean_variational_free_energy": 1.0833678891261418,
+      "mean_neg_efe": 0.5500793043110106,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3954
+      "runtime_seconds": 2.0277
     },
     "M23": {
       "code": "M23",
@@ -651,10 +651,10 @@
         9,
         3
       ],
-      "mean_variational_free_energy": 1.1101205547650654,
-      "mean_neg_efe": 1.3323644184403949,
+      "mean_variational_free_energy": 1.0946838855743408,
+      "mean_neg_efe": 1.3535682561082973,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3411
+      "runtime_seconds": 2.0291
     },
     "M24": {
       "code": "M24",
@@ -679,10 +679,10 @@
         8,
         8
       ],
-      "mean_variational_free_energy": 1.0225631780922413,
-      "mean_neg_efe": 0.6952098634404441,
+      "mean_variational_free_energy": 1.0105733647942543,
+      "mean_neg_efe": 0.7940266005073985,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.622
+      "runtime_seconds": 2.2564
     },
     "M25": {
       "code": "M25",
@@ -703,14 +703,14 @@
         4
       ],
       "action_counts": [
-        4,
+        3,
         5,
-        3
+        4
       ],
-      "mean_variational_free_energy": 1.0176683217287064,
-      "mean_neg_efe": 0.469574054910077,
+      "mean_variational_free_energy": 1.0134729693333309,
+      "mean_neg_efe": 0.40292052096790737,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.2331
+      "runtime_seconds": 2.0275
     },
     "M26": {
       "code": "M26",
@@ -735,10 +735,10 @@
         7,
         6
       ],
-      "mean_variational_free_energy": 1.067667305469513,
-      "mean_neg_efe": 0.7061621647860322,
+      "mean_variational_free_energy": 1.0630202974591936,
+      "mean_neg_efe": 0.6977233806891101,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.328
+      "runtime_seconds": 2.1193
     },
     "M27": {
       "code": "M27",
@@ -763,10 +763,10 @@
         3,
         2
       ],
-      "mean_variational_free_energy": 1.0713838696479798,
-      "mean_neg_efe": -0.008122814695040385,
+      "mean_variational_free_energy": 1.070334506034851,
+      "mean_neg_efe": -0.03519191940625509,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.1798
+      "runtime_seconds": 1.9914
     },
     "M28": {
       "code": "M28",
@@ -791,10 +791,10 @@
         4,
         4
       ],
-      "mean_variational_free_energy": 1.2636505126953126,
-      "mean_neg_efe": 0.6036750892798106,
+      "mean_variational_free_energy": 1.2507882416248322,
+      "mean_neg_efe": 0.5741821438074112,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.2526
+      "runtime_seconds": 1.936
     },
     "M29": {
       "code": "M29",
@@ -819,10 +819,10 @@
         5,
         5
       ],
-      "mean_variational_free_energy": 0.9868508345550961,
-      "mean_neg_efe": 1.1829541248303872,
+      "mean_variational_free_energy": 0.9845058454407586,
+      "mean_neg_efe": 1.1853936493948654,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.6698
+      "runtime_seconds": 2.2811
     },
     "M30": {
       "code": "M30",
@@ -847,10 +847,10 @@
         1,
         9
       ],
-      "mean_variational_free_energy": 1.0824653692543507,
-      "mean_neg_efe": 0.6158565183480581,
+      "mean_variational_free_energy": 1.0827698782086372,
+      "mean_neg_efe": 0.5538029260933399,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.5927
+      "runtime_seconds": 2.2033
     },
     "M31": {
       "code": "M31",
@@ -875,10 +875,10 @@
         3,
         5
       ],
-      "mean_variational_free_energy": 1.164997195204099,
-      "mean_neg_efe": 0.6664070366985269,
+      "mean_variational_free_energy": 1.1613940745592117,
+      "mean_neg_efe": 0.6616632042245733,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.2804
+      "runtime_seconds": 2.005
     },
     "M32": {
       "code": "M32",
@@ -903,10 +903,10 @@
         0,
         5
       ],
-      "mean_variational_free_energy": 1.027261072397232,
-      "mean_neg_efe": 0.938554426530997,
+      "mean_variational_free_energy": 1.0272448241710663,
+      "mean_neg_efe": 0.9438264578580856,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.2212
+      "runtime_seconds": 1.9273
     },
     "M33": {
       "code": "M33",
@@ -927,14 +927,14 @@
         3
       ],
       "action_counts": [
-        3,
-        9,
+        4,
+        8,
         0
       ],
-      "mean_variational_free_energy": 1.0235311537981033,
-      "mean_neg_efe": 0.7060601148340437,
+      "mean_variational_free_energy": 1.0346385190884273,
+      "mean_neg_efe": 0.7191541989644369,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.302
+      "runtime_seconds": 2.0496
     },
     "M34": {
       "code": "M34",
@@ -959,10 +959,10 @@
         8,
         6
       ],
-      "mean_variational_free_energy": 1.1757704530443465,
-      "mean_neg_efe": 0.5307472039546285,
+      "mean_variational_free_energy": 1.1842466805662428,
+      "mean_neg_efe": 0.5434650512678283,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.4205
+      "runtime_seconds": 2.1451
     },
     "M35": {
       "code": "M35",
@@ -984,13 +984,13 @@
       ],
       "action_counts": [
         0,
-        10,
-        6
+        9,
+        7
       ],
-      "mean_variational_free_energy": 0.9903472326695919,
-      "mean_neg_efe": 0.5464309693003694,
+      "mean_variational_free_energy": 1.027912225574255,
+      "mean_neg_efe": 0.5504485856120785,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.5352
+      "runtime_seconds": 2.2455
     },
     "M36": {
       "code": "M36",
@@ -1015,10 +1015,10 @@
         6,
         6
       ],
-      "mean_variational_free_energy": 1.0731245925029118,
-      "mean_neg_efe": 0.7846426922414038,
+      "mean_variational_free_energy": 1.0698364575703938,
+      "mean_neg_efe": 0.8013543180293508,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3675
+      "runtime_seconds": 2.0474
     },
     "M37": {
       "code": "M37",
@@ -1043,10 +1043,10 @@
         4,
         8
       ],
-      "mean_variational_free_energy": 1.090819001197815,
-      "mean_neg_efe": 0.7310969397011731,
+      "mean_variational_free_energy": 1.0908538500467937,
+      "mean_neg_efe": 0.7427945008708371,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.2709
+      "runtime_seconds": 2.0083
     },
     "M38": {
       "code": "M38",
@@ -1071,10 +1071,10 @@
         7,
         3
       ],
-      "mean_variational_free_energy": 1.0555105268955232,
-      "mean_neg_efe": 0.15831350485483806,
+      "mean_variational_free_energy": 1.050510549545288,
+      "mean_neg_efe": 0.1733995576699575,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.2158
+      "runtime_seconds": 1.9102
     },
     "M39": {
       "code": "M39",
@@ -1090,19 +1090,19 @@
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        3,
+        4,
         5,
-        4
+        3
       ],
       "action_counts": [
         1,
-        7,
-        4
+        8,
+        3
       ],
-      "mean_variational_free_energy": 1.0572181791067123,
-      "mean_neg_efe": 0.7242867822448412,
+      "mean_variational_free_energy": 1.1381171643733978,
+      "mean_neg_efe": 0.5701885480019782,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3546
+      "runtime_seconds": 2.0153
     },
     "M40": {
       "code": "M40",
@@ -1123,14 +1123,14 @@
         5
       ],
       "action_counts": [
-        7,
+        6,
         1,
-        7
+        8
       ],
-      "mean_variational_free_energy": 1.0985972086588542,
-      "mean_neg_efe": 0.0888910820086797,
+      "mean_variational_free_energy": 1.0889752109845479,
+      "mean_neg_efe": 0.07603186286158031,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.6033
+      "runtime_seconds": 2.1122
     },
     "M41": {
       "code": "M41",
@@ -1155,10 +1155,10 @@
         6,
         1
       ],
-      "mean_variational_free_energy": 0.9963147193193436,
-      "mean_neg_efe": 0.363583034525315,
+      "mean_variational_free_energy": 0.9994318236907324,
+      "mean_neg_efe": 0.39655044343736434,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3962
+      "runtime_seconds": 1.9755
     },
     "M42": {
       "code": "M42",
@@ -1183,10 +1183,10 @@
         10,
         4
       ],
-      "mean_variational_free_energy": 0.979504297886576,
-      "mean_neg_efe": 0.4063927318368639,
+      "mean_variational_free_energy": 0.9851674799408231,
+      "mean_neg_efe": 0.40154651800791424,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.5934
+      "runtime_seconds": 2.1067
     },
     "M43": {
       "code": "M43",
@@ -1207,14 +1207,14 @@
         3
       ],
       "action_counts": [
-        1,
-        8,
+        3,
+        6,
         3
       ],
-      "mean_variational_free_energy": 1.0517558604478836,
-      "mean_neg_efe": 0.3065813754995664,
+      "mean_variational_free_energy": 1.012944718201955,
+      "mean_neg_efe": 0.3368237358000543,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3042
+      "runtime_seconds": 2.004
     },
     "M44": {
       "code": "M44",
@@ -1239,10 +1239,10 @@
         3,
         9
       ],
-      "mean_variational_free_energy": 1.0780075217286746,
-      "mean_neg_efe": -0.17166122711367077,
+      "mean_variational_free_energy": 1.0785467252135277,
+      "mean_neg_efe": -0.12024270411994722,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3121
+      "runtime_seconds": 1.9975
     },
     "M45": {
       "code": "M45",
@@ -1268,9 +1268,9 @@
         6
       ],
       "mean_variational_free_energy": 1.1003069529930751,
-      "mean_neg_efe": 0.43269378402166897,
+      "mean_neg_efe": 0.45006656150023144,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3479
+      "runtime_seconds": 2.0097
     },
     "M46": {
       "code": "M46",
@@ -1295,10 +1295,10 @@
         1,
         7
       ],
-      "mean_variational_free_energy": 1.0887424101432164,
-      "mean_neg_efe": 0.7838809705442853,
+      "mean_variational_free_energy": 1.0869733393192291,
+      "mean_neg_efe": 0.8142129422889816,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.1508
+      "runtime_seconds": 1.9328
     }
   }
 }

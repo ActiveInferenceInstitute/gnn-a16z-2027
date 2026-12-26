@@ -82,9 +82,9 @@
           0.05239049015211763
         ],
         "neg_efe": -0.8212865448354046,
-        "policy_probability": 3.35876932815437e-08,
+        "policy_probability": 3.358751687859873e-08,
         "pymdp_neg_efe": -0.8212866187095642,
-        "pymdp_policy_probability": 3.358766065275631e-08
+        "pymdp_policy_probability": 3.3587479464358694e-08
       },
       {
         "index": 1,
@@ -129,56 +129,56 @@
           0.09811921438861622
         ],
         "neg_efe": 0.3105795502017349,
-        "policy_probability": 0.9999648674195802,
+        "policy_probability": 0.9999596155927877,
         "pymdp_neg_efe": 0.3105795979499817,
-        "pymdp_policy_probability": 0.9999649524688721
+        "pymdp_policy_probability": 0.9999595880508423
       },
       {
         "index": 2,
         "action_label": "Run upside-down hiring",
         "predicted_next_state": [
-          0.596401579612866,
-          0.27008580523543063,
-          0.1335125923343003
+          0.5957208014372736,
+          0.26736269253306094,
+          0.1369164832122624
         ],
         "predicted_observation": [
-          0.587282359727472,
-          0.27587322116736324,
-          0.13684439628776165
+          0.5862203457735479,
+          0.27491332393977796,
+          0.13886630746927114
         ],
-        "expected_utility": -0.5567989504273606,
+        "expected_utility": -0.5500796698342635,
         "expected_utility_terms": [
-          -1.174564719454944,
-          0.24828589905062692,
-          0.3694798699769565
+          -1.1724406915470957,
+          0.24742199154580016,
+          0.3749390301670321
         ],
-        "info_gain": 0.28601652894580454,
+        "info_gain": 0.28801253137540395,
         "info_gain_terms": [
           [
-            0.17929786453183896,
-            -0.06032048253970374,
-            -0.030023496094091693
+            0.1799989293381132,
+            -0.06002322225716392,
+            -0.030426101805026966
           ],
           [
-            -0.05601593492511772,
-            0.15045673060796222,
-            -0.012673627089131546
+            -0.055315661265263216,
+            0.14954550556639556,
+            -0.012820348254014555
           ],
           [
-            -0.021292364898241187,
-            -0.002057101174239685,
-            0.1386449405265289
+            -0.021815386321475137,
+            -0.0019854670167603738,
+            0.14085428339059938
           ]
         ],
         "info_gain_by_observation": [
-          0.10198956470848006,
-          0.08807914689401879,
-          0.09594781734330565
+          0.10286788175137485,
+          0.08753681629247127,
+          0.09760783333155787
         ],
-        "neg_efe": -0.27078242148155607,
-        "policy_probability": 3.5098992726404e-05,
-        "pymdp_neg_efe": -0.2707826495170593,
-        "pymdp_policy_probability": 3.509885209496133e-05
+        "neg_efe": -0.26206713845885954,
+        "policy_probability": 4.0350819695523275e-05,
+        "pymdp_neg_efe": -0.26206713914871216,
+        "pymdp_policy_probability": 4.0350802009925246e-05
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Become the public honeypot",
-    "max_abs_efe_error": 2.2803550325800614e-07,
-    "max_abs_policy_probability_error": 8.504929183139609e-08,
-    "interpretation": "At t=0 the observation o_0='AI slop and silence' (C=-2.0000) updates the prior D=(0.7700, 0.1700, 0.0600) to q_0=(0.9251, 0.0681, 0.0069). Action u_1='Become the public honeypot' has the highest computed policy probability (0.999965), combining EU=+0.049181 and IG=+0.261398 (neg-EFE=+0.310580). The sampled action was the same, u_1='Become the public honeypot' (policy probability 0.999965). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 7.387415956738863e-08,
+    "max_abs_policy_probability_error": 2.7541945391007516e-08,
+    "interpretation": "At t=0 the observation o_0='AI slop and silence' (C=-2.0000) updates the prior D=(0.7700, 0.1700, 0.0600) to q_0=(0.9251, 0.0681, 0.0069). Action u_1='Become the public honeypot' has the highest computed policy probability (0.999960), combining EU=+0.049181 and IG=+0.261398 (neg-EFE=+0.310580). The sampled action was the same, u_1='Become the public honeypot' (policy probability 0.999960). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,

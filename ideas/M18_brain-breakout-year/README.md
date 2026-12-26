@@ -98,14 +98,14 @@ At `t = 0` the observation is `o0` — “Access barrier” (index 0, C = -2.400
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **u0 — Advance brain-delivery medicine** (selected) | (0.126, 0.635, 0.239) | (0.374, 0.391, 0.234) | -0.133 | +0.150 | +0.017 | 0.350 | 0.8649 | yes (max \|Δ\| = 5.11e-08) |
-| u1 — Advance invasive BCI implants | (0.490, 0.247, 0.264) | (0.438, 0.330, 0.232) | -0.315 | +0.193 | -0.121 | 0.430 | 0.1156 | yes (max \|Δ\| = 4.09e-08) |
-| u2 — Advance noninvasive interfaces | (0.378, 0.410, 0.212) | (0.435, 0.354, 0.211) | -0.353 | +0.163 | -0.191 | 0.220 | 0.0195 | yes (max \|Δ\| = 9.96e-08) |
+| **u0 — Advance brain-delivery medicine** (selected) | (0.126, 0.631, 0.243) | (0.373, 0.391, 0.236) | -0.124 | +0.151 | +0.028 | 0.350 | 0.9388 | yes (max \|Δ\| = 4.43e-08) |
+| u1 — Advance invasive BCI implants | (0.519, 0.232, 0.249) | (0.449, 0.327, 0.224) | -0.366 | +0.189 | -0.178 | 0.430 | 0.0432 | yes (max \|Δ\| = 3.33e-08) |
+| u2 — Advance noninvasive interfaces | (0.378, 0.410, 0.212) | (0.435, 0.354, 0.211) | -0.353 | +0.163 | -0.191 | 0.220 | 0.0180 | yes (max \|Δ\| = 9.96e-08) |
 
-Highest policy probability at t = 0: u0 — Advance brain-delivery medicine, `q(π=u0) = 0.8649`, with EU = -0.133, IG = +0.150, and neg-EFE = +0.017 (neg-EFE = EU + IG).
-Sampled action at t = 0: u0 — Advance brain-delivery medicine (matches highest-probability action: yes). Max |Δneg-EFE| = 9.96e-08; max |Δq(π)| = 5.11e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u0 — Advance brain-delivery medicine, `q(π=u0) = 0.9388`, with EU = -0.124, IG = +0.151, and neg-EFE = +0.028 (neg-EFE = EU + IG).
+Sampled action at t = 0: u0 — Advance brain-delivery medicine (matches highest-probability action: yes). Max |Δneg-EFE| = 9.96e-08; max |Δq(π)| = 4.43e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u0` (“Advance brain-delivery medicine”) and observation `o0` (“Access barrier”), the predicted next state is `p1 = (0.1257, 0.6354, 0.2388)`, the unnormalized update is `(0.0805, 0.2796, 0.0143)`, and the posterior is `q1 = (0.2149, 0.7468, 0.0383)`. PyMDP's committed `simulation.beliefs[1]` is `(0.2149, 0.7468, 0.0383)`, with maximum absolute error 3.11e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u0` (“Advance brain-delivery medicine”) and observation `o0` (“Access barrier”), the predicted next state is `p1 = (0.1257, 0.6314, 0.2429)`, the unnormalized update is `(0.0805, 0.2778, 0.0146)`, and the posterior is `q1 = (0.2158, 0.7451, 0.0391)`. PyMDP's committed `simulation.beliefs[1]` is `(0.2158, 0.7451, 0.0391)`, with maximum absolute error 5.24e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -123,7 +123,7 @@ Delivery medicine (u0), invasive implants (u1), and noninvasive interfaces (u2) 
 
 ### Pragmatic value
 
-C = (-2.4, 0.4, 2.6) prefers scaled translation o2 over early human evidence o1 over access barriers o0. Delivery medicine opens s0 toward s1 (0.72), invasive implants convert s1 to s2 (0.76), and noninvasive interfaces sustain s2 (0.52) while being slow from s0 (0.48 stays s0); premature invasive implants from s0 are risky (0.64 stays s0).
+C = (-2.4, 0.4, 2.6) prefers scaled translation o2 over early human evidence o1 over access barriers o0. Delivery medicine opens s0 toward s1 (0.72), invasive implants convert s1 to s2 (0.76), and noninvasive interfaces sustain s2 (0.52) while being slow from s0 (0.48 stays s0); premature invasive implants from s0 are risky (0.68 stays s0).
 
 ### Policy reading
 
@@ -141,14 +141,14 @@ Design intent: advance brain-delivery medicine (u0) when belief favors the close
 | Normalized action entropy | 0.808 |
 | Max single-action share | 0.583 |
 | Preference gain | +0.353 |
-| Mean chosen expected utility (EU) | 0.336 |
+| Mean chosen expected utility (EU) | 0.310 |
 | Mean chosen information gain (IG) | 0.208 |
-| Mean chosen neg-EFE | 0.543 |
-| Policy entropy (normalized mean) | 0.407 |
-| Belief entropy, initial → final | 0.577 → 0.996 (reduction -0.419) |
-| EFE recomputation max abs error | 2.05e-07 |
+| Mean chosen neg-EFE | 0.518 |
+| Policy entropy (normalized mean) | 0.441 |
+| Belief entropy, initial → final | 0.577 → 0.999 (reduction -0.421) |
+| EFE recomputation max abs error | 2.02e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.353 > 0); EFE-consistency check met (max |Δneg-EFE| 2.05e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.353 > 0); EFE-consistency check met (max |Δneg-EFE| 2.02e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -164,7 +164,7 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Max single-action share (behavioral criterion) | 0.500 (met) | 0.583 (met) |
 | Normalized action entropy | 0.631 | 0.808 |
 | Preference gain (raw nats) | +0.572 | +0.353 |
-| Mean chosen EU (raw nats) | 0.744 | 0.336 |
+| Mean chosen EU (raw nats) | 0.744 | 0.310 |
 | Mean chosen IG | 0.290 | 0.208 |
 
 Per-model analysis: [`evidence/active_inference/M18.json`](../../evidence/active_inference/M18.json). Recomputed from `evidence/models/M18/extracted.json`, `evidence/models/M18/simulation.json`.
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M18.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.579–0.836 (mean 0.745); preference gain +0.353–+1.936 (mean +1.023); max action share 0.500–0.667 (mean 0.617).
+Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.618–0.836 (mean 0.764); preference gain +0.353–+1.936 (mean +1.023); max action share 0.500–0.667 (mean 0.583).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
 | 0 | 1 / 7 / 4 | 3 | 0.808 | +0.353 | 0.583 | met |
-| 1 | 1 / 8 / 3 | 3 | 0.750 | +0.769 | 0.667 | met |
+| 1 | 1 / 7 / 4 | 3 | 0.808 | +0.769 | 0.583 | met |
 | 2 | 1 / 5 / 6 | 3 | 0.836 | +1.186 | 0.500 | met |
 | 3 | 1 / 8 / 3 | 3 | 0.750 | +0.869 | 0.667 | met |
-| 4 | 0 / 8 / 4 | 2 | 0.579 | +1.936 | 0.667 | met |
+| 4 | 0 / 7 / 5 | 2 | 0.618 | +1.936 | 0.583 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Advance brain-delivery medicine | u1 — Advance invasive BCI implants | u2 — Advance noninvasive interfaces |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 46 (19.9%) | 137 (59.3%) | 48 (20.8%) |
-| Best-IG grid points | 10 | 205 | 16 |
+| Policy-argmax grid points (of 231) | 49 (21.2%) | 126 (54.5%) | 56 (24.2%) |
+| Best-IG grid points | 10 | 194 | 27 |
 | Observed seed-0 action counts | 1 | 7 | 4 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.872); grid-optimal actions: u0 (Advance brain-delivery medicine), u1 (Advance invasive BCI implants), u2 (Advance noninvasive interfaces); observed seed-0 actions: u0 (Advance brain-delivery medicine), u1 (Advance invasive BCI implants), u2 (Advance noninvasive interfaces); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.913); grid-optimal actions: u0 (Advance brain-delivery medicine), u1 (Advance invasive BCI implants), u2 (Advance noninvasive interfaces); observed seed-0 actions: u0 (Advance brain-delivery medicine), u1 (Advance invasive BCI implants), u2 (Advance noninvasive interfaces); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -204,7 +204,7 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
 | Normalized preference gain `PG / range(C)` | 0.191 | 0.071 | -0.120 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.715 | 0.547 | -0.167 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.715 | 0.542 | -0.173 |
 | Preference range `max C - min C` (raw nats) | 3.000 | 5.000 | +2.000 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
@@ -249,7 +249,7 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A neurotechnology company or brain-interface developer deciding which modality of the brain translation cycle to advance as access, evidence, and scale change.
 - **Preference (`C`):** C = (-2.4, 0.4, 2.6) favors scaled translation: o2 (scaled translation) most preferred, o1 (early human evidence) next, and o0 (access barrier) least preferred; asymmetric magnitudes reflect how costly persistent access barriers are relative to the large payoff of scaled translation.
-- **Dynamics (`B`):** B gives each modality a distinct mechanism and risk. u0 delivery medicine opens s0 toward s1 (0.72), advances a subset of s1 to s2 (0.52), but cannot hold broad scale from s2 (s2 0.34, s1 0.54) because delivery is disease-specific. u1 invasive implants is risky from s0 (s0 0.64), converts s1 strongly to s2 (0.76) via chronic implants and high-resolution data, and only partly sustains s2 (0.46). u2 noninvasive interfaces is slow from s0 (s0 0.48, s1 0.42), lifts from s1 to s2 (0.54) with AI decoding, and sustains scaled adoption with s2 0.52 and s1 0.40.
+- **Dynamics (`B`):** B gives each modality a distinct mechanism and risk. u0 delivery medicine opens s0 toward s1 (0.72), advances a subset of s1 to s2 (0.56), but cannot hold broad scale from s2 (s2 0.30, s1 0.56) because delivery is disease-specific. u1 invasive implants carries surgical and reliability risk from s0 (s0 0.68), converts s1 strongly to s2 (0.76) via chronic implants and high-resolution data, and only partly sustains s2 (0.46). u2 noninvasive interfaces is slow from s0 (s0 0.48, s1 0.42), lifts from s1 to s2 (0.54) with AI decoding, and sustains scaled adoption with s2 0.52 and s1 0.40.
 - **Prior (`D`):** D = (0.58, 0.27, 0.15) starts mostly in the fortress-closed state with smaller early-evidence and scaled shares, reflecting the essay's premise that the brain has been hard to access and treat.
 - **Key tradeoff:** Choosing which modality to advance as the translation cycle matures: delivery medicine opens a closed fortress but cannot sustain broad scale alone, invasive implants convert early human evidence to scaled translation but are risky before human safety data exist, and noninvasive interfaces scale through AI decoding and consumer adoption only after early evidence reduces skepticism.
 - **Horizon:** 12 steps
@@ -277,6 +277,55 @@ model card is the structured summary from `section.yaml`.
 | 0 | Advance brain-delivery medicine | Develop brain shuttles, chemogenetics, and genetic medicines that cross the blood-brain barrier less invasively; best at opening a closed fortress but disease-specific and requires repeat dosing. |
 | 1 | Advance invasive BCI implants | Bring chronic implants into more human studies to restore function and collect high-resolution data; converts early evidence to scale but carries surgical and reliability risk from a closed start. |
 | 2 | Advance noninvasive interfaces | Improve EEG/MEG decoding, silent-speech, and consumer interfaces with better AI models; slow from a closed fortress, competitive at early evidence, and strongest at sustaining scaled adoption. |
+
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Zak Doric's prediction that AI, neural interfaces, and drug delivery will open the brain's fortress and produce a 2027 wave of companies and products: optogenetics and chemogenetics for circuit-specific modulation, brain shuttles that replace repeated spinal taps or neurosurgery with subcutaneous injections (with early human target engagement reported by Arrowhead), shuttled genetic medicines advancing in Alzheimer's and neurodegenerative trials, chronic invasive BCIs from Neuralink, Paradromics, and Synchron restoring function and generating high-resolution human brain data, and noninvasive EEG/MEG decoding improved by AI scaling laws toward consumer telepathy and silent-speech interfaces. The model compresses this portfolio into three translation-maturity states and three modality actions (delivery medicine, invasive implants, noninvasive interfaces); it leaves out modality subfields, clinical trial design, company-specific assets, capital constraints, ethics, and regulatory pathways.
+
+### Modeling choices
+
+- A neurotechnology developer choosing which modality to advance is the decision maker because the source presents multiple technical routes opening access to the brain rather than a single clinical trial decision.
+- Three hidden states track translation maturity: fortress closed, early human evidence, and scaled translation, matching the essay's movement from risky access to human evidence to a wave of products and high-volume brain data.
+- Observations are an access barrier, early human evidence, and scaled translation; these are noisy because one modality's success does not open access for other diseases and early evidence can be over-read from small studies or publicity.
+- The actions are delivery medicine, invasive BCI implants, and noninvasive interfaces, each with a different home stage and risk profile in the source rather than being interchangeable progress levers.
+- Preferences rank scaled translation over early human evidence over access barriers; the prior starts mostly closed, the habit prior favors visible delivery and implant data over skeptical noninvasive decoding, and a twelve-step horizon covers an early translation cycle.
+
+### Parameter rationale
+
+- A's authored illustrative confusions encode modality-specific ambiguity: access barrier persists at 0.44 under early human evidence s1 because opening one route does not open the brain for everyone; early evidence remains 0.32 at scaled s2 and can be over-read at 0.28 from closed s0 via preclinical or small-study publicity.
+- B gives each modality a distinct causal profile as illustrative priors: delivery medicine opens s0 to s1 at 0.72 but holds only s2 0.30 from s2; invasive implants carry risk from s0 (0.68 stays s0), convert s1 to s2 at 0.76, and sustain s2 0.46; noninvasive interfaces are slow from s0 (0.48 stays s0), lift s1 to s2 at 0.54, and sustain s2 0.52.
+- C=(-2.4, 0.4, 2.6) reflects the asymmetric stakes of persistent access barriers and scaled translation; D=(0.58, 0.27, 0.15) starts at the closed fortress; E=(0.35, 0.43, 0.22) encodes habit bias toward delivery and implant data over skeptical noninvasive interfaces. All are hand-set illustrative priors, not fitted estimates.
+- The horizon and 3x3x3 lens keep translations comparable across modalities while preserving the source's key point that the right modality depends on maturity stage and carries different failure modes.
+
+### Empirical anchors
+
+- Clinical trial progression, target-engagement biomarkers, and regulatory milestones for shuttled genetic medicines and chemogenetic or optogenetic therapies.
+- Numbers of chronic implants placed, surgical and device-reliability adverse events, and high-resolution neural-data yield from human implant studies.
+- EEG/MEG and silent-speech decoding accuracy, latency, and generalization across users for noninvasive interfaces, together with consumer adoption measures.
+- Procedure burden and access metrics such as lumbar puncture or neurosurgery rates versus subcutaneous dosing, and elapsed time from first human evidence to multi-site scale-up.
+
+### Rival explanations
+
+- One modality, such as brain-shuttle delivery medicine, could scale across many neurological diseases and dominate all maturity stages, making stage-contingent modality sequencing less important than the model suggests.
+- Noninvasive decoding or invasive implants could advance faster than the essay's sequence implies, or noninvasive interfaces might prove unable to scale without invasive training data, reversing the modeled s1-to-s2 comparisons.
+- Trial economics, manufacturing, and regulatory strategy may drive which modality advances rather than shared translation maturity; the model cannot separate these institutional factors from its three-state translation cycle.
+
+### Policy reading
+
+For a neurotechnology developer or investor, the model implies matching modality to translation maturity: use delivery medicine to open a closed fortress, shift to invasive implants when human evidence and safety data make conversion to scale credible, and sustain scaled translation with noninvasive or consumer interfaces, returning to earlier modalities when noisy readouts pull belief back. It warns against premature invasive risk from a closed state and against expecting one modality to hold every stage. Implications break down if one platform proves broadly general, if safety or manufacturing constraints dominate, or if trial endpoints do not track the modeled maturity states.
+
+### Revision conditions
+
+- Clinical results showing a single delivery or implant modality sustains broad multi-disease scale would require raising its s2 persistence and reducing modality switching.
+- Evidence that access barriers fall globally once one modality succeeds, or that early evidence rarely persists at scale, should revise A's confusion probabilities.
+- If noninvasive decoding scaling stalls or invasive implant safety improves markedly, revise B's modality-specific risk and conversion entries and revisit C and D.
 
 ## Interoperability
 
@@ -315,7 +364,7 @@ thesis if someone tested it. They are not results observed by this project.
 - Coarse 3x3x3 illustrative POMDP of the brain translation cycle, not an empirical forecast of neurotech adoption or a test of the thesis; all probabilities and preferences are hand-set illustrative priors.
 - Delivery medicine, invasive implants, noninvasive decoding, chemogenetics, and neuroscience discovery collapse into three states and three actions; company names, the 2026 Nobel Prize, and specific trial expectations from the essay are not represented numerically.
 - Each modality is modeled as carrying its own stage-specific risk (delivery disease-specificity, implant surgical and reliability risk, noninvasive skepticism); the matrices are illustrative decision geometry, not clinical evidence about any named company or trial.
-- Observation confusions (persistent access barriers, continuous early evidence, hype-driven scale readouts) and transition numbers were authored for the v4 situation-specific redesign; EU, IG, and EFE behavior depends on these priors and is reported only from generated evidence.
+- Observation confusions (persistent access barriers, continuous early evidence, hype-driven scale readouts) and transition numbers were authored for the v5 enriched redesign; EU, IG, and EFE behavior depends on these priors and is reported only from generated evidence.
 
 ## Evidence
 

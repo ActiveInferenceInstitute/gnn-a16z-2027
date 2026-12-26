@@ -98,12 +98,12 @@ At `t = 0` the observation is `o1` — “Specialization gains emerging” (inde
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **u0 — Make data and rubrics AI-ready** (selected) | (0.217, 0.578, 0.205) | (0.242, 0.350, 0.408) | +0.364 | +0.144 | +0.508 | 0.440 | 0.9713 | yes (max \|Δ\| = 1.11e-07) |
-| u1 — Train proprietary reward model | (0.417, 0.313, 0.270) | (0.314, 0.329, 0.356) | +0.082 | +0.224 | +0.306 | 0.320 | 0.0277 | yes (max \|Δ\| = 1.13e-07) |
-| u2 — Deploy and refine in production | (0.491, 0.292, 0.217) | (0.350, 0.337, 0.313) | -0.105 | +0.221 | +0.116 | 0.240 | 9.85e-04 | yes (max \|Δ\| = 4.02e-09) |
+| **u0 — Make data and rubrics AI-ready** (selected) | (0.217, 0.578, 0.205) | (0.242, 0.350, 0.408) | +0.364 | +0.144 | +0.508 | 0.440 | 0.9857 | yes (max \|Δ\| = 1.11e-07) |
+| u1 — Train proprietary reward model | (0.441, 0.296, 0.263) | (0.325, 0.330, 0.345) | +0.033 | +0.227 | +0.259 | 0.320 | 0.0133 | yes (max \|Δ\| = 1.20e-07) |
+| u2 — Deploy and refine in production | (0.491, 0.292, 0.217) | (0.350, 0.337, 0.313) | -0.105 | +0.221 | +0.116 | 0.240 | 1.00e-03 | yes (max \|Δ\| = 4.02e-09) |
 
-Highest policy probability at t = 0: u0 — Make data and rubrics AI-ready, `q(π=u0) = 0.9713`, with EU = +0.364, IG = +0.144, and neg-EFE = +0.508 (neg-EFE = EU + IG).
-Sampled action at t = 0: u0 — Make data and rubrics AI-ready (matches highest-probability action: yes). Max |Δneg-EFE| = 1.13e-07; max |Δq(π)| = 1.21e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u0 — Make data and rubrics AI-ready, `q(π=u0) = 0.9857`, with EU = +0.364, IG = +0.144, and neg-EFE = +0.508 (neg-EFE = EU + IG).
+Sampled action at t = 0: u0 — Make data and rubrics AI-ready (matches highest-probability action: yes). Max |Δneg-EFE| = 1.20e-07; max |Δq(π)| = 4.76e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 At `t = 1`, under the recorded action `u0` (“Make data and rubrics AI-ready”) and observation `o0` (“Data and rubric gap”), the predicted next state is `p1 = (0.2165, 0.5783, 0.2052)`, the unnormalized update is `(0.1256, 0.1041, 0.0123)`, and the posterior is `q1 = (0.5190, 0.4301, 0.0509)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5190, 0.4301, 0.0509)`, with maximum absolute error 8.89e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
@@ -123,11 +123,11 @@ Preparing data and rubrics makes gaps and emerging specialization visible, train
 
 ### Pragmatic value
 
-C = (-2.25, -0.20, 2.40) prefers defensible performance o2 to emerging gains o1 and a data and rubric gap o0. The transition design makes data/rubric preparation the expected-utility leader from generic s0, reward-model training from calibrating s1, and production deployment/refinement from sovereign s2; exact decompositions are generated in evidence/worked_examples/M08.json and evidence.
+C = (-2.25, -0.20, 2.40) prefers defensible performance o2 to emerging gains o1 and a data and rubric gap o0. The transition design makes data/rubric preparation the expected-utility leader from generic s0, reward-model training from calibrating s1 with stronger conversion to sovereignty after the v5 refinement (s2 0.56), and production deployment/refinement from sovereign s2; exact decompositions are generated in evidence/worked_examples/M08.json and evidence.
 
 ### Policy reading
 
-Design intent is to prepare data and rubrics from generic s0, train the proprietary reward model once s1 is credible, and deploy and refine from s2, with retraining disturbance and rubric staleness returning stale builds to earlier stages. The default seed-0 rollout exercises all three actions and switching tracks inferred maturity; exact traces and metrics are generated in evidence, not hand-coded here.
+Design intent is to prepare data and rubrics from generic s0, train the proprietary reward model once s1 is credible, and deploy and refine from s2, with training without readiness wasting effort and retraining disturbance or rubric staleness returning stale builds to earlier stages. The default seed-0 rollout exercises all three actions, and all five seeds 0-4 pass the recorded criteria with single-action share at or below 0.75; exact traces and metrics are generated in evidence, not hand-coded here.
 
 ## Active inference evidence (v3)
 
@@ -142,13 +142,13 @@ Design intent is to prepare data and rubrics from generic s0, train the propriet
 | Max single-action share | 0.417 |
 | Preference gain | +0.761 |
 | Mean chosen expected utility (EU) | 0.776 |
-| Mean chosen information gain (IG) | 0.132 |
-| Mean chosen neg-EFE | 0.908 |
-| Policy entropy (normalized mean) | 0.584 |
+| Mean chosen information gain (IG) | 0.133 |
+| Mean chosen neg-EFE | 0.909 |
+| Policy entropy (normalized mean) | 0.549 |
 | Belief entropy, initial → final | 0.796 → 0.701 (reduction +0.095) |
-| EFE recomputation max abs error | 1.77e-07 |
+| EFE recomputation max abs error | 1.60e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.417 ≤ 0.8); preference-gain check met (PG +0.761 > 0); EFE-consistency check met (max |Δneg-EFE| 1.77e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.417 ≤ 0.8); preference-gain check met (PG +0.761 > 0); EFE-consistency check met (max |Δneg-EFE| 1.60e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -165,7 +165,7 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Normalized action entropy | 0.000 | 0.936 |
 | Preference gain (raw nats) | +1.012 | +0.761 |
 | Mean chosen EU (raw nats) | 1.050 | 0.776 |
-| Mean chosen IG | 0.219 | 0.132 |
+| Mean chosen IG | 0.219 | 0.133 |
 
 Per-model analysis: [`evidence/active_inference/M08.json`](../../evidence/active_inference/M08.json). Recomputed from `evidence/models/M08/extracted.json`, `evidence/models/M08/simulation.json`.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Make data and rubrics AI-ready | u1 — Train proprietary reward model | u2 — Deploy and refine in production |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 148 (64.1%) | 45 (19.5%) | 38 (16.5%) |
-| Best-IG grid points | 0 | 57 | 174 |
+| Policy-argmax grid points (of 231) | 149 (64.5%) | 44 (19.0%) | 38 (16.5%) |
+| Best-IG grid points | 0 | 64 | 167 |
 | Observed seed-0 action counts | 5 | 2 | 5 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.820); grid-optimal actions: u0 (Make data and rubrics AI-ready), u1 (Train proprietary reward model), u2 (Deploy and refine in production); observed seed-0 actions: u0 (Make data and rubrics AI-ready), u1 (Train proprietary reward model), u2 (Deploy and refine in production); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.815); grid-optimal actions: u0 (Make data and rubrics AI-ready), u1 (Train proprietary reward model), u2 (Deploy and refine in production); observed seed-0 actions: u0 (Make data and rubrics AI-ready), u1 (Train proprietary reward model), u2 (Deploy and refine in production); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -248,11 +248,11 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** An enterprise AI lead, working with a vertical AI partner, deciding how to make proprietary data and employee judgment AI-ready, train a proprietary reward model, and deploy specialized intelligence on company workflows.
+- **Decision maker:** An enterprise AI lead, working with a vertical AI partner, deciding how to make proprietary data and employee judgment AI-ready, train a proprietary reward model, and deploy specialized intelligence on the company's workflows.
 - **Preference (`C`):** C = (-2.25, -0.20, 2.40) favors defensible specialized performance: o2 (defensible performance) is most preferred, o1 (specialization gains emerging) is mildly negative because it is unconfirmed, and o0 (data and rubric gap) is least preferred.
-- **Dynamics (`B`):** Making data and rubrics AI-ready u0 is the strongest path from generic s0 into calibration s1 (s1 0.62, s0 0.30, s2 0.08), keeps calibration supplied from s1 (s1 0.56, s2 0.34), and refreshes s2 (s2 0.60, s1 0.34, s0 0.06) with residual drift to s1/s0. Training the reward model u1 is weak without AI-ready data from s0 (s0 0.64), is the strongest calibration-to-sovereignty path from s1 (s2 0.54, s1 0.38), and disturbs deployed s2 (s1 0.44, s2 0.46). Deploying and refining u2 is premature from s0 (s0 0.74), partially helps from s1 (s1 0.48, s2 0.38), and holds sovereign s2 (s2 0.74, s1 0.22, s0 0.04).
+- **Dynamics (`B`):** Making data and rubrics AI-ready u0 is the strongest path from generic s0 into calibration s1 (s1 0.62, s0 0.30, s2 0.08), keeps calibration supplied from s1 (s1 0.56, s2 0.34), and refreshes s2 (s2 0.60, s1 0.34, s0 0.06) with residual drift. Training the reward model u1 without AI-ready data and rubrics wastes effort at s0 (s0 0.68, s1 0.24, s2 0.08), converts calibration more strongly into sovereignty from s1 after the v5 refinement (s2 0.56, s1 0.36, s0 0.08), and disturbs deployed s2 (s1 0.46, s2 0.44, s0 0.10). Deploying and refining u2 is premature from s0 (s0 0.74), partially helps from s1 (s1 0.48, s2 0.38), and holds sovereign s2 (s2 0.74, s1 0.22, s0 0.04).
 - **Prior (`D`):** D = (0.58, 0.28, 0.14) starts heavily on generic and moat-exposed s0, reflecting the premise that enterprises have abundant intelligence yet struggle because agents lack key data and well-defined rubrics, while leaving uncertainty over calibration and sovereignty.
-- **Key tradeoff:** Investing first in AI-ready proprietary data and employee-defined rubrics versus training a reward model and deploying specialized intelligence, where each stage pays off only after the previous one, rubric overfitting can make calibration look sovereign, and stale data or rubrics force returns.
+- **Key tradeoff:** Investing first in AI-ready proprietary data and employee-defined rubrics versus training a reward model and deploying specialized intelligence, where each stage pays off only after the previous one, training without readiness wastes effort, rubric overfitting can make calibration look sovereign, and stale data or rubrics force returns.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -275,9 +275,58 @@ model card is the structured summary from `section.yaml`.
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Make data and rubrics AI-ready | Turn decades of proprietary decisions into training tasks and have employees define success rubrics, often with a vertical partner; route out of generic s0, keeps calibration supplied from s1, and refreshes s2 data with some drift. |
-| 1 | Train proprietary reward model | Train or tune an open-weight specialized reward model on AI-ready data and rubrics; weak without data from s0, converts calibration into sovereignty from s1, and disturbs a deployed model at s2. |
-| 2 | Deploy and refine in production | Put the specialized model to work on company workflows and measure performance and cost while keeping feedback in-house; premature from s0, partially helps from s1, and holds sovereignty at s2. |
+| 0 | Make data and rubrics AI-ready | Turn decades of proprietary decisions into training tasks and have employees define success rubrics, often with a vertical partner; route out of generic s0 (s1 0.62), keeps calibration supplied from s1 (s1 0.56), and refreshes s2 data with some drift (s2 0.60, s1 0.34). |
+| 1 | Train proprietary reward model | Train or tune an open-weight specialized reward model on AI-ready data and rubrics; training without AI-ready data and rubrics wastes effort at s0 (s0 0.68, s1 0.24, s2 0.08), converts calibration more strongly into sovereignty from s1 (s2 0.56, s1 0.36) after the v5 refinement, and disturbs a deployed model at s2 (s1 0.46, s2 0.44). |
+| 2 | Deploy and refine in production | Put the specialized model to work on company workflows and measure performance and cost while keeping feedback in-house; premature from s0 (s0 0.74), partially helps from s1 (s2 0.38, s1 0.48), and holds sovereignty at s2 (s2 0.74, s1 0.22). |
+
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Angela Strange and James da Costa's enterprise intelligence ownership thesis: enterprises struggle to get AI working where it matters because agents lack access to key data and well-defined success rubrics; proprietary data (such as decades of insurer claims, decisions, and case judgment) is material for an enterprise reward model on their data, and open-weight models let employees turn past decisions into training tasks, define success rubrics, and test models on the company's own book of business while protecting data moats, lowering inference cost, and improving accuracy, reliability, and speed—often with vertical AI partners filling expertise gaps in legal, compliance, or payments. It models an enterprise AI lead choosing data/rubric preparation, reward-model training, or deployment/refinement; it abstracts away industry-specific regulation, make-versus-partner contracting, and security controls.
+
+### Modeling choices
+
+- The decision maker is an enterprise AI lead working with a vertical AI partner and choosing whether to prepare data/rubrics, train a proprietary reward model, or deploy/refine in production.
+- States are generic/moat-exposed, data-and-rubrics-ready with reward model calibrating, and sovereign specialized intelligence, compressing the essay's data-to-reward-model-to-production progression.
+- Observations are data/rubric gap, emerging specialization gains, and defensible performance, with deliberate false-positive risk from prompt tuning and rubric overfitting.
+- Actions are make data and rubrics AI-ready, train proprietary reward model, and deploy/refine in production, matching the essay's data-readiness, reward-model, and real-task deployment steps.
+- C strongly values defensible performance over emerging gains and gaps; D starts mostly generic and moat-exposed; E tilts toward data/rubric preparation because enterprises often begin by fixing missing data and rubrics.
+
+### Parameter rationale
+
+- A lets s0 emit o1 0.36 via prompt tuning, s1 emit o2 0.42 when evaluation shares the training rubric, and s2 emit o2 0.74 with residual gaps; these overfitting-prone readouts are authored illustrative priors, not benchmark frequencies.
+- B makes training without AI-ready data/rubrics waste effort at s0 (s0 0.68, s1 0.24, s2 0.08), converts calibration to sovereignty from s1 (s2 0.56, s1 0.36) after our v5 refinement, and disturbs deployed s2 models when retrained (s1 0.46, s2 0.44); all values are hand-set illustrative priors.
+- C=(-2.25,-0.20,2.40), D=(0.58,0.28,0.14), E=(0.44,0.32,0.24), and horizon 12 are hand-set illustrative priors reflecting heavy data-gap penalties, mostly generic starts, and a data-preparation habit; they are never fitted numbers.
+- The 3x3x3 lens makes the difference between specialization-looking evaluation and defensible enterprise performance explicit, but it is not an empirical model of inference cost or enterprise ROI.
+
+### Empirical anchors
+
+- Share of proprietary decisions converted into training tasks and employee-defined rubrics with expert agreement, calibrating data/rubric readiness.
+- Held-out performance on the company's own book of business versus rubric-fitting evaluations, measuring rubric overfitting and defensible performance.
+- Inference cost, latency, accuracy, and reliability per completed task before and after specialization, anchoring the essay's cost and performance claims.
+- Retention and access controls on proprietary data, feedback, and model weights, testing whether the data moat is preserved rather than leaked to labs.
+
+### Rival explanations
+
+- General-purpose frontier models with retrieval and prompt scaffolding may match specialized enterprise models on most tasks, making sovereign reward-model training unnecessary.
+- Vertical AI partners may own the model and most value capture, leaving the enterprise with data but limited durable moat or reduced inference cost.
+- Enterprise performance gains may come mainly from workflow integration and employee rubrics rather than reward-model training, shifting the binding constraint to process design.
+
+### Policy reading
+
+The model implies preparing data and employee rubrics from the generic state, training the proprietary reward model once calibration data exist, and deploying and refining in production from sovereignty, with retraining disturbance and rubric staleness returning stale models to earlier stages. It warns that training without AI-ready data wastes effort and that rubric overfitting can look like defensible performance. These implications break down when open-weight model quality lags behind frontier APIs, when data-sharing partnerships capture the gains, or when regulatory constraints prevent in-house model operation.
+
+### Revision conditions
+
+- If held-out evaluation shows rubric calibration generalizes reliably, reduce the A overfitting leak from s1 to o2 and increase training conversion.
+- If vertical partners routinely host and own the specialized model, revise the ownership states and include partner-held intelligence as a distinct outcome.
+- If data preparation takes much longer than model training across enterprises, lengthen the state/action timing or split u0 into data cleaning and rubric authoring.
 
 ## Interoperability
 
@@ -315,9 +364,9 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - The essay names insurance, legal, compliance, and payments as illustrative verticals; the model abstracts away industry differences and folds make-versus-partner into data-preparation and training actions.
-- In this v4.0.0 redesign A, B, C, D, and E are hand-set illustrative priors designed around the essay's claims about data moats, rubrics, and specialization, not fitted to any enterprise dataset or benchmark; sharing data with a lab is treated as a thesis risk rather than a modeled lever.
+- In this v5.0.0 scholarship-enrichment pass A, B, C, D, and E are hand-set illustrative priors designed around the essay's claims about data moats, rubrics, and specialization, not fitted to any enterprise dataset or benchmark; sharing data with a lab is treated as a thesis risk rather than a modeled lever.
 - The recorded robustness checks cover seeds 0-4 at horizon 12 under a sharp gamma=16 horizon-1 policy; they do not establish stability under longer horizons, other policies, or real enterprise evaluation noise.
-- Rubric overfitting is represented structurally by s1 emitting defensible-looking performance o2 0.42, so the model relies on repeated evaluation and production feedback rather than a single rubric score.
+- Rubric overfitting is represented structurally by s1 emitting defensible-looking performance o2 0.42, training without AI-ready data wastes effort at s0, and retraining disturbs deployed s2; the model relies on repeated evaluation and production feedback rather than a single rubric score.
 
 ## Evidence
 

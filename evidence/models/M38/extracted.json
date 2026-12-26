@@ -13,12 +13,12 @@
       [
         0.26,
         0.62,
-        0.22
+        0.2
       ],
       [
         0.06,
         0.1,
-        0.64
+        0.66
       ]
     ],
     "B_matrix": [
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Imagine-to-Make Custom Product",
-    "model_annotation": "An illustrative 3x3x3 categorical POMDP of the imagination-to-product thesis in “From your imagination to real products almost instantly with AI”, where a shopper-creator chooses whether to fall back on an in-stock mass-produced item (u0), visualize and customize a design with AI (u1), or order a custom make (u2). Hidden state s is production readiness: a vague or generic product (s0), a refined custom design close to a buildable specification (s1), or a realized one-of-a-kind product made and shipped (s2). Observations o are noisy readouts of a generic or stalled outcome (o0), a fitting design preview (o1), and a custom product delivered (o2); a slick render can look building-ready when the idea is still vague (A[o1|s0]=0.26), production feasibility can stall a refined design (A[o0|s1]=0.28), and shipping glitches can make delivery look stalled or preview-like (A[o0|s2]=0.14, A[o1|s2]=0.22). Log-preferences C=(-1.9, 0.6, 2.7) rank o0 < o1 < o2, D=(0.73, 0.20, 0.07) starts mostly vague, and E=(0.62, 0.27, 0.11) reflects the in-stock habit. Customizing turns vague ideas into refined designs and begins the next iteration after delivery, ordering converts refined designs into realized products but mostly stalls from vague ideas and remake-resets after delivery, and in-stock purchasing keeps or pulls products back to generic bulk goods; this is illustrative, not an empirical forecast of custom manufacturing adoption.",
+    "model_annotation": "An illustrative 3x3x3 categorical POMDP of the imagination-to-product thesis in “From your imagination to real products almost instantly with AI”, where a shopper-creator chooses whether to fall back on an in-stock mass-produced item (u0), visualize and customize a design with AI (u1), or order a custom make (u2). Hidden state s is production readiness: a vague or generic product (s0), a refined custom design close to a buildable specification (s1), or a realized one-of-a-kind product made and shipped (s2). Observations o are noisy readouts of a generic or stalled outcome (o0), a fitting design preview (o1), and a custom product delivered (o2); a slick render can look building-ready when the idea is still vague (A[o1|s0]=0.26), production feasibility can stall a refined design (A[o0|s1]=0.28), and delivered products read as o2 (A[o2|s2]=0.66), though shipping glitches can make them look stalled or preview-like (A[o0|s2]=0.14, A[o1|s2]=0.20). Log-preferences C=(-1.9, 0.6, 2.7) rank o0 < o1 < o2, D=(0.73, 0.20, 0.07) starts mostly vague, and E=(0.62, 0.27, 0.11) reflects the in-stock habit. Customizing turns vague ideas into refined designs and begins the next iteration after delivery, ordering converts refined designs into realized products but mostly stalls from vague ideas and remake-resets after delivery, and in-stock purchasing keeps or pulls products back to generic bulk goods; this is illustrative, not an empirical forecast of custom manufacturing adoption.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -302,12 +302,12 @@
         [
           0.26,
           0.62,
-          0.22
+          0.2
         ],
         [
           0.06,
           0.1,
-          0.64
+          0.66
         ]
       ],
       "B": [
@@ -450,12 +450,12 @@
         [
           0.26,
           0.62,
-          0.22
+          0.2
         ],
         [
           0.06,
           0.1,
-          0.64
+          0.66
         ]
       ],
       "B": [
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=10",
-    "equations": "# Generative model for Imagine-to-Make Custom Product:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -1.90 q(o0 | u) +0.60 q(o1 | u) +2.70 q(o2 | u), with C = (-1.90, 0.60, 2.70).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.62, 0.27, 0.11).\n#\n# Picking in stock (u0) is the incumbent habit: it keeps vague supply generic (0.88 s0),\n# pulls refined designs back to bulk generic (0.54 to s0 from s1), and replaces realized\n# products with bulk supply (0.38 s0, 0.44 s1 from s2). Customizing with AI (u1) turns vague\n# ideas into refined designs (0.60 to s1 from s0), iterates on s1 (0.68 s1, 0.22 s2), and\n# begins a fresh iteration after delivery from s2 (0.58 s1, 0.22 s2, 0.20 s0). Ordering a\n# custom make (u2) converts a refined design into a realized product with remake risk (0.58\n# to s2 from s1), mostly stalls from vague s0 (0.76 s0, 0.16 s1, 0.08 s2), and remake-resets\n# from s2 under repeated ordering without a new design (0.60 s1, 0.26 s0, 0.14 s2). Slick\n# renders can look buildable from s0 (A[o1|s0]=0.26) and feasibility stalls can look generic\n# from s1 (A[o0|s1]=0.28).\n#\n# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices\n# in evidence/worked_examples/M38.json and the manuscript worked-example table; they\n# are not hand-copied here."
+    "equations": "# Generative model for Imagine-to-Make Custom Product:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -1.90 q(o0 | u) +0.60 q(o1 | u) +2.70 q(o2 | u), with C = (-1.90, 0.60, 2.70).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.62, 0.27, 0.11).\n#\n# Picking in stock (u0) is the incumbent habit: it keeps vague supply generic (0.88 s0),\n# pulls refined designs back to bulk generic (0.54 to s0 from s1), and replaces realized\n# products with bulk supply (0.38 s0, 0.44 s1 from s2). Customizing with AI (u1) turns vague\n# ideas into refined designs (0.60 to s1 from s0), iterates on s1 (0.68 s1, 0.22 s2), and\n# begins a fresh iteration after delivery from s2 (0.58 s1, 0.22 s2, 0.20 s0). Ordering a\n# custom make (u2) converts a refined design into a realized product with remake risk (0.58\n# to s2 from s1), mostly stalls from vague s0 (0.76 s0, 0.16 s1, 0.08 s2), and remake-resets\n# from s2 under repeated ordering without a new design (0.60 s1, 0.26 s0, 0.14 s2). Slick\n# renders can look buildable from s0 (A[o1|s0]=0.26) and feasibility stalls can look generic\n# from s1 (A[o0|s1]=0.28), while delivered products read as o2 (A[o2|s2]=0.66) with glitch\n# confusions 0.14/0.20.\n#\n# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices\n# in evidence/worked_examples/M38.json and the manuscript worked-example table; they\n# are not hand-copied here."
   },
   "error": null,
   "meta": {

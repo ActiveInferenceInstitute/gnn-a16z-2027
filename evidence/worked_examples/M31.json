@@ -82,103 +82,103 @@
           0.03629311853437347
         ],
         "neg_efe": -0.4988988090845968,
-        "policy_probability": 1.7601942249554504e-07,
+        "policy_probability": 1.812496232070276e-07,
         "pymdp_neg_efe": -0.4988986849784851,
-        "pymdp_policy_probability": 1.760192844812991e-07
+        "pymdp_policy_probability": 1.8124943323982734e-07
       },
       {
         "index": 1,
         "action_label": "Co-build with a design partner",
         "predicted_next_state": [
-          0.09521739974617958,
-          0.7545257568359376,
-          0.1502569253742695
+          0.0932411152124405,
+          0.7584783259034157,
+          0.1482806408405304
         ],
         "predicted_observation": [
-          0.21133796275258065,
-          0.5332364087343217,
-          0.25542571046948437
+          0.21094270584583283,
+          0.5345802822172642,
+          0.25447709389328954
         ],
-        "expected_utility": 0.3834848472106457,
+        "expected_utility": 0.38304215947508796,
         "expected_utility_terms": [
-          -0.5494787031567098,
-          0.319941845240593,
-          0.6130217051267625
+          -0.5484510351991654,
+          0.3207481693303585,
+          0.6107450253438949
         ],
-        "info_gain": 0.11120232686668467,
+        "info_gain": 0.10981537659968597,
         "info_gain_terms": [
           [
-            0.04823520245142006,
-            -0.01456888541767122,
-            -0.008631722332742163
+            0.047328312942571615,
+            -0.014346296426054889,
+            -0.008410935095291642
           ],
           [
-            -0.008321091849437356,
-            0.07052390580171734,
-            -0.04753169405407771
+            -0.00808070578405128,
+            0.0697096845152731,
+            -0.047272704585425984
           ],
           [
-            -0.011351435981969365,
-            -0.02926617409834557,
-            0.11211422234779066
+            -0.011185478950244014,
+            -0.028963355402271868,
+            0.11103685538518095
           ]
         ],
         "info_gain_by_observation": [
-          0.028562674620013336,
-          0.026688846285700552,
-          0.05595080596097079
+          0.028062128208276322,
+          0.026400032686946337,
+          0.05535321570446332
         ],
-        "neg_efe": 0.49468717407733037,
-        "policy_probability": 0.9998637606719144,
-        "pymdp_neg_efe": 0.4946873188018799,
-        "pymdp_policy_probability": 0.9998637437820435
+        "neg_efe": 0.49285753607477395,
+        "policy_probability": 0.9998704225825138,
+        "pymdp_neg_efe": 0.4928576946258545,
+        "pymdp_policy_probability": 0.9998703002929688
       },
       {
         "index": 2,
         "action_label": "Test paid pull",
         "predicted_next_state": [
-          0.5910672512650491,
-          0.24195654019713403,
-          0.16697629049420357
+          0.58909096673131,
+          0.24788539379835128,
+          0.1630237214267254
         ],
         "predicted_observation": [
-          0.3775862011522056,
-          0.3877107042610646,
-          0.2347031765431166
+          0.3774676240801812,
+          0.3898450915575028,
+          0.2326873663187027
         ],
-        "expected_utility": -0.18581007673561595,
+        "expected_utility": -0.18905908850908296,
         "expected_utility_terms": [
-          -0.9817241229957345,
-          0.23262642255663873,
-          0.5632876237034798
+          -0.9814158226084712,
+          0.23390705493450167,
+          0.5584496791648865
         ],
-        "info_gain": 0.1638556720418833,
+        "info_gain": 0.16213453467995725,
         "info_gain_terms": [
           [
-            0.11419179010074676,
-            -0.02638920482048627,
-            -0.047580669814624076
+            0.11390989455796967,
+            -0.02740056845692383,
+            -0.04681180977157764
           ],
           [
-            -0.030751782156897858,
-            0.07042513237820339,
-            -0.011557214207519637
+            -0.03148974592266522,
+            0.07130706233280801,
+            -0.011455529369854014
           ],
           [
-            -0.018428715611600942,
-            -0.020815100681208634,
-            0.13476143685527056
+            -0.017989409156927066,
+            -0.020519277531116827,
+            0.13258391799824418
           ]
         ],
         "info_gain_by_observation": [
-          0.06501129233224796,
-          0.023220826876508484,
-          0.07562355283312686
+          0.06443073947837738,
+          0.023387216344767352,
+          0.07431657885681253
         ],
-        "neg_efe": -0.021954404693732638,
-        "policy_probability": 0.00013606330866306713,
-        "pymdp_neg_efe": -0.02195437252521515,
-        "pymdp_policy_probability": 0.0001360630412818864
+        "neg_efe": -0.026924553829125702,
+        "policy_probability": 0.00012939616786302713,
+        "pymdp_neg_efe": -0.026924550533294678,
+        "pymdp_policy_probability": 0.00012939577572979033
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Co-build with a design partner",
-    "max_abs_efe_error": 1.4472454951119929e-07,
-    "max_abs_policy_probability_error": 1.6889870946279473e-08,
-    "interpretation": "At t=0 the observation o_0='Thin or no sign-up' (C=-2.6000) updates the prior D=(0.6600, 0.2000, 0.1400) to q_0=(0.8804, 0.0988, 0.0208). Action u_1='Co-build with a design partner' has the highest computed policy probability (0.999864), combining EU=+0.383485 and IG=+0.111202 (neg-EFE=+0.494687). The sampled action was the same, u_1='Co-build with a design partner' (policy probability 0.999864). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.5855108054241285e-07,
+    "max_abs_policy_probability_error": 1.2228954504589495e-07,
+    "interpretation": "At t=0 the observation o_0='Thin or no sign-up' (C=-2.6000) updates the prior D=(0.6600, 0.2000, 0.1400) to q_0=(0.8804, 0.0988, 0.0208). Action u_1='Co-build with a design partner' has the highest computed policy probability (0.999870), combining EU=+0.383042 and IG=+0.109815 (neg-EFE=+0.492858). The sampled action was the same, u_1='Co-build with a design partner' (policy probability 0.999870). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Thin or no sign-up",
     "predicted_next_state": [
-      0.09521739974617958,
-      0.7545257568359376,
-      0.1502569253742695
+      0.0932411152124405,
+      0.7584783259034157,
+      0.1482806408405304
     ],
     "predicted_observation": [
-      0.21133796275258065,
-      0.5332364087343217,
-      0.25542571046948437
+      0.21094270584583283,
+      0.5345802822172642,
+      0.25447709389328954
     ],
     "unnormalized_posterior": [
-      0.051417395862936977,
-      0.15090515136718752,
-      0.00901541552245617
+      0.05035020221471787,
+      0.15169566518068314,
+      0.008896838450431823
     ],
     "posterior_q1": [
-      0.24329465086749597,
-      0.7140465887042569,
-      0.042658760428247205
+      0.23869136414470876,
+      0.7191320722488015,
+      0.042176563606489734
     ],
     "pymdp_q1": [
-      0.24329471588134766,
-      0.7140465974807739,
-      0.042658764868974686
+      0.23869137465953827,
+      0.7191320657730103,
+      0.04217657074332237
     ],
-    "max_abs_belief_error": 6.501385169110918e-08,
-    "interpretation": "At t=1, action u_1='Co-build with a design partner' predicts p_1=(0.0952, 0.7545, 0.1503); observation o_0='Thin or no sign-up' gives unnormalized q_1=(0.0514, 0.1509, 0.0090)/ 0.211338 = (0.2433, 0.7140, 0.0427), matching PyMDP beliefs[1] to max |Δ| = 6.501e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 1.051482950709115e-08,
+    "interpretation": "At t=1, action u_1='Co-build with a design partner' predicts p_1=(0.0932, 0.7585, 0.1483); observation o_0='Thin or no sign-up' gives unnormalized q_1=(0.0504, 0.1517, 0.0089)/ 0.210943 = (0.2387, 0.7191, 0.0422), matching PyMDP beliefs[1] to max |Δ| = 1.051e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

@@ -82,103 +82,103 @@
           0.12698157564439103
         ],
         "neg_efe": 0.22455951965888554,
-        "policy_probability": 0.00014158664463621195,
+        "policy_probability": 0.0001614956267129471,
         "pymdp_neg_efe": 0.2245594561100006,
-        "pymdp_policy_probability": 0.0001415867154719308
+        "pymdp_policy_probability": 0.00016149567090906203
       },
       {
         "index": 1,
         "action_label": "Suggest from device signals",
         "predicted_next_state": [
-          0.328383737206459,
-          0.3717075791954994,
-          0.29990863144397734
+          0.3292632348835468,
+          0.37346657454967497,
+          0.297270138412714
         ],
         "predicted_observation": [
-          0.30934182767271995,
-          0.380297980248928,
-          0.31036013992428774
+          0.31023891530334946,
+          0.3815028920665383,
+          0.30825814047604794
         ],
-        "expected_utility": 0.354563131072521,
+        "expected_utility": 0.34784728681027877,
         "expected_utility_terms": [
-          -0.6805520208799839,
-          0.2281787881493568,
-          0.8069363638031481
+          -0.6825256136673689,
+          0.22890173523992297,
+          0.8014711652377247
         ],
-        "info_gain": 0.4459819086857266,
+        "info_gain": 0.4449566447257407,
         "info_gain_terms": [
           [
-            0.1997423970542014,
-            -0.03954136314686238,
-            -0.03237972940182078
+            0.19959085564530854,
+            -0.03987641011392556,
+            -0.03233219408806013
           ],
           [
-            -0.03622967221661546,
-            0.18310849154572076,
-            -0.040314117342442064
+            -0.036595784969613084,
+            0.18310076407601228,
+            -0.04030185112482984
           ],
           [
-            -0.0164272831339931,
-            -0.04092319891772555,
-            0.2689463842452638
+            -0.01629997819017201,
+            -0.04066661059122297,
+            0.2683378540822434
           ]
         ],
         "info_gain_by_observation": [
-          0.14708544170359286,
-          0.10264392948113282,
-          0.19625253750100094
+          0.14669509248552345,
+          0.10255774337086375,
+          0.19570380886935346
         ],
-        "neg_efe": 0.8005450397582476,
-        "policy_probability": 0.9903113693644421,
-        "pymdp_neg_efe": 0.8005449771881104,
-        "pymdp_policy_probability": 0.9903113842010498
+        "neg_efe": 0.7928039315360195,
+        "policy_probability": 0.9979746552839249,
+        "pymdp_neg_efe": 0.7928038835525513,
+        "pymdp_policy_probability": 0.997974693775177
       },
       {
         "index": 2,
         "action_label": "Buy proactively",
         "predicted_next_state": [
-          0.4346544262766838,
-          0.3076184991002083,
-          0.2577270224690437
+          0.46560816615819933,
+          0.3003312364220619,
+          0.2340605452656746
         ],
         "predicted_observation": [
-          0.3734770572066307,
-          0.3516116355866194,
-          0.2749112550526857
+          0.3939787130951881,
+          0.35042557148635384,
+          0.2555956632643938
         ],
-        "expected_utility": 0.10408671863436689,
+        "expected_utility": 0.008050898569822384,
         "expected_utility_terms": [
-          -0.8216495258545876,
-          0.21096698135197164,
-          0.7147692631369829
+          -0.8667531688094139,
+          0.2102553428918123,
+          0.664548724487424
         ],
-        "info_gain": 0.4297649222541652,
+        "info_gain": 0.415478615547622,
         "info_gain_terms": [
           [
-            0.20541948036482718,
-            -0.04483805378152793,
-            -0.039695348569378466
+            0.20213313172510297,
+            -0.04768506169343305,
+            -0.040487019360080055
           ],
           [
-            -0.04041551843870598,
-            0.1693904238387775,
-            -0.030378476098363697
+            -0.04234706631537302,
+            0.16612863498316172,
+            -0.027908463245695236
           ],
           [
-            -0.015087980618343901,
-            -0.032943997419337165,
-            0.2583143929762176
+            -0.01395265154044108,
+            -0.029831830216188227,
+            0.249428941210568
           ]
         ],
         "info_gain_by_observation": [
-          0.1499159813077773,
-          0.09160837263791241,
-          0.18824056830847544
+          0.14583341386928886,
+          0.08861174307354044,
+          0.1810334586047927
         ],
-        "neg_efe": 0.5338516408885321,
-        "policy_probability": 0.00954704399092163,
-        "pymdp_neg_efe": 0.5338516235351562,
-        "pymdp_policy_probability": 0.009547056630253792
+        "neg_efe": 0.4235295141174444,
+        "policy_probability": 0.0018638490893621588,
+        "pymdp_neg_efe": 0.4235294759273529,
+        "pymdp_policy_probability": 0.0018638503970578313
       }
     ],
     "selected_action_index": 1,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Suggest from device signals",
     "max_abs_efe_error": 6.354888493209643e-08,
-    "max_abs_policy_probability_error": 1.4836607720170036e-08,
-    "interpretation": "At t=0 the observation o_1='Plausible product suggestion' (C=+0.6000) updates the prior D=(0.5800, 0.2800, 0.1400) to q_0=(0.3644, 0.5917, 0.0440). Action u_1='Suggest from device signals' has the highest computed policy probability (0.990311), combining EU=+0.354563 and IG=+0.445982 (neg-EFE=+0.800545). The sampled action was the same, u_1='Suggest from device signals' (policy probability 0.990311). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 3.849125207455728e-08,
+    "interpretation": "At t=0 the observation o_1='Plausible product suggestion' (C=+0.6000) updates the prior D=(0.5800, 0.2800, 0.1400) to q_0=(0.3644, 0.5917, 0.0440). Action u_1='Suggest from device signals' has the highest computed policy probability (0.997975), combining EU=+0.347847 and IG=+0.444957 (neg-EFE=+0.792804). The sampled action was the same, u_1='Suggest from device signals' (policy probability 0.997975). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Mismatched or uncertain need",
     "predicted_next_state": [
-      0.328383737206459,
-      0.3717075791954994,
-      0.29990863144397734
+      0.3292632348835468,
+      0.37346657454967497,
+      0.297270138412714
     ],
     "predicted_observation": [
-      0.30934182767271995,
-      0.380297980248928,
-      0.31036013992428774
+      0.31023891530334946,
+      0.3815028920665383,
+      0.30825814047604794
     ],
     "unnormalized_posterior": [
-      0.2364362907886505,
-      0.0669073642551899,
-      0.005998172628879547
+      0.2370695291161537,
+      0.0672239834189415,
+      0.00594540276825428
     ],
     "posterior_q1": [
-      0.7643204689370277,
-      0.2162894192439346,
-      0.019390111819037752
+      0.7641514891332983,
+      0.21668456181008222,
+      0.019163949056619497
     ],
     "pymdp_q1": [
-      0.7643204927444458,
-      0.21628940105438232,
-      0.019390109926462173
+      0.7641514539718628,
+      0.21668457984924316,
+      0.019163943827152252
     ],
-    "max_abs_belief_error": 2.3807418148003023e-08,
-    "interpretation": "At t=1, action u_1='Suggest from device signals' predicts p_1=(0.3284, 0.3717, 0.2999); observation o_0='Mismatched or uncertain need' gives unnormalized q_1=(0.2364, 0.0669, 0.0060)/ 0.309342 = (0.7643, 0.2163, 0.0194), matching PyMDP beliefs[1] to max |Δ| = 2.381e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 3.516143554094242e-08,
+    "interpretation": "At t=1, action u_1='Suggest from device signals' predicts p_1=(0.3293, 0.3735, 0.2973); observation o_0='Mismatched or uncertain need' gives unnormalized q_1=(0.2371, 0.0672, 0.0059)/ 0.310239 = (0.7642, 0.2167, 0.0192), matching PyMDP beliefs[1] to max |Δ| = 3.516e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

@@ -1,7 +1,7 @@
 {
   "code": "M14",
   "model_file": "ideas/M14_model-the-scientist/model.gnn.md",
-  "model_file_sha256": "f418bb9162532652a8cf6f9f80c1c5a968eb11b99a09cf0d19b40ef4463025b5",
+  "model_file_sha256": "63424b58b7d6514b24847d5a2ab09a0201bc45eefb7c2a88dd4b8a715bcd2c09",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Scientist-Trace_R_D_Learner_pymdp.py",
-    "artifact_sha256": "6dd85c21cfbebdcf8373f96e3c1814a2d68bd259a6e51a86f903e52ad6ae2d6c",
+    "artifact_sha256": "6ecbcb4802666c06a90d95e0c38851a9a9107e555177f340bfce45d91d5db05c",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.6829,
-    "artifact_sha256": "6dd85c21cfbebdcf8373f96e3c1814a2d68bd259a6e51a86f903e52ad6ae2d6c",
+    "runtime_seconds": 2.0636,
+    "artifact_sha256": "6ecbcb4802666c06a90d95e0c38851a9a9107e555177f340bfce45d91d5db05c",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

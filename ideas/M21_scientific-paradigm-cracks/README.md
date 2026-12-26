@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M21: Anomaly-Rep
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Dismiss as fringe`, `Attempt independent replication`, and `Seek theoretical reconciliation`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.917548, 0.0710359, 0.0114165)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.924829, 0.0669704, 0.00820045)
 \qquad \text{(M21.1)}
 $$
 
@@ -94,18 +94,18 @@ $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Dismissible anomaly” (index 0, C = -2.800); the prior is `D = (0.7000, 0.2100, 0.0900)` and the posterior after that observation is `q0 = (0.9175, 0.0710, 0.0114)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.673. Values are copied from [`evidence/worked_examples/M21.json`](../../evidence/worked_examples/M21.json).
+At `t = 0` the observation is `o0` — “Dismissible anomaly” (index 0, C = -2.800); the prior is `D = (0.7000, 0.2100, 0.0900)` and the posterior after that observation is `q0 = (0.9248, 0.0670, 0.0082)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.494. Values are copied from [`evidence/worked_examples/M21.json`](../../evidence/worked_examples/M21.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Dismiss as fringe | (0.836, 0.117, 0.048) | (0.540, 0.293, 0.168) | -0.973 | +0.081 | -0.892 | 0.500 | 9.35e-09 | yes (max \|Δ\| = 5.66e-08) |
-| **u1 — Attempt independent replication** (selected) | (0.321, 0.496, 0.183) | (0.289, 0.397, 0.313) | +0.144 | +0.145 | +0.288 | 0.330 | 0.9777 | yes (max \|Δ\| = 1.80e-07) |
-| u2 — Seek theoretical reconciliation | (0.449, 0.334, 0.217) | (0.345, 0.362, 0.293) | -0.075 | +0.169 | +0.093 | 0.170 | 0.0223 | yes (max \|Δ\| = 5.19e-08) |
+| u0 — Dismiss as fringe | (0.838, 0.115, 0.047) | (0.504, 0.303, 0.193) | -0.803 | +0.079 | -0.724 | 0.500 | 7.19e-09 | yes (max \|Δ\| = 1.05e-07) |
+| **u1 — Attempt independent replication** (selected) | (0.322, 0.496, 0.181) | (0.264, 0.377, 0.360) | +0.328 | +0.145 | +0.473 | 0.330 | 0.9795 | yes (max \|Δ\| = 1.42e-07) |
+| u2 — Seek theoretical reconciliation | (0.451, 0.334, 0.215) | (0.317, 0.349, 0.334) | +0.103 | +0.169 | +0.273 | 0.170 | 0.0205 | yes (max \|Δ\| = 1.12e-07) |
 
-Highest policy probability at t = 0: u1 — Attempt independent replication, `q(π=u1) = 0.9777`, with EU = +0.144, IG = +0.145, and neg-EFE = +0.288 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Attempt independent replication (matches highest-probability action: yes). Max |Δneg-EFE| = 1.80e-07; max |Δq(π)| = 5.19e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Attempt independent replication, `q(π=u1) = 0.9795`, with EU = +0.328, IG = +0.145, and neg-EFE = +0.473 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Attempt independent replication (matches highest-probability action: yes). Max |Δneg-EFE| = 1.42e-07; max |Δq(π)| = 1.08e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Attempt independent replication”) and observation `o0` (“Dismissible anomaly”), the predicted next state is `p1 = (0.3209, 0.4962, 0.1829)`, the unnormalized update is `(0.1990, 0.0794, 0.0110)`, and the posterior is `q1 = (0.6877, 0.2744, 0.0379)`. PyMDP's committed `simulation.beliefs[1]` is `(0.6877, 0.2744, 0.0379)`, with maximum absolute error 5.94e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Attempt independent replication”) and observation `o0` (“Dismissible anomaly”), the predicted next state is `p1 = (0.3225, 0.4963, 0.1812)`, the unnormalized update is `(0.1870, 0.0695, 0.0072)`, and the posterior is `q1 = (0.7091, 0.2634, 0.0275)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7091, 0.2634, 0.0275)`, with maximum absolute error 2.84e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -140,15 +140,15 @@ Design intent: independently replicate (u1) when belief favors dismissed fringe 
 | Distinct actions (of 3, descriptive) | 2 |
 | Normalized action entropy | 0.626 |
 | Max single-action share | 0.550 |
-| Preference gain | +1.135 |
-| Mean chosen expected utility (EU) | 0.581 |
-| Mean chosen information gain (IG) | 0.129 |
-| Mean chosen neg-EFE | 0.710 |
-| Policy entropy (normalized mean) | 0.517 |
-| Belief entropy, initial → final | 0.289 → 0.802 (reduction -0.513) |
-| EFE recomputation max abs error | 3.66e-07 |
+| Preference gain | +1.181 |
+| Mean chosen expected utility (EU) | 0.767 |
+| Mean chosen information gain (IG) | 0.132 |
+| Mean chosen neg-EFE | 0.899 |
+| Policy entropy (normalized mean) | 0.514 |
+| Belief entropy, initial → final | 0.266 → 0.820 (reduction -0.554) |
+| EFE recomputation max abs error | 1.78e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.550 ≤ 0.8); preference-gain check met (PG +1.135 > 0); EFE-consistency check met (max |Δneg-EFE| 3.66e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.550 ≤ 0.8); preference-gain check met (PG +1.181 > 0); EFE-consistency check met (max |Δneg-EFE| 1.78e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -163,9 +163,9 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Distinct actions (of 3) | 1 | 2 |
 | Max single-action share (behavioral criterion) | 1.000 (not met) | 0.550 (met) |
 | Normalized action entropy | 0.000 | 0.626 |
-| Preference gain (raw nats) | +1.387 | +1.135 |
-| Mean chosen EU (raw nats) | 1.146 | 0.581 |
-| Mean chosen IG | 0.192 | 0.129 |
+| Preference gain (raw nats) | +1.387 | +1.181 |
+| Mean chosen EU (raw nats) | 1.146 | 0.767 |
+| Mean chosen IG | 0.192 | 0.132 |
 
 Per-model analysis: [`evidence/active_inference/M21.json`](../../evidence/active_inference/M21.json). Recomputed from `evidence/models/M21/extracted.json`, `evidence/models/M21/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M21.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.613–0.631 (mean 0.626); preference gain +1.068–+2.103 (mean +1.428); max action share 0.500–0.600 (mean 0.530).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.613–0.631 (mean 0.626); preference gain +1.069–+2.149 (mean +1.469); max action share 0.500–0.600 (mean 0.530).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 0 / 11 / 9 | 2 | 0.626 | +1.135 | 0.550 | met |
-| 1 | 0 / 12 / 8 | 2 | 0.613 | +1.248 | 0.600 | met |
-| 2 | 0 / 10 / 10 | 2 | 0.631 | +1.585 | 0.500 | met |
-| 3 | 0 / 10 / 10 | 2 | 0.631 | +1.068 | 0.500 | met |
-| 4 | 0 / 10 / 10 | 2 | 0.631 | +2.103 | 0.500 | met |
+| 0 | 0 / 11 / 9 | 2 | 0.626 | +1.181 | 0.550 | met |
+| 1 | 0 / 12 / 8 | 2 | 0.613 | +1.069 | 0.600 | met |
+| 2 | 0 / 10 / 10 | 2 | 0.631 | +1.564 | 0.500 | met |
+| 3 | 0 / 10 / 10 | 2 | 0.631 | +1.384 | 0.500 | met |
+| 4 | 0 / 10 / 10 | 2 | 0.631 | +2.149 | 0.500 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -192,7 +192,7 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 | Grid diagnostic | u0 — Dismiss as fringe | u1 — Attempt independent replication | u2 — Seek theoretical reconciliation |
 | --- | ---: | ---: | ---: |
 | Policy-argmax grid points (of 231) | 0 (0.0%) | 162 (70.1%) | 69 (29.9%) |
-| Best-IG grid points | 100 | 0 | 131 |
+| Best-IG grid points | 89 | 0 | 142 |
 | Observed seed-0 action counts | 0 | 11 | 9 |
 
 `n_optimal_actions = 2/3` (normalized simplex action entropy 0.555); grid-optimal actions: u1 (Attempt independent replication), u2 (Seek theoretical reconciliation); observed seed-0 actions: u1 (Attempt independent replication), u2 (Seek theoretical reconciliation); unused in seed 0: u0 (Dismiss as fringe); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
@@ -205,8 +205,8 @@ This model uses two of the three actions in its seed-0 rollout; the unused actio
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.347 | 0.210 | -0.136 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.787 | 0.626 | -0.161 |
+| Normalized preference gain `PG / range(C)` | 0.347 | 0.219 | -0.128 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.787 | 0.661 | -0.126 |
 | Preference range `max C - min C` (raw nats) | 4.000 | 5.400 | +1.400 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
@@ -280,6 +280,55 @@ model card is the structured summary from `section.yaml`.
 | 1 | Attempt independent replication | Run independent experiments to test whether the unusual claim is real; central probe that turns fringe into replicated results and reopens contestation at an established crack. |
 | 2 | Seek theoretical reconciliation | Try to explain the anomaly within existing theory or build a new theory; crystallizes a paradigm crack from replicated results but is speculative from fringe and can normalize or backslide an established crack. |
 
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Tom Hollands's prediction that 2027 will show cracks in the current scientific paradigm of the Standard Model, general relativity, and a reductionist materialist outlook: exacting tests have passed, yet empirical data remain unreconciled and the theories do not form one complete account of nature. Drawing on special relativity's path from Faraday and Maxwell through Michelson-Morley to Einstein in 1905, Hollands expects clues from observations now dismissed as fringe—candidate flashes in pre-Sputnik sky photographs, the Baltic Sea anomaly, and reported telepathy involving nonspeaking autistic people—to become firm experimental results through independent replication, draw serious scientific and media attention, and resist existing explanations enough to force new theories. The model treats these examples only as generic anomalies in three epistemic-status states, three noisy replication readouts, and three actions (dismiss as fringe, attempt independent replication, seek theoretical reconciliation); it does not evaluate the scientific merit of the examples or model media, funding, and sociological dynamics in detail.
+
+### Modeling choices
+
+- A scientific community lead or research program director is the decision maker because the source emphasizes how the scientific community treats anomalous claims and allocates replication and theory work.
+- Three hidden states capture dismissed fringe anomaly, independently replicated result, and paradigm-crack anomaly, matching the essay's progression from fringe dismissal through replication to theory-forcing anomalies.
+- Observations are dismissible anomaly, replication in progress, and firm replicated result; noise captures contested replications, noisy positive fringe reports, and the need for replication to become firm.
+- Actions are dismiss as fringe, attempt independent replication, and seek theoretical reconciliation, mirroring the essay's claim that replication is the binding step toward theory change while dismissal is the prevailing paradigm-protective response.
+- Preferences rank firm replicated results above replication in progress above dismissible anomalies; the prior starts mostly dismissed, habit favors dismissal, and a twenty-step horizon allows repeated replication and theory-reconciliation cycles.
+
+### Parameter rationale
+
+- A's illustrative confusions: fringe reports emit noisy positive signals o1 0.28 and o2 0.14 from s0; failed or contested replication reads dismissible o0 0.14 from s1 while replicated s1 emits firm o2 0.40 and ongoing o1 0.46; crack s2 remains contested o1 0.32 with firm o2 0.64 and rare dismissible 0.04.
+- B's illustrative priors: dismissal collapses every state toward dismissed fringe (s0 0.86, s1 to s0 0.58, s2 to s0 0.46); replication moves s0 to ongoing 0.50/firm 0.16/failed 0.34, strengthens s1 into crack 0.46 while contested 0.44, and reopens contestation at s2 (s1 0.54, s2 0.30, s0 0.16); theory reconciliation is speculative from s0 (s0 0.48), crystallizes s1 into s2 0.68, and backslides from s2 (s1 0.46, s2 0.32).
+- C=(-2.8, 0.35, 2.6) encodes high cost of dismissing a real anomaly and value of firm replicated results; D=(0.70, 0.21, 0.09) starts at dismissed fringe matching the essay's present; E=(0.50, 0.33, 0.17) reflects paradigm-protective dismissal bias. All are hand-set illustrative priors, never fitted numbers.
+- The 3x3x3 lens makes the essay's central bottleneck—independent replication turning fringe claims into theory-relevant results—explicit while keeping dismissal and theory work as real actions.
+
+### Empirical anchors
+
+- Independent replication attempts and success, failure, or mixed-outcome rates for anomalous claims, including pre-registered protocols and multi-lab designs.
+- Expert-panel or audit ratings of whether a replicated anomaly resists existing theoretical explanation and whether new theory proposals account for it.
+- Time from initial fringe report to independent replication, serious scientific attention, media coverage, and formal theory revision.
+- Records of failed or contested replications and later reversals, which probe whether replication-in-progress readouts are noisy or whether dismissal erases real signals.
+
+### Rival explanations
+
+- The named fringe claims may fail independent replication and prove to be artifacts, in which case dismissal would be pragmatically correct and the model's C ordering of dismissal as worst would need revision.
+- Paradigm cracks may come mainly from mainstream anomalies in established theory rather than fringe reports, changing the relevant starting state and the role of replication.
+- Theory-laden interpretation or media amplification could mean replication alone is insufficient to create paradigm cracks, or conversely that theoretical reconciliation can proceed without new replication; the model cannot resolve these epistemologies from priors alone.
+
+### Policy reading
+
+For research funders and scientific leaders, the model implies taking reported anomalies seriously enough to attempt independent replication before dismissing them, and directing theoretical reconciliation work once replicated results resist explanation rather than endlessly repeating replication or letting theory work domesticate a contested crack. It supports institutional designs that fund replication and protect anomalous results from premature dismissal. These implications break down if candidate claims lack testable content, if replication is methodologically biased, or if media attention distorts evidence; the model does not adjudicate the scientific merit of Hollands's specific examples.
+
+### Revision conditions
+
+- Independent replications of the essay's cited fringe claims failing or succeeding should shift the prior D, observation confusions in A, and the dismissal-versus-replication transition values.
+- Evidence that paradigm change is driven mostly by mainstream theory anomalies or by theory-first work should revise the state space and the role of replication.
+- If theory reconciliation on an established crack reliably consolidates a new paradigm instead of backsliding, update B's s2 theory transitions and the policy reading.
+
 ## Interoperability
 
 Ports are the typed inputs and outputs used to compose models into cross-model
@@ -317,7 +366,7 @@ thesis if someone tested it. They are not results observed by this project.
 - Coarse 3x3x3 illustrative POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether a paradigm shift will occur in 2027.
 - The specific fringe examples named in the essay only appear as generic anomalies and their scientific merit is not evaluated; the model collapses a complex social process of scientific attention and theory change into three hidden states and three actions.
 - Dismissing as fringe (u0) is modeled as paradigm-protective bias misaligned with the stated preference ordering; this is an illustrative choice to represent dismissal inertia, not a claim that dismissal has no role in normal science.
-- Observation confusions (contested replication persisting at a crack, noisy positive fringe reports) and transition numbers are hand-set illustrative priors authored for the v4 situation-specific redesign, not fitted to scientific replication data; EU, IG, and EFE behavior is reported from generated evidence.
+- Observation confusions (contested replication persisting at a crack, noisy positive fringe reports) and transition numbers are hand-set illustrative priors authored for the v5 enriched redesign, not fitted to scientific replication data; EU, IG, and EFE behavior is reported from generated evidence.
 
 ## Evidence
 

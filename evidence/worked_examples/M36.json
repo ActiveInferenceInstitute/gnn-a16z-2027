@@ -82,9 +82,9 @@
           0.07745158107996906
         ],
         "neg_efe": -0.5102910456711871,
-        "policy_probability": 2.476118860574782e-07,
+        "policy_probability": 2.3895980277564807e-07,
         "pymdp_neg_efe": -0.5102907419204712,
-        "pymdp_policy_probability": 2.4761220629443415e-07
+        "pymdp_policy_probability": 2.3896006950963056e-07
       },
       {
         "index": 1,
@@ -129,56 +129,56 @@
           0.12146087156561736
         ],
         "neg_efe": 0.4811647722491168,
-        "policy_probability": 0.9926711535672482,
+        "policy_probability": 0.9579851228241983,
         "pymdp_neg_efe": 0.48116496205329895,
-        "pymdp_policy_probability": 0.9926712512969971
+        "pymdp_policy_probability": 0.9579851031303406
       },
       {
         "index": 2,
         "action_label": "Center revision history in hiring",
         "predicted_next_state": [
-          0.5148148470185696,
-          0.2715151658281684,
-          0.21367003604769708
+          0.46208757093176245,
+          0.30666668321937324,
+          0.23124579474329948
         ],
         "predicted_observation": [
-          0.37889025842361146,
-          0.358156248492375,
-          0.2629535419784486
+          0.3585023783367127,
+          0.36272594575323164,
+          0.2787717248044908
         ],
-        "expected_utility": -0.04347127591770131,
+        "expected_utility": 0.057694791134186046,
         "expected_utility_terms": [
-          -0.9851146719013898,
-          0.1790781242461875,
-          0.762565271737501
+          -0.9321061836754531,
+          0.18136297287661582,
+          0.8084380019330233
         ],
-        "info_gain": 0.2751157749240253,
+        "info_gain": 0.28531226673671556,
         "info_gain_terms": [
           [
-            0.12713520872078274,
-            -0.009106078702674032,
-            -0.04900834446561394
+            0.12893806445650338,
+            -0.01016531050028165,
+            -0.046148375983925925
           ],
           [
-            -0.02299406583552864,
-            0.07591403385123184,
-            -0.023960369691489868
+            -0.021221577811072718,
+            0.0834871538482645,
+            -0.029570370720652387
           ],
           [
-            -0.0125702694755632,
-            -0.028037207700650133,
-            0.21774286822353048
+            -0.013348446225768225,
+            -0.030695266247924534,
+            0.22403639592157307
           ]
         ],
         "info_gain_by_observation": [
-          0.0915708734096909,
-          0.03877074744790768,
-          0.14477415406642669
+          0.09436804041966244,
+          0.04262657710005831,
+          0.14831764921699475
         ],
-        "neg_efe": 0.23164449900632397,
-        "policy_probability": 0.00732859882086571,
-        "pymdp_neg_efe": 0.2316443920135498,
-        "pymdp_policy_probability": 0.007328564766794443
+        "neg_efe": 0.3430070578709016,
+        "policy_probability": 0.04201463821599876,
+        "pymdp_neg_efe": 0.343007355928421,
+        "pymdp_policy_probability": 0.0420147106051445
       }
     ],
     "selected_action_index": 1,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Run a revision interview",
     "max_abs_efe_error": 3.037507159131536e-07,
-    "max_abs_policy_probability_error": 9.772974884914021e-08,
-    "interpretation": "At t=0 the observation o_0='Finished product only' (C=-2.6000) updates the prior D=(0.7200, 0.2000, 0.0800) to q_0=(0.8788, 0.1178, 0.0034). Action u_1='Run a revision interview' has the highest computed policy probability (0.992671), combining EU=+0.247459 and IG=+0.233706 (neg-EFE=+0.481165). The sampled action was the same, u_1='Run a revision interview' (policy probability 0.992671). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 7.238914574020372e-08,
+    "interpretation": "At t=0 the observation o_0='Finished product only' (C=-2.6000) updates the prior D=(0.7200, 0.2000, 0.0800) to q_0=(0.8788, 0.1178, 0.0034). Action u_1='Run a revision interview' has the highest computed policy probability (0.957985), combining EU=+0.247459 and IG=+0.233706 (neg-EFE=+0.481165). The sampled action was the same, u_1='Run a revision interview' (policy probability 0.957985). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,

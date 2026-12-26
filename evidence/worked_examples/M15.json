@@ -32,153 +32,153 @@
       0.12
     ],
     "posterior_q0": [
-      0.8705688118934631,
-      0.09975267946720123,
-      0.029678480699658394
+      0.8620408177375793,
+      0.09877551347017288,
+      0.03918367251753807
     ],
-    "prior_predictive_expected_preference": -0.6002000000000002,
+    "prior_predictive_expected_preference": -0.6218000000000004,
     "observed_preference_C_o0": -2.2,
     "actions": [
       {
         "index": 0,
         "action_label": "Sustain and stabilize cultures",
         "predicted_next_state": [
-          0.3381038650870323,
-          0.5632316417992116,
-          0.09866446517407894
+          0.33635918468236925,
+          0.5616326555609704,
+          0.10200816348195077
         ],
         "predicted_observation": [
-          0.3521371706724167,
-          0.5244313128888608,
-          0.12343148849904537
+          0.35515036857724197,
+          0.5234631858289243,
+          0.12138644931912423
         ],
-        "expected_utility": -0.3334799580648542,
+        "expected_utility": -0.3451030216872694,
         "expected_utility_terms": [
-          -0.7747017754793167,
-          0.15732939386665823,
-          0.2838924235478043
+          -0.7813308108699324,
+          0.15703895574867727,
+          0.2791888334339857
         ],
-        "info_gain": 0.20304430567093257,
+        "info_gain": 0.1947169284540083,
         "info_gain_terms": [
           [
-            0.12927953332282255,
-            -0.06167844072255275,
-            -0.007117629596775673
+            0.12677822269779418,
+            -0.06119857557631492,
+            -0.006518945952514246
           ],
           [
-            -0.05828687884877923,
-            0.14351617372218292,
-            -0.025386129736290217
+            -0.05917418940893139,
+            0.14387668154533417,
+            -0.024938731903478187
           ],
           [
-            -0.012745819511908877,
-            -0.019022451569376844,
-            0.1144859486116107
+            -0.013014078402008732,
+            -0.019629417395722475,
+            0.1085359628498499
           ]
         ],
         "info_gain_by_observation": [
-          0.058246834962134446,
-          0.06281528143025333,
-          0.08198218927854481
+          0.05458995488685406,
+          0.06304868857329678,
+          0.07707828499385747
         ],
-        "neg_efe": -0.13043565239392163,
-        "policy_probability": 0.8232082455275025,
-        "pymdp_neg_efe": -0.1304357349872589,
-        "pymdp_policy_probability": 0.8232083320617676
+        "neg_efe": -0.15038609323326113,
+        "policy_probability": 0.8536197008744454,
+        "pymdp_neg_efe": -0.15038609504699707,
+        "pymdp_policy_probability": 0.8536196351051331
       },
       {
         "index": 1,
         "action_label": "Validate in drug discovery and testing",
         "predicted_next_state": [
-          0.5184665965288877,
-          0.33213519271463154,
-          0.14939818281680345
+          0.5145632663369178,
+          0.33338775642216206,
+          0.15204898096621036
         ],
         "predicted_observation": [
-          0.4228161461137235,
-          0.41046099426969884,
-          0.16672283167690038
+          0.42699363382309674,
+          0.41090318519324065,
+          0.1621031847089529
         ],
-        "expected_utility": -0.4235947103124112,
+        "expected_utility": -0.4432777140222491,
         "expected_utility_terms": [
-          -0.9301955214501917,
-          0.12313829828090965,
-          0.38346251285687083
+          -0.9393859944108129,
+          0.12327095555797218,
+          0.3728373248305917
         ],
-        "info_gain": 0.22640128727828937,
+        "info_gain": 0.2128796410254879,
         "info_gain_terms": [
           [
-            0.13754901702291888,
-            -0.06155018251513449,
-            -0.02650207112313807
+            0.13327569698192174,
+            -0.06123084648986778,
+            -0.024856641807702307
           ],
           [
-            -0.04773718576624771,
-            0.14485520721031261,
-            -0.018964298928437866
+            -0.048638320743570995,
+            0.14513585680907692,
+            -0.018661094565915828
           ],
           [
-            -0.02257906785484866,
-            -0.021482369211183426,
-            0.1428122384440481
+            -0.02388009014142725,
+            -0.02189627758974068,
+            0.1336313585727141
           ]
         ],
         "info_gain_by_observation": [
-          0.06723276340182252,
-          0.061822655483994696,
-          0.09734586839247217
+          0.06075728609692349,
+          0.06200873272946847,
+          0.09011362219909597
         ],
-        "neg_efe": -0.19719342303412182,
-        "policy_probability": 0.1475987295165902,
-        "pymdp_neg_efe": -0.19719353318214417,
-        "pymdp_policy_probability": 0.14759868383407593
+        "neg_efe": -0.23039807299676118,
+        "policy_probability": 0.12380485019069384,
+        "pymdp_neg_efe": -0.23039808869361877,
+        "pymdp_policy_probability": 0.12380480766296387
       },
       {
         "index": 2,
         "action_label": "Scale toward new architecture",
         "predicted_next_state": [
-          0.6413190246745943,
-          0.19629018392413855,
-          0.16239076346158982
+          0.6371918378025293,
+          0.19887347005307676,
+          0.16393469586968423
         ],
         "predicted_observation": [
-          0.47311490787044164,
-          0.344475835211575,
-          0.18240922897830605
+          0.47778449094444514,
+          0.34562318484187127,
+          0.1765923279389739
         ],
-        "expected_utility": -0.5179688201013953,
+        "expected_utility": -0.5412765703655781,
         "expected_utility_terms": [
-          -1.0408527973149717,
-          0.10334275056347249,
-          0.4195412266501039
+          -1.0511258800777794,
+          0.10368695545256137,
+          0.4061623542596399
         ],
-        "info_gain": 0.20554345666318175,
+        "info_gain": 0.19056680343442955,
         "info_gain_terms": [
           [
-            0.12400745088326895,
-            -0.046911846129936055,
-            -0.038548563485111376
+            0.11920417755202006,
+            -0.04716082819624305,
+            -0.03623542133043794
           ],
           [
-            -0.03306633073183899,
-            0.11106558310561249,
-            -0.011913818735177328
+            -0.03393121280146822,
+            0.1120379126784745,
+            -0.011812800845448498
           ],
           [
-            -0.02673302504045876,
-            -0.017658585225080632,
-            0.14530259202190346
+            -0.028694760897587095,
+            -0.017935496841364657,
+            0.13509523411648444
           ]
         ],
         "info_gain_by_observation": [
-          0.0642080951109712,
-          0.0464951517505958,
-          0.09484020980161476
+          0.05657820385296475,
+          0.0469415876408668,
+          0.08704701194059801
         ],
-        "neg_efe": -0.3124253634382136,
-        "policy_probability": 0.029193024955907386,
-        "pymdp_neg_efe": -0.31242555379867554,
-        "pymdp_policy_probability": 0.029192978516221046
+        "neg_efe": -0.3507097669311485,
+        "policy_probability": 0.022575448934860843,
+        "pymdp_neg_efe": -0.3507096767425537,
+        "pymdp_policy_probability": 0.022575480863451958
       }
     ],
     "selected_action_index": 0,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Sustain and stabilize cultures",
-    "max_abs_efe_error": 1.9036046194909062e-07,
-    "max_abs_policy_probability_error": 8.653426508686834e-08,
-    "interpretation": "At t=0 the observation o_0='Viability failure' (C=-2.2000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.8706, 0.0998, 0.0297). Action u_0='Sustain and stabilize cultures' has the highest computed policy probability (0.823208), combining EU=-0.333480 and IG=+0.203044 (neg-EFE=-0.130436). The sampled action was the same, u_0='Sustain and stabilize cultures' (policy probability 0.823208). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 9.018859481457753e-08,
+    "max_abs_policy_probability_error": 6.576931232959993e-08,
+    "interpretation": "At t=0 the observation o_0='Viability failure' (C=-2.2000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.8620, 0.0988, 0.0392). Action u_0='Sustain and stabilize cultures' has the highest computed policy probability (0.853620), combining EU=-0.345103 and IG=+0.194717 (neg-EFE=-0.150386). The sampled action was the same, u_0='Sustain and stabilize cultures' (policy probability 0.853620). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Viability failure",
     "predicted_next_state": [
-      0.3381038650870323,
-      0.5632316417992116,
-      0.09866446517407894
+      0.33635918468236925,
+      0.5616326555609704,
+      0.10200816348195077
     ],
     "predicted_observation": [
-      0.3521371706724167,
-      0.5244313128888608,
-      0.12343148849904537
+      0.35515036857724197,
+      0.5234631858289243,
+      0.12138644931912423
     ],
     "unnormalized_posterior": [
-      0.21638647365570066,
-      0.12391096119582655,
-      0.011839735820889472
+      0.21526987819671634,
+      0.1235591842234135,
+      0.016321306157112123
     ],
     "posterior_q1": [
-      0.6144948380271928,
-      0.3518826511816824,
-      0.033622510791124764
+      0.6061372794264667,
+      0.3479066760324662,
+      0.04595604454106708
     ],
     "pymdp_q1": [
-      0.6144948601722717,
-      0.351882666349411,
-      0.03362250700592995
+      0.6061372756958008,
+      0.3479066491127014,
+      0.045956045389175415
     ],
-    "max_abs_belief_error": 2.2145078881763425e-08,
-    "interpretation": "At t=1, action u_0='Sustain and stabilize cultures' predicts p_1=(0.3381, 0.5632, 0.0987); observation o_0='Viability failure' gives unnormalized q_1=(0.2164, 0.1239, 0.0118)/ 0.352137 = (0.6145, 0.3519, 0.0336), matching PyMDP beliefs[1] to max |Δ| = 2.215e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 2.691976480617697e-08,
+    "interpretation": "At t=1, action u_0='Sustain and stabilize cultures' predicts p_1=(0.3364, 0.5616, 0.1020); observation o_0='Viability failure' gives unnormalized q_1=(0.2153, 0.1236, 0.0163)/ 0.355150 = (0.6061, 0.3479, 0.0460), matching PyMDP beliefs[1] to max |Δ| = 2.692e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

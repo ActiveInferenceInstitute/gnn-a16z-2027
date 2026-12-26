@@ -43,48 +43,48 @@
         "index": 0,
         "action_label": "Ask the agent",
         "predicted_next_state": [
-          0.6908666414022445,
-          0.24393977701663971,
+          0.6592440229654312,
+          0.27556239545345307,
           0.06519361138343811
         ],
         "predicted_observation": [
-          0.3723597513198852,
-          0.5073481404840946,
-          0.12029213799834251
+          0.3635054181575775,
+          0.5127239856183529,
+          0.12377062602639198
         ],
-        "expected_utility": -0.46267483574151974,
+        "expected_utility": -0.4247276936173437,
         "expected_utility_terms": [
-          -1.079843278827667,
-          0.30440888429045676,
-          0.31275955879569056
+          -1.0541657126569746,
+          0.30763439137101173,
+          0.32180362766861914
         ],
-        "info_gain": 0.1478431787421201,
+        "info_gain": 0.14862385265824066,
         "info_gain_terms": [
           [
-            0.07561531944325327,
-            -0.011777964822646673,
-            -0.03042697765695029
+            0.07961102770550282,
+            -0.014643663593588124,
+            -0.029785979489168043
           ],
           [
-            -0.031184996117981367,
-            0.04234989281770715,
-            0.008076066381168971
+            -0.03396756372485077,
+            0.045922868658525934,
+            0.007944680104742119
           ],
           [
-            -0.003812689532971193,
-            -0.011278800079744628,
-            0.11028332831028488
+            -0.003781310207522773,
+            -0.011361258720282177,
+            0.10868505192488166
           ]
         ],
         "info_gain_by_observation": [
-          0.040617633792300704,
-          0.01929312791531585,
-          0.08793241703450357
+          0.04186215377312928,
+          0.019917946344655633,
+          0.08684375254045573
         ],
-        "neg_efe": -0.31483165699939963,
-        "policy_probability": 4.721467805910007e-08,
-        "pymdp_neg_efe": -0.3148317039012909,
-        "pymdp_policy_probability": 4.721476543068093e-08
+        "neg_efe": -0.276103840959103,
+        "policy_probability": 8.773753809056687e-08,
+        "pymdp_neg_efe": -0.2761039435863495,
+        "pymdp_policy_probability": 8.77376109542638e-08
       },
       {
         "index": 1,
@@ -129,9 +129,9 @@
           0.11868466002477017
         ],
         "neg_efe": 0.4450594193284633,
-        "policy_probability": 0.004501021192953177,
+        "policy_probability": 0.004501021010558916,
         "pymdp_neg_efe": 0.44505929946899414,
-        "pymdp_policy_probability": 0.004501021932810545
+        "pymdp_policy_probability": 0.004501021467149258
       },
       {
         "index": 2,
@@ -176,9 +176,9 @@
           0.19675685451647207
         ],
         "neg_efe": 0.8326398080780186,
-        "policy_probability": 0.9954989315923687,
+        "policy_probability": 0.9954988912519029,
         "pymdp_neg_efe": 0.8326396942138672,
-        "pymdp_policy_probability": 0.9954989552497864
+        "pymdp_policy_probability": 0.9954988360404968
       }
     ],
     "selected_action_index": 2,
@@ -187,7 +187,7 @@
     "highest_policy_probability_action_index": 2,
     "highest_policy_probability_action_label": "Bind a counterpart into the outcome",
     "max_abs_efe_error": 1.1985946918313672e-07,
-    "max_abs_policy_probability_error": 2.3657417691502758e-08,
+    "max_abs_policy_probability_error": 5.521140611364217e-08,
     "interpretation": "At t=0 the observation o_1='Trusted objection raised' (C=+0.6000) updates the prior D=(0.6300, 0.2500, 0.1200) to q_0=(0.6325, 0.3380, 0.0295). Action u_2='Bind a counterpart into the outcome' has the highest computed policy probability (0.995499), combining EU=+0.472706 and IG=+0.359934 (neg-EFE=+0.832640). The sampled action was the same, u_2='Bind a counterpart into the outcome' (policy probability 0.995499). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {

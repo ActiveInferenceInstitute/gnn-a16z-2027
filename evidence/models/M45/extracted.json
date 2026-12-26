@@ -75,9 +75,9 @@
       ]
     ],
     "C_vector": [
-      -2.0,
-      0.25,
-      2.4
+      -2.15,
+      0.3,
+      2.55
     ],
     "D_vector": [
       0.62,
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Taste-Details Craft Loop",
-    "model_annotation": "An AI-assisted maker chooses whether to accept and ship the current draft (u[0]), push the model out of its averaged-out default register (u[1]), or carve and finish details (u[2]) while the draft's craft stage is hidden. Hidden states are default AI output s[0] in the model's averaged-out register, details in progress s[1] as the maker sweats specific choices and personal quirks, and crafted work s[2] with lapidary finish and discernment; observations o[0] slop signal, o[1] iteration signal, and o[2] finished craft signal are asymmetrically noisy because polished default output can look iterated or even finished at first glance, mid-push drafts can look like slop, and finished craft can still carry a stray machine tell. C=(-2.0, 0.25, 2.4) ranks finished craft above iteration above slop, D=(0.62, 0.26, 0.12) starts mostly in the default register because AI-assisted making begins with the model's averaged-out voice, and E=(0.48, 0.30, 0.22) carries the easy vibe-coding habit of accepting the output. B encodes specific craft-loop mechanics: shipping locks default output or freezes a half-finished draft and starts a new default draft after crafted work; pushing converts default output to details in progress but thrashes mid-drafts and over-pushes finished pieces; carving converts progress into crafted work but merely polishes a generic base or over-carves a finished piece. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
+    "model_annotation": "An AI-assisted maker chooses whether to accept and ship the current draft (u[0]), push the model out of its averaged-out default register (u[1]), or carve and finish details (u[2]) while the draft's craft stage is hidden. Hidden states are default AI output s[0] in the model's averaged-out register, details in progress s[1] as the maker sweats specific choices and personal quirks, and crafted work s[2] with lapidary finish and discernment; observations o[0] slop signal, o[1] iteration signal, and o[2] finished craft signal are asymmetrically noisy because polished default output can look iterated or even finished at first glance, mid-push drafts can look like slop, and finished craft can still carry a stray machine tell. In this v5 refinement C=(-2.15, 0.30, 2.55) sharpens the stakes: slop is more costly, finished craft more valuable, and visible iteration carries a small positive value, matching the essay's claim that 2027 works will be judged extraordinary and tasteful rather than merely adequate. D=(0.62, 0.26, 0.12) starts mostly in the default register because AI-assisted making begins with the model's averaged-out voice, and E=(0.48, 0.30, 0.22) carries the easy vibe-coding habit of accepting output. B encodes specific craft-loop mechanics: shipping locks default output or freezes a half-finished draft and starts a new default draft after crafted work; pushing converts default output to details in progress but thrashes mid-drafts and over-pushes finished pieces; carving converts progress into crafted work but merely polishes a generic base or over-carves a finished piece. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -364,9 +364,9 @@
         ]
       ],
       "C": [
-        -2.0,
-        0.25,
-        2.4
+        -2.15,
+        0.3,
+        2.55
       ],
       "D": [
         0.62,
@@ -512,9 +512,9 @@
         ]
       ],
       "C": [
-        -2.0,
-        0.25,
-        2.4
+        -2.15,
+        0.3,
+        2.55
       ],
       "D": [
         0.62,
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# where A[o,s] = P(o | s) maps hidden states s[0..2] to observations o[0..2] and B[u,s',s] =\n# P(s_next | s_prev, u) for action slices u[0..2] in action_next_state_previous_state order.\n# Prediction after action u: q(s') = B[u] q(s), and q(o | u) = A q(s') = A B[u] q(s).\n# Bayesian belief update after observing o_t following previous action u_{t-1}:\n#   q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})), normalized to sum to 1,\n# where A[o_t, :] is the likelihood row for o_t and ⊙ is elementwise multiplication.\n# Pragmatic value with C=(-2.00, 0.25, 2.40), D=(0.62, 0.26, 0.12), E=(0.48, 0.30, 0.22):\n#   EU(u) = sum_o q(o | u) C[o] = -2.0 q(o0|u) + 0.25 q(o1|u) + 2.4 q(o2|u).\n# Epistemic value, expected state information gain:\n#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o,s'] log( A[o,s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention) and policy posterior:\n#   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic,\n#   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)), u_t ~ q(pi).\n# Mechanism: Pushing the model out of its default register is needed to escape generic slop, carving details converts a pushed draft into crafted work, and accepting/shipping is right only once the work is crafted; pushing a finished piece or carving a generic base backfires, while accepting too early locks in slop.\n# Exact t=0 and t=1 worked numeric values are generated in evidence/worked_examples/M45.json\n# and the manuscript table; they are not hand-copied into this model file."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# where A[o,s] = P(o | s) maps hidden states s[0..2] to observations o[0..2] and B[u,s',s] =\n# P(s_next | s_prev, u) for action slices u[0..2] in action_next_state_previous_state order.\n# Prediction after action u: q(s') = B[u] q(s), and q(o | u) = A q(s') = A B[u] q(s).\n# Bayesian belief update after observing o_t following previous action u_{t-1}:\n#   q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})), normalized to sum to 1,\n# where A[o_t, :] is the likelihood row for o_t and ⊙ is elementwise multiplication.\n# Pragmatic value with C=(-2.15, 0.30, 2.55), D=(0.62, 0.26, 0.12), E=(0.48, 0.30, 0.22):\n#   EU(u) = sum_o q(o | u) C[o] = -2.15 q(o0|u) + 0.3 q(o1|u) + 2.55 q(o2|u).\n# Epistemic value, expected state information gain:\n#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o,s'] log( A[o,s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention) and policy posterior:\n#   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic,\n#   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)), u_t ~ q(pi).\n# Mechanism: pushing the model out of its default register is needed to escape generic slop, carving details converts a pushed draft into crafted work, and accepting/shipping is right only once the work is crafted; pushing a finished piece or carving a generic base backfires, while accepting too early locks in slop.\n# Exact t=0 and t=1 worked numeric values are generated in evidence/worked_examples/M45.json\n# and the manuscript table; they are not hand-copied into this model file."
   },
   "error": null,
   "meta": {

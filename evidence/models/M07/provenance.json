@@ -1,7 +1,7 @@
 {
   "code": "M07",
   "model_file": "ideas/M07_every-team-like-engineering/model.gnn.md",
-  "model_file_sha256": "350c2ddce5d24a9aaaa11cf0e9077dc8bb1f7da6e62a1fc546ab9e33ec80767a",
+  "model_file_sha256": "4eafd496d4f3601193083b02f9ebeeb75b1e09c5f1660de7a9c1694edbd00276",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Goal-to-Experiment_Business_Loop_pymdp.py",
-    "artifact_sha256": "4e36b2518457a536975b3b949d141bf994cb25cfc9cf9a45bfcdccbc715cc2e2",
+    "artifact_sha256": "52ebed3222ef58d786d31d187930b48cdd0e7eb04d9adea8046e93f9606f5aca",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.383,
-    "artifact_sha256": "4e36b2518457a536975b3b949d141bf994cb25cfc9cf9a45bfcdccbc715cc2e2",
+    "runtime_seconds": 2.0035,
+    "artifact_sha256": "52ebed3222ef58d786d31d187930b48cdd0e7eb04d9adea8046e93f9606f5aca",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

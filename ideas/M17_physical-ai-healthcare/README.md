@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M17: Hospital Ph
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Keep human-only`, `Deploy partial physical AI`, and `Scale across tasks`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.465275, 0.462292, 0.0724329)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.472298, 0.4505, 0.0772025)
 \qquad \text{(M17.1)}
 $$
 
@@ -94,18 +94,18 @@ $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o1` — “Partial automation value” (index 1, C = +0.600); the prior is `D = (0.5200, 0.3100, 0.1700)` and the posterior after that observation is `q0 = (0.4653, 0.4623, 0.0724)` (`simulation.beliefs[0]`). Prior-predictive expected preference = 0.170. Values are copied from [`evidence/worked_examples/M17.json`](../../evidence/worked_examples/M17.json).
+At `t = 0` the observation is `o1` — “Partial automation value” (index 1, C = +0.600); the prior is `D = (0.5200, 0.3100, 0.1700)` and the posterior after that observation is `q0 = (0.4723, 0.4505, 0.0772)` (`simulation.beliefs[0]`). Prior-predictive expected preference = 0.077. Values are copied from [`evidence/worked_examples/M17.json`](../../evidence/worked_examples/M17.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Keep human-only | (0.729, 0.196, 0.075) | (0.377, 0.458, 0.165) | -0.073 | +0.095 | +0.022 | 0.520 | 4.22e-06 | yes (max \|Δ\| = 3.78e-08) |
-| u1 — Deploy partial physical AI | (0.126, 0.645, 0.228) | (0.193, 0.550, 0.257) | +0.498 | +0.174 | +0.671 | 0.330 | 0.0873 | yes (max \|Δ\| = 1.05e-08) |
-| **u2 — Scale across tasks** (selected) | (0.293, 0.244, 0.463) | (0.216, 0.387, 0.398) | +0.638 | +0.229 | +0.867 | 0.150 | 0.9127 | yes (max \|Δ\| = 4.22e-08) |
+| u0 — Keep human-only | (0.730, 0.195, 0.075) | (0.407, 0.432, 0.161) | -0.152 | +0.086 | -0.066 | 0.520 | 3.76e-06 | yes (max \|Δ\| = 1.64e-07) |
+| u1 — Deploy partial physical AI | (0.127, 0.643, 0.230) | (0.247, 0.508, 0.245) | +0.351 | +0.178 | +0.530 | 0.330 | 0.0329 | yes (max \|Δ\| = 5.91e-08) |
+| **u2 — Scale across tasks** (selected) | (0.298, 0.246, 0.457) | (0.243, 0.368, 0.389) | +0.561 | +0.229 | +0.790 | 0.150 | 0.9671 | yes (max \|Δ\| = 1.39e-07) |
 
-Highest policy probability at t = 0: u2 — Scale across tasks, `q(π=u2) = 0.9127`, with EU = +0.638, IG = +0.229, and neg-EFE = +0.867 (neg-EFE = EU + IG).
-Sampled action at t = 0: u2 — Scale across tasks (matches highest-probability action: yes). Max |Δneg-EFE| = 3.78e-08; max |Δq(π)| = 4.22e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u2 — Scale across tasks, `q(π=u2) = 0.9671`, with EU = +0.561, IG = +0.229, and neg-EFE = +0.790 (neg-EFE = EU + IG).
+Sampled action at t = 0: u2 — Scale across tasks (matches highest-probability action: yes). Max |Δneg-EFE| = 1.64e-07; max |Δq(π)| = 5.91e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u2` (“Scale across tasks”) and observation `o0` (“Staffing constraint”), the predicted next state is `p1 = (0.2935, 0.2439, 0.4626)`, the unnormalized update is `(0.1350, 0.0439, 0.0370)`, and the posterior is `q1 = (0.6252, 0.2033, 0.1714)`. PyMDP's committed `simulation.beliefs[1]` is `(0.6252, 0.2033, 0.1714)`, with maximum absolute error 2.54e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u2` (“Scale across tasks”) and observation `o0` (“Staffing constraint”), the predicted next state is `p1 = (0.2975, 0.2458, 0.4567)`, the unnormalized update is `(0.1428, 0.0639, 0.0365)`, and the posterior is `q1 = (0.5871, 0.2627, 0.1502)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5871, 0.2627, 0.1502)`, with maximum absolute error 5.43e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -136,19 +136,19 @@ Design intent: pilot partial physical AI (u1) when belief favors human-only bott
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Keep human-only = 0; u1 Deploy partial physical AI = 7; u2 Scale across tasks = 5 |
+| Action counts (seed 0) | u0 Keep human-only = 0; u1 Deploy partial physical AI = 4; u2 Scale across tasks = 8 |
 | Distinct actions (of 3, descriptive) | 2 |
-| Normalized action entropy | 0.618 |
-| Max single-action share | 0.583 |
-| Preference gain | +0.097 |
-| Mean chosen expected utility (EU) | 0.811 |
-| Mean chosen information gain (IG) | 0.207 |
-| Mean chosen neg-EFE | 1.017 |
-| Policy entropy (normalized mean) | 0.238 |
-| Belief entropy, initial → final | 0.822 → 0.693 (reduction +0.129) |
-| EFE recomputation max abs error | 2.07e-07 |
+| Normalized action entropy | 0.579 |
+| Max single-action share | 0.667 |
+| Preference gain | +0.190 |
+| Mean chosen expected utility (EU) | 0.704 |
+| Mean chosen information gain (IG) | 0.217 |
+| Mean chosen neg-EFE | 0.922 |
+| Policy entropy (normalized mean) | 0.281 |
+| Belief entropy, initial → final | 0.829 → 0.949 (reduction -0.119) |
+| EFE recomputation max abs error | 2.28e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.097 > 0); EFE-consistency check met (max |Δneg-EFE| 2.07e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.667 ≤ 0.8); preference-gain check met (PG +0.190 > 0); EFE-consistency check met (max |Δneg-EFE| 2.28e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,11 +161,11 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 2 | 2 |
-| Max single-action share (behavioral criterion) | 0.583 (met) | 0.583 (met) |
-| Normalized action entropy | 0.618 | 0.618 |
-| Preference gain (raw nats) | +0.626 | +0.097 |
-| Mean chosen EU (raw nats) | 0.631 | 0.811 |
-| Mean chosen IG | 0.298 | 0.207 |
+| Max single-action share (behavioral criterion) | 0.583 (met) | 0.667 (met) |
+| Normalized action entropy | 0.618 | 0.579 |
+| Preference gain (raw nats) | +0.626 | +0.190 |
+| Mean chosen EU (raw nats) | 0.631 | 0.704 |
+| Mean chosen IG | 0.298 | 0.217 |
 
 Per-model analysis: [`evidence/active_inference/M17.json`](../../evidence/active_inference/M17.json). Recomputed from `evidence/models/M17/extracted.json`, `evidence/models/M17/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M17.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.512–0.631 (mean 0.602); preference gain +0.097–+1.247 (mean +0.723); max action share 0.500–0.750 (mean 0.583).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.579–0.618 (mean 0.603); preference gain +0.190–+1.340 (mean +0.840); max action share 0.583–0.667 (mean 0.617).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 0 / 7 / 5 | 2 | 0.618 | +0.097 | 0.583 | met |
-| 1 | 0 / 9 / 3 | 2 | 0.512 | +1.163 | 0.750 | met |
-| 2 | 0 / 6 / 6 | 2 | 0.631 | +0.297 | 0.500 | met |
-| 3 | 0 / 6 / 6 | 2 | 0.631 | +0.813 | 0.500 | met |
-| 4 | 0 / 7 / 5 | 2 | 0.618 | +1.247 | 0.583 | met |
+| 0 | 0 / 4 / 8 | 2 | 0.579 | +0.190 | 0.667 | met |
+| 1 | 0 / 8 / 4 | 2 | 0.579 | +1.256 | 0.667 | met |
+| 2 | 0 / 5 / 7 | 2 | 0.618 | +0.506 | 0.583 | met |
+| 3 | 0 / 5 / 7 | 2 | 0.618 | +0.906 | 0.583 | met |
+| 4 | 0 / 7 / 5 | 2 | 0.618 | +1.340 | 0.583 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Keep human-only | u1 — Deploy partial physical AI | u2 — Scale across tasks |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 0 (0.0%) | 140 (60.6%) | 91 (39.4%) |
-| Best-IG grid points | 0 | 38 | 193 |
-| Observed seed-0 action counts | 0 | 7 | 5 |
+| Policy-argmax grid points (of 231) | 0 (0.0%) | 128 (55.4%) | 103 (44.6%) |
+| Best-IG grid points | 0 | 66 | 165 |
+| Observed seed-0 action counts | 0 | 4 | 8 |
 
-`n_optimal_actions = 2/3` (normalized simplex action entropy 0.610); grid-optimal actions: u1 (Deploy partial physical AI), u2 (Scale across tasks); observed seed-0 actions: u1 (Deploy partial physical AI), u2 (Scale across tasks); unused in seed 0: u0 (Keep human-only); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 2/3` (normalized simplex action entropy 0.626); grid-optimal actions: u1 (Deploy partial physical AI), u2 (Scale across tasks); observed seed-0 actions: u1 (Deploy partial physical AI), u2 (Scale across tasks); unused in seed 0: u0 (Keep human-only); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -205,8 +205,8 @@ This model uses two of the three actions in its seed-0 rollout; the unused actio
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.216 | 0.025 | -0.190 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.735 | 0.687 | -0.048 |
+| Normalized preference gain `PG / range(C)` | 0.216 | 0.050 | -0.166 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.735 | 0.659 | -0.076 |
 | Preference range `max C - min C` (raw nats) | 2.900 | 3.800 | +0.900 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
@@ -215,7 +215,7 @@ Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` range
 
 Recorded criteria were not met under 1 of 7 seed-0 one-factor perturbations:
 
-- `b_mix_uniform_0.2`: lost `preference_gain` (action counts `0 / 6 / 6`, distinct actions 2, max share 0.500, preference gain -0.020).
+- `a_mix_uniform_0.2`: lost `preference_gain` (action counts `0 / 7 / 5`, distinct actions 2, max share 0.583, preference gain -0.048).
 
 The other 6 perturbation(s) preserved the recorded criteria. This is a selected one-factor fragility screen, not a global sensitivity analysis or posterior predictive check; see [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
@@ -284,6 +284,55 @@ model card is the structured summary from `section.yaml`.
 | 1 | Deploy partial physical AI | Pilot and run partial physical AI on the task; converts a human-only bottleneck into assisted work but can stall in pilot purgatory or narrow a scaled stack. |
 | 2 | Scale across tasks | Scale physical AI across clinical and behind-the-scenes tasks; converts tested partial assistance into coverage but risks oversight backfire or premature use from human-only bottlenecks. |
 
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Eva Steinman and Daisy Wolf's claim that in 2027 physical AI will spread across the hands-on clinical and behind-the-scenes tasks that determine how many patients a health system can see: capturing an ultrasound, drawing blood, helping a patient out of bed, assisting a surgeon, dispensing and verifying medications, moving supplies and lab samples, and sterilizing instruments. Because these roles are expensive and hard to staff, general-purpose robot models and cheaper hardware make even partial automation valuable by freeing physician hours and expanding the supply of care. The model abstracts a hospital into a task router with three automation postures, three noisy operational readouts, and three routing actions; it deliberately leaves out task-level heterogeneity, capital and maintenance costs, regulatory approval, liability, and multi-task scheduling.
+
+### Modeling choices
+
+- The decision maker is a hospital operations leader or task router because the source frames adoption as many task-level choices across clinical and back-office work rather than one hospital-wide switch.
+- Three hidden states compress a task's automation posture into human-only bottleneck, partial physical-AI assistance, and scaled coverage so the model can represent the essay's claim that partial automation already creates value.
+- The three observations are staffing constraint, partial automation value, and expanded care supply because the essay's value argument runs from scarce hands-on labor to returned physician hours to greater care supply.
+- The actions keep the task human-only, deploy partial physical AI, or scale across tasks; these are the practical routing options implied by general-purpose robot models, cheaper hardware, and human oversight.
+- Preferences rank expanded care supply above partial automation value above staffing constraints, the prior starts mostly at the human-only bottleneck, the habit prior encodes status-quo staffing inertia, and a twelve-step horizon approximates a pilot-to-scale review cycle.
+
+### Parameter rationale
+
+- A's asymmetric confusions are authored illustrative priors, not fitted numbers: partial-assistance s1 still emits staffing constraint 0.26 because licensed supervision and new technical roles remain scarce; human-only s0 can emit partial value 0.40 and expanded supply 0.12 through vendor pilots, scheduling, or billing gains; scaled s2 emits expanded supply 0.72.
+- B's mechanisms are illustrative priors mapping the essay's adoption path: human-only routing preserves s0 at 0.88 and reverts partial s1 to s0 at 0.62; partial deployment moves s0 to s1 at 0.70 with 0.16 pilot-purgatory stall; scaling converts tested s1 to s2 at 0.76 but backfires from s0 at 0.54 and spills into s1 0.42 at s2 under oversight strain.
+- C=(-1.8, 0.6, 2.0) encodes the essay's stakes by rewarding expanded care supply most, partial value next, and staffing constraints least; the magnitudes are authored to reflect the payoff of returned physician hours and expanded care rather than measured utility.
+- D=(0.52, 0.31, 0.17) starts mostly at the human-only bottleneck with existing partial pilots, and E=(0.52, 0.33, 0.15) reflects status-quo staffing bias and cautious piloting; both are hand-set illustrative priors, never fitted or estimated parameters.
+
+### Empirical anchors
+
+- Task-level staffing vacancy rates, overtime, agency-labor use, and time-to-fill for the hands-on roles that physical AI is meant to relieve.
+- Robot-assisted task completion rates, exception and human-intervention rates, adverse-event reports, and measured clinician hours returned per week during pilots.
+- Operational throughput and quality measures such as patients seen per clinician, operating-room turnaround, medication dispensing and verification errors, and instrument sterilization cycle times.
+- Utilization, maintenance, and downtime logs plus oversight staffing per deployed robot to test whether scaling across tasks creates the modeled oversight spillover or decay.
+
+### Rival explanations
+
+- Rapid general-purpose robot capability could skip a durable partial-assistance stage, collapsing s1 and making the human-in-the-loop maintenance mechanism less important than the model assumes.
+- Hospital adoption may be gated primarily by reimbursement, liability, and regulatory approval rather than task automation readiness, so the relevant hidden state would be institutional authorization rather than automation posture.
+- Staff shortages could be so acute that partial automation only fills gaps without expanding total care supply, which would alter preferences and the s0-to-s1 value mapping; the model cannot distinguish these interpretations from illustrative priors alone.
+
+### Policy reading
+
+For hospital operations, the model implies conditional routing: pilot partial physical AI where human-only bottlenecks dominate, scale across tasks only once partial-automation value is credible, and return to human-in-the-loop partial deployment or human-only exceptions to sustain scale when oversight strain rises. It cautions against both status-quo drift and premature scaling into thin oversight. These implications break down if tasks require individual routing rather than coarse posture states, if capital or liability dominates clinical benefit, or if autonomous robots change the modeled transition probabilities.
+
+### Revision conditions
+
+- Empirical pilots showing that robot-assisted tasks do not return clinician hours or that they increase exceptions and supervision burden should lower the s0-to-s1 transition and reshape C or D.
+- Evidence that scaled multi-task deployments do not exhibit oversight spillover or decay would raise scale persistence and weaken the maintenance role assigned to partial deployment.
+- Adoption data showing staffing constraints disappear under partial assistance would require revising A's staffing-confusion entries and the meaning of the human-only bottleneck state.
+
 ## Interoperability
 
 Ports are the typed inputs and outputs used to compose models into cross-model
@@ -321,7 +370,7 @@ thesis if someone tested it. They are not results observed by this project.
 - Coarse 3x3x3 illustrative POMDP of physical-AI task routing, not a forecast of hospital robotics adoption or a test of the thesis; all probabilities and preferences are hand-set illustrative priors.
 - Hands-on clinical and behind-the-scenes tasks, robot capability, hardware cost, staffing constraints, and oversight capacity collapse into three states and three actions; the essay's builder call is not represented as another agent.
 - Action u0 (keep human-only) is modeled as a status-quo inertia foil misaligned with the stated preference ordering; it preserves staffing constraints and is not a recommended routing choice in this model, though real hospitals may retain human-only tasks for safety or acuity reasons outside the model.
-- Observation confusions (persistent staffing signals, vendor-pilot partial value, scheduling or billing supply gains) and transition numbers were authored for the v4 situation-specific redesign; EU, IG, and EFE behavior depends on these priors and is reported only from generated evidence, not asserted as empirical findings.
+- Observation confusions (persistent staffing signals, vendor-pilot partial value, scheduling or billing supply gains) and transition numbers were authored for the v5 enriched redesign; EU, IG, and EFE behavior depends on these priors and is reported only from generated evidence, not asserted as empirical findings.
 
 ## Evidence
 

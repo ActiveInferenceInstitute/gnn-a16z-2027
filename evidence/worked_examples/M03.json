@@ -43,48 +43,48 @@
         "index": 0,
         "action_label": "Instrument for data collection",
         "predicted_next_state": [
-          0.19913043856620788,
-          0.5078260862827301,
-          0.293043475151062
+          0.18826087355613708,
+          0.49956521689891814,
+          0.3121739095449448
         ],
         "predicted_observation": [
-          0.21458261151313784,
-          0.3638434775829315,
-          0.42157391090393065
+          0.20618261167407037,
+          0.3635478254199028,
+          0.43026956290602686
         ],
-        "expected_utility": 0.32748260127067563,
+        "expected_utility": 0.3521678181833029,
         "expected_utility_terms": [
-          -0.33260304784536365,
-          0.09096086939573288,
-          0.5691247797203064
+          -0.3195830480948091,
+          0.0908869563549757,
+          0.5808639099231363
         ],
-        "info_gain": 0.2476687560774908,
+        "info_gain": 0.2411888208756039,
         "info_gain_terms": [
           [
-            0.20963129202110325,
-            -0.026626007418782592,
-            -0.02329408616743216
+            0.2042027270844802,
+            -0.0251511972839818,
+            -0.022253195909565617
           ],
           [
-            -0.040084466607537915,
-            0.0807149775731618,
-            -0.0007977791448189744
+            -0.037836494263605074,
+            0.0796050281276295,
+            -0.005068598891648437
           ],
           [
-            -0.02134340823420233,
-            -0.021492267460809508,
-            0.09096050151680923
+            -0.022113451291673688,
+            -0.022824267997764342,
+            0.09262827130173319
           ]
         ],
         "info_gain_by_observation": [
-          0.148203417179363,
-          0.03259670269356971,
-          0.0668686362045581
+          0.14425278152920143,
+          0.031629562845883356,
+          0.06530647650051914
         ],
-        "neg_efe": 0.5751513573481665,
-        "policy_probability": 0.5329904436070781,
-        "pymdp_neg_efe": 0.5751513242721558,
-        "pymdp_policy_probability": 0.5329902172088623
+        "neg_efe": 0.5933566390589068,
+        "policy_probability": 0.6043057068909627,
+        "pymdp_neg_efe": 0.5933566689491272,
+        "pymdp_policy_probability": 0.6043056845664978
       },
       {
         "index": 1,
@@ -129,9 +129,9 @@
           0.09276549139267402
         ],
         "neg_efe": 0.5322313316583498,
-        "policy_probability": 0.3547339052527581,
+        "policy_probability": 0.30056383206578374,
         "pymdp_neg_efe": 0.5322313904762268,
-        "pymdp_policy_probability": 0.3547340929508209
+        "pymdp_policy_probability": 0.30056384205818176
       },
       {
         "index": 2,
@@ -176,9 +176,9 @@
           0.09765018292240223
         ],
         "neg_efe": 0.4841661209866688,
-        "policy_probability": 0.1122756511401637,
+        "policy_probability": 0.09513046104325348,
         "pymdp_neg_efe": 0.48416614532470703,
-        "pymdp_policy_probability": 0.11227569729089737
+        "pymdp_policy_probability": 0.09513044357299805
       }
     ],
     "selected_action_index": 0,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Instrument for data collection",
     "max_abs_efe_error": 5.8817877013339626e-08,
-    "max_abs_policy_probability_error": 2.263982158412503e-07,
-    "interpretation": "At t=0 the observation o_1='Partial instrumentation and teaming' (C=+0.2500) updates the prior D=(0.6000, 0.2800, 0.1200) to q_0=(0.3261, 0.5435, 0.1304). Action u_0='Instrument for data collection' has the highest computed policy probability (0.532990), combining EU=+0.327483 and IG=+0.247669 (neg-EFE=+0.575151). The sampled action was the same, u_0='Instrument for data collection' (policy probability 0.532990). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 2.2324464943324074e-08,
+    "interpretation": "At t=0 the observation o_1='Partial instrumentation and teaming' (C=+0.2500) updates the prior D=(0.6000, 0.2800, 0.1200) to q_0=(0.3261, 0.5435, 0.1304). Action u_0='Instrument for data collection' has the highest computed policy probability (0.604306), combining EU=+0.352168 and IG=+0.241189 (neg-EFE=+0.593357). The sampled action was the same, u_0='Instrument for data collection' (policy probability 0.604306). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Human-centric friction",
     "predicted_next_state": [
-      0.19913043856620788,
-      0.5078260862827301,
-      0.293043475151062
+      0.18826087355613708,
+      0.49956521689891814,
+      0.3121739095449448
     ],
     "predicted_observation": [
-      0.21458261151313784,
-      0.3638434775829315,
-      0.42157391090393065
+      0.20618261167407037,
+      0.3635478254199028,
+      0.43026956290602686
     ],
     "unnormalized_posterior": [
-      0.15930435085296632,
-      0.04062608690261841,
-      0.014652173757553101
+      0.15060869884490968,
+      0.039965217351913454,
+      0.01560869547724724
     ],
     "posterior_q1": [
-      0.7423917051322347,
-      0.18932609038608458,
-      0.06828220448168057
+      0.7304626593972391,
+      0.19383408245448808,
+      0.07570325814827283
     ],
     "pymdp_q1": [
-      0.7423917055130005,
-      0.18932609260082245,
-      0.06828221678733826
+      0.7304626703262329,
+      0.193834125995636,
+      0.07570324093103409
     ],
-    "max_abs_belief_error": 1.2305657687283755e-08,
-    "interpretation": "At t=1, action u_0='Instrument for data collection' predicts p_1=(0.1991, 0.5078, 0.2930); observation o_0='Human-centric friction' gives unnormalized q_1=(0.1593, 0.0406, 0.0147)/ 0.214583 = (0.7424, 0.1893, 0.0683), matching PyMDP beliefs[1] to max |Δ| = 1.231e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 4.3541147909387234e-08,
+    "interpretation": "At t=1, action u_0='Instrument for data collection' predicts p_1=(0.1883, 0.4996, 0.3122); observation o_0='Human-centric friction' gives unnormalized q_1=(0.1506, 0.0400, 0.0156)/ 0.206183 = (0.7305, 0.1938, 0.0757), matching PyMDP beliefs[1] to max |Δ| = 4.354e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

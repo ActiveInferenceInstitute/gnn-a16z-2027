@@ -88,7 +88,7 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.55, 0.26, 0.19)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.48, 0.28, 0.24)
 \qquad \text{(M14.5)}
 $$
 
@@ -98,12 +98,12 @@ At `t = 0` the observation is `o1` — “Trace-trained progress” (index 1, C 
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Model nature only | (0.455, 0.285, 0.261) | (0.356, 0.340, 0.305) | -0.002 | +0.090 | +0.088 | 0.550 | 0.0438 | yes (max \|Δ\| = 1.22e-07) |
-| u1 — Collect and train on expert traces | (0.130, 0.603, 0.267) | (0.258, 0.456, 0.287) | +0.209 | +0.055 | +0.265 | 0.260 | 0.3492 | yes (max \|Δ\| = 5.98e-08) |
-| **u2 — Run closed-loop R&D** (selected) | (0.291, 0.251, 0.458) | (0.291, 0.371, 0.338) | +0.236 | +0.083 | +0.319 | 0.190 | 0.6070 | yes (max \|Δ\| = 2.28e-08) |
+| u0 — Model nature only | (0.455, 0.285, 0.261) | (0.356, 0.340, 0.305) | -0.002 | +0.090 | +0.088 | 0.480 | 0.0323 | yes (max \|Δ\| = 1.22e-07) |
+| u1 — Collect and train on expert traces | (0.130, 0.603, 0.267) | (0.258, 0.456, 0.287) | +0.209 | +0.055 | +0.265 | 0.280 | 0.3184 | yes (max \|Δ\| = 9.07e-08) |
+| **u2 — Run closed-loop R&D** (selected) | (0.291, 0.251, 0.458) | (0.291, 0.371, 0.338) | +0.236 | +0.083 | +0.319 | 0.240 | 0.6492 | yes (max \|Δ\| = 2.28e-08) |
 
-Highest policy probability at t = 0: u2 — Run closed-loop R&D, `q(π=u2) = 0.6070`, with EU = +0.236, IG = +0.083, and neg-EFE = +0.319 (neg-EFE = EU + IG).
-Sampled action at t = 0: u2 — Run closed-loop R&D (matches highest-probability action: yes). Max |Δneg-EFE| = 1.22e-07; max |Δq(π)| = 7.50e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u2 — Run closed-loop R&D, `q(π=u2) = 0.6492`, with EU = +0.236, IG = +0.083, and neg-EFE = +0.319 (neg-EFE = EU + IG).
+Sampled action at t = 0: u2 — Run closed-loop R&D (matches highest-probability action: yes). Max |Δneg-EFE| = 1.22e-07; max |Δq(π)| = 9.07e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 At `t = 1`, under the recorded action `u2` (“Run closed-loop R&D”) and observation `o0` (“Physical bottleneck”), the predicted next state is `p1 = (0.2908, 0.2510, 0.4582)`, the unnormalized update is `(0.1570, 0.0602, 0.0733)`, and the posterior is `q1 = (0.5404, 0.2073, 0.2523)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5404, 0.2073, 0.2523)`, with maximum absolute error 7.65e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
@@ -123,7 +123,7 @@ Trace collection, closed-loop experiments, and nature modeling produce different
 
 ### Pragmatic value
 
-C = (-2.3, 0.25, 2.4) prefers R&D outcome gains o[2] over trace-trained progress o[1] over the physical bottleneck o[0]. Collecting and training on expert traces u[1] is the pragmatic entry move from nature-only s[0], closed-loop R&D u[2] is the pragmatic conversion move from s[1] to s[2], and nature-only modeling u[0] is the pragmatic consolidation move from s[2]; the habit prior E = (0.55, 0.26, 0.19) strongly favors the familiar nature-modeling default.
+C = (-2.3, 0.25, 2.4) prefers R&D outcome gains o[2] over trace-trained progress o[1] over the physical bottleneck o[0]. Collecting and training on expert traces u[1] is the pragmatic entry move from nature-only s[0], closed-loop R&D u[2] is the pragmatic conversion move from s[1] to s[2], and nature-only modeling u[0] is the pragmatic consolidation move from s[2]; the habit prior E = (0.48, 0.28, 0.24) still tilts toward the familiar nature-modeling default but gives trace collection and closed-loop exploration meaningful weight.
 
 ### Policy reading
 
@@ -144,7 +144,7 @@ The intended investment path is traces first, then closed-loop runs, then nature
 | Mean chosen expected utility (EU) | 0.282 |
 | Mean chosen information gain (IG) | 0.069 |
 | Mean chosen neg-EFE | 0.351 |
-| Policy entropy (normalized mean) | 0.700 |
+| Policy entropy (normalized mean) | 0.680 |
 | Belief entropy, initial → final | 0.967 → 0.685 (reduction +0.283) |
 | EFE recomputation max abs error | 1.83e-07 |
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Model nature only | u1 — Collect and train on expert traces | u2 — Run closed-loop R&D |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 46 (19.9%) | 96 (41.6%) | 89 (38.5%) |
+| Policy-argmax grid points (of 231) | 42 (18.2%) | 95 (41.1%) | 94 (40.7%) |
 | Best-IG grid points | 153 | 0 | 78 |
 | Observed seed-0 action counts | 2 | 3 | 7 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.959); grid-optimal actions: u0 (Model nature only), u1 (Collect and train on expert traces), u2 (Run closed-loop R&D); observed seed-0 actions: u0 (Model nature only), u1 (Collect and train on expert traces), u2 (Run closed-loop R&D); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.948); grid-optimal actions: u0 (Model nature only), u1 (Collect and train on expert traces), u2 (Run closed-loop R&D); observed seed-0 actions: u0 (Model nature only), u1 (Collect and train on expert traces), u2 (Run closed-loop R&D); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -213,7 +213,7 @@ Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` range
 
 Recorded criteria were not met under 2 of 7 seed-0 one-factor perturbations:
 
-- `a_mix_uniform_0.2`: lost `preference_gain` (action counts `3 / 4 / 5`, distinct actions 3, max share 0.417, preference gain -0.379).
+- `a_mix_uniform_0.2`: lost `preference_gain` (action counts `3 / 4 / 5`, distinct actions 3, max share 0.417, preference gain -0.200).
 - `d_mix_uniform_0.3`: lost `preference_gain` (action counts `2 / 3 / 7`, distinct actions 3, max share 0.583, preference gain -0.014).
 
 The other 5 perturbation(s) preserved the recorded criteria. This is a selected one-factor fragility screen, not a global sensitivity analysis or posterior predictive check; see [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
@@ -283,6 +283,58 @@ model card is the structured summary from `section.yaml`.
 | 1 | Collect and train on expert traces | Gather R&D traces from electronic lab notebooks, instrument logs, and simulation records with expert grading, and train on them; costly entry move that builds the apprentice. |
 | 2 | Run closed-loop R&D | Deploy the model in iterative R&D programs and feed experimental outcomes back into training; converts a trace-trained apprentice into a closed-loop runner but stalls without process knowledge and erodes if repeated without new modeling. |
 
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Lisha Li's argument to model the scientist, not just the science: AI for science has focused on modeling nature such as proteins, materials, and cells, but that path is bottlenecked by slow, expensive experiments that limit data collection and verification. The complementary path is to collect traces of how expert scientists work through long iterative R&D programs, from advanced manufacturing to drug development, using simulations, experiments, interpretations, and reasons for changing course recorded in electronic lab notebooks, process and instrument logs, and simulation records. Like coding, gains should come from training on long expert-work sequences with experimental outcomes as direct feedback and expert grading expanding usable data; 2027 payoff would appear as higher semiconductor fab yields and shorter drug discovery cycles, with more productive R&D feeding physical-world understanding. The model abstracts data-collection cost, grading protocols, and lab modalities into a three-stage investment problem.
+
+### Modeling choices
+
+- Decision maker: an R&D platform or AI-for-science lead allocating investment among modeling nature, collecting and training on expert traces, and running closed-loop R&D, matching the essay's strategic choice between nature modeling and scientist modeling.
+- States s[0..2]: nature-only modeling, trace-trained R&D apprentice, and closed-loop R&D runner, because the essay describes a progression from benchmark/nature models to process-aware models to feedback-running R&D systems.
+- Observations o[0..2]: physical-experiment bottleneck, trace-trained progress, and R&D outcome gains such as fab yields or shorter drug cycles, the essay's own categories of signal.
+- Actions u[0..2]: model nature only, collect/train on expert traces, and run closed-loop R&D, covering the complementary investments while leaving specific architectures and lab automation implicit.
+- Preference and priors: C ranks outcome gains above trace progress above bottleneck; D starts mostly nature-only with a trace-trained tail; E tilts toward nature modeling but now gives trace collection and closed-loop exploration meaningful weight rather than a pure status-quo habit.
+- Horizon 12: long enough for trace collection, closed-loop conversion, and consolidation to sequence while remaining a coarse investment-stage model.
+
+### Parameter rationale
+
+- A is an authored illustrative likelihood: outcome gains are heavily confounded in s0 (o[2] 0.28 vs o[1] 0.18), trace progress is noisy across states (0.18/0.54/0.40), even a closed-loop runner hits physical bottlenecks (o[0] 0.16 in s2), and confirmed outcome gains appear at o[2] 0.44; these are qualitative noise priors, never fitted estimates.
+- B encodes a sequence with a reversal: trace collection opens s0 to s1, closed-loop R&D converts s1 to s2 but stalls from s0 and erodes s2 without new hypotheses, while nature-only modeling traps s0, erodes trace capability from s1, and consolidates s2 by turning loop outcomes into mechanistic understanding.
+- C = (-2.3, 0.25, 2.4), D = (0.56, 0.26, 0.18), and E = (0.48, 0.28, 0.24) are authored stakes and priors for lab bottlenecks, the current default mix, and realistic actor enthusiasm, not estimated ROI or fitted behavioral weights.
+- The observation confounding and consolidation reversal are deliberately illustrative: they encode claims about physical bottlenecks and feedback loops, not econometric estimates of R&D productivity.
+
+### Empirical anchors
+
+- Volume, coverage, and expert-graded quality of R&D traces collected from electronic lab notebooks, instrument logs, and simulation records.
+- Model performance on held-out expert R&D task sequences and whether trace-trained models outperform nature-only baselines on interpretation and next-step judgment.
+- Downstream outcomes such as semiconductor fab yield, drug discovery cycle time, experiment success rates, and how often experimental feedback changes the next proposed step.
+- Cost and time to collect traces and expert grades, plus whether closed-loop programs generate new mechanistic datasets that improve physical-world prediction.
+
+### Rival explanations
+
+- Scaling nature models, active learning, or domain simulators with better experiment design could capture most R&D gains without modeling scientist process traces; the model cannot separate process-trace value from generic model scale.
+- Gains in fab yield or drug timelines may come from lab automation, robotics, or improved assays rather than better expert judgment models; physical bottlenecks and automation are compressed into observation noise and transitions.
+- Expert traces may be too sparse, proprietary, or biased by how experts document work; the model assumes traces capture usable judgment once collected and does not model missing-data bias.
+- Closed-loop degradation in s2 may reflect organizational habits or incentive misalignment rather than a need for nature-modeling consolidation; the B reversal is one interpretation of the feedback loop.
+
+### Policy reading
+
+For research institutions and AI-for-science funders, the model implies investing in the unglamorous infrastructure of expert-trace capture, expert grading, and experimental feedback loops, sequencing trace collection before closed-loop deployment and using nature modeling to consolidate mechanisms once loop outcomes accumulate. It also implies not mistaking confounded outcome gains or benchmark progress for genuine R&D capability, and not letting a nature-only default persist indefinitely. These implications break down when proprietary data cannot be shared, when experiments are too slow for closed-loop iteration, or when expert work is too tacit to log; the POMDP is an investment heuristic, not a productivity forecast.
+
+### Revision conditions
+
+- Ablation studies showing that expert process traces add no measurable value over nature-model scaling or outcome-only feedback should shrink the role of u[1] and revise the state progression.
+- Empirical lab studies quantifying how trace collection and expert grading change R&D outcomes, time-to-cycle, or failure rates should replace the illustrative A probabilities and C stakes.
+- If data rights, privacy, or competitive secrecy prevent trace pooling, the model should add explicit data-access and incentive states rather than assuming trace collection is merely costly.
+- If automation or robotic labs absorb the physical bottleneck, the s0/s1/s2 distinction and the s2 bottleneck observation should be redesigned around data quality and hypothesis generation.
+
 ## Interoperability
 
 Ports are the typed inputs and outputs used to compose models into cross-model
@@ -320,7 +372,7 @@ thesis if someone tested it. They are not results observed by this project.
 - Platform stages, readouts, and investments here are illustrative 3x3x3 POMDP parameters designed from the essay's R&D-trace argument, not empirical estimates of lab productivity or a forecast of fab yields and drug timelines.
 - Scaling laws, data-collection costs, and experiment design are omitted; the scientist-science feedback loop appears only as the s2-consolidating u0 slice and the trace/loop transitions, not as a separate physical-world model.
 - Priors and likelihoods encode qualitative claims about trace collection, closed-loop feedback, confounded outcome gains, and bottlenecked nature modeling; they are not fitted to semiconductor, clinical, or laboratory data.
-- In this v4 redesign, A, B, C, D, and E are hand-set illustrative priors: outcome gains can be confounded in s0, physical bottlenecks persist in s2, and nature modeling has a specific consolidation role at s2 rather than being globally good or bad; recorded evidence covers generated rollouts and worked examples.
+- In this v5 refinement, A, B, C, D, and E are hand-set illustrative priors: outcome gains can be confounded in s0, physical bottlenecks persist in s2, and nature modeling has a specific consolidation role at s2 rather than being globally good or bad; recorded evidence covers generated rollouts and worked examples.
 
 ## Evidence
 

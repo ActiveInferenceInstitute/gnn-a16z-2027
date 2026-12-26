@@ -1,7 +1,7 @@
 {
   "code": "M20",
   "model_file": "ideas/M20_ai-mathematical-modeling/model.gnn.md",
-  "model_file_sha256": "5f381f7ecc06c810df45f471414b0926d29d49a7b567e2a5512f5cfdf6195042",
+  "model_file_sha256": "147357a3d44808f5562b95d0b38602441535b5ed2b88e8d92b35151a2e1da81f",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Model-Formulation_Search_Loop_pymdp.py",
-    "artifact_sha256": "1c0a2b4b4e4dc69ced395bb1972e2e785fe0064710aae3bbdc08b619dad009d1",
+    "artifact_sha256": "a3f7f98b7272684e5370508abb118a1588bd63f109030a66a48dd028065915af",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.132,
-    "artifact_sha256": "1c0a2b4b4e4dc69ced395bb1972e2e785fe0064710aae3bbdc08b619dad009d1",
+    "runtime_seconds": 1.9148,
+    "artifact_sha256": "a3f7f98b7272684e5370508abb118a1588bd63f109030a66a48dd028065915af",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

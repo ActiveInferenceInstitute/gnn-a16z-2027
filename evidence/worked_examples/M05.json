@@ -82,56 +82,56 @@
           0.07394179134465048
         ],
         "neg_efe": -0.2647826813016614,
-        "policy_probability": 0.0014369331563105566,
+        "policy_probability": 0.0013591377304455253,
         "pymdp_neg_efe": -0.26478269696235657,
-        "pymdp_policy_probability": 0.0014369337586686015
+        "pymdp_policy_probability": 0.001359136775135994
       },
       {
         "index": 1,
         "action_label": "Deploy glasses and teleoperation",
         "predicted_next_state": [
           0.3116006412543356,
-          0.56631134102121,
-          0.12208796463906765
+          0.5622960100509226,
+          0.126103295609355
         ],
         "predicted_observation": [
-          0.36127736778482794,
-          0.3662283798640594,
-          0.27249419926572593
+          0.36059476151987907,
+          0.365706386837922,
+          0.2736987985568121
         ],
-        "expected_utility": -0.0018530985015444215,
+        "expected_utility": 0.0003252185498364493,
         "expected_utility_terms": [
-          -0.39740510456331074,
-          0.0549342569796089,
-          0.3406177490821574
+          -0.396654237671867,
+          0.0548559580256883,
+          0.3421234981960152
         ],
-        "info_gain": 0.17519131914012,
+        "info_gain": 0.17650981479089498,
         "info_gain_terms": [
           [
-            0.16533003463175136,
-            -0.036392279908127365,
-            -0.026417413891998576
+            0.1657661186622518,
+            -0.036298945875378824,
+            -0.026486135849553526
           ],
           [
-            -0.061798192037803075,
-            0.059386752144098505,
-            0.029122659298266688
+            -0.061126070264415626,
+            0.059334611888310296,
+            0.028122496201275115
           ],
           [
-            -0.012072198281812612,
-            -0.004196685405399376,
-            0.06222864259114442
+            -0.01245731442301375,
+            -0.004275353754482294,
+            0.0639304082059018
           ]
         ],
         "info_gain_by_observation": [
-          0.09145964431213567,
-          0.018797786830571764,
-          0.06493388799741254
+          0.09218273397482242,
+          0.018760312258449176,
+          0.06556676855762339
         ],
-        "neg_efe": 0.1733382206385756,
-        "policy_probability": 0.9947007037676738,
-        "pymdp_neg_efe": 0.1733381748199463,
-        "pymdp_policy_probability": 0.9947006702423096
+        "neg_efe": 0.17683503334073142,
+        "policy_probability": 0.9949876071670201,
+        "pymdp_neg_efe": 0.1768350601196289,
+        "pymdp_policy_probability": 0.9949876070022583
       },
       {
         "index": 2,
@@ -176,9 +176,9 @@
           0.09315097652508447
         ],
         "neg_efe": -0.15422476507089483,
-        "policy_probability": 0.0038623630760156184,
+        "policy_probability": 0.0036532551025344447,
         "pymdp_neg_efe": -0.154224693775177,
-        "pymdp_policy_probability": 0.0038623700384050608
+        "pymdp_policy_probability": 0.003653257619589567
       }
     ],
     "selected_action_index": 1,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Deploy glasses and teleoperation",
     "max_abs_efe_error": 7.129571782948929e-08,
-    "max_abs_policy_probability_error": 3.3525364262487756e-08,
-    "interpretation": "At t=0 the observation o_0='Bits-only traction' (C=-1.1000) updates the prior D=(0.6600, 0.2500, 0.0900) to q_0=(0.8914, 0.1004, 0.0082). Action u_1='Deploy glasses and teleoperation' has the highest computed policy probability (0.994701), combining EU=-0.001853 and IG=+0.175191 (neg-EFE=+0.173338). The sampled action was the same, u_1='Deploy glasses and teleoperation' (policy probability 0.994701). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 2.517055122490397e-09,
+    "interpretation": "At t=0 the observation o_0='Bits-only traction' (C=-1.1000) updates the prior D=(0.6600, 0.2500, 0.0900) to q_0=(0.8914, 0.1004, 0.0082). Action u_1='Deploy glasses and teleoperation' has the highest computed policy probability (0.994988), combining EU=+0.000325 and IG=+0.176510 (neg-EFE=+0.176835). The sampled action was the same, u_1='Deploy glasses and teleoperation' (policy probability 0.994988). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -197,31 +197,31 @@
     "observation_label": "Bits-only traction",
     "predicted_next_state": [
       0.3116006412543356,
-      0.56631134102121,
-      0.12208796463906765
+      0.5622960100509226,
+      0.126103295609355
     ],
     "predicted_observation": [
-      0.36127736778482794,
-      0.3662283798640594,
-      0.27249419926572593
+      0.36059476151987907,
+      0.365706386837922,
+      0.2736987985568121
     ],
     "unnormalized_posterior": [
       0.23058447452820835,
-      0.1245884950246662,
-      0.006104398231953383
+      0.12370512221120296,
+      0.00630516478046775
     ],
     "posterior_q1": [
-      0.6382477705205754,
-      0.34485552136459724,
-      0.016896708114827394
+      0.6394559742252289,
+      0.3430585671566482,
+      0.017485458618122923
     ],
     "pymdp_q1": [
-      0.6382477283477783,
-      0.34485557675361633,
-      0.016896706074476242
+      0.6394559144973755,
+      0.34305861592292786,
+      0.01748545840382576
     ],
-    "max_abs_belief_error": 5.538901909352134e-08,
-    "interpretation": "At t=1, action u_1='Deploy glasses and teleoperation' predicts p_1=(0.3116, 0.5663, 0.1221); observation o_0='Bits-only traction' gives unnormalized q_1=(0.2306, 0.1246, 0.0061)/ 0.361277 = (0.6382, 0.3449, 0.0169), matching PyMDP beliefs[1] to max |Δ| = 5.539e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 5.972785344088294e-08,
+    "interpretation": "At t=1, action u_1='Deploy glasses and teleoperation' predicts p_1=(0.3116, 0.5623, 0.1261); observation o_0='Bits-only traction' gives unnormalized q_1=(0.2306, 0.1237, 0.0063)/ 0.360595 = (0.6395, 0.3431, 0.0175), matching PyMDP beliefs[1] to max |Δ| = 5.973e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

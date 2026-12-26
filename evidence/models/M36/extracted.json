@@ -58,17 +58,17 @@
       ],
       [
         [
-          0.58,
+          0.52,
           0.04,
           0.12
         ],
         [
-          0.28,
+          0.32,
           0.2,
           0.56
         ],
         [
-          0.14,
+          0.16,
           0.76,
           0.32
         ]
@@ -346,17 +346,17 @@
         ],
         [
           [
-            0.58,
+            0.52,
             0.04,
             0.12
           ],
           [
-            0.28,
+            0.32,
             0.2,
             0.56
           ],
           [
-            0.14,
+            0.16,
             0.76,
             0.32
           ]
@@ -494,17 +494,17 @@
         ],
         [
           [
-            0.58,
+            0.52,
             0.04,
             0.12
           ],
           [
-            0.28,
+            0.32,
             0.2,
             0.56
           ],
           [
-            0.14,
+            0.16,
             0.76,
             0.32
           ]
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model for Revision-History Talent Signal:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.60 q(o0 | u) +0.50 q(o1 | u) +2.90 q(o2 | u), with C = (-2.60, 0.50, 2.90).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.58, 0.30, 0.12).\n#\n# Judging the finished artifact (u0) is the legacy habit: it keeps process opaque from s0\n# (0.80), regresses observed revisions to artifact-only (0.50 to s0 from s1), and erodes\n# verified judgment (0.34 s0, 0.44 s1 from s2). A revision interview (u1) surfaces revisions\n# from s0 (0.62 to s1, only 0.22 left opaque), keeps mass across observed revisions and\n# verified judgment from s1 (0.46 s1, 0.46 s2), and refreshes verification from s2 (0.44 s1,\n# 0.46 s2). Centering revision history (u2) converts observed revision behavior into verified\n# intervention judgment (0.76 to s2 from s1), stalls from opaque process (0.58 s0), and\n# calcifies/erodes from s2 under repeated centering without a fresh interview (0.56 to s1).\n# Polished artifacts can mimic fluent rationale (A[o1|s0]=0.34), while verified judgment reads\n# sharply as confirmed judgment (A[o2|s2]=0.86) with rare artifact-only misreading (A[o0|s2]=0.02).\n#\n# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices\n# in evidence/worked_examples/M36.json and the manuscript worked-example table; they\n# are not hand-copied here."
+    "equations": "# Generative model for Revision-History Talent Signal:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.60 q(o0 | u) +0.50 q(o1 | u) +2.90 q(o2 | u), with C = (-2.60, 0.50, 2.90).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.58, 0.30, 0.12).\n#\n# Judging the finished artifact (u0) is the legacy habit: it keeps process opaque from s0\n# (0.80), regresses observed revisions to artifact-only (0.50 to s0 from s1), and erodes\n# verified judgment (0.34 s0, 0.44 s1 from s2). A revision interview (u1) surfaces revisions\n# from s0 (0.62 to s1, only 0.22 left opaque), keeps mass across observed revisions and\n# verified judgment from s1 (0.46 s1, 0.46 s2), and refreshes verification from s2 (0.44 s1,\n# 0.46 s2). Centering revision history (u2) converts observed revision behavior into verified\n# intervention judgment (0.76 to s2 from s1), stalls less from opaque process (0.52 s0, 0.32 s1,\n# 0.16 s2), and\n# calcifies/erodes from s2 under repeated centering without a fresh interview (0.56 to s1).\n# Polished artifacts can mimic fluent rationale (A[o1|s0]=0.34), while verified judgment reads\n# sharply as confirmed judgment (A[o2|s2]=0.86) with rare artifact-only misreading (A[o0|s2]=0.02).\n#\n# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices\n# in evidence/worked_examples/M36.json and the manuscript worked-example table; they\n# are not hand-copied here."
   },
   "error": null,
   "meta": {

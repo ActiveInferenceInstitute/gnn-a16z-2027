@@ -7,12 +7,12 @@
     "A_matrix": [
       [
         0.64,
-        0.34,
+        0.38,
         0.03
       ],
       [
         0.3,
-        0.54,
+        0.5,
         0.16
       ],
       [
@@ -58,17 +58,17 @@
       ],
       [
         [
-          0.7,
+          0.74,
           0.14,
           0.18
         ],
         [
-          0.14,
+          0.12,
           0.24,
           0.46
         ],
         [
-          0.16,
+          0.14,
           0.62,
           0.36
         ]
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Spiky-Specialist Team Assembly",
-    "model_annotation": "This team-assembly model encodes the specialist-hiring thesis in \"Why specialists will win in AI-native startups\". An AI-native startup founder chooses whom to hire and how to support a spiky specialist while the team's true configuration is hidden: a consensus generalist team (s[0]), a spiky specialist hired alongside glaring weaknesses (s[1]), or an AI-leveraged specialist team (s[2]). Observations are consensus output (o[0]), a visible specialist edge (o[1]), and specialist-as-generalist outperformance (o[2]); a fluent consensus answer can look like a specialist edge, a spiky hire's uncovered weaknesses make its output look consensus-like, and a rare spike hit can mimic broad outperformance. With C = (-2.2, 0.6, 2.8), broad specialist outperformance above a visible edge above consensus output, the actions are hire a consensus generalist (u[0]), hire a spiky specialist (u[1]), and equip the specialist with AI leverage (u[2]); spiky hiring moves a consensus team toward an unmanaged spike, AI leverage converts a spiky hire into an AI-leveraged team but can mislead or homogenize if over-applied, consensus hiring dilutes a specialist team yet can consolidate breadth once AI leverage is in place, and further spiky hires sustain an AI-leveraged team. The prior D = (0.56, 0.25, 0.19) starts mostly with a consensus team and little AI leverage, and the habit prior E = (0.48, 0.32, 0.20) reflects incumbent-style consensus hiring; the assembly is illustrative, not an empirical forecast.",
+    "model_annotation": "This team-assembly model encodes the specialist-hiring thesis in \"Why specialists will win in AI-native startups\". An AI-native startup founder chooses whom to hire and how to support a spiky specialist while the team's hidden configuration is a consensus generalist team (s[0]), an unmanaged spiky specialist hire (s[1]), or an AI-leveraged specialist team (s[2]). Observations are consensus output (o[0]), a visible specialist edge (o[1]), and specialist-as-generalist outperformance (o[2]); a fluent consensus answer can look like specialist edge (0.30), a spiky hire's uncovered weaknesses make output look consensus-grade (0.38) and a rare spike hit mimics broad outperformance (0.12), while an AI-leveraged team reads outperformance (0.81). With C = (-2.2, 0.6, 2.8), spiky hiring moves a consensus team to an unmanaged spike (s0->s1 = 0.68) but stacking spikes without AI support stalls (s1->s1 = 0.62), AI leverage converts a spike into an AI-leveraged team (s1->s2 = 0.62) yet on a consensus team mostly yields consensus output (s0->s0 = 0.74) and saturates when over-applied, and consensus hiring dilutes unmanaged spikes (s1->s0 = 0.44) yet complements an AI-leveraged team (s2->s2 = 0.62). The prior D = (0.56, 0.25, 0.19) starts mostly with a consensus team and E = (0.48, 0.32, 0.20) reflects incumbent-style consensus hiring; the assembly is illustrative, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -296,12 +296,12 @@
       "A": [
         [
           0.64,
-          0.34,
+          0.38,
           0.03
         ],
         [
           0.3,
-          0.54,
+          0.5,
           0.16
         ],
         [
@@ -347,17 +347,17 @@
         ],
         [
           [
-            0.7,
+            0.74,
             0.14,
             0.18
           ],
           [
-            0.14,
+            0.12,
             0.24,
             0.46
           ],
           [
-            0.16,
+            0.14,
             0.62,
             0.36
           ]
@@ -444,12 +444,12 @@
       "A": [
         [
           0.64,
-          0.34,
+          0.38,
           0.03
         ],
         [
           0.3,
-          0.54,
+          0.5,
           0.16
         ],
         [
@@ -495,17 +495,17 @@
         ],
         [
           [
-            0.7,
+            0.74,
             0.14,
             0.18
           ],
           [
-            0.14,
+            0.12,
             0.24,
             0.46
           ],
           [
-            0.16,
+            0.14,
             0.62,
             0.36
           ]
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=16",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over\n# o[0]=consensus output, o[1]=specialist edge visible, o[2]=outperformance, for\n# s[0]=consensus generalist team, s[1]=spiky specialist hired,\n# s[2]=AI-leveraged specialist team.\n# Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and\n# q(o|u) = sum_s' A[o,s'] q(s'|u).\n# Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].\n# Bayesian belief update after observing o_t:\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).\n# Pragmatic value with C = (-2.2, 0.6, 2.8) substituted:\n#   EU(u) = -2.2 q(o0|u) + 0.6 q(o1|u) + 2.8 q(o2|u).\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior with gamma = 16 and E = (0.48, 0.32, 0.20):\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).\n# Mechanism: spiky hiring creates an unmanaged spike from a consensus team but\n# stacking spikes without AI support multiplies weaknesses; AI leverage is the\n# conversion move from unmanaged spike to AI-leveraged team; consensus hiring\n# dilutes a spike yet consolidates an already leveraged specialist team.\n# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M30.json\n# and the manuscript table."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over\n# observations [o0=consensus output, o1=specialist edge visible, o2=specialist-as-generalist outperformance]\n# for hidden states [s0=consensus generalist team, s1=spiky specialist hired, s2=AI-leveraged specialist team].\n# Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and\n# q(o|u) = sum_s' A[o,s'] q(s'|u).\n# Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].\n# Bayesian belief update after observing o_t:\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).\n# Pragmatic value with C = (-2.2, 0.6, 2.8) substituted:\n#   EU(u) = -2.2 q(o0|u) + 0.6 q(o1|u) + 2.8 q(o2|u).\n# Epistemic value (expected state information gain):\n#   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior with gamma = 16 and E = (0.48, 0.32, 0.2):\n#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).\n# Mechanism: spiky hiring creates an unmanaged spike from a consensus team but\n# stacking spikes without AI support multiplies weaknesses; AI leverage is the\n# conversion move from unmanaged spike to AI-leveraged team; consensus hiring\n# dilutes a spike yet consolidates an already leveraged specialist team.\n# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M30.json\n# and the manuscript table."
   },
   "error": null,
   "meta": {

@@ -32,153 +32,153 @@
       0.14
     ],
     "posterior_q0": [
-      0.5636363625526428,
-      0.34652402997016907,
-      0.08983956277370453
+      0.5678879618644714,
+      0.34913790225982666,
+      0.0829741433262825
     ],
-    "prior_predictive_expected_preference": -0.17539999999999994,
+    "prior_predictive_expected_preference": -0.15342000000000006,
     "observed_preference_C_o0": 0.15,
     "actions": [
       {
         "index": 0,
         "action_label": "Rely on obscurity",
         "predicted_next_state": [
-          0.6696256446838379,
-          0.2344598773121834,
-          0.09591443330049515
+          0.6716594928503037,
+          0.2330603416264057,
+          0.09528017297387124
         ],
         "predicted_observation": [
-          0.39339207026958467,
-          0.37730051693320277,
-          0.22930736809372904
+          0.3922694013208151,
+          0.37517845010161405,
+          0.23255215602815155
         ],
-        "expected_utility": -0.2962898358762265,
+        "expected_utility": -0.28487830670937886,
         "expected_utility_terms": [
-          -0.9834801756739617,
-          0.056595077539980415,
-          0.6305952622577549
+          -0.9806735033020377,
+          0.056276767515242104,
+          0.6395184290774167
         ],
-        "info_gain": 0.10600758495913593,
+        "info_gain": 0.11405108033849976,
         "info_gain_terms": [
           [
-            0.0971569708940933,
-            -0.023699905766217187,
-            -0.04625702033098707
+            0.09845022235661878,
+            -0.022483865409457793,
+            -0.047718783865929544
           ],
           [
-            -0.033748452358163455,
-            0.045392524116025644,
-            0.018901157845484864
+            -0.033440431429327545,
+            0.04583140341836685,
+            0.017805899673517363
           ],
           [
-            -0.012221648161777723,
-            -0.010414076265253046,
-            0.0708980349859306
+            -0.010733907690453567,
+            -0.011188782282523102,
+            0.07752932556768831
           ]
         ],
         "info_gain_by_observation": [
-          0.051186870374152114,
-          0.01127854208455541,
-          0.0435421725004284
+          0.05427588323683767,
+          0.012158755726385953,
+          0.047616441375276125
         ],
-        "neg_efe": -0.19028225091709056,
-        "policy_probability": 1.7174673190518045e-07,
-        "pymdp_neg_efe": -0.1902821660041809,
-        "pymdp_policy_probability": 1.7174680522202834e-07
+        "neg_efe": -0.1708272263708791,
+        "policy_probability": 4.9162157714314764e-08,
+        "pymdp_neg_efe": -0.17082715034484863,
+        "pymdp_policy_probability": 4.916201845617252e-08
       },
       {
         "index": 1,
         "action_label": "Invest in security hardening",
         "predicted_next_state": [
-          0.17197860568761825,
-          0.4796149584650993,
-          0.34840639114379884
+          0.1708620744943619,
+          0.4650431156158447,
+          0.364094817340374
         ],
         "predicted_observation": [
-          0.1940397796034813,
-          0.40108233737945553,
-          0.4048778383135796
+          0.1851008662760258,
+          0.3893172475755215,
+          0.42558189359903337
         ],
-        "expected_utility": 0.6884769569605591,
+        "expected_utility": 0.7659956288436055,
         "expected_utility_terms": [
-          -0.4850994490087032,
-          0.060162350606918324,
-          1.113414055362344
+          -0.4627521656900645,
+          0.05839758713632822,
+          1.1703502073973417
         ],
-        "info_gain": 0.127219320799615,
+        "info_gain": 0.14735032733515824,
         "info_gain_terms": [
           [
-            0.08815591072879135,
-            -0.009660929194695517,
-            -0.025568405866553713
+            0.09177386703744096,
+            -0.007868649543664548,
+            -0.026595381742497693
           ],
           [
-            -0.01480202052638045,
-            0.07702486628091501,
-            -0.04313698852232142
+            -0.010843100375803749,
+            0.08216115492281084,
+            -0.048784174167555656
           ],
           [
-            -0.02469606382461424,
-            -0.042939929299914734,
-            0.12284288102438873
+            -0.02461039943313391,
+            -0.04571892836353837,
+            0.13783593900110036
           ]
         ],
         "info_gain_by_observation": [
-          0.04865782637779666,
-          0.024424007786304762,
-          0.05413748663551359
+          0.0563203672285033,
+          0.02857357701560792,
+          0.06245638309104701
         ],
-        "neg_efe": 0.8156962777601742,
-        "policy_probability": 0.9996178042429336,
-        "pymdp_neg_efe": 0.8156963586807251,
-        "pymdp_policy_probability": 0.9996178150177002
+        "neg_efe": 0.9133459561787638,
+        "policy_probability": 0.9998354793686222,
+        "pymdp_neg_efe": 0.9133461713790894,
+        "pymdp_policy_probability": 0.9998354911804199
       },
       {
         "index": 2,
         "action_label": "Compete on features",
         "predicted_next_state": [
-          0.45621389359235764,
-          0.31443848460912704,
-          0.22934757709503173
+          0.45920259878039366,
+          0.3134913745522499,
+          0.2273060341179371
         ],
         "predicted_observation": [
-          0.30588918837308887,
-          0.37995292401313785,
-          0.31415784291028975
+          0.3025823333412409,
+          0.375421553349495,
+          0.3219961207598448
         ],
-        "expected_utility": 0.15620403567254543,
+        "expected_utility": 0.1853467317388951,
         "expected_utility_terms": [
-          -0.7647229709327221,
-          0.056992938601970675,
-          0.8639340680032969
+          -0.7564558333531023,
+          0.056313233002424246,
+          0.8854893320895731
         ],
-        "info_gain": 0.1502874567851216,
+        "info_gain": 0.16610918415082976,
         "info_gain_terms": [
           [
-            0.1258762885898516,
-            -0.017233294018363553,
-            -0.05162308249456731
+            0.12929639240400925,
+            -0.01547298427154803,
+            -0.053545590224179075
           ],
           [
-            -0.0326034518921208,
-            0.059687266714810595,
-            -0.004349917096601684
+            -0.031960049459673026,
+            0.061538540360196264,
+            -0.006654514965552113
           ],
           [
-            -0.024608009234927862,
-            -0.02528741089058614,
-            0.12042906710762677
+            -0.02206699055373096,
+            -0.026725015505742144,
+            0.1316993963670496
           ]
         ],
         "info_gain_by_observation": [
-          0.06866482746280292,
-          0.017166561805860903,
-          0.06445606751645777
+          0.07526935239060527,
+          0.01934054058290609,
+          0.07149929117731842
         ],
-        "neg_efe": 0.30649149245766705,
-        "policy_probability": 0.00038202401033443753,
-        "pymdp_neg_efe": 0.3064916431903839,
-        "pymdp_policy_probability": 0.0003820244746748358
+        "neg_efe": 0.35145591588972486,
+        "policy_probability": 0.00016447146922009387,
+        "pymdp_neg_efe": 0.35145604610443115,
+        "pymdp_policy_probability": 0.0001644712610868737
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Invest in security hardening",
-    "max_abs_efe_error": 1.507327168637218e-07,
-    "max_abs_policy_probability_error": 1.0774766634469302e-08,
-    "interpretation": "At t=0 the observation o_1='Hardening visible but unproven' (C=+0.1500) updates the prior D=(0.6200, 0.2400, 0.1400) to q_0=(0.5636, 0.3465, 0.0898). Action u_1='Invest in security hardening' has the highest computed policy probability (0.999618), combining EU=+0.688477 and IG=+0.127219 (neg-EFE=+0.815696). The sampled action was the same, u_1='Invest in security hardening' (policy probability 0.999618). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 2.1520032555955027e-07,
+    "max_abs_policy_probability_error": 1.1811797762106835e-08,
+    "interpretation": "At t=0 the observation o_1='Hardening visible but unproven' (C=+0.1500) updates the prior D=(0.6200, 0.2400, 0.1400) to q_0=(0.5679, 0.3491, 0.0830). Action u_1='Invest in security hardening' has the highest computed policy probability (0.999835), combining EU=+0.765996 and IG=+0.147350 (neg-EFE=+0.913346). The sampled action was the same, u_1='Invest in security hardening' (policy probability 0.999835). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Breach or trust loss",
     "predicted_next_state": [
-      0.17197860568761825,
-      0.4796149584650993,
-      0.34840639114379884
+      0.1708620744943619,
+      0.4650431156158447,
+      0.364094817340374
     ],
     "predicted_observation": [
-      0.1940397796034813,
-      0.40108233737945553,
-      0.4048778383135796
+      0.1851008662760258,
+      0.3893172475755215,
+      0.42558189359903337
     ],
     "unnormalized_posterior": [
-      0.0894288749575615,
-      0.07673839335441589,
-      0.027872511291503907
+      0.08884827873706819,
+      0.07440689849853516,
+      0.02184568904042244
     ],
     "posterior_q1": [
-      0.4608790792295718,
-      0.39547763613847725,
-      0.14364328463195103
+      0.4799992594555231,
+      0.4019802824022349,
+      0.11802045814224203
     ],
     "pymdp_q1": [
-      0.4608790874481201,
-      0.39547762274742126,
-      0.14364328980445862
+      0.47999924421310425,
+      0.40198028087615967,
+      0.11802041530609131
     ],
-    "max_abs_belief_error": 1.3391055986300415e-08,
-    "interpretation": "At t=1, action u_1='Invest in security hardening' predicts p_1=(0.1720, 0.4796, 0.3484); observation o_0='Breach or trust loss' gives unnormalized q_1=(0.0894, 0.0767, 0.0279)/ 0.194040 = (0.4609, 0.3955, 0.1436), matching PyMDP beliefs[1] to max |Δ| = 1.339e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 4.283615072375735e-08,
+    "interpretation": "At t=1, action u_1='Invest in security hardening' predicts p_1=(0.1709, 0.4650, 0.3641); observation o_0='Breach or trust loss' gives unnormalized q_1=(0.0888, 0.0744, 0.0218)/ 0.185101 = (0.4800, 0.4020, 0.1180), matching PyMDP beliefs[1] to max |Δ| = 4.284e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

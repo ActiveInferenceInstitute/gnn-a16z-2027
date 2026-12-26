@@ -4,7 +4,7 @@
     "file": "ideas/M09_human-coordination-capability/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-9_a3vae9",
+    "render_dir": "gnn-render-gucv0c52",
     "artifact": "Coordination-Aware_Change_Agent_pymdp.py"
   },
   "error": null,

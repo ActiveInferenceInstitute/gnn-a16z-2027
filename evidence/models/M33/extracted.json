@@ -26,17 +26,17 @@
         [
           0.44,
           0.14,
-          0.08
+          0.06
         ],
         [
           0.44,
-          0.46,
-          0.34
+          0.48,
+          0.3
         ],
         [
           0.12,
-          0.4,
-          0.58
+          0.38,
+          0.64
         ]
       ],
       [
@@ -314,17 +314,17 @@
           [
             0.44,
             0.14,
-            0.08
+            0.06
           ],
           [
             0.44,
-            0.46,
-            0.34
+            0.48,
+            0.3
           ],
           [
             0.12,
-            0.4,
-            0.58
+            0.38,
+            0.64
           ]
         ],
         [
@@ -462,17 +462,17 @@
           [
             0.44,
             0.14,
-            0.08
+            0.06
           ],
           [
             0.44,
-            0.46,
-            0.34
+            0.48,
+            0.3
           ],
           [
             0.12,
-            0.4,
-            0.58
+            0.38,
+            0.64
           ]
         ],
         [
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model for Permissioned Seed-Round Matching:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.50 q(o0 | u) +0.80 q(o1 | u) +2.40 q(o2 | u), with C = (-2.50, 0.80, 2.40).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.64, 0.25, 0.11).\n#\n# Manual list work and close follow-through (u0) is slow for discovery from s0 (0.44 stays s0)\n# but converts engagement to terms from s1 (0.38 to s2) and provides the person who signs to\n# sustain cleared terms from s2 (0.58 s2). The permissioned call (u1) is the discover-verify-\n# stage engine from s0 (0.62 to s1) and s1 (0.60 to s2), and renews staging for the next\n# milestone from s2 (0.24 s0, 0.42 s1, 0.34 s2). Public listing (u2) leaks the visibly-for-sale\n# signal and erodes matched and cleared states (0.46 to s0 from s1; 0.28 s0, 0.44 s1 from s2);\n# its noisy broadcast wins policy argmax only in a narrow unmatched corner (7 of 231 grid\n# beliefs at gamma 16), not at the prior D. Privacy also makes a live permissioned match\n# often read as silence (A[o0|s1]=0.26).\n#\n# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices\n# in evidence/worked_examples/M33.json and the manuscript worked-example table; they\n# are not hand-copied here."
+    "equations": "# Generative model for Permissioned Seed-Round Matching:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.50 q(o0 | u) +0.80 q(o1 | u) +2.40 q(o2 | u), with C = (-2.50, 0.80, 2.40).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.64, 0.25, 0.11).\n#\n# Manual list work and close follow-through (u0) is slow for discovery from s0 (0.44 stays s0)\n# but converts engagement to terms from s1 (0.38 to s2) and provides the person who signs to\n# sustain cleared terms from s2 (0.64 s2, 0.30 s1). The permissioned call (u1) is the discover-verify-\n# stage engine from s0 (0.62 to s1) and s1 (0.60 to s2), and renews staging for the next\n# milestone from s2 (0.24 s0, 0.42 s1, 0.34 s2). Public listing (u2) leaks the visibly-for-sale\n# signal and erodes matched and cleared states (0.46 to s0 from s1; 0.28 s0, 0.44 s1 from s2);\n# its noisy broadcast wins policy argmax only in a narrow unmatched corner (7 of 231 grid\n# beliefs at gamma 16), not at the prior D. Privacy also makes a live permissioned match\n# often read as silence (A[o0|s1]=0.26).\n#\n# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices\n# in evidence/worked_examples/M33.json and the manuscript worked-example table; they\n# are not hand-copied here."
   },
   "error": null,
   "meta": {

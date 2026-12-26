@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.25, 0.1, 1.4)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.25, 0.05, 1.55)
 \qquad \text{(M04.3)}
 $$
 
@@ -94,16 +94,16 @@ $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Verification failures” (index 0, C = -1.250); the prior is `D = (0.5600, 0.3100, 0.1300)` and the posterior after that observation is `q0 = (0.7352, 0.2306, 0.0341)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.293. Values are copied from [`evidence/worked_examples/M04.json`](../../evidence/worked_examples/M04.json).
+At `t = 0` the observation is `o0` — “Verification failures” (index 0, C = -1.250); the prior is `D = (0.5600, 0.3100, 0.1300)` and the posterior after that observation is `q0 = (0.7352, 0.2306, 0.0341)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.286. Values are copied from [`evidence/worked_examples/M04.json`](../../evidence/worked_examples/M04.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **u0 — Run AI edit-and-check CAD loop** (selected) | (0.256, 0.630, 0.113) | (0.382, 0.429, 0.189) | -0.169 | +0.084 | -0.086 | 0.440 | 0.4937 | yes (max \|Δ\| = 6.07e-07) |
-| u1 — Run simulation and world model | (0.520, 0.311, 0.168) | (0.438, 0.369, 0.192) | -0.242 | +0.124 | -0.117 | 0.300 | 0.2033 | yes (max \|Δ\| = 1.37e-07) |
-| u2 — Build, measure, and test | (0.566, 0.224, 0.210) | (0.441, 0.352, 0.207) | -0.226 | +0.142 | -0.083 | 0.260 | 0.3031 | yes (max \|Δ\| = 4.25e-07) |
+| **u0 — Run AI edit-and-check CAD loop** (selected) | (0.256, 0.630, 0.113) | (0.382, 0.429, 0.189) | -0.162 | +0.084 | -0.079 | 0.440 | 0.4724 | yes (max \|Δ\| = 5.34e-07) |
+| u1 — Run simulation and world model | (0.520, 0.311, 0.168) | (0.438, 0.369, 0.192) | -0.231 | +0.124 | -0.107 | 0.300 | 0.2055 | yes (max \|Δ\| = 2.71e-07) |
+| u2 — Build, measure, and test | (0.566, 0.224, 0.210) | (0.441, 0.352, 0.207) | -0.212 | +0.142 | -0.070 | 0.260 | 0.3220 | yes (max \|Δ\| = 2.63e-07) |
 
-Highest policy probability at t = 0: u0 — Run AI edit-and-check CAD loop, `q(π=u0) = 0.4937`, with EU = -0.169, IG = +0.084, and neg-EFE = -0.086 (neg-EFE = EU + IG).
-Sampled action at t = 0: u0 — Run AI edit-and-check CAD loop (matches highest-probability action: yes). Max |Δneg-EFE| = 9.22e-08; max |Δq(π)| = 6.07e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u0 — Run AI edit-and-check CAD loop, `q(π=u0) = 0.4724`, with EU = -0.162, IG = +0.084, and neg-EFE = -0.079 (neg-EFE = EU + IG).
+Sampled action at t = 0: u0 — Run AI edit-and-check CAD loop (matches highest-probability action: yes). Max |Δneg-EFE| = 9.43e-08; max |Δq(π)| = 5.34e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 At `t = 1`, under the recorded action `u0` (“Run AI edit-and-check CAD loop”) and observation `o0` (“Verification failures”), the predicted next state is `p1 = (0.2563, 0.6304, 0.1133)`, the unnormalized update is `(0.1538, 0.2143, 0.0136)`, and the posterior is `q1 = (0.4028, 0.5615, 0.0356)`. PyMDP's committed `simulation.beliefs[1]` is `(0.4028, 0.5615, 0.0356)`, with maximum absolute error 2.03e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
@@ -123,11 +123,11 @@ Build-measure-test outcomes are noisy but can separate unverified, digitally ver
 
 ### Pragmatic value
 
-C = (-1.25, 0.10, 1.40) makes physical confirmation the most valuable observation, digital passes second, and failures worst. The rotated transition design makes CAD edit-check the expected-utility leader from pure s0, build-measure-test from digitally verified s1, and calibrated simulation from physically validated s2; exact decompositions are generated in evidence/worked_examples/M04.json and evidence.
+C = (-1.25, 0.05, 1.55) makes physical confirmation the dominant valuable observation, digital passes only slight positive value (0.05), and failures costly. The rotated transition design makes CAD edit-check the expected-utility leader from pure s0, build-measure-test from digitally verified s1, and calibrated simulation from physically validated s2; exact decompositions are generated in evidence/worked_examples/M04.json and evidence.
 
 ### Policy reading
 
-Intended loop behavior is CAD edit-check from unverified s0, build-measure-test from digitally verified s1, and simulation at the validated frontier s2, with switching driven by inferred verification stage rather than a fixed cycle. All three levers are exercised on the default seed-0 rollout and each carries a named failure mode at the wrong stage. Noisy physical readouts can keep posterior entropy high, so entropy reduction is not claimed; exact traces and metrics are generated in evidence, not hand-coded here.
+Intended loop behavior is CAD edit-check from unverified s0, build-measure-test from digitally verified s1, and simulation at the validated frontier s2, with switching driven by inferred verification stage rather than a fixed cycle. All three levers are exercised on the default seed-0 rollout and all five seeds 0-4 pass the recorded criteria; each lever carries a named failure mode at the wrong stage. Noisy physical readouts can keep posterior entropy high, so entropy reduction is not claimed; exact traces and metrics are generated in evidence, not hand-coded here.
 
 ## Active inference evidence (v3)
 
@@ -140,15 +140,15 @@ Intended loop behavior is CAD edit-check from unverified s0, build-measure-test 
 | Distinct actions (of 3, descriptive) | 3 |
 | Normalized action entropy | 0.756 |
 | Max single-action share | 0.643 |
-| Preference gain | +0.186 |
-| Mean chosen expected utility (EU) | 0.115 |
+| Preference gain | +0.207 |
+| Mean chosen expected utility (EU) | 0.146 |
 | Mean chosen information gain (IG) | 0.150 |
-| Mean chosen neg-EFE | 0.264 |
-| Policy entropy (normalized mean) | 0.724 |
+| Mean chosen neg-EFE | 0.296 |
+| Policy entropy (normalized mean) | 0.697 |
 | Belief entropy, initial → final | 0.619 → 0.725 (reduction -0.107) |
-| EFE recomputation max abs error | 1.41e-07 |
+| EFE recomputation max abs error | 1.61e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.643 ≤ 0.8); preference-gain check met (PG +0.186 > 0); EFE-consistency check met (max |Δneg-EFE| 1.41e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.643 ≤ 0.8); preference-gain check met (PG +0.207 > 0); EFE-consistency check met (max |Δneg-EFE| 1.61e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -163,8 +163,8 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Distinct actions (of 3) | 1 | 3 |
 | Max single-action share (behavioral criterion) | 1.000 (not met) | 0.643 (met) |
 | Normalized action entropy | 0.000 | 0.756 |
-| Preference gain (raw nats) | +0.955 | +0.186 |
-| Mean chosen EU (raw nats) | 1.135 | 0.115 |
+| Preference gain (raw nats) | +0.955 | +0.207 |
+| Mean chosen EU (raw nats) | 1.135 | 0.146 |
 | Mean chosen IG | 0.221 | 0.150 |
 
 Per-model analysis: [`evidence/active_inference/M04.json`](../../evidence/active_inference/M04.json). Recomputed from `evidence/models/M04/extracted.json`, `evidence/models/M04/simulation.json`.
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M04.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.600); normalized action entropy 0.593–0.797 (mean 0.705); preference gain +0.186–+1.039 (mean +0.567); max action share 0.571–0.643 (mean 0.614).
+Across seeds 0–4: distinct actions 2–3 (mean 2.600); normalized action entropy 0.593–0.797 (mean 0.705); preference gain +0.207–+1.100 (mean +0.596); max action share 0.571–0.643 (mean 0.614).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 1 / 4 / 9 | 3 | 0.756 | +0.186 | 0.643 | met |
-| 1 | 0 / 5 / 9 | 2 | 0.593 | +0.568 | 0.643 | met |
-| 2 | 1 / 5 / 8 | 3 | 0.797 | +0.568 | 0.571 | met |
-| 3 | 1 / 4 / 9 | 3 | 0.756 | +0.475 | 0.643 | met |
-| 4 | 0 / 8 / 6 | 2 | 0.622 | +1.039 | 0.571 | met |
+| 0 | 1 / 4 / 9 | 3 | 0.756 | +0.207 | 0.643 | met |
+| 1 | 0 / 5 / 9 | 2 | 0.593 | +0.593 | 0.643 | met |
+| 2 | 1 / 5 / 8 | 3 | 0.797 | +0.593 | 0.571 | met |
+| 3 | 1 / 4 / 9 | 3 | 0.756 | +0.486 | 0.643 | met |
+| 4 | 0 / 8 / 6 | 2 | 0.622 | +1.100 | 0.571 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Run AI edit-and-check CAD loop | u1 — Run simulation and world model | u2 — Build, measure, and test |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 32 (13.9%) | 91 (39.4%) | 108 (46.8%) |
+| Policy-argmax grid points (of 231) | 29 (12.6%) | 93 (40.3%) | 109 (47.2%) |
 | Best-IG grid points | 0 | 34 | 197 |
 | Observed seed-0 action counts | 1 | 4 | 9 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.907); grid-optimal actions: u0 (Run AI edit-and-check CAD loop), u1 (Run simulation and world model), u2 (Build, measure, and test); observed seed-0 actions: u0 (Run AI edit-and-check CAD loop), u1 (Run simulation and world model), u2 (Build, measure, and test); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.893); grid-optimal actions: u0 (Run AI edit-and-check CAD loop), u1 (Run simulation and world model), u2 (Build, measure, and test); observed seed-0 actions: u0 (Run AI edit-and-check CAD loop), u1 (Run simulation and world model), u2 (Build, measure, and test); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,9 +203,9 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.217 | 0.070 | -0.147 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.758 | 0.515 | -0.243 |
-| Preference range `max C - min C` (raw nats) | 4.400 | 2.650 | -1.750 |
+| Normalized preference gain `PG / range(C)` | 0.217 | 0.074 | -0.143 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.758 | 0.499 | -0.259 |
+| Preference range `max C - min C` (raw nats) | 4.400 | 2.800 | -1.600 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -249,10 +249,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Physical-design engineer or AI design agent choosing which verification step to take next in the edit-check-test loop for an electrical or mechanical design.
-- **Preference (`C`):** C = (-1.25, 0.10, 1.40) ranks o2 (physical test confirms) above o1 (digital checks pass) above o0 (verification failures), so pragmatic value rewards a design that survives real-world test rather than one that only passes digital checks.
+- **Preference (`C`):** C = (-1.25, 0.05, 1.55) ranks o2 (physical test confirms) above o1 (digital checks pass) above o0 (verification failures); in v5 the gap between physical confirmation and digital passes is widened because real build-measure-test is slower, costlier, and more expert-dependent closer to product.
 - **Dynamics (`B`):** B encodes a rotated non-monotone verification loop. The CAD loop u0 resolves rule failures from s0 (s1 0.62, s0 0.30, s2 0.08), reshapes checks from s1 (s2 0.18, s1 0.68), and churns validated designs at s2 (s2 0.38, s1 0.52). Simulation u1 is premature from s0 (s0 0.68), catches risks from s1 (s2 0.38, s1 0.54), and preserves s2 (s2 0.64, s1 0.30, s0 0.06). Build-measure-test u2 fails expensively from s0 (s0 0.74), converts s1 into physical validation (s2 0.58, s1 0.34), and risks regression at s2 (s2 0.52, s1 0.38).
 - **Prior (`D`):** D = (0.56, 0.31, 0.13) starts mostly unverified before the loop has run, with meaningful mass on digitally verified designs and a small chance a prototype is already validated.
-- **Key tradeoff:** Spending fast, cheap AI edit-and-check and simulation cycles to filter defects and avoid wasteful builds versus committing to slow, costly, non-deterministic build-measure-test loops that alone produce physical validation; each lever has a distinct failure mode at the wrong stage.
+- **Key tradeoff:** Spending fast, cheap AI edit-and-check and simulation cycles to filter defects and avoid wasteful builds versus committing to slow, costly, non-deterministic build-measure-test loops that alone produce physical validation; the v5 preference raises the stakes of physical validation relative to digital rule passes.
 - **Horizon:** 14 steps
 
 ### Hidden states (`s`)
@@ -275,9 +275,58 @@ model card is the structured summary from `section.yaml`.
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Run AI edit-and-check CAD loop | Have AI edit the design and rerun spelled-out geometric or electrical rule checks in seconds; resolves rule failures from s0, reshapes checks from s1, and adds churn at the validated frontier s2. |
-| 1 | Run simulation and world model | Predict physical behavior and catch problems like an overheating board before building; premature before rules are clean, catches risks from s1 without physical validation, and preserves the validated frontier at s2. |
-| 2 | Build, measure, and test | Commit to the slow, costly physical loop with real parts and human expertise; failure-prone from s0, converts digital verification from s1 into physical validation, and risks regression from non-determinism at s2. |
+| 0 | Run AI edit-and-check CAD loop | Have AI edit the design and rerun spelled-out geometric or electrical rule checks in seconds; resolves rule failures from s0 (s1 0.62), reshapes checks from s1 (s1 0.68), and adds churn at the validated frontier s2 (s1 0.52). |
+| 1 | Run simulation and world model | Predict physical behavior and catch problems like an overheating board before building; premature before rules are clean (s0 0.68), catches risks from s1 without physical validation (s2 0.38), and preserves the validated frontier at s2 (s2 0.64). |
+| 2 | Build, measure, and test | Commit to the slow, costly physical loop with real parts and human expertise; failure-prone from s0 (s0 0.74), converts digital verification from s1 into physical validation (s2 0.58), and risks regression from non-determinism at s2 (s2 0.52, s1 0.38). |
+
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Shangda Xu's argument that physical design is the next coding-like AI use case: CAD and chip-layout checks are verifiable when rules are spelled out (alignment, collision, fixed dimensions), so AI can edit-check-retry in seconds and explore more designs, while physical verification is slower, costlier, less deterministic (the same file can yield slightly different parts), and more dependent on human expertise closer to product; better simulation and world models catch problems like overheating before builds and cheaper prototypes can make small-batch products viable. It models an engineer or AI design agent choosing CAD loop, simulation, or build-measure-test; it abstracts away specific EDA/MCAD tools, rule complexity, prototyping costs, and certification regimes.
+
+### Modeling choices
+
+- The decision maker is a physical-design engineer or AI design agent choosing the next verification step, mirroring the essay's edit-check-test loop for electrical and mechanical design.
+- States are unverified, digitally verified, and physically validated design, compressing the essay's progression from rule-checked bits to non-deterministic atoms.
+- Observations are verification failures, digital checks pass, and physical test confirms, with deliberate false positives from rule gaps and noisy physical non-determinism.
+- Actions are AI edit-and-check CAD loop, simulation/world models, and build-measure-test, matching the three levers the essay contrasts across software-like and physical verification.
+- C ranks physical confirmation well above digital passes above failures, raising the stakes of physical validation because real tests are slower, costlier, and more expert-dependent near product.
+
+### Parameter rationale
+
+- A lets unverified s0 emit digital passes o1 0.32 and digitally verified s1 emit failures o0 0.34 to represent rule gaps and physical non-determinism; s2 emits o2 0.60 with o1 0.28 and o0 0.12; all are authored illustrative priors, not measured error rates.
+- B is a rotated loop: CAD edit-check fixes s0 rules (s1 0.62), build-measure-test converts s1 to s2 (0.58) but risks regression at s2 (0.52), and calibrated simulation holds s2 (0.64); these qualitative mechanisms are hand-set illustrative values, never fitted numbers.
+- C=(-1.25,0.05,1.55), D=(0.56,0.31,0.13), E=(0.44,0.30,0.26), and horizon 14 are authored priors reflecting higher value and stakes for physical validation, mostly unverified starts, and an AI-CAD habit.
+- The 3x3x3 lens clarifies when fast digital checks substitute for or delay costly physical tests, but it cannot estimate design-cycle cost or prototype success in a specific engineering domain.
+
+### Empirical anchors
+
+- Time and cost per CAD edit-check cycle versus simulation and physical build-test cycles, anchoring the B transition effort assumptions.
+- Defect escape rate from spelled-out rule checks and simulation to physical builds, calibrating the false-positive A entries.
+- Variation in dimensions or performance across repeated builds from the same design file, anchoring physical non-determinism and s2 regression risk.
+- Number of design options explored per engineer-hour and cost to reach a working prototype, testing whether faster digital loops expand exploration as the essay predicts.
+
+### Rival explanations
+
+- Physical verification may remain dominated by certification and test standards that cannot be compressed by AI edit-check loops, making simulation and builds strictly sequential rather than substitutable.
+- Digital checks may become so comprehensive that physical prototypes are rarely needed except for final qualification, weakening the distinctive value of physical validation.
+- Human expertise and tacit test know-how rather than simulation quality may be the main bottleneck, which the three-action model only reflects through noisy outcomes.
+
+### Policy reading
+
+The policy implies using the fast CAD edit-check loop on unverified designs, committing to build-measure-test when digital verification is credible, and relying on calibrated simulation to preserve a physically validated frontier; it cautions that over-editing validated designs causes churn and repeated builds can regress under non-determinism. The implication breaks down when rule sets are incomplete, when physical tests are destructive or safety-critical, or when simulation fidelity is too low to preserve a validated frontier.
+
+### Revision conditions
+
+- If field data show digital rule checks catch nearly all defects before build, reduce the A false-pass rate and the marginal value of physical builds.
+- If repeated builds at the validated frontier are more deterministic than assumed, raise the s2 build success and lower simulation hold advantages.
+- If simulation models improve enough to substitute for build-test cycles, shift the B simulation transitions and the C valuation of physical confirmation.
 
 ## Interoperability
 
@@ -319,7 +368,7 @@ thesis if someone tested it. They are not results observed by this project.
 - It collapses electrical and mechanical design, CAD rule checks, simulation, and physical testing into three actions and three observation classes.
 - Physical non-determinism and expensive human expertise appear only as noisy observation and transition probabilities, not as explicit physical-process models.
 - Matrix entries and the 14-step horizon are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to engineering workflow data.
-- This v4.0.0 redesign uses false-positive-prone digital checks and a rotated transition loop; all seeds 0-4 pass the recorded thresholds on the default configuration, but noisy readouts can raise posterior entropy and seed-0 preference gain is modest.
+- This v5.0.0 scholarship-enrichment pass widens the preference gap between physical validation and digital checks; all five seeds 0-4 pass the recorded criteria, though noisy readouts can raise posterior entropy and seed-0 preference gain remains modest.
 
 ## Evidence
 

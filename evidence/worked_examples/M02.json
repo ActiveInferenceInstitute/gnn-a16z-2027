@@ -43,48 +43,48 @@
         "index": 0,
         "action_label": "Improve simulation and world models",
         "predicted_next_state": [
-          0.65585225969553,
-          0.21463067702949046,
-          0.12951704278588294
+          0.65303975969553,
+          0.21181817702949046,
+          0.13514204278588296
         ],
         "predicted_observation": [
-          0.5361982846021652,
-          0.3138624934434891,
-          0.14993920146524906
+          0.5338357846021653,
+          0.31318749344348906,
+          0.15297670146524905
         ],
-        "expected_utility": -0.6945671451207996,
+        "expected_utility": -0.6851846451207997,
         "expected_utility_terms": [
-          -0.9651569122838974,
-          0.015693124672174454,
-          0.25489664249092336
+          -0.9609044122838976,
+          0.015659374672174455,
+          0.2600603924909234
         ],
-        "info_gain": 0.14688022529021783,
+        "info_gain": 0.15017065930316134,
         "info_gain_terms": [
           [
-            0.1059597302350172,
-            -0.04223416468435002,
-            -0.03296068187853595
+            0.10746623269196535,
+            -0.041715622170610867,
+            -0.03386711197588136
           ],
           [
-            -0.030783189849171565,
-            0.06958966473126448,
-            -0.010786535172156005
+            -0.030043088515035146,
+            0.068933146108551,
+            -0.01098504312100297
           ],
           [
-            -0.021750235288908133,
-            -0.004140181033269227,
-            0.11398581823032704
+            -0.022635185166899427,
+            -0.004238524757757541,
+            0.1172558562098323
           ]
         ],
         "info_gain_by_observation": [
-          0.05342630509693751,
-          0.02321531901364523,
-          0.07023860117963508
+          0.05478795901003078,
+          0.022978999180182594,
+          0.07240370111294797
         ],
-        "neg_efe": -0.5476869198305818,
-        "policy_probability": 0.035171601843449696,
-        "pymdp_neg_efe": -0.5476869940757751,
-        "pymdp_policy_probability": 0.03517166152596474
+        "neg_efe": -0.5350139858176384,
+        "policy_probability": 0.04273981436087914,
+        "pymdp_neg_efe": -0.5350137948989868,
+        "pymdp_policy_probability": 0.04274006560444832
       },
       {
         "index": 1,
@@ -129,9 +129,9 @@
           0.07934818428152704
         ],
         "neg_efe": -0.32168286458716927,
-        "policy_probability": 0.9592473310306259,
+        "policy_probability": 0.9517228969738676,
         "pymdp_neg_efe": -0.32168304920196533,
-        "pymdp_policy_probability": 0.9592472910881042
+        "pymdp_policy_probability": 0.9517227411270142
       },
       {
         "index": 2,
@@ -176,9 +176,9 @@
           0.06216765061839387
         ],
         "neg_efe": -0.6180143545465977,
-        "policy_probability": 0.005581067125924334,
+        "policy_probability": 0.005537288665253257,
         "pymdp_neg_efe": -0.618014395236969,
-        "pymdp_policy_probability": 0.005581079516559839
+        "pymdp_policy_probability": 0.005537300370633602
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Build physical test pipeline",
-    "max_abs_efe_error": 1.8461479606157738e-07,
-    "max_abs_policy_probability_error": 5.968251504118172e-08,
-    "interpretation": "At t=0 the observation o_0='Lossy physical feedback' (C=-1.8000) updates the prior D=(0.7000, 0.2200, 0.0800) to q_0=(0.8452, 0.1406, 0.0142). Action u_1='Build physical test pipeline' has the highest computed policy probability (0.959247), combining EU=-0.484869 and IG=+0.163186 (neg-EFE=-0.321683). The sampled action was the same, u_1='Build physical test pipeline' (policy probability 0.959247). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.9091865155473897e-07,
+    "max_abs_policy_probability_error": 2.512435691784387e-07,
+    "interpretation": "At t=0 the observation o_0='Lossy physical feedback' (C=-1.8000) updates the prior D=(0.7000, 0.2200, 0.0800) to q_0=(0.8452, 0.1406, 0.0142). Action u_1='Build physical test pipeline' has the highest computed policy probability (0.951723), combining EU=-0.484869 and IG=+0.163186 (neg-EFE=-0.321683). The sampled action was the same, u_1='Build physical test pipeline' (policy probability 0.951723). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,

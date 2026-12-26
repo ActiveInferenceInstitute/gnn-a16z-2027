@@ -41,12 +41,12 @@
       ],
       [
         [
-          0.2,
+          0.16,
           0.06,
           0.08
         ],
         [
-          0.63,
+          0.67,
           0.58,
           0.44
         ],
@@ -329,12 +329,12 @@
         ],
         [
           [
-            0.2,
+            0.16,
             0.06,
             0.08
           ],
           [
-            0.63,
+            0.67,
             0.58,
             0.44
           ],
@@ -477,12 +477,12 @@
         ],
         [
           [
-            0.2,
+            0.16,
             0.06,
             0.08
           ],
           [
-            0.63,
+            0.67,
             0.58,
             0.44
           ],
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=14",
-    "equations": "# Generative model for Traction-First Seed Screen:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.20 q(o0 | u) +0.20 q(o1 | u) +2.80 q(o2 | u), with C = (-2.20, 0.20, 2.80).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.67, 0.23, 0.10).\n#\n# Proxy screening (u0) is the legacy habit: it keeps proxy matches opaque (0.86 s0), regresses\n# verified traction (0.54 to s0) and commitments (0.38 s0, 0.42 s1), and is never policy-argmax\n# on the 231-point grid. Verifying traction (u1) converts proxy matches into verified numbers\n# (0.63 to s1 from s0), sustains verified traction (0.58 s1, 0.36 s2), and re-verifies\n# commitments with diligence churn (0.48 s2, 0.44 s1 from s2). Committing to a meeting or early\n# check (u2) converts verified traction into commitment (0.73 to s2 from s1), stalls from\n# proxies (0.68 s0), and erodes under repeated commitments without fresh verification (0.44 to\n# s1, 0.50 s2 from s2). Proxy matches emit pseudo-traction readouts (A[o1|s0]=0.35) while\n# verified traction reads sharply (A[o1|s1]=0.84), so verification status must be inferred.\n#\n# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices\n# in evidence/worked_examples/M34.json and the manuscript worked-example table; they\n# are not hand-copied here."
+    "equations": "# Generative model for Traction-First Seed Screen:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.20 q(o0 | u) +0.20 q(o1 | u) +2.80 q(o2 | u), with C = (-2.20, 0.20, 2.80).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.67, 0.23, 0.10).\n#\n# Proxy screening (u0) is the legacy habit: it keeps proxy matches opaque (0.86 s0), regresses\n# verified traction (0.54 to s0) and commitments (0.38 s0, 0.42 s1), and is never policy-argmax\n# on the 231-point grid. Verifying traction (u1) converts proxy matches into verified numbers\n# (0.67 to s1 from s0, 0.16 still proxy), sustains verified traction (0.58 s1, 0.36 s2), and re-verifies\n# commitments with diligence churn (0.48 s2, 0.44 s1 from s2). Committing to a meeting or early\n# check (u2) converts verified traction into commitment (0.73 to s2 from s1), stalls from\n# proxies (0.68 s0), and erodes under repeated commitments without fresh verification (0.44 to\n# s1, 0.50 s2 from s2). Proxy matches emit pseudo-traction readouts (A[o1|s0]=0.35) while\n# verified traction reads sharply (A[o1|s1]=0.84), so verification status must be inferred.\n#\n# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices\n# in evidence/worked_examples/M34.json and the manuscript worked-example table; they\n# are not hand-copied here."
   },
   "error": null,
   "meta": {

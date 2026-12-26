@@ -98,14 +98,14 @@ At `t = 0` the observation is `o0` — “Proxy signals only” (index 0, C = -2
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Screen on proxies | (0.840, 0.114, 0.046) | (0.496, 0.399, 0.105) | -0.717 | +0.099 | -0.617 | 0.670 | 1.26e-07 | yes (max \|Δ\| = 6.83e-08) |
-| **u1 — Verify traction numbers** (selected) | (0.194, 0.624, 0.183) | (0.193, 0.626, 0.181) | +0.206 | +0.237 | +0.443 | 0.230 | 1.0000 | yes (max \|Δ\| = 1.55e-08) |
-| u2 — Commit to a meeting or early check | (0.649, 0.226, 0.126) | (0.410, 0.441, 0.149) | -0.397 | +0.194 | -0.204 | 0.100 | 1.41e-05 | yes (max \|Δ\| = 7.94e-09) |
+| u0 — Screen on proxies | (0.840, 0.114, 0.046) | (0.496, 0.399, 0.105) | -0.717 | +0.099 | -0.617 | 0.670 | 7.24e-08 | yes (max \|Δ\| = 6.83e-08) |
+| **u1 — Verify traction numbers** (selected) | (0.156, 0.662, 0.183) | (0.174, 0.645, 0.181) | +0.251 | +0.226 | +0.477 | 0.230 | 1.0000 | yes (max \|Δ\| = 4.44e-08) |
+| u2 — Commit to a meeting or early check | (0.649, 0.226, 0.126) | (0.410, 0.441, 0.149) | -0.397 | +0.194 | -0.204 | 0.100 | 8.11e-06 | yes (max \|Δ\| = 7.94e-09) |
 
-Highest policy probability at t = 0: u1 — Verify traction numbers, `q(π=u1) = 1.0000`, with EU = +0.206, IG = +0.237, and neg-EFE = +0.443 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Verify traction numbers (matches highest-probability action: yes). Max |Δneg-EFE| = 6.83e-08; max |Δq(π)| = 1.37e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Verify traction numbers, `q(π=u1) = 1.0000`, with EU = +0.251, IG = +0.226, and neg-EFE = +0.477 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Verify traction numbers (matches highest-probability action: yes). Max |Δneg-EFE| = 6.83e-08; max |Δq(π)| = 4.41e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Verify traction numbers”) and observation `o0` (“Proxy signals only”), the predicted next state is `p1 = (0.1935, 0.6238, 0.1827)`, the unnormalized update is `(0.1103, 0.0499, 0.0329)`, and the posterior is `q1 = (0.5712, 0.2584, 0.1703)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5712, 0.2584, 0.1703)`, with maximum absolute error 5.11e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Verify traction numbers”) and observation `o0` (“Proxy signals only”), the predicted next state is `p1 = (0.1555, 0.6618, 0.1827)`, the unnormalized update is `(0.0886, 0.0529, 0.0329)`, and the posterior is `q1 = (0.5081, 0.3034, 0.1885)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5081, 0.3034, 0.1885)`, with maximum absolute error 2.23e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -119,15 +119,15 @@ A seed investor's screening agent cannot directly observe whether a company is a
 
 ### Epistemic value
 
-Verifying traction (u1) and committing (u2) both spread predicted state mass across states that the likelihood distinguishes. Over the 231-point grid at gamma 16, policy argmax splits u0 0, u1 144, u2 87; mean IG is 0.202 for u0, 0.259 for u1, 0.257 for u2; IG-maximal counts are u0 0, u1 101, u2 130. At the prior D the policy posterior is (0.000, 1.000, 0.000).
+Verifying traction (u1) and committing (u2) both spread predicted state mass across states that the likelihood distinguishes. Over the 231-point grid at gamma 16, policy argmax splits u0 0, u1 146, u2 85; mean IG is 0.202 for u0, 0.256 for u1, 0.257 for u2; IG-maximal counts are u0 0, u1 87, u2 144. At the prior D the policy posterior is (0.000, 1.000, 0.000).
 
 ### Pragmatic value
 
-C=(-2.2, 0.2, 2.8) prefers a traction-backed meeting or check (o2) over verified traction numbers (o1) and penalizes proxy signals only (o0). Verification moves proxy matches into verified traction (0.63 from s0) and sustains verified traction (0.58 s1), committing converts verified traction into a meeting or check (0.73 to s2), and re-verification sustains commitments; proxy screening keeps or regresses the screen toward opaque proxies, and premature or repeated commitment stalls or erodes.
+C=(-2.2, 0.2, 2.8) prefers a traction-backed meeting or check (o2) over verified traction numbers (o1) and penalizes proxy signals only (o0). Verification moves proxy matches into verified traction (0.67 from s0, 0.16 stays proxy) and sustains verified traction (0.58 s1), committing converts verified traction into a meeting or check (0.73 to s2), and re-verification sustains commitments; proxy screening keeps or regresses the screen toward opaque proxies, and premature or repeated commitment stalls or erodes.
 
 ### Policy reading
 
-Design intent: verify traction (u1) while the screen is proxy-based or a commitment needs diligence refresh, commit to a meeting or early check (u2) once verified traction is inferred, and treat proxy screening (u0) as a legacy habit (never policy-argmax on the 231-point grid; policy argmax: u1 144, u2 87, u0 0). On seed 0 the realized action sequence is [1,1,2,1,2,1,1,1,2,2,1,2,1,2], counts u0=0, u1=8, u2=6 (max share 0.571, preference gain +0.730, mean chosen IG 0.253, observation trace 00122000210122); switches follow noisy proxy, traction, and commitment readouts.
+Design intent: verify traction (u1) while the screen is proxy-based or a commitment needs diligence refresh, commit to a meeting or early check (u2) once verified traction is inferred, and treat proxy screening (u0) as a legacy habit (never policy-argmax on the 231-point grid; policy argmax: u1 146, u2 85, u0 0). On seed 0 the realized action sequence is [1,1,2,1,2,1,1,1,2,2,1,2,1,2], counts u0=0, u1=8, u2=6 (max share 0.571, preference gain +0.730, mean chosen IG 0.250, observation trace 00122000210122); switches follow noisy proxy, traction, and commitment readouts.
 
 ## Active inference evidence (v3)
 
@@ -141,14 +141,14 @@ Design intent: verify traction (u1) while the screen is proxy-based or a commitm
 | Normalized action entropy | 0.622 |
 | Max single-action share | 0.571 |
 | Preference gain | +0.730 |
-| Mean chosen expected utility (EU) | 0.631 |
-| Mean chosen information gain (IG) | 0.253 |
-| Mean chosen neg-EFE | 0.884 |
-| Policy entropy (normalized mean) | 0.340 |
-| Belief entropy, initial → final | 0.213 → 0.393 (reduction -0.180) |
-| EFE recomputation max abs error | 1.73e-07 |
+| Mean chosen expected utility (EU) | 0.648 |
+| Mean chosen information gain (IG) | 0.250 |
+| Mean chosen neg-EFE | 0.898 |
+| Policy entropy (normalized mean) | 0.344 |
+| Belief entropy, initial → final | 0.213 → 0.392 (reduction -0.180) |
+| EFE recomputation max abs error | 1.30e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.571 ≤ 0.8); preference-gain check met (PG +0.730 > 0); EFE-consistency check met (max |Δneg-EFE| 1.73e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.571 ≤ 0.8); preference-gain check met (PG +0.730 > 0); EFE-consistency check met (max |Δneg-EFE| 1.30e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -164,8 +164,8 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Max single-action share (behavioral criterion) | 0.857 (not met) | 0.571 (met) |
 | Normalized action entropy | 0.373 | 0.622 |
 | Preference gain (raw nats) | +2.008 | +0.730 |
-| Mean chosen EU (raw nats) | 1.182 | 0.631 |
-| Mean chosen IG | 0.267 | 0.253 |
+| Mean chosen EU (raw nats) | 1.182 | 0.648 |
+| Mean chosen IG | 0.267 | 0.250 |
 
 Per-model analysis: [`evidence/active_inference/M34.json`](../../evidence/active_inference/M34.json). Recomputed from `evidence/models/M34/extracted.json`, `evidence/models/M34/simulation.json`.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Screen on proxies | u1 — Verify traction numbers | u2 — Commit to a meeting or early check |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 0 (0.0%) | 144 (62.3%) | 87 (37.7%) |
-| Best-IG grid points | 0 | 101 | 130 |
+| Policy-argmax grid points (of 231) | 0 (0.0%) | 146 (63.2%) | 85 (36.8%) |
+| Best-IG grid points | 0 | 87 | 144 |
 | Observed seed-0 action counts | 0 | 8 | 6 |
 
-`n_optimal_actions = 2/3` (normalized simplex action entropy 0.603); grid-optimal actions: u1 (Verify traction numbers), u2 (Commit to a meeting or early check); observed seed-0 actions: u1 (Verify traction numbers), u2 (Commit to a meeting or early check); unused in seed 0: u0 (Screen on proxies); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 2/3` (normalized simplex action entropy 0.599); grid-optimal actions: u1 (Verify traction numbers), u2 (Commit to a meeting or early check); observed seed-0 actions: u1 (Verify traction numbers), u2 (Commit to a meeting or early check); unused in seed 0: u0 (Screen on proxies); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -206,7 +206,7 @@ This model uses two of the three actions in its seed-0 rollout; the unused actio
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
 | Normalized preference gain `PG / range(C)` | 0.410 | 0.146 | -0.264 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.751 | 0.566 | -0.185 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.751 | 0.570 | -0.182 |
 | Preference range `max C - min C` (raw nats) | 4.900 | 5.000 | +0.100 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
@@ -252,9 +252,9 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A seed investor's screening agent choosing how to evaluate a company at the first screen: screen on legacy proxies, verify traction numbers, or commit to a meeting or early check.
 - **Preference (`C`):** C=(-2.2, 0.2, 2.8) ranks a traction-backed meeting or check (o2) far above verified traction numbers (o1) and penalizes proxy signals only (o0): o0 < o1 < o2. Verified numbers are valued modestly on their own because the essay's endpoint is earning the meeting or check, not merely measuring the company.
-- **Dynamics (`B`):** B separates verification, commitment, and legacy proxy regression. Proxy screening (u0) keeps unverified proxy matches in s0 (0.86) and regresses verified traction (0.54 to s0, 0.34 s1) or commitments (0.38 to s0, 0.42 to s1, 0.20 s2). Verifying traction (u1) converts proxy matches to verified traction (0.63 to s1, 0.17 to s2), sustains verified traction (0.58 s1, 0.36 s2), and re-verifies commitments with diligence churn (0.48 s2, 0.44 s1, 0.08 s0 from s2). Committing to a meeting or early check (u2) stalls from s0 (0.68 stays proxy), converts verified traction into commitment (0.73 to s2, 0.22 s1), and repeated commitments without fresh verification erode commitment back toward verified traction (0.44 to s1, 0.50 s2, 0.06 s0 from s2).
+- **Dynamics (`B`):** B separates verification, commitment, and legacy proxy regression. Proxy screening (u0) keeps unverified proxy matches in s0 (0.86) and regresses verified traction (0.54 to s0, 0.34 s1) or commitments (0.38 to s0, 0.42 to s1, 0.20 s2). Verifying traction (u1) converts proxy matches to verified traction (0.67 to s1, 0.17 to s2, 0.16 s0), sustains verified traction (0.58 s1, 0.36 s2), and re-verifies commitments with diligence churn (0.48 s2, 0.44 s1, 0.08 s0 from s2). Committing to a meeting or early check (u2) stalls from s0 (0.68 stays proxy), converts verified traction into commitment (0.73 to s2, 0.22 s1), and repeated commitments without fresh verification erode commitment back toward verified traction (0.44 to s1, 0.50 s2, 0.06 s0 from s2).
 - **Prior (`D`):** D=(0.79, 0.14, 0.07) starts mostly on the unverified proxy state with meaningful uncertainty, reflecting the essay's account of today's seed screen as name-, school-, employer-, and introduction-driven.
-- **Key tradeoff:** Legacy proxy screening is cheap and habitually familiar (E[u0]=0.67) but unverifiable: it regresses verified and committed relationships and is never policy-argmax on the 231-point grid. Verifying traction is the entry move from proxy matches (policy-argmax on 144 of 231 grid beliefs) and the refresh move after commitment, while committing to a meeting or early check is the conversion move from verified traction (87 of 231) that stalls from proxies and erodes back toward verified traction under repetition. The investor's agent must infer whether the relationship rests on proxies, verified numbers, or a commitment before choosing.
+- **Key tradeoff:** Legacy proxy screening is cheap and habitually familiar (E[u0]=0.67) but unverifiable: it regresses verified and committed relationships and is never policy-argmax on the 231-point grid. Verifying traction is the entry move from proxy matches (policy-argmax on 146 of 231 grid beliefs) and the refresh move after commitment, while committing to a meeting or early check is the conversion move from verified traction (85 of 231) that stalls from proxies and erodes back toward verified traction under repetition. The investor's agent must infer whether the relationship rests on proxies, verified numbers, or a commitment before choosing.
 - **Horizon:** 14 steps
 
 ### Hidden states (`s`)
@@ -280,6 +280,55 @@ model card is the structured summary from `section.yaml`.
 | 0 | Screen on proxies | Rank or filter companies on name, school, last employer, and who sent the introduction; the legacy habit that keeps screening opaque and regresses verified or committed relationships, never policy-argmax on the 231-point grid in this illustrative model. |
 | 1 | Verify traction numbers | Read revenue, cash, ownership, and usage from company systems, have the founder's agent assemble the pitch from verified numbers, and rank against the thesis; moves proxy matches into verified traction and re-verifies commitments. |
 | 2 | Commit to a meeting or early check | Reveal the founder's name and advance the company to a meeting or earlier first check; converts verified traction into commitment, but is premature from proxies and erodes back toward verified traction under repeated meeting commitments. |
+
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Jacqueline Young's claim that the pre-revenue seed round is disappearing and the seed round becomes a pricing event on revenue. The essay says the old first screen uses name, school, last employer, and who sent the email—proxies that were the cheapest guess when a company could not be measured—with two thirds of seed deals arriving by introduction. It argues that once revenue from billing, cash from the bank, ownership from the cap table, and usage from the product are verifiable, proxies are worth less and the first screen becomes traction only: founder agents assemble pitches from verified numbers, investor agents rank thousands against theses, and the founder's name appears when an investor commits to a meeting. It also notes pre-revenue companies move to angels, Speedrun, or compute credits and get a team track verified from the repository rather than the résumé, with earlier first checks where price pays for risk, and that founders will choose investors by verifiable record. The model compresses the investor's screening agent choosing proxy screen, verify traction, or commit to a meeting or early check over unverified-proxy, verified-traction, and traction-backed-commitment states; it abstracts away pricing, portfolio returns, team-track verification details, and multi-investor competition.
+
+### Modeling choices
+
+- The decision maker is a seed investor's screening agent because the essay describes a shift in what the first screen evaluates and how investor agents rank companies.
+- The three hidden states track the basis of the screening relationship (unverified proxy match, verified traction, traction-backed commitment) because the essay contrasts proxy-based evaluation with measurable numbers and earned meetings.
+- The three observations separate proxy-only signals, verified traction numbers, and a traction-backed meeting or check, including pseudo-traction noise from unverified charts and lingering proxy chatter around commitments.
+- The three actions are screen on proxies, verify traction numbers, and commit to a meeting or early check, directly mirroring the essay's legacy screen, the new verification workflow, and the endpoint where the name appears and a meeting or early check is earned.
+- C values a traction-backed meeting or check far above verified numbers and penalizes proxy-only signals; D starts mostly unverified to reflect today's proxy-driven screen; E tilts toward proxy/introduction screening as the legacy habit; horizon 14 allows multiple verify-commit cycles.
+
+### Parameter rationale
+
+- The A entries are authored illustrative priors: proxy matches emit pseudo-traction readouts with probability 0.35 while verified traction reads sharply as numbers at 0.84, and commitments still show proxy chatter at 0.18. These encode the source's measurement argument and are not fitted accuracy estimates.
+- The B entries are authored illustrative priors: proxy screening keeps or regresses opacity (0.86 s0; 0.54 s1 to s0), verification converts proxy matches into verified traction (0.67 s1 from s0, 0.16 still proxy) and re-verifies commitments, commitment converts verified traction into a meeting or check (0.73 s2 from s1) but stalls from proxies (0.68 s0) and erodes under repetition (0.44 s1, 0.50 s2 from s2). They are hand-authored to encode mechanisms, side effects, and reversals, not measured rates.
+- C=(-2.2, 0.2, 2.8), D=(0.79, 0.14, 0.07), and E=(0.67, 0.23, 0.10) are authored priors representing the stakes of earning a meeting on hard numbers, the mostly unverified starting screen, and the legacy introduction habit; they are not estimated from venture data.
+- The horizon of 14 and gamma of 16 are interface conventions for the categorical POMDP; the essay's anecdotal observations about anonymous growth charts and Speedrun traction blurbs are motivation, not fitted parameters.
+
+### Empirical anchors
+
+- First-screen decisions and conversion to meetings for seed companies, comparing rankings based on proxy fields (name, school, employer, introduction) versus verified billing, bank, cap-table, and usage metrics.
+- Predictive validity of verified traction versus proxy signals for later company performance or follow-on financing, measurable from investor CRM and portfolio records.
+- Frequency and outcomes of pre-revenue teams verified through repositories or code artifacts rather than résumés, including time to first check and pricing terms.
+- Founder-side investor selection data showing whether verifiable investor track records influence which term sheets founders accept, which could test the traction-only-cuts-both-ways mechanism.
+
+### Rival explanations
+
+- A human-judgment account says investors still back people and that proxies (school, employer, intros) remain informative signals of founder quality; the model treats proxies mainly as unverified regression, so it cannot distinguish genuine proxy informativeness from bias.
+- A market-cycles account says pre-revenue rounds disappear because capital is scarce or rates are high, not because measurement technology changed; the model abstracts away macro conditions, pricing, and fund supply.
+- A verification-gaming account says metrics can be manipulated or optimized rather than revealing durable traction; the model assumes verification yields a clean readout and does not include gaming or fraud.
+
+### Policy reading
+
+The contingent policy implies that an investor screening agent should verify traction whenever the relationship rests on proxies or a commitment needs diligence refresh, commit to a meeting or early check once verified traction is believed, and treat proxy screening as a legacy habit that regresses verification. For fund operations, it supports building verification pipelines and agent-ranked thesis matching rather than relying on résumés and introductions. These implications break down if proxy signals carry real predictive information, if verification is noisy or gameable, or if founder-side selection lets companies avoid investors whose verification feels extractive; the authored transition rates would then understate proxy value or overstate clean verification.
+
+### Revision conditions
+
+- If empirical screens show proxy signals add predictive power beyond verified metrics, the proxy-regression transitions and the A pseudo-traction confusion should be revised to include informative proxy signal.
+- If verified metrics turn out to be easy to manipulate, the sharp 0.84 verified-tradition readout and clean commitment transition should be softened to include ambiguous or disputed readouts.
+- If pre-revenue repository verification reliably yields earlier checks, a separate team-track state or path from s0 to s2 should be added instead of compressing it into the traction-verification action.
 
 ## Interoperability
 

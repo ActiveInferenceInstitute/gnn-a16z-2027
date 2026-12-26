@@ -32,153 +32,153 @@
       0.13
     ],
     "posterior_q0": [
-      0.86805260181427,
-      0.07127703726291656,
-      0.06067032739520073
+      0.8786610960960388,
+      0.0718904510140419,
+      0.04944844916462898
     ],
-    "prior_predictive_expected_preference": -0.54566,
+    "prior_predictive_expected_preference": -0.7447999999999998,
     "observed_preference_C_o0": -2.6,
     "actions": [
       {
         "index": 0,
         "action_label": "Deny or require manual approval",
         "predicted_next_state": [
-          0.42363172642886643,
-          0.42527788050472737,
-          0.15109035953879357
+          0.42566755510866644,
+          0.4248535544425249,
+          0.14947888672351836
         ],
         "predicted_observation": [
-          0.3639360103651882,
-          0.333165877109766,
-          0.3028980789974332
+          0.4043367057204246,
+          0.312898438963294,
+          0.282764851590991
         ],
-        "expected_utility": -0.2556216048778595,
+        "expected_utility": -0.4069429936882854,
         "expected_utility_terms": [
-          -0.9462336269494893,
-          -0.0666331754219532,
-          0.757245197493583
+          -1.0512754348731042,
+          -0.06257968779265881,
+          0.7069121289774776
         ],
-        "info_gain": 0.15727051860889696,
+        "info_gain": 0.20002173348101887,
         "info_gain_terms": [
           [
-            0.13992542425552074,
-            -0.051420304654979945,
-            -0.023664825959803338
+            0.16353409442049882,
+            -0.04855625879611174,
+            -0.02948158780630732
           ],
           [
-            -0.055919226545307676,
-            0.1367458964380458,
-            -0.016886012795408245
+            -0.061889436836300785,
+            0.1520749177055413,
+            -0.016719861732374112
           ],
           [
-            -0.016731310100922575,
-            -0.016744295378383216,
-            0.06196517335013542
+            -0.021044552313444157,
+            -0.016040994203908893,
+            0.07814541304342572
           ]
         ],
         "info_gain_by_observation": [
-          0.06727488760929048,
-          0.06858129640468263,
-          0.021414334594923836
+          0.08060010527075388,
+          0.08747766470552067,
+          0.03194396350474429
         ],
-        "neg_efe": -0.09835108626896255,
-        "policy_probability": 0.9985412184150483,
-        "pymdp_neg_efe": -0.0983511209487915,
-        "pymdp_policy_probability": 0.9985412359237671
+        "neg_efe": -0.20692126020726653,
+        "policy_probability": 0.9995993181605437,
+        "pymdp_neg_efe": -0.2069215476512909,
+        "pymdp_policy_probability": 0.999599277973175
       },
       {
         "index": 1,
         "action_label": "Challenge and request fresh signed proof",
         "predicted_next_state": [
-          0.690063631683588,
-          0.19683495007455348,
-          0.1131013847142458
+          0.6970407049357892,
+          0.19510079629719257,
+          0.10785849504172802
         ],
         "predicted_observation": [
-          0.48421534829288715,
-          0.23113142872750758,
-          0.28465318945199247
+          0.5446183357968927,
+          0.2001198915526271,
+          0.25526176892519
         ],
-        "expected_utility": -0.593553217677027,
+        "expected_utility": -0.8178772290694716,
         "expected_utility_terms": [
-          -1.2589599055615066,
-          -0.04622628574550152,
-          0.7116329736299811
+          -1.416007673071921,
+          -0.04002397831052543,
+          0.6381544223129749
         ],
-        "info_gain": 0.12047008716437704,
+        "info_gain": 0.15672450940680482,
         "info_gain_terms": [
           [
-            0.10575752101112118,
-            -0.04843430447880887,
-            -0.02825937049017857
+            0.12246765466245878,
+            -0.048356952063293004,
+            -0.03401171041934965
           ],
           [
-            -0.03487461577750345,
-            0.10503587851150627,
-            -0.0046361286866119684
+            -0.03888029373995715,
+            0.12041321592094921,
+            -0.0028867413534426193
           ],
           [
-            -0.019629704767280546,
-            -0.005090166002799643,
-            0.05060097784493265
+            -0.021609835215937668,
+            -0.0038612103781563837,
+            0.0634503819935333
           ]
         ],
         "info_gain_by_observation": [
-          0.05125320046633719,
-          0.05151140802989775,
-          0.01770547866814211
+          0.061977525706563966,
+          0.06819505347949982,
+          0.026551930220741024
         ],
-        "neg_efe": -0.47308313051264994,
-        "policy_probability": 0.0013920315532047504,
-        "pymdp_neg_efe": -0.4730830192565918,
-        "pymdp_policy_probability": 0.0013920351630076766
+        "neg_efe": -0.6611527196626668,
+        "policy_probability": 0.00039056247719183586,
+        "pymdp_neg_efe": -0.661152720451355,
+        "pymdp_policy_probability": 0.00039056435343809426
       },
       {
         "index": 2,
         "action_label": "Verify signed delegation and enforce limits",
         "predicted_next_state": [
-          0.7985065661370755,
-          0.10526091635227203,
-          0.09623248398303987
+          0.8067934635281563,
+          0.10356789395213127,
+          0.08963863879442216
         ],
         "predicted_observation": [
-          0.5330869640976191,
-          0.19016409786045552,
-          0.2767489045143128
+          0.6013253731399775,
+          0.1550909070521593,
+          0.24358371608257295
         ],
-        "expected_utility": -0.732186664940119,
+        "expected_utility": -0.9855048613679409,
         "expected_utility_terms": [
-          -1.3860261066538098,
-          -0.038032819572091106,
-          0.6918722612857819
+          -1.5634459701639414,
+          -0.03101818141043186,
+          0.6089592902064324
         ],
-        "info_gain": 0.08432836702358698,
+        "info_gain": 0.11110368870797993,
         "info_gain_terms": [
           [
-            0.07477346653204563,
-            -0.034235404451045316,
-            -0.02730349915905306
+            0.08581128899930453,
+            -0.03540542569638174,
+            -0.03181078840725443
           ],
           [
-            -0.020269223190506683,
-            0.06808082643100105,
-            -0.0017085462862632705
+            -0.022485861405650523,
+            0.07923251107316807,
+            -0.0003684141145050751
           ],
           [
-            -0.018737671898388816,
-            -0.0009514980949431012,
-            0.04467991714074056
+            -0.019735179897142678,
+            0.0004469364333802202,
+            0.05541862172306155
           ]
         ],
         "info_gain_by_observation": [
-          0.035766571443150125,
-          0.03289392388501263,
-          0.015667871695424225
+          0.043590247696511326,
+          0.044274021810166556,
+          0.023239419201302042
         ],
-        "neg_efe": -0.6478582979165319,
-        "policy_probability": 6.675003174699164e-05,
-        "pymdp_neg_efe": -0.6478581428527832,
-        "pymdp_policy_probability": 6.675026088487357e-05
+        "neg_efe": -0.874401172659961,
+        "policy_probability": 1.0119362264355423e-05,
+        "pymdp_neg_efe": -0.8744009733200073,
+        "pymdp_policy_probability": 1.0119440048583783e-05
       }
     ],
     "selected_action_index": 0,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Deny or require manual approval",
-    "max_abs_efe_error": 1.550637487301998e-07,
-    "max_abs_policy_probability_error": 1.7508718808123547e-08,
-    "interpretation": "At t=0 the observation o_0='Verification failure' (C=-2.6000) updates the prior D=(0.6600, 0.2100, 0.1300) to q_0=(0.8681, 0.0713, 0.0607). Action u_0='Deny or require manual approval' has the highest computed policy probability (0.998541), combining EU=-0.255622 and IG=+0.157271 (neg-EFE=-0.098351). The sampled action was the same, u_0='Deny or require manual approval' (policy probability 0.998541). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 2.874440243605392e-07,
+    "max_abs_policy_probability_error": 4.018736865507577e-08,
+    "interpretation": "At t=0 the observation o_0='Verification failure' (C=-2.6000) updates the prior D=(0.6600, 0.2100, 0.1300) to q_0=(0.8787, 0.0719, 0.0494). Action u_0='Deny or require manual approval' has the highest computed policy probability (0.999599), combining EU=-0.406943 and IG=+0.200022 (neg-EFE=-0.206921). The sampled action was the same, u_0='Deny or require manual approval' (policy probability 0.999599). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Verification failure",
     "predicted_next_state": [
-      0.42363172642886643,
-      0.42527788050472737,
-      0.15109035953879357
+      0.42566755510866644,
+      0.4248535544425249,
+      0.14947888672351836
     ],
     "predicted_observation": [
-      0.3639360103651882,
-      0.333165877109766,
-      0.3028980789974332
+      0.4043367057204246,
+      0.312898438963294,
+      0.282764851590991
     ],
     "unnormalized_posterior": [
-      0.2626516703858972,
-      0.06804446088075639,
-      0.03323987909853458
+      0.29796728857606647,
+      0.07647363979965448,
+      0.029895777344703674
     ],
     "posterior_q1": [
-      0.7216973943368282,
-      0.18696820029564484,
-      0.09133440536752693
+      0.7369286150886671,
+      0.18913355804142987,
+      0.073937826869903
     ],
     "pymdp_q1": [
-      0.7216973900794983,
-      0.18696822226047516,
-      0.09133438766002655
+      0.7369286417961121,
+      0.18913356959819794,
+      0.07393781840801239
     ],
-    "max_abs_belief_error": 2.196483031569052e-08,
-    "interpretation": "At t=1, action u_0='Deny or require manual approval' predicts p_1=(0.4236, 0.4253, 0.1511); observation o_0='Verification failure' gives unnormalized q_1=(0.2627, 0.0680, 0.0332)/ 0.363936 = (0.7217, 0.1870, 0.0913), matching PyMDP beliefs[1] to max |Δ| = 2.196e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 2.6707444922280388e-08,
+    "interpretation": "At t=1, action u_0='Deny or require manual approval' predicts p_1=(0.4257, 0.4249, 0.1495); observation o_0='Verification failure' gives unnormalized q_1=(0.2980, 0.0765, 0.0299)/ 0.404337 = (0.7369, 0.1891, 0.0739), matching PyMDP beliefs[1] to max |Δ| = 2.671e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

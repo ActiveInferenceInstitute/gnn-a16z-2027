@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M43: Lab-to-Medi
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Pitch labs directly`, `Extend originals format`, and `Collaborate with MTS`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.787084, 0.201144, 0.0117726)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.798138, 0.190223, 0.0116395)
 \qquad \text{(M43.1)}
 $$
 
@@ -94,18 +94,18 @@ $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Weak demand signal” (index 0, C = -2.100); the prior is `D = (0.6000, 0.2600, 0.1400)` and the posterior after that observation is `q0 = (0.7871, 0.2011, 0.0118)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.767. Values are copied from [`evidence/worked_examples/M43.json`](../../evidence/worked_examples/M43.json).
+At `t = 0` the observation is `o0` — “Weak demand signal” (index 0, C = -2.100); the prior is `D = (0.6000, 0.2600, 0.1400)` and the posterior after that observation is `q0 = (0.7981, 0.1902, 0.0116)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.785. Values are copied from [`evidence/worked_examples/M43.json`](../../evidence/worked_examples/M43.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **u0 — Pitch labs directly** (selected) | (0.301, 0.529, 0.170) | (0.487, 0.334, 0.179) | -0.443 | +0.216 | -0.227 | 0.300 | 0.5590 | yes (max \|Δ\| = 6.52e-07) |
-| u1 — Extend originals format | (0.518, 0.282, 0.200) | (0.544, 0.262, 0.194) | -0.564 | +0.253 | -0.311 | 0.420 | 0.2050 | yes (max \|Δ\| = 1.12e-07) |
-| u2 — Collaborate with MTS | (0.411, 0.407, 0.182) | (0.517, 0.298, 0.184) | -0.512 | +0.235 | -0.277 | 0.280 | 0.2359 | yes (max \|Δ\| = 7.49e-07) |
+| **u0 — Pitch labs directly** (selected) | (0.303, 0.530, 0.166) | (0.484, 0.339, 0.177) | -0.441 | +0.226 | -0.215 | 0.300 | 0.6273 | yes (max \|Δ\| = 5.25e-07) |
+| u1 — Extend originals format | (0.523, 0.280, 0.196) | (0.552, 0.257, 0.191) | -0.591 | +0.265 | -0.326 | 0.420 | 0.1486 | yes (max \|Δ\| = 2.09e-08) |
+| u2 — Collaborate with MTS | (0.415, 0.407, 0.179) | (0.520, 0.298, 0.182) | -0.523 | +0.248 | -0.275 | 0.280 | 0.2241 | yes (max \|Δ\| = 4.74e-07) |
 
-Highest policy probability at t = 0: u0 — Pitch labs directly, `q(π=u0) = 0.5590`, with EU = -0.443, IG = +0.216, and neg-EFE = -0.227 (neg-EFE = EU + IG).
-Sampled action at t = 0: u0 — Pitch labs directly (matches highest-probability action: yes). Max |Δneg-EFE| = 1.48e-07; max |Δq(π)| = 7.49e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u0 — Pitch labs directly, `q(π=u0) = 0.6273`, with EU = -0.441, IG = +0.226, and neg-EFE = -0.215 (neg-EFE = EU + IG).
+Sampled action at t = 0: u0 — Pitch labs directly (matches highest-probability action: yes). Max |Δneg-EFE| = 9.04e-08; max |Δq(π)| = 5.25e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u0` (“Pitch labs directly”) and observation `o0` (“Weak demand signal”), the predicted next state is `p1 = (0.3014, 0.5288, 0.1698)`, the unnormalized update is `(0.2351, 0.2432, 0.0085)`, and the posterior is `q1 = (0.4829, 0.4996, 0.0174)`. PyMDP's committed `simulation.beliefs[1]` is `(0.4829, 0.4996, 0.0174)`, with maximum absolute error 4.52e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u0` (“Pitch labs directly”) and observation `o0` (“Weak demand signal”), the predicted next state is `p1 = (0.3034, 0.5303, 0.1662)`, the unnormalized update is `(0.2427, 0.2334, 0.0083)`, and the posterior is `q1 = (0.5011, 0.4817, 0.0172)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5011, 0.4817, 0.0172)`, with maximum absolute error 5.63e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,7 +115,7 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The editor cannot directly observe whether a lab's research is unmediated s0, has access in progress s1, or has realized distribution access s2, and must infer the stage from noisy audience signals: weak demand o0, early engagement o1, and strong demand proof o2. The stage is uncertain because an in-progress lab can look weak while packaging stalls or look like early engagement, a single spike can look like strong proof, and follow-up pieces can decay into early or weak signals.
+The editor cannot directly observe whether a lab's research is unmediated s0, has access in progress s1, or has realized distribution access s2, and must infer the stage from noisy audience signals: weak demand o0, early engagement o1, and strong demand proof o2. The stage is uncertain because a slow in-progress lab can look weak or show early engagement, a single spike can look like strong proof, and follow-up pieces can decay into early or weak signals.
 
 ### Epistemic value
 
@@ -127,7 +127,7 @@ C=(-2.1, 0.5, 2.3) prefers strong demand proof o2 over early engagement o1 over 
 
 ### Policy reading
 
-Design intent: pitch labs directly when research is unmediated s0, extend the originals format when engagement is in progress s1 to convert it into strong proof, and collaborate with MTS once distribution access is realized s2; fall back when format saturation or weak demand pulls belief down. Observed seed-0 illustrative rollout: observations 001220012001 and actions [0,1,1,2,2,1,1,1,2,1,1,1] with counts u0/direct-pitch=1, u1/originals=8, u2/MTS=3 (max single-action share 0.667, preference gain 0.417); all seeds 0-4 pass thresholds in the revised matrices.
+Design intent: pitch labs directly when research is unmediated s0, extend the originals format when engagement is in progress s1 to convert it into strong proof, and collaborate with MTS once distribution access is realized s2; fall back when format saturation or weak demand pulls belief down. Observed seed-0 illustrative rollout: observations 001220012001 and actions [0,1,1,2,2,1,0,1,2,1,0,1] with counts u0/direct-pitch=3, u1/originals=6, u2/MTS=3 (max single-action share 0.500, preference gain 0.435); all seeds 0-4 pass thresholds in the v5 matrices.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: pitch labs directly when research is unmediated s0, extend the or
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Pitch labs directly = 1; u1 Extend originals format = 8; u2 Collaborate with MTS = 3 |
+| Action counts (seed 0) | u0 Pitch labs directly = 3; u1 Extend originals format = 6; u2 Collaborate with MTS = 3 |
 | Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.750 |
-| Max single-action share | 0.667 |
-| Preference gain | +0.417 |
-| Mean chosen expected utility (EU) | 0.054 |
+| Normalized action entropy | 0.946 |
+| Max single-action share | 0.500 |
+| Preference gain | +0.435 |
+| Mean chosen expected utility (EU) | 0.097 |
 | Mean chosen information gain (IG) | 0.295 |
-| Mean chosen neg-EFE | 0.349 |
-| Policy entropy (normalized mean) | 0.832 |
-| Belief entropy, initial → final | 0.513 → 0.943 (reduction -0.431) |
+| Mean chosen neg-EFE | 0.391 |
+| Policy entropy (normalized mean) | 0.785 |
+| Belief entropy, initial → final | 0.498 → 0.718 (reduction -0.220) |
 | EFE recomputation max abs error | 2.32e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.667 ≤ 0.8); preference-gain check met (PG +0.417 > 0); EFE-consistency check met (max |Δneg-EFE| 2.32e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +0.435 > 0); EFE-consistency check met (max |Δneg-EFE| 2.32e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,10 +161,10 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 2 | 3 |
-| Max single-action share (behavioral criterion) | 0.500 (met) | 0.667 (met) |
-| Normalized action entropy | 0.631 | 0.750 |
-| Preference gain (raw nats) | +0.765 | +0.417 |
-| Mean chosen EU (raw nats) | 0.899 | 0.054 |
+| Max single-action share (behavioral criterion) | 0.500 (met) | 0.500 (met) |
+| Normalized action entropy | 0.631 | 0.946 |
+| Preference gain (raw nats) | +0.765 | +0.435 |
+| Mean chosen EU (raw nats) | 0.899 | 0.097 |
 | Mean chosen IG | 0.158 | 0.295 |
 
 Per-model analysis: [`evidence/active_inference/M43.json`](../../evidence/active_inference/M43.json). Recomputed from `evidence/models/M43/extracted.json`, `evidence/models/M43/simulation.json`.
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M43.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.512–0.981 (mean 0.756); preference gain +0.351–+2.467 (mean +0.914); max action share 0.417–0.750 (mean 0.633).
+Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.579–0.946 (mean 0.797); preference gain +0.435–+2.485 (mean +0.975); max action share 0.500–0.667 (mean 0.600).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 1 / 8 / 3 | 3 | 0.750 | +0.417 | 0.667 | met |
-| 1 | 3 / 5 / 4 | 3 | 0.981 | +0.351 | 0.417 | met |
-| 2 | 1 / 8 / 3 | 3 | 0.750 | +0.851 | 0.667 | met |
-| 3 | 2 / 8 / 2 | 3 | 0.790 | +0.484 | 0.667 | met |
-| 4 | 0 / 3 / 9 | 2 | 0.512 | +2.467 | 0.750 | met |
+| 0 | 3 / 6 / 3 | 3 | 0.946 | +0.435 | 0.500 | met |
+| 1 | 2 / 6 / 4 | 3 | 0.921 | +0.585 | 0.500 | met |
+| 2 | 1 / 8 / 3 | 3 | 0.750 | +0.868 | 0.667 | met |
+| 3 | 2 / 8 / 2 | 3 | 0.790 | +0.502 | 0.667 | met |
+| 4 | 0 / 4 / 8 | 2 | 0.579 | +2.485 | 0.667 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Pitch labs directly | u1 — Extend originals format | u2 — Collaborate with MTS |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 78 (33.8%) | 77 (33.3%) | 76 (32.9%) |
-| Best-IG grid points | 8 | 185 | 38 |
-| Observed seed-0 action counts | 1 | 8 | 3 |
+| Policy-argmax grid points (of 231) | 85 (36.8%) | 72 (31.2%) | 74 (32.0%) |
+| Best-IG grid points | 9 | 191 | 31 |
+| Observed seed-0 action counts | 3 | 6 | 3 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 1.000); grid-optimal actions: u0 (Pitch labs directly), u1 (Extend originals format), u2 (Collaborate with MTS); observed seed-0 actions: u0 (Pitch labs directly), u1 (Extend originals format), u2 (Collaborate with MTS); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.998); grid-optimal actions: u0 (Pitch labs directly), u1 (Extend originals format), u2 (Collaborate with MTS); observed seed-0 actions: u0 (Pitch labs directly), u1 (Extend originals format), u2 (Collaborate with MTS); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,8 +203,8 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.201 | 0.095 | -0.106 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.789 | 0.490 | -0.300 |
+| Normalized preference gain `PG / range(C)` | 0.201 | 0.099 | -0.102 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.789 | 0.499 | -0.290 |
 | Preference range `max C - min C` (raw nats) | 3.800 | 4.400 | +0.600 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
@@ -250,7 +250,7 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** An illustrative research-media editor or platform lead at an a16z-style media arm deciding how to give a research lab a distribution platform: pitch labs directly, extend the originals format, or collaborate with MTS.
 - **Preference (`C`):** C=(-2.1, 0.5, 2.3) ranks o2 strong demand proof over o1 early engagement over o0 weak demand, reflecting the essay's proven demand for science communication and the strategic access payoff of realized distribution.
-- **Dynamics (`B`):** B gives the editorial formats distinct mechanisms. Direct pitching (u0) is relationship-first: it moves unmediated s0 into access-in-progress s1 (0.56, s0 0.34, s2 0.10), deepens s1 toward realized s2 (0.42, s1 0.42, s0 0.16), and sustains s2 from s2 (0.56, s1 0.30, s0 0.14). Extending the originals format (u1) is packaging-first: mostly stalls s0 when lab access is absent (0.62 stay s0), converts engagement s1 into strong proof s2 (0.50, s1 0.36, s0 0.14), and saturates from s2 (0.46 stay s2, s1 0.38, s0 0.16). Collaborating with MTS (u2) is distribution-partner-first: slow from s0 (0.48 stay s0, s1 0.40, s2 0.12), builds from s1 (s1 0.44, s2 0.40, s0 0.16), and best sustains realized access from s2 (0.58, s1 0.32, s0 0.10).
+- **Dynamics (`B`):** B gives the editorial formats distinct mechanisms. Direct pitching (u0) is relationship-first: it moves unmediated s0 into access-in-progress s1 (0.56, s0 0.34, s2 0.10), deepens s1 toward realized s2 (0.42, s1 0.42, s0 0.16), and sustains s2 from s2 (0.56, s1 0.30, s0 0.14). Extending the originals format (u1) is packaging-first: mostly stalls s0 when lab access is absent (0.62 stay s0, s1 0.26, s2 0.12), converts engagement s1 into strong proof s2 (0.50, s1 0.36, s0 0.14), and saturates from s2 (0.46 stay s2, s1 0.38, s0 0.16). Collaborating with MTS (u2) is distribution-partner-first: slow from s0 (0.48 stay s0, s1 0.40, s2 0.12), builds from s1 (s1 0.44, s2 0.40, s0 0.16), and best sustains realized access from s2 (0.58, s1 0.32, s0 0.10).
 - **Prior (`D`):** D=(0.60, 0.26, 0.14) concentrates on unmediated research s0, reflecting the premise that labs have valuable research but need a distribution platform, while leaving mass on access in progress and realized reach so funnel stage must be inferred from demand signals.
 - **Key tradeoff:** Matching editorial effort to the lab's inferred funnel stage and access mechanism: direct pitching builds lab relationships, originals packaging converts engagement into proof but stalls without lab access and saturates realized formats, and MTS collaboration sustains distribution best but is slower from unmediated research.
 - **Horizon:** 12 steps
@@ -260,14 +260,14 @@ model card is the structured summary from `section.yaml`.
 | Index | Name | Meaning |
 | ---: | --- | --- |
 | 0 | Unmediated research | Research lab output exists but has no public media distribution, audience access, or early scouting relationship with the media platform. |
-| 1 | Access in progress | The lab is engaged with the media platform and its research is being packaged and clarified for science communication and distribution. |
+| 1 | Access in progress | The lab is engaged with the media platform and its research is being packaged and clarified for science communication and distribution; slow packaging can look like weak demand. |
 | 2 | Distribution access realized | The lab's research reaches a broad audience through the research-media platform, opening early spinout discovery, talent-scouting relationships, and brand goodwill. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Weak demand signal | Little audience engagement, awareness, or demand is visible for the lab's research, though a slow lab can look like weak demand. |
+| 0 | Weak demand signal | Little audience engagement, awareness, or demand is visible for the lab's research, though a slow in-progress lab can look like weak demand. |
 | 1 | Early engagement signal | Some audience traction or editorial progress is appearing around the research media piece, though a single spike can be over-read as strong proof. |
 | 2 | Strong demand proof | Strong audience demand or a proof point like the large Paper Club viewership cited in the essay, or a clear access payoff for the lab. |
 
@@ -278,6 +278,56 @@ model card is the structured summary from `section.yaml`.
 | 0 | Pitch labs directly | Go directly to research labs and offer them a distribution platform for their research; relationship-first, strong from unmediated research, but slow to sustain reach on its own. |
 | 1 | Extend originals format | Produce a research-media piece as an extension of the originals format; packaging-first, converts active engagement into proof, but stalls without lab access and saturates realized formats. |
 | 2 | Collaborate with MTS | Use a collaboration with MTS to publish and distribute research media; distribution-partner-first, best sustains realized reach but slower from unmediated research. |
+
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+The essay argues there is massive demand for good science communication and research media, citing Y Combinator's Paper Club series as social proof, and that the prestige bar for research media is low. It proposes research media as access: go directly to labs and give them a distribution platform for their research as an extension of originals or a collaboration with MTS, which could catch spinouts early (such as Tutor Intelligence out of MIT CSAIL and Fluid Interfaces spinouts), build early relationships to scout talent from labs like BAIR, SAIL, or the Baker Lab for funding or portco placement, and build a16z brand goodwill. The model formalizes an illustrative editor/platform lead choosing direct pitch, originals extension, or MTS collaboration under hidden lab access funnel stage; it folds the three strategic benefits into realized access and demand-proof observations and leaves out lab consent, MTS contract terms, competing media, and actual spinout/talent outcomes.
+
+### Modeling choices
+
+- Decision maker is an illustrative research-media editor or platform lead at an a16z-style media arm, matching the essay's prescription about how a media operator should approach labs.
+- States s0/s1/s2 track unmediated research, access in progress, and realized distribution access, mirroring the essay's funnel from lab without distribution to engaged packaging to broad audience; three states are the minimum to separate stage-matched editorial actions.
+- Observations o0/o1/o2 are weak demand, early engagement, and strong demand proof because the essay emphasizes audience demand and proof points; A lets slow packaging look weak and a single spike look like proof.
+- Actions direct lab pitch, originals format extension, and MTS collaboration are the exact format options named in the essay; B gives relationship-first, packaging-first, and distribution-partner-first mechanisms with saturation and slow-start side effects.
+- C ranks strong demand proof above early engagement above weak demand to reflect audience pull and access payoff; D starts mostly unmediated because labs need a platform; E carries originals-format habit, and a 12-step horizon captures editorial cycles but not multi-year lab relationships.
+
+### Parameter rationale
+
+- A entries are authored illustrative priors, never fitted or estimated: unmediated s0 reads o0 0.80, o1 0.14, o2 0.06; access-in-progress s1 reads o0 0.44, o1 0.48, o2 0.08 after the v5 refinement; realized s2 reads o0 0.05, o1 0.25, o2 0.70.
+- B mechanisms are authored illustrative priors: direct pitch u0 moves s0 to s1 .56 (s0 .34, s2 .10), moves s1 to s2 .42 (s1 .42, s0 .16), and sustains s2 .56; originals u1 stalls s0 .62, converts s1 to s2 .50 (s1 .36, s0 .14), and saturates s2 to s2 .46/s1 .38/s0 .16; MTS u2 stalls s0 .48, builds s1 to s2 .40 (s1 .44, s0 .16), and best sustains s2 .58 (s1 .32, s0 .10).
+- C=(-2.1, 0.5, 2.3) magnitudes encode the high strategic value of proven demand and realized access against the cost of weak demand; D=(0.60, 0.26, 0.14) encodes the unmediated-research prior; E=(0.30, 0.42, 0.28) encodes a media organization's originals-format habit; all illustrative rather than estimated.
+- The 12-step horizon is an authored convenience for an editorial packaging cycle and format saturation; it does not model multi-year lab relationships, MTS contracting, or portfolio outcomes.
+
+### Empirical anchors
+
+- Audience reach, views, completion, and engagement per research-media piece across lab, topic, and format, to calibrate A demand readouts and C preferences.
+- Lab participation and consent rates, time from pitch to published piece, and share of pieces produced through direct pitch, originals extension, or MTS collaboration.
+- Inbound scouting outcomes such as spinout referrals, talent relationships, portfolio-company placements, and brand mentions attributable to research-media pieces.
+- Retention of labs across episodes, audience familiarity, and competitive entry into research media, to test whether the prestige bar stays low and saturation appears.
+
+### Rival explanations
+
+- Research labs may self-publish effectively or use existing social/video channels, reducing the value of an a16z-style media platform; the model cannot distinguish distribution access from brand halo.
+- Research media may function mainly as brand marketing with weak spinout or talent-scouting returns, so strong audience demand does not imply strategic access; the model folds all benefits into realized access.
+- The prestige bar may rise as entrants crowd research media, or MTS/originals contracts may constrain lab exclusivity; the model lacks competition, quality, and contractual states.
+
+### Policy reading
+
+The policy implies a stage-matched editorial strategy: pitch labs directly when research is unmediated, package engagement through originals when access is in progress, and use MTS collaboration once distribution access is realized while expecting format saturation. For a media arm this supports acting as a lab distribution platform and experimenting with formats as access infrastructure. These implications break down if labs self-distribute, if audience demand does not convert into spinouts, talent relationships, or brand goodwill, if MTS collaboration conflicts with lab exclusivity, or if rising competition raises the quality bar.
+
+### Revision conditions
+
+- If labs show low willingness to participate or self-publish effectively, revise D/A or add a lab-bargaining/consent state.
+- If audience strong-proof observations fail to correlate with spinout discovery, talent scouting, or brand outcomes, decouple strategic-access benefits from demand readouts and expand observations.
+- If MTS or originals contractual economics dominate format choice, add format-economics and exclusivity states rather than collapsing them into transitions.
+- If competition raises the prestige bar or research media saturates, add quality or saturation dynamics to the state space.
 
 ## Interoperability
 
@@ -313,11 +363,11 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP, revised in v4/v4.1 to give direct pitching, originals packaging, and MTS collaboration distinct state-contingent mechanisms and a unique seed-0 trace; it is not an empirical forecast or a test of the thesis.
+- This is a coarse 3x3x3 categorical POMDP, revised in v4/v5 to give direct pitching, originals packaging, and MTS collaboration distinct state-contingent mechanisms and sharper demand readouts; it is not an empirical forecast or a test of the thesis.
 - The model compresses the proposal into three media actions and three funnel states; the source's three benefits (spinout discovery, talent scouting, and brand goodwill) are folded into realized access rather than modeled as separate states.
 - Matrix entries are illustrative priors chosen to encode qualitative claims, not estimates fitted to audience, viewership, or lab data; the 160k+ views cited in the source is a source example, not a modeled measurement.
 - Belief entropy is not assumed to fall monotonically because noisy demand signals and format saturation can widen the posterior; all reported rollout diagnostics come from seeded illustrative runs and are not empirical estimates.
-- The v4.1 revision makes in-progress labs noisy between weak demand and early engagement with rare strong-proof spikes, preventing overlap with other models' seed-0 traces; preference values and transitions remain explicit illustrative priors and exact t=0/t=1 values are generated in evidence.
+- The v5.0.0 enrichment sharpens unmediated versus in-progress demand readouts in A and adds a structured scholarship rationale; preference values and transitions remain explicit illustrative priors and exact t=0/t=1 values are generated in evidence.
 
 ## Evidence
 

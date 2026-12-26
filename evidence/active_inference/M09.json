@@ -19,16 +19,16 @@
     "actions": [
       0,
       0,
-      2,
-      2,
-      2,
+      0,
+      0,
+      0,
       0,
       0,
       1,
       2,
       1,
       0,
-      1
+      0
     ],
     "observations": [
       0,
@@ -45,9 +45,9 @@
       2
     ],
     "action_counts": [
-      5,
-      3,
-      4
+      9,
+      2,
+      1
     ],
     "observation_counts": [
       5,
@@ -55,22 +55,22 @@
       5
     ],
     "distinct_actions": 3,
-    "max_action_share": 0.4166666666666667,
-    "action_entropy_normalized": 0.9808340377961401,
-    "action_switch_rate": 0.6363636363636364,
+    "max_action_share": 0.75,
+    "action_entropy_normalized": 0.6567045482143385,
+    "action_switch_rate": 0.36363636363636365,
     "mean_observed_preference": 0.08749999999999997,
-    "prior_expected_preference": -0.5938800000000001,
-    "preference_gain": 0.6813800000000001,
-    "mean_chosen_expected_utility": 0.293125077232318,
-    "mean_chosen_info_gain": 0.19147602501753325,
-    "mean_chosen_neg_efe": 0.48460110224985126,
-    "policy_entropy_normalized_mean": 0.5739211790286501,
-    "max_policy_prob_mean": 0.6635540574789047,
-    "belief_entropy_initial": 0.5430840924463793,
-    "belief_entropy_final": 0.5967580575669941,
-    "belief_entropy_mean": 0.7187395252283085,
-    "belief_entropy_reduction": -0.05367396512061473,
-    "efe_recomputation_max_abs_error": 2.658062193128252e-07,
+    "prior_expected_preference": -0.6234800000000001,
+    "preference_gain": 0.7109800000000002,
+    "mean_chosen_expected_utility": 0.20851361543079217,
+    "mean_chosen_info_gain": 0.17102684406101845,
+    "mean_chosen_neg_efe": 0.37954045949181064,
+    "policy_entropy_normalized_mean": 0.5871977795672871,
+    "max_policy_prob_mean": 0.648270937303702,
+    "belief_entropy_initial": 0.5883033634137329,
+    "belief_entropy_final": 0.6012526998734593,
+    "belief_entropy_mean": 0.7452593109455296,
+    "belief_entropy_reduction": -0.012949336459726402,
+    "efe_recomputation_max_abs_error": 2.0628260588573255e-07,
     "gamma": 16.0,
     "checks": {
       "distinct_actions": true,

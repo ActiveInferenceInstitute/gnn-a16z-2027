@@ -58,18 +58,18 @@
       ],
       [
         [
-          0.66,
-          0.12,
+          0.7,
+          0.1,
           0.16
         ],
         [
-          0.26,
           0.22,
+          0.18,
           0.3
         ],
         [
           0.08,
-          0.66,
+          0.72,
           0.54
         ]
       ]
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Phase-Infinity Evidence Loop",
-    "model_annotation": "A categorical Active Inference model of Julie Yoo's Phase ∞ science-plus-services convergence idea, in which the decision maker is a healthcare product or services company leader deciding whether to keep a siloed product handoff, mine real-world health data, or build the Phase ∞ evidence bridge. Hidden state s[0] is a siloed handoff, s[1] is real-world signal captured, and s[2] is a perpetual evidence-generation machine; observations o[0] are a blind handoff, o[1] is a real-world signal, and o[2] is validated real-world evidence. Actions u[0] keep siloed handoff (preserving the approved product-to-care handoff and existing direct-to-patient channels without new evidence infrastructure), u[1] mine real-world data with consent, security, and privacy, and u[2] build the Phase ∞ bridge embedding research in everyday care. Readouts are noisy: real-world signals can appear in a siloed state through existing direct-to-patient channels (o[1] 0.24 in s[0]), validated evidence is rare even after signal capture until endpoints are embedded (o[2] 0.07 in s[1]), and even a perpetual evidence machine can look blind when consent or endpoints fail (o[0] 0.20 in s[2]) while still often showing real-world signal (o[1] 0.18). The log-preference vector C = (-1.7, 0.35, 1.75) favors validated real-world evidence over real-world signal over blind handoff, the prior D = (0.68, 0.20, 0.12) starts mostly siloed, and the habit prior E = (0.50, 0.24, 0.26) tilts toward the familiar siloed handoff; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
+    "model_annotation": "A categorical Active Inference model of Julie Yoo's Phase ∞ science-plus-services convergence idea, in which the decision maker is a healthcare product or services company leader deciding whether to keep a siloed product handoff, mine real-world health data, or build the Phase ∞ evidence bridge. Hidden state s[0] is a siloed handoff, s[1] is real-world signal captured, and s[2] is a perpetual evidence-generation machine; observations o[0] are a blind handoff, o[1] is a real-world signal, and o[2] is validated real-world evidence. Actions u[0] keep siloed handoff (preserving the approved product-to-care handoff and existing direct-to-patient channels without new evidence infrastructure), u[1] mine real-world data with consent, security, and privacy, and u[2] build the Phase ∞ bridge embedding research in everyday care; premature bridge-building from a siloed start mostly stalls (u[2] s[0]->s[0] 0.70), but once real-world signal is captured it converts strongly into a perpetual evidence loop (u[2] s[1]->s[2] 0.72). Readouts are noisy: real-world signals can appear in a siloed state through existing direct-to-patient channels (o[1] 0.24 in s[0]), validated evidence is rare even after signal capture until endpoints are embedded (o[2] 0.07 in s[1]), and even a perpetual evidence machine can look blind when consent or endpoints fail (o[0] 0.20 in s[2]) while still often showing real-world signal (o[1] 0.18). The log-preference vector C = (-1.7, 0.35, 1.75) favors validated real-world evidence over real-world signal over blind handoff, the prior D = (0.68, 0.20, 0.12) starts mostly siloed, and the habit prior E = (0.50, 0.24, 0.26) tilts toward the familiar siloed handoff; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -347,18 +347,18 @@
         ],
         [
           [
-            0.66,
-            0.12,
+            0.7,
+            0.1,
             0.16
           ],
           [
-            0.26,
             0.22,
+            0.18,
             0.3
           ],
           [
             0.08,
-            0.66,
+            0.72,
             0.54
           ]
         ]
@@ -495,18 +495,18 @@
         ],
         [
           [
-            0.66,
-            0.12,
+            0.7,
+            0.1,
             0.16
           ],
           [
-            0.26,
             0.22,
+            0.18,
             0.3
           ],
           [
             0.08,
-            0.66,
+            0.72,
             0.54
           ]
         ]

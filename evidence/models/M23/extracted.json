@@ -6,19 +6,19 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.58,
-        0.1,
+        0.54,
+        0.12,
         0.02
       ],
       [
-        0.26,
+        0.3,
         0.48,
-        0.2
+        0.18
       ],
       [
         0.16,
-        0.42,
-        0.78
+        0.4,
+        0.8
       ]
     ],
     "B_matrix": [
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Containment-and-Monitor Gate",
-    "model_annotation": "This is a compact categorical Active Inference model of the AI-safety-as-security thesis in \"AI Safety becomes AI Security\": the decision maker is an AI product or engineering lead deciding how to gate an LLM or agent deployment as tool access expands. Hidden states track safety posture: s[0] uncontained and unmonitored, s[1] contained and monitored with residual uncertainty, and s[2] verified safe deployment with containment, model security, and monitoring integrated. Observations are noisy telemetry readouts: o[0] unexpected behavior or an escape signal, o[1] contained operation with residual uncertainty, and o[2] verified safe operation, where an uncontained unmonitored agent often looks benign (o1 0.26 and o2 0.16) because failures can be silent without instrumentation. Actions differ in mechanism: u[0] shipping with broad tool access is dangerous from an uncontained s0 and erodes monitored containment from s1, but realizes the value of a verified safe deployment s2; u[1] containing and monitoring restricts and instruments the agent, rescuing s0 into monitored containment and sustaining s1/s2; u[2] testing and hardening is weak before containment, converts monitored s1 into verified safe s2, and re-testing a verified deployment can disturb assurance. C=(-3.0, 0.5, 2.8) ranks verified safe operation above contained uncertainty above unexpected behavior, D=(0.62, 0.26, 0.12) starts mostly uncontained and unmonitored, E=(0.46, 0.34, 0.20) reflects shipping-velocity bias, and the intended gate contains and monitors while uncontained, tests and hardens once monitored, and ships with broad access only after safety is verified; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI safety practice.",
+    "model_annotation": "This is a compact categorical Active Inference model of the AI-safety-as-security thesis in \"AI Safety becomes AI Security\": the decision maker is an AI product or engineering lead deciding how to gate an LLM or agent deployment as tool access expands. Hidden states track safety posture: s[0] uncontained and unmonitored, s[1] contained and monitored with residual uncertainty, and s[2] verified safe deployment with containment, model security, and monitoring integrated. Observations are noisy telemetry readouts: o[0] unexpected behavior or an escape signal, o[1] contained operation with residual uncertainty, and o[2] verified safe operation, where an uncontained unmonitored agent often looks benign (o1 0.30 and o2 0.16) because failures can be silent without instrumentation. Actions differ in mechanism: u[0] shipping with broad tool access is dangerous from an uncontained s0 and erodes monitored containment from s1, but realizes the value of a verified safe deployment s2; u[1] containing and monitoring restricts and instruments the agent, rescuing s0 into monitored containment and sustaining s1/s2; u[2] testing and hardening is weak before containment, converts monitored s1 into verified safe s2, and re-testing a verified deployment can disturb assurance. C=(-3.0, 0.5, 2.8) ranks verified safe operation above contained uncertainty above unexpected behavior, D=(0.62, 0.26, 0.12) starts mostly uncontained and unmonitored, E=(0.46, 0.34, 0.20) reflects shipping-velocity bias, and the intended gate contains and monitors while uncontained, tests and hardens once monitored, and ships with broad access only after safety is verified; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI safety practice.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,19 +295,19 @@
     "matrices": {
       "A": [
         [
-          0.58,
-          0.1,
+          0.54,
+          0.12,
           0.02
         ],
         [
-          0.26,
+          0.3,
           0.48,
-          0.2
+          0.18
         ],
         [
           0.16,
-          0.42,
-          0.78
+          0.4,
+          0.8
         ]
       ],
       "B": [
@@ -443,19 +443,19 @@
     "initial_parameterization": {
       "A": [
         [
-          0.58,
-          0.1,
+          0.54,
+          0.12,
           0.02
         ],
         [
-          0.26,
+          0.3,
           0.48,
-          0.2
+          0.18
         ],
         [
           0.16,
-          0.42,
-          0.78
+          0.4,
+          0.8
         ]
       ],
       "B": [

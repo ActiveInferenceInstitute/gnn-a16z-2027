@@ -85,9 +85,9 @@
       0.18
     ],
     "E_vector": [
-      0.55,
-      0.26,
-      0.19
+      0.48,
+      0.28,
+      0.24
     ],
     "state_variables": [
       {
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Scientist-Trace R&D Learner",
-    "model_annotation": "A categorical Active Inference model of Lisha Li's 'model the scientist, not just the science' thesis, in which the decision maker is an R&D platform or AI-for-science lead choosing how to invest in modeling nature, collecting expert R&D traces, and running closed-loop experimental programs. Hidden state s[0] is nature-only modeling, s[1] is a trace-trained R&D apprentice, and s[2] is a closed-loop R&D runner; observations o[0] are a physical-experiment bottleneck, o[1] is trace-trained progress, and o[2] are R&D outcome gains such as fab yields or shorter drug cycles. Actions u[0] model nature only, u[1] collect and train on expert traces, and u[2] run closed-loop R&D. Observation noise reflects real R&D confounding and physical bottlenecks: outcome gains can arise from unrelated process engineering in s[0] (o[2] 0.28), trace-trained progress is noisy across states (0.18/0.54/0.40), and even a closed-loop runner still hits physical-experiment bottlenecks (o[0] 0.16 in s[2]) with only o[2] 0.44 confirmed outcome gains. The log-preference vector C = (-2.3, 0.25, 2.4) ranks outcome gains above trace-trained progress above bottleneck, the prior D = (0.56, 0.26, 0.18) starts mostly in nature-only modeling, and the habit prior E = (0.55, 0.26, 0.19) strongly favors the familiar nature-modeling default; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
+    "model_annotation": "A categorical Active Inference model of Lisha Li's 'model the scientist, not just the science' thesis, in which the decision maker is an R&D platform or AI-for-science lead choosing how to invest in modeling nature, collecting expert R&D traces, and running closed-loop experimental programs. Hidden state s[0] is nature-only modeling, s[1] is a trace-trained R&D apprentice, and s[2] is a closed-loop R&D runner; observations o[0] are a physical-experiment bottleneck, o[1] is trace-trained progress, and o[2] are R&D outcome gains such as fab yields or shorter drug cycles. Actions u[0] model nature only, u[1] collect and train on expert traces, and u[2] run closed-loop R&D. Observation noise reflects real R&D confounding and physical bottlenecks: outcome gains can arise from unrelated process engineering in s[0] (o[2] 0.28), trace-trained progress is noisy across states (0.18/0.54/0.40), and even a closed-loop runner still hits physical-experiment bottlenecks (o[0] 0.16 in s[2]) with only o[2] 0.44 confirmed outcome gains. The log-preference vector C = (-2.3, 0.25, 2.4) ranks outcome gains above trace-trained progress above bottleneck, the prior D = (0.56, 0.26, 0.18) starts mostly in nature-only modeling, and the habit prior E = (0.48, 0.28, 0.24) still tilts toward the familiar nature-modeling default but gives trace collection and closed-loop exploration meaningful weight rather than acting as a pure status-quo habit; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -374,9 +374,9 @@
         0.18
       ],
       "E": [
-        0.55,
-        0.26,
-        0.19
+        0.48,
+        0.28,
+        0.24
       ]
     },
     "matrix_provenance": {
@@ -522,9 +522,9 @@
         0.18
       ],
       "E": [
-        0.55,
-        0.26,
-        0.19
+        0.48,
+        0.28,
+        0.24
       ]
     },
     "model_kind": "discrete",
@@ -553,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=physical bottleneck: experiments slow and expensive, model predictions do not speed R&D outcomes, o[1]=trace-trained progress: better expert judgment on R&D sequences and use of experimental feedback,\n# o[2]=R&D outcome gains: higher fab yields or shorter drug cycles, plus new mechanistic data (can be confounded); s[0]=nature-only modeling: predicts proteins, materials, or cells but lacks expert R&D process knowledge,\n# s[1]=trace-trained R&D apprentice: learned from expert traces, can interpret results and propose next steps, s[2]=closed-loop R&D runner: iterative programs with experimental feedback and expert grading feeding back.\n# B[u, s_next, s_prev] = P(s_next | s_prev, u) for u[0]=model nature only: train foundation models on natural-world data (proteins, materials, cells),\n# u[1]=collect and train on expert R&D traces from notebooks, instrument logs, simulations with expert grading, u[2]=run closed-loop R&D, feeding experimental outcomes back into training.\n# Prediction: q(s') = B[u] q(s), i.e. q(s') = sum_s B[u, s', s] q(s), and q(o | u) = A q(s') = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observation o_t (likelihood row A[o_t, :]):\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o] = -2.30 q(o0 | u) + 0.25 q(o1 | u) + 2.40 q(o2 | u).\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u), where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.55, 0.26, 0.19)} and gamma = 16.\n# (Explicit E weighting: log E[u] is added to gamma * neg-EFE(u) before normalizing.)\n# Mechanism: collecting expert traces u[1] is the entry investment from nature-only s[0];\n# closed-loop R&D u[2] converts trace-trained s[1] into s[2]; modeling nature u[0] consolidates\n# mechanisms from closed-loop s[2] but traps s[0] and erodes s[1].\n# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M14.json and the manuscript table."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=physical bottleneck: experiments slow and expensive, model predictions do not speed R&D outcomes, o[1]=trace-trained progress: better expert judgment on R&D sequences and use of experimental feedback,\n# o[2]=R&D outcome gains: higher fab yields or shorter drug cycles, plus new mechanistic data (can be confounded); s[0]=nature-only modeling: predicts proteins, materials, or cells but lacks expert R&D process knowledge,\n# s[1]=trace-trained R&D apprentice: learned from expert traces, can interpret results and propose next steps, s[2]=closed-loop R&D runner: iterative programs with experimental feedback and expert grading feeding back.\n# B[u, s_next, s_prev] = P(s_next | s_prev, u) for u[0]=model nature only: train foundation models on natural-world data (proteins, materials, cells),\n# u[1]=collect and train on expert R&D traces from notebooks, instrument logs, simulations with expert grading, u[2]=run closed-loop R&D, feeding experimental outcomes back into training.\n# Prediction: q(s') = B[u] q(s), i.e. q(s') = sum_s B[u, s', s] q(s), and q(o | u) = A q(s') = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observation o_t (likelihood row A[o_t, :]):\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o] = -2.30 q(o0 | u) + 0.25 q(o1 | u) + 2.40 q(o2 | u).\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u), where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.48, 0.28, 0.24)} and gamma = 16.\n# (Explicit E weighting: log E[u] is added to gamma * neg-EFE(u) before normalizing.)\n# Mechanism: collecting expert traces u[1] is the entry investment from nature-only s[0];\n# closed-loop R&D u[2] converts trace-trained s[1] into s[2]; modeling nature u[0] consolidates\n# mechanisms from closed-loop s[2] but traps s[0] and erodes s[1].\n# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M14.json and the manuscript table."
   },
   "error": null,
   "meta": {

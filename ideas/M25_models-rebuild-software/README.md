@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M25: Specificati
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Patch vulnerabilities`, `Rebuild from formal specification`, and `Design isolation mechanism`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.898876, 0.0192616, 0.081862)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.88189, 0.0188976, 0.0992126)
 \qquad \text{(M25.1)}
 $$
 
@@ -94,18 +94,18 @@ $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Vulnerability or attack exposure” (index 0, C = -2.500); the prior is `D = (0.6400, 0.1200, 0.2400)` and the posterior after that observation is `q0 = (0.8989, 0.0193, 0.0819)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.700. Values are copied from [`evidence/worked_examples/M25.json`](../../evidence/worked_examples/M25.json).
+At `t = 0` the observation is `o0` — “Vulnerability or attack exposure” (index 0, C = -2.500); the prior is `D = (0.6400, 0.1200, 0.2400)` and the posterior after that observation is `q0 = (0.8819, 0.0189, 0.0992)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.728. Values are copied from [`evidence/worked_examples/M25.json`](../../evidence/worked_examples/M25.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Patch vulnerabilities | (0.676, 0.131, 0.193) | (0.517, 0.300, 0.184) | -0.749 | +0.224 | -0.525 | 0.460 | 1.02e-09 | yes (max \|Δ\| = 1.43e-07) |
-| **u1 — Rebuild from formal specification** (selected) | (0.300, 0.562, 0.138) | (0.279, 0.247, 0.474) | +0.493 | +0.303 | +0.796 | 0.300 | 1.0000 | yes (max \|Δ\| = 1.90e-08) |
-| u2 — Design isolation mechanism | (0.338, 0.112, 0.549) | (0.339, 0.447, 0.214) | -0.178 | +0.220 | +0.042 | 0.240 | 4.63e-06 | yes (max \|Δ\| = 6.40e-09) |
+| u0 — Patch vulnerabilities | (0.674, 0.130, 0.196) | (0.524, 0.293, 0.183) | -0.771 | +0.210 | -0.560 | 0.460 | 1.10e-09 | yes (max \|Δ\| = 5.24e-08) |
+| **u1 — Rebuild from formal specification** (selected) | (0.305, 0.554, 0.142) | (0.287, 0.244, 0.469) | +0.458 | +0.297 | +0.755 | 0.300 | 1.0000 | yes (max \|Δ\| = 4.22e-08) |
+| u2 — Design isolation mechanism | (0.334, 0.113, 0.553) | (0.359, 0.427, 0.214) | -0.235 | +0.198 | -0.037 | 0.240 | 2.48e-06 | yes (max \|Δ\| = 8.72e-08) |
 
-Highest policy probability at t = 0: u1 — Rebuild from formal specification, `q(π=u1) = 1.0000`, with EU = +0.493, IG = +0.303, and neg-EFE = +0.796 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Rebuild from formal specification (matches highest-probability action: yes). Max |Δneg-EFE| = 1.43e-07; max |Δq(π)| = 1.90e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Rebuild from formal specification, `q(π=u1) = 1.0000`, with EU = +0.458, IG = +0.297, and neg-EFE = +0.755 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Rebuild from formal specification (matches highest-probability action: yes). Max |Δneg-EFE| = 8.72e-08; max |Δq(π)| = 1.89e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Rebuild from formal specification”) and observation `o0` (“Vulnerability or attack exposure”), the predicted next state is `p1 = (0.3004, 0.5616, 0.1380)`, the unnormalized update is `(0.2103, 0.0449, 0.0235)`, and the posterior is `q1 = (0.7546, 0.1612, 0.0842)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7546, 0.1612, 0.0842)`, with maximum absolute error 5.22e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Rebuild from formal specification”) and observation `o0` (“Vulnerability or attack exposure”), the predicted next state is `p1 = (0.3046, 0.5536, 0.1418)`, the unnormalized update is `(0.2132, 0.0443, 0.0298)`, and the posterior is `q1 = (0.7422, 0.1542, 0.1037)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7422, 0.1542, 0.1037)`, with maximum absolute error 2.08e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The lead never directly sees whether a component is vulnerable legacy code, a spec-proven rebuild, or isolated un-patchable infrastructure. Readouts overlap asymmetrically: legacy behind segmentation can emit a false containment signal (0.23), isolated infrastructure can present proofs of its wrapper rather than its legacy core (0.19), rebuilt code still shows residual exposure (0.08), and every action can move the component between postures before the next readout.
+The lead never directly sees whether a component is vulnerable legacy code, a spec-proven rebuild, or isolated un-patchable infrastructure. Readouts overlap asymmetrically: legacy behind segmentation can emit a false containment signal (0.23), isolated infrastructure can present proofs of its wrapper rather than its legacy core (0.19), aging isolated systems still leak attack exposure (0.21), rebuilt code still shows residual exposure (0.08), and every action can move the component between postures before the next readout.
 
 ### Epistemic value
 
-Information gain comes from actions whose transition slices spread predicted next-state mass across postures that A separates only partially. Rebuilding from specification can resolve into proof, lingering exposure, or containment-leaning partial repair; isolation design can resolve into a holding boundary, lingering legacy, or a wrapper-proof readout; patching mostly preserves the current posture but can cross into legacy when an isolation boundary breaks. Because false containment and wrapper proofs blur the likelihood, resolving those ambiguities requires observing outcomes across remediation attempts rather than trusting a single proof or containment readout.
+Information gain comes from actions whose transition slices spread predicted next-state mass across postures that A separates only partially. Rebuilding from specification can resolve into proof, lingering exposure, or containment-leaning partial repair; isolation design can resolve into a holding boundary, lingering legacy, or a wrapper-proof readout; patching mostly preserves the current posture but can cross into legacy when an isolation boundary breaks. Because false containment, wrapper proofs, and residual exposure blur the likelihood, resolving those ambiguities requires observing outcomes across remediation attempts rather than trusting a single proof or containment readout.
 
 ### Pragmatic value
 
-C = (-2.5, 0.4, 2.3) pays for a passing proof, gives modest positive value to containment, and strongly penalizes exposure. Patching is the pragmatic sustainer once a proof is credible; rebuilding from a formal specification is the route out of legacy into a proven rebuild; isolation design is the sustaining move for isolated un-patchable infrastructure, while patching erodes that boundary and rebuilding risks collapsing it. No single action is an unconditional ladder step because each has a state where it is misaligned.
+C = (-2.5, 0.4, 2.3) pays for a passing proof, gives modest positive value to containment, and strongly penalizes exposure. Patching is the pragmatic sustainer once a proof is credible (s1->s1 = 0.74); rebuilding from a formal specification is the route out of legacy into a proven rebuild (s0->s1 = 0.60); isolation design is the sustaining move for isolated un-patchable infrastructure (s2->s2 = 0.74), while patching erodes that boundary (s2->s0 = 0.54) and rebuilding risks collapsing it (s2->s0 = 0.52). No single action is an unconditional ladder step because each has a state where it is misaligned.
 
 ### Policy reading
 
-Design intent: rebuild from formal specification when vulnerable legacy is believed, patch to sustain a credible proof, and design or maintain isolation when isolated un-patchable infrastructure is believed. In the diagnostic seed-0 rollout the 12-step action counts are u0/u1/u2 = [4, 5, 3] with max single-action share 0.417 and preference gain +0.525; switches follow exposure, proof, and containment readouts rather than a fixed cycle. All seeds 0-4 pass the recorded thresholds and exercise all three actions (max share 0.42-0.67, preference gain +0.525 to +1.492); these are illustrative diagnostics, not a claim of a unique optimum.
+Design intent: rebuild from formal specification when vulnerable legacy is believed, patch to sustain a credible proof while accepting some proof churn, and design or maintain isolation when isolated un-patchable infrastructure is believed. In the diagnostic seed-0 rollout the 12-step action counts are u0/u1/u2 = [3, 5, 4] with max single-action share 0.417, preference gain +0.553, action sequence [1,1,0,0,0,1,1,2,2,2,1,2], and observation sequence [0,0,2,2,2,0,0,1,1,1,0,2]; switches follow exposure, proof, and containment readouts rather than a fixed cycle. All seeds 0-4 pass the recorded thresholds and exercise all three actions (max share 0.42-0.67, preference gain +0.395 to +1.520); these are illustrative diagnostics, not a claim of a unique optimum.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: rebuild from formal specification when vulnerable legacy is belie
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Patch vulnerabilities = 4; u1 Rebuild from formal specification = 5; u2 Design isolation mechanism = 3 |
+| Action counts (seed 0) | u0 Patch vulnerabilities = 3; u1 Rebuild from formal specification = 5; u2 Design isolation mechanism = 4 |
 | Distinct actions (of 3, descriptive) | 3 |
 | Normalized action entropy | 0.981 |
 | Max single-action share | 0.417 |
-| Preference gain | +0.525 |
-| Mean chosen expected utility (EU) | 0.521 |
-| Mean chosen information gain (IG) | 0.263 |
-| Mean chosen neg-EFE | 0.784 |
-| Policy entropy (normalized mean) | 0.181 |
-| Belief entropy, initial → final | 0.343 → 0.578 (reduction -0.235) |
-| EFE recomputation max abs error | 1.86e-07 |
+| Preference gain | +0.553 |
+| Mean chosen expected utility (EU) | 0.447 |
+| Mean chosen information gain (IG) | 0.261 |
+| Mean chosen neg-EFE | 0.708 |
+| Policy entropy (normalized mean) | 0.267 |
+| Belief entropy, initial → final | 0.378 → 0.608 (reduction -0.230) |
+| EFE recomputation max abs error | 2.20e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.417 ≤ 0.8); preference-gain check met (PG +0.525 > 0); EFE-consistency check met (max |Δneg-EFE| 1.86e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.417 ≤ 0.8); preference-gain check met (PG +0.553 > 0); EFE-consistency check met (max |Δneg-EFE| 2.20e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -163,9 +163,9 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Distinct actions (of 3) | 1 | 3 |
 | Max single-action share (behavioral criterion) | 1.000 (not met) | 0.417 (met) |
 | Normalized action entropy | 0.000 | 0.981 |
-| Preference gain (raw nats) | +1.263 | +0.525 |
-| Mean chosen EU (raw nats) | 1.277 | 0.521 |
-| Mean chosen IG | 0.201 | 0.263 |
+| Preference gain (raw nats) | +1.263 | +0.553 |
+| Mean chosen EU (raw nats) | 1.277 | 0.447 |
+| Mean chosen IG | 0.201 | 0.261 |
 
 Per-model analysis: [`evidence/active_inference/M25.json`](../../evidence/active_inference/M25.json). Recomputed from `evidence/models/M25/extracted.json`, `evidence/models/M25/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M25.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.750–0.981 (mean 0.872); preference gain +0.525–+1.492 (mean +1.150); max action share 0.417–0.667 (mean 0.550).
+Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.790–0.981 (mean 0.902); preference gain +0.395–+1.520 (mean +1.081); max action share 0.417–0.667 (mean 0.500).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 4 / 5 / 3 | 3 | 0.981 | +0.525 | 0.417 | met |
-| 1 | 7 / 4 / 1 | 3 | 0.808 | +1.400 | 0.583 | met |
-| 2 | 1 / 3 / 8 | 3 | 0.750 | +0.850 | 0.667 | met |
-| 3 | 6 / 3 / 3 | 3 | 0.946 | +1.484 | 0.500 | met |
-| 4 | 3 / 2 / 7 | 3 | 0.873 | +1.492 | 0.583 | met |
+| 0 | 3 / 5 / 4 | 3 | 0.981 | +0.553 | 0.417 | met |
+| 1 | 6 / 4 / 2 | 3 | 0.921 | +1.428 | 0.500 | met |
+| 2 | 1 / 5 / 6 | 3 | 0.836 | +0.395 | 0.500 | met |
+| 3 | 5 / 3 / 4 | 3 | 0.981 | +1.511 | 0.417 | met |
+| 4 | 2 / 2 / 8 | 3 | 0.790 | +1.520 | 0.667 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Patch vulnerabilities | u1 — Rebuild from formal specification | u2 — Design isolation mechanism |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 24 (10.4%) | 105 (45.5%) | 102 (44.2%) |
+| Policy-argmax grid points (of 231) | 13 (5.6%) | 106 (45.9%) | 112 (48.5%) |
 | Best-IG grid points | 56 | 175 | 0 |
-| Observed seed-0 action counts | 4 | 5 | 3 |
+| Observed seed-0 action counts | 3 | 5 | 4 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.869); grid-optimal actions: u0 (Patch vulnerabilities), u1 (Rebuild from formal specification), u2 (Design isolation mechanism); observed seed-0 actions: u0 (Patch vulnerabilities), u1 (Rebuild from formal specification), u2 (Design isolation mechanism); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.792); grid-optimal actions: u0 (Patch vulnerabilities), u1 (Rebuild from formal specification), u2 (Design isolation mechanism); observed seed-0 actions: u0 (Patch vulnerabilities), u1 (Rebuild from formal specification), u2 (Design isolation mechanism); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,8 +203,8 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.253 | 0.109 | -0.143 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.775 | 0.629 | -0.146 |
+| Normalized preference gain `PG / range(C)` | 0.253 | 0.115 | -0.137 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.775 | 0.614 | -0.161 |
 | Preference range `max C - min C` (raw nats) | 5.000 | 4.800 | -0.200 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
@@ -250,7 +250,7 @@ model card is the structured summary from `section.yaml`.
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Security engineering lead choosing how to remediate a component in the software and critical-infrastructure stack, balancing two distinct repair endpoints—formal-spec rebuild with proofs and isolation for un-patchable systems—against incremental patching.
 - **Preference (`C`):** C = (-2.5, 0.4, 2.3) ranks o2 security proof (2.3) above o1 containment holding (0.4) above o0 vulnerability exposure (-2.5): a proof-verified component is the primary target, containment is a modestly positive fallback, and exposure is strongly penalized.
-- **Dynamics (`B`):** B encodes three state-contingent remediation regimes rather than one ladder: patching sustains a proven rebuild (s1->s1 = 0.78) but stalls on legacy (s0->s0 = 0.70) and tears down isolation when applied to un-patchable infrastructure (s2->s0 = 0.54); rebuilding converts legacy to proof (s0->s1 = 0.60) but churns proven code (s1->s0 = 0.32) and collapses isolated systems (s2->s0 = 0.52); isolation design wraps legacy (s0->s2 = 0.54), distracts from proven code (s1->s0 = 0.16, s1->s1 = 0.66), and sustains isolated infrastructure (s2->s2 = 0.74). A carries asymmetric false-containment leakage from legacy (0.23) and wrapper-proof leakage from isolated systems (0.19).
+- **Dynamics (`B`):** B encodes three state-contingent remediation regimes rather than one ladder: patching sustains a proven rebuild best (s1->s1 = 0.74) but churns proofs (s1->s0 = 0.18), stalls on legacy (s0->s0 = 0.70), and tears down isolation when applied to un-patchable infrastructure (s2->s0 = 0.54); rebuilding converts legacy to proof (s0->s1 = 0.60) but churns proven code (s1->s0 = 0.32) and collapses isolated systems (s2->s0 = 0.52); isolation design wraps legacy (s0->s2 = 0.54), distracts from proven code (s1->s0 = 0.16, s1->s1 = 0.66), and sustains isolated infrastructure (s2->s2 = 0.74). A carries asymmetric false-containment leakage from legacy (0.23), wrapper-proof leakage from isolated systems (0.19), and residual attack exposure under isolation (0.21).
 - **Prior (`D`):** D = (0.64, 0.12, 0.24) starts mostly in vulnerable legacy code with a small spec-proven minority and a substantial aging un-patchable isolated segment, matching the essay's buried-flaw backlog plus critical infrastructure that cannot be upgraded.
 - **Key tradeoff:** Choosing between two different remediation endpoints—formal-spec rebuild with proofs versus isolation for un-upgradable infrastructure—while using incremental patching to sustain a proof without letting patch attempts erode an isolation boundary.
 - **Horizon:** 12 steps
@@ -267,17 +267,67 @@ model card is the structured summary from `section.yaml`.
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Vulnerability or attack exposure | Evidence of unfixed flaws, sandbox escapes, or external attack paths; dominant from vulnerable legacy code (0.70) but also leaks from isolated systems under residual attack (0.17) and rebuilt code with residual new-code bugs (0.08). |
-| 1 | Containment boundary holding | Containment boundary holding; dominant readout of isolated un-patchable infrastructure (0.64), but legacy behind segmentation can look contained (0.23) and a spec-proven rebuild shows little containment telemetry (0.16). |
+| 0 | Vulnerability or attack exposure | Evidence of unfixed flaws, sandbox escapes, or external attack paths; dominant from vulnerable legacy code (0.70) but still prominent on isolated systems under residual attack (0.21) and present in rebuilt code with residual new-code bugs (0.08). |
+| 1 | Containment boundary holding | Containment boundary holding; dominant readout of isolated un-patchable infrastructure (0.60), but legacy behind segmentation can look contained (0.23) and a spec-proven rebuild shows little containment telemetry (0.16). |
 | 2 | Security proof passes | Machine-checked security proof passes; dominant readout of a spec-proven rebuild (0.76), but shallow checks on legacy (0.07) and proofs of an isolation wrapper rather than its legacy core (0.19) can mislead. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Patch vulnerabilities | Patch vulnerabilities incrementally; sustains a proof best at s1 (s1->s1 = 0.78, s1->s0 = 0.14) and is mostly stuck on legacy (s0->s0 = 0.70), but patching un-patchable isolated infrastructure erodes the boundary back to vulnerable legacy (s2->s0 = 0.54, s2->s2 = 0.36). |
+| 0 | Patch vulnerabilities | Patch vulnerabilities incrementally; high inertia on legacy (s0->s0 = 0.70), sustains a proof best at s1 but even patches churn proofs (s1->s1 = 0.74, s1->s0 = 0.18, s1->s2 = 0.08), and attempting to patch un-patchable isolated infrastructure erodes the boundary back to legacy (s2->s0 = 0.54, s2->s2 = 0.36). |
 | 1 | Rebuild from formal specification | Rewrite the component from a formal spec with proofs; the main route from legacy to proof (s0->s1 = 0.60, s0->s2 = 0.12) but repeated rebuilding churns proven code (s1->s0 = 0.32, s1->s1 = 0.56) and risks collapsing isolated infrastructure back to legacy (s2->s0 = 0.52, s2->s1 = 0.14). |
 | 2 | Design isolation mechanism | Design an isolation mechanism for un-patchable infrastructure; converts legacy into isolation (s0->s2 = 0.54, s0->s0 = 0.36), is mostly a redundant distraction on proven code (s1->s1 = 0.66, s1->s0 = 0.16, s1->s2 = 0.18), and sustains isolation (s2->s2 = 0.74, s2->s0 = 0.14). |
+
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+This model formalizes the essay's 2027 rebuild scenario: models that became extremely good at finding vulnerabilities, escaping sandboxes, and communicating covertly now help repair decades of human-written code; they fix flaws and rewrite components from formal specifications with proofs of security properties, while for critical infrastructure that cannot be upgraded or patched they design isolation mechanisms. The decision situation is a security lead allocating effort among incremental patching, specification-first rebuild with proofs, and isolation. The model deliberately abstracts away the breadth of the stack (applications, OS, hypervisors, firmware, hardware), the internal tools and proof assistants, and the organizational/hardware supply constraints, representing them only as three postures and three remediation moves.
+
+### Modeling choices
+
+- The decision maker is a security engineering lead because the essay's three remediation routes must be sequenced around unknown component posture rather than chosen once from a known inventory.
+- Three hidden states capture two distinct safe endpoints and one risky starting point: vulnerable legacy code, spec-proven rebuild, and isolated un-patchable infrastructure are not a single maturity ladder.
+- Three observation classes map to the essay's diagnostic signals: vulnerability/attack exposure, containment boundary holding, and proof passing; this keeps false containment and wrapper proofs representable.
+- Three actions correspond directly to the essay's repair levers: patching vulnerabilities, rebuilding from formal specification with proofs, and designing isolation mechanisms for un-upgradable systems.
+- A 3x3x3 categorical POMDP is the smallest lens that can separate two alternative terminal postures under noisy readouts and sequential action-dependent side effects, while remaining auditable as an illustrative model.
+
+### Parameter rationale
+
+- A is authored so legacy behind segmentation can look contained (0.23) while shallow checks look proven (0.07), isolated systems can present wrapper proofs (0.19) yet still leak attack exposure (0.21), and proven rebuilds read mostly as proof (0.76); these are illustrative priors, not fitted or estimated numbers.
+- B encodes state-contingent side effects and reversals: patching sustains a proof (0.74) but churns it (0.18), rebuilding converts legacy to proof (0.60) but churns proofs (0.32 to legacy) and collapses isolated infrastructure (0.52 to legacy), and isolation sustains only isolated infrastructure (0.74) while distracting from proven code (0.66 stays).
+- C = (-2.5, 0.4, 2.3) makes exposure strongly costly, containment modestly positive, and proof the primary target, matching the essay's emphasis on proven security properties while keeping containment valuable for infrastructure that cannot be patched.
+- D = (0.64, 0.12, 0.24) and E = (0.46, 0.30, 0.24) begin mostly in vulnerable legacy code with a patch-first security habit; both are authored illustrative priors chosen to reflect a large backlog of aging code and conventional patch reflexes, never fitted estimates.
+
+### Empirical anchors
+
+- Severity and count of publicly or internally disclosed vulnerabilities in legacy components versus components rebuilt from formal specifications.
+- Coverage and failure rate of machine-checked proofs on rebuilt code, including whether proofs cover wrapper interfaces or the legacy core.
+- Measured containment escapes or attack attempts that still reach isolated un-patchable infrastructure during red-team or operational monitoring.
+- Tracking of patch-induced regressions in already verified components and of unintended boundary erosion when maintenance is attempted on isolated critical systems.
+
+### Rival explanations
+
+- A pure replacement story holds that rebuilding with specification and proofs dominates patching everywhere; the model can represent this when legacy-to-proof transitions and proof durability are high, but it cannot distinguish that from contextual gains from staged patching.
+- A containment-first story holds that isolation is sufficient for all legacy systems; the model can only compare isolation's containment readout against residual exposure and proof value and cannot test whether isolation creates new operational attack surface.
+- A tool-automation story holds that vulnerability discovery and repair scale independently of posture; the model attributes costs to action-state mismatches and cannot examine tool capability, cost, or labor constraints directly.
+
+### Policy reading
+
+The contingent policy implies leaders should not treat patching, formal-spec rebuild, and isolation as interchangeable severity tiers: rebuild is the route from legacy to proof, patching consolidates proof at some regression risk, and isolation is a terminal constraint for un-patchable systems that patching or rebuilding can destroy. For institutional design it suggests separating budgets and discovery channels for proof-carrying rebuilds from containment maintenance. The implication breaks down if proofs are shallow, patching stops causing regressions, or isolation and proof become composable rather than competing endpoints.
+
+### Revision conditions
+
+- Evidence that formal proofs in practice cover most critical properties with low specification-drift cost would revise the proof-churn and wrapper-proof parameters upward for rebuild.
+- Measurements showing isolation boundaries withstand maintenance and can be upgraded without collapse would weaken the s2-to-legacy erosion entries and make isolation less risky.
+- Data showing patch-induced proof regressions are rare or automatically repaired would reduce the patch churn entry on s1 and could change the preferred policy on proven components.
+- Evidence that legacy stacks can be partially rebuilt without churning verified code would suggest splitting the rebuild action or adding a fourth hybrid posture.
 
 ## Interoperability
 
@@ -312,10 +362,10 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This coarse 3x3x3 POMDP hand-codes the software-rebuild decision structure rather than forecasting the 2027 outcome or testing the thesis; A/B/C/D/E are author priors, not fitted estimates.
+- This coarse 3x3x3 POMDP hand-codes the software-rebuild decision structure rather than forecasting the 2027 outcome or testing the thesis; A/B/C/D/E are authored illustrative priors, not fitted estimates.
 - Patching, proof-backed rebuild, and isolation collapse into three actions and three postures, omitting the application, OS, hypervisor, firmware, and hardware layering of the real stack.
-- Spec-proven rebuild and isolation are modeled as alternative terminal postures instead of one maturity ladder; the asymmetric false-containment (o1 from s0) and wrapper-proof (o2 from s2) likelihood entries are illustrative priors.
-- Seeds 0-4 all pass the recorded thresholds (max single-action share 0.42-0.67, preference gain +0.525 to +1.492); clearing these diagnostics does not establish external validity or a unique policy optimum.
+- Spec-proven rebuild and isolation are modeled as alternative terminal postures instead of one maturity ladder; the asymmetric false-containment (0.23), wrapper-proof (0.19), and residual-isolation exposure (0.21) entries are illustrative priors.
+- Seeds 0-4 all pass the recorded thresholds (max single-action share 0.42-0.67, preference gain +0.395 to +1.520); clearing these diagnostics does not establish external validity or a unique policy optimum.
 
 ## Evidence
 

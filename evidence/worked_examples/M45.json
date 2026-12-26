@@ -36,8 +36,8 @@
       0.4302600622177124,
       0.05673757940530777
     ],
-    "prior_predictive_expected_preference": -0.23716000000000004,
-    "observed_preference_C_o0": 0.25,
+    "prior_predictive_expected_preference": -0.25120000000000003,
+    "observed_preference_C_o0": 0.3,
     "actions": [
       {
         "index": 0,
@@ -52,11 +52,11 @@
           0.33217400829792026,
           0.24725012362599375
         ],
-        "expected_utility": -0.16470801188111295,
+        "expected_utility": -0.17409817872166616,
         "expected_utility_terms": [
-          -0.841151810657978,
-          0.08304350207448007,
-          0.5934002967023849
+          -0.9042381964573263,
+          0.09965220248937608,
+          0.6304878152462841
         ],
         "info_gain": 0.18767039141847686,
         "info_gain_terms": [
@@ -81,10 +81,10 @@
           0.027112657806029117,
           0.08274499594948549
         ],
-        "neg_efe": 0.02296237953736391,
-        "policy_probability": 0.00011616227331961446,
-        "pymdp_neg_efe": 0.022962361574172974,
-        "pymdp_policy_probability": 0.00011616226402111351
+        "neg_efe": 0.013572212696810693,
+        "policy_probability": 6.518897379531882e-05,
+        "pymdp_neg_efe": 0.013572096824645996,
+        "pymdp_policy_probability": 6.518893496831879e-05
       },
       {
         "index": 1,
@@ -99,11 +99,11 @@
           0.39743547630906106,
           0.2842288501799106
         ],
-        "expected_utility": 0.14483668798118826,
+        "expected_utility": 0.1595924327090382,
         "expected_utility_terms": [
-          -0.6366714215278625,
-          0.09935886907726527,
-          0.6821492404317855
+          -0.6844217781424522,
+          0.11923064289271831,
+          0.7247835679587721
         ],
         "info_gain": 0.18872343177721645,
         "info_gain_terms": [
@@ -128,10 +128,10 @@
           0.036596428786593305,
           0.07726221756547376
         ],
-        "neg_efe": 0.3335601197584047,
-        "policy_probability": 0.010451996959768327,
-        "pymdp_neg_efe": 0.33356016874313354,
-        "pymdp_policy_probability": 0.010452006943523884
+        "neg_efe": 0.3483158644862546,
+        "policy_probability": 0.008631599773736611,
+        "pymdp_neg_efe": 0.3483158349990845,
+        "pymdp_policy_probability": 0.008631601929664612
       },
       {
         "index": 2,
@@ -146,11 +146,11 @@
           0.31961986930370334,
           0.3763669147700071
         ],
-        "expected_utility": 0.37515905641555775,
+        "expected_utility": 0.4019930991193651,
         "expected_utility_terms": [
-          -0.6080265063583851,
-          0.07990496732592584,
-          0.903280595448017
+          -0.6536284943352639,
+          0.095885960791111,
+          0.959735632663518
         ],
         "info_gain": 0.2621818603235899,
         "info_gain_terms": [
@@ -175,10 +175,10 @@
           0.03836538933605734,
           0.1163578814299327
         ],
-        "neg_efe": 0.6373409167391477,
-        "policy_probability": 0.9894318407669122,
-        "pymdp_neg_efe": 0.6373409032821655,
-        "pymdp_policy_probability": 0.9894318580627441
+        "neg_efe": 0.664174959442955,
+        "policy_probability": 0.9913032112524681,
+        "pymdp_neg_efe": 0.6641749143600464,
+        "pymdp_policy_probability": 0.9913032054901123
       }
     ],
     "selected_action_index": 2,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 2,
     "highest_policy_probability_action_label": "Carve and finish details",
-    "max_abs_efe_error": 4.898472882874927e-08,
-    "max_abs_policy_probability_error": 1.729583198883944e-08,
-    "interpretation": "At t=0 the observation o_1='Iteration signal' (C=+0.2500) updates the prior D=(0.6200, 0.2600, 0.1200) to q_0=(0.5130, 0.4303, 0.0567). Action u_2='Carve and finish details' has the highest computed policy probability (0.989432), combining EU=+0.375159 and IG=+0.262182 (neg-EFE=+0.637341). The sampled action was the same, u_2='Carve and finish details' (policy probability 0.989432). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.1587216469655104e-07,
+    "max_abs_policy_probability_error": 5.762355814731279e-09,
+    "interpretation": "At t=0 the observation o_1='Iteration signal' (C=+0.3000) updates the prior D=(0.6200, 0.2600, 0.1200) to q_0=(0.5130, 0.4303, 0.0567). Action u_2='Carve and finish details' has the highest computed policy probability (0.991303), combining EU=+0.401993 and IG=+0.262182 (neg-EFE=+0.664175). The sampled action was the same, u_2='Carve and finish details' (policy probability 0.991303). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 2,

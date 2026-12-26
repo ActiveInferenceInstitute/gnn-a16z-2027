@@ -43,48 +43,48 @@
         "index": 0,
         "action_label": "Pilot small batch",
         "predicted_next_state": [
-          0.36593285433948036,
-          0.4933209206163883,
-          0.14074627347290516
+          0.37376867584884166,
+          0.4858768900483847,
+          0.14035448253154756
         ],
         "predicted_observation": [
-          0.36868210811018937,
-          0.4248567373856902,
-          0.20646120293289424
+          0.37097016795873644,
+          0.42370487158894543,
+          0.2053250088810921
         ],
-        "expected_utility": -0.4574827128089216,
+        "expected_utility": -0.4650720975050329,
         "expected_utility_terms": [
-          -0.8479688486534355,
-          -0.06372851060785352,
-          0.45421464645236737
+          -0.8532313863050938,
+          -0.06355573073834181,
+          0.45171501953840265
         ],
-        "info_gain": 0.13713889657587086,
+        "info_gain": 0.13777513276473397,
         "info_gain_terms": [
           [
-            0.09616500585063274,
-            -0.021821775328964153,
-            -0.02713248566643428
+            0.09688298744896859,
+            -0.02192374726293183,
+            -0.027589725179306388
           ],
           [
-            -0.03050977308915485,
-            0.051838127682997684,
-            -0.012179116571059651
+            -0.030951209381260683,
+            0.05174183719113384,
+            -0.011512712373779032
           ],
           [
-            -0.015332253413906139,
-            -0.01797024521972262,
-            0.11408141233148213
+            -0.015341674822865636,
+            -0.01782115059454942,
+            0.11429052773932454
           ]
         ],
         "info_gain_by_observation": [
-          0.05032297934757175,
-          0.01204610713431091,
-          0.0747698100939882
+          0.05059010324484227,
+          0.011996939333652586,
+          0.07518809018623912
         ],
-        "neg_efe": -0.32034381623305075,
-        "policy_probability": 0.4698375539208654,
-        "pymdp_neg_efe": -0.32034367322921753,
-        "pymdp_policy_probability": 0.4698376953601837
+        "neg_efe": -0.32729696474029896,
+        "policy_probability": 0.44224720468162654,
+        "pymdp_neg_efe": -0.32729700207710266,
+        "pymdp_policy_probability": 0.44224661588668823
       },
       {
         "index": 1,
@@ -129,9 +129,9 @@
           0.09520766603971148
         ],
         "neg_efe": -0.32647102944206124,
-        "policy_probability": 0.5261891176238083,
+        "policy_probability": 0.5535726896374338,
         "pymdp_neg_efe": -0.32647091150283813,
-        "pymdp_policy_probability": 0.5261889696121216
+        "pymdp_policy_probability": 0.5535732507705688
       },
       {
         "index": 2,
@@ -176,9 +176,9 @@
           0.08747906687703766
         ],
         "neg_efe": -0.5968735765739559,
-        "policy_probability": 0.003973328455326273,
+        "policy_probability": 0.0041801056809396735,
         "pymdp_neg_efe": -0.5968735218048096,
-        "pymdp_policy_probability": 0.003973324317485094
+        "pymdp_policy_probability": 0.004180106334388256
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Commit volume",
-    "max_abs_efe_error": 1.430038332195238e-07,
-    "max_abs_policy_probability_error": 1.4801168668476805e-07,
-    "interpretation": "At t=0 the observation o_0='High cost pressure' (C=-2.3000) updates the prior D=(0.5800, 0.2800, 0.1400) to q_0=(0.7845, 0.1959, 0.0196). Action u_1='Commit volume' has the highest computed policy probability (0.526189), combining EU=-0.495146 and IG=+0.168675 (neg-EFE=-0.326471). The sampled action was the same, u_1='Commit volume' (policy probability 0.526189). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.1793922310987526e-07,
+    "max_abs_policy_probability_error": 5.887949383054369e-07,
+    "interpretation": "At t=0 the observation o_0='High cost pressure' (C=-2.3000) updates the prior D=(0.5800, 0.2800, 0.1400) to q_0=(0.7845, 0.1959, 0.0196). Action u_1='Commit volume' has the highest computed policy probability (0.553573), combining EU=-0.495146 and IG=+0.168675 (neg-EFE=-0.326471). The sampled action was the same, u_1='Commit volume' (policy probability 0.553573). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,

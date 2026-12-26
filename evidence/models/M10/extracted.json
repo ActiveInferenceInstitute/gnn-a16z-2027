@@ -6,19 +6,19 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.62,
-        0.16,
-        0.22
+        0.7,
+        0.18,
+        0.2
       ],
       [
-        0.14,
+        0.1,
         0.58,
-        0.18
+        0.16
       ],
       [
+        0.2,
         0.24,
-        0.26,
-        0.6
+        0.64
       ]
     ],
     "B_matrix": [
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Verifiable Cross-Enterprise Delegation",
-    "model_annotation": "A categorical Active Inference model of Christian Crowley's verifiable cross-enterprise delegation idea, in which the decision maker is the receiving enterprise's authorization gate enforcing customer-granted policy on an inbound cross-enterprise agent request. Hidden state s[0] is invalid or revoked authority, s[1] is ambiguous or partial authority, and s[2] is verifiably authorized within preapproved limits; observations o[0] are verification failure, o[1] is a partial or ambiguous credential, and o[2] is valid delegation. Actions u[0] deny or require manual approval, u[1] challenge the provider or issuer and request fresh signed proof, and u[2] verify signed delegation and enforce limits. The observation model makes false-valid stale credentials a real danger in the revoked state (o[2] 0.24) and false failures substantial for valid authority (o[0] 0.22), so the gate cannot trust a single superficial check across company boundaries. The log-preference vector C = (-2.6, -0.2, 2.5) strongly prefers valid delegation over partial credentials and penalizes verification failure, the prior D = (0.66, 0.21, 0.13) starts mostly invalid or revoked with residual ambiguity and verification chance, and the habit prior E = (0.50, 0.28, 0.22) favors familiar manual denial/approval over cryptographic automation; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
+    "model_annotation": "A categorical Active Inference model of Christian Crowley's verifiable cross-enterprise delegation idea, in which the decision maker is the receiving enterprise's authorization gate enforcing customer-granted policy on an inbound cross-enterprise agent request. Hidden state s[0] is invalid or revoked authority, s[1] is ambiguous or partial authority, and s[2] is verifiably authorized within preapproved limits; observations o[0] are verification failure, o[1] is a partial or ambiguous credential, and o[2] is valid delegation. Actions u[0] deny or require manual approval, u[1] challenge the provider or issuer and request fresh signed proof, and u[2] verify signed delegation and enforce limits. The observation model makes most revoked credentials fail verification (o[0] 0.70 in s0) while a stale or out-of-scope credential can still look superficially valid when revocation is not queried (o[2] 0.20), and valid authority still suffers false failures (o[0] 0.20 in s2) and partial reads (o[1] 0.16), so the gate cannot trust a single superficial check across company boundaries. The log-preference vector C = (-2.6, -0.2, 2.5) strongly prefers valid delegation over partial credentials and penalizes verification failure, the prior D = (0.66, 0.21, 0.13) starts mostly invalid or revoked with residual ambiguity and verification chance, and the habit prior E = (0.50, 0.28, 0.22) favors familiar manual denial/approval over cryptographic automation; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -295,19 +295,19 @@
     "matrices": {
       "A": [
         [
-          0.62,
-          0.16,
-          0.22
+          0.7,
+          0.18,
+          0.2
         ],
         [
-          0.14,
+          0.1,
           0.58,
-          0.18
+          0.16
         ],
         [
+          0.2,
           0.24,
-          0.26,
-          0.6
+          0.64
         ]
       ],
       "B": [
@@ -443,19 +443,19 @@
     "initial_parameterization": {
       "A": [
         [
-          0.62,
-          0.16,
-          0.22
+          0.7,
+          0.18,
+          0.2
         ],
         [
-          0.14,
+          0.1,
           0.58,
-          0.18
+          0.16
         ],
         [
+          0.2,
           0.24,
-          0.26,
-          0.6
+          0.64
         ]
       ],
       "B": [

@@ -29,7 +29,7 @@
       2,
       0,
       0,
-      0,
+      2,
       2,
       2
     ],
@@ -51,9 +51,9 @@
       2
     ],
     "action_counts": [
-      7,
+      6,
       1,
-      7
+      8
     ],
     "observation_counts": [
       5,
@@ -61,22 +61,22 @@
       5
     ],
     "distinct_actions": 3,
-    "max_action_share": 0.4666666666666667,
-    "action_entropy_normalized": 0.8118126881672663,
+    "max_action_share": 0.5333333333333333,
+    "action_entropy_normalized": 0.8031140135750122,
     "action_switch_rate": 0.42857142857142855,
     "mean_observed_preference": 0.28333333333333327,
-    "prior_expected_preference": -0.5353300000000001,
-    "preference_gain": 0.8186633333333333,
-    "mean_chosen_expected_utility": 0.1018922892106274,
-    "mean_chosen_info_gain": 0.1363519533650133,
-    "mean_chosen_neg_efe": 0.2382442425756407,
-    "policy_entropy_normalized_mean": 0.5133623807617441,
-    "max_policy_prob_mean": 0.7285836219787598,
-    "belief_entropy_initial": 0.37679482870195224,
-    "belief_entropy_final": 0.6293262800139076,
-    "belief_entropy_mean": 0.7956615645574298,
-    "belief_entropy_reduction": -0.2525314513119553,
-    "efe_recomputation_max_abs_error": 1.9396649331149263e-07,
+    "prior_expected_preference": -0.57975,
+    "preference_gain": 0.8630833333333332,
+    "mean_chosen_expected_utility": 0.09046674531755604,
+    "mean_chosen_info_gain": 0.15034841799067789,
+    "mean_chosen_neg_efe": 0.24081516330823394,
+    "policy_entropy_normalized_mean": 0.4828433027260328,
+    "max_policy_prob_mean": 0.7389540632565816,
+    "belief_entropy_initial": 0.3705671785536924,
+    "belief_entropy_final": 0.5941080676783441,
+    "belief_entropy_mean": 0.7839892743390788,
+    "belief_entropy_reduction": -0.2235408891246517,
+    "efe_recomputation_max_abs_error": 2.3732109186158645e-07,
     "gamma": 16.0,
     "checks": {
       "distinct_actions": true,

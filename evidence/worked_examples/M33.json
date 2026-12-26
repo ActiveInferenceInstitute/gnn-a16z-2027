@@ -43,48 +43,48 @@
         "index": 0,
         "action_label": "Work the manual list",
         "predicted_next_state": [
-          0.41323325227946045,
-          0.44135488322936,
-          0.14541185284964742
+          0.4131639682222158,
+          0.44291762375272814,
+          0.14391839638352394
         ],
         "predicted_observation": [
-          0.3821297881554812,
-          0.4530712803561241,
-          0.16479891984686257
+          0.3824618897655979,
+          0.4536936052031815,
+          0.16384449338968843
         ],
-        "expected_utility": -0.1973500384713336,
+        "expected_utility": -0.1999730561161973,
         "expected_utility_terms": [
-          -0.955324470388703,
-          0.3624570242848993,
-          0.3955174076324702
+          -0.9561547244139947,
+          0.36295488416254523,
+          0.3932267841352522
         ],
-        "info_gain": 0.22490629580949595,
+        "info_gain": 0.2237522726745936,
         "info_gain_terms": [
           [
-            0.1363888887327649,
-            -0.05110872875379738,
-            -0.02505139401970617
+            0.1361363145196655,
+            -0.051270295690077954,
+            -0.024903207098086497
           ],
           [
-            -0.044188652457312294,
-            0.10958208154315188,
-            -0.025517353748374026
+            -0.04444515338471405,
+            0.10956883355021285,
+            -0.025401897343744498
           ],
           [
-            -0.008579380856129292,
-            -0.02099683709133897,
-            0.15437767246023731
+            -0.008493766534712247,
+            -0.020832550522709804,
+            0.1533939951787603
           ]
         ],
         "info_gain_by_observation": [
-          0.0836208554193233,
-          0.037476515698015536,
-          0.10380892469215712
+          0.08319739460023921,
+          0.037465987337425094,
+          0.1030888907369293
         ],
-        "neg_efe": 0.02755625733816236,
-        "policy_probability": 0.0016718883157283068,
-        "pymdp_neg_efe": 0.027556300163269043,
-        "pymdp_policy_probability": 0.001671885373070836
+        "neg_efe": 0.023779216558396293,
+        "policy_probability": 0.0015739983665417118,
+        "pymdp_neg_efe": 0.023779183626174927,
+        "pymdp_policy_probability": 0.0015739938244223595
       },
       {
         "index": 1,
@@ -129,9 +129,9 @@
           0.1270419742257619
         ],
         "neg_efe": 0.4625646938259624,
-        "policy_probability": 0.6882013403177671,
+        "policy_probability": 0.6882688211323864,
         "pymdp_neg_efe": 0.4625648260116577,
-        "pymdp_policy_probability": 0.6882011890411377
+        "pymdp_policy_probability": 0.6882686614990234
       },
       {
         "index": 2,
@@ -176,9 +176,9 @@
           0.14936624314869018
         ],
         "neg_efe": 0.4640572103832264,
-        "policy_probability": 0.31012677136650457,
+        "policy_probability": 0.3101571805010718,
         "pymdp_neg_efe": 0.46405738592147827,
-        "pymdp_policy_probability": 0.3101269006729126
+        "pymdp_policy_probability": 0.31015732884407043
       }
     ],
     "selected_action_index": 1,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Invoke the permissioned call",
     "max_abs_efe_error": 1.7553825187865968e-07,
-    "max_abs_policy_probability_error": 1.512766294453627e-07,
-    "interpretation": "At t=0 the observation o_0='Silence or slow pipeline' (C=-2.5000) updates the prior D=(0.7400, 0.1700, 0.0900) to q_0=(0.9115, 0.0851, 0.0035). Action u_1='Invoke the permissioned call' has the highest computed policy probability (0.688201), combining EU=+0.220705 and IG=+0.241860 (neg-EFE=+0.462565). The sampled action was the same, u_1='Invoke the permissioned call' (policy probability 0.688201). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 1.5963336297275532e-07,
+    "interpretation": "At t=0 the observation o_0='Silence or slow pipeline' (C=-2.5000) updates the prior D=(0.7400, 0.1700, 0.0900) to q_0=(0.9115, 0.0851, 0.0035). Action u_1='Invoke the permissioned call' has the highest computed policy probability (0.688269), combining EU=+0.220705 and IG=+0.241860 (neg-EFE=+0.462565). The sampled action was the same, u_1='Invoke the permissioned call' (policy probability 0.688269). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,

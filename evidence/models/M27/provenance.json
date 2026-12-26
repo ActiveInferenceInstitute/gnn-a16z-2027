@@ -1,7 +1,7 @@
 {
   "code": "M27",
   "model_file": "ideas/M27_ai-native-programming-verification/model.gnn.md",
-  "model_file_sha256": "be2bdb7568f9b23a573079ba32d6d978cc1f10cdaa2761b5dfe75c7decb4db05",
+  "model_file_sha256": "a16482f89ef41b7cc67f500a011ce07bdda85a272a2ccebea7941332af15264c",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Spec-Led_Verification_Workflow_pymdp.py",
-    "artifact_sha256": "68c720f8ba8042f8327fd07c600aa3e2e7c301659e73dc7c6149debf630c9a05",
+    "artifact_sha256": "9f0b04b96a45991ca20aac67808d620fa6f03d470014a49c1716f449b18477cb",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.1798,
-    "artifact_sha256": "68c720f8ba8042f8327fd07c600aa3e2e7c301659e73dc7c6149debf630c9a05",
+    "runtime_seconds": 1.9914,
+    "artifact_sha256": "9f0b04b96a45991ca20aac67808d620fa6f03d470014a49c1716f449b18477cb",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

@@ -32,153 +32,153 @@
       0.14
     ],
     "posterior_q0": [
-      0.48495790362358093,
-      0.44765347242355347,
-      0.06738869100809097
+      0.5034803152084351,
+      0.43155449628829956,
+      0.06496520340442657
     ],
-    "prior_predictive_expected_preference": -0.15871999999999992,
+    "prior_predictive_expected_preference": -0.1264799999999999,
     "observed_preference_C_o0": 0.6,
     "actions": [
       {
         "index": 0,
         "action_label": "Build a small lemonade stand",
         "predicted_next_state": [
-          0.48185321718454355,
-          0.3632491259276867,
-          0.15489772394299509
+          0.48969839394092557,
+          0.35809744209051136,
+          0.15220417886972426
         ],
         "predicted_observation": [
-          0.38650592048764226,
-          0.3752799303740263,
-          0.2382142161935568
+          0.3809085952758789,
+          0.3834886330187321,
+          0.2356027866065502
         ],
-        "expected_utility": 0.07151307935237888,
+        "expected_utility": 0.08084323443651201,
         "expected_utility_terms": [
-          -0.7730118409752845,
-          0.22516795822441577,
-          0.6193569621032476
+          -0.7618171905517578,
+          0.23009317981123925,
+          0.6125672451770305
         ],
-        "info_gain": 0.25923831081443005,
+        "info_gain": 0.2491956035054787,
         "info_gain_terms": [
           [
-            0.17017183548094555,
-            -0.04597725601801491,
-            -0.04206168826600573
+            0.16262961620311445,
+            -0.043125634586508074,
+            -0.042314667599150146
           ],
           [
-            -0.0499664648365509,
-            0.1130682992354599,
-            -0.012703037728754018
+            -0.04831753848518963,
+            0.10666071563253718,
+            -0.011733414546706728
           ],
           [
-            -0.00917432859214266,
-            -0.021128010220529778,
-            0.15700896176002263
+            -0.008970388179546904,
+            -0.021287548354912516,
+            0.1556544634218411
           ]
         ],
         "info_gain_by_observation": [
-          0.11103104205225199,
-          0.04596303299691521,
-          0.10224423576526288
+          0.10534168953837791,
+          0.042247532691116585,
+          0.10160638127598423
         ],
-        "neg_efe": 0.33075139016680893,
-        "policy_probability": 9.168115742840916e-06,
-        "pymdp_neg_efe": 0.3307512104511261,
-        "pymdp_policy_probability": 9.168094948108774e-06
+        "neg_efe": 0.33003883794199074,
+        "policy_probability": 9.800233531202423e-06,
+        "pymdp_neg_efe": 0.3300389051437378,
+        "pymdp_policy_probability": 9.800256520975381e-06
       },
       {
         "index": 1,
         "action_label": "Launch a niche passion product",
         "predicted_next_state": [
-          0.16789411321282385,
-          0.5251985897123813,
-          0.3069073641300202
+          0.17048724561929704,
+          0.527888642847538,
+          0.3016241264343262
         ],
         "predicted_observation": [
-          0.21148400815129278,
-          0.4183807733178138,
-          0.3701352855861187
+          0.21016427543759347,
+          0.42328724756836894,
+          0.36654849189519884
         ],
-        "expected_utility": 0.7904121902120114,
+        "expected_utility": 0.7866698765933514,
         "expected_utility_terms": [
-          -0.42296801630258557,
-          0.2510284639906883,
-          0.9623517425239086
+          -0.42032855087518695,
+          0.25397234854102135,
+          0.953026078927517
         ],
-        "info_gain": 0.2714572549064025,
+        "info_gain": 0.26525631510856973,
         "info_gain_terms": [
           [
-            0.12611193343432203,
-            -0.020765930544625357,
-            -0.020574979539362378
+            0.12150461645110185,
+            -0.019727624229754447,
+            -0.020759948053687985
           ],
           [
-            -0.015238456395766913,
-            0.1280765362006496,
-            -0.06465732537047852
+            -0.014721692401835415,
+            0.12491663520872352,
+            -0.0639604087048246
           ],
           [
-            -0.014476311578028278,
-            -0.04720078828839368,
-            0.200182576988086
+            -0.01418934730628069,
+            -0.0469509179633354,
+            0.1991450021084629
           ]
         ],
         "info_gain_by_observation": [
-          0.09639716546052685,
-          0.06010981736763056,
-          0.1149502720782451
+          0.09259357674298574,
+          0.05823809301563368,
+          0.11442464534995031
         ],
-        "neg_efe": 1.0618694451184139,
-        "policy_probability": 0.8632833138820544,
-        "pymdp_neg_efe": 1.0618693828582764,
-        "pymdp_policy_probability": 0.8632829785346985
+        "neg_efe": 1.0519261917019211,
+        "policy_probability": 0.7961010605303915,
+        "pymdp_neg_efe": 1.0519261360168457,
+        "pymdp_policy_probability": 0.7961010336875916
       },
       {
         "index": 2,
         "action_label": "Scale the niche product globally",
         "predicted_next_state": [
-          0.35622143805027007,
-          0.2582671643793583,
-          0.38551146462559704
+          0.35707658767700196,
+          0.2522969910502434,
+          0.39062643617391585
         ],
         "predicted_observation": [
-          0.2893044679939747,
-          0.3144250501483679,
-          0.3962705489128828
+          0.2817550032258034,
+          0.318905808788538,
+          0.39933920288681984
         ],
-        "expected_utility": 0.6403495212745668,
+        "expected_utility": 0.6661154063272476,
         "expected_utility_terms": [
-          -0.5786089359879494,
-          0.18865503008902074,
-          1.0303034271734954
+          -0.5635100064516068,
+          0.1913434852731228,
+          1.0382819275057316
         ],
-        "info_gain": 0.34966042336743464,
+        "info_gain": 0.34399812620727416,
         "info_gain_terms": [
           [
-            0.19390618962726094,
-            -0.017603276049376716,
-            -0.04559835451664091
+            0.1874921214587475,
+            -0.013008204397056623,
+            -0.04592817776972524
           ],
           [
-            -0.0220596586764461,
-            0.10872110669982539,
-            -0.035319574814929026
+            -0.02034891055279735,
+            0.10399447013173165,
+            -0.034892362110575816
           ],
           [
-            -0.02059978493046301,
-            -0.04167051514272003,
-            0.22988429117092413
+            -0.02066652627055351,
+            -0.04310778184563863,
+            0.2304634975631422
           ]
         ],
         "info_gain_by_observation": [
-          0.15124674602035182,
-          0.04944731550772864,
-          0.1489663618393542
+          0.14647668463539665,
+          0.047878483889036386,
+          0.14964295768284114
         ],
-        "neg_efe": 0.9900099446420014,
-        "policy_probability": 0.1367075180022027,
-        "pymdp_neg_efe": 0.9900100231170654,
-        "pymdp_policy_probability": 0.1367078423500061
+        "neg_efe": 1.0101135325345219,
+        "policy_probability": 0.20388913923607732,
+        "pymdp_neg_efe": 1.0101134777069092,
+        "pymdp_policy_probability": 0.20388923585414886
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Launch a niche passion product",
-    "max_abs_efe_error": 1.7971568283536854e-07,
-    "max_abs_policy_probability_error": 3.3534735588425235e-07,
-    "interpretation": "At t=0 the observation o_1='Niche traction' (C=+0.6000) updates the prior D=(0.6200, 0.2400, 0.1400) to q_0=(0.4850, 0.4477, 0.0674). Action u_1='Launch a niche passion product' has the highest computed policy probability (0.863283), combining EU=+0.790412 and IG=+0.271457 (neg-EFE=+1.061869). The sampled action was the same, u_1='Launch a niche passion product' (policy probability 0.863283). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 6.720174705598936e-08,
+    "max_abs_policy_probability_error": 9.66180715433751e-08,
+    "interpretation": "At t=0 the observation o_1='Niche traction' (C=+0.6000) updates the prior D=(0.6200, 0.2400, 0.1400) to q_0=(0.5035, 0.4316, 0.0650). Action u_1='Launch a niche passion product' has the highest computed policy probability (0.796101), combining EU=+0.786670 and IG=+0.265256 (neg-EFE=+1.051926). The sampled action was the same, u_1='Launch a niche passion product' (policy probability 0.796101). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Lemonade-stand traction",
     "predicted_next_state": [
-      0.16789411321282385,
-      0.5251985897123813,
-      0.3069073641300202
+      0.17048724561929704,
+      0.527888642847538,
+      0.3016241264343262
     ],
     "predicted_observation": [
-      0.21148400815129278,
-      0.4183807733178138,
-      0.3701352855861187
+      0.21016427543759347,
+      0.42328724756836894,
+      0.36654849189519884
     ],
     "unnormalized_posterior": [
-      0.11081011472046375,
-      0.09453574614822863,
-      0.006138147282600404
+      0.1091118371963501,
+      0.09501995571255684,
+      0.006032482528686524
     ],
     "posterior_q1": [
-      0.5239645100786613,
-      0.44701132239085917,
-      0.029024167530479452
+      0.5191740459655331,
+      0.45212230058943687,
+      0.028703653445030047
     ],
     "pymdp_q1": [
-      0.5239644050598145,
-      0.44701138138771057,
-      0.029024170711636543
+      0.5191740393638611,
+      0.4521223306655884,
+      0.028703652322292328
     ],
-    "max_abs_belief_error": 1.0501884684099849e-07,
-    "interpretation": "At t=1, action u_1='Launch a niche passion product' predicts p_1=(0.1679, 0.5252, 0.3069); observation o_0='Lemonade-stand traction' gives unnormalized q_1=(0.1108, 0.0945, 0.0061)/ 0.211484 = (0.5240, 0.4470, 0.0290), matching PyMDP beliefs[1] to max |Δ| = 1.050e-07. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 3.0076151513735994e-08,
+    "interpretation": "At t=1, action u_1='Launch a niche passion product' predicts p_1=(0.1705, 0.5279, 0.3016); observation o_0='Lemonade-stand traction' gives unnormalized q_1=(0.1091, 0.0950, 0.0060)/ 0.210164 = (0.5192, 0.4521, 0.0287), matching PyMDP beliefs[1] to max |Δ| = 3.008e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M20: Model-Formu
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Hand-formulate from experience`, `AI-generate alternatives`, and `Stress-test against the problem`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.850191, 0.115458, 0.0343511)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.841176, 0.129412, 0.0294118)
 \qquad \text{(M20.1)}
 $$
 
@@ -94,18 +94,18 @@ $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Intractable or uninformative” (index 0, C = -2.300); the prior is `D = (0.6600, 0.2200, 0.1200)` and the posterior after that observation is `q0 = (0.8502, 0.1155, 0.0344)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.257. Values are copied from [`evidence/worked_examples/M20.json`](../../evidence/worked_examples/M20.json).
+At `t = 0` the observation is `o0` — “Intractable or uninformative” (index 0, C = -2.300); the prior is `D = (0.6600, 0.2200, 0.1200)` and the posterior after that observation is `q0 = (0.8412, 0.1294, 0.0294)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.193. Values are copied from [`evidence/worked_examples/M20.json`](../../evidence/worked_examples/M20.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Hand-formulate from experience | (0.595, 0.260, 0.145) | (0.396, 0.332, 0.272) | -0.164 | +0.088 | -0.075 | 0.440 | 0.0012 | yes (max \|Δ\| = 1.89e-07) |
-| **u1 — AI-generate alternatives** (selected) | (0.288, 0.463, 0.249) | (0.287, 0.373, 0.340) | +0.264 | +0.093 | +0.357 | 0.370 | 0.9963 | yes (max \|Δ\| = 9.13e-08) |
-| u2 — Stress-test against the problem | (0.540, 0.279, 0.180) | (0.375, 0.336, 0.289) | -0.072 | +0.096 | +0.024 | 0.190 | 0.0025 | yes (max \|Δ\| = 1.54e-07) |
+| u0 — Hand-formulate from experience | (0.590, 0.264, 0.147) | (0.385, 0.327, 0.288) | -0.099 | +0.082 | -0.018 | 0.440 | 0.0019 | yes (max \|Δ\| = 6.43e-08) |
+| **u1 — AI-generate alternatives** (selected) | (0.287, 0.462, 0.251) | (0.285, 0.363, 0.352) | +0.296 | +0.089 | +0.385 | 0.370 | 0.9939 | yes (max \|Δ\| = 6.90e-08) |
+| u2 — Stress-test against the problem | (0.535, 0.279, 0.186) | (0.364, 0.330, 0.306) | -0.006 | +0.091 | +0.085 | 0.190 | 0.0042 | yes (max \|Δ\| = 3.09e-08) |
 
-Highest policy probability at t = 0: u1 — AI-generate alternatives, `q(π=u1) = 0.9963`, with EU = +0.264, IG = +0.093, and neg-EFE = +0.357 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — AI-generate alternatives (matches highest-probability action: yes). Max |Δneg-EFE| = 1.89e-07; max |Δq(π)| = 9.13e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — AI-generate alternatives, `q(π=u1) = 0.9939`, with EU = +0.296, IG = +0.089, and neg-EFE = +0.385 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — AI-generate alternatives (matches highest-probability action: yes). Max |Δneg-EFE| = 6.43e-08; max |Δq(π)| = 6.90e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“AI-generate alternatives”) and observation `o0` (“Intractable or uninformative”), the predicted next state is `p1 = (0.2880, 0.4627, 0.2493)`, the unnormalized update is `(0.1555, 0.1018, 0.0299)`, and the posterior is `q1 = (0.5415, 0.3544, 0.1041)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5415, 0.3544, 0.1041)`, with maximum absolute error 5.68e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“AI-generate alternatives”) and observation `o0` (“Intractable or uninformative”), the predicted next state is `p1 = (0.2873, 0.4615, 0.2512)`, the unnormalized update is `(0.1494, 0.1108, 0.0251)`, and the posterior is `q1 = (0.5237, 0.3883, 0.0880)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5237, 0.3883, 0.0880)`, with maximum absolute error 2.64e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -140,15 +140,15 @@ Design intent: generate AI alternatives (u1) when belief favors ill-posed s0, st
 | Distinct actions (of 3, descriptive) | 3 |
 | Normalized action entropy | 0.817 |
 | Max single-action share | 0.600 |
-| Preference gain | +0.607 |
-| Mean chosen expected utility (EU) | 0.603 |
-| Mean chosen information gain (IG) | 0.090 |
-| Mean chosen neg-EFE | 0.694 |
-| Policy entropy (normalized mean) | 0.401 |
-| Belief entropy, initial → final | 0.458 → 0.545 (reduction -0.087) |
-| EFE recomputation max abs error | 1.89e-07 |
+| Preference gain | +0.543 |
+| Mean chosen expected utility (EU) | 0.649 |
+| Mean chosen information gain (IG) | 0.092 |
+| Mean chosen neg-EFE | 0.742 |
+| Policy entropy (normalized mean) | 0.403 |
+| Belief entropy, initial → final | 0.468 → 0.553 (reduction -0.085) |
+| EFE recomputation max abs error | 1.11e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.600 ≤ 0.8); preference-gain check met (PG +0.607 > 0); EFE-consistency check met (max |Δneg-EFE| 1.89e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.600 ≤ 0.8); preference-gain check met (PG +0.543 > 0); EFE-consistency check met (max |Δneg-EFE| 1.11e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -163,9 +163,9 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Distinct actions (of 3) | 1 | 3 |
 | Max single-action share (behavioral criterion) | 1.000 (not met) | 0.600 (met) |
 | Normalized action entropy | 0.000 | 0.817 |
-| Preference gain (raw nats) | +1.107 | +0.607 |
-| Mean chosen EU (raw nats) | 1.276 | 0.603 |
-| Mean chosen IG | 0.184 | 0.090 |
+| Preference gain (raw nats) | +1.107 | +0.543 |
+| Mean chosen EU (raw nats) | 1.276 | 0.649 |
+| Mean chosen IG | 0.184 | 0.092 |
 
 Per-model analysis: [`evidence/active_inference/M20.json`](../../evidence/active_inference/M20.json). Recomputed from `evidence/models/M20/extracted.json`, `evidence/models/M20/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M20.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.556–0.817 (mean 0.748); preference gain +0.607–+1.357 (mean +0.911); max action share 0.600–0.700 (mean 0.640).
+Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.556–0.817 (mean 0.730); preference gain +0.543–+1.293 (mean +0.851); max action share 0.600–0.700 (mean 0.660).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 6 / 3 / 1 | 3 | 0.817 | +0.607 | 0.600 | met |
-| 1 | 7 / 3 / 0 | 2 | 0.556 | +1.337 | 0.700 | met |
-| 2 | 6 / 3 / 1 | 3 | 0.817 | +0.627 | 0.600 | met |
-| 3 | 6 / 3 / 1 | 3 | 0.817 | +0.627 | 0.600 | met |
-| 4 | 7 / 2 / 1 | 3 | 0.730 | +1.357 | 0.700 | met |
+| 0 | 6 / 3 / 1 | 3 | 0.817 | +0.543 | 0.600 | met |
+| 1 | 7 / 3 / 0 | 2 | 0.556 | +1.273 | 0.700 | met |
+| 2 | 6 / 3 / 1 | 3 | 0.817 | +0.563 | 0.600 | met |
+| 3 | 7 / 2 / 1 | 3 | 0.730 | +0.583 | 0.700 | met |
+| 4 | 7 / 2 / 1 | 3 | 0.730 | +1.293 | 0.700 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Hand-formulate from experience | u1 — AI-generate alternatives | u2 — Stress-test against the problem |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 91 (39.4%) | 77 (33.3%) | 63 (27.3%) |
-| Best-IG grid points | 88 | 86 | 57 |
+| Policy-argmax grid points (of 231) | 94 (40.7%) | 71 (30.7%) | 66 (28.6%) |
+| Best-IG grid points | 85 | 74 | 72 |
 | Observed seed-0 action counts | 6 | 3 | 1 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.990); grid-optimal actions: u0 (Hand-formulate from experience), u1 (AI-generate alternatives), u2 (Stress-test against the problem); observed seed-0 actions: u0 (Hand-formulate from experience), u1 (AI-generate alternatives), u2 (Stress-test against the problem); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.989); grid-optimal actions: u0 (Hand-formulate from experience), u1 (AI-generate alternatives), u2 (Stress-test against the problem); observed seed-0 actions: u0 (Hand-formulate from experience), u1 (AI-generate alternatives), u2 (Stress-test against the problem); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,8 +203,8 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.221 | 0.127 | -0.095 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.755 | 0.605 | -0.150 |
+| Normalized preference gain `PG / range(C)` | 0.221 | 0.113 | -0.108 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.755 | 0.614 | -0.141 |
 | Preference range `max C - min C` (raw nats) | 5.000 | 4.800 | -0.200 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
@@ -278,6 +278,55 @@ model card is the structured summary from `section.yaml`.
 | 1 | AI-generate alternatives | Use AI tools to iterate quickly through many candidate formalizations; broad and fast, but churning alternatives can disturb a balanced model and generate bloated variants. |
 | 2 | Stress-test against the problem | Stress-test a candidate against the real-world problem to check salient-feature retention and usable prescriptions; converts promising candidates to balanced models but can expose oversimplification in balanced ones. |
 
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+Formalizes Tim Roughgarden's argument that AI will accelerate the part of mathematical research concerned with modeling real-world problems for technology or consequential economic decisions, not only solving open problems. A good mathematical model balances tractability with sharp prescriptions, retaining only the most salient features while suppressing second-order details; formulation normally requires experience and extensive trial and error, and AI tools now allow rapid iteration through many alternative formalizations, shortening the path from mathematics to practical impact. The model represents three formulation-quality states, three noisy evaluation readouts, and three actions (hand-formulate from experience, AI-generate alternatives, stress-test against the problem); it leaves out specific mathematical techniques, proof and derivation work, human-AI collaboration protocols, and domain validation data.
+
+### Modeling choices
+
+- An applied mathematician or modeling lead is the decision maker because the source emphasizes judgment about tractability, salient-feature retention, and sharpness in real-world modeling.
+- Three hidden states capture formulation quality: ill-posed or bloated, promising candidate, and balanced tractable-and-sharp model, matching the essay's balance between suppressing detail and preserving prescriptions.
+- Observations are intractable or uninformative, partial promise, and tractable and sharp; treating them as noisy readouts reflects the difficulty of judging a model before testing it against the real problem.
+- Actions are hand-formulation from experience, AI generation of alternatives, and stress-testing, directly encoding the division of labor between human experience, fast AI iteration, and real-world validation.
+- Preferences rank tractable and sharp models above partial promise above intractable ones; the prior starts mostly ill-posed, habit favors hand-formulation and AI novelty over stress-testing, and a ten-step horizon fits a rapid formulation loop.
+
+### Parameter rationale
+
+- A's illustrative priors encode toy-case false positives: bloated s0 can read as tractable and sharp on a toy case 0.20 or partially promising 0.28; promising s1 reads sharp 0.30 or intractable 0.24; balanced s2 still reads partial promise 0.28 under stress tests and occasionally intractable 0.10.
+- B's authored mechanisms: hand-formulation stays ill-posed 0.68 from s0 but consolidates s2 0.76; AI generation churns s0 into s1 0.48 and s2 0.22 while keeping s0 0.30, yields s2 0.42 from s1 alongside bloat 0.22, and disturbs balanced s2 down to 0.40; stress-testing exposes s0 at 0.62 stays s0, converts s1 to s2 0.66, and can demote s2 to 0.56.
+- C=(-2.3, 0.2, 2.5) values tractable sharpness over partial promise over intractability; D=(0.66, 0.22, 0.12) starts at an ill-posed or bloated formulation; E=(0.44, 0.37, 0.19) encodes habit toward human experience and AI novelty while underweighting stress-testing. All entries are hand-set illustrative priors, never fitted estimates.
+- The 3x3x3 model is useful because it makes the essay's trial-and-error loop explicit and distinguishes generation, consolidation, and problem stress-testing without claiming to model mathematical proof search.
+
+### Empirical anchors
+
+- Number of candidate formalizations evaluated per unit time and the share that survive stress tests or real-world backtests.
+- Time from problem statement to a formulation that experts rate as both tractable and sharply prescriptive for the target decision.
+- Out-of-sample predictive or decision performance of models produced through AI-heavy versus human-heavy formulation workflows.
+- Frequency and cost of toy-case sharpness that fails under real-world stress tests, measured through expert review or backtesting logs.
+
+### Rival explanations
+
+- AI may mainly accelerate mathematical solving and proof work rather than problem formulation, making formulation-speed gains secondary to symbolic or computational search.
+- The binding constraint could be access to reliable real-world data and stress-testing oracles, not the number of candidate formalizations; the model would then need observation states for verification quality.
+- AI-generated formulations might systematically overfit toy cases or benchmarks, so apparent tractability and sharpness would not translate into practical prescriptions; the model can only flag this risk through noisy A and backfire transitions.
+
+### Policy reading
+
+For modeling teams, the model implies using AI generation when a formulation is still ill-posed or bloated, reserving human experience to consolidate a balanced model, and stress-testing promising candidates against the real-world problem rather than letting AI churn disturb a working formulation. Institutions should reward models that survive real-world stress tests rather than those that look sharp on toy cases. Implications break down when a trustworthy stress-test oracle is unavailable, when AI generation quality is poor, or when stakeholder objectives cannot be summarized by a single tractability-sharpness preference ordering.
+
+### Revision conditions
+
+- Empirical comparisons showing AI-assisted formalization does not increase stress-test survival or decision quality should lower AI-generation transition benefits and revise E.
+- Evidence that AI generation reliably improves consolidated models without disturbance would change B's s2 self-transition and remove the churn backfire.
+- If toy-case false positives are rare or stress-testing rarely demotes balanced models, revise A and B's s2 stress-test effects; if measurement access dominates, add a verification-capacity state.
+
 ## Interoperability
 
 Ports are the typed inputs and outputs used to compose models into cross-model
@@ -314,7 +363,7 @@ thesis if someone tested it. They are not results observed by this project.
 
 - Coarse 3x3x3 illustrative POMDP that formalizes the decision structure of the essay; it is not an empirical forecast of AI's effect on mathematical modeling productivity.
 - The model represents formulation quality with only three hidden states and collapses human experience, AI iteration, and stress-testing into three actions; it does not capture specific mathematical techniques or the division of labor between human researchers and AI tools.
-- Matrix entries (including C, D, E, toy-case tractability false positives, and AI-generation churn transitions) are hand-set illustrative priors authored for the v4 situation-specific redesign, not estimates fitted to research data.
+- Matrix entries (including C, D, E, toy-case tractability false positives, and AI-generation churn transitions) are hand-set illustrative priors authored for the v5 enriched redesign, not estimates fitted to research data.
 - EU, IG, and EFE behavior and realized action use depend on these illustrative priors and are reported from generated evidence rather than asserted as empirical policy behavior.
 
 ## Evidence

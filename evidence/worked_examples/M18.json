@@ -44,94 +44,94 @@
         "action_label": "Advance brain-delivery medicine",
         "predicted_next_state": [
           0.1257154344022274,
-          0.635446910560131,
-          0.23883769229054452
+          0.6314068299531936,
+          0.24287777289748194
         ],
         "predicted_observation": [
-          0.3743847802013159,
-          0.3912250238120556,
-          0.2343902332395315
+          0.3728495495706797,
+          0.3907402141392231,
+          0.23641027354300023
         ],
-        "expected_utility": -0.13261885653555397,
+        "expected_utility": -0.12387612210214133,
         "expected_utility_terms": [
-          -0.8985234724831581,
-          0.15649000952482225,
-          0.6094146064227819
+          -0.8948389189696312,
+          0.15629608565568925,
+          0.6146667112118006
         ],
-        "info_gain": 0.14995049720527334,
+        "info_gain": 0.15149992436864917,
         "info_gain_terms": [
           [
-            0.043140233605102656,
-            -0.01177427173499417,
-            -0.010811132663359436
+            0.04347084360972702,
+            -0.011730624120566713,
+            -0.010897437346213469
           ],
           [
-            0.0451522388480609,
-            0.032850319293181746,
-            -0.05105147286127529
+            0.04600675530102068,
+            0.032985951035313515,
+            -0.05137709389238486
           ],
           [
-            -0.026237842329617646,
-            -0.015359129003215006,
-            0.1440415540513896
+            -0.026621790286116605,
+            -0.0155225655720276,
+            0.1451858856398972
           ]
         ],
         "info_gain_by_observation": [
-          0.06205463012354591,
-          0.005716918554972569,
-          0.08217894852675488
+          0.0628558086246311,
+          0.005732761342719203,
+          0.08291135440129888
         ],
-        "neg_efe": 0.017331640669719373,
-        "policy_probability": 0.8649079118755263,
-        "pymdp_neg_efe": 0.01733165979385376,
-        "pymdp_policy_probability": 0.8649078607559204
+        "neg_efe": 0.027623802266507846,
+        "policy_probability": 0.9388447847404544,
+        "pymdp_neg_efe": 0.027623765170574188,
+        "pymdp_policy_probability": 0.9388447403907776
       },
       {
         "index": 1,
         "action_label": "Advance invasive BCI implants",
         "predicted_next_state": [
-          0.489579164236784,
-          0.24679760336875917,
-          0.2636232696473599
+          0.5193346755206586,
+          0.2319198477268219,
+          0.2487455140054226
         ],
         "predicted_observation": [
-          0.43773900677263744,
-          0.3300325577557087,
-          0.23222847272455693
+          0.4493436561733485,
+          0.3270570066273213,
+          0.22359937445223335
         ],
-        "expected_utility": -0.31476656406819825,
+        "expected_utility": -0.366243598589301,
         "expected_utility_terms": [
-          -1.0505736162543298,
-          0.1320130231022835,
-          0.603794029083848
+          -1.0784247748160363,
+          0.13082280265092852,
+          0.5813583735758068
         ],
-        "info_gain": 0.1934427588712207,
+        "info_gain": 0.1885667455662975,
         "info_gain_terms": [
           [
-            0.11901718629439176,
-            -0.022536541990144595,
-            -0.04173936729897978
+            0.11755417086375947,
+            -0.022589275885058206,
+            -0.04270299205372306
           ],
           [
-            0.0005594463352896182,
-            0.031228955206191403,
-            -0.019553180039030935
+            -0.0021442914150424943,
+            0.030270573987334185,
+            -0.017320633283714335
           ],
           [
-            -0.03143356811914983,
-            -0.0026042025675723007,
-            0.16050403105022537
+            -0.030050101016141594,
+            -0.001736322657735115,
+            0.15728561702661867
           ]
         ],
         "info_gain_by_observation": [
-          0.08814306451053154,
-          0.006088210648474508,
-          0.09921148371221467
+          0.08535977843257538,
+          0.005944975444540864,
+          0.09726199168918127
         ],
-        "neg_efe": -0.12132380519697755,
-        "policy_probability": 0.11558289305590042,
-        "pymdp_neg_efe": -0.12132376432418823,
-        "pymdp_policy_probability": 0.11558292806148529
+        "neg_efe": -0.1776768530230035,
+        "policy_probability": 0.043193574106484126,
+        "pymdp_neg_efe": -0.17767688632011414,
+        "pymdp_policy_probability": 0.043193571269512177
       },
       {
         "index": 2,
@@ -176,9 +176,9 @@
           0.08476370689202517
         ],
         "neg_efe": -0.1906328303594769,
-        "policy_probability": 0.019509195068573324,
+        "policy_probability": 0.01796164115306155,
         "pymdp_neg_efe": -0.19063273072242737,
-        "pymdp_policy_probability": 0.019509218633174896
+        "pymdp_policy_probability": 0.017961682751774788
       }
     ],
     "selected_action_index": 0,
@@ -187,8 +187,8 @@
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Advance brain-delivery medicine",
     "max_abs_efe_error": 9.963704952764552e-08,
-    "max_abs_policy_probability_error": 5.111960588166653e-08,
-    "interpretation": "At t=0 the observation o_0='Access barrier' (C=-2.4000) updates the prior D=(0.5800, 0.2700, 0.1500) to q_0=(0.7439, 0.2381, 0.0180). Action u_0='Advance brain-delivery medicine' has the highest computed policy probability (0.864908), combining EU=-0.132619 and IG=+0.149950 (neg-EFE=+0.017332). The sampled action was the same, u_0='Advance brain-delivery medicine' (policy probability 0.864908). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_policy_probability_error": 4.4349676819877004e-08,
+    "interpretation": "At t=0 the observation o_0='Access barrier' (C=-2.4000) updates the prior D=(0.5800, 0.2700, 0.1500) to q_0=(0.7439, 0.2381, 0.0180). Action u_0='Advance brain-delivery medicine' has the highest computed policy probability (0.938845), combining EU=-0.123876 and IG=+0.151500 (neg-EFE=+0.027624). The sampled action was the same, u_0='Advance brain-delivery medicine' (policy probability 0.938845). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,
@@ -197,31 +197,31 @@
     "observation_label": "Access barrier",
     "predicted_next_state": [
       0.1257154344022274,
-      0.635446910560131,
-      0.23883769229054452
+      0.6314068299531936,
+      0.24287777289748194
     ],
     "predicted_observation": [
-      0.3743847802013159,
-      0.3912250238120556,
-      0.2343902332395315
+      0.3728495495706797,
+      0.3907402141392231,
+      0.23641027354300023
     ],
     "unnormalized_posterior": [
       0.08045787801742554,
-      0.2795966406464577,
-      0.014330261537432672
+      0.2778190051794052,
+      0.014572666373848915
     ],
     "posterior_q1": [
-      0.2149069146832341,
-      0.7468162581184836,
-      0.03827682719828231
+      0.21579180693679087,
+      0.745123617553788,
+      0.03908457550942121
     ],
     "pymdp_q1": [
-      0.2149069458246231,
-      0.7468162775039673,
-      0.038276828825473785
+      0.21579179167747498,
+      0.745123565196991,
+      0.039084579795598984
     ],
-    "max_abs_belief_error": 3.114138899529273e-08,
-    "interpretation": "At t=1, action u_0='Advance brain-delivery medicine' predicts p_1=(0.1257, 0.6354, 0.2388); observation o_0='Access barrier' gives unnormalized q_1=(0.0805, 0.2796, 0.0143)/ 0.374385 = (0.2149, 0.7468, 0.0383), matching PyMDP beliefs[1] to max |Δ| = 3.114e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 5.2356797008989986e-08,
+    "interpretation": "At t=1, action u_0='Advance brain-delivery medicine' predicts p_1=(0.1257, 0.6314, 0.2429); observation o_0='Access barrier' gives unnormalized q_1=(0.0805, 0.2778, 0.0146)/ 0.372850 = (0.2158, 0.7451, 0.0391), matching PyMDP beliefs[1] to max |Δ| = 5.236e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

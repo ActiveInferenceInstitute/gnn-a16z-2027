@@ -4,7 +4,7 @@
     "file": "ideas/M22_cyber-stack-rebuilt-efficacy/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-hbd4z64o",
+    "render_dir": "gnn-render-pqkkx5uu",
     "artifact": "Continuous-Efficacy_Defense_Stack_pymdp.py"
   },
   "error": null,

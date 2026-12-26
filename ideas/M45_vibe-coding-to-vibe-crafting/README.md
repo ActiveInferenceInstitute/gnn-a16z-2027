@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2, 0.25, 2.4)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.15, 0.3, 2.55)
 \qquad \text{(M45.3)}
 $$
 
@@ -94,16 +94,16 @@ $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o1` — “Iteration signal” (index 1, C = +0.250); the prior is `D = (0.6200, 0.2600, 0.1200)` and the posterior after that observation is `q0 = (0.5130, 0.4303, 0.0567)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.237. Values are copied from [`evidence/worked_examples/M45.json`](../../evidence/worked_examples/M45.json).
+At `t = 0` the observation is `o1` — “Iteration signal” (index 1, C = +0.300); the prior is `D = (0.6200, 0.2600, 0.1200)` and the posterior after that observation is `q0 = (0.5130, 0.4303, 0.0567)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.251. Values are copied from [`evidence/worked_examples/M45.json`](../../evidence/worked_examples/M45.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Accept and ship current draft | (0.599, 0.251, 0.150) | (0.421, 0.332, 0.247) | -0.165 | +0.188 | +0.023 | 0.480 | 1.16e-04 | yes (max \|Δ\| = 1.80e-08) |
-| u1 — Push model out of default | (0.339, 0.492, 0.169) | (0.318, 0.397, 0.284) | +0.145 | +0.189 | +0.334 | 0.300 | 0.0105 | yes (max \|Δ\| = 4.90e-08) |
-| **u2 — Carve and finish details** (selected) | (0.380, 0.285, 0.335) | (0.304, 0.320, 0.376) | +0.375 | +0.262 | +0.637 | 0.220 | 0.9894 | yes (max \|Δ\| = 1.73e-08) |
+| u0 — Accept and ship current draft | (0.599, 0.251, 0.150) | (0.421, 0.332, 0.247) | -0.174 | +0.188 | +0.014 | 0.480 | 6.52e-05 | yes (max \|Δ\| = 1.16e-07) |
+| u1 — Push model out of default | (0.339, 0.492, 0.169) | (0.318, 0.397, 0.284) | +0.160 | +0.189 | +0.348 | 0.300 | 0.0086 | yes (max \|Δ\| = 2.95e-08) |
+| **u2 — Carve and finish details** (selected) | (0.380, 0.285, 0.335) | (0.304, 0.320, 0.376) | +0.402 | +0.262 | +0.664 | 0.220 | 0.9913 | yes (max \|Δ\| = 4.51e-08) |
 
-Highest policy probability at t = 0: u2 — Carve and finish details, `q(π=u2) = 0.9894`, with EU = +0.375, IG = +0.262, and neg-EFE = +0.637 (neg-EFE = EU + IG).
-Sampled action at t = 0: u2 — Carve and finish details (matches highest-probability action: yes). Max |Δneg-EFE| = 4.90e-08; max |Δq(π)| = 1.73e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u2 — Carve and finish details, `q(π=u2) = 0.9913`, with EU = +0.402, IG = +0.262, and neg-EFE = +0.664 (neg-EFE = EU + IG).
+Sampled action at t = 0: u2 — Carve and finish details (matches highest-probability action: yes). Max |Δneg-EFE| = 1.16e-07; max |Δq(π)| = 5.76e-09 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
 At `t = 1`, under the recorded action `u2` (“Carve and finish details”) and observation `o0` (“Slop signal”), the predicted next state is `p1 = (0.3798, 0.2851, 0.3351)`, the unnormalized update is `(0.2279, 0.0627, 0.0134)`, and the posterior is `q1 = (0.7496, 0.2063, 0.0441)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7496, 0.2063, 0.0441)`, with maximum absolute error 1.95e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
@@ -123,11 +123,11 @@ Information gain comes from actions that reveal the draft's true stage: pushing 
 
 ### Pragmatic value
 
-C=(-2.0, 0.25, 2.4) prefers finished craft o2 over iteration o1 over slop o0. Pushing (u1) moves default output s0 into details in progress s1 (0.52), carving (u2) converts s1 into crafted work s2 (0.58), and accepting and shipping (u0) ships crafted work s2 (0.56) while starting the next default draft (0.32).
+C=(-2.15, 0.3, 2.55) prefers finished craft o2 over iteration o1 over slop o0 with sharper stakes. Pushing (u1) moves default output s0 into details in progress s1 (0.52), carving (u2) converts s1 into crafted work s2 (0.58), and accepting and shipping (u0) ships crafted work s2 (0.56) while starting the next default draft (0.32).
 
 ### Policy reading
 
-Design intent: push the model out of its default register when belief favors default output s0, carve and finish details when belief favors details in progress s1, and accept and ship once crafted work s2 is believed, backing off when pushing thrashes or carving over-works a finished piece. Observed seed-0 illustrative rollout: actions [2,1,2,0,0,1,2,2,0,1,2,2] with counts u0/ship=3, u1/push=3, u2/carve=6 (max single-action share 0.500, preference gain 0.266), using all three craft-loop levers as observations move belief between default, in-progress, and crafted stages.
+Design intent: push the model out of its default register when belief favors default output s0, carve and finish details when belief favors details in progress s1, and accept and ship once crafted work s2 is believed, backing off when pushing thrashes or carving over-works a finished piece. Observed seed-0 illustrative rollout: observations 102220012001 and actions [2,1,2,0,0,1,2,2,0,1,2,2] with counts u0/ship=3, u1/push=3, u2/carve=6 (max single-action share 0.500, preference gain 0.280); all seeds 0-4 pass thresholds in the v5 matrices.
 
 ## Active inference evidence (v3)
 
@@ -140,15 +140,15 @@ Design intent: push the model out of its default register when belief favors def
 | Distinct actions (of 3, descriptive) | 3 |
 | Normalized action entropy | 0.946 |
 | Max single-action share | 0.500 |
-| Preference gain | +0.266 |
-| Mean chosen expected utility (EU) | 0.383 |
+| Preference gain | +0.280 |
+| Mean chosen expected utility (EU) | 0.411 |
 | Mean chosen information gain (IG) | 0.243 |
-| Mean chosen neg-EFE | 0.626 |
-| Policy entropy (normalized mean) | 0.321 |
+| Mean chosen neg-EFE | 0.654 |
+| Policy entropy (normalized mean) | 0.312 |
 | Belief entropy, initial → final | 0.790 → 0.910 (reduction -0.120) |
-| EFE recomputation max abs error | 2.25e-07 |
+| EFE recomputation max abs error | 1.58e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +0.266 > 0); EFE-consistency check met (max |Δneg-EFE| 2.25e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +0.280 > 0); EFE-consistency check met (max |Δneg-EFE| 1.58e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -163,8 +163,8 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Distinct actions (of 3) | 2 | 3 |
 | Max single-action share (behavioral criterion) | 0.833 (not met) | 0.500 (met) |
 | Normalized action entropy | 0.410 | 0.946 |
-| Preference gain (raw nats) | +1.090 | +0.266 |
-| Mean chosen EU (raw nats) | 0.970 | 0.383 |
+| Preference gain (raw nats) | +1.090 | +0.280 |
+| Mean chosen EU (raw nats) | 0.970 | 0.411 |
 | Mean chosen IG | 0.210 | 0.243 |
 
 Per-model analysis: [`evidence/active_inference/M45.json`](../../evidence/active_inference/M45.json). Recomputed from `evidence/models/M45/extracted.json`, `evidence/models/M45/simulation.json`.
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M45.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.836–0.946 (mean 0.895); preference gain +0.087–+1.554 (mean +0.600); max action share 0.500–0.583 (mean 0.533).
+Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.618–0.946 (mean 0.852); preference gain +0.093–+1.864 (mean +0.682); max action share 0.500–0.583 (mean 0.550).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 3 / 3 / 6 | 3 | 0.946 | +0.266 | 0.500 | met |
-| 1 | 3 / 2 / 7 | 3 | 0.873 | +0.445 | 0.583 | met |
-| 2 | 3 / 3 / 6 | 3 | 0.946 | +0.087 | 0.500 | met |
-| 3 | 3 / 2 / 7 | 3 | 0.873 | +0.650 | 0.583 | met |
-| 4 | 6 / 1 / 5 | 3 | 0.836 | +1.554 | 0.500 | met |
+| 0 | 3 / 3 / 6 | 3 | 0.946 | +0.280 | 0.500 | met |
+| 1 | 3 / 2 / 7 | 3 | 0.873 | +0.468 | 0.583 | met |
+| 2 | 3 / 3 / 6 | 3 | 0.946 | +0.093 | 0.500 | met |
+| 3 | 3 / 2 / 7 | 3 | 0.873 | +0.705 | 0.583 | met |
+| 4 | 5 / 0 / 7 | 2 | 0.618 | +1.864 | 0.583 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Accept and ship current draft | u1 — Push model out of default | u2 — Carve and finish details |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 30 (13.0%) | 60 (26.0%) | 141 (61.0%) |
+| Policy-argmax grid points (of 231) | 27 (11.7%) | 61 (26.4%) | 143 (61.9%) |
 | Best-IG grid points | 125 | 4 | 102 |
 | Observed seed-0 action counts | 3 | 3 | 6 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.834); grid-optimal actions: u0 (Accept and ship current draft), u1 (Push model out of default), u2 (Carve and finish details); observed seed-0 actions: u0 (Accept and ship current draft), u1 (Push model out of default), u2 (Carve and finish details); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.819); grid-optimal actions: u0 (Accept and ship current draft), u1 (Push model out of default), u2 (Carve and finish details); observed seed-0 actions: u0 (Accept and ship current draft), u1 (Push model out of default), u2 (Carve and finish details); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,9 +203,9 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.227 | 0.061 | -0.167 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.681 | 0.542 | -0.140 |
-| Preference range `max C - min C` (raw nats) | 4.800 | 4.400 | -0.400 |
+| Normalized preference gain `PG / range(C)` | 0.227 | 0.060 | -0.167 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.681 | 0.545 | -0.136 |
+| Preference range `max C - min C` (raw nats) | 4.800 | 4.700 | -0.100 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -249,8 +249,8 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** An illustrative AI-assisted maker deciding how to move a draft out of the model's default AI register and into a crafted work, choosing whether to accept and ship, push the model out of default, or carve and finish details.
-- **Preference (`C`):** C=(-2.0, 0.25, 2.4) favors o2 finished craft over o1 iteration over o0 slop, matching the move from vibe-coding to vibe-crafting and the essay's premium on works audiences judge tasteful and professional.
-- **Dynamics (`B`):** B encodes specific craft-loop mechanisms with backfires. Accepting and shipping (u0) locks default output in s0 (0.78), freezes half-finished drafts into slop (s0 0.42, s1 0.40, s2 0.18), and ships crafted work s2 (0.56) while starting the next default draft (s0 0.32, s1 0.12). Pushing the model out of default (u1) moves default s0 into details in progress s1 (0.52, s0 0.36, s2 0.12), thrashes an in-progress draft across stages from s1 (s0 0.34, s1 0.46, s2 0.20), and over-pushes crafted s2 back toward s1 (0.48, s2 0.38, s0 0.14). Carving and finishing details (u2) is ineffective on a generic base from s0 (0.66 stays s0, s1 0.24, s2 0.10), converts details in progress s1 into crafted work s2 (0.58, s1 0.30, s0 0.12), and over-carves crafted s2 into s1 (0.62, s2 0.30, s0 0.10).
+- **Preference (`C`):** C=(-2.15, 0.3, 2.55) favors o2 finished craft over o1 iteration over o0 slop, with sharper stakes matching the essay's premium on extraordinary, tasteful, professional works and aversion to generic slop.
+- **Dynamics (`B`):** B encodes specific craft-loop mechanisms with backfires. Accepting and shipping (u0) locks default output in s0 (0.78, s1 0.14, s2 0.08), freezes half-finished drafts into slop (s0 0.42, s1 0.40, s2 0.18), and ships crafted work s2 (0.56) while starting the next default draft (s0 0.32, s1 0.12). Pushing the model out of default (u1) moves default s0 into details in progress s1 (0.52, s0 0.36, s2 0.12), thrashes an in-progress draft across stages from s1 (s0 0.34, s1 0.46, s2 0.20), and over-pushes crafted s2 back toward s1 (0.48, s2 0.38, s0 0.14). Carving and finishing details (u2) is ineffective on a generic base from s0 (0.66 stays s0, s1 0.24, s2 0.10), converts details in progress s1 into crafted work s2 (0.58, s1 0.30, s0 0.08), and over-carves crafted s2 into s1 (0.62, s2 0.30, s0 0.12).
 - **Prior (`D`):** D=(0.62, 0.26, 0.12) starts mostly in the model's default output register s0 because AI-assisted creation begins from the averaged-out voice that craft must push past, while leaving room for in-progress and crafted states that must be inferred from tells, quirks, and finish.
 - **Key tradeoff:** The determination to push models out of their averaged-out register and hand-finish details versus accepting and shipping the current draft or over-working a piece; pushing is needed from default output but thrashes progress and over-pushes finished work, while carving finishes progress but cannot rescue a generic base and over-carves a crafted piece.
 - **Horizon:** 12 steps
@@ -278,6 +278,56 @@ model card is the structured summary from `section.yaml`.
 | 0 | Accept and ship current draft | Accept the draft as it stands and ship it; locks generic output in slop, freezes a half-finished draft, and on crafted work ships the piece while starting the next default draft. |
 | 1 | Push model out of default | Use better prompting and iteration to push the model past its averaged-out register; moves default output into details in progress but repeated pushing thrashes and over-pushes finished work. |
 | 2 | Carve and finish details | Hand-finish the work with careful choices and personal quirks until it is lapidary; converts details in progress into crafted work but merely polishes a generic base or over-carves a finished piece. |
+
+## Scholarship and modeling rationale
+
+Structured scholarly context authored alongside this model: how the formalization maps to its
+source, why its state space and parameters were chosen, what empirical observables could
+calibrate it, which rival interpretations remain, and what would justify revision. Parameters
+remain hand-authored illustrative priors, not fitted estimates.
+
+### Source grounding
+
+The essay predicts that in 2027 most people will encounter AI-made works they consider extraordinary, and that vibecrafting—sweating details to make exactly what one has in mind even in unfamiliar fields, producing work assumed to be professional—will move creation beyond vibecoding. Two trends enable this: better models whose output is harder to dismiss as slop, and users who learn to push models out of the averaged-out default register with its uncanny, roboticized sheen, carving intricate, irreplicable gemstones through lapidary attention to careful choices and personal quirks rather than old machine tells like six fingers. The model formalizes an illustrative maker choosing to accept and ship, push out of default, or carve and finish details under hidden draft stage; it folds the two enabling trends into priors/transitions, compresses all creative domains into one maker, and omits audience evaluation, collaboration, and tool-learning dynamics.
+
+### Modeling choices
+
+- Decision maker is an illustrative AI-assisted maker, standing in for the broad population of amateurs and professionals creating across software, writing, art, film, music, games, and physical goods.
+- States default AI output, details in progress, and crafted work mirror the essay's movement from averaged-out register through sweating details to lapidary, irreplicable work; three states are the minimum to separate push, carve, and ship.
+- Observations slop, iteration, and finished craft are asymmetric because polished default output can imitate iteration or finish, mid-push drafts can look like slop, and crafted pieces can retain a stray machine tell.
+- Actions accept/ship, push out of default, and carve details are the essay's craft-loop moves; B encodes shipping lock-in, pushing conversion/thrash/over-push, and carving conversion/over-carve.
+- C=(-2.15, 0.30, 2.55) sharpens slop aversion and finished-craft payoff while giving visible iteration small positive value; D starts mostly default, E carries shipping habit, and 12 steps allow several revision cycles.
+
+### Parameter rationale
+
+- A entries are authored illustrative priors, never fitted or estimated: default output s0 reads slop o0 0.60, iteration o1 0.28, finished craft o2 0.12; details in progress s1 reads o0 0.22, o1 0.56, o2 0.22; crafted s2 reads o0 0.04, o1 0.16, o2 0.80.
+- B mechanisms are authored illustrative priors: ship u0 locks s0 .78 (s1 .14, s2 .08), freezes s1 to s0 .42/s1 .40/s2 .18, and ships s2 .56 while starting next draft s0 .32/s1 .12; push u1 moves s0 to s1 .52 (s0 .36, s2 .12), thrashes s1 to s1 .46/s0 .34/s2 .20, and over-pushes s2 to s1 .48/s2 .38/s0 .14; carve u2 stalls s0 .66, converts s1 to s2 .58 (s1 .30, s0 .08), and over-carves s2 to s1 .62/s2 .30/s0 .12.
+- C=(-2.15, 0.30, 2.55) magnitudes are authored to make slop clearly costly and finished craft strongly rewarding while treating visible iteration as mildly positive; D=(0.62, 0.26, 0.12) encodes default-register start; E=(0.48, 0.30, 0.22) encodes shipping habit; all illustrative rather than estimated.
+- The 12-step horizon is an authored convenience for several push-carve-ship iterations; it does not model skill acquisition, model capability improvements, or audience feedback loops.
+
+### Empirical anchors
+
+- Blind audience ratings of taste, intentionality, professionalism, and 'crafted versus slop' for drafts at different revision stages and tool skill levels.
+- Revision iteration counts, editing time, and frequency of deliberate personal quirks or discernible choices versus machine tells in released works.
+- Rates of rework, rejection, or over-polishing when creators continue pushing or carving after audience-perceived finish, testing B over-action backfires.
+- Whether base model improvements raise default-output ratings enough that less user carving is needed, and how tool skill changes the push/carve conversion probabilities.
+
+### Rival explanations
+
+- Apparent craft may be social signaling, status, or model branding rather than discernible quality; blind audience ratings cannot fully separate signaling from craft, and the model lacks audience/social context.
+- Better base models may raise default output quality so much that user pushing/carving is unnecessary; the model currently forces default output toward craft only via push and carve.
+- Audiences may embrace slopcore or intentionally stylized AI slop, making slop a preferred niche rather than low-preference outcome; model C fixes slop below iteration and craft.
+
+### Policy reading
+
+The policy implies that creators should push out of the default register when a draft is generic, invest carving effort when details are in progress, and ship once crafted rather than over-pushing or over-carving, while avoiding the easy habit of shipping defaults. For tool builders this supports features that expose default sameness and help users add personal quirks and finish. These implications break down if base models make defaults read as crafted, if audiences reward intentional slopcore, if taste is socially or expert-mediated beyond the individual maker, or if perceived quality does not track iterative effort.
+
+### Revision conditions
+
+- If blind audience experiments show default outputs rated as crafted without user carving, revise A/C or allow default output to reach s2 through model improvement.
+- If iteration does not correlate with perceived quality or over-polishing is common, revise B/C and the push/carve backfire probabilities.
+- If expert communities, critics, or audiences dominate evaluation, add audience/critique state rather than only maker-side stage.
+- If tool skill improves slowly or varies widely across domains, add a skill state or domain-specific transition parameters instead of one generic maker loop.
 
 ## Interoperability
 
@@ -313,11 +363,11 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP, redesigned in v4 to make the craft loop's pushing, carving, and shipping moves state-contingent with over-push and over-carve backfires; it is not an empirical forecast or a test of the thesis.
+- This is a coarse 3x3x3 categorical POMDP, revised in v4/v5 to make the craft loop's pushing, carving, and shipping moves state-contingent with over-push and over-carve backfires and sharper craft stakes; it is not an empirical forecast or a test of the thesis.
 - The model compresses vibe-crafting into one three-state draft loop and folds the essay's two enabling trends (better models and better user skill) into the prior and transition priors rather than modeling them separately.
 - Matrix entries are illustrative priors chosen to encode the qualitative craft loop, not measured ratings of taste or craft quality; the source's examples across software, writing, art, film, music, games, and physical goods are represented by a single generic maker.
 - The model does not include audience evaluation, distribution, or collaborative craft; slopcore and intentional stylistic choices are simplified into the observation readouts.
-- All reported rollout diagnostics come from seeded illustrative runs (seed 0 checked here; integration checks additional seeds) and are not empirical measurements; exact t=0/t=1 worked values are generated in evidence rather than hand-copied here.
+- The v5.0.0 enrichment sharpens C stakes to reflect slop aversion and finished-craft value and adds a structured scholarship rationale; all reported rollout diagnostics come from seeded illustrative runs and are not empirical measurements.
 
 ## Evidence
 
