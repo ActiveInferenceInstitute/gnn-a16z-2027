@@ -37,6 +37,9 @@ SCHEMA_VERSION = "1.0"
 # tag stay in the per-model file only.
 COMPACT_METRIC_KEYS = (
     "timesteps",
+    "num_states",
+    "num_obs",
+    "num_actions",
     "action_counts",
     "observation_counts",
     "distinct_actions",
@@ -326,11 +329,19 @@ def per_model_document(record: dict[str, Any]) -> dict[str, Any]:
 
 
 def _distinct_counts(entries: list[dict[str, Any]]) -> dict[str, int]:
-    counts = {"1": 0, "2": 0, "3": 0}
+    max_actions = 4
+    for entry in entries:
+        try:
+            max_actions = max(max_actions, int(entry.get("num_actions", 3)))
+        except (TypeError, ValueError):
+            pass
+    counts = {str(i): 0 for i in range(1, max(4, max_actions) + 1)}
     for entry in entries:
         value = int(entry.get("distinct_actions", 0))
-        if value in (1, 2, 3):
-            counts[str(value)] += 1
+        key = str(value)
+        if key not in counts:
+            counts[key] = 0
+        counts[key] += 1
     return counts
 
 
@@ -420,9 +431,7 @@ def aggregate_summary(
         "models": models_count,
         "complete": complete,
         "thresholds_passed": sum(1 for entry in entries if entry.get("thresholds_passed")),
-        "distinct_actions_1": distinct["1"],
-        "distinct_actions_2": distinct["2"],
-        "distinct_actions_3": distinct["3"],
+        **{f"distinct_actions_{key}": value for key, value in distinct.items()},
         "mean_distinct_actions": _mean([float(e["distinct_actions"]) for e in entries]),
         "mean_action_entropy_normalized": _mean(
             [float(e["action_entropy_normalized"]) for e in entries]

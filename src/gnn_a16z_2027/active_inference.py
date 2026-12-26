@@ -1,19 +1,17 @@
 """Active Inference diagnostics for GNN-A16Z-2027 models.
 
-This module provides two layers:
+The module supports arbitrary-size categorical POMDPs (classic or factored GNN
+models flattened to joint matrices). It provides:
 
-1. Pure-Python metrics (:func:`decompose_efe`, :func:`compute_metrics`) over the
-   canonical 3x3x3 POMDP and a ``pymdp_simulation_v1`` result dict. For the
-   one-step policies used by GNN's standalone PyMDP runner, the reported
-   ``neg_efe`` equals expected utility plus expected Bayesian surprise (state
-   information gain). We recompute that decomposition from the GNN matrices and
-   the PyMDP posterior beliefs, and compare it with PyMDP's own neg-EFE values as
-   a consistency check.
+1. Pure-Python metrics (:func:`decompose_efe`, :func:`compute_metrics`) over
+   joint matrices and a ``pymdp_simulation_v1`` result dict. For the one-step
+   policies used by GNN's standalone PyMDP runner, the reported ``neg_efe``
+   equals expected utility plus expected Bayesian surprise (state information
+   gain). We recompute that decomposition from the GNN matrices and the PyMDP
+   posterior beliefs and compare it with PyMDP's own neg-EFE values.
 2. A fast in-process runner (:func:`run_gnn_simulation`, :func:`score_model`)
    that parses a ``model.gnn.md`` with the live GNN parser and executes the real
-   PyMDP 1.0 simulation through ``gnn.execute.pymdp.simulation``. This is for
-   iterative model design (the official evidence pipeline still uses the full
-   ``gnn render`` + generated-script route).
+   PyMDP 1.0 simulation through ``gnn.execute.pymdp.simulation``.
 
 No metrics here are empirical forecasts; they diagnose the behavior of the
 illustrative model under its stated priors.
@@ -32,11 +30,9 @@ from pathlib import Path
 from typing import Any
 
 # Thresholds for a model to count as an "active inference demonstration" under
-# its default seeded rollout. They are deliberately modest: the agent must use
-# at least two of the three actions, must not collapse onto one action more than
-# 80% of the time, and must obtain observations that are preferred relative to
-# the prior predictive distribution. Models are encouraged, but not required, to
-# use all three actions.
+# its default seeded rollout. The agent must use at least two actions, must not
+# collapse onto one action more than 80% of the time, and must obtain observations
+# that are preferred relative to the prior predictive distribution.
 MIN_DISTINCT_ACTIONS = 2
 MAX_SINGLE_ACTION_SHARE = 0.80
 MIN_PREFERENCE_GAIN = 0.0
@@ -95,10 +91,14 @@ def _sequence(value: Any, context: str) -> list[Any] | tuple[Any, ...]:
     return value
 
 
-def _probability_vector(value: Any, name: str, *, tol: float = _DEFAULT_TOL) -> list[float]:
+def _probability_vector(
+    value: Any, name: str, *, tol: float = _DEFAULT_TOL, expected_len: int | None = None
+) -> list[float]:
     seq = _sequence(value, name)
-    if len(seq) != 3:
-        raise ValueError(f"{name} must have length 3, got {len(seq)}")
+    if not seq:
+        raise ValueError(f"{name} must be non-empty")
+    if expected_len is not None and len(seq) != expected_len:
+        raise ValueError(f"{name} must have length {expected_len}, got {len(seq)}")
     out: list[float] = []
     for i, item in enumerate(seq):
         x = _finite_number(item, f"{name}[{i}]")
@@ -111,22 +111,29 @@ def _probability_vector(value: Any, name: str, *, tol: float = _DEFAULT_TOL) -> 
     return out
 
 
-def _additive_finite_row(value: Any, name: str) -> list[float]:
+def _additive_finite_row(value: Any, name: str, *, expected_len: int | None = None) -> list[float]:
     seq = _sequence(value, name)
-    if len(seq) != 3:
-        raise ValueError(f"{name} must have length 3, got {len(seq)}")
+    if not seq:
+        raise ValueError(f"{name} must be non-empty")
+    if expected_len is not None and len(seq) != expected_len:
+        raise ValueError(f"{name} must have length {expected_len}, got {len(seq)}")
     return [_finite_number(item, f"{name}[{i}]") for i, item in enumerate(seq)]
 
 
 def _validate_abc(
     A: Any, B: Any, C: Any, *, tol: float = _DEFAULT_TOL
 ) -> tuple[list[list[float]], list[list[list[float]]], list[float]]:
-    if not isinstance(A, (list, tuple)) or len(A) != 3:
-        raise ValueError("A must be 3x3 (rows observations, columns hidden states)")
+    if not isinstance(A, (list, tuple)) or not A:
+        raise ValueError("A must be a non-empty 2D matrix (rows observations, columns hidden states)")
+    first = A[0]
+    if not isinstance(first, (list, tuple)) or not first:
+        raise ValueError("A must be a non-empty 2D matrix (rows observations, columns hidden states)")
+    n_obs = len(A)
+    n_states = len(first)
     A_rows: list[list[float]] = []
     for o, row in enumerate(A):
-        if not isinstance(row, (list, tuple)) or len(row) != 3:
-            raise ValueError("A must be 3x3 (rows observations, columns hidden states)")
+        if not isinstance(row, (list, tuple)) or len(row) != n_states:
+            raise ValueError("A must have equal-length rows (observations x hidden states)")
         vals: list[float] = []
         for s, item in enumerate(row):
             x = _finite_number(item, f"A[{o},{s}]")
@@ -134,21 +141,22 @@ def _validate_abc(
                 raise ValueError(f"A[{o},{s}]={x} must be a probability in [0, 1]")
             vals.append(x)
         A_rows.append(vals)
-    for s in range(3):
-        col = sum(A_rows[o][s] for o in range(3))
+    for s in range(n_states):
+        col = sum(A_rows[o][s] for o in range(n_obs))
         if abs(col - 1.0) > tol:
             raise ValueError(f"A column {s} sums to {col}, expected 1")
 
-    if not isinstance(B, (list, tuple)) or len(B) != 3:
-        raise ValueError("B must have 3 action slices")
+    if not isinstance(B, (list, tuple)) or not B:
+        raise ValueError("B must be a non-empty action tensor [action][next_state][previous_state]")
+    n_actions = len(B)
     B_rows: list[list[list[float]]] = []
     for u, block in enumerate(B):
-        if not isinstance(block, (list, tuple)) or len(block) != 3:
-            raise ValueError(f"B[{u}] must be 3x3")
+        if not isinstance(block, (list, tuple)) or len(block) != n_states:
+            raise ValueError(f"B[{u}] must have {n_states} next-state rows")
         block_rows: list[list[float]] = []
         for nxt, row in enumerate(block):
-            if not isinstance(row, (list, tuple)) or len(row) != 3:
-                raise ValueError(f"B[{u}] must be 3x3")
+            if not isinstance(row, (list, tuple)) or len(row) != n_states:
+                raise ValueError(f"B[{u}] must be {n_states}x{n_states}")
             vals = []
             for prev, item in enumerate(row):
                 x = _finite_number(item, f"B[{u}][{nxt}][{prev}]")
@@ -157,15 +165,15 @@ def _validate_abc(
                 vals.append(x)
             block_rows.append(vals)
         B_rows.append(block_rows)
-    for u in range(3):
-        for prev in range(3):
-            col = sum(B_rows[u][nxt][prev] for nxt in range(3))
+    for u in range(n_actions):
+        for prev in range(n_states):
+            col = sum(B_rows[u][nxt][prev] for nxt in range(n_states))
             if abs(col - 1.0) > tol:
                 raise ValueError(f"B[{u}] column {prev} sums to {col}, expected 1")
 
     C_seq = _sequence(C, "C")
-    if len(C_seq) != 3:
-        raise ValueError(f"C must have length 3, got {len(C_seq)}")
+    if len(C_seq) != n_obs:
+        raise ValueError(f"C must have length {n_obs}, got {len(C_seq)}")
     C_vals = [_finite_number(item, f"C[{i}]") for i, item in enumerate(C_seq)]
     return A_rows, B_rows, C_vals
 
@@ -180,8 +188,10 @@ def _coerce_and_validate_matrices(
     list[float],
 ]:
     A_rows, B_rows, C_vals = _validate_abc(A, B, C, tol=tol)
-    D_vals = _probability_vector(D, "D", tol=tol)
-    E_vals = _probability_vector(E, "E", tol=tol)
+    n_states = len(A_rows[0])
+    n_actions = len(B_rows)
+    D_vals = _probability_vector(D, "D", tol=tol, expected_len=n_states)
+    E_vals = _probability_vector(E, "E", tol=tol, expected_len=n_actions)
     return A_rows, B_rows, C_vals, D_vals, E_vals
 
 
@@ -194,7 +204,7 @@ def validate_matrices(
     *,
     tol: float = 1e-6,
 ) -> None:
-    """Validate the canonical 3x3x3 matrices (B is ``[action][next][previous]``).
+    """Validate arbitrary-size categorical POMDP matrices (B is ``[action][next][previous]``).
 
     Fails closed on wrong shapes, non-numeric or non-finite entries, negative or
     out-of-range probabilities, non-unit column sums, and normalized vectors
@@ -223,29 +233,32 @@ def decompose_efe(
       q(s')     = sum_s B[u][s'][s] q(s)
       q(o)      = sum_s' A[o][s'] q(s')
       EU(u)     = sum_o q(o) C[o]
-      IG(u)     = I(S'; O) = sum_{s',o} q(s') A[o][s'] log(A[o][s'] / q(o))
-      neg_efe   = EU(u) + IG(u)          (PyMDP 1.0 sign convention)
+      IG(u)     = I(S'; O)
+      neg_efe   = EU(u) + IG(u)
       q(pi=u)   ∝ E[u] exp(gamma * neg_efe(u))
     """
     A_rows, B_rows, C_vals = _validate_abc(A, B, C)
-    q_vals = _probability_vector(q, "q")
+    n_states = len(A_rows[0])
+    n_obs = len(A_rows)
+    n_actions = len(B_rows)
+    q_vals = _probability_vector(q, "q", expected_len=n_states)
     if E is None:
-        E_vals = [1.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0]
+        E_vals = [1.0 / n_actions] * n_actions
     else:
-        E_vals = _probability_vector(E, "E")
+        E_vals = _probability_vector(E, "E", expected_len=n_actions)
     gamma_val = _finite_number(gamma, "gamma")
 
     rows: list[dict[str, float]] = []
     scores: list[float] = []
-    for u in range(3):
-        q_next = [0.0, 0.0, 0.0]
-        for nxt in range(3):
-            q_next[nxt] = sum(B_rows[u][nxt][prev] * q_vals[prev] for prev in range(3))
-        q_obs = [sum(A_rows[o][s] * q_next[s] for s in range(3)) for o in range(3)]
-        expected_utility = sum(q_obs[o] * C_vals[o] for o in range(3))
+    for u in range(n_actions):
+        q_next = [0.0] * n_states
+        for nxt in range(n_states):
+            q_next[nxt] = sum(B_rows[u][nxt][prev] * q_vals[prev] for prev in range(n_states))
+        q_obs = [sum(A_rows[o][s] * q_next[s] for s in range(n_states)) for o in range(n_obs)]
+        expected_utility = sum(q_obs[o] * C_vals[o] for o in range(n_obs))
         info_gain = 0.0
-        for s in range(3):
-            for o in range(3):
+        for s in range(n_states):
+            for o in range(n_obs):
                 joint = A_rows[o][s] * q_next[s]
                 if joint > 1e-15 and q_obs[o] > 1e-15:
                     info_gain += joint * math.log(A_rows[o][s] / q_obs[o])
@@ -271,7 +284,7 @@ def decompose_efe(
     return rows
 
 
-def _parse_action_series(simulation: Mapping[str, Any], key: str) -> list[int]:
+def _parse_action_series(simulation: Mapping[str, Any], key: str, limit: int) -> list[int]:
     raw = simulation.get(key)
     if raw is None:
         raise ValueError(f"simulation must provide non-empty actions, observations and beliefs (missing {key})")
@@ -281,55 +294,55 @@ def _parse_action_series(simulation: Mapping[str, Any], key: str) -> list[int]:
     out: list[int] = []
     for i, item in enumerate(seq):
         if not _is_number(item):
-            raise ValueError(f"{key}[{i}] must be an integer in {{0,1,2}}, got {type(item).__name__}")
+            raise ValueError(f"{key}[{i}] must be an integer in 0..{limit - 1}, got {type(item).__name__}")
         number = float(item)
-        if not math.isfinite(number) or not number.is_integer() or int(number) not in (0, 1, 2):
-            raise ValueError(f"{key}[{i}]={item!r} must be an integer in {{0,1,2}}")
+        if not math.isfinite(number) or not number.is_integer() or not (0 <= int(number) < limit):
+            raise ValueError(f"{key}[{i}]={item!r} must be an integer in 0..{limit - 1}")
         out.append(int(number))
     return out
 
 
-def _parse_beliefs(simulation: Mapping[str, Any]) -> list[list[float]]:
+def _parse_beliefs(simulation: Mapping[str, Any], n_states: int) -> list[list[float]]:
     raw = simulation.get("beliefs")
     if raw is None:
         raise ValueError("simulation must provide non-empty actions, observations and beliefs (missing beliefs)")
     seq = _sequence(raw, "simulation.beliefs")
     if not seq:
         raise ValueError("simulation must provide non-empty actions, observations and beliefs")
-    return [_probability_vector(row, f"beliefs[{t}]") for t, row in enumerate(seq)]
+    return [_probability_vector(row, f"beliefs[{t}]", expected_len=n_states) for t, row in enumerate(seq)]
 
 
-def _parse_efe(simulation: Mapping[str, Any], T: int) -> list[list[float]]:
+def _parse_efe(simulation: Mapping[str, Any], T: int, row_len: int) -> list[list[float]]:
     key = "expected_free_energy"
     if key not in simulation or simulation.get(key) is None:
         raise ValueError(f"simulation is missing required field {key!r}")
     raw = simulation.get(key)
     if not isinstance(raw, list):
-        raise ValueError(f"simulation.{key} must be a list of {T} length-3 rows")
+        raise ValueError(f"simulation.{key} must be a list of {T} length-{row_len} rows")
     if len(raw) != T:
         raise ValueError(f"simulation.{key} has {len(raw)} rows, expected {T}")
     out: list[list[float]] = []
     for t, row in enumerate(raw):
         if not isinstance(row, list):
-            raise ValueError(f"expected_free_energy[{t}] must be a list of length 3")
-        out.append(_additive_finite_row(row, f"expected_free_energy[{t}]"))
+            raise ValueError(f"expected_free_energy[{t}] must be a list of length {row_len}")
+        out.append(_additive_finite_row(row, f"expected_free_energy[{t}]", expected_len=row_len))
     return out
 
 
-def _parse_policy(simulation: Mapping[str, Any], T: int) -> list[list[float]]:
+def _parse_policy(simulation: Mapping[str, Any], T: int, n_actions: int) -> list[list[float]]:
     key = "policy_posterior"
     if key not in simulation or simulation.get(key) is None:
         raise ValueError(f"simulation is missing required field {key!r}")
     raw = simulation.get(key)
     if not isinstance(raw, list):
-        raise ValueError(f"simulation.{key} must be a list of {T} length-3 rows")
+        raise ValueError(f"simulation.{key} must be a list of {T} length-{n_actions} rows")
     if len(raw) != T:
         raise ValueError(f"simulation.{key} has {len(raw)} rows, expected {T}")
     out: list[list[float]] = []
     for t, row in enumerate(raw):
         if not isinstance(row, list):
-            raise ValueError(f"policy_posterior[{t}] must be a list of length 3")
-        out.append(_probability_vector(row, f"policy_posterior[{t}]"))
+            raise ValueError(f"policy_posterior[{t}] must be a list of length {n_actions}")
+        out.append(_probability_vector(row, f"policy_posterior[{t}]", expected_len=n_actions))
     return out
 
 
@@ -343,26 +356,23 @@ def compute_metrics(
     *,
     gamma: float = 16.0,
 ) -> dict[str, Any]:
-    """Compute active-inference diagnostics from matrices and a PyMDP simulation.
-
-    Fails closed with ``ValueError`` on malformed, truncated, missing, or
-    non-finite matrices, beliefs, actions, observations, expected-free-energy
-    rows, or policy posteriors. Never computes EFE error over a subset of
-    timesteps.
-    """
+    """Compute active-inference diagnostics from arbitrary-size matrices and simulation."""
     A_rows, B_rows, C_vals, D_vals, E_vals = _coerce_and_validate_matrices(A, B, C, D, E)
+    n_states = len(D_vals)
+    n_obs = len(C_vals)
+    n_actions = len(B_rows)
     gamma_val = _finite_number(gamma, "gamma")
     if not isinstance(simulation, Mapping):
         raise ValueError("simulation must be a mapping")
-    actions = _parse_action_series(simulation, "actions")
-    observations = _parse_action_series(simulation, "observations")
-    beliefs = _parse_beliefs(simulation)
+    actions = _parse_action_series(simulation, "actions", n_actions)
+    observations = _parse_action_series(simulation, "observations", n_obs)
+    beliefs = _parse_beliefs(simulation, n_states)
     T = len(actions)
     if len(observations) != T or len(beliefs) != T:
         raise ValueError("actions, observations and beliefs must have equal length")
 
-    pymdp_neg_efe = _parse_efe(simulation, T)
-    pymdp_policy = _parse_policy(simulation, T)
+    pymdp_neg_efe = _parse_efe(simulation, T, n_actions)
+    pymdp_policy = _parse_policy(simulation, T, n_actions)
 
     chosen_eu: list[float] = []
     chosen_ig: list[float] = []
@@ -381,7 +391,7 @@ def compute_metrics(
         chosen_eu.append(eu)
         chosen_ig.append(ig)
         chosen_neg_efe.append(nef)
-        error = max(abs(pymdp_neg_efe[t][u] - rows[u]["neg_efe"]) for u in range(3))
+        error = max(abs(pymdp_neg_efe[t][u] - rows[u]["neg_efe"]) for u in range(n_actions))
         if not math.isfinite(error):
             raise ValueError(f"non-finite EFE recomputation error at timestep {t}")
         efe_errors.append(error)
@@ -389,16 +399,16 @@ def compute_metrics(
         policy_entropies.append(_normalized_entropy(pol))
         max_policy_probs.append(max(pol))
 
-    action_counts = [actions.count(u) for u in range(3)]
-    observation_counts = [observations.count(o) for o in range(3)]
+    action_counts = [actions.count(u) for u in range(n_actions)]
+    observation_counts = [observations.count(o) for o in range(n_obs)]
     distinct_actions = sum(1 for c in action_counts if c > 0)
     max_action_share = max(action_counts) / T
     switch_rate = (
         sum(1 for t in range(1, T) if actions[t] != actions[t - 1]) / (T - 1) if T > 1 else 0.0
     )
 
-    prior_obs = [sum(A_rows[o][s] * D_vals[s] for s in range(3)) for o in range(3)]
-    prior_expected_preference = sum(prior_obs[o] * C_vals[o] for o in range(3))
+    prior_obs = [sum(A_rows[o][s] * D_vals[s] for s in range(n_states)) for o in range(n_obs)]
+    prior_expected_preference = sum(prior_obs[o] * C_vals[o] for o in range(n_obs))
     mean_observed_preference = sum(C_vals[o] for o in observations) / T
     preference_gain = mean_observed_preference - prior_expected_preference
 
@@ -416,6 +426,9 @@ def compute_metrics(
         "observations": observations,
         "action_counts": action_counts,
         "observation_counts": observation_counts,
+        "num_states": n_states,
+        "num_obs": n_obs,
+        "num_actions": n_actions,
         "distinct_actions": distinct_actions,
         "max_action_share": max_action_share,
         "action_entropy_normalized": _normalized_entropy([float(c) for c in action_counts]),
@@ -457,7 +470,7 @@ def compute_metrics(
         if not math.isfinite(float(metrics[key])):
             raise ValueError(f"non-finite metric {key}")
     checks = {
-        "distinct_actions": distinct_actions >= MIN_DISTINCT_ACTIONS,
+        "distinct_actions": distinct_actions >= min(MIN_DISTINCT_ACTIONS, n_actions),
         "max_action_share": max_action_share <= MAX_SINGLE_ACTION_SHARE,
         "preference_gain": preference_gain > MIN_PREFERENCE_GAIN,
         "efe_recomputed": max_efe_error <= MAX_EFE_RECOMPUTATION_ERROR,
@@ -474,19 +487,24 @@ def run_gnn_simulation(
     seed: int | None = None,
     gamma: float | None = None,
 ) -> tuple[bool, dict[str, Any], dict[str, Any]]:
-    """Parse a GNN model with the live GNN parser and run the PyMDP simulator.
+    """Parse a GNN model (classic or factored) and run the real PyMDP simulator."""
+    from .interop import apply_model_to_spec, parse_model_file
 
-    Requires an interpreter that can import the ``gnn`` package (use the GNN
-    checkout's ``.venv/bin/python``). Returns ``(ok, simulation, spec)``.
-    """
-    from gnn.execute.pymdp.simulation import run_pymdp_simulation
-    from gnn.render.pymdp.pymdp_renderer import parse_gnn_markdown
+    try:
+        from gnn.execute.pymdp.simulation import run_pymdp_simulation
+        from gnn.render.pymdp.pymdp_renderer import parse_gnn_markdown
+    except Exception as exc:  # pragma: no cover - environment dependent
+        raise RuntimeError(
+            "GNN Python package is not importable; use the GNN checkout's .venv/bin/python"
+        ) from exc
 
     path = Path(model_path).resolve()
     spec = parse_gnn_markdown(path.read_text(encoding="utf-8"), path)
     if spec is None:
         raise RuntimeError(f"GNN parser returned no spec for {path}")
     spec = copy.deepcopy(spec)
+    model = parse_model_file(path)
+    apply_model_to_spec(spec, model)
     params = spec.setdefault("model_parameters", {})
     if timesteps is not None:
         params["num_timesteps"] = int(timesteps)
@@ -510,6 +528,8 @@ def score_model(
     gamma: float | None = None,
 ) -> dict[str, Any]:
     """Run the real GNN PyMDP simulation and return active-inference metrics."""
+    from .interop import parse_model_file
+
     path = Path(model_path).resolve()
     try:
         ok, simulation, spec = run_gnn_simulation(
@@ -521,15 +541,18 @@ def score_model(
         return {
             "model_path": str(path),
             "ok": False,
-            "error": str(simulation.get("error", "PyMDP simulation failed")),
+            "error": simulation.get("error", "PyMDP simulation failed"),
             "thresholds_passed": False,
         }
-    init = spec.get("initialparameterization", {})
     params = spec.get("model_parameters", {})
     g = float(params.get("gamma", 16.0)) if gamma is None else float(gamma)
     try:
+        model = parse_model_file(path)
         metrics = compute_metrics(
-            init["A"], init["B"], init["C"], init["D"], init["E"], simulation, gamma=g
+            [list(row) for row in model.A],
+            [[list(row) for row in block] for block in model.B],
+            list(model.C), list(model.D), list(model.E),
+            simulation, gamma=g,
         )
     except Exception as exc:  # noqa: BLE001
         return {

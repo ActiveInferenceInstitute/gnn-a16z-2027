@@ -2,9 +2,9 @@
 
 # M26 — Cryptography gets built for change
 
-> **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
+> **Generated file (v6 catalog).** This page is generated from [`section.yaml`](section.yaml),
 > frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
-> v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
+> evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
 > auto-numbered instantiated equations, a worked two-step example, the Active Inference
 > reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
 > edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
@@ -33,7 +33,7 @@
 
 ![Model 26 (M26) — Crypto-Agility Upgrade Planner: six-panel evidence figure](../../manuscript/figures/models/M26.png)
 
-**Model 26 (M26) — Crypto-Agility Upgrade Planner.** Six-panel evidence figure for the Big Idea “Cryptography gets built for change” (Ittai Abraham, Justin Thaler; Trust Under Fire), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M26/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — likelihood `A[o,s]`; **B** — dynamics `B[u,s′,s]` (action slices u0–u2; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0 = Rigid assumption-bound design; s1 = Hardened but not agile; s2 = Agile and resilient design; o0 = Assumption under stress; o1 = Hedge absorbing pressure; o2 = Upgrade absorbed cleanly; u0 = Widen security margins; u1 = Layer defense in depth; u2 = Build agility and flexible hardware. The model is a coarse illustrative 3×3×3 categorical POMDP with hand-authored priors, not an empirical forecast, fitted model, or test of the a16z thesis.
+**Model 26 (M26) — Crypto-Agility Upgrade Planner.** Six-panel evidence figure for the Big Idea “Cryptography gets built for change” (Ittai Abraham, Justin Thaler; Trust Under Fire), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M26/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — joint likelihood `A[o,s]` composed from 2 observation modalities; **B** — joint dynamics `B[u,s′,s]` composed from 2 state factors (3 action slices u0–u2; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0–s7 = joint states over s_stack(4: rigid_fixed_hsm/hardened_fixed_hsm/agile_fixed_chip/agile_flexible_chip) × s_assumption(2: assumption_sound/assumption_stressed); o0–o5 = joint observations over o_security_readout(3: assumption_break/hedge_holding/clean_upgrade) × o_hardware_readout(2: fixed_readout/flexible_readout); u0 = Widen security margins; u1 = Layer defense in depth; u2 = build_agility_flexible_hardware. The model is an illustrative factored categorical POMDP with hand-authored priors and custom elements, not an empirical forecast, fitted model, or test of the a16z thesis.
 
 [PNG](../../manuscript/figures/models/M26.png) · [vector PDF](../../manuscript/figures/models_pdf/M26.pdf) · [Visualization format](../../docs/visualization.md)
 
@@ -45,14 +45,14 @@ These equations instantiate the shared family definitions for this model from `e
 
 These equations instantiate the shared family definitions for **M26: Crypto-Agility Upgrade Planner** at the recorded or supplied belief $q_0$; they are not a fitted model-specific law. The policy precision is $\gamma = 16$.
 
-*Index legend:* `s_0 = Rigid assumption-bound design`; `s_1 = Hardened but not agile`; `s_2 = Agile and resilient design`; `o_0 = Assumption under stress`; `o_1 = Hedge absorbing pressure`; `o_2 = Upgrade absorbed cleanly`; `u_0 = Widen security margins`; `u_1 = Layer defense in depth`; `u_2 = Build agility and flexible hardware`
+*Index legend:* `s_stack (Crypto stack posture, 4 levels)`; `s_assumption (Assumption status, 2 levels)`; `o_security_readout (Security readout, 3 levels)`; `o_hardware_readout (Hardware readout, 2 levels)`; `u_0 = Widen security margins`; `u_1 = Layer defense in depth`; `u_2 = build_agility_flexible_hardware`
 
 **M26.1 Prediction and observation prediction.**
 
-At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Widen security margins`, `Layer defense in depth`, and `Build agility and flexible hardware`.
+At the evaluation belief $q_0$ over 8 joint states, action $u$ first predicts the next hidden state and then the observation. The 3 actions are `Widen security margins`, `Layer defense in depth`, and `build_agility_flexible_hardware`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.869565, 0.121118, 0.00931677)
+q_{u}(s') = \sum_{s=0}^{7} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{7} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.6346, 0.03728, 0.2309, \ldots, 0.0005046, 0.0001328) \;[8 entries]
 \qquad \text{(M26.1)}
 $$
 
@@ -61,16 +61,16 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.64, 0.24, 0.12)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{7} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{7} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{7} A[o_t,s']\sum_{s_{t-1}=0}^{7} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.4256, 0.1344, 0.1976, \ldots, 0.0456, 0.0144) \;[8 entries]
 \qquad \text{(M26.2)}
 $$
 
 **M26.3 Expected utility.**
 
-The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
+The log-preference vector $C$ ranks the 6 joint observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.4, 0.5, 2.4)
+EU(u) = \sum_{o=0}^{5} q_u(o)\,C[o], \qquad C = (-2.9, -1.7, 0.1, 1.3, 2, 3.2)
 \qquad \text{(M26.3)}
 $$
 
@@ -79,7 +79,7 @@ $$
 This is the mutual information between the predicted next state and the predicted observation under action $u$; zero-probability terms contribute 0.
 
 $$
-IG(u) = \sum_{s'=0}^{2}\sum_{o=0}^{2} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
+IG(u) = \sum_{s'=0}^{7}\sum_{o=0}^{5} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
 \qquad \text{(M26.4)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.52, 0.28, 0.2)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.5, 0.3, 0.2)
 \qquad \text{(M26.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Assumption under stress” (index 0, C = -2.400); the prior is `D = (0.6400, 0.2400, 0.1200)` and the posterior after that observation is `q0 = (0.8696, 0.1211, 0.0093)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.660. Values are copied from [`evidence/worked_examples/M26.json`](../../evidence/worked_examples/M26.json).
+At `t = 0` the observation is `o2` — “hedge_holding × fixed_readout” (index 2, C = +0.100); the prior is `D = (0.4256, 0.1344, 0.1976, 0.0624, 0.0912, 0.0288, 0.0456, 0.0144)` and the posterior after that observation is `q0 = (0.6346, 0.0373, 0.2309, 0.0547, 0.0330, 0.0089, 0.0005, 0.0001)` (`simulation.beliefs[0]`). Prior-predictive expected preference = 0.156. Values are copied from [`evidence/worked_examples/M26.json`](../../evidence/worked_examples/M26.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **u0 — Widen security margins** (selected) | (0.143, 0.791, 0.066) | (0.308, 0.487, 0.205) | -0.004 | +0.119 | +0.115 | 0.520 | 0.9068 | yes (max \|Δ\| = 2.38e-07) |
-| u1 — Layer defense in depth | (0.516, 0.273, 0.212) | (0.440, 0.307, 0.253) | -0.297 | +0.306 | +0.009 | 0.280 | 0.0903 | yes (max \|Δ\| = 2.25e-07) |
-| u2 — Build agility and flexible hardware | (0.571, 0.260, 0.169) | (0.474, 0.309, 0.217) | -0.462 | +0.277 | -0.185 | 0.200 | 0.0029 | yes (max \|Δ\| = 1.96e-07) |
+| u0 — Widen security margins | (0.111, 0.023, 0.651, 0.139, 0.044, 0.011, 0.017, 0.004) | (0.096, 0.013, 0.582, 0.078, 0.183, 0.049) | +0.382 | +0.164 | +0.546 | 0.500 | 0.0258 | yes (max \|Δ\| = 2.53e-08) |
+| **u1 — Layer defense in depth** (selected) | (0.341, 0.063, 0.249, 0.055, 0.210, 0.053, 0.023, 0.006) | (0.111, 0.014, 0.520, 0.068, 0.203, 0.085) | +0.473 | +0.327 | +0.800 | 0.300 | 0.9016 | yes (max \|Δ\| = 1.69e-07) |
+| u2 — build_agility_flexible_hardware | (0.454, 0.093, 0.216, 0.046, 0.104, 0.026, 0.050, 0.012) | (0.132, 0.014, 0.565, 0.063, 0.142, 0.084) | +0.286 | +0.382 | +0.668 | 0.200 | 0.0726 | yes (max \|Δ\| = 1.54e-07) |
 
-Highest policy probability at t = 0: u0 — Widen security margins, `q(π=u0) = 0.9068`, with EU = -0.004, IG = +0.119, and neg-EFE = +0.115 (neg-EFE = EU + IG).
-Sampled action at t = 0: u0 — Widen security margins (matches highest-probability action: yes). Max |Δneg-EFE| = 1.96e-07; max |Δq(π)| = 2.38e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Layer defense in depth, `q(π=u1) = 0.9016`, with EU = +0.473, IG = +0.327, and neg-EFE = +0.800 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Layer defense in depth (matches highest-probability action: yes). Max |Δneg-EFE| = 8.76e-08; max |Δq(π)| = 1.69e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u0` (“Widen security margins”) and observation `o0` (“Assumption under stress”), the predicted next state is `p1 = (0.1426, 0.7911, 0.0663)`, the unnormalized update is `(0.0998, 0.2057, 0.0027)`, and the posterior is `q1 = (0.3239, 0.6674, 0.0086)`. PyMDP's committed `simulation.beliefs[1]` is `(0.3239, 0.6674, 0.0086)`, with maximum absolute error 3.65e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Layer defense in depth”) and observation `o0` (“assumption_break × fixed_readout”), the predicted next state is `p1 = (0.3409, 0.0632, 0.2495, 0.0550, 0.2100, 0.0528, 0.0230, 0.0055)`, the unnormalized update is `(0.0256, 0.0476, 0.0110, 0.0155, 0.0059, 0.0052, 0.0000, 0.0000)`, and the posterior is `q1 = (0.2314, 0.4294, 0.0991, 0.1399, 0.0531, 0.0467, 0.0003, 0.0001)`. PyMDP's committed `simulation.beliefs[1]` is `(0.2314, 0.4294, 0.0991, 0.1399, 0.0531, 0.0467, 0.0003, 0.0001)`, with maximum absolute error 3.55e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the joint state-by-observation IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The platform owner must infer whether the deployed system is a rigid assumption-bound design, hardened but not agile, or genuinely agile with flexible hardware. A rigid system can look hedged in normal operation (0.25), a hardened software stack can absorb a software-only upgrade while fixed hardware remains rigid (o2 from s1 = 0.18), a better attack can still stress hardened margins (o0 from s1 = 0.26), and redundant agile layers can read as hedging (o1 from s2 = 0.12).
+The platform owner must infer stack posture s_stack (rigid_fixed_hsm, hardened_fixed_hsm, agile_fixed_chip, agile_flexible_chip) and exogenous assumption status s_assumption (sound vs stressed) from o_security_readout and o_hardware_readout. Fixed-algorithm hardware can mimic a clean software-only upgrade, agile software on a fixed chip can mimic flexible hardware, and stress breaks rigid and hardened stacks differently.
 
 ### Epistemic value
 
-Information gain arises when an action spreads predicted next-state outcomes across postures with different readout signatures. Margins probe rigid designs by revealing whether hardening holds; layering can resolve a hardened design into layered resilience or a stall; hardware-agility migration can resolve into rigid fallback, partial hardening, or a working agile posture, making its outcome informative even when its disruption risk is high. Because a software-only clean-upgrade readout is only weakly specific, the platform owner must watch whether stress, hedge, and clean-upgrade signals recur across actions rather than treating one clean upgrade as proof of agility.
+Information gain comes from actions that separate noise from software agility and hardware replaceability: margins resolve rigid vs hardened behavior, layering can move hardened stacks to agile_fixed_chip, hardware/agility migration can resolve into rigid fallback, agile_fixed_chip, or agile_flexible_chip, and hardware readout exposes whether flexible chips are actually installed.
 
 ### Pragmatic value
 
-C = (-2.4, 0.5, 2.4) values clean scheduled replacement most, a holding hedge positively, and assumption stress strongly negatively. Widening margins is the pragmatic first hardening move from rigid (s0->s1 = 0.80); layering is the safer bridge from hardened to resilient (s1->s2 = 0.56) versus hardware agility's 0.40 fallback risk from hardened; building algorithm agility and flexible hardware is disruption-prone from rigid or partially hardened designs yet is the sustaining move once agility and replaceable hardware exist (s2->s2 = 0.66). Over-applying margins to an agile design is pragmatically misaligned (s2->s1 = 0.36).
+C_security_readout = (-2.5, 0.5, 2.4) values clean absorption over hedges and strongly penalizes breaks; C_hardware_readout = (-0.4, 0.8) rewards replaceable hardware. Margins harden rigid (s_stack 0.80) and sustain hardened (0.82) but ossify agile stacks, layering bridges hardened to agile_fixed_chip (0.52), and hardware migration is slow from rigid, disruptive from hardened (0.44 fallback), converts agile_fixed_chip (0.28), and only partially sustains agile_flexible_chip (0.36).
 
 ### Policy reading
 
-Design intent: widen margins when rigid, layer defenses when hardened (avoiding risky hardware migration from a partially hardened state), and build or sustain agility and flexible hardware once agile. In the seed-0 diagnostic rollout (14 steps) action counts are u0/u1/u2 = [1, 7, 6] with max single-action share 0.500, preference gain +0.938, action sequence [0,1,2,1,2,1,1,2,2,1,1,1,2,2], and observation sequence [0,0,2,1,2,0,0,2,2,1,0,1,2,2]. Seeds 0-4 all pass the recorded thresholds (max share 0.50-0.64, preference gain +0.938 to +2.517); seed 0 exercises all three actions, while seeds 1 and 4 exercise two as the system stays near s2 or s1.
+Design intent: widen margins when the stack is rigid, layer defenses when hardened to reach agile software without disruptive hardware migration, and use hardware/agility migration mainly to convert agile_fixed_chip into agile_flexible_chip and sustain it, accepting churn if repeated. In the seed-0 factored rollout the 14-step action counts are u0/u1/u2 = [0, 10, 4] with max single-action share 0.714, preference gain +0.672, action sequence [1,1,2,1,2,1,1,2,1,1,1,1,2,1], and joint-observation sequence [2,0,4,2,5,1,2,4,5,2,2,2,4,5]. All seeds 0-4 pass the recorded thresholds (max share 0.64-0.71, preference gain +0.365 to +2.080); implications break down if the modeled domain mechanisms or observations are falsified.
 
 ## Active inference evidence (v3)
 
@@ -135,20 +135,20 @@ Design intent: widen margins when rigid, layer defenses when hardened (avoiding 
 
 | Diagnostic | Value |
 | --- | --- |
-| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 14 steps |
-| Action counts (seed 0) | u0 Widen security margins = 1; u1 Layer defense in depth = 7; u2 Build agility and flexible hardware = 6 |
-| Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.818 |
-| Max single-action share | 0.500 |
-| Preference gain | +0.938 |
-| Mean chosen expected utility (EU) | 0.606 |
-| Mean chosen information gain (IG) | 0.317 |
-| Mean chosen neg-EFE | 0.923 |
-| Policy entropy (normalized mean) | 0.208 |
-| Belief entropy, initial → final | 0.383 → 0.310 (reduction +0.073) |
-| EFE recomputation max abs error | 1.96e-07 |
+| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 14 variables, 15 connections; horizon 14 steps |
+| Action counts (seed 0) | u0 Widen security margins = 0; u1 Layer defense in depth = 10; u2 build_agility_flexible_hardware = 4 |
+| Distinct actions (of 3, descriptive) | 2 |
+| Normalized action entropy | 0.545 |
+| Max single-action share | 0.714 |
+| Preference gain | +0.672 |
+| Mean chosen expected utility (EU) | 0.909 |
+| Mean chosen information gain (IG) | 0.416 |
+| Mean chosen neg-EFE | 1.325 |
+| Policy entropy (normalized mean) | 0.307 |
+| Belief entropy, initial → final | 0.514 → 0.591 (reduction -0.077) |
+| EFE recomputation max abs error | 2.25e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +0.938 > 0); EFE-consistency check met (max |Δneg-EFE| 1.96e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.714 ≤ 0.8); preference-gain check met (PG +0.672 > 0); EFE-consistency check met (max |Δneg-EFE| 2.25e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -160,12 +160,12 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
-| Distinct actions (of 3) | 1 | 3 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.500 (met) |
-| Normalized action entropy | 0.000 | 0.818 |
-| Preference gain (raw nats) | +1.221 | +0.938 |
-| Mean chosen EU (raw nats) | 1.415 | 0.606 |
-| Mean chosen IG | 0.082 | 0.317 |
+| Distinct actions (of 3) | 1 | 2 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.714 (met) |
+| Normalized action entropy | 0.000 | 0.545 |
+| Preference gain (raw nats) | +1.221 | +0.672 |
+| Mean chosen EU (raw nats) | 1.415 | 0.909 |
+| Mean chosen IG | 0.082 | 0.416 |
 
 Per-model analysis: [`evidence/active_inference/M26.json`](../../evidence/active_inference/M26.json). Recomputed from `evidence/models/M26/extracted.json`, `evidence/models/M26/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M26.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.600); normalized action entropy 0.593–0.818 (mean 0.724); preference gain +0.938–+2.517 (mean +1.558); max action share 0.500–0.643 (mean 0.571).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.545–0.593 (mean 0.564); preference gain +0.365–+2.080 (mean +0.987); max action share 0.643–0.714 (mean 0.686).
 
-| Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
+| Seed | Action counts | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 1 / 7 / 6 | 3 | 0.818 | +0.938 | 0.500 | met |
-| 1 | 0 / 9 / 5 | 2 | 0.593 | +1.560 | 0.643 | met |
-| 2 | 1 / 7 / 6 | 3 | 0.818 | +1.353 | 0.500 | met |
-| 3 | 1 / 8 / 5 | 3 | 0.797 | +1.424 | 0.571 | met |
-| 4 | 0 / 5 / 9 | 2 | 0.593 | +2.517 | 0.643 | met |
+| 0 | 0 / 10 / 4 | 2 | 0.545 | +0.672 | 0.714 | met |
+| 1 | 0 / 9 / 5 | 2 | 0.593 | +1.108 | 0.643 | met |
+| 2 | 0 / 10 / 4 | 2 | 0.545 | +0.365 | 0.714 | met |
+| 3 | 0 / 9 / 5 | 2 | 0.593 | +0.708 | 0.643 | met |
+| 4 | 0 / 10 / 4 | 2 | 0.545 | +2.080 | 0.714 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -189,23 +189,25 @@ Seed variation comes from PyMDP/JAX observation and state sampling over the same
 
 Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not a gate:
 
-| Grid diagnostic | u0 — Widen security margins | u1 — Layer defense in depth | u2 — Build agility and flexible hardware |
+| Grid diagnostic | u0 — Widen security margins | u1 — Layer defense in depth | u2 — build_agility_flexible_hardware |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 38 (16.5%) | 146 (63.2%) | 47 (20.3%) |
-| Best-IG grid points | 0 | 63 | 168 |
-| Observed seed-0 action counts | 1 | 7 | 6 |
+| Policy-argmax grid points (of 231) | 3 (1.3%) | 169 (73.2%) | 59 (25.5%) |
+| Best-IG grid points | 3 | 7 | 221 |
+| Observed seed-0 action counts | 0 | 10 | 4 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.829); grid-optimal actions: u0 (Widen security margins), u1 (Layer defense in depth), u2 (Build agility and flexible hardware); observed seed-0 actions: u0 (Widen security margins), u1 (Layer defense in depth), u2 (Build agility and flexible hardware); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.577); grid-optimal actions: u0 (Widen security margins), u1 (Layer defense in depth), u2 (build_agility_flexible_hardware); observed seed-0 actions: u1 (Layer defense in depth), u2 (build_agility_flexible_hardware); unused in seed 0: u0 (Widen security margins); grid-optimal actions never observed (unexercised key actions): u0 (Widen security margins); observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+This model uses 2 of 3 actions in its seed-0 rollout; the unused action is policy-optimal on part of the belief simplex but unexercised at seed 0, while every observed action is grid-optimal somewhere.
 
 ### Scale-free payoff
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.249 | 0.195 | -0.054 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.738 | 0.626 | -0.112 |
-| Preference range `max C - min C` (raw nats) | 4.900 | 4.800 | -0.100 |
+| Normalized preference gain `PG / range(C)` | 0.249 | 0.110 | -0.139 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.738 | 0.624 | -0.113 |
+| Preference range `max C - min C` (raw nats) | 4.900 | 6.100 | +1.200 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -247,37 +249,48 @@ Model file: [`model.gnn.md`](model.gnn.md). The canonical GNN v1 sections and
 concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
-- **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** Cryptography platform owner or security architect deciding how to harden a deployed cryptographic system against assumption failure, sequencing margins, defense in depth, and flexible hardware.
-- **Preference (`C`):** C = (-2.4, 0.5, 2.4) ranks o2 clean upgrade absorption (2.4) above o1 hedge absorbing pressure (0.5) above o0 assumption under stress (-2.4), so clean scheduled replacement is the target, a holding hedge is positive, and stress is strongly penalized.
-- **Dynamics (`B`):** Widening margins (u0) is the cheap rigid-to-hardened move (s0->s1 = 0.80) but cannot create replaceable hardware and ossifies agile systems (s2->s1 = 0.36); layering (u1) is the safer hardened-to-agile bridge (s1->s2 = 0.56) because hardware migration (u2) from hardened carries a 0.40 fallback risk to rigid; hardware agility (u2) stalls from rigid (s0->s0 = 0.60) and sustains agile designs (s2->s2 = 0.66). The likelihood lets a hardened-but-rigid stack mimic a clean upgrade on software-only changes (0.18).
-- **Prior (`D`):** D = (0.64, 0.24, 0.12) starts mostly in the rigid assumption-bound design left alone for decades, with a quarter hardened and only a small agile/flexible-hardware minority, matching the essay's fixed-hardware premise.
-- **Key tradeoff:** Paying for margins and layering before an assumption fails versus committing to disruptive algorithm agility and flexible hardware; hardware migration is riskiest from a partially hardened state, margins ossify agile systems if over-applied, and software-only upgrades can masquerade as full agility.
+- **Model class:** `factored_categorical_pomdp`
+- **Decision maker:** Cryptography platform owner or security architect sequencing margins, layering, and algorithm/hardware agility under assumption risk.
+- **Preference (`C`, modality log-preferences):** C_security_readout = (-2.5, 0.5, 2.4) over outcomes (assumption_break, hedge_holding, clean_upgrade); C_hardware_readout = (-0.4, 0.8) over outcomes (fixed_readout, flexible_readout); the composed joint preference sums all modality vectors.
+- **Dynamics (`B`, factor transitions):** B_stack is action-controlled over ['rigid_fixed_hsm', 'hardened_fixed_hsm', 'agile_fixed_chip', 'agile_flexible_chip']: u0 (from rigid_fixed_hsm: rigid_fixed_hsm 0.14, hardened_fixed_hsm 0.80, agile_fixed_chip 0.04, agile_flexible_chip 0.02, from hardened_fixed_hsm: rigid_fixed_hsm 0.12, hardened_fixed_hsm 0.82, agile_fixed_chip 0.04, agile_flexible_chip 0.02, from agile_fixed_chip: rigid_fixed_hsm 0.14, hardened_fixed_hsm 0.42, agile_fixed_chip 0.40, agile_flexible_chip 0.04, from agile_flexible_chip: rigid_fixed_hsm 0.10, hardened_fixed_hsm 0.34, agile_fixed_chip 0.14, agile_flexible_chip 0.42); u1 (from rigid_fixed_hsm: rigid_fixed_hsm 0.56, hardened_fixed_hsm 0.28, agile_fixed_chip 0.14, agile_flexible_chip 0.02, from hardened_fixed_hsm: rigid_fixed_hsm 0.08, hardened_fixed_hsm 0.36, agile_fixed_chip 0.52, agile_flexible_chip 0.04, from agile_fixed_chip: rigid_fixed_hsm 0.12, hardened_fixed_hsm 0.32, agile_fixed_chip 0.48, agile_flexible_chip 0.08, from agile_flexible_chip: rigid_fixed_hsm 0.08, hardened_fixed_hsm 0.26, agile_fixed_chip 0.14, agile_flexible_chip 0.52); u2 (from rigid_fixed_hsm: rigid_fixed_hsm 0.62, hardened_fixed_hsm 0.26, agile_fixed_chip 0.08, agile_flexible_chip 0.04, from hardened_fixed_hsm: rigid_fixed_hsm 0.44, hardened_fixed_hsm 0.28, agile_fixed_chip 0.20, agile_flexible_chip 0.08, from agile_fixed_chip: rigid_fixed_hsm 0.10, hardened_fixed_hsm 0.18, agile_fixed_chip 0.44, agile_flexible_chip 0.28, from agile_flexible_chip: rigid_fixed_hsm 0.14, hardened_fixed_hsm 0.28, agile_fixed_chip 0.22, agile_flexible_chip 0.36). B_assumption is uncontrolled over ['assumption_sound', 'assumption_stressed']: from assumption_sound: assumption_sound 0.88, assumption_stressed 0.12; from assumption_stressed: assumption_sound 0.32, assumption_stressed 0.68.
+- **Prior (`D`, factor priors):** D_stack = (0.56, 0.26, 0.12, 0.06) over ['rigid_fixed_hsm', 'hardened_fixed_hsm', 'agile_fixed_chip', 'agile_flexible_chip']; D_assumption = (0.76, 0.24) over ['assumption_sound', 'assumption_stressed']; factor priors compose into the joint prior over all joint states.
+- **Habit (`E`, action prior):** E = (0.5, 0.3, 0.2) over actions (Widen security margins, Layer defense in depth, build_agility_flexible_hardware).
+- **Key tradeoff:** Paying for margins and layering before an assumption fails versus disruptive algorithm and hardware migration; hardware migration is riskiest from a partially hardened stack, margins ossify agile stacks, and fixed-algorithm HSMs can mimic software-only clean upgrades.
 - **Horizon:** 14 steps
 
-### Hidden states (`s`)
+### Hidden state factors (`s`)
 
-| Index | Name | Meaning |
-| ---: | --- | --- |
-| 0 | Rigid assumption-bound design | Cryptosystem chosen once around a fixed algorithm with narrow margins and fixed-function hardware, with no practical replacement path. |
-| 1 | Hardened but not agile | Wider margins or layered defenses absorb pressure, but the algorithm and secure hardware remain hard to replace. |
-| 2 | Agile and resilient design | Replaceable algorithms, defense in depth, and flexible hardware make assumption failure a routine scheduled upgrade. |
+| Index | GNN name | Name | Size | Levels | Meaning |
+| ---: | --- | --- | ---: | --- | --- |
+| 0 | `s_stack` | Crypto stack posture | 4 | rigid_fixed_hsm / hardened_fixed_hsm / agile_fixed_chip / agile_flexible_chip | Cross-product of algorithm agility (rigid, hardened, agile) and hardware replaceability (fixed-function HSM vs flexible secure chip). |
+| 1 | `s_assumption` | Assumption status | 2 | assumption_sound / assumption_stressed | Whether the cryptographic assumption is holding or under credible attack. |
 
-### Observations (`o`)
+### Observation modalities (`o`)
 
-| Index | Name | Meaning |
-| ---: | --- | --- |
-| 0 | Assumption under stress | Evidence that a cryptographic assumption is weakening or facing better attacks; dominant for rigid design (0.70), still possible under stress on a hardened design (0.26), and rare for agile systems (0.04). |
-| 1 | Hedge absorbing pressure | Margins or layered cryptography hold without a confirmed break; the main readout of a hardened design (0.56), but an untested rigid design can look hedged (0.25) and redundant agile layers can read as hedging (0.12). |
-| 2 | Upgrade absorbed cleanly | A scheduled replacement or layered fallback handles a weakened assumption cleanly; dominant for agile flexible hardware (0.84), but a hardened software stack with fixed hardware can absorb a software-only upgrade and mimic this readout (0.18). |
+| Index | GNN name | Name | Size | Levels | Meaning |
+| ---: | --- | --- | ---: | --- | --- |
+| 0 | `o_security_readout` | Security readout | 3 | assumption_break / hedge_holding / clean_upgrade | Observed security outcome under stress or upgrade. |
+| 1 | `o_hardware_readout` | Hardware readout | 2 | fixed_readout / flexible_readout | Observed replaceability of the key hardware. |
+
+### Custom situation elements
+
+| Element | Kind | Description | GNN mapping |
+| --- | --- | --- | --- |
+| Fixed-algorithm HSM | `constraint` | Hardware security modules and secure chips built around a fixed set of algorithms that cannot be patched like software. | Encoded by s_stack levels rigid_fixed_hsm, hardened_fixed_hsm, and agile_fixed_chip that lack flexible hardware; u2 alone can reach agile_flexible_chip. |
+| Flexible secure chip | `instrument` | A new generation of cryptographic hardware whose algorithms can be replaced in ongoing release cycles. | s_stack level agile_flexible_chip; reached from agile_fixed_chip under u2 (0.28) and sustained best by u2 (0.36) while u1 keeps agile_fixed_chip at 0.48. |
+| Assumption-stress shock | `threshold` | An otherwise ordinary cryptographic assumption can become stressed or fail without warning, persisting until addressed. | Uncontrolled s_assumption factor with B_assumption persistence (sound 0.88, stressed 0.68) and A_security_readout consequence. |
+| Software-only upgrade mimic | `observation_signal` | A hardened software stack with fixed hardware can absorb a software-only upgrade and appear cleanly upgraded. | o_security_readout clean_upgrade probabilities for hardened/agile_fixed states (0.23 quiet, 0.14 stressed; 0.68 quiet, 0.62 stressed). |
+| Hardware migration disruption | `failure_mode` | Migrating keys to flexible cryptographic hardware from a partially hardened stack can disrupt deployments and fall back to rigid design. | B_stack u2 from hardened_fixed_hsm: 0.44 to rigid_fixed_hsm, 0.28 hardened, 0.20 agile_fixed, 0.08 agile_flexible. |
+| Margin ossification | `failure_mode` | Over-tightening security margins on an agile stack can freeze parameter choices and push it back toward hardened rigidity. | B_stack u0 from agile_flexible_chip: 0.34 to hardened_fixed_hsm, 0.14 to agile_fixed_chip, 0.42 stays agile_flexible, 0.10 rigid. |
+| Crypto-agility release cadence | `institution` | Cryptography moves from once-in-decades redesigns to ongoing release cycles where a weakened assumption triggers a scheduled upgrade. | Horizon 14 with o_security_readout clean_upgrade and C_security_readout height 2.4; repeated u2 sustain is only partial to require continued maintenance. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Widen security margins | Widen security margins on the current algorithm; cheaply hardens a rigid design (s0->s1 = 0.80, s0->s0 = 0.14), sustains a hardened design without creating agility (s1->s1 = 0.76, s1->s2 = 0.08), and over-tightening margins ossifies an agile system (s2->s2 = 0.48, s2->s1 = 0.36, s2->s0 = 0.16). |
-| 1 | Layer defense in depth | Layer multiple cryptographic approaches so one broken assumption does not compromise the whole system; complex to bolt onto a rigid design without margins (s0->s0 = 0.58, s0->s1 = 0.26, s0->s2 = 0.16), bridges hardened designs into layered resilience (s1->s2 = 0.56, s1->s1 = 0.36), and adds complexity without the full agility benefit once agile (s2->s2 = 0.50, s2->s1 = 0.34, s2->s0 = 0.16). |
-| 2 | Build agility and flexible hardware | Build algorithm agility and flexible cryptographic hardware (HSMs, secure chips); slow and disruptive from rigid (s0->s0 = 0.60, s0->s1 = 0.26, s0->s2 = 0.14), carries the sharpest hardware-migration disruption risk from a partially hardened design (s1->s0 = 0.40, s1->s1 = 0.26, s1->s2 = 0.34), and sustains an agile posture (s2->s2 = 0.66, s2->s1 = 0.22, s2->s0 = 0.12). |
+| 0 | Widen security margins | Action Widen security margins acts through action slice u0: s_stack: rigid_fixed_hsm->hardened_fixed_hsm 0.80; hardened_fixed_hsm->hardened_fixed_hsm 0.82; agile_fixed_chip->hardened_fixed_hsm 0.42; agile_flexible_chip->agile_flexible_chip 0.42 \| s_assumption: assumption_sound->assumption_sound 0.88; assumption_stressed->assumption_stressed 0.68. |
+| 1 | Layer defense in depth | Action Layer defense in depth acts through action slice u1: s_stack: rigid_fixed_hsm->rigid_fixed_hsm 0.56; hardened_fixed_hsm->agile_fixed_chip 0.52; agile_fixed_chip->agile_fixed_chip 0.48; agile_flexible_chip->agile_flexible_chip 0.52 \| s_assumption: assumption_sound->assumption_sound 0.88; assumption_stressed->assumption_stressed 0.68. |
+| 2 | build_agility_flexible_hardware | Action build_agility_flexible_hardware acts through action slice u2: s_stack: rigid_fixed_hsm->rigid_fixed_hsm 0.62; hardened_fixed_hsm->rigid_fixed_hsm 0.44; agile_fixed_chip->agile_fixed_chip 0.44; agile_flexible_chip->agile_flexible_chip 0.36 \| s_assumption: assumption_sound->assumption_sound 0.88; assumption_stressed->assumption_stressed 0.68. |
 
 ## Scholarship and modeling rationale
 
@@ -288,22 +301,22 @@ remain hand-authored illustrative priors, not fitted estimates.
 
 ### Source grounding
 
-This model formalizes the essay's claim that cryptography moves from once-chosen decade-long designs to ongoing release cycles because every cryptosystem rests on assumptions that may fail; the field treats assumption uncertainty as an ordinary design constraint through wider security margins, algorithm agility, and defense in depth, while fixed-algorithm secure chips and hardware security modules cannot be patched like software and therefore require more flexible cryptographic hardware. The decision maker is a platform owner sequencing these hardening moves before and during assumption stress. The model abstracts concrete algorithms, key-management architectures, standards cycles, and hardware supply chains into three postures and three actions.
+This model formalizes the essay's claim that cryptography moves from once-chosen decade-long designs to ongoing release cycles because every cryptosystem rests on assumptions that may fail; the field treats assumption uncertainty as an ordinary design constraint through wider security margins, algorithm agility, and defense in depth, while keys in secure chips and hardware security modules built around fixed algorithms cannot be patched like software and therefore require more flexible cryptographic hardware. The decision situation is a platform owner sequencing margins, layering, and algorithm/hardware agility before and during assumption stress. The model abstracts concrete algorithms, key management, standards cycles, and supply chains into two state factors: a 4-level stack posture combining algorithm agility (rigid, hardened, agile) with fixed-function versus flexible hardware, and a 2-level exogenous assumption-stress factor.
 
 ### Modeling choices
 
-- A cryptography platform owner is the decision maker because the essay's three levers—margins, layering, and agility/flexible hardware—are deployed system design commitments with different hardware constraints.
-- Three states capture the essay's key distinction between merely hardened and genuinely agile: rigid assumption-bound design, hardened but not agile, and agile and resilient with flexible hardware.
-- Three observations map to operational signals: assumption under stress, a hedge absorbing pressure, and a cleanly absorbed upgrade; this preserves the misleading software-only upgrade readout and untested rigid hedging.
-- Three actions represent the essay's named levers: widen security margins, layer defense in depth, and build algorithm agility with flexible hardware.
-- A 3x3x3 categorical POMDP is useful because it exposes the hardware chokepoint—hardware migration is disruptive from partially hardened designs—while keeping the state space auditable as an illustration.
+- A cryptography platform owner is the decision maker because margins, layering, and agility/flexible hardware are deployed system design commitments with different hardware constraints.
+- Two state factors keep the hardware catch explicit: s_stack (rigid_fixed_hsm, hardened_fixed_hsm, agile_fixed_chip, agile_flexible_chip) folds software agility and hardware replaceability into a 4-level factor, while s_assumption (sound, stressed) is an uncontrolled 2-level shock factor.
+- Two observation modalities separate the security outcome (assumption_break, hedge_holding, clean_upgrade) from the hardware readout (fixed_readout, flexible_readout), exposing software-only clean-upgrade mimicry and false hardware agility.
+- Three actions encode the essay's named levers: widen_margins, layer_defense_in_depth, and build_agility_flexible_hardware.
+- A 8-joint-state, 6-joint-observation factored POMDP is small enough for fast simulation yet distinguishes the hardware chokepoint from software hardening and preserves assumption shocks as an independent factor.
 
 ### Parameter rationale
 
-- A is authored so a rigid system can look hedged (0.25), a hardened software stack can mimic a clean upgrade while hardware remains fixed (o2 from s1 = 0.18), and an agile system reads cleanly upgraded (0.84); these are authored illustrative priors, not fitted or estimated numbers.
-- B encodes the essay's sequencing and reversal risks: margins harden rigid designs (0.80) but ossify agile ones (s2->s1 = 0.36), layering bridges hardened designs to resilience (0.56), hardware agility carries the sharpest disruption from partially hardened designs (s1->s0 = 0.40) and sustains agile systems (0.66).
-- C = (-2.4, 0.5, 2.4) assigns the strongest penalty to assumption stress, positive value to a holding hedge, and highest value to cleanly absorbed replacement, matching the essay's goal of turning a weakened assumption into a scheduled upgrade.
-- D = (0.64, 0.24, 0.12) and E = (0.52, 0.28, 0.20) start mostly in the rigid design and tilt toward the familiar incremental habit of widening margins; both are authored illustrative priors, never fitted estimates.
+- A_security_readout is authored so rigid stacks break under stress (0.80), hardened stacks read hedge most (0.72 sound, 0.54 stressed), agile_fixed_chip mimics clean upgrades (0.68 sound, 0.62 stressed), and agile_flexible_chip reads clean (0.85); A_hardware_readout lets software agility mimic flexible hardware (0.30 for agile_fixed_chip) while flexible chips read 0.95; these are illustrative authored priors, never fitted numbers.
+- B_stack encodes the hardware chokepoint and reversals: margins harden rigid (.80) and sustain hardened (.82) but ossify agile stacks, layering bridges hardened to agile_fixed_chip (.52), hardware migration stalls from rigid (.62), falls back to rigid from hardened (.44) with only .08 flexible, converts agile_fixed_chip to agile_flexible_chip (.28), and only partially sustains flexible stacks (.36).
+- C_security_readout = (-2.5, 0.5, 2.4) and C_hardware_readout = (-0.4, 0.8) value clean absorption and replaceable hardware most while penalizing assumption breaks; all are illustrative stakes, not fitted utilities.
+- D_stack = (0.56, 0.26, 0.12, 0.06), D_assumption = (0.76, 0.24), and E = (0.50, 0.30, 0.20) start near fixed-function hardware with a margins habit; all are authored illustrative priors, not measured distributions.
 
 ### Empirical anchors
 
@@ -320,7 +333,7 @@ This model formalizes the essay's claim that cryptography moves from once-chosen
 
 ### Policy reading
 
-The contingent policy implies platforms should widen margins first from a rigid starting point, use layering as the safer bridge from hardened to resilient designs, and reserve full hardware-agility migration for the move that creates or sustains a genuinely agile posture; it cautions against over-applying margins once agile. For institutional design it supports treating hardware refresh cycles as part of cryptography governance rather than a later procurement detail. The implications break down if hardware migration becomes non-disruptive, if margins alone suffice against future attacks, or if software-only agility is sufficient for the deployed threat model.
+Design intent: widen margins when the stack is rigid, layer defenses when hardened to reach agile software without disruptive hardware migration, and use hardware/agility migration mainly to convert agile_fixed_chip into agile_flexible_chip and sustain it, accepting churn if repeated. In the seed-0 factored rollout the 14-step action counts are u0/u1/u2 = [0, 10, 4] with max single-action share 0.714, preference gain +0.672, action sequence [1,1,2,1,2,1,1,2,1,1,1,1,2,1], and joint-observation sequence [2,0,4,2,5,1,2,4,5,2,2,2,4,5]. All seeds 0-4 pass the recorded thresholds (max share 0.64-0.71, preference gain +0.365 to +2.080); implications break down if the modeled domain mechanisms or observations are falsified.
 
 ### Revision conditions
 
@@ -362,10 +375,9 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This 3x3x3 crypto-agility POMDP is a qualitative illustration, not a forecast or empirical test of the 2027 prediction; A/B/C/D/E are authored hand-set priors.
-- Wide margins, defense in depth, and algorithm agility/flexible hardware collapse into three slices, leaving out concrete algorithms, key management, and hardware-module architectures.
-- The hardened-to-rigid hardware-migration disruption risk (0.40) and the software-only clean-upgrade confusion (o2 from s1 = 0.18) are illustrative devices, not measured migration statistics.
-- Seeds 0-4 all pass the recorded thresholds (max share 0.50-0.64, preference gain +0.938 to +2.517); clearing these diagnostics does not show real crypto-agility effectiveness.
+- This is a 12-joint-state, 6-joint-observation illustrative factored categorical POMDP (state factors s_stack and s_assumption, observation modalities o_security_readout and o_hardware_readout), not an empirical forecast or test of the 2027 thesis; all matrix entries are authored illustrative priors, not fitted estimates.
+- The model compresses a rich real situation into two state factors and two observation modalities; the folded mechanisms (Fixed-algorithm HSM; Flexible secure chip; Assumption-stress shock) are represented only through factor levels, transition entries, and custom-element notes.
+- Seeds 0-4 all pass the recorded thresholds (max single-action share 0.64-0.71, preference gain +0.365 to +2.080); clearing these diagnostics does not establish real-world validity or a unique policy optimum.
 
 ## Evidence
 

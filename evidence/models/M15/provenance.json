@@ -1,37 +1,37 @@
 {
   "code": "M15",
   "model_file": "ideas/M15_bio-computing-commercial/model.gnn.md",
-  "model_file_sha256": "307141ceda2720214a72f6f9a7933f5cc45eaf7ba50986747439050cb217ba8f",
+  "model_file_sha256": "07769809b58644680eb7535373d78f9551cd9999f087b29b0318b6ecf2c2bd63",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 6,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Bio-Computing_Validation_Gate_pymdp.py",
-    "artifact_sha256": "dd0af8e0a6dd09fe08a3f2c41df2d604681cfe0f3f13aa4825cad849e81c4f49",
+    "artifact_sha256": "f2e59070219d438b4aceccfec24f3558cf62e47206d758d8149b7acc8bee8f42",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.1045,
-    "artifact_sha256": "dd0af8e0a6dd09fe08a3f2c41df2d604681cfe0f3f13aa4825cad849e81c4f49",
+    "runtime_seconds": 39.9316,
+    "artifact_sha256": "f2e59070219d438b4aceccfec24f3558cf62e47206d758d8149b7acc8bee8f42",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

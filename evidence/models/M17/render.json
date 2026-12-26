@@ -4,7 +4,7 @@
     "file": "ideas/M17_physical-ai-healthcare/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-gtx4v68h",
+    "render_dir": "gnn-render-4cqwa0ij",
     "artifact": "Hospital_Physical-AI_Task_Router_pymdp.py"
   },
   "error": null,

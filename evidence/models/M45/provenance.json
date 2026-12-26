@@ -1,37 +1,37 @@
 {
   "code": "M45",
   "model_file": "ideas/M45_vibe-coding-to-vibe-crafting/model.gnn.md",
-  "model_file_sha256": "8aa340d82a195d770ca9a94dfc7b14f6b77688f19e98e554c6c5fef78a8ab9d0",
+  "model_file_sha256": "08a9d41159193cdc5f8e72ab0fb9d2ed5ed32c6d5072c730a0e52b977248e38c",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 6,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Taste-Details_Craft_Loop_pymdp.py",
-    "artifact_sha256": "f5e1d98646b8dbe2cc240e0bc00205fd143b627c9a5ead9f7754c5cd7ed81040",
+    "artifact_sha256": "060ce89009c73549f69a7754c436a6fa5052ebc9f80ddc13fa569959581bc7fa",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0097,
-    "artifact_sha256": "f5e1d98646b8dbe2cc240e0bc00205fd143b627c9a5ead9f7754c5cd7ed81040",
+    "runtime_seconds": 2.5847,
+    "artifact_sha256": "060ce89009c73549f69a7754c436a6fa5052ebc9f80ddc13fa569959581bc7fa",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

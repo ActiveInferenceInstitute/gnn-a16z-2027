@@ -5,7 +5,9 @@ every GNN model through the **live** GNN pipeline. No numbers in the manuscript 
 this directory are hand-entered: validation, extraction, rendering, and PyMDP
 rollouts come only from `scripts/collect_evidence.py` (implemented in
 `src/gnn_a16z_2027/evidence.py`). The evidence describes coarse illustrative
-3x3x3 models, not empirical forecasts or tests of the a16z Big Ideas 2027 theses.
+factored categorical POMDP models (composed joint matrices from two state factors, 2–4
+observation modalities, and 2–4 actions), not empirical forecasts or tests of the a16z
+Big Ideas 2027 theses.
 
 > Generated outputs are written by the evidence pipeline itself. Do **not** commit
 > output directories from partial development runs (for example a single-code run
@@ -73,7 +75,7 @@ For `code` in scope the pipeline performs, using the live GNN CLI:
    `variables_count`, `connections_count`.
 2. `gnn extract <model> --json` → `models/<code>/extracted.json` (verbatim
    envelope). Records parsed `num_states`, `num_observations`, `num_actions` and
-   matrix shapes (`A_matrix` 3x3, `B_matrix` 3x3x3, `C_vector`/`D_vector`/`E_vector`
+   composed joint matrix shapes (e.g. `A_matrix` 12×12, `B_matrix` 4×12×12, `C_vector`/`D_vector`/`E_vector`
    length 3). A model whose parsed counts are not 3/3/3 or whose shapes are
    inconsistent is marked failed and is not rendered/executed.
 3. `gnn render <model> --framework pymdp --json --output <temp-render-dir>` →

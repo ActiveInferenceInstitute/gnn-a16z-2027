@@ -1,37 +1,37 @@
 {
   "code": "M23",
   "model_file": "ideas/M23_ai-safety-becomes-security/model.gnn.md",
-  "model_file_sha256": "c420cf2c6feb28515e903255a8c47974436db3f22ebc72ee8e248ddb1fdb7dee",
+  "model_file_sha256": "1d0d3c8804d00d6e205544c65e5118e5d361df412d62f1dd5667295e76ffd86c",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 8,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        8
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        8,
+        8
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        8
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Containment-and-Monitor_Gate_pymdp.py",
-    "artifact_sha256": "b4e452e4c5527cdbd4547c2cf8d5bf5e1a33703305a006f4a6a3259bc9c7b548",
+    "artifact_sha256": "0940adaaa2586b22b168c216760b1975b16132ef48bb46a9b6b83b46ab790bc5",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0291,
-    "artifact_sha256": "b4e452e4c5527cdbd4547c2cf8d5bf5e1a33703305a006f4a6a3259bc9c7b548",
+    "runtime_seconds": 8.3576,
+    "artifact_sha256": "0940adaaa2586b22b168c216760b1975b16132ef48bb46a9b6b83b46ab790bc5",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

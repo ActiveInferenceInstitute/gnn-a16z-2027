@@ -1,37 +1,37 @@
 {
   "code": "M17",
   "model_file": "ideas/M17_physical-ai-healthcare/model.gnn.md",
-  "model_file_sha256": "694d4c140b8a1bf586bcd8653773d89e98ba8f6dd30815284e6126ccf2d9e02e",
+  "model_file_sha256": "3d98e6bd1c7d8c0c2dff0a21375330098d1e8c5be451bf927c57a07a94d598fe",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 12,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        12
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        12,
+        12
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        12
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Hospital_Physical-AI_Task_Router_pymdp.py",
-    "artifact_sha256": "1784cd9da496fae8ab81a9c1b59661805fd36feb89ef3a8976552900df14616f",
+    "artifact_sha256": "056b4dd85d750271dfefdccc88acb1431f953192e5a13be872391c61f05b2f70",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0592,
-    "artifact_sha256": "1784cd9da496fae8ab81a9c1b59661805fd36feb89ef3a8976552900df14616f",
+    "runtime_seconds": 8.8154,
+    "artifact_sha256": "056b4dd85d750271dfefdccc88acb1431f953192e5a13be872391c61f05b2f70",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

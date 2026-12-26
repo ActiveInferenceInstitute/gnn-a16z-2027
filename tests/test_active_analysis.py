@@ -91,6 +91,9 @@ REQUIRED_GROUP_KEYS = {
 def _metrics(**overrides):
     base = {
         "timesteps": 10,
+        "num_states": 3,
+        "num_obs": 3,
+        "num_actions": 3,
         "action_counts": [10, 0, 0],
         "observation_counts": [3, 3, 4],
         "distinct_actions": 1,
@@ -239,7 +242,7 @@ def test_aggregate_summary_counts_groups_rankings_and_order():
     assert group_a["codes"] == ["M01", "M02"]
     assert group_a["models"] == 2
     assert group_a["thresholds_passed"] == 1
-    assert group_a["distinct_actions_counts"] == {"1": 1, "2": 0, "3": 1}
+    assert group_a["distinct_actions_counts"] == {"1": 1, "2": 0, "3": 1, "4": 0}
     assert group_a["mean_distinct_actions"] == pytest.approx(2.0)
     assert group_a["mean_action_entropy_normalized"] == pytest.approx(0.5)
     assert group_a["mean_preference_gain"] == pytest.approx(0.3)
@@ -251,7 +254,7 @@ def test_aggregate_summary_counts_groups_rankings_and_order():
     assert group_b["codes"] == ["M03"]
     assert group_b["models"] == 1
     assert group_b["thresholds_passed"] == 0
-    assert group_b["distinct_actions_counts"] == {"1": 0, "2": 1, "3": 0}
+    assert group_b["distinct_actions_counts"] == {"1": 0, "2": 1, "3": 0, "4": 0}
 
     assert list(summary["models"]) == ["M01", "M02", "M03"]
     m01_entry = summary["models"]["M01"]
@@ -285,7 +288,7 @@ def test_summary_schema_keys():
     assert REQUIRED_COUNT_KEYS <= set(summary["counts"])
     for group in summary["groups"].values():
         assert REQUIRED_GROUP_KEYS <= set(group)
-        assert set(group["distinct_actions_counts"]) == {"1", "2", "3"}
+        assert set(group["distinct_actions_counts"]) == {"1", "2", "3", "4"}
     assert set(summary["rankings"]) == {
         "by_preference_gain",
         "by_chosen_info_gain",

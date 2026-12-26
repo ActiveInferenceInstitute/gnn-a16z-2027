@@ -2,27 +2,37 @@
   "code": "M01",
   "model_name": "Cost-Down Learning Curve",
   "gnn_valid": true,
-  "variables": 12,
-  "connections": 11,
-  "parsed_num_states": 3,
-  "parsed_num_observations": 3,
-  "parsed_num_actions": 3,
+  "variables": 17,
+  "connections": 20,
+  "parsed_num_states": 12,
+  "parsed_num_observations": 12,
+  "parsed_num_actions": 4,
   "rendered": true,
   "executed": true,
   "simulation_success": true,
   "num_timesteps": 12,
   "observation_counts": [
-    5,
     2,
-    5
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    4
   ],
   "action_counts": [
     0,
-    8,
-    4
+    9,
+    2,
+    1
   ],
-  "mean_variational_free_energy": 1.1418121059735615,
-  "mean_neg_efe": 0.3287923834804032,
+  "mean_variational_free_energy": 2.318659797310829,
+  "mean_neg_efe": 1.1666356443117063,
   "all_beliefs_valid": true,
-  "runtime_seconds": 2.4157
+  "runtime_seconds": 10.1203
 }

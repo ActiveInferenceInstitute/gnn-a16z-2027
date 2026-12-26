@@ -4,7 +4,7 @@
     "file": "ideas/M25_models-rebuild-software/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-s1l57_cu",
+    "render_dir": "gnn-render-6byxcow5",
     "artifact": "Specification-First_Software_Rebuild_pymdp.py"
   },
   "error": null,

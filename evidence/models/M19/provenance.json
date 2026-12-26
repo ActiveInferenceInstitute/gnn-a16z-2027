@@ -1,37 +1,37 @@
 {
   "code": "M19",
   "model_file": "ideas/M19_world-model-intuition/model.gnn.md",
-  "model_file_sha256": "a8796e9b5179c0015352d813b78cfec5b8779afdb14f73d21b20f50a9c88b7db",
+  "model_file_sha256": "da9858d88cb5fa543f786fadcfd878c30dd5f4fcaa4ea24d36474a5023bafaae",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 12,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        12
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        12,
+        12
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        12
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Inverse-Question_World_Model_pymdp.py",
-    "artifact_sha256": "f4d2a7e1082f86b57ed24d1fbbced45df7924c9a0f59f22026ccd3e1cbfcf241",
+    "artifact_sha256": "141c1046f9bfc9860bc889c19b9a392ee568056016093f30b294ecdc41b49786",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0344,
-    "artifact_sha256": "f4d2a7e1082f86b57ed24d1fbbced45df7924c9a0f59f22026ccd3e1cbfcf241",
+    "runtime_seconds": 34.2246,
+    "artifact_sha256": "141c1046f9bfc9860bc889c19b9a392ee568056016093f30b294ecdc41b49786",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

@@ -1,37 +1,37 @@
 {
   "code": "M36",
   "model_file": "ideas/M36_hiring-signal-edit-history/model.gnn.md",
-  "model_file_sha256": "d7fd13c25d5ca6e98df322bf2e0886db8e7b13e1fe2588db33d0ea3c9448ad1e",
+  "model_file_sha256": "dbe6877bc41237f269689514f0219c1ac25d03013c1afeed23055a0762409a64",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 6,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Revision-History_Talent_Signal_pymdp.py",
-    "artifact_sha256": "15559dec121d6e3ee5f323c48e2929caffb8147cd4610ccd14da2516f0330640",
+    "artifact_sha256": "61f0d331be26dbfef266c17d4864437f0044e7fb2f24169aeb526c6114b02de8",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0474,
-    "artifact_sha256": "15559dec121d6e3ee5f323c48e2929caffb8147cd4610ccd14da2516f0330640",
+    "runtime_seconds": 13.0994,
+    "artifact_sha256": "61f0d331be26dbfef266c17d4864437f0044e7fb2f24169aeb526c6114b02de8",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

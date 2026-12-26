@@ -2,27 +2,30 @@
   "code": "M35",
   "model_name": "Hiring-Manager Honeypot",
   "gnn_valid": true,
-  "variables": 12,
-  "connections": 11,
-  "parsed_num_states": 3,
-  "parsed_num_observations": 3,
+  "variables": 14,
+  "connections": 16,
+  "parsed_num_states": 6,
+  "parsed_num_observations": 6,
   "parsed_num_actions": 3,
   "rendered": true,
   "executed": true,
   "simulation_success": true,
   "num_timesteps": 16,
   "observation_counts": [
-    5,
+    3,
+    2,
+    1,
     4,
-    7
+    0,
+    6
   ],
   "action_counts": [
     0,
-    9,
-    7
+    7,
+    9
   ],
-  "mean_variational_free_energy": 1.027912225574255,
-  "mean_neg_efe": 0.5504485856120785,
+  "mean_variational_free_energy": 1.532148689031601,
+  "mean_neg_efe": 1.0333284760514896,
   "all_beliefs_valid": true,
-  "runtime_seconds": 2.2455
+  "runtime_seconds": 13.5222
 }

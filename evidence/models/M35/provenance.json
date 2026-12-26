@@ -1,37 +1,37 @@
 {
   "code": "M35",
   "model_file": "ideas/M35_dming-the-hiring-manager/model.gnn.md",
-  "model_file_sha256": "70ac576bdcf888ad14a6212ab985b3d9c8c7b778965cbb57dd5f50676e43e9ee",
+  "model_file_sha256": "c2675feca01722e7aba3f849350647484305993eb2272f8e18ee756a155920eb",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 6,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Hiring-Manager_Honeypot_pymdp.py",
-    "artifact_sha256": "37c7fc3d025d36bc829d217e910eb3020b34e725c42a586c5a72fe5a2fc26941",
+    "artifact_sha256": "6cc106e3cb2de2ab20d49b6e34e21698db0b8f8e5ff9d8af193f6a9fd6bd6812",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.2455,
-    "artifact_sha256": "37c7fc3d025d36bc829d217e910eb3020b34e725c42a586c5a72fe5a2fc26941",
+    "runtime_seconds": 13.5222,
+    "artifact_sha256": "6cc106e3cb2de2ab20d49b6e34e21698db0b8f8e5ff9d8af193f6a9fd6bd6812",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

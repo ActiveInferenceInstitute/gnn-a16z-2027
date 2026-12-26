@@ -8,8 +8,8 @@ loading of ``interop/chains.yaml`` and ``corpus/ideas.yaml`` goes through
 
 Conventions in one paragraph
 ----------------------------
-Each model is a 3x3x3 categorical POMDP with ``A[o, s] = P(o | s)``,
-``B[u, s_next, s_prev] = P(s_next | s_prev, u)`` in action-slice order,
+Each model is a categorical POMDP (factored or classic) flattened to joint
+``A[o, s] = P(o | s)``, ``B[u, s_next, s_prev] = P(s_next | s_prev, u)`` in action-slice order,
 ``C[o]`` log-preferences in nats, ``D[s]`` the initial-state prior, and
 ``E[u]`` the habit prior over actions. An uncoupled root runs generatively:
 state from D, observation from A, action from the policy, next state from B.
@@ -23,6 +23,7 @@ the same action-sampling RNG stream (see ``docs/interoperability.md``).
 from __future__ import annotations
 
 import hashlib
+import itertools
 import math
 import random
 import re
@@ -35,6 +36,7 @@ from typing import Any
 from .paths import EVIDENCE_DIR, IDEAS_DIR, INTEROP_DIR, corpus_ideas, load_yaml, write_json
 
 SCHEMA_VERSION = "1.0"
+# Legacy defaults retained for backward-compatible imports; runtime sizes are data-driven.
 N_STATES = 3
 N_OBS = 3
 N_ACTIONS = 3
@@ -80,7 +82,7 @@ class ModelNotFoundError(InteropError):
 
 
 class ModelParseError(InteropError):
-    """A GNN model file cannot be parsed or violates the 3x3x3 POMDP contract."""
+    """A GNN model file cannot be parsed or violates the categorical POMDP contract."""
 
 
 class ChainValidationError(InteropError):
@@ -102,16 +104,38 @@ class InferenceError(InteropError):
 
 @dataclass(frozen=True)
 class Model:
-    """Validated 3x3x3 categorical POMDP matrices (immutable tuples)."""
+    """Validated categorical POMDP joint matrices (immutable tuples).
 
-    A: tuple[tuple[float, float, float], ...]
-    B: tuple[tuple[tuple[float, float, float], ...], ...]
-    C: tuple[float, float, float]
-    D: tuple[float, float, float]
-    E: tuple[float, float, float]
+    ``A[o][s]`` is flattened joint observation x joint state, ``B[u][next][prev]``
+    is action-first joint transition, and ``C``/``D``/``E`` are joint preference,
+    prior, and habit vectors. For factored models, ``factors``, ``modalities``
+    and ``action_name`` preserve the per-situation factor structure.
+    """
+
+    A: tuple[tuple[float, ...], ...]
+    B: tuple[tuple[tuple[float, ...], ...], ...]
+    C: tuple[float, ...]
+    D: tuple[float, ...]
+    E: tuple[float, ...]
     code: str | None = None
     name: str | None = None
     path: Path | None = None
+    factors: tuple[dict[str, Any], ...] = ()
+    modalities: tuple[dict[str, Any], ...] = ()
+    action_name: str = "u"
+    factorized: bool = False
+
+    @property
+    def n_states(self) -> int:
+        return len(self.D)
+
+    @property
+    def n_obs(self) -> int:
+        return len(self.C)
+
+    @property
+    def n_actions(self) -> int:
+        return len(self.B)
 
 
 @dataclass(frozen=True)
@@ -299,112 +323,117 @@ def _is_number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
-def _as_vector(value: Any, name: str) -> list[float]:
+def _as_vector(value: Any, name: str, *, expected_len: int | None = None,
+               probability: bool = False) -> list[float]:
     if _is_seq(value):
         if len(value) == 1 and _is_seq(value[0]):
             value = value[0]
-        if len(value) == N_OBS and all(_is_number(x) for x in value):
+        if _is_seq(value) and all(_is_number(x) for x in value):
             vals = [float(x) for x in value]
-            if all(math.isfinite(x) for x in vals):
-                return vals
-    raise ModelParseError(f"{name} must be a length-{N_OBS} vector, got shape {_shape_text(value)}")
+            if expected_len is not None and len(vals) != expected_len:
+                raise ModelParseError(f"{name} must have {expected_len} entries, got {len(vals)}")
+            if not vals or any(not math.isfinite(x) for x in vals):
+                raise ModelParseError(f"{name} must contain finite numbers")
+            if probability:
+                if any(x < 0.0 or x > 1.0 + 1e-9 for x in vals):
+                    raise ModelParseError(f"{name} entries must lie in [0, 1]")
+                total = sum(vals)
+                if abs(total - 1.0) > PROB_TOL:
+                    raise ModelParseError(f"{name} probabilities sum to {total:.12g}, expected 1")
+            return vals
+    raise ModelParseError(f"{name} must be a numeric vector, got shape {_shape_text(value)}")
 
 
 def _as_matrix_2d(value: Any, name: str) -> list[list[float]]:
-    if _is_seq(value) and len(value) == N_OBS and all(_is_seq(row) and len(row) == N_STATES for row in value):
-        if all(_is_number(x) for row in value for x in row):
-            rows = [[float(x) for x in row] for row in value]
-            if all(math.isfinite(x) for row in rows for x in row):
-                return rows
-    raise ModelParseError(f"{name} must be a {N_OBS}x{N_STATES} matrix, got shape {_shape_text(value)}")
+    if not _is_seq(value) or not value or not all(_is_seq(row) for row in value):
+        raise ModelParseError(f"{name} must be a rectangular 2D matrix, got shape {_shape_text(value)}")
+    n_cols = len(value[0])
+    if n_cols < 1 or any(len(row) != n_cols for row in value):
+        raise ModelParseError(f"{name} must be rectangular, got shape {_shape_text(value)}")
+    rows: list[list[float]] = []
+    for row in value:
+        if not all(_is_number(x) for x in row):
+            raise ModelParseError(f"{name} must contain only numbers")
+        vals = [float(x) for x in row]
+        if any(not math.isfinite(x) for x in vals):
+            raise ModelParseError(f"{name} contains non-finite values")
+        rows.append(vals)
+    return rows
 
 
 def _as_tensor_3d(value: Any, name: str) -> list[list[list[float]]]:
-    if (
-        _is_seq(value)
-        and len(value) == N_ACTIONS
-        and all(
-            _is_seq(sl) and len(sl) == N_STATES and all(_is_seq(row) and len(row) == N_STATES for row in sl)
-            for sl in value
-        )
-    ):
-        if all(_is_number(x) for sl in value for row in sl for x in row):
-            tensor = [[[float(x) for x in row] for row in sl] for sl in value]
-            if all(math.isfinite(x) for sl in tensor for row in sl for x in row):
-                return tensor
-    raise ModelParseError(
-        f"{name} must be a {N_ACTIONS}x{N_STATES}x{N_STATES} tensor "
-        f"(action, next_state, previous_state), got shape {_shape_text(value)}"
-    )
-
-
-def _check_probability_vector(values: Sequence[float], name: str) -> tuple[float, float, float]:
-    vals = [float(x) for x in values]
-    if len(vals) != 3:
-        raise ModelParseError(f"{name} must have 3 entries")
-    for i, x in enumerate(vals):
-        if not math.isfinite(x):
-            raise ModelParseError(f"{name}[{i}] is not finite")
-        if x < 0.0 or x > 1.0 + 1e-9:
-            raise ModelParseError(f"{name}[{i}]={x} is not a probability in [0, 1]")
-    total = sum(vals)
-    if abs(total - 1.0) > PROB_TOL:
-        raise ModelParseError(f"{name} probabilities sum to {total:.12g}, expected 1")
-    return (vals[0], vals[1], vals[2])
+    if not _is_seq(value) or not value:
+        raise ModelParseError(f"{name} must be a non-empty action tensor, got shape {_shape_text(value)}")
+    blocks: list[list[list[float]]] = []
+    n_states: int | None = None
+    for u, block in enumerate(value):
+        mat = _as_matrix_2d(block, f"{name}[{u}]")
+        if n_states is None:
+            n_states = len(mat)
+        if len(mat) != n_states or any(len(row) != n_states for row in mat):
+            raise ModelParseError(f"{name} must have square state blocks of equal size")
+        blocks.append(mat)
+    return blocks
 
 
 def validate_matrices(
-    A: Any, B: Any, C: Any, D: Any, E: Any, *, context: str = "model"
+    A: Any, B: Any, C: Any, D: Any, E: Any, *, context: str = "model", tol: float = PROB_TOL
 ) -> tuple[
-    tuple[tuple[float, float, float], ...],
-    tuple[tuple[tuple[float, float, float], ...], ...],
-    tuple[float, float, float],
-    tuple[float, float, float],
-    tuple[float, float, float],
+    tuple[tuple[float, ...], ...],
+    tuple[tuple[tuple[float, ...], ...], ...],
+    tuple[float, ...],
+    tuple[float, ...],
+    tuple[float, ...],
 ]:
-    """Validate shapes, finiteness, and column-stochastic probabilities; return tuples."""
+    """Validate arbitrary-size joint matrices; return immutable tuples."""
     A_mat = _as_matrix_2d(A, f"{context}: A")
-    B_ten = _as_tensor_3d(B, f"{context}: B")
-    C_vec = _as_vector(C, f"{context}: C")
-    D_vec = _as_vector(D, f"{context}: D")
-    E_vec = _as_vector(E, f"{context}: E")
-
-    for o in range(N_OBS):
-        for s in range(N_STATES):
+    n_obs = len(A_mat)
+    n_states = len(A_mat[0])
+    if n_obs < 1 or n_states < 1:
+        raise ModelParseError(f"{context}: A must be non-empty")
+    for o in range(n_obs):
+        for s in range(n_states):
             x = A_mat[o][s]
             if x < 0.0 or x > 1.0 + 1e-9:
                 raise ModelParseError(f"{context}: A[{o},{s}]={x} is not a probability in [0, 1]")
-    for s in range(N_STATES):
-        col_sum = sum(A_mat[o][s] for o in range(N_OBS))
-        if abs(col_sum - 1.0) > PROB_TOL:
-            raise ModelParseError(
-                f"{context}: A column {s} sums to {col_sum:.12g}, expected 1 "
-                "(A[o,s] = P(o|s) columns sum to 1)"
-            )
+    for s in range(n_states):
+        col_sum = sum(A_mat[o][s] for o in range(n_obs))
+        if abs(col_sum - 1.0) > tol:
+            raise ModelParseError(f"{context}: A column {s} sums to {col_sum:.12g}, expected 1")
 
-    for u in range(N_ACTIONS):
-        for s in range(N_STATES):
-            for sp in range(N_STATES):
+    B_ten = _as_tensor_3d(B, f"{context}: B")
+    n_actions = len(B_ten)
+    if len(B_ten[0]) != n_states:
+        raise ModelParseError(
+            f"{context}: B state dimension {len(B_ten[0])} does not match A state dimension {n_states}"
+        )
+    for u in range(n_actions):
+        for sp in range(n_states):
+            for s in range(n_states):
                 x = B_ten[u][sp][s]
                 if x < 0.0 or x > 1.0 + 1e-9:
                     raise ModelParseError(f"{context}: B[{u},{sp},{s}]={x} is not a probability in [0, 1]")
-        for s in range(N_STATES):
-            col_sum = sum(B_ten[u][sp][s] for sp in range(N_STATES))
-            if abs(col_sum - 1.0) > PROB_TOL:
+        for s in range(n_states):
+            col_sum = sum(B_ten[u][sp][s] for sp in range(n_states))
+            if abs(col_sum - 1.0) > tol:
                 raise ModelParseError(
                     f"{context}: B action {u} previous-state column {s} sums to "
                     f"{col_sum:.12g}, expected 1 (B[u,s_next,s_prev] columns sum to 1)"
                 )
 
-    if not all(math.isfinite(x) for x in C_vec):
+    C_vec = _as_vector(C, f"{context}: C", expected_len=n_obs)
+    if any(not math.isfinite(x) for x in C_vec):
         raise ModelParseError(f"{context}: C must contain finite log-preferences")
-    D_t = _check_probability_vector(D_vec, f"{context}: D")
-    E_t = _check_probability_vector(E_vec, f"{context}: E")
+    D_vec = _as_vector(D, f"{context}: D", expected_len=n_states, probability=True)
+    E_vec = _as_vector(E, f"{context}: E", expected_len=n_actions, probability=True)
 
-    A_t = tuple(tuple(float(x) for x in row) for row in A_mat)
-    B_t = tuple(tuple(tuple(float(x) for x in row) for row in sl) for sl in B_ten)
-    C_t = (float(C_vec[0]), float(C_vec[1]), float(C_vec[2]))
-    return A_t, B_t, C_t, D_t, E_t
+    return (
+        tuple(tuple(float(x) for x in row) for row in A_mat),
+        tuple(tuple(tuple(float(x) for x in row) for row in sl) for sl in B_ten),
+        tuple(float(x) for x in C_vec),
+        tuple(float(x) for x in D_vec),
+        tuple(float(x) for x in E_vec),
+    )
 
 
 def make_model(
@@ -417,10 +446,307 @@ def make_model(
     code: str | None = None,
     name: str | None = None,
     path: Path | None = None,
+    factors: tuple[dict[str, Any], ...] = (),
+    modalities: tuple[dict[str, Any], ...] = (),
+    action_name: str = "u",
+    factorized: bool = False,
 ) -> Model:
     """Build a validated :class:`Model` from nested numeric sequences."""
     A_t, B_t, C_t, D_t, E_t = validate_matrices(A, B, C, D, E)
-    return Model(A=A_t, B=B_t, C=C_t, D=D_t, E=E_t, code=code, name=name, path=path)
+    return Model(
+        A=A_t, B=B_t, C=C_t, D=D_t, E=E_t, code=code, name=name, path=path,
+        factors=factors, modalities=modalities, action_name=action_name, factorized=factorized,
+    )
+
+
+def _nested_get(matrix: Any, index: tuple[int, ...]) -> float:
+    cur = matrix
+    for i in index:
+        cur = cur[i]
+    return float(cur)
+
+
+def _parse_dims(section_body: str) -> dict[str, list[int]]:
+    dims: dict[str, list[int]] = {}
+    for raw in section_body.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        m = re.match(r"^([A-Za-z_\u03c0][A-Za-z0-9_\u03c0]*)\s*\[([^\]]+)\]", line)
+        if not m:
+            continue
+        name = m.group(1)
+        entries = [part.strip() for part in m.group(2).split(",")]
+        ints: list[int] = []
+        for part in entries:
+            if "=" in part:
+                break
+            try:
+                ints.append(int(float(part)))
+            except ValueError:
+                break
+        if ints:
+            dims[name] = ints
+    return dims
+
+
+def _parse_connections(section_body: str) -> dict[str, list[str]]:
+    parents: dict[str, list[str]] = {}
+    ident_re = re.compile(r"[A-Za-z_\u03c0][A-Za-z0-9_\u03c0]*")
+    for raw in section_body.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        m = re.match(
+            r"^\s*(\([^)]*\)|[A-Za-z_\u03c0][A-Za-z0-9_\u03c0]*)\s*(->|>|-)\s*"
+            r"(\([^)]*\)|[A-Za-z_\u03c0][A-Za-z0-9_\u03c0]*)\s*$",
+            line,
+        )
+        if not m:
+            continue
+        left = ident_re.findall(m.group(1))
+        right = ident_re.findall(m.group(3))
+        relation = m.group(2)
+        if relation in (">", "->"):
+            for src in left:
+                for dst in right:
+                    bucket = parents.setdefault(dst, [])
+                    if src not in bucket:
+                        bucket.append(src)
+    return parents
+
+
+def parse_factored_sections(sections: Mapping[str, str]) -> Model:
+    """Parse a custom factored GNN model and compose its joint POMDP matrices."""
+    params = parse_model_parameters(sections.get("ModelParameters", ""))
+    dims = _parse_dims(sections.get("StateSpaceBlock", ""))
+    parents = _parse_connections(sections.get("Connections", ""))
+    assignments = parse_parameter_assignments(sections.get("InitialParameterization", ""))
+    factor_names = [name for name in dims if name.startswith("s_") and not name.startswith("s_prime")]
+    modality_names = [name for name in dims if name.startswith("o_") and not name.startswith("o_prime")]
+    if not factor_names or not modality_names:
+        raise ModelParseError("factored model needs s_* state factors and o_* observation modalities")
+    factor_sizes = [dims[name][0] for name in factor_names]
+    modality_sizes = [dims[name][0] for name in modality_names]
+    factor_by_suffix = {name[2:]: (idx, name) for idx, name in enumerate(factor_names)}
+    modality_by_suffix = {name[2:]: (idx, name) for idx, name in enumerate(modality_names)}
+    action_vars = [name for name in dims if name == "u" or name.startswith("u_")]
+    if "num_actions" in params:
+        try:
+            n_actions = int(params["num_actions"])
+        except ValueError as exc:
+            raise ModelParseError("ModelParameters.num_actions must be an integer") from exc
+    elif action_vars and dims[action_vars[0]]:
+        n_actions = dims[action_vars[0]][0]
+    else:
+        raise ModelParseError("factored model must declare num_actions or a u variable")
+    if n_actions < 1:
+        raise ModelParseError("num_actions must be positive")
+    if "num_hidden_states" in params:
+        try:
+            declared_states = int(params["num_hidden_states"])
+        except ValueError as exc:
+            raise ModelParseError("ModelParameters.num_hidden_states must be an integer") from exc
+        if declared_states != math.prod(factor_sizes):
+            raise ModelParseError(
+                f"num_hidden_states={declared_states} does not match factor product {math.prod(factor_sizes)}"
+            )
+    if "num_obs" in params:
+        try:
+            declared_obs = int(params["num_obs"])
+        except ValueError as exc:
+            raise ModelParseError("ModelParameters.num_obs must be an integer") from exc
+        if declared_obs != math.prod(modality_sizes):
+            raise ModelParseError(
+                f"num_obs={declared_obs} does not match modality product {math.prod(modality_sizes)}"
+            )
+
+    A_mods: dict[str, dict[str, Any]] = {}
+    C_mods: dict[str, list[float]] = {}
+    B_facts: dict[str, dict[str, Any]] = {}
+    D_facts: dict[str, list[float]] = {}
+    for key, value in assignments.items():
+        if key.startswith("A_"):
+            suffix = key[2:]
+            if suffix not in modality_by_suffix:
+                raise ModelParseError(f"{key} does not match any o_{suffix} modality")
+            mod_idx, mod_name = modality_by_suffix[suffix]
+            arr = _as_nested_rect(value, f"{key}")
+            obs_size = modality_sizes[mod_idx]
+            if len(arr) != obs_size:
+                raise ModelParseError(f"{key} outcome dimension {len(arr)} != modality size {obs_size}")
+            linked = [p for p in parents.get(key, []) if p in factor_names]
+            if linked:
+                parent_indices = [factor_names.index(p) for p in linked]
+            else:
+                parent_indices = list(range(len(factor_names)))
+            expected_shape = [obs_size] + [factor_sizes[i] for i in parent_indices]
+            if _nested_shape(arr) != expected_shape:
+                raise ModelParseError(
+                    f"{key} shape {_nested_shape(arr)} does not match declared parent shape {expected_shape}"
+                )
+            numeric = _as_nested_floats(arr, key)
+            for coords in itertools.product(*[range(factor_sizes[i]) for i in parent_indices]):
+                total = sum(_nested_get(numeric, (o,) + coords) for o in range(obs_size))
+                if abs(total - 1.0) > PROB_TOL:
+                    raise ModelParseError(
+                        f"{key} conditional for parents {coords} sums to {total:.12g}, expected 1"
+                    )
+            A_mods[mod_name] = {"matrix": numeric, "parents": parent_indices}
+        elif key.startswith("B_"):
+            suffix = key[2:]
+            if suffix not in factor_by_suffix:
+                raise ModelParseError(f"{key} does not match any s_{suffix} state factor")
+            fac_idx, fac_name = factor_by_suffix[suffix]
+            n_i = factor_sizes[fac_idx]
+            slices = _coerce_factor_b_slices(value, key, n_i, n_actions, params, suffix)
+            B_facts[fac_name] = {"slices": slices, "index": fac_idx}
+        elif key.startswith("C_"):
+            suffix = key[2:]
+            if suffix not in modality_by_suffix:
+                raise ModelParseError(f"{key} does not match any o_{suffix} modality")
+            mod_idx, mod_name = modality_by_suffix[suffix]
+            C_mods[mod_name] = _as_vector(value, key, expected_len=modality_sizes[mod_idx])
+        elif key.startswith("D_"):
+            suffix = key[2:]
+            if suffix not in factor_by_suffix:
+                raise ModelParseError(f"{key} does not match any s_{suffix} state factor")
+            fac_idx, fac_name = factor_by_suffix[suffix]
+            D_facts[fac_name] = _as_vector(value, key, expected_len=factor_sizes[fac_idx], probability=True)
+        elif key == "E":
+            pass
+        elif key in ("A", "B", "C", "D"):
+            raise ModelParseError(f"factored model mixes classic {key} with factorized matrices")
+    if set(A_mods) != set(modality_names):
+        raise ModelParseError(f"missing A_* matrices for modalities {sorted(set(modality_names) - set(A_mods))}")
+    if set(B_facts) != set(factor_names):
+        raise ModelParseError(f"missing B_* matrices for factors {sorted(set(factor_names) - set(B_facts))}")
+    if set(C_mods) != set(modality_names):
+        raise ModelParseError(f"missing C_* vectors for modalities {sorted(set(modality_names) - set(C_mods))}")
+    if set(D_facts) != set(factor_names):
+        raise ModelParseError(f"missing D_* vectors for factors {sorted(set(factor_names) - set(D_facts))}")
+    if "E" not in assignments:
+        raise ModelParseError("factored model must declare an E habit prior vector")
+    E_vec = _as_vector(assignments["E"], "E", expected_len=n_actions, probability=True)
+
+    state_tuples = list(itertools.product(*[range(sz) for sz in factor_sizes]))
+    obs_tuples = list(itertools.product(*[range(sz) for sz in modality_sizes]))
+    A_joint = [[0.0] * len(state_tuples) for _ in obs_tuples]
+    for oi, otup in enumerate(obs_tuples):
+        for si, stup in enumerate(state_tuples):
+            val = 1.0
+            for mod_idx, mod_name in enumerate(modality_names):
+                info = A_mods[mod_name]
+                coords = (otup[mod_idx],) + tuple(stup[p] for p in info["parents"])
+                val *= _nested_get(info["matrix"], coords)
+            A_joint[oi][si] = val
+    for si in range(len(state_tuples)):
+        total = sum(A_joint[oi][si] for oi in range(len(obs_tuples)))
+        if abs(total - 1.0) > PROB_TOL:
+            raise ModelParseError(f"composed joint A column {si} sums to {total:.12g}, expected 1")
+    B_joint = [[[0.0] * len(state_tuples) for _ in state_tuples] for _ in range(n_actions)]
+    for action in range(n_actions):
+        for pi, ptup in enumerate(state_tuples):
+            for ni, ntup in enumerate(state_tuples):
+                val = 1.0
+                for fac_idx, fac_name in enumerate(factor_names):
+                    slices = B_facts[fac_name]["slices"]
+                    sl = slices[0] if len(slices) == 1 else slices[action]
+                    val *= float(sl[ntup[fac_idx]][ptup[fac_idx]])
+                B_joint[action][ni][pi] = val
+    C_joint = [0.0] * len(obs_tuples)
+    for oi, otup in enumerate(obs_tuples):
+        C_joint[oi] = sum(C_mods[mod_name][otup[mi]] for mi, mod_name in enumerate(modality_names))
+    D_joint = [1.0] * len(state_tuples)
+    for si, stup in enumerate(state_tuples):
+        for fi, fac_name in enumerate(factor_names):
+            D_joint[si] *= D_facts[fac_name][stup[fi]]
+    dtotal = sum(D_joint)
+    if dtotal <= 0 or not math.isfinite(dtotal):
+        raise ModelParseError("composed joint D has invalid mass")
+    D_joint = [x / dtotal for x in D_joint]
+
+    A_t, B_t, C_t, D_t, E_t = validate_matrices(A_joint, B_joint, C_joint, D_joint, E_vec)
+    factors_meta = tuple(
+        {"name": name[2:], "gnn_name": name, "size": factor_sizes[idx], "index": idx}
+        for idx, name in enumerate(factor_names)
+    )
+    mods_meta = tuple(
+        {"name": name[2:], "gnn_name": name, "size": modality_sizes[idx], "index": idx}
+        for idx, name in enumerate(modality_names)
+    )
+    action_name = action_vars[0] if action_vars else "u"
+    return Model(
+        A=A_t, B=B_t, C=C_t, D=D_t, E=E_t,
+        factors=factors_meta, modalities=mods_meta, action_name=action_name, factorized=True,
+    )
+
+
+def _nested_shape(value: Any) -> list[int]:
+    if _is_seq(value):
+        return [len(value)] + (_nested_shape(value[0]) if value and _is_seq(value[0]) else [])
+    return []
+
+
+def _as_nested_rect(value: Any, name: str) -> list[Any]:
+    shape = _nested_shape(value)
+    if len(shape) < 2:
+        raise ModelParseError(f"{name} must be a nested matrix, got shape {_shape_text(value)}")
+    def check(node: Any, dims: list[int]) -> None:
+        if not dims:
+            if not _is_number(node):
+                raise ModelParseError(f"{name} must contain only numbers")
+            return
+        if not _is_seq(node) or len(node) != dims[0]:
+            raise ModelParseError(f"{name} is not rectangular at shape {shape}")
+        for child in node:
+            check(child, dims[1:])
+    check(value, shape)
+    return value
+
+
+def _as_nested_floats(value: Any, name: str) -> Any:
+    if _is_seq(value):
+        return [_as_nested_floats(v, name) for v in value]
+    if not _is_number(value):
+        raise ModelParseError(f"{name} contains non-numeric entry")
+    val = float(value)
+    if not math.isfinite(val):
+        raise ModelParseError(f"{name} contains non-finite entry")
+    return val
+
+
+def _coerce_factor_b_slices(value: Any, name: str, n_i: int, n_actions: int,
+                            params: Mapping[str, str], suffix: str) -> list[list[list[float]]]:
+    raw = _as_nested_floats(_as_nested_rect(value, name), name)
+    shape = _nested_shape(raw)
+    declared = params.get(f"b_tensor_order_{suffix}") or params.get("b_tensor_order") or ""
+    canonical_orders = {"action_next_state_previous_state"}
+    if declared and declared not in canonical_orders:
+        raise ModelParseError(
+            f"{name}: unsupported declared order {declared!r}; use action_next_state_previous_state"
+        )
+    slices: list[list[list[float]]]
+    if shape == [n_i, n_i]:
+        slices = [raw]
+    elif len(shape) == 3 and shape[1:] == [n_i, n_i] and shape[0] in (1, n_actions):
+        slices = raw
+    else:
+        raise ModelParseError(
+            f"{name} shape {shape} must be [{n_i},{n_i}] or [1-or-{n_actions},{n_i},{n_i}]"
+        )
+    if len(slices) == n_actions and n_actions == 1:
+        pass
+    for ai, sl in enumerate(slices):
+        for prev in range(n_i):
+            total = sum(float(sl[nxt][prev]) for nxt in range(n_i))
+            if abs(total - 1.0) > PROB_TOL:
+                raise ModelParseError(
+                    f"{name} action {ai} previous-state column {prev} sums to {total:.12g}, expected 1"
+                )
+        for row in sl:
+            for x in row:
+                if x < 0.0 or x > 1.0 + 1e-9:
+                    raise ModelParseError(f"{name} contains probability out of [0,1]")
+    return slices
 
 
 def parse_model_text(
@@ -430,12 +756,26 @@ def parse_model_text(
     name: str | None = None,
     path: Path | None = None,
 ) -> Model:
-    """Parse and validate a complete GNN model file's text."""
+    """Parse and validate a complete GNN model file's text (classic or factored)."""
     sections = parse_gnn_sections(text)
     if "InitialParameterization" not in sections:
         raise ModelParseError("missing ## InitialParameterization section")
     if "ModelParameters" not in sections:
         raise ModelParseError("missing ## ModelParameters section")
+    assignments = parse_parameter_assignments(sections["InitialParameterization"])
+    factored = any(
+        key.startswith(("A_", "B_", "C_", "D_")) for key in assignments
+    ) or any(key in sections.get("ModelParameters", "") for key in ("num_factors:", "num_factors :"))
+    model_name = name if name is not None else sections.get("ModelName")
+    clean_name = model_name.strip() if isinstance(model_name, str) else None
+    if factored:
+        parsed = parse_factored_sections(sections)
+        return Model(
+            A=parsed.A, B=parsed.B, C=parsed.C, D=parsed.D, E=parsed.E,
+            code=code, name=clean_name, path=path,
+            factors=parsed.factors, modalities=parsed.modalities,
+            action_name=parsed.action_name, factorized=True,
+        )
     params = parse_model_parameters(sections["ModelParameters"])
     order = params.get("b_tensor_order")
     if order is None:
@@ -444,37 +784,49 @@ def parse_model_text(
         raise ModelParseError(
             f"unsupported b_tensor_order={order!r}; expected {TENSOR_ORDER!r} (action-slice B convention)"
         )
-    for key, expected in (
-        ("num_hidden_states", N_STATES),
-        ("num_obs", N_OBS),
-        ("num_actions", N_ACTIONS),
-    ):
-        if key in params:
-            raw = params[key]
-            try:
-                value = int(raw)
-            except ValueError as exc:
-                raise ModelParseError(f"ModelParameters.{key}={raw!r} is not an integer") from exc
-            if value != expected:
-                raise ModelParseError(
-                    f"ModelParameters.{key}={value}, expected {expected} (3x3x3 model family)"
-                )
-
-    assignments = parse_parameter_assignments(sections["InitialParameterization"])
     missing = [sym for sym in ("A", "B", "C", "D", "E") if sym not in assignments]
     if missing:
         raise ModelParseError(f"InitialParameterization is missing matrices: {missing}")
-    model_name = name if name is not None else sections.get("ModelName")
-    return make_model(
-        assignments["A"],
-        assignments["B"],
-        assignments["C"],
-        assignments["D"],
-        assignments["E"],
-        code=code,
-        name=model_name.strip() if isinstance(model_name, str) else None,
-        path=path,
+    A_t, B_t, C_t, D_t, E_t = validate_matrices(
+        assignments["A"], assignments["B"], assignments["C"], assignments["D"], assignments["E"]
     )
+    for key, actual in (
+        ("num_hidden_states", len(D_t)),
+        ("num_obs", len(C_t)),
+        ("num_actions", len(B_t)),
+    ):
+        if key in params:
+            try:
+                declared = int(params[key])
+            except ValueError as exc:
+                raise ModelParseError(f"ModelParameters.{key}={params[key]!r} is not an integer") from exc
+            if declared != actual:
+                raise ModelParseError(f"ModelParameters.{key}={declared} does not match parsed dimension {actual}")
+    return Model(A=A_t, B=B_t, C=C_t, D=D_t, E=E_t, code=code, name=clean_name, path=path)
+
+
+def apply_model_to_spec(spec: dict[str, Any], model: Model) -> dict[str, Any]:
+    """Inject joint action-first matrices into a parsed GNN spec for in-process PyMDP."""
+    init = spec.setdefault("initialparameterization", {})
+    init.update(
+        {
+            "A": [list(row) for row in model.A],
+            "B": [[list(row) for row in block] for block in model.B],
+            "C": list(model.C),
+            "D": list(model.D),
+            "E": list(model.E),
+        }
+    )
+    params = spec.setdefault("model_parameters", {})
+    params.update(
+        {
+            "num_hidden_states": model.n_states,
+            "num_obs": model.n_obs,
+            "num_actions": model.n_actions,
+            "b_tensor_order": TENSOR_ORDER,
+        }
+    )
+    return spec
 
 
 def parse_model_file(path: Path | str, *, code: str | None = None) -> Model:
@@ -539,7 +891,7 @@ class Edge:
     from_code: str
     to_code: str
     semantic_type: str
-    mapping: tuple[int, int, int]
+    mapping: tuple[int, ...]
     rationale: str
 
 
@@ -678,16 +1030,18 @@ def parse_chains(data: Any, *, expected_codes: Sequence[str] | None = None) -> l
                     f"{elabel}: semantic_type={semantic_type!r} must be one of {sorted(SEMANTIC_TYPES)}"
                 )
             mapping = raw_edge.get("mapping")
-            mapping_t: tuple[int, int, int] | None = None
+            mapping_t: tuple[int, ...] | None = None
             if (
                 not isinstance(mapping, (list, tuple))
                 or len(mapping) != 3
-                or not all(_is_int(x) and x in (0, 1, 2) for x in mapping)
-                or sorted(mapping) != [0, 1, 2]
+                or not all(_is_int(x) and x >= 0 for x in mapping)
+                or sorted(int(x) for x in mapping) != [0, 1, 2]
             ):
-                errors.append(f"{elabel}: mapping={mapping!r} must be a permutation of [0,1,2]")
+                errors.append(
+                    f"{elabel}: mapping={mapping!r} must be a permutation of three observation slots [0, 1, 2]"
+                )
             else:
-                mapping_t = (int(mapping[0]), int(mapping[1]), int(mapping[2]))
+                mapping_t = tuple(int(x) for x in mapping)
             edge_rationale = raw_edge.get("rationale")
             if not isinstance(edge_rationale, str) or not edge_rationale.strip():
                 errors.append(f"{elabel}: rationale must be a non-empty string")
@@ -761,8 +1115,8 @@ def coverage_report(
 
 def _normalize(values: Sequence[float], name: str) -> list[float]:
     vals = [float(x) for x in values]
-    if len(vals) != 3:
-        raise InferenceError(f"{name} must have 3 entries")
+    if not vals:
+        raise InferenceError(f"{name} must be non-empty")
     for i, x in enumerate(vals):
         if not math.isfinite(x) or x < 0.0:
             raise InferenceError(f"{name}[{i}]={x!r} must be finite and nonnegative")
@@ -781,11 +1135,14 @@ def update_belief(model: Model, prior: Sequence[float], observation: int) -> lis
     likelihood column ``A[o, :]``; this keeps structurally sparse models
     numerically defined without changing the standard update.
     """
-    if not _is_int(observation) or observation not in (0, 1, 2):
-        raise InferenceError(f"observation must be 0, 1, or 2, got {observation!r}")
+    n_states = model.n_states
+    if not _is_int(observation) or observation < 0 or observation >= model.n_obs:
+        raise InferenceError(f"observation must be an integer in 0..{model.n_obs - 1}, got {observation!r}")
     p = _normalize(prior, "prior belief")
-    likelihood = [model.A[observation][s] for s in range(N_STATES)]
-    post = [p[s] * likelihood[s] for s in range(N_STATES)]
+    if len(p) != n_states:
+        raise InferenceError(f"prior belief must have length {n_states}")
+    likelihood = [model.A[observation][s] for s in range(n_states)]
+    post = [p[s] * likelihood[s] for s in range(n_states)]
     total = sum(post)
     if total <= 0.0:
         likelihood_total = sum(likelihood)
@@ -797,10 +1154,13 @@ def update_belief(model: Model, prior: Sequence[float], observation: int) -> lis
 
 def predict_next_belief(model: Model, belief: Sequence[float], action: int) -> list[float]:
     """Belief prior for the next step: ``q(s') = Σ_s B[u, s', s] b(s)``."""
-    if not _is_int(action) or action not in (0, 1, 2):
-        raise InferenceError(f"action must be 0, 1, or 2, got {action!r}")
+    n_states = model.n_states
+    if not _is_int(action) or action < 0 or action >= model.n_actions:
+        raise InferenceError(f"action must be an integer in 0..{model.n_actions - 1}, got {action!r}")
     b = _normalize(belief, "belief")
-    q = [sum(model.B[action][sp][s] * b[s] for s in range(N_STATES)) for sp in range(N_STATES)]
+    if len(b) != n_states:
+        raise InferenceError(f"belief must have length {n_states}")
+    q = [sum(model.B[action][sp][s] * b[s] for s in range(n_states)) for sp in range(n_states)]
     return _normalize(q, "predicted next-state belief")
 
 
@@ -819,20 +1179,25 @@ def expected_free_energy_components(model: Model, belief: Sequence[float]) -> li
     ``habit_log``, ``score``, and ``expected_free_energy`` are ``None``.
     """
     b = _normalize(belief, "belief")
+    n_states = model.n_states
+    n_obs = model.n_obs
+    n_actions = model.n_actions
+    if len(b) != n_states:
+        raise InferenceError(f"belief must have length {n_states}")
     components: list[dict[str, Any]] = []
-    for u in range(N_ACTIONS):
-        q_next = [sum(model.B[u][sp][s] * b[s] for s in range(N_STATES)) for sp in range(N_STATES)]
-        r_obs = [sum(model.A[o][sp] * q_next[sp] for sp in range(N_STATES)) for o in range(N_OBS)]
-        expected_utility = sum(r_obs[o] * model.C[o] for o in range(N_OBS))
+    for u in range(n_actions):
+        q_next = [sum(model.B[u][sp][s] * b[s] for s in range(n_states)) for sp in range(n_states)]
+        r_obs = [sum(model.A[o][sp] * q_next[sp] for sp in range(n_states)) for o in range(n_obs)]
+        expected_utility = sum(r_obs[o] * model.C[o] for o in range(n_obs))
 
         info_gain = 0.0
-        for o in range(N_OBS):
+        for o in range(n_obs):
             p_o = r_obs[o]
             if p_o <= 0.0:
                 continue
-            posterior_next = [model.A[o][sp] * q_next[sp] / p_o for sp in range(N_STATES)]
+            posterior_next = [model.A[o][sp] * q_next[sp] / p_o for sp in range(n_states)]
             kl = 0.0
-            for sp in range(N_STATES):
+            for sp in range(n_states):
                 p_post = posterior_next[sp]
                 p_pred = q_next[sp]
                 if p_post > 0.0 and p_pred > 0.0:
@@ -865,7 +1230,7 @@ def expected_free_energy_components(model: Model, belief: Sequence[float]) -> li
 
 
 def policy_from_belief(model: Model, belief: Sequence[float]) -> list[float]:
-    """Policy posterior ``π(u) ∝ exp(U(u) + I(u) + log E[u])`` over the 3 actions."""
+    """Policy posterior ``π(u) ∝ exp(U(u) + I(u) + log E[u])`` over the available actions."""
     components = expected_free_energy_components(model, belief)
     scores = [comp["score"] if comp["score"] is not None else float("-inf") for comp in components]
     finite = [s for s in scores if math.isfinite(s)]
@@ -952,16 +1317,16 @@ class ActiveInferenceAgent:
     def sample_observation(self) -> int:
         """Sample ``o ~ A[:, s]`` from the current latent state (initializing s ~ D)."""
         state = self.ensure_initial_state()
-        obs_dist = [self.model.A[o][state] for o in range(N_OBS)]
+        obs_dist = [self.model.A[o][state] for o in range(self.model.n_obs)]
         return sample_categorical(obs_dist, self._require_env())
 
     def advance_state(self, action: int) -> int:
         """Sample the next latent state ``s' ~ B[action, :, s]``."""
         if self.state is None:
             raise InferenceError("cannot advance state before initializing state")
-        if not _is_int(action) or action not in (0, 1, 2):
-            raise InferenceError(f"action must be 0, 1, or 2, got {action!r}")
-        col = [self.model.B[action][sp][self.state] for sp in range(N_STATES)]
+        if not _is_int(action) or not 0 <= action < self.model.n_actions:
+            raise InferenceError(f"action must be an integer in 0..{self.model.n_actions - 1}, got {action!r}")
+        col = [self.model.B[action][sp][self.state] for sp in range(len(self.model.D))]
         self.state = sample_categorical(col, self._require_env())
         return self.state
 
@@ -1010,6 +1375,44 @@ def _validate_chain_topology(chain: Chain) -> dict[str, Edge | None]:
     return incoming
 
 
+def _project_observation(
+    mapping: Sequence[int],
+    upstream_action: int,
+    upstream_actions: int,
+    downstream_obs: int,
+) -> int:
+    """Project a legacy 3-slot edge mapping onto arbitrary factored dimensions.
+
+    The authored chain mappings use three ordered slots (0, 1, 2) for upstream
+    actions and downstream observation bands. For factored models with 2-4
+    actions and multi-modality joint observations, the action is projected onto
+    the mapping slot by even interpolation and the slot value is projected onto
+    the downstream joint observation range by quantile rounding. This keeps the
+    paired coupling deterministic and order-preserving; it is a mechanism
+    demonstration, not a semantic claim that the legacy slot labels still match
+    the models' custom factor and modality levels.
+    """
+    if not mapping:
+        raise ChainValidationError("edge mapping must be non-empty")
+    slots = len(mapping)
+    actions = max(1, int(upstream_actions))
+    if actions <= 1:
+        slot_index = 0
+    else:
+        slot_index = (int(upstream_action) * (slots - 1) + (actions - 1) // 2) // (actions - 1)
+    slot_index = min(max(slot_index, 0), slots - 1)
+    base = max(0, int(mapping[slot_index]))
+    obs_count = max(1, int(downstream_obs))
+    if obs_count <= 1:
+        return 0
+    # Map the legacy 0/1/2 slot scale onto 0..obs_count-1 with rounding.
+    if base <= 2:
+        obs = (base * (obs_count - 1) + 1) // 2
+    else:
+        obs = base % obs_count
+    return min(obs_count - 1, max(0, obs))
+
+
 def _run_coupled(
     chain: Chain,
     models: Mapping[str, Model],
@@ -1044,11 +1447,21 @@ def _run_coupled(
                     step = agent.step(observation)
                     agent.advance_state(step.action)
                 else:
-                    observation = edge.mapping[actions[code][-1]]
+                    observation = _project_observation(
+                        edge.mapping,
+                        actions[code][-1],
+                        models[code].n_actions,
+                        models[code].n_obs,
+                    )
                     step = agent.step(observation)
             else:
                 parent_action = actions[edge.from_code][-1]
-                observation = edge.mapping[parent_action]
+                observation = _project_observation(
+                    edge.mapping,
+                    parent_action,
+                    models[edge.from_code].n_actions,
+                    models[code].n_obs,
+                )
                 step = agent.step(observation)
             actions[code].append(step.action)
     return actions
@@ -1088,6 +1501,12 @@ def run_chain(
     if missing:
         raise ModelNotFoundError(f"chain {chain.id}: models not loaded for {missing}")
     incoming = _validate_chain_topology(chain)
+    for edge in chain.edges:
+        if not edge.mapping or any((not _is_int(value)) or value < 0 for value in edge.mapping):
+            raise ChainValidationError(
+                f"chain {chain.id} edge {edge.from_code}->{edge.to_code}: mapping must be a "
+                "non-empty list of nonnegative integer observation slots"
+            )
 
     coupled_by_seed: dict[int, dict[str, list[int]]] = {}
     baseline_by_seed: dict[int, dict[str, list[int]]] = {}
@@ -1098,8 +1517,9 @@ def run_chain(
     per_edge_effects: dict[str, dict[str, Any]] = {}
     for edge in chain.edges:
         key = f"{edge.from_code}->{edge.to_code}"
-        coupled_counts = [0, 0, 0]
-        baseline_counts = [0, 0, 0]
+        target_actions = models[edge.to_code].n_actions
+        coupled_counts = [0] * target_actions
+        baseline_counts = [0] * target_actions
         mismatches = 0
         n_observations = 0
         for seed in seed_list:
@@ -1164,7 +1584,7 @@ def _method_description(
     return {
         "name": "exact_horizon1_active_inference",
         "description": (
-            "Pure-Python exact horizon-1 Active Inference over each model's 3x3x3 GNN "
+            "Pure-Python exact horizon-1 Active Inference over each model's joint factored GNN "
             "matrices. The 46 models are illustrative formalizations, not empirical forecasts."
         ),
         "matrix_conventions": {
@@ -1213,9 +1633,10 @@ def _method_description(
         ),
         "coupled_node": (
             "With one incoming edge (u,v): observation o_t = mapping[u_t] from the upstream "
-            "model's action at the same step; update belief on o_t, choose v's action, and "
-            "propagate v's belief prior through B under that action. No own-state observation "
-            "is sampled for a coupled child."
+            "model's action at the same step, using the legacy three-slot mapping projected "
+            "onto factored action counts and joint observation ranges; update belief on o_t, "
+            "choose v's action, and propagate v's belief prior through B under that action. "
+            "No own-state observation is sampled for a coupled child."
         ),
         "uncoupled_baseline": (
             "Every node runs standalone and generatively for the same seed and steps with its "

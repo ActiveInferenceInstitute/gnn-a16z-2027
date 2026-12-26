@@ -2,27 +2,30 @@
   "code": "M28",
   "model_name": "Deception-Defense Cost Raiser",
   "gnn_valid": true,
-  "variables": 12,
-  "connections": 11,
-  "parsed_num_states": 3,
-  "parsed_num_observations": 3,
+  "variables": 14,
+  "connections": 16,
+  "parsed_num_states": 12,
+  "parsed_num_observations": 6,
   "parsed_num_actions": 3,
   "rendered": true,
   "executed": true,
   "simulation_success": true,
   "num_timesteps": 10,
   "observation_counts": [
-    4,
-    3,
+    2,
+    1,
+    1,
+    1,
+    2,
     3
   ],
   "action_counts": [
     2,
-    4,
-    4
+    5,
+    3
   ],
-  "mean_variational_free_energy": 1.2507882416248322,
-  "mean_neg_efe": 0.5741821438074112,
+  "mean_variational_free_energy": 1.652118730545044,
+  "mean_neg_efe": 0.8832113345464071,
   "all_beliefs_valid": true,
-  "runtime_seconds": 1.936
+  "runtime_seconds": 27.6237
 }

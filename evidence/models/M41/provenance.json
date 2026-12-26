@@ -1,54 +1,54 @@
 {
   "code": "M41",
   "model_file": "ideas/M41_tiny-social-network/model.gnn.md",
-  "model_file_sha256": "f6141c1961bd1724dac0858e603176879e874935388022395aa4399cb26368f7",
+  "model_file_sha256": "745f6ef2b857117698b23230f7c42599b35bf55aad2b0bd1ff9aeca3cc7c8ff9",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
-    "num_actions": 3,
+    "num_states": 6,
+    "num_observations": 6,
+    "num_actions": 4,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
-        3,
-        3,
-        3
+        4,
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
-        3
+        4
       ]
     }
   },
   "render": {
     "ok": true,
     "artifact_filename": "Tiny-Network_Trust_Filter_pymdp.py",
-    "artifact_sha256": "2cb310679e6f43418ef83fae6d16d3bc1d9bc997a0a005e5c55689c960812ade",
+    "artifact_sha256": "a02b9ccb62bb81284b9093b0120103861621bba89651f4a3a460879aa9199bd9",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 1.9755,
-    "artifact_sha256": "2cb310679e6f43418ef83fae6d16d3bc1d9bc997a0a005e5c55689c960812ade",
+    "runtime_seconds": 8.1379,
+    "artifact_sha256": "a02b9ccb62bb81284b9093b0120103861621bba89651f4a3a460879aa9199bd9",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

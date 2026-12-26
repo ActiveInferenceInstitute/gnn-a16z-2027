@@ -1,37 +1,37 @@
 {
   "code": "M09",
   "model_file": "ideas/M09_human-coordination-capability/model.gnn.md",
-  "model_file_sha256": "8054446f1751f94b51b36b7cb90da91c517e48e0438ef0c714a05756173a559b",
+  "model_file_sha256": "a8f3a7eb91b3b8eb7444c77617c6f408c4b6286a35a297be619d8cfa14d3f1c7",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 6,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Coordination-Aware_Change_Agent_pymdp.py",
-    "artifact_sha256": "0150ade6e53b0244f5ad61ad9ce7e183e73c321aa615afcb522daf5b54622996",
+    "artifact_sha256": "fc910dd432acfaf8794877ee0eadffafdac6be8d5fcfb8ce95cd1210e46a9632",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0435,
-    "artifact_sha256": "0150ade6e53b0244f5ad61ad9ce7e183e73c321aa615afcb522daf5b54622996",
+    "runtime_seconds": 22.4488,
+    "artifact_sha256": "fc910dd432acfaf8794877ee0eadffafdac6be8d5fcfb8ce95cd1210e46a9632",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

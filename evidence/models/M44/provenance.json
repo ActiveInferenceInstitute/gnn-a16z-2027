@@ -1,54 +1,54 @@
 {
   "code": "M44",
   "model_file": "ideas/M44_new-media-gets-old/model.gnn.md",
-  "model_file_sha256": "262ddacd484703dd828a949d5fe5bb8ae4bc9d60f80dc80622ba40372a1124f2",
+  "model_file_sha256": "e0ff864d5a520c96b1610e36afd3891714a506a85c5d441122b5a760f32dddcc",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
-    "num_actions": 3,
+    "num_states": 6,
+    "num_observations": 6,
+    "num_actions": 4,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
-        3,
-        3,
-        3
+        4,
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
-        3
+        4
       ]
     }
   },
   "render": {
     "ok": true,
     "artifact_filename": "Media-Cycle_Position_Tracker_pymdp.py",
-    "artifact_sha256": "3732ff3c33055e0d5ed315ef0214b395752da02997df012bcd669f0bc4c48e0d",
+    "artifact_sha256": "567b795159fa172398f5abb86cb86bc0cdefd4d4edd3a1015a43d35cbe2c0a67",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 1.9975,
-    "artifact_sha256": "3732ff3c33055e0d5ed315ef0214b395752da02997df012bcd669f0bc4c48e0d",
+    "runtime_seconds": 2.635,
+    "artifact_sha256": "567b795159fa172398f5abb86cb86bc0cdefd4d4edd3a1015a43d35cbe2c0a67",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

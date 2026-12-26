@@ -1,54 +1,54 @@
 {
   "code": "M08",
   "model_file": "ideas/M08_enterprise-owns-intelligence/model.gnn.md",
-  "model_file_sha256": "02097b0c5d2f561d4bdab4e3242ca7d03c02faa00384a6a728bb18d27ac06970",
+  "model_file_sha256": "49d63d0ef8c7b2340ea8fe512098ce1f11919d90f6cfcff4e0dc8dbe0b0936e6",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 17,
+    "connections_count": 20,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
-    "num_actions": 3,
+    "num_states": 12,
+    "num_observations": 12,
+    "num_actions": 4,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        12,
+        12
       ],
       "B_matrix": [
-        3,
-        3,
-        3
+        4,
+        12,
+        12
       ],
       "C_vector": [
-        3
+        12
       ],
       "D_vector": [
-        3
+        12
       ],
       "E_vector": [
-        3
+        4
       ]
     }
   },
   "render": {
     "ok": true,
     "artifact_filename": "Sovereign_Enterprise_Reward_Model_pymdp.py",
-    "artifact_sha256": "d42628c2e70e7dbd58b9ac325508a030e36e0dfe37da72813407f894828693ef",
+    "artifact_sha256": "050c8d09eb001991ea1aef80e8eada2ba4e926b7f64a2250472b5ab9ae781a8a",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0319,
-    "artifact_sha256": "d42628c2e70e7dbd58b9ac325508a030e36e0dfe37da72813407f894828693ef",
+    "runtime_seconds": 22.5999,
+    "artifact_sha256": "050c8d09eb001991ea1aef80e8eada2ba4e926b7f64a2250472b5ab9ae781a8a",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

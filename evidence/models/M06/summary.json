@@ -2,27 +2,37 @@
   "code": "M06",
   "model_name": "Self-Improving Harness",
   "gnn_valid": true,
-  "variables": 12,
-  "connections": 11,
-  "parsed_num_states": 3,
-  "parsed_num_observations": 3,
-  "parsed_num_actions": 3,
+  "variables": 17,
+  "connections": 20,
+  "parsed_num_states": 12,
+  "parsed_num_observations": 12,
+  "parsed_num_actions": 4,
   "rendered": true,
   "executed": true,
   "simulation_success": true,
   "num_timesteps": 20,
   "observation_counts": [
+    1,
+    2,
+    0,
+    1,
+    1,
+    0,
+    0,
+    2,
+    0,
+    2,
     4,
-    4,
-    12
+    7
   ],
   "action_counts": [
-    9,
-    8,
-    3
+    5,
+    5,
+    6,
+    4
   ],
-  "mean_variational_free_energy": 0.9760437905788422,
-  "mean_neg_efe": 0.49635585993528364,
+  "mean_variational_free_energy": 2.100842207670212,
+  "mean_neg_efe": 1.216534983739257,
   "all_beliefs_valid": true,
-  "runtime_seconds": 2.3682
+  "runtime_seconds": 23.8425
 }

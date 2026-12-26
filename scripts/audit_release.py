@@ -45,7 +45,7 @@ from gnn_a16z_2027.active_inference import (  # noqa: E402
     validate_matrices,
 )
 from gnn_a16z_2027.formalisms import build_formalism_registry  # noqa: E402
-from gnn_a16z_2027.interop import parse_parameter_assignments  # noqa: E402
+from gnn_a16z_2027.interop import parse_model_file  # noqa: E402
 from gnn_a16z_2027.paths import load_yaml, loads_json_strict  # noqa: E402
 
 EXPECTED_MODELS = 46
@@ -88,7 +88,7 @@ PLACEHOLDER_RE = re.compile(
     re.IGNORECASE,
 )
 HOST_SCRATCH_RE = re.compile(
-    r"(?:/Users/|/home/|/private/var/folders/|/var/folders/|/tmp/)[^\s\"'`<>)]*"
+    r"(?:/Users/|(?<![A-Za-z0-9_])/home/|/private/var/folders/|/var/folders/|/tmp/)[^\s\"'`<>)]*"
 )
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 ALLOWED_PERMUTATIONS = ([0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0])
@@ -825,20 +825,19 @@ def _audit_ideas(
             try:
                 g_errs, secs = repo_validate.validate_gnn_text(mp, sec)
             except Exception as exc:  # noqa: BLE001
-                g_errs, secs = [f"validator exception: {exc}"], {}
+                g_errs = [f"validator exception: {exc}"]
             gnn_errors.extend(f"{code}: {e}" for e in g_errs)
             for e in g_errs:
                 record_fresh(code, e)
             # Independent parse for cross-checking against extracted.json.
-            init = secs.get("InitialParameterization", "") if isinstance(secs, dict) else ""
             try:
-                assignments = parse_parameter_assignments(init)
+                parsed_model = parse_model_file(mp)
                 mats = {
-                    "A": assignments["A"],
-                    "B": assignments["B"],
-                    "C": _unwrap_vector(assignments["C"]),
-                    "D": _unwrap_vector(assignments["D"]),
-                    "E": _unwrap_vector(assignments["E"]),
+                    "A": [list(row) for row in parsed_model.A],
+                    "B": [[list(row) for row in block] for block in parsed_model.B],
+                    "C": list(parsed_model.C),
+                    "D": list(parsed_model.D),
+                    "E": list(parsed_model.E),
                 }
                 validate_matrices(mats["A"], mats["B"], mats["C"], mats["D"], mats["E"])
                 parsed_matrices[code] = mats
@@ -983,8 +982,6 @@ def _audit_standalone_evidence(
                         extract_errors.append(f"{code}: data missing {key}")
                 if data.get("model_name") not in (None, model_name):
                     extract_errors.append(f"{code}: extracted model_name mismatch")
-                if (data.get("num_states"), data.get("num_observations"), data.get("num_actions")) != (3, 3, 3):
-                    extract_errors.append(f"{code}: cardinalities not 3/3/3")
                 try:
                     extracted_mats = {
                         "A": _to_floats(data["A_matrix"]),
@@ -1000,6 +997,18 @@ def _audit_standalone_evidence(
                         extracted_mats["D"],
                         extracted_mats["E"],
                     )
+                    dims_expected = (
+                        len(extracted_mats["D"]),
+                        len(extracted_mats["C"]),
+                        len(extracted_mats["E"]),
+                    )
+                    if (data.get("num_states"), data.get("num_observations"), data.get("num_actions")) != dims_expected:
+                        extract_errors.append(
+                            f"{code}: cardinalities {(data.get('num_states'), data.get('num_observations'), data.get('num_actions'))} "
+                            f"!= matrix dims {dims_expected}"
+                        )
+                    if not (2 <= dims_expected[0] <= 12 and 2 <= dims_expected[1] <= 12 and 2 <= dims_expected[2] <= 4):
+                        extract_errors.append(f"{code}: factored joint dimensions {dims_expected} outside contract")
                 except Exception as exc:  # noqa: BLE001
                     extract_errors.append(f"{code}: invalid A/B/C/D/E ({exc})")
                     extracted_mats = None
@@ -1030,21 +1039,25 @@ def _audit_standalone_evidence(
                 vfe = sim.get("variational_free_energy")
                 if not isinstance(vfe, list) or len(vfe) != sim_t:
                     sim_errors.append(f"{code}: variational_free_energy length != T")
+                mats_for_dims = extracted_mats if isinstance(extracted_mats, dict) else parsed_matrices.get(code) or {}
+                n_states_sim = len(mats_for_dims.get("D", [])) or 3
+                n_obs_sim = len(mats_for_dims.get("C", [])) or 3
+                n_actions_sim = len(mats_for_dims.get("E", [])) or 3
                 actions = sim.get("actions")
                 if isinstance(actions, list) and any(
-                    not isinstance(x, int) or isinstance(x, bool) or x not in (0, 1, 2) for x in actions
+                    not isinstance(x, int) or isinstance(x, bool) or not 0 <= x < n_actions_sim for x in actions
                 ):
-                    sim_errors.append(f"{code}: actions not integers 0..2")
+                    sim_errors.append(f"{code}: actions not integers 0..{n_actions_sim - 1}")
                 obs = sim.get("observations")
                 if isinstance(obs, list) and any(
-                    not isinstance(x, int) or isinstance(x, bool) or x not in (0, 1, 2) for x in obs
+                    not isinstance(x, int) or isinstance(x, bool) or not 0 <= x < n_obs_sim for x in obs
                 ):
-                    sim_errors.append(f"{code}: observations not integers 0..2")
+                    sim_errors.append(f"{code}: observations not integers 0..{n_obs_sim - 1}")
                 beliefs = sim.get("beliefs")
                 if isinstance(beliefs, list):
                     for idx, row in enumerate(beliefs):
-                        if not (isinstance(row, list) and len(row) == 3 and all(_finite_number(x) for x in row)):
-                            sim_errors.append(f"{code}: beliefs[{idx}] invalid")
+                        if not (isinstance(row, list) and len(row) == n_states_sim and all(_finite_number(x) for x in row)):
+                            sim_errors.append(f"{code}: beliefs[{idx}] invalid (expected length {n_states_sim})")
                             break
                         if any(float(x) < -1e-6 or float(x) > 1.0 + 1e-6 for x in row) or abs(sum(float(x) for x in row) - 1.0) > 1e-4:
                             sim_errors.append(f"{code}: beliefs[{idx}] not a probability vector")
@@ -1053,8 +1066,8 @@ def _audit_standalone_evidence(
                     arr = sim.get(key)
                     if isinstance(arr, list):
                         for idx, row in enumerate(arr):
-                            if not (isinstance(row, list) and len(row) == 3 and all(_finite_number(x) for x in row)):
-                                sim_errors.append(f"{code}: {key}[{idx}] invalid")
+                            if not (isinstance(row, list) and len(row) == n_actions_sim and all(_finite_number(x) for x in row)):
+                                sim_errors.append(f"{code}: {key}[{idx}] invalid (expected length {n_actions_sim})")
                                 break
                 vf = sim.get("validation")
                 if not isinstance(vf, dict) or vf.get("all_valid") is not True or vf.get("all_beliefs_valid") is not True:
@@ -1082,8 +1095,9 @@ def _audit_standalone_evidence(
                 gnn_val_errors.append(f"{code}: semantic.valid != true")
             if data.get("file") != model_rel:
                 gnn_val_errors.append(f"{code}: data.file={data.get('file')!r} != {model_rel!r}")
-            if data.get("variables_count") != 12 or data.get("connections_count") != 11:
-                gnn_val_errors.append(f"{code}: variables/connections counts unexpected")
+            if not (isinstance(data.get("variables_count"), int) and data.get("variables_count") > 0
+                    and isinstance(data.get("connections_count"), int) and data.get("connections_count") > 0):
+                gnn_val_errors.append(f"{code}: variables/connections counts missing")
             meta = gval.get("meta") if isinstance(gval.get("meta"), dict) else {}
             if meta.get("command") != "validate" or not meta.get("version"):
                 gnn_val_errors.append(f"{code}: meta validate/version missing")
@@ -1131,10 +1145,13 @@ def _audit_standalone_evidence(
             gv = prov.get("gnn_validation") if isinstance(prov.get("gnn_validation"), dict) else {}
             if not (gv.get("ok") is True and gv.get("valid") is True and gv.get("compliant") is True):
                 provenance_errors.append(f"{code}: provenance gnn_validation not valid")
-            if gv.get("variables_count") != 12 or gv.get("connections_count") != 11:
-                provenance_errors.append(f"{code}: provenance variable/connection counts wrong")
+            if not (isinstance(gv.get("variables_count"), int) and gv.get("variables_count") > 0
+                    and isinstance(gv.get("connections_count"), int) and gv.get("connections_count") > 0):
+                provenance_errors.append(f"{code}: provenance variable/connection counts missing")
             ex = prov.get("extract") if isinstance(prov.get("extract"), dict) else {}
-            if not (ex.get("ok") is True and (ex.get("num_states"), ex.get("num_observations"), ex.get("num_actions")) == (3, 3, 3)):
+            pm = parsed_matrices.get(code) or {}
+            exp_dims = (len(pm.get("D", [])), len(pm.get("C", [])), len(pm.get("E", [])))
+            if not (ex.get("ok") is True and (ex.get("num_states"), ex.get("num_observations"), ex.get("num_actions")) == exp_dims):
                 provenance_errors.append(f"{code}: provenance extract invalid")
             rd = prov.get("render") if isinstance(prov.get("render"), dict) else {}
             if not (rd.get("ok") is True and rd.get("artifact_sha256") == rendered_hash):
@@ -1171,10 +1188,13 @@ def _audit_standalone_evidence(
             for key in ("gnn_valid", "rendered", "executed", "simulation_success", "all_beliefs_valid"):
                 if msum.get(key) is not True:
                     summary_errors.append(f"{code}: summary {key} != true")
-            if msum.get("variables") != 12 or msum.get("connections") != 11:
-                summary_errors.append(f"{code}: summary variables/connections not 12/11")
-            if (msum.get("parsed_num_states"), msum.get("parsed_num_observations"), msum.get("parsed_num_actions")) != (3, 3, 3):
-                summary_errors.append(f"{code}: summary parsed dims not 3/3/3")
+            if not (isinstance(msum.get("variables"), int) and msum.get("variables") > 0
+                    and isinstance(msum.get("connections"), int) and msum.get("connections") > 0):
+                summary_errors.append(f"{code}: summary variables/connections missing")
+            pm = parsed_matrices.get(code) or {}
+            exp_dims = (len(pm.get("D", [])), len(pm.get("C", [])), len(pm.get("E", [])))
+            if (msum.get("parsed_num_states"), msum.get("parsed_num_observations"), msum.get("parsed_num_actions")) != exp_dims:
+                summary_errors.append(f"{code}: summary parsed dims != {exp_dims}")
             if msum.get("num_timesteps") != horizon:
                 summary_errors.append(f"{code}: summary num_timesteps != section horizon")
             for key in ("mean_variational_free_energy", "mean_neg_efe", "runtime_seconds"):
@@ -1183,8 +1203,10 @@ def _audit_standalone_evidence(
             if isinstance(sim, dict) and sim_t:
                 actions = sim.get("actions") if isinstance(sim.get("actions"), list) else []
                 obs = sim.get("observations") if isinstance(sim.get("observations"), list) else []
-                ac = [actions.count(i) for i in (0, 1, 2)]
-                oc = [obs.count(i) for i in (0, 1, 2)]
+                ac = list(msum.get("action_counts") or [])
+                ac = [actions.count(i) for i in range(len(ac))] if ac else [actions.count(i) for i in range(3)]
+                oc = list(msum.get("observation_counts") or [])
+                oc = [obs.count(i) for i in range(len(oc))] if oc else [obs.count(i) for i in range(3)]
                 if msum.get("action_counts") != ac:
                     summary_errors.append(f"{code}: summary action_counts != simulation")
                 if msum.get("observation_counts") != oc:
@@ -1319,8 +1341,9 @@ def _audit_standalone_evidence(
             comp = g.get("compliance") if isinstance(g.get("compliance"), dict) else {}
             if not (g.get("ok") is True and g.get("valid") is True and comp.get("compliant") is True):
                 val_errors.append(f"{code}: gnn block not valid/compliant")
-            if g.get("variables_count") != 12 or g.get("connections_count") != 11:
-                val_errors.append(f"{code}: gnn counts not 12/11")
+            if not (isinstance(g.get("variables_count"), int) and g.get("variables_count") > 0
+                    and isinstance(g.get("connections_count"), int) and g.get("connections_count") > 0):
+                val_errors.append(f"{code}: gnn counts missing")
             if g.get("error") is not None:
                 val_errors.append(f"{code}: gnn error non-null")
             # Fresh in-repo validation agrees: errors were accumulated in
@@ -1554,7 +1577,7 @@ def _audit_active_inference(
             "complete": len(entries),
             "thresholds_passed": sum(1 for e in entries if e.get("thresholds_passed") is True),
         }
-        for k in (1, 2, 3):
+        for k in (1, 2, 3, 4):
             expected_counts[f"distinct_actions_{k}"] = sum(1 for e in entries if e.get("distinct_actions") == k)
         field_means = {
             "mean_distinct_actions": "distinct_actions",
@@ -1594,7 +1617,7 @@ def _audit_active_inference(
             if e.get("code") != code:
                 counts_errors.append(f"{code}: entry code mismatch")
             ac = e.get("action_counts")
-            if not (isinstance(ac, list) and len(ac) == 3 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in ac)):
+            if not (isinstance(ac, list) and 2 <= len(ac) <= 4 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in ac)):
                 counts_errors.append(f"{code}: invalid action_counts")
             else:
                 actual_da = sum(1 for x in ac if x > 0)
@@ -1753,8 +1776,35 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
         if not _close(worked.get("gamma"), gamma, 1e-9):
             per_errors.append(f"{code}: gamma mismatch")
         labels = worked.get("labels") if isinstance(worked.get("labels"), dict) else {}
-        for lkey, mkey in (("states", "hidden_states"), ("observations", "observations"), ("actions", "actions")):
-            sec_names = [str(x.get("name", "")) for x in model.get(mkey, []) if isinstance(x, dict)]
+        ext_data_pre = ext.get("data") if isinstance(ext.get("data"), dict) else {}
+        expected_state_count = len(_to_floats(ext_data_pre.get("D_vector")))
+        expected_obs_count = len(_to_floats(ext_data_pre.get("C_vector")))
+        expected_action_count = len(_to_floats(ext_data_pre.get("E_vector")))
+
+        def _expected_labels(key: str, expected: int, model: dict[str, Any] = model) -> list[str]:
+            items = model.get(key, [])
+            if key == "actions":
+                return [str(x.get("name", f"u{i}")) for i, x in enumerate(items) if isinstance(x, dict)]
+            if any(isinstance(x, dict) and isinstance(x.get("levels"), list) for x in items):
+                import itertools as _it
+                level_lists = []
+                for x in items:
+                    if not isinstance(x, dict):
+                        return []
+                    levels = [str(level) for level in (x.get("levels") or [])]
+                    size = int(x.get("size") or len(levels))
+                    if len(levels) != size:
+                        levels = [f"level {j}" for j in range(size)]
+                    level_lists.append(levels)
+                return [" × ".join(str(part) for part in combo) for combo in _it.product(*level_lists)]
+            return [str(x.get("name", f"{key[:1]}{i}")) for i, x in enumerate(items) if isinstance(x, dict)]
+
+        for lkey, mkey, exp_n in (
+            ("states", "hidden_states", expected_state_count),
+            ("observations", "observations", expected_obs_count),
+            ("actions", "actions", expected_action_count),
+        ):
+            sec_names = _expected_labels(mkey, exp_n)
             if labels.get(lkey) != sec_names:
                 per_errors.append(f"{code}: labels.{lkey} mismatch with section")
         data = ext.get("data") if isinstance(ext.get("data"), dict) else {}
@@ -1775,8 +1825,11 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
             o0 = observations[0]
             q0 = [float(x) for x in beliefs[0]]
             rows = decompose_efe(A, B, C, q0, gamma=gamma, E=E)
-            prior_obs = [sum(A[o][s] * D[s] for s in range(3)) for o in range(3)]
-            prior_expected = sum(prior_obs[o] * C[o] for o in range(3))
+            n_states = len(D)
+            n_obs = len(C)
+            n_actions = len(E)
+            prior_obs = [sum(A[o][s] * D[s] for s in range(n_states)) for o in range(n_obs)]
+            prior_expected = sum(prior_obs[o] * C[o] for o in range(n_obs))
         except Exception as exc:  # noqa: BLE001
             per_errors.append(f"{code}: recompute setup failed ({exc})")
             continue
@@ -1786,7 +1839,7 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
             continue
         if t0.get("observation_index") != o0:
             per_errors.append(f"{code}: observation_index != simulation")
-        obs_names = [str(x.get("name", "")) for x in model.get("observations", []) if isinstance(x, dict)]
+        obs_names = labels.get("observations", []) if isinstance(labels.get("observations"), list) else _expected_labels("observations", n_obs)
         if not (isinstance(o0, int) and 0 <= o0 < len(obs_names) and t0.get("observation_label") == obs_names[o0]):
             per_errors.append(f"{code}: observation_label mismatch")
         if not _same_nested_numbers(t0.get("prior_D"), D, 1e-9):
@@ -1798,9 +1851,9 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
         if not _close(t0.get("observed_preference_C_o0"), C[o0], 1e-9):
             per_errors.append(f"{code}: observed preference mismatch")
         t0_actions = t0.get("actions")
-        action_names = [str(x.get("name", "")) for x in model.get("actions", []) if isinstance(x, dict)]
-        if not (isinstance(t0_actions, list) and len(t0_actions) == 3):
-            per_errors.append(f"{code}: t0.actions not length 3")
+        action_names = labels.get("actions", []) if isinstance(labels.get("actions"), list) else _expected_labels("actions", n_actions)
+        if not (isinstance(t0_actions, list) and len(t0_actions) == n_actions and 2 <= n_actions <= 4):
+            per_errors.append(f"{code}: t0.actions not length {n_actions}")
         else:
             computed_efe_err = 0.0
             computed_pol_err = 0.0
@@ -1813,8 +1866,8 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
                 if u < len(action_names) and row.get("action_label") != action_names[u]:
                     per_errors.append(f"{code}: action label {u} mismatch")
                 try:
-                    q_next = [sum(B[u][nxt][prev] * q0[prev] for prev in range(3)) for nxt in range(3)]
-                    q_obs = [sum(A[o][s] * q_next[s] for s in range(3)) for o in range(3)]
+                    q_next = [sum(B[u][nxt][prev] * q0[prev] for prev in range(n_states)) for nxt in range(n_states)]
+                    q_obs = [sum(A[o][s] * q_next[s] for s in range(n_states)) for o in range(n_obs)]
                 except Exception as exc:  # noqa: BLE001
                     per_errors.append(f"{code}: action prediction failed ({exc})")
                     break
@@ -1843,17 +1896,17 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
                 )
                 # EU and IG arithmetic decompositions must recompute and sum to the scalars.
                 try:
-                    eu_terms = [q_obs[o] * C[o] for o in range(3)]
+                    eu_terms = [q_obs[o] * C[o] for o in range(n_obs)]
                     ig_terms = [
                         [
                             q_next[state] * A[o][state] * math.log(A[o][state] / q_obs[o])
                             if q_next[state] * A[o][state] > 0.0 and q_obs[o] > 0.0
                             else 0.0
-                            for o in range(3)
+                            for o in range(n_obs)
                         ]
-                        for state in range(3)
+                        for state in range(n_states)
                     ]
-                    ig_by_obs = [sum(ig_terms[state][o] for state in range(3)) for o in range(3)]
+                    ig_by_obs = [sum(ig_terms[state][o] for state in range(n_states)) for o in range(n_obs)]
                 except Exception as exc:  # noqa: BLE001
                     t1_errors.append(f"{code}: term decomposition failed for u{u} ({exc})")
                 else:
@@ -1878,14 +1931,14 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
         sel = t0.get("selected_action_index")
         if sel != actions[0]:
             per_errors.append(f"{code}: selected_action_index != simulation actions[0]")
-        if not (isinstance(sel, int) and 0 <= sel <= 2):
+        if not (isinstance(sel, int) and 0 <= sel < n_actions):
             per_errors.append(f"{code}: selected_action_index out of range")
         else:
             if sel >= len(action_names):
                 per_errors.append(f"{code}: selected_action_index out of section action range")
             elif t0.get("selected_action_label") != action_names[sel]:
                 per_errors.append(f"{code}: selected_action_label mismatch")
-            best = max(range(3), key=lambda u: rows[u]["policy_prob"])
+            best = max(range(n_actions), key=lambda u: rows[u]["policy_prob"])
             if t0.get("selected_action_is_highest_probability") is not (sel == best):
                 per_errors.append(f"{code}: selected_action_is_highest_probability mismatch")
             if t0.get("highest_policy_probability_action_index") != best:
@@ -1902,9 +1955,9 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
                     raise ValueError("simulation lacks t=1 observation/belief")
                 obs1 = observations[1]
                 q1_pymdp = [float(x) for x in beliefs[1]]
-                p1 = [sum(B[sel][nxt][prev] * q0[prev] for prev in range(3)) for nxt in range(3)]
-                q_obs1 = [sum(A[o][s] * p1[s] for s in range(3)) for o in range(3)]
-                unnorm = [A[int(obs1)][s] * p1[s] for s in range(3)]
+                p1 = [sum(B[sel][nxt][prev] * q0[prev] for prev in range(n_states)) for nxt in range(n_states)]
+                q_obs1 = [sum(A[o][s] * p1[s] for s in range(n_states)) for o in range(n_obs)]
+                unnorm = [A[int(obs1)][s] * p1[s] for s in range(n_states)]
                 z = sum(unnorm)
                 if z <= 0:
                     raise ValueError("non-positive t=1 normalizer")
@@ -1928,7 +1981,7 @@ def _audit_worked_examples(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str,
                     t1_errors.append(f"{code}: t1 posterior_q1 mismatch")
                 if not _same_nested_numbers(t1.get("pymdp_q1"), q1_pymdp, 1e-9):
                     t1_errors.append(f"{code}: t1 pymdp_q1 mismatch")
-                computed_t1_err = max(abs(q1[i] - q1_pymdp[i]) for i in range(3))
+                computed_t1_err = max(abs(q1[i] - q1_pymdp[i]) for i in range(n_states))
                 if not _close(t1.get("max_abs_belief_error"), computed_t1_err, 1e-9):
                     t1_errors.append(f"{code}: t1 max_abs_belief_error mismatch")
                 if not (_finite_number(t1.get("max_abs_belief_error")) and float(t1["max_abs_belief_error"]) <= tol):
@@ -2098,7 +2151,7 @@ def _audit_robustness(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str, Any]
                     ms_errors.append(f"{code}: seed {seed} thresholds_passed inconsistent")
                     break
                 ac = m.get("action_counts")
-                if not (isinstance(ac, list) and len(ac) == 3 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in ac)):
+                if not (isinstance(ac, list) and 2 <= len(ac) <= 4 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in ac)):
                     ms_errors.append(f"{code}: seed {seed} action_counts invalid")
                     break
                 if m.get("timesteps") != sum(ac) or m.get("distinct_actions") != sum(1 for x in ac if x > 0):
@@ -2134,7 +2187,7 @@ def _audit_robustness(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str, Any]
                         break
             da_hist = entry.get("distinct_action_histogram")
             if isinstance(da_hist, dict):
-                exp_hist = {str(k): sum(1 for s in range(5) if mbs[str(s)].get("distinct_actions") == k) for k in (1, 2, 3)}
+                exp_hist = {str(k): sum(1 for s in range(5) if mbs[str(s)].get("distinct_actions") == k) for k in (1, 2, 3, 4)}
                 if da_hist != exp_hist:
                     ms_errors.append(f"{code}: distinct_action_histogram mismatch")
             if entry.get("distinct_actions_by_seed") != {str(s): mbs[str(s)].get("distinct_actions") for s in range(5)}:
@@ -2171,7 +2224,7 @@ def _audit_robustness(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str, Any]
                 ms_errors.append(f"seed {key}: thresholds_passed mismatch")
             if not _close(block.get("pass_rate"), (block.get("thresholds_passed") or 0) / 46.0, 1e-9):
                 ms_errors.append(f"seed {key}: pass_rate mismatch")
-            exp_hist = {str(k): sum(1 for m in ms_list if m.get("distinct_actions") == k) for k in (1, 2, 3)}
+            exp_hist = {str(k): sum(1 for m in ms_list if m.get("distinct_actions") == k) for k in (1, 2, 3, 4)}
             if block.get("distinct_actions_histogram") != exp_hist:
                 ms_errors.append(f"seed {key}: histogram mismatch")
             exp_failed = {k: sum(1 for m in ms_list if not (isinstance(m.get("checks"), dict) and m["checks"].get(k) is True)) for k in REQUIRED_AI_CHECKS}
@@ -2211,7 +2264,7 @@ def _audit_robustness(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str, Any]
             ms_errors.append("overall models_passing_all_seeds mismatch")
         if overall.get("models_passing_any_seed") != len(any_codes) or overall.get("models_passing_any_seed_codes") != any_codes:
             ms_errors.append("overall models_passing_any_seed mismatch")
-        exp_hist_all = {str(k): sum(1 for m in all_runs if m.get("distinct_actions") == k) for k in (1, 2, 3)}
+        exp_hist_all = {str(k): sum(1 for m in all_runs if m.get("distinct_actions") == k) for k in (1, 2, 3, 4)}
         if overall.get("distinct_actions_histogram") != exp_hist_all:
             ms_errors.append("overall distinct_actions_histogram mismatch")
         exp_failed_all = {k: sum(1 for m in all_runs if not (isinstance(m.get("checks"), dict) and m["checks"].get(k) is True)) for k in REQUIRED_AI_CHECKS}
@@ -2353,7 +2406,7 @@ def _audit_robustness(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str, Any]
                 sens_errors.append(f"{cname}: summary.thresholds_passed mismatch")
             if not _close(summ.get("pass_rate"), passed / 46.0, 1e-9):
                 sens_errors.append(f"{cname}: summary.pass_rate mismatch")
-            exp_hist = {str(k): sum(1 for e in entries if e.get("distinct_actions") == k) for k in (1, 2, 3)}
+            exp_hist = {str(k): sum(1 for e in entries if e.get("distinct_actions") == k) for k in (1, 2, 3, 4)}
             if summ.get("distinct_actions_histogram") != exp_hist:
                 sens_errors.append(f"{cname}: summary distinct_actions_histogram mismatch")
             exp_failed = {k: sum(1 for e in entries if e.get("checks", {}).get(k) is not True) for k in REQUIRED_AI_CHECKS}
@@ -2578,13 +2631,13 @@ def _audit_state_contingency(a: Audit, ideas: list[dict[str, Any]], ctx: dict[st
                 ("optimal_action_counts", oac, "optimal_action_fractions"),
                 ("best_ig_action_counts", bigh, "best_ig_action_fractions"),
             ):
-                if not (isinstance(counts, list) and len(counts) == 3 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in counts)):
+                if not (isinstance(counts, list) and 2 <= len(counts) <= 4 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in counts)):
                     errors.append(f"{code}: invalid {label}")
                     continue
                 if sum(counts) != 231:
                     errors.append(f"{code}: {label} does not sum to 231")
                 fracs = e.get(fracs_key)
-                if not (isinstance(fracs, list) and len(fracs) == 3 and all(_finite_number(x) for x in fracs)):
+                if not (isinstance(fracs, list) and len(fracs) == len(counts) and all(_finite_number(x) for x in fracs)):
                     errors.append(f"{code}: invalid {fracs_key}")
                 else:
                     exp_fracs = [x / 231.0 for x in counts]
@@ -2596,14 +2649,14 @@ def _audit_state_contingency(a: Audit, ideas: list[dict[str, Any]], ctx: dict[st
                 nopt = sum(1 for x in oac if x > 0)
                 if e.get("n_optimal_actions") != nopt:
                     errors.append(f"{code}: n_optimal_actions mismatch")
-                if e.get("all_actions_ever_optimal") is not (nopt == 3):
+                if e.get("all_actions_ever_optimal") is not (nopt == len(oac)):
                     errors.append(f"{code}: all_actions_ever_optimal mismatch")
                 if not _close(e.get("simplex_action_entropy_normalized"), _normalized_entropy([float(x) for x in oac]), 1e-9):
                     errors.append(f"{code}: simplex entropy mismatch")
                 grid_opt = [i for i, x in enumerate(oac) if x > 0]
                 if e.get("grid_optimal_actions") != grid_opt:
                     errors.append(f"{code}: grid_optimal_actions mismatch")
-                if e.get("grid_never_optimal_actions") != [i for i in range(3) if i not in grid_opt]:
+                if e.get("grid_never_optimal_actions") != [i for i in range(len(oac)) if i not in grid_opt]:
                     errors.append(f"{code}: grid_never_optimal_actions mismatch")
             if isinstance(bigh, list) and e.get("n_best_ig_actions") != sum(1 for x in bigh if x > 0):
                 errors.append(f"{code}: n_best_ig_actions mismatch")
@@ -2616,13 +2669,14 @@ def _audit_state_contingency(a: Audit, ideas: list[dict[str, Any]], ctx: dict[st
                     errors.append(f"{code}: observed_distinct_actions mismatch")
                 if e.get("observed_actions") != exp_obs:
                     errors.append(f"{code}: observed_actions mismatch")
-                if e.get("unused_actions") != [i for i in range(3) if i not in exp_obs]:
+                n_actions_here = len(ac)
+                if e.get("unused_actions") != [i for i in range(n_actions_here) if i not in exp_obs]:
                     errors.append(f"{code}: unused_actions mismatch")
                 if isinstance(oac, list):
                     grid_opt = [i for i, x in enumerate(oac) if x > 0]
                     never_on_grid_obs = [i for i in exp_obs if i not in grid_opt]
                     never_obs_opt = [i for i in grid_opt if i not in exp_obs]
-                    inter = [i for i in range(3) if i in exp_obs and i in grid_opt]
+                    inter = [i for i in range(len(ac)) if i in exp_obs and i in grid_opt]
                     if e.get("never_optimal_on_grid_but_observed") != never_on_grid_obs:
                         errors.append(f"{code}: never_optimal_on_grid_but_observed mismatch")
                     if e.get("never_observed_but_optimal_on_grid") != never_obs_opt:
@@ -2641,9 +2695,9 @@ def _audit_state_contingency(a: Audit, ideas: list[dict[str, Any]], ctx: dict[st
             errors.append("aggregates models/grid_points mismatch")
         entries = [model_entries[c] for c in MODEL_CODES if c in model_entries]
         if len(entries) == 46:
-            exp_opt_hist = {str(k): sum(1 for e in entries if e.get("n_optimal_actions") == k) for k in (1, 2, 3)}
-            exp_ig_hist = {str(k): sum(1 for e in entries if e.get("n_best_ig_actions") == k) for k in (1, 2, 3)}
-            exp_obs_hist = {str(k): sum(1 for e in entries if e.get("observed_distinct_actions") == k) for k in (1, 2, 3)}
+            exp_opt_hist = {str(k): sum(1 for e in entries if e.get("n_optimal_actions") == k) for k in (1, 2, 3, 4)}
+            exp_ig_hist = {str(k): sum(1 for e in entries if e.get("n_best_ig_actions") == k) for k in (1, 2, 3, 4)}
+            exp_obs_hist = {str(k): sum(1 for e in entries if e.get("observed_distinct_actions") == k) for k in (1, 2, 3, 4)}
             if agg.get("optimal_action_count_histogram") != exp_opt_hist:
                 errors.append("aggregates optimal_action_count_histogram mismatch")
             if agg.get("best_ig_action_count_histogram") != exp_ig_hist:
@@ -2680,9 +2734,9 @@ def _audit_state_contingency(a: Audit, ideas: list[dict[str, Any]], ctx: dict[st
                 errors.append(f"group {gname}: models mismatch")
             g_entries = [model_entries[c] for c in gc if c in model_entries]
             if len(g_entries) == len(gc):
-                if g.get("optimal_action_count_histogram") != {str(k): sum(1 for e in g_entries if e.get("n_optimal_actions") == k) for k in (1, 2, 3)}:
+                if g.get("optimal_action_count_histogram") != {str(k): sum(1 for e in g_entries if e.get("n_optimal_actions") == k) for k in (1, 2, 3, 4)}:
                     errors.append(f"group {gname}: optimal histogram mismatch")
-                if g.get("observed_distinct_actions_histogram") != {str(k): sum(1 for e in g_entries if e.get("observed_distinct_actions") == k) for k in (1, 2, 3)}:
+                if g.get("observed_distinct_actions_histogram") != {str(k): sum(1 for e in g_entries if e.get("observed_distinct_actions") == k) for k in (1, 2, 3, 4)}:
                     errors.append(f"group {gname}: observed histogram mismatch")
                 if gc and not _close(g.get("mean_n_optimal_actions"), sum(float(e.get("n_optimal_actions", 0)) for e in g_entries) / len(g_entries), 1e-9):
                     errors.append(f"group {gname}: mean_n_optimal_actions mismatch")
@@ -2705,15 +2759,23 @@ def _audit_state_contingency(a: Audit, ideas: list[dict[str, Any]], ctx: dict[st
             C = _to_floats(data["C_vector"])
             E = _to_floats(data["E_vector"])
             gamma = float(e.get("gamma", sim.get("model_parameters", {}).get("gamma", 16.0)))
-            n = 20
-            counts = [0, 0, 0]
-            for i in range(n + 1):
-                for j in range(n + 1 - i):
-                    k = n - i - j
-                    q = [i / n, j / n, k / n]
-                    rows = decompose_efe(A, B, C, q, gamma=gamma, E=E)
-                    best = max(range(3), key=lambda u: (rows[u]["policy_prob"], -u))
-                    counts[best] += 1
+            n_states = len(_to_floats(data.get("D_vector")))
+            n_actions = len(E)
+            counts = [0] * n_actions
+            if n_states == 3:
+                n = 20
+                points = []
+                for i in range(n + 1):
+                    for j in range(n + 1 - i):
+                        k = n - i - j
+                        points.append([i / n, j / n, k / n])
+            else:
+                from gnn_a16z_2027.state_contingency import simplex_points
+                points = simplex_points(n_states)
+            for q in points:
+                rows = decompose_efe(A, B, C, q, gamma=gamma, E=E)
+                best = max(range(n_actions), key=lambda u: (rows[u]["policy_prob"], -u))
+                counts[best] += 1
             if counts != e.get("optimal_action_counts"):
                 grid_errors.append(f"{code}: grid recompute {counts} != {e.get('optimal_action_counts')}")
         except Exception as exc:  # noqa: BLE001
@@ -2776,11 +2838,11 @@ def _audit_state_contingency(a: Audit, ideas: list[dict[str, Any]], ctx: dict[st
                     ext = ctx["extracted"].get(code)
                     data = ext.get("data") if isinstance(ext, dict) and isinstance(ext.get("data"), dict) else {}
                     C = _to_floats(data.get("C_vector"))
-                    if isinstance(C, list) and len(C) == 3:
+                    if isinstance(C, list) and len(C) >= 2:
                         if not (
                             _close(block.get("c_min"), min(C), 1e-9)
                             and _close(block.get("c_max"), max(C), 1e-9)
-                            and _close(block.get("c_mean"), sum(C) / 3.0, 1e-9)
+                            and _close(block.get("c_mean"), sum(C) / float(len(C)), 1e-9)
                         ):
                             n_errors.append(f"{code}.v2: C range/mean != extracted C")
                     ae = active_models.get(code)
@@ -2974,7 +3036,7 @@ def _audit_interop(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str, Any]) -
                 chain_errors.append(f"{cid}/{key}: n_observations {n_obs} != {expected_obs}")
             for ckey in ("coupled_action_counts", "baseline_action_counts"):
                 counts = eff.get(ckey)
-                if not (isinstance(counts, list) and len(counts) == 3 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in counts)):
+                if not (isinstance(counts, list) and 2 <= len(counts) <= 4 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in counts)):
                     chain_errors.append(f"{cid}/{key}: invalid {ckey}")
                 elif sum(counts) != expected_obs:
                     chain_errors.append(f"{cid}/{key}: {ckey} sum != n_observations")
@@ -2982,8 +3044,13 @@ def _audit_interop(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str, Any]) -
             to = key.split("->", 1)[1]
             mismatches = 0
             n = 0
-            cc = [0, 0, 0]
-            bc = [0, 0, 0]
+            n_actions_edge = max(
+                len(eff.get("coupled_action_counts") or []),
+                len(eff.get("baseline_action_counts") or []),
+                2,
+            )
+            cc = [0] * n_actions_edge
+            bc = [0] * n_actions_edge
             ok_trace = True
             trace_node = traces.get(to) if isinstance(traces, dict) else None
             if not isinstance(trace_node, dict):
@@ -2998,7 +3065,7 @@ def _audit_interop(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str, Any]) -
                     if not (isinstance(cobs, str) and isinstance(bobs, str) and len(cobs) == steps and len(bobs) == steps):
                         ok_trace = False
                         break
-                    if any(ch not in "012" for ch in cobs + bobs):
+                    if any(ch not in "0123" for ch in cobs + bobs):
                         ok_trace = False
                         break
                     n += len(cobs)
@@ -3105,8 +3172,19 @@ def _audit_interop(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str, Any]) -
         edge_rate_map: dict[str, float] = {}
         edge_key_map: dict[str, float] = {}
         all_chain_means: list[float] = []
-        coupled_totals = [0, 0, 0]
-        baseline_totals = [0, 0, 0]
+        max_actions_cond = 3
+        for chain_res in chains_c.values():
+            if not isinstance(chain_res, dict):
+                continue
+            for eff in (chain_res.get("per_edge_effects") or {}).values():
+                if isinstance(eff, dict):
+                    max_actions_cond = max(
+                        max_actions_cond,
+                        len(eff.get("coupled_action_counts") or []),
+                        len(eff.get("baseline_action_counts") or []),
+                    )
+        coupled_totals = [0] * max_actions_cond
+        baseline_totals = [0] * max_actions_cond
         for cid, chain_res in chain_by_id.items():
             c = chains_c.get(cid)
             if not isinstance(c, dict):
@@ -3134,13 +3212,13 @@ def _audit_interop(a: Audit, ideas: list[dict[str, Any]], ctx: dict[str, Any]) -
                     sensitivity_errors.append(f"{cname}/{cid}/{key}: n_observations mismatch")
                 for count_key, totals in (("coupled_action_counts", coupled_totals), ("baseline_action_counts", baseline_totals)):
                     counts = eff.get(count_key)
-                    if not (isinstance(counts, list) and len(counts) == 3 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in counts)):
+                    if not (isinstance(counts, list) and 2 <= len(counts) <= 4 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in counts)):
                         sensitivity_errors.append(f"{cname}/{cid}/{key}: invalid {count_key}")
                     elif sum(counts) != expected_obs:
                         sensitivity_errors.append(f"{cname}/{cid}/{key}: {count_key} sum mismatch")
                     else:
-                        for i in range(3):
-                            totals[i] += counts[i]
+                        for i, val in enumerate(counts):
+                            totals[i] += val
                 rates.append(float(r))
                 edge_rate_map[f"{cid}:{key}"] = float(r)
                 edge_key_map[f"{cid}:{key}"] = float(r)
@@ -3409,7 +3487,7 @@ def _audit_figures_and_paper(
     else:
         if manifest.get("schema_version") != "2.1":
             m_errors.append("schema_version != 2.1")
-        if manifest.get("paper") != "gnn-a16z-2027" or manifest.get("paper_version") != "5.0":
+        if manifest.get("paper") != "gnn-a16z-2027" or manifest.get("paper_version") != "6.0":
             m_errors.append("paper slug/version mismatch")
         if manifest.get("complete_inputs") is not True or manifest.get("partial") is not False:
             m_errors.append("complete_inputs/partial flags invalid")
@@ -4071,7 +4149,7 @@ def _audit_docs(a: Audit, ctx: dict[str, Any]) -> None:
         "docs/scholarship_notes.md", "docs/red_team_code.md", "docs/red_team_science.md",
         "docs/red_team_paper.md", "docs/red_team_models.md", "manuscript/README.md",
         "evidence/README.md", "interop/README.md", ".github/workflows/ci.yml",
-        "schema/section.schema.json", "templates/model_3x3.gnn.md",
+        "schema/section.schema.json", "templates/model_factored.gnn.md",
         "scripts/score_active_inference.py", "scripts/analyze_active_inference.py",
         "scripts/build_visualizations.py", "scripts/build_paper.py",
         "scripts/build_graphical_abstracts.py",

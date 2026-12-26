@@ -4,7 +4,7 @@
     "file": "ideas/M01_cost-down-everything/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-zwdex4se",
+    "render_dir": "gnn-render-oq3u58d6",
     "artifact": "Cost-Down_Learning_Curve_pymdp.py"
   },
   "error": null,

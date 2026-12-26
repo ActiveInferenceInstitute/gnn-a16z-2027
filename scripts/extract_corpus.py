@@ -349,7 +349,7 @@ def clean_markdown(ideas: list[dict], meta: dict) -> str:
 def build_skeleton(idea: dict) -> dict:
     """Return a prefilled section.yaml skeleton with explicit TODOs."""
     return {
-        "schema_version": "1.0",
+        "schema_version": "2.0",
         "code": idea["code"],
         "number": idea["number"],
         "slug": idea["slug"],
@@ -376,28 +376,80 @@ def build_skeleton(idea: dict) -> dict:
         "bottleneck": "TODO: the binding constraint or hard part the idea identifies",
         "gnn_model": {
             "name": idea["planned_model_name"],
-            "model_class": "categorical_pomdp_3x3x3",
-            "decision_maker": "TODO: who or what chooses among the three actions",
+            "model_class": "factored_categorical_pomdp",
+            "decision_maker": "TODO: who or what chooses among the actions",
             "hidden_states": [
-                {"index": 0, "name": "TODO", "meaning": "TODO"},
-                {"index": 1, "name": "TODO", "meaning": "TODO"},
-                {"index": 2, "name": "TODO", "meaning": "TODO"},
+                {
+                    "index": 0,
+                    "gnn_name": "s_factor_a",
+                    "name": "TODO",
+                    "size": 2,
+                    "levels": ["TODO", "TODO"],
+                    "meaning": "TODO",
+                },
+                {
+                    "index": 1,
+                    "gnn_name": "s_factor_b",
+                    "name": "TODO",
+                    "size": 2,
+                    "levels": ["TODO", "TODO"],
+                    "meaning": "TODO",
+                },
             ],
             "observations": [
-                {"index": 0, "name": "TODO", "meaning": "TODO"},
-                {"index": 1, "name": "TODO", "meaning": "TODO"},
-                {"index": 2, "name": "TODO", "meaning": "TODO"},
+                {
+                    "index": 0,
+                    "gnn_name": "o_mode_a",
+                    "name": "TODO",
+                    "size": 2,
+                    "levels": ["TODO", "TODO"],
+                    "meaning": "TODO",
+                },
+                {
+                    "index": 1,
+                    "gnn_name": "o_mode_b",
+                    "name": "TODO",
+                    "size": 2,
+                    "levels": ["TODO", "TODO"],
+                    "meaning": "TODO",
+                },
             ],
             "actions": [
                 {"index": 0, "name": "TODO", "meaning": "TODO"},
                 {"index": 1, "name": "TODO", "meaning": "TODO"},
-                {"index": 2, "name": "TODO", "meaning": "TODO"},
             ],
-            "preference": "TODO: what C favors; log-preference ordering over observations",
-            "dynamics": "TODO: how B encodes action-conditioned transitions",
-            "prior": "TODO: what D says about the initial state and why",
+            "preference": "TODO: modality log-preferences C over factor and modality levels",
+            "dynamics": "TODO: how factor transitions B encode action-conditioned mechanisms",
+            "prior": "TODO: what factor priors D say about the initial state and why",
+            "habit": "TODO: what the action habit prior E encodes and why",
             "key_tradeoff": "TODO: the central exploration/exploitation or commitment tradeoff",
             "horizon": 12,
+            "custom_elements": [
+                {
+                    "name": "TODO element name",
+                    "kind": "state_mechanism",
+                    "description": "TODO: bespoke situation mechanism or actor",
+                    "gnn_mapping": "TODO: which factor, modality, threshold, or matrix entry it maps to",
+                },
+                {
+                    "name": "TODO element name",
+                    "kind": "observation_signal",
+                    "description": "TODO: bespoke situation mechanism or actor",
+                    "gnn_mapping": "TODO: which factor, modality, threshold, or matrix entry it maps to",
+                },
+                {
+                    "name": "TODO element name",
+                    "kind": "action_lever",
+                    "description": "TODO: bespoke situation mechanism or actor",
+                    "gnn_mapping": "TODO: which factor, modality, threshold, or matrix entry it maps to",
+                },
+                {
+                    "name": "TODO element name",
+                    "kind": "constraint",
+                    "description": "TODO: bespoke situation mechanism or actor",
+                    "gnn_mapping": "TODO: which factor, modality, threshold, or matrix entry it maps to",
+                },
+            ],
         },
         "interoperability": {
             "consumes": [
@@ -421,10 +473,9 @@ def build_skeleton(idea: dict) -> dict:
             "observable_metrics": ["TODO"],
         },
         "assumptions_and_limits": [
-            "TODO: at least two explicit limits, including that this is a coarse illustrative model"
+            "TODO: at least two explicit limits, including that this is an illustrative factored model, not an empirical forecast",
         ],
     }
-
 
 def _validate_iso_date(value: str, label: str = "extraction date") -> str:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):

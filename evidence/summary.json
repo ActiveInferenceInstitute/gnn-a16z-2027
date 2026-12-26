@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-26T03:49:26Z",
+  "generated_at": "2026-12-26T05:06:20Z",
   "gnn_commit": "2a52a600b3b846574eb1885f2e726ac6265caa37",
   "gnn_version": "2026.12.16",
   "pymdp_version": "1.0.5",
@@ -16,346 +16,439 @@
       "code": "M01",
       "model_name": "Cost-Down Learning Curve",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 17,
+      "connections": 20,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 12,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        5,
         2,
-        5
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        4
       ],
       "action_counts": [
         0,
-        8,
-        4
+        9,
+        2,
+        1
       ],
-      "mean_variational_free_energy": 1.1418121059735615,
-      "mean_neg_efe": 0.3287923834804032,
+      "mean_variational_free_energy": 2.318659797310829,
+      "mean_neg_efe": 1.1666356443117063,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.4157
+      "runtime_seconds": 10.1203
     },
     "M02": {
       "code": "M02",
       "model_name": "Atoms-in-the-Loop Hardware Studio",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 17,
+      "connections": 20,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 12,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 14,
       "observation_counts": [
-        6,
-        4,
-        4
-      ],
-      "action_counts": [
-        4,
-        5,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
         5
       ],
-      "mean_variational_free_energy": 1.0308278458459037,
-      "mean_neg_efe": 0.11380596742743537,
+      "action_counts": [
+        0,
+        5,
+        4,
+        5
+      ],
+      "mean_variational_free_energy": 2.1257802077702115,
+      "mean_neg_efe": 1.0514332266258342,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.5273
+      "runtime_seconds": 10.2328
     },
     "M03": {
       "code": "M03",
       "model_name": "Machine-Ergonomic Factory Retrofitter",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 17,
+      "connections": 20,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 12,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 16,
       "observation_counts": [
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
         4,
-        3,
-        9
+        0,
+        0,
+        2,
+        4
       ],
       "action_counts": [
         5,
-        4,
-        7
+        2,
+        9,
+        0
       ],
-      "mean_variational_free_energy": 1.0805269218981266,
-      "mean_neg_efe": 0.5915653478975097,
+      "mean_variational_free_energy": 2.182350941002369,
+      "mean_neg_efe": 0.8668756375554949,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.6061
+      "runtime_seconds": 10.3648
     },
     "M04": {
       "code": "M04",
       "model_name": "Physical Design Verification Loop",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 17,
+      "connections": 20,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 12,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 14,
       "observation_counts": [
-        6,
-        4,
-        4
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        3
       ],
       "action_counts": [
-        1,
+        0,
+        5,
         4,
-        9
+        5
       ],
-      "mean_variational_free_energy": 1.121736935206822,
-      "mean_neg_efe": 0.21189991180740653,
+      "mean_variational_free_energy": 2.3147997515542165,
+      "mean_neg_efe": 0.8452058820320028,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0898
+      "runtime_seconds": 23.2258
     },
     "M05": {
       "code": "M05",
       "model_name": "Bits-to-Atoms Crossing",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 17,
+      "connections": 20,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 12,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 18,
       "observation_counts": [
-        5,
-        3,
-        10
+        2,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        4,
+        2,
+        3
       ],
       "action_counts": [
         9,
-        5,
-        4
+        1,
+        8,
+        0
       ],
-      "mean_variational_free_energy": 0.9770514269669851,
-      "mean_neg_efe": 0.49344551508073453,
+      "mean_variational_free_energy": 2.3424010276794434,
+      "mean_neg_efe": 1.0129722067051463,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.2805
+      "runtime_seconds": 23.5989
     },
     "M06": {
       "code": "M06",
       "model_name": "Self-Improving Harness",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 17,
+      "connections": 20,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 12,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 20,
       "observation_counts": [
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        2,
         4,
-        4,
-        12
+        7
       ],
       "action_counts": [
-        9,
-        8,
-        3
+        5,
+        5,
+        6,
+        4
       ],
-      "mean_variational_free_energy": 0.9760437905788422,
-      "mean_neg_efe": 0.49635585993528364,
+      "mean_variational_free_energy": 2.100842207670212,
+      "mean_neg_efe": 1.216534983739257,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3682
+      "runtime_seconds": 23.8425
     },
     "M07": {
       "code": "M07",
       "model_name": "Goal-to-Experiment Business Loop",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 17,
+      "connections": 20,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 12,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        4,
-        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
         4
       ],
       "action_counts": [
-        0,
-        6,
-        6
+        1,
+        4,
+        7,
+        0
       ],
-      "mean_variational_free_energy": 1.1195998042821884,
-      "mean_neg_efe": 0.19671783803237808,
+      "mean_variational_free_energy": 2.1283743480841317,
+      "mean_neg_efe": 1.1043605686475833,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0035
+      "runtime_seconds": 22.7183
     },
     "M08": {
       "code": "M08",
       "model_name": "Sovereign Enterprise Reward Model",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 17,
+      "connections": 20,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 12,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        4,
-        2,
-        6
+        3,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        4
       ],
       "action_counts": [
+        4,
         5,
-        2,
-        5
+        0,
+        3
       ],
-      "mean_variational_free_energy": 1.1062167833248775,
-      "mean_neg_efe": 0.8040878091835313,
+      "mean_variational_free_energy": 2.291209806998571,
+      "mean_neg_efe": 1.2486026613041759,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0319
+      "runtime_seconds": 22.5999
     },
     "M09": {
       "code": "M09",
       "model_name": "Coordination-Aware Change Agent",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        5,
+        3,
         2,
-        5
+        0,
+        2,
+        2,
+        3
       ],
       "action_counts": [
-        9,
-        2,
-        1
+        5,
+        4,
+        3
       ],
-      "mean_variational_free_energy": 1.0648202151060104,
-      "mean_neg_efe": 0.2738510521335734,
+      "mean_variational_free_energy": 1.8306514422098796,
+      "mean_neg_efe": 0.7762548704114225,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0435
+      "runtime_seconds": 22.4488
     },
     "M10": {
       "code": "M10",
       "model_name": "Verifiable Cross-Enterprise Delegation",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        6,
         2,
-        4
+        3,
+        1,
+        1,
+        2,
+        3
       ],
       "action_counts": [
-        6,
-        6,
-        0
+        3,
+        2,
+        0,
+        7
       ],
-      "mean_variational_free_energy": 1.0616159985462825,
-      "mean_neg_efe": 0.03997607115242216,
+      "mean_variational_free_energy": 1.773059919476509,
+      "mean_neg_efe": 0.5670284678538641,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0399
+      "runtime_seconds": 24.812
     },
     "M11": {
       "code": "M11",
       "model_name": "Engineered Serendipity Broker",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        5,
         4,
-        3
+        1,
+        1,
+        2,
+        0,
+        4
       ],
       "action_counts": [
         2,
         5,
         5
       ],
-      "mean_variational_free_energy": 1.1149239887793858,
-      "mean_neg_efe": 0.29937754737006295,
+      "mean_variational_free_energy": 1.6476482301950455,
+      "mean_neg_efe": 0.22804832748240894,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0353
+      "runtime_seconds": 24.8135
     },
     "M12": {
       "code": "M12",
       "model_name": "Mutual-Consent Introduction Agent",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        5,
         4,
+        1,
+        0,
+        3,
+        1,
         3
       ],
       "action_counts": [
-        0,
-        9,
-        3
+        1,
+        7,
+        4
       ],
-      "mean_variational_free_energy": 1.0401660998662312,
-      "mean_neg_efe": 0.09135651215910912,
+      "mean_variational_free_energy": 1.6936573336521785,
+      "mean_neg_efe": 0.4446571957733896,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0518
+      "runtime_seconds": 24.8128
     },
     "M13": {
       "code": "M13",
       "model_name": "Frontier-Task Swarm Allocator",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
@@ -363,7 +456,10 @@
       "num_timesteps": 12,
       "observation_counts": [
         6,
-        4,
+        1,
+        1,
+        1,
+        1,
         2
       ],
       "action_counts": [
@@ -371,159 +467,114 @@
         5,
         1
       ],
-      "mean_variational_free_energy": 1.019860843817393,
-      "mean_neg_efe": 0.7963822297751904,
+      "mean_variational_free_energy": 1.6021572202444077,
+      "mean_neg_efe": 0.7170919689039389,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0825
+      "runtime_seconds": 40.0548
     },
     "M14": {
       "code": "M14",
       "model_name": "Scientist-Trace R&D Learner",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        4,
-        5,
-        3
+        3,
+        2,
+        0,
+        3,
+        0,
+        4
       ],
       "action_counts": [
-        2,
-        3,
-        7
+        0,
+        5,
+        4,
+        3
       ],
-      "mean_variational_free_energy": 1.111185813943545,
-      "mean_neg_efe": 0.26835455124576885,
+      "mean_variational_free_energy": 1.5640598038832347,
+      "mean_neg_efe": 0.5453696663801869,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0636
+      "runtime_seconds": 40.206
     },
     "M15": {
       "code": "M15",
       "model_name": "Bio-Computing Validation Gate",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        5,
-        5,
+        3,
+        3,
+        0,
+        3,
+        1,
         2
       ],
       "action_counts": [
-        3,
-        4,
-        5
+        8,
+        1,
+        3
       ],
-      "mean_variational_free_energy": 0.9942909081776937,
-      "mean_neg_efe": 0.24162885629468495,
+      "mean_variational_free_energy": 1.7861473460992177,
+      "mean_neg_efe": 0.38377567670411533,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.1045
+      "runtime_seconds": 39.9316
     },
     "M16": {
       "code": "M16",
       "model_name": "Phase-Infinity Evidence Loop",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        6,
         3,
+        2,
+        0,
+        4,
+        0,
         3
       ],
       "action_counts": [
-        1,
-        7,
-        4
+        0,
+        0,
+        4,
+        8
       ],
-      "mean_variational_free_energy": 1.0552893082300823,
-      "mean_neg_efe": 0.15710096516542965,
+      "mean_variational_free_energy": 1.67494069536527,
+      "mean_neg_efe": 0.37040526575098437,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0458
+      "runtime_seconds": 8.8056
     },
     "M17": {
       "code": "M17",
       "model_name": "Hospital Physical-AI Task Router",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
-      "rendered": true,
-      "executed": true,
-      "simulation_success": true,
-      "num_timesteps": 12,
-      "observation_counts": [
-        4,
-        4,
-        4
-      ],
-      "action_counts": [
-        0,
-        4,
-        8
-      ],
-      "mean_variational_free_energy": 1.158480390906334,
-      "mean_neg_efe": 0.5585325550701883,
-      "all_beliefs_valid": true,
-      "runtime_seconds": 2.0592
-    },
-    "M18": {
-      "code": "M18",
-      "model_name": "Brain-Interface Translation Cycle",
-      "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
-      "rendered": true,
-      "executed": true,
-      "simulation_success": true,
-      "num_timesteps": 12,
-      "observation_counts": [
-        6,
-        2,
-        4
-      ],
-      "action_counts": [
-        1,
-        7,
-        4
-      ],
-      "mean_variational_free_energy": 1.0952205012242,
-      "mean_neg_efe": 0.38070466245214146,
-      "all_beliefs_valid": true,
-      "runtime_seconds": 2.0821
-    },
-    "M19": {
-      "code": "M19",
-      "model_name": "Inverse-Question World Model",
-      "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
@@ -531,91 +582,165 @@
       "num_timesteps": 12,
       "observation_counts": [
         3,
-        4,
-        5
+        3,
+        1,
+        2,
+        0,
+        3
       ],
       "action_counts": [
-        5,
         0,
+        7,
+        5
+      ],
+      "mean_variational_free_energy": 1.8039816717306774,
+      "mean_neg_efe": 0.21395231038331985,
+      "all_beliefs_valid": true,
+      "runtime_seconds": 8.8154
+    },
+    "M18": {
+      "code": "M18",
+      "model_name": "Brain-Interface Translation Cycle",
+      "gnn_valid": true,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 3,
+      "rendered": true,
+      "executed": true,
+      "simulation_success": true,
+      "num_timesteps": 12,
+      "observation_counts": [
+        4,
+        1,
+        3,
+        0,
+        1,
+        3
+      ],
+      "action_counts": [
+        1,
+        8,
+        3
+      ],
+      "mean_variational_free_energy": 1.6978529294331868,
+      "mean_neg_efe": 0.4632189027551148,
+      "all_beliefs_valid": true,
+      "runtime_seconds": 8.7618
+    },
+    "M19": {
+      "code": "M19",
+      "model_name": "Inverse-Question World Model",
+      "gnn_valid": true,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 3,
+      "rendered": true,
+      "executed": true,
+      "simulation_success": true,
+      "num_timesteps": 12,
+      "observation_counts": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        4
+      ],
+      "action_counts": [
+        4,
+        1,
         7
       ],
-      "mean_variational_free_energy": 1.153626635670662,
-      "mean_neg_efe": 0.8881387288371722,
+      "mean_variational_free_energy": 1.7632891337076824,
+      "mean_neg_efe": 0.5927097052335739,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0344
+      "runtime_seconds": 34.2246
     },
     "M20": {
       "code": "M20",
       "model_name": "Model-Formulation Search Loop",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 10,
       "observation_counts": [
-        4,
+        3,
         1,
-        5
+        1,
+        1,
+        0,
+        4
       ],
       "action_counts": [
-        6,
+        4,
         3,
-        1
+        3
       ],
-      "mean_variational_free_energy": 1.022909665107727,
-      "mean_neg_efe": 0.6129902879397074,
+      "mean_variational_free_energy": 1.609216332435608,
+      "mean_neg_efe": 0.5207426309585571,
       "all_beliefs_valid": true,
-      "runtime_seconds": 1.9148
+      "runtime_seconds": 33.991
     },
     "M21": {
       "code": "M21",
       "model_name": "Anomaly-Replication Paradigm Probe",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 20,
       "observation_counts": [
+        3,
+        1,
         5,
+        1,
         5,
-        10
+        5
       ],
       "action_counts": [
         0,
-        11,
-        9
+        9,
+        11
       ],
-      "mean_variational_free_energy": 1.0021983325481414,
-      "mean_neg_efe": 0.5397341520835955,
+      "mean_variational_free_energy": 1.7638125360012054,
+      "mean_neg_efe": 0.4449855292836825,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.3972
+      "runtime_seconds": 34.8924
     },
     "M22": {
       "code": "M22",
       "model_name": "Continuous-Efficacy Defense Stack",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        4,
         3,
+        2,
+        1,
+        1,
+        0,
         5
       ],
       "action_counts": [
@@ -623,19 +748,19 @@
         5,
         7
       ],
-      "mean_variational_free_energy": 1.0833678891261418,
-      "mean_neg_efe": 0.5500793043110106,
+      "mean_variational_free_energy": 1.7368402381738026,
+      "mean_neg_efe": 0.44710758576790494,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0277
+      "runtime_seconds": 8.5402
     },
     "M23": {
       "code": "M23",
       "model_name": "Containment-and-Monitor Gate",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 8,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
@@ -643,287 +768,320 @@
       "num_timesteps": 12,
       "observation_counts": [
         2,
-        5,
-        5
+        3,
+        0,
+        2,
+        1,
+        4
       ],
       "action_counts": [
-        0,
-        9,
-        3
+        4,
+        3,
+        5
       ],
-      "mean_variational_free_energy": 1.0946838855743408,
-      "mean_neg_efe": 1.3535682561082973,
+      "mean_variational_free_energy": 1.863119865457217,
+      "mean_neg_efe": 1.0452239314715068,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0291
+      "runtime_seconds": 8.3576
     },
     "M24": {
       "code": "M24",
       "model_name": "Trust-Moat Investment Game",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 16,
       "observation_counts": [
-        4,
         3,
-        9
+        0,
+        2,
+        2,
+        2,
+        7
       ],
       "action_counts": [
         0,
-        8,
-        8
+        7,
+        9
       ],
-      "mean_variational_free_energy": 1.0105733647942543,
-      "mean_neg_efe": 0.7940266005073985,
+      "mean_variational_free_energy": 1.51554986089468,
+      "mean_neg_efe": 0.48531844063351554,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.2564
+      "runtime_seconds": 8.8572
     },
     "M25": {
       "code": "M25",
       "model_name": "Specification-First Software Rebuild",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        5,
+        2,
         3,
-        4
+        1,
+        3,
+        0,
+        3
       ],
       "action_counts": [
         3,
-        5,
-        4
+        3,
+        6
       ],
-      "mean_variational_free_energy": 1.0134729693333309,
-      "mean_neg_efe": 0.40292052096790737,
+      "mean_variational_free_energy": 1.5923437277475994,
+      "mean_neg_efe": 0.473212538080083,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0275
+      "runtime_seconds": 38.7465
     },
     "M26": {
       "code": "M26",
       "model_name": "Crypto-Agility Upgrade Planner",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 15,
+      "parsed_num_states": 8,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 14,
       "observation_counts": [
-        5,
+        1,
+        1,
+        6,
+        0,
         3,
-        6
+        3
       ],
       "action_counts": [
-        1,
-        7,
-        6
+        0,
+        10,
+        4
       ],
-      "mean_variational_free_energy": 1.0630202974591936,
-      "mean_neg_efe": 0.6977233806891101,
+      "mean_variational_free_energy": 1.517692655324936,
+      "mean_neg_efe": 1.1294173860833758,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.1193
+      "runtime_seconds": 38.9505
     },
     "M27": {
       "code": "M27",
       "model_name": "Spec-Led Verification Workflow",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 10,
       "observation_counts": [
+        2,
+        1,
+        1,
         3,
-        5,
-        2
+        2,
+        1
       ],
       "action_counts": [
-        5,
-        3,
-        2
+        1,
+        4,
+        5
       ],
-      "mean_variational_free_energy": 1.070334506034851,
-      "mean_neg_efe": -0.03519191940625509,
+      "mean_variational_free_energy": 1.864191460609436,
+      "mean_neg_efe": -0.10711383074522018,
       "all_beliefs_valid": true,
-      "runtime_seconds": 1.9914
+      "runtime_seconds": 38.7271
     },
     "M28": {
       "code": "M28",
       "model_name": "Deception-Defense Cost Raiser",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 10,
       "observation_counts": [
-        4,
-        3,
+        2,
+        1,
+        1,
+        1,
+        2,
         3
       ],
       "action_counts": [
         2,
-        4,
-        4
+        5,
+        3
       ],
-      "mean_variational_free_energy": 1.2507882416248322,
-      "mean_neg_efe": 0.5741821438074112,
+      "mean_variational_free_energy": 1.652118730545044,
+      "mean_neg_efe": 0.8832113345464071,
       "all_beliefs_valid": true,
-      "runtime_seconds": 1.936
+      "runtime_seconds": 27.6237
     },
     "M29": {
       "code": "M29",
       "model_name": "AI-Native Student Venture Launch",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 18,
       "observation_counts": [
+        4,
+        1,
         3,
-        6,
-        9
+        2,
+        1,
+        7
       ],
       "action_counts": [
-        8,
-        5,
-        5
+        0,
+        12,
+        6
       ],
-      "mean_variational_free_energy": 0.9845058454407586,
-      "mean_neg_efe": 1.1853936493948654,
+      "mean_variational_free_energy": 1.673485345310635,
+      "mean_neg_efe": 1.2670061472389433,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.2811
+      "runtime_seconds": 28.1048
     },
     "M30": {
       "code": "M30",
       "model_name": "Spiky-Specialist Team Assembly",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 16,
       "observation_counts": [
-        5,
         4,
-        7
+        4,
+        0,
+        5,
+        1,
+        2
       ],
       "action_counts": [
-        6,
-        1,
-        9
+        0,
+        5,
+        11
       ],
-      "mean_variational_free_energy": 1.0827698782086372,
-      "mean_neg_efe": 0.5538029260933399,
+      "mean_variational_free_energy": 1.6733735874295235,
+      "mean_neg_efe": -0.4916775105521083,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.2033
+      "runtime_seconds": 28.0168
     },
     "M31": {
       "code": "M31",
       "model_name": "Design-Partner Discovery Loop",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 12,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
+        1,
+        2,
+        1,
+        3,
+        1,
+        4
+      ],
+      "action_counts": [
         5,
         3,
         4
       ],
-      "action_counts": [
-        4,
-        3,
-        5
-      ],
-      "mean_variational_free_energy": 1.1613940745592117,
-      "mean_neg_efe": 0.6616632042245733,
+      "mean_variational_free_energy": 1.5930801580349605,
+      "mean_neg_efe": 1.2899221868978605,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.005
+      "runtime_seconds": 17.3424
     },
     "M32": {
       "code": "M32",
       "model_name": "Accountable-Cofounder Escalation",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 10,
       "observation_counts": [
-        2,
+        1,
         3,
-        5
+        2,
+        2,
+        0,
+        2
       ],
       "action_counts": [
-        5,
         0,
-        5
+        4,
+        6
       ],
-      "mean_variational_free_energy": 1.0272448241710663,
-      "mean_neg_efe": 0.9438264578580856,
+      "mean_variational_free_energy": 1.814796620607376,
+      "mean_neg_efe": 0.48335313647985456,
       "all_beliefs_valid": true,
-      "runtime_seconds": 1.9273
+      "runtime_seconds": 17.1596
     },
     "M33": {
       "code": "M33",
       "model_name": "Permissioned Seed-Round Matching",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
+        1,
         4,
-        5,
+        0,
+        3,
+        1,
         3
       ],
       "action_counts": [
@@ -931,251 +1089,30 @@
         8,
         0
       ],
-      "mean_variational_free_energy": 1.0346385190884273,
-      "mean_neg_efe": 0.7191541989644369,
+      "mean_variational_free_energy": 1.6587362786134083,
+      "mean_neg_efe": 1.1295860351787672,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0496
+      "runtime_seconds": 17.3008
     },
     "M34": {
       "code": "M34",
       "model_name": "Traction-First Seed Screen",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 14,
       "observation_counts": [
-        6,
-        3,
-        5
-      ],
-      "action_counts": [
-        0,
-        8,
-        6
-      ],
-      "mean_variational_free_energy": 1.1842466805662428,
-      "mean_neg_efe": 0.5434650512678283,
-      "all_beliefs_valid": true,
-      "runtime_seconds": 2.1451
-    },
-    "M35": {
-      "code": "M35",
-      "model_name": "Hiring-Manager Honeypot",
-      "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
-      "rendered": true,
-      "executed": true,
-      "simulation_success": true,
-      "num_timesteps": 16,
-      "observation_counts": [
-        5,
         4,
-        7
-      ],
-      "action_counts": [
-        0,
-        9,
-        7
-      ],
-      "mean_variational_free_energy": 1.027912225574255,
-      "mean_neg_efe": 0.5504485856120785,
-      "all_beliefs_valid": true,
-      "runtime_seconds": 2.2455
-    },
-    "M36": {
-      "code": "M36",
-      "model_name": "Revision-History Talent Signal",
-      "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
-      "rendered": true,
-      "executed": true,
-      "simulation_success": true,
-      "num_timesteps": 12,
-      "observation_counts": [
-        4,
-        3,
-        5
-      ],
-      "action_counts": [
-        0,
-        6,
-        6
-      ],
-      "mean_variational_free_energy": 1.0698364575703938,
-      "mean_neg_efe": 0.8013543180293508,
-      "all_beliefs_valid": true,
-      "runtime_seconds": 2.0474
-    },
-    "M37": {
-      "code": "M37",
-      "model_name": "Experience-Seeking Consumer Choice",
-      "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
-      "rendered": true,
-      "executed": true,
-      "simulation_success": true,
-      "num_timesteps": 12,
-      "observation_counts": [
-        5,
-        4,
-        3
-      ],
-      "action_counts": [
-        0,
-        4,
-        8
-      ],
-      "mean_variational_free_energy": 1.0908538500467937,
-      "mean_neg_efe": 0.7427945008708371,
-      "all_beliefs_valid": true,
-      "runtime_seconds": 2.0083
-    },
-    "M38": {
-      "code": "M38",
-      "model_name": "Imagine-to-Make Custom Product",
-      "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
-      "rendered": true,
-      "executed": true,
-      "simulation_success": true,
-      "num_timesteps": 10,
-      "observation_counts": [
-        5,
+        1,
         2,
-        3
-      ],
-      "action_counts": [
-        0,
-        7,
-        3
-      ],
-      "mean_variational_free_energy": 1.050510549545288,
-      "mean_neg_efe": 0.1733995576699575,
-      "all_beliefs_valid": true,
-      "runtime_seconds": 1.9102
-    },
-    "M39": {
-      "code": "M39",
-      "model_name": "Pre-Intent Proactive Commerce",
-      "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
-      "rendered": true,
-      "executed": true,
-      "simulation_success": true,
-      "num_timesteps": 12,
-      "observation_counts": [
-        4,
-        5,
-        3
-      ],
-      "action_counts": [
         1,
-        8,
-        3
-      ],
-      "mean_variational_free_energy": 1.1381171643733978,
-      "mean_neg_efe": 0.5701885480019782,
-      "all_beliefs_valid": true,
-      "runtime_seconds": 2.0153
-    },
-    "M40": {
-      "code": "M40",
-      "model_name": "Agentic Marketplace Mechanism",
-      "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
-      "rendered": true,
-      "executed": true,
-      "simulation_success": true,
-      "num_timesteps": 15,
-      "observation_counts": [
-        5,
-        5,
-        5
-      ],
-      "action_counts": [
-        6,
         1,
-        8
-      ],
-      "mean_variational_free_energy": 1.0889752109845479,
-      "mean_neg_efe": 0.07603186286158031,
-      "all_beliefs_valid": true,
-      "runtime_seconds": 2.1122
-    },
-    "M41": {
-      "code": "M41",
-      "model_name": "Tiny-Network Trust Filter",
-      "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
-      "rendered": true,
-      "executed": true,
-      "simulation_success": true,
-      "num_timesteps": 12,
-      "observation_counts": [
-        6,
-        5,
-        1
-      ],
-      "action_counts": [
-        5,
-        6,
-        1
-      ],
-      "mean_variational_free_energy": 0.9994318236907324,
-      "mean_neg_efe": 0.39655044343736434,
-      "all_beliefs_valid": true,
-      "runtime_seconds": 1.9755
-    },
-    "M42": {
-      "code": "M42",
-      "model_name": "Conversational Offline Marketplace",
-      "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
-      "rendered": true,
-      "executed": true,
-      "simulation_success": true,
-      "num_timesteps": 14,
-      "observation_counts": [
-        4,
-        5,
         5
       ],
       "action_counts": [
@@ -1183,122 +1120,387 @@
         10,
         4
       ],
-      "mean_variational_free_energy": 0.9851674799408231,
-      "mean_neg_efe": 0.40154651800791424,
+      "mean_variational_free_energy": 1.6434277083192552,
+      "mean_neg_efe": 0.7101670255263647,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.1067
+      "runtime_seconds": 13.4539
+    },
+    "M35": {
+      "code": "M35",
+      "model_name": "Hiring-Manager Honeypot",
+      "gnn_valid": true,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 3,
+      "rendered": true,
+      "executed": true,
+      "simulation_success": true,
+      "num_timesteps": 16,
+      "observation_counts": [
+        3,
+        2,
+        1,
+        4,
+        0,
+        6
+      ],
+      "action_counts": [
+        0,
+        7,
+        9
+      ],
+      "mean_variational_free_energy": 1.532148689031601,
+      "mean_neg_efe": 1.0333284760514896,
+      "all_beliefs_valid": true,
+      "runtime_seconds": 13.5222
+    },
+    "M36": {
+      "code": "M36",
+      "model_name": "Revision-History Talent Signal",
+      "gnn_valid": true,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 3,
+      "rendered": true,
+      "executed": true,
+      "simulation_success": true,
+      "num_timesteps": 12,
+      "observation_counts": [
+        3,
+        2,
+        0,
+        3,
+        0,
+        4
+      ],
+      "action_counts": [
+        0,
+        9,
+        3
+      ],
+      "mean_variational_free_energy": 1.6464841117461522,
+      "mean_neg_efe": 0.8975619913803207,
+      "all_beliefs_valid": true,
+      "runtime_seconds": 13.0994
+    },
+    "M37": {
+      "code": "M37",
+      "model_name": "Experience-Seeking Consumer Choice",
+      "gnn_valid": true,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 3,
+      "rendered": true,
+      "executed": true,
+      "simulation_success": true,
+      "num_timesteps": 12,
+      "observation_counts": [
+        2,
+        3,
+        1,
+        3,
+        0,
+        3
+      ],
+      "action_counts": [
+        0,
+        4,
+        8
+      ],
+      "mean_variational_free_energy": 1.6837583432594936,
+      "mean_neg_efe": 1.0240251960025892,
+      "all_beliefs_valid": true,
+      "runtime_seconds": 8.6422
+    },
+    "M38": {
+      "code": "M38",
+      "model_name": "Imagine-to-Make Custom Product",
+      "gnn_valid": true,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 3,
+      "rendered": true,
+      "executed": true,
+      "simulation_success": true,
+      "num_timesteps": 10,
+      "observation_counts": [
+        2,
+        2,
+        2,
+        0,
+        0,
+        4
+      ],
+      "action_counts": [
+        0,
+        7,
+        3
+      ],
+      "mean_variational_free_energy": 1.835059928894043,
+      "mean_neg_efe": 0.6440814738472302,
+      "all_beliefs_valid": true,
+      "runtime_seconds": 8.4625
+    },
+    "M39": {
+      "code": "M39",
+      "model_name": "Pre-Intent Proactive Commerce",
+      "gnn_valid": true,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 3,
+      "rendered": true,
+      "executed": true,
+      "simulation_success": true,
+      "num_timesteps": 12,
+      "observation_counts": [
+        4,
+        1,
+        4,
+        0,
+        3,
+        0
+      ],
+      "action_counts": [
+        1,
+        8,
+        3
+      ],
+      "mean_variational_free_energy": 1.4542599419752757,
+      "mean_neg_efe": 0.3245413816637463,
+      "all_beliefs_valid": true,
+      "runtime_seconds": 8.5103
+    },
+    "M40": {
+      "code": "M40",
+      "model_name": "Agentic Marketplace Mechanism",
+      "gnn_valid": true,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 4,
+      "rendered": true,
+      "executed": true,
+      "simulation_success": true,
+      "num_timesteps": 15,
+      "observation_counts": [
+        5,
+        2,
+        2,
+        1,
+        0,
+        5
+      ],
+      "action_counts": [
+        0,
+        0,
+        9,
+        6
+      ],
+      "mean_variational_free_energy": 1.4971651275952658,
+      "mean_neg_efe": 0.592796731988589,
+      "all_beliefs_valid": true,
+      "runtime_seconds": 8.2628
+    },
+    "M41": {
+      "code": "M41",
+      "model_name": "Tiny-Network Trust Filter",
+      "gnn_valid": true,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 4,
+      "rendered": true,
+      "executed": true,
+      "simulation_success": true,
+      "num_timesteps": 12,
+      "observation_counts": [
+        5,
+        1,
+        3,
+        1,
+        2,
+        0
+      ],
+      "action_counts": [
+        2,
+        0,
+        7,
+        3
+      ],
+      "mean_variational_free_energy": 1.663247634967168,
+      "mean_neg_efe": 0.36695900093764067,
+      "all_beliefs_valid": true,
+      "runtime_seconds": 8.1379
+    },
+    "M42": {
+      "code": "M42",
+      "model_name": "Conversational Offline Marketplace",
+      "gnn_valid": true,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 4,
+      "rendered": true,
+      "executed": true,
+      "simulation_success": true,
+      "num_timesteps": 14,
+      "observation_counts": [
+        3,
+        2,
+        1,
+        3,
+        1,
+        4
+      ],
+      "action_counts": [
+        0,
+        4,
+        6,
+        4
+      ],
+      "mean_variational_free_energy": 1.6321294946329934,
+      "mean_neg_efe": 0.9348008113780192,
+      "all_beliefs_valid": true,
+      "runtime_seconds": 8.2177
     },
     "M43": {
       "code": "M43",
       "model_name": "Lab-to-Media Distribution Funnel",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        6,
         3,
+        1,
+        2,
+        3,
+        0,
         3
       ],
       "action_counts": [
-        3,
-        6,
+        9,
+        0,
+        0,
         3
       ],
-      "mean_variational_free_energy": 1.012944718201955,
-      "mean_neg_efe": 0.3368237358000543,
+      "mean_variational_free_energy": 1.634389912088712,
+      "mean_neg_efe": 1.3060086627180378,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.004
+      "runtime_seconds": 2.724
     },
     "M44": {
       "code": "M44",
       "model_name": "Media-Cycle Position Tracker",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
-      "parsed_num_actions": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
+      "parsed_num_actions": 4,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        5,
         3,
+        1,
+        1,
+        3,
+        0,
         4
       ],
       "action_counts": [
         0,
-        3,
-        9
+        8,
+        4,
+        0
       ],
-      "mean_variational_free_energy": 1.0785467252135277,
-      "mean_neg_efe": -0.12024270411994722,
+      "mean_variational_free_energy": 1.68637315928936,
+      "mean_neg_efe": 0.7750918613746762,
       "all_beliefs_valid": true,
-      "runtime_seconds": 1.9975
+      "runtime_seconds": 2.635
     },
     "M45": {
       "code": "M45",
       "model_name": "Taste-Details Craft Loop",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        5,
         3,
-        4
+        1,
+        2,
+        3,
+        0,
+        3
       ],
       "action_counts": [
         3,
-        3,
-        6
+        2,
+        7
       ],
-      "mean_variational_free_energy": 1.1003069529930751,
-      "mean_neg_efe": 0.45006656150023144,
+      "mean_variational_free_energy": 1.7207652529080708,
+      "mean_neg_efe": 0.7358100828197267,
       "all_beliefs_valid": true,
-      "runtime_seconds": 2.0097
+      "runtime_seconds": 2.5847
     },
     "M46": {
       "code": "M46",
       "model_name": "Voice-to-Writing Thought Loop",
       "gnn_valid": true,
-      "variables": 12,
-      "connections": 11,
-      "parsed_num_states": 3,
-      "parsed_num_observations": 3,
+      "variables": 14,
+      "connections": 16,
+      "parsed_num_states": 6,
+      "parsed_num_observations": 6,
       "parsed_num_actions": 3,
       "rendered": true,
       "executed": true,
       "simulation_success": true,
       "num_timesteps": 12,
       "observation_counts": [
-        4,
-        4,
-        4
+        2,
+        2,
+        1,
+        3,
+        1,
+        3
       ],
       "action_counts": [
-        4,
-        1,
-        7
+        3,
+        0,
+        9
       ],
-      "mean_variational_free_energy": 1.0869733393192291,
-      "mean_neg_efe": 0.8142129422889816,
+      "mean_variational_free_energy": 1.7877714435259502,
+      "mean_neg_efe": 1.3405787783364456,
       "all_beliefs_valid": true,
-      "runtime_seconds": 1.9328
+      "runtime_seconds": 2.5709
     }
   }
 }

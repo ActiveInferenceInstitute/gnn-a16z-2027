@@ -4,7 +4,7 @@
     "file": "ideas/M20_ai-mathematical-modeling/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-hq08agnn",
+    "render_dir": "gnn-render-nvxrez9b",
     "artifact": "Model-Formulation_Search_Loop_pymdp.py"
   },
   "error": null,

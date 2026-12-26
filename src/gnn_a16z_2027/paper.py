@@ -86,14 +86,14 @@ FIG_AI_DASHBOARD = 2
 FIG_INTEROP_CHAINS = 3
 FIG_MODEL_OFFSET = 3
 PAPER_SLUG = "gnn-a16z-2027"
-PAPER_DATE = "2026-12-24"
-PAPER_VERSION = "5.0"
+PAPER_DATE = "2026-12-25"
+PAPER_VERSION = "6.0"
 PAPER_TITLE = (
     "Forty-Six Ideas as Formal Decision Models: A Reproducible GNN Corpus "
     "for a16z Big Ideas 2027"
 )
 PAPER_SUBTITLE = (
-    "A reproducible formal corpus of illustrative 3×3×3 categorical POMDPs; "
+    "A reproducible formal corpus of illustrative factored categorical POMDPs; "
     "not a forecast or empirical validation"
 )
 PAPER_AUTHOR = "Daniel Ari Friedman"
@@ -110,7 +110,7 @@ PAPER_KEYWORDS = [
     "interoperability",
 ]
 PAPER_DESCRIPTION = (
-    "A reproducible formal corpus of 46 illustrative 3x3x3 categorical POMDP "
+    "A reproducible formal corpus of 46 illustrative factored categorical POMDP "
     "models built with Generalized Notation Notation from a16z Big Ideas 2027."
 )
 NARRATIVE_FILES = [
@@ -619,12 +619,17 @@ def _section_errors(
     model = section.get("gnn_model") if isinstance(section.get("gnn_model"), dict) else {}
     if model.get("name") != idea.get("planned_model_name"):
         errs.append(f"{rel_path}: gnn_model.name does not match frozen planned_model_name")
-    if model.get("model_class") not in (None, "categorical_pomdp_3x3x3"):
-        errs.append(f"{rel_path}: gnn_model.model_class must be categorical_pomdp_3x3x3")
+    if model.get("model_class") not in (None, "factored_categorical_pomdp"):
+        errs.append(f"{rel_path}: gnn_model.model_class must be factored_categorical_pomdp")
     for key in ("hidden_states", "observations", "actions"):
         items = model.get(key)
-        if isinstance(items, list) and [x.get("index") for x in items if isinstance(x, dict)] != [0, 1, 2]:
-            errs.append(f"{rel_path}: gnn_model.{key} indices must be [0, 1, 2] in order")
+        if isinstance(items, list):
+            indices = [x.get("index") for x in items if isinstance(x, dict)]
+            if indices != list(range(len(items))):
+                errs.append(f"{rel_path}: gnn_model.{key} indices must be 0..{len(items) - 1} in order")
+    custom_elements = model.get("custom_elements")
+    if not isinstance(custom_elements, list) or not (4 <= len(custom_elements) <= 8):
+        errs.append(f"{rel_path}: gnn_model.custom_elements must contain 4-8 entries")
     horizon = model.get("horizon")
     if not isinstance(horizon, int) or isinstance(horizon, bool) or not 5 <= horizon <= 40:
         errs.append(f"{rel_path}: gnn_model.horizon must be an integer in 5..40")
@@ -645,6 +650,25 @@ def _check_int_list(value: Any, length: int, errs: list[str], label: str, *, non
         and all(isinstance(x, int) and not isinstance(x, bool) for x in value)
     ):
         errs.append(f"{label} must be a list of {length} integers")
+    elif nonnegative and any(x < 0 for x in value):
+        errs.append(f"{label} must contain nonnegative integers")
+
+
+def _check_int_list_range(
+    value: Any,
+    errs: list[str],
+    label: str,
+    *,
+    min_len: int = 2,
+    max_len: int = 4,
+    nonnegative: bool = True,
+) -> None:
+    if not (
+        isinstance(value, list)
+        and min_len <= len(value) <= max_len
+        and all(isinstance(x, int) and not isinstance(x, bool) for x in value)
+    ):
+        errs.append(f"{label} must be a list of {min_len}-{max_len} integers")
     elif nonnegative and any(x < 0 for x in value):
         errs.append(f"{label} must contain nonnegative integers")
 
@@ -698,9 +722,9 @@ def _validate_evidence_summary(data: Any, ideas: list[dict[str, Any]]) -> list[s
             if not isinstance(nt, int) or isinstance(nt, bool) or nt <= 0:
                 errs.append(f"{prefix}: models.{code}.num_timesteps must be a positive integer")
         if "action_counts" in entry:
-            _check_int_list(entry["action_counts"], 3, errs, f"{prefix}: models.{code}.action_counts", nonnegative=True)
+            _check_int_list_range(entry["action_counts"], errs, f"{prefix}: models.{code}.action_counts", min_len=2, max_len=4)
         if "observation_counts" in entry:
-            _check_int_list(entry["observation_counts"], 3, errs, f"{prefix}: models.{code}.observation_counts", nonnegative=True)
+            _check_int_list_range(entry["observation_counts"], errs, f"{prefix}: models.{code}.observation_counts", min_len=2, max_len=16)
         for key in ("mean_variational_free_energy", "mean_neg_efe", "runtime_seconds", "variables", "connections", "parsed_num_states", "parsed_num_observations", "parsed_num_actions"):
             if key in entry:
                 _check_number_or_int(entry[key], errs, f"{prefix}: models.{code}.{key}")
@@ -878,7 +902,7 @@ def _validate_ai_metrics(entry: Any, *, label: str, errs: list[str]) -> None:
             errs.append(f"{label}: missing required field '{key}'")
     counts = entry.get("action_counts")
     if "action_counts" in entry:
-        _check_int_list(counts, 3, errs, f"{label}.action_counts", nonnegative=True)
+        _check_int_list_range(counts, errs, f"{label}.action_counts", min_len=2, max_len=4)
     for key in (
         "action_entropy_normalized",
         "max_action_share",
@@ -900,8 +924,8 @@ def _validate_ai_metrics(entry: Any, *, label: str, errs: list[str]) -> None:
         )
     if "distinct_actions" in entry:
         da = entry["distinct_actions"]
-        if not isinstance(da, int) or isinstance(da, bool) or not 0 <= da <= 3:
-            errs.append(f"{label}.distinct_actions must be an integer in 0..3")
+        if not isinstance(da, int) or isinstance(da, bool) or not 0 <= da <= 4:
+            errs.append(f"{label}.distinct_actions must be an integer in 0..4")
     if "thresholds_passed" in entry and not isinstance(entry["thresholds_passed"], bool):
         errs.append(f"{label}.thresholds_passed must be a boolean")
     checks = entry.get("checks")
@@ -1122,11 +1146,21 @@ def _validate_state_contingency(data: Any, ideas: list[dict[str, Any]]) -> list[
         for key in ("grid_points", "optimal_action_counts", "optimal_action_fractions", "n_optimal_actions", "simplex_action_entropy_normalized", "best_ig_action_counts", "best_ig_action_fractions", "n_best_ig_actions", "observed_action_counts", "observed_distinct_actions", "observed_actions", "unused_actions", "grid_optimal_actions", "never_observed_but_optimal_on_grid", "grid_optimal_observed_fraction"):
             if key not in entry:
                 errs.append(f"{prefix}: models.{code} missing '{key}'")
-        _check_int_list(entry.get("optimal_action_counts"), 3, errs, f"{prefix}: models.{code}.optimal_action_counts", nonnegative=True)
-        _check_int_list(entry.get("best_ig_action_counts"), 3, errs, f"{prefix}: models.{code}.best_ig_action_counts", nonnegative=True)
-        _check_int_list(entry.get("observed_action_counts"), 3, errs, f"{prefix}: models.{code}.observed_action_counts", nonnegative=True)
+        _check_int_list_range(entry.get("optimal_action_counts"), errs, f"{prefix}: models.{code}.optimal_action_counts", min_len=2, max_len=4)
+        _check_int_list_range(entry.get("best_ig_action_counts"), errs, f"{prefix}: models.{code}.best_ig_action_counts", min_len=2, max_len=4)
+        _check_int_list_range(entry.get("observed_action_counts"), errs, f"{prefix}: models.{code}.observed_action_counts", min_len=2, max_len=4)
+        counts_lists = [
+            entry.get("optimal_action_counts"),
+            entry.get("best_ig_action_counts"),
+            entry.get("observed_action_counts"),
+            entry.get("optimal_action_fractions"),
+            entry.get("best_ig_action_fractions"),
+        ]
+        lengths = {len(lst) for lst in counts_lists if isinstance(lst, list)}
+        if len(lengths) > 1:
+            errs.append(f"{prefix}: models.{code} action count/fraction lists disagree in length ({sorted(lengths)})")
         gp = entry.get("grid_points")
-        if isinstance(gp, int) and isinstance(entry.get("optimal_action_counts"), list) and len(entry["optimal_action_counts"]) == 3:
+        if isinstance(gp, int) and isinstance(entry.get("optimal_action_counts"), list):
             if sum(entry["optimal_action_counts"]) != gp:
                 errs.append(f"{prefix}: models.{code}.optimal_action_counts does not sum to grid_points")
         nopt = entry.get("n_optimal_actions")
@@ -1215,17 +1249,29 @@ def _validate_worked_model(data: Any, code: str, number: int, rel_path: str) -> 
     for key in ("observation_index", "observation_label", "prior_D", "posterior_q0", "prior_predictive_expected_preference", "observed_preference_C_o0", "actions", "selected_action_index", "selected_action_label", "selected_action_is_highest_probability", "highest_policy_probability_action_index", "max_abs_efe_error", "max_abs_policy_probability_error", "interpretation"):
         if key not in t0:
             errs.append(f"{rel_path}: t0 missing '{key}'")
+    prior_d = t0.get("prior_D")
+    n_states = len(prior_d) if isinstance(prior_d, list) and len(prior_d) >= 2 else 3
+    actions = t0.get("actions")
+    if not (isinstance(actions, list) and 2 <= len(actions) <= 4):
+        errs.append(f"{rel_path}: t0.actions must be a list of 2-4 action rows")
+        return errs
+    n_actions = len(actions)
+    n_obs = 3
+    first_obs = actions[0].get("predicted_observation") if isinstance(actions[0], dict) else None
+    if isinstance(first_obs, list) and len(first_obs) >= 2:
+        n_obs = len(first_obs)
+    t1 = data.get("t1")
+    if isinstance(t1, dict):
+        t1_obs = t1.get("predicted_observation")
+        if isinstance(t1_obs, list) and len(t1_obs) >= 2:
+            n_obs = len(t1_obs)
     oi = t0.get("observation_index")
-    if not isinstance(oi, int) or isinstance(oi, bool) or not 0 <= oi <= 2:
-        errs.append(f"{rel_path}: t0.observation_index must be in 0..2")
-    _check_prob_vector(t0.get("prior_D"), 3, errs, f"{rel_path}: t0.prior_D")
-    _check_prob_vector(t0.get("posterior_q0"), 3, errs, f"{rel_path}: t0.posterior_q0")
+    if not isinstance(oi, int) or isinstance(oi, bool) or not 0 <= oi < n_obs:
+        errs.append(f"{rel_path}: t0.observation_index must be in 0..{n_obs - 1}")
+    _check_prob_vector(t0.get("prior_D"), n_states, errs, f"{rel_path}: t0.prior_D")
+    _check_prob_vector(t0.get("posterior_q0"), n_states, errs, f"{rel_path}: t0.posterior_q0")
     for key in ("prior_predictive_expected_preference", "observed_preference_C_o0", "max_abs_efe_error", "max_abs_policy_probability_error"):
         _check_number_or_int(t0.get(key), errs, f"{rel_path}: t0.{key}")
-    actions = t0.get("actions")
-    if not (isinstance(actions, list) and len(actions) == 3):
-        errs.append(f"{rel_path}: t0.actions must be a list of 3 action rows")
-        return errs
     for i, row in enumerate(actions):
         if not isinstance(row, dict):
             errs.append(f"{rel_path}: t0.actions[{i}] is not an object")
@@ -1235,46 +1281,54 @@ def _validate_worked_model(data: Any, code: str, number: int, rel_path: str) -> 
         for key in ("action_label", "predicted_next_state", "predicted_observation", "expected_utility", "info_gain", "neg_efe", "policy_probability", "pymdp_neg_efe", "pymdp_policy_probability"):
             if key not in row:
                 errs.append(f"{rel_path}: t0.actions[{i}] missing '{key}'")
-        for key in ("predicted_next_state", "predicted_observation"):
-            vec = row.get(key)
-            if not (isinstance(vec, list) and len(vec) == 3 and all(_as_float(x) is not None for x in vec)):
-                errs.append(f"{rel_path}: t0.actions[{i}].{key} must be three finite numbers")
+        vec = row.get("predicted_next_state")
+        if not (isinstance(vec, list) and len(vec) == n_states and all(_as_float(x) is not None for x in vec)):
+            errs.append(f"{rel_path}: t0.actions[{i}].predicted_next_state must be {n_states} finite numbers")
+        vec = row.get("predicted_observation")
+        if not (isinstance(vec, list) and len(vec) == n_obs and all(_as_float(x) is not None for x in vec)):
+            errs.append(f"{rel_path}: t0.actions[{i}].predicted_observation must be {n_obs} finite numbers")
         for key in ("expected_utility", "info_gain", "neg_efe", "policy_probability", "pymdp_neg_efe", "pymdp_policy_probability"):
             _check_number_or_int(row.get(key), errs, f"{rel_path}: t0.actions[{i}].{key}")
-        for key in ("expected_utility_terms", "info_gain_by_observation"):
-            vec = row.get(key)
-            if not (isinstance(vec, list) and len(vec) == 3 and all(_as_float(x) is not None for x in vec)):
-                errs.append(f"{rel_path}: t0.actions[{i}].{key} must be three finite numbers")
+        vec = row.get("expected_utility_terms")
+        if not (isinstance(vec, list) and len(vec) == n_obs and all(_as_float(x) is not None for x in vec)):
+            errs.append(f"{rel_path}: t0.actions[{i}].expected_utility_terms must be {n_obs} finite numbers")
+        vec = row.get("info_gain_by_observation")
+        if not (isinstance(vec, list) and len(vec) == n_obs and all(_as_float(x) is not None for x in vec)):
+            errs.append(f"{rel_path}: t0.actions[{i}].info_gain_by_observation must be {n_obs} finite numbers")
         terms = row.get("info_gain_terms")
         if not (
             isinstance(terms, list)
-            and len(terms) == 3
+            and len(terms) == n_states
             and all(
-                isinstance(inner, list) and len(inner) == 3 and all(_as_float(x) is not None for x in inner)
+                isinstance(inner, list) and len(inner) == n_obs and all(_as_float(x) is not None for x in inner)
                 for inner in terms
             )
         ):
-            errs.append(f"{rel_path}: t0.actions[{i}].info_gain_terms must be a 3x3 finite matrix")
+            errs.append(f"{rel_path}: t0.actions[{i}].info_gain_terms must be a {n_states}x{n_obs} finite matrix")
     selected = t0.get("selected_action_index")
-    if not isinstance(selected, int) or isinstance(selected, bool) or not 0 <= selected <= 2:
-        errs.append(f"{rel_path}: t0.selected_action_index must be in 0..2")
-    t1 = data.get("t1")
+    if not isinstance(selected, int) or isinstance(selected, bool) or not 0 <= selected < n_actions:
+        errs.append(f"{rel_path}: t0.selected_action_index must be in 0..{n_actions - 1}")
     if not isinstance(t1, dict):
         errs.append(f"{rel_path}: missing 't1' object")
     else:
         for key in ("action_index", "action_label", "observation_index", "observation_label", "predicted_next_state", "predicted_observation", "unnormalized_posterior", "posterior_q1", "pymdp_q1", "max_abs_belief_error", "interpretation"):
             if key not in t1:
                 errs.append(f"{rel_path}: t1 missing '{key}'")
-        for key in ("action_index", "observation_index"):
-            value = t1.get(key)
-            if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 2:
-                errs.append(f"{rel_path}: t1.{key} must be in 0..2")
-        for key in ("predicted_next_state", "predicted_observation", "unnormalized_posterior", "posterior_q1", "pymdp_q1"):
+        t1_action = t1.get("action_index")
+        if not isinstance(t1_action, int) or isinstance(t1_action, bool) or not 0 <= t1_action < n_actions:
+            errs.append(f"{rel_path}: t1.action_index must be in 0..{n_actions - 1}")
+        t1_obs = t1.get("observation_index")
+        if not isinstance(t1_obs, int) or isinstance(t1_obs, bool) or not 0 <= t1_obs < n_obs:
+            errs.append(f"{rel_path}: t1.observation_index must be in 0..{n_obs - 1}")
+        for key in ("predicted_next_state", "unnormalized_posterior", "posterior_q1", "pymdp_q1"):
             vec = t1.get(key)
-            if not (isinstance(vec, list) and len(vec) == 3 and all(_as_float(x) is not None for x in vec)):
-                errs.append(f"{rel_path}: t1.{key} must be three finite numbers")
+            if not (isinstance(vec, list) and len(vec) == n_states and all(_as_float(x) is not None for x in vec)):
+                errs.append(f"{rel_path}: t1.{key} must be {n_states} finite numbers")
+        vec = t1.get("predicted_observation")
+        if not (isinstance(vec, list) and len(vec) == n_obs and all(_as_float(x) is not None for x in vec)):
+            errs.append(f"{rel_path}: t1.predicted_observation must be {n_obs} finite numbers")
         for key in ("predicted_observation", "posterior_q1", "pymdp_q1"):
-            _check_prob_vector(t1.get(key), 3, errs, f"{rel_path}: t1.{key}")
+            _check_prob_vector(t1.get(key), n_obs if key == "predicted_observation" else n_states, errs, f"{rel_path}: t1.{key}")
         _check_number_or_int(t1.get("max_abs_belief_error"), errs, f"{rel_path}: t1.max_abs_belief_error")
     check = data.get("check")
     if not isinstance(check, dict):
@@ -1351,8 +1405,15 @@ def _validate_extracted(data: Any, code: str, rel_path: str) -> tuple[list[str],
     for key in ("model_name", "num_states", "num_observations", "num_actions"):
         if key not in d:
             errs.append(f"{rel_path}: data missing '{key}'")
-    if d.get("num_states") != 3 or d.get("num_observations") != 3 or d.get("num_actions") != 3:
-        errs.append(f"{rel_path}: expected 3x3x3 cardinalities")
+    if d.get("num_states") != len(D) or d.get("num_observations") != len(C) or d.get("num_actions") != len(E):
+        errs.append(
+            f"{rel_path}: cardinalities {d.get('num_states')}/{d.get('num_observations')}/{d.get('num_actions')} "
+            f"disagree with matrix shapes {len(D)}/{len(C)}/{len(E)}"
+        )
+    if not (2 <= len(D) <= 12 and 2 <= len(C) <= 12 and 2 <= len(E) <= 4):
+        errs.append(
+            f"{rel_path}: factored joint state/obs/action sizes {len(D)}/{len(C)}/{len(E)} outside contract"
+        )
     matrices = {"A": A, "B": B, "C": C, "D": D, "E": E}
     return errs, matrices
 
@@ -1375,15 +1436,23 @@ def _validate_simulation(data: Any, code: str, rel_path: str) -> list[str]:
         if not isinstance(arr, list) or len(arr) != t:
             errs.append(f"{rel_path}: {key} must have length {t}")
     actions = data.get("actions")
+    beliefs = data.get("beliefs")
+    policy = data.get("policy_posterior")
+    n_states = len(beliefs[0]) if isinstance(beliefs, list) and beliefs and isinstance(beliefs[0], list) else 0
+    n_actions = len(policy[0]) if isinstance(policy, list) and policy and isinstance(policy[0], list) else 0
+    if n_states < 2:
+        errs.append(f"{rel_path}: beliefs[0] must be a joint belief vector of length >= 2")
+    if not (2 <= n_actions <= 4):
+        errs.append(f"{rel_path}: policy_posterior rows must have length 2-4 (got {n_actions})")
     if isinstance(actions, list):
-        if any(not isinstance(a, int) or isinstance(a, bool) or not 0 <= a <= 2 for a in actions):
-            errs.append(f"{rel_path}: actions must be integers in 0..2")
-    for key in ("beliefs", "policy_posterior", "expected_free_energy"):
+        if any(not isinstance(a, int) or isinstance(a, bool) or not 0 <= a < max(n_actions, 2) for a in actions):
+            errs.append(f"{rel_path}: actions must be integers in 0..{max(n_actions, 2) - 1}")
+    for key, expected_len in (("beliefs", n_states), ("policy_posterior", n_actions), ("expected_free_energy", n_actions)):
         arr = data.get(key)
         if isinstance(arr, list):
             for idx, row in enumerate(arr):
-                if not (isinstance(row, list) and len(row) == 3 and all(_as_float(x) is not None for x in row)):
-                    errs.append(f"{rel_path}: {key}[{idx}] must contain three finite numbers")
+                if not (isinstance(row, list) and len(row) == expected_len and all(_as_float(x) is not None for x in row)):
+                    errs.append(f"{rel_path}: {key}[{idx}] must contain {expected_len} finite numbers")
                     break
     params = data.get("model_parameters")
     if isinstance(params, dict):
@@ -1406,7 +1475,7 @@ def _validate_model_summary(data: Any, code: str, rel_path: str) -> list[str]:
         if key not in data:
             errs.append(f"{rel_path}: missing '{key}'")
     if "action_counts" in data:
-        _check_int_list(data["action_counts"], 3, errs, f"{rel_path}: action_counts", nonnegative=True)
+        _check_int_list_range(data["action_counts"], errs, f"{rel_path}: action_counts", min_len=2, max_len=4)
     for key in ("mean_variational_free_energy", "mean_neg_efe", "runtime_seconds"):
         if key in data:
             _check_number_or_int(data[key], errs, f"{rel_path}: {key}")
@@ -1677,6 +1746,32 @@ def collect_data(root: Path, allow_partial: bool = False) -> PaperData:
     return data
 
 
+def _action_counts_for(actions: list[Any], n_actions: int) -> list[int]:
+    size = max(n_actions, (max((a for a in actions if isinstance(a, int)), default=-1) + 1), 2)
+    return [sum(1 for a in actions if a == i) for i in range(size)]
+
+
+def _hist_text(mapping: Any) -> str:
+    if not isinstance(mapping, dict) or not mapping:
+        return "n/a"
+    keys = sorted(str(k) for k in mapping)
+    if all(k.isdigit() for k in keys):
+        top = max(int(k) for k in keys)
+        return "/".join(str(mapping.get(str(i), "n/a")) for i in range(1, top + 1))
+    return "/".join(str(mapping.get(k, "n/a")) for k in keys)
+
+
+def _distinct_hist_text(counts: dict[str, Any]) -> str:
+    keys = sorted(
+        int(k.rsplit("_", 1)[1])
+        for k in counts
+        if isinstance(k, str) and k.startswith("distinct_actions_") and k.rsplit("_", 1)[1].isdigit()
+    )
+    if not keys:
+        return "n/a"
+    return "/".join(str(counts.get(f"distinct_actions_{k}", "n/a")) for k in keys)
+
+
 def _cross_check_inputs(data: PaperData) -> None:
     """Cheap consistency checks among committed evidence artifacts."""
     errs = data.consistency_errors
@@ -1713,12 +1808,14 @@ def _cross_check_inputs(data: PaperData) -> None:
     for code, sim in data.simulation_models.items():
         active_entry = active_models.get(code) if isinstance(active_models, dict) else None
         if isinstance(active_entry, dict) and isinstance(sim.get("actions"), list):
-            counts = [sim["actions"].count(i) for i in range(3)]
+            n_actions = len(active_entry.get("action_counts") or []) or (max(sim["actions"]) + 1 if sim["actions"] else 3)
+            counts = _action_counts_for(sim["actions"], n_actions)
             if "action_counts" in active_entry and counts != active_entry["action_counts"]:
                 errs.append(f"evidence/models/{code}/simulation.json action counts disagree with active_inference_summary.json")
         model_sum = data.model_summaries.get(code)
         if isinstance(model_sum, dict) and isinstance(sim.get("actions"), list):
-            counts = [sim["actions"].count(i) for i in range(3)]
+            n_actions = len(model_sum.get("action_counts") or []) or (max(sim["actions"]) + 1 if sim["actions"] else 3)
+            counts = _action_counts_for(sim["actions"], n_actions)
             if "action_counts" in model_sum and counts != model_sum["action_counts"]:
                 errs.append(f"evidence/models/{code}/simulation.json action counts disagree with models/{code}/summary.json")
     if isinstance(data.worked_summary, dict) and isinstance(data.worked_summary.get("per_model"), dict):
@@ -1864,7 +1961,8 @@ def _model_trace_stats(data: PaperData) -> dict[str, Any]:
         obs = sim.get("observations")
         if isinstance(acts, list):
             action_traces.add(tuple(acts))
-            counts = tuple(sorted((acts.count(index) for index in range(3)), reverse=True))
+            size = (max(acts) + 1) if acts else 2
+            counts = tuple(sorted((acts.count(index) for index in range(size)), reverse=True))
             count_profiles.add(counts)
         if isinstance(obs, list):
             observation_traces.add(tuple(obs))
@@ -1874,14 +1972,21 @@ def _model_trace_stats(data: PaperData) -> dict[str, Any]:
     identical_pairs = 0
     min_distance: float | None = None
     min_pair: tuple[str, str] | None = None
+    def _nested_diff(left: Any, right: Any) -> float:
+        if isinstance(left, (list, tuple)) and isinstance(right, (list, tuple)):
+            if len(left) != len(right):
+                return 1.0
+            return max((_nested_diff(x, y) for x, y in zip(left, right, strict=False)), default=0.0)
+        return abs(float(left) - float(right))
+
     for i, a in enumerate(codes):
         A1 = data.extracted_models[a]["A"]
         B1 = data.extracted_models[a]["B"]
         for b in codes[i + 1 :]:
             A2 = data.extracted_models[b]["A"]
             B2 = data.extracted_models[b]["B"]
-            dA = max(abs(A1[r][c] - A2[r][c]) for r in range(3) for c in range(3))
-            dB = max(abs(B1[u][r][c] - B2[u][r][c]) for u in range(3) for r in range(3) for c in range(3))
+            dA = _nested_diff(A1, A2)
+            dB = _nested_diff(B1, B2)
             d = max(dA, dB)
             if d == 0:
                 identical_pairs += 1
@@ -1915,10 +2020,10 @@ def _argmax_stats(data: PaperData) -> dict[str, Any]:
         actions = sim.get("actions") or []
         posteriors = sim.get("policy_posterior") or []
         for action, row in zip(actions, posteriors, strict=False):
-            if not (isinstance(row, list) and len(row) == 3 and isinstance(action, int)):
+            if not (isinstance(row, list) and len(row) >= 2 and isinstance(action, int)):
                 continue
             total += 1
-            best = max(range(3), key=lambda i: row[i])
+            best = max(range(len(row)), key=lambda i: row[i])
             if action != best:
                 mismatches += 1
             chosen_probs.append(float(row[action]))
@@ -2143,9 +2248,9 @@ def build_tables(data: PaperData) -> TableRegistry:
             else "n/a",
         ],
         [
-            "Distinct actions 1 / 2 / 3",
-            f"{bc.get('distinct_actions_1', 'n/a')} / {bc.get('distinct_actions_2', 'n/a')} / {bc.get('distinct_actions_3', 'n/a')}",
-            f"{rc.get('distinct_actions_1', 'n/a')} / {rc.get('distinct_actions_2', 'n/a')} / {rc.get('distinct_actions_3', 'n/a')}",
+            "Distinct-actions histogram",
+            _distinct_hist_text(bc).replace("/", " / "),
+            _distinct_hist_text(rc).replace("/", " / "),
             "see note",
         ],
         _pair_row("Mean normalized action entropy", "mean_action_entropy_normalized"),
@@ -2185,7 +2290,7 @@ def build_tables(data: PaperData) -> TableRegistry:
                 [
                     str(seed_key),
                     f"{block.get('thresholds_passed', 'n/a')} / {block.get('models', 'n/a')}",
-                    f"{hist.get('1', 0)}/{hist.get('2', 0)}/{hist.get('3', 0)}",
+                    _hist_text(hist),
                     _fmt(mean.get("action_entropy_normalized")),
                     _fmt(mean.get("max_action_share")),
                     _fmt(mean.get("preference_gain")),
@@ -2200,7 +2305,7 @@ def build_tables(data: PaperData) -> TableRegistry:
             [
                 "All",
                 f"{overall.get('thresholds_passed', 'n/a')}/{overall.get('model_seeds', 'n/a')}",
-                f"{ohist.get('1', 0)}/{ohist.get('2', 0)}/{ohist.get('3', 0)}",
+                _hist_text(ohist),
                 _fmt(omean.get("action_entropy_normalized")),
                 _fmt(omean.get("max_action_share")),
                 _fmt(omean.get("preference_gain")),
@@ -2211,7 +2316,7 @@ def build_tables(data: PaperData) -> TableRegistry:
         ms_note = (
             "Seeds 0–4 for all 46 models (230 model-seed runs); seed 0 is the design seed and seeds 1–4 are "
             "held-out probes. Means are across models; action-diversity columns are counts of models using "
-            "1 / 2 / 3 actions (All row: counts of model-seed runs)."
+            "1..k actions (All row: counts of model-seed runs)."
         )
     else:
         seed_rows = [["n/a", "n/a", "n/a", "n/a", "n/a", "n/a", "n/a", "n/a"]]
@@ -2220,7 +2325,7 @@ def build_tables(data: PaperData) -> TableRegistry:
         TableSpec(
             label="tab:multiseed",
             caption="Multi-seed robustness across seeds 0–4 (46 models).",
-            columns=["Seed", "All checks", "Dist. 1/2/3", "Mean H", "Max share", "Mean PG", "Mean IG", "ΔH belief"],
+            columns=["Seed", "All checks", "Dist. hist.", "Mean H", "Max share", "Mean PG", "Mean IG", "ΔH belief"],
             rows=seed_rows,
             align=["L", "R", "R", "R", "R", "R", "R", "R"],
             font="footnotesize",
@@ -2295,13 +2400,13 @@ def build_tables(data: PaperData) -> TableRegistry:
         sc_rows = [
             ["Grid points per model", str(agg.get("grid_points", "n/a"))],
             ["Models (n = 46)", str(agg.get("models", "n/a"))],
-            ["Policy-optimal actions 1 / 2 / 3", f"{hist.get('1', 0)} / {hist.get('2', 0)} / {hist.get('3', 0)}"],
-            ["Best-IG actions 1 / 2 / 3", f"{bighist.get('1', 0)} / {bighist.get('2', 0)} / {bighist.get('3', 0)}"],
+            ["Policy-optimal actions histogram", _hist_text(hist).replace("/", " / ")],
+            ["Best-IG actions histogram", _hist_text(bighist).replace("/", " / ")],
             ["Mean n policy-optimal actions", _fmt(agg.get("mean_n_optimal_actions"))],
             ["Mean simplex optimal-action entropy", _fmt(agg.get("mean_simplex_action_entropy_normalized"))],
             ["Mean n best-IG actions", _fmt(agg.get("mean_n_best_ig_actions"))],
             ["Tie points (total / models)", f"{agg.get('total_tie_points', 0)} / {len(agg.get('models_with_tie_points', []))}"],
-            ["Observed distinct actions 1 / 2 / 3", f"{ohist.get('1', 0)} / {ohist.get('2', 0)} / {ohist.get('3', 0)}"],
+            ["Observed distinct actions histogram", _hist_text(ohist).replace("/", " / ")],
             ["Mean grid-optimal observed fraction", _fmt(agg.get("mean_grid_optimal_observed_fraction"))],
             ["Models with unexercised grid-optimal action", ", ".join(unex) if unex else "none"],
             ["Observed but never grid-optimal", ", ".join(never) if never else "none"],
@@ -2336,18 +2441,18 @@ def build_tables(data: PaperData) -> TableRegistry:
                 [
                     str(group_name),
                     str(g.get("models", "n/a")),
-                    f"{h.get('1', 0)}/{h.get('2', 0)}/{h.get('3', 0)}",
+                    _hist_text(h),
                     _fmt(g.get("mean_n_optimal_actions")),
                     _fmt(g.get("mean_simplex_action_entropy_normalized")),
-                    f"{bh.get('1', 0)}/{bh.get('2', 0)}/{bh.get('3', 0)}",
-                    f"{oh.get('1', 0)}/{oh.get('2', 0)}/{oh.get('3', 0)}",
+                    _hist_text(bh),
+                    _hist_text(oh),
                 ]
             )
         tables.add(
             TableSpec(
                 label="tab:state-contingency-groups",
                 caption="Belief-simplex state-contingency by Big Ideas section group.",
-                columns=["Group", "Models", "n opt 1/2/3", "Mean n opt", "Mean simplex H", "Best IG 1/2/3", "Obs 1/2/3"],
+                columns=["Group", "Models", "n opt hist.", "Mean n opt", "Mean simplex H", "Best IG hist.", "Obs hist."],
                 rows=group_rows,
                 align=["L", "R", "R", "R", "R", "R", "R"],
                 font="footnotesize",
@@ -2562,7 +2667,7 @@ def build_tables(data: PaperData) -> TableRegistry:
             f"Seed-block mean per-edge range {_fmt(sb.get('mean_edge_range'))} (max {_fmt(sb.get('max_edge_range'))} "
             f"at {sb.get('max_edge_range_key', 'n/a')}); horizon mean per-edge range {_fmt(he.get('mean_edge_range'))} "
             f"(max {_fmt(he.get('max_edge_range'))} at {he.get('max_edge_range_key', 'n/a')}). Degenerate edges = "
-            "edges with rate 0 or 1; all are strictly between 0 and 1."
+            "edges with rate 0 or 1; " + _interop_strict_edge_sentence(isens)
         )
     else:
         is_rows = [["n/a"] * 7]
@@ -2589,8 +2694,8 @@ def build_tables(data: PaperData) -> TableRegistry:
             t0 = worked.get("t0", {})
             t1 = worked.get("t1", {}) if isinstance(worked.get("t1"), dict) else {}
             actions = t0.get("actions", [])
-            E = data.extracted_models[code].get("E", [0.0, 0.0, 0.0])
-            if isinstance(actions, list) and len(actions) == 3:
+            E = data.extracted_models[code].get("E", [])
+            if isinstance(actions, list) and 2 <= len(actions) <= 4:
                 labels = [str(a.get("action_label", f"u{i}")) for i, a in enumerate(actions) if isinstance(a, dict)]
                 sel = t0.get("selected_action_index")
                 def _act_diff(row: dict[str, Any], k1: str, k2: str) -> str:
@@ -2604,13 +2709,13 @@ def build_tables(data: PaperData) -> TableRegistry:
                     ["IG(u)"] + [_fmt(a.get("info_gain")) for a in actions],
                     ["IG by obs"] + [_vec(a.get("info_gain_by_observation")) for a in actions],
                     ["neg-EFE(u)"] + [_fmt(a.get("neg_efe")) for a in actions],
-                    ["Habit E[u]"] + [_fmt(E[i]) for i in range(3)],
+                    ["Habit E[u]"] + [_fmt(E[i]) if i < len(E) else "n/a" for i in range(len(actions))],
                     ["q(π=u)"] + [_fmt(a.get("policy_probability")) for a in actions],
                     ["PyMDP neg-EFE"] + [_fmt(a.get("pymdp_neg_efe")) for a in actions],
                     ["PyMDP q(π)"] + [_fmt(a.get("pymdp_policy_probability")) for a in actions],
                     ["|Δ neg-EFE|"] + [_act_diff(a, "neg_efe", "pymdp_neg_efe") for a in actions],
                     ["|Δ q(π)|"] + [_act_diff(a, "policy_probability", "pymdp_policy_probability") for a in actions],
-                    ["Selected"] + ["yes" if sel == i else "—" for i in range(3)],
+                    ["Selected"] + ["yes" if sel == i else "—" for i in range(len(actions))],
                 ]
                 t1_note = ""
                 if t1:
@@ -2637,9 +2742,9 @@ def build_tables(data: PaperData) -> TableRegistry:
                     TableSpec(
                         label=f"tab:worked-{code}",
                         caption=f"Worked t=0 policy calculation and t=1 belief update for Model {number} ({code}) — {name}.",
-                        columns=["Quantity", "u0", "u1", "u2"],
+                        columns=["Quantity"] + [f"u{i}" for i in range(len(actions))],
                         rows=work_rows,
-                        align=["L", "r", "r", "r"],
+                        align=["L"] + ["R"] * len(actions),
                         note=work_note,
                     )
                 )
@@ -2683,7 +2788,7 @@ def build_tables(data: PaperData) -> TableRegistry:
                 f"{rg.get('thresholds_passed', 'n/a')}/{rg.get('models', 'n/a')}"
             )
             counts = rg.get("distinct_actions_counts") if isinstance(rg.get("distinct_actions_counts"), dict) else {}
-            distinct_s = f"{counts.get('1', 0)}/{counts.get('2', 0)}/{counts.get('3', 0)}"
+            distinct_s = _hist_text(counts)
             if isinstance(bg, dict):
                 h_s = f"{_fmt(bg.get('mean_action_entropy_normalized'), 2)} → {_fmt(rg.get('mean_action_entropy_normalized'), 2)}"
                 ig_s = f"{_fmt(bg.get('mean_chosen_info_gain'), 2)} → {_fmt(rg.get('mean_chosen_info_gain'), 2)}"
@@ -2707,13 +2812,13 @@ def build_tables(data: PaperData) -> TableRegistry:
         TableSpec(
             label="tab:groups",
             caption="Section-group comparison of structured sections and active-inference evidence.",
-            columns=["Section group (codes)", "n", "Horizon", "Checks v1→v3", "Dist. 1/2/3", "H v1→v3", "IG v1→v3"],
+            columns=["Section group (codes)", "n", "Horizon", "Checks v1→v3", "Dist. hist.", "H v1→v3", "IG v1→v3"],
             rows=group_rows,
             align=["L", "r", "R", "R", "R", "R", "R"],
             font="footnotesize",
             note=(
                 "Checks = models meeting all four recorded checks (v1 → v3 refined, design seed). Horizon is median "
-                "(range) timesteps. Dist. = models using 1/2/3 actions. H = normalized action entropy; IG = mean "
+                "(range) timesteps. Dist. = histogram of distinct actions used. H = normalized action entropy; IG = mean "
                 "chosen state information gain in nats. Descriptive group summaries, not independent group "
                 "comparisons; models differ across groups and some matrix families share structure."
             ),
@@ -2809,7 +2914,7 @@ def build_figures(data: PaperData) -> dict[str, FigureSpec]:
     summary_captions = {
         "fig_corpus_map.png": (
             f"Corpus map of the {len(data.ideas)} models across the six section groups: Part 1 left (21 models), "
-            "Part 2 right (25 models). Each row gives `Mxx · ModelName` and `acts/3 · H · ΔC` (distinct actions of "
+            "Part 2 right (25 models). Each row gives `Mxx · ModelName` and `acts/N · H · ΔC` (distinct actions of "
             "3, normalized action entropy, preference gain in nats). Generated from evidence/models/Mxx/; illustrative "
             "diagnostics, not empirical forecasts."
         ),
@@ -2871,7 +2976,7 @@ def build_figures(data: PaperData) -> dict[str, FigureSpec]:
             f"\"{section.get('title', '')}\" by {contributors} "
             f"({team}), {section.get('part_title', '')}, {section.get('section', '')}. Evidence: "
             f"evidence/models/{code}/; GNN {gnn_version} (commit {_escape_md(gnn_commit)}); PyMDP {pymdp_version}. "
-            "Illustrative 3×3×3 model, not an empirical forecast."
+            "Illustrative factored POMDP model, not an empirical forecast."
         )
         png_rel = f"figures/models/{code}.png"
         pdf_rel = f"figures/models_pdf/{code}.pdf"
@@ -3235,17 +3340,30 @@ def model_figure_number(number: int) -> int:
 
 
 def _named_action_counts(section: dict[str, Any], counts: Any) -> str:
-    if not (isinstance(counts, list) and len(counts) == 3):
+    if not (isinstance(counts, list) and len(counts) >= 2):
         return _fmt_int_or_list(counts)
     actions = section.get("gnn_model", {}).get("actions", [])
     parts: list[str] = []
-    for i in range(3):
+    for i, count in enumerate(counts):
         name = ""
         if isinstance(actions, list) and i < len(actions) and isinstance(actions[i], dict):
             name = _norm_ws(actions[i].get("name", ""))
         label = f"u{i} {_escape_md(name)}" if name else f"u{i}"
-        parts.append(f"{label} = {counts[i]}")
+        parts.append(f"{label} = {count}")
     return "; ".join(parts)
+
+
+def _custom_elements_sentence(model: dict[str, Any]) -> str:
+    elements = model.get("custom_elements")
+    if not isinstance(elements, list) or not elements:
+        return ""
+    names = []
+    for element in elements:
+        if isinstance(element, dict) and element.get("name"):
+            names.append(f"{_escape_md(str(element.get('name')))} ({_escape_md(str(element.get('kind', '')))})")
+    if not names:
+        return ""
+    return f"Situation-specific custom elements ({len(names)}): " + "; ".join(names) + "."
 
 
 def _port_list(ports: Any) -> str:
@@ -3267,7 +3385,13 @@ def _triple_list(items: Any, prefix: str) -> str:
     out: list[str] = []
     for item in sorted(items, key=lambda x: x.get("index", 99) if isinstance(x, dict) else 99):
         if isinstance(item, dict):
-            out.append(f"{prefix}{item.get('index', '?')} {_escape_md(item.get('name', 'n/a'))}")
+            tag = item.get("gnn_name")
+            levels = item.get("levels")
+            if isinstance(tag, str) and isinstance(levels, list) and levels:
+                level_text = " / ".join(str(level) for level in levels)
+                out.append(f"{_escape_md(tag)} ({_escape_md(item.get('name', 'n/a'))}: {_escape_md(level_text)})")
+            else:
+                out.append(f"{prefix}{item.get('index', '?')} {_escape_md(item.get('name', 'n/a'))}")
     return "; ".join(out) if out else "n/a"
 
 
@@ -3400,10 +3524,11 @@ def _observed_run_paragraph(data: PaperData, section: dict[str, Any], code: str)
         timesteps = metrics.get("timesteps", "n/a")
         distinct = metrics.get("distinct_actions", "n/a")
         counts_named = _named_action_counts(section, metrics.get("action_counts"))
+        n_actions = len(metrics.get("action_counts") or []) or len(section.get("gnn_model", {}).get("actions") or []) or 3
         status = _criteria_status(active)
         bits.append(
             f"**Observed run (design seed 0).** On the {timesteps}-step rollout the refined model used "
-            f"{distinct} of 3 actions ({counts_named}); normalized action entropy "
+            f"{distinct} of {n_actions} actions ({counts_named}); normalized action entropy "
             f"{_fmt(metrics.get('action_entropy_normalized'))}, maximum single-action share "
             f"{_fmt(metrics.get('max_action_share'))}, preference gain {_fmt(metrics.get('preference_gain'))}, "
             f"mean chosen expected utility {_fmt(metrics.get('mean_chosen_expected_utility'))}, mean chosen "
@@ -3440,10 +3565,12 @@ def _observed_run_paragraph(data: PaperData, section: dict[str, Any], code: str)
             unex = scm.get("never_observed_but_optimal_on_grid")
             unex_s = ", ".join(f"u{x}" for x in unex) if isinstance(unex, list) and unex else "none"
             ginfo = _grid_info(data)
+            n_actions_grid = len(counts) if isinstance(counts, list) else len(scm.get("observed_action_counts") or []) or 3
             bits.append(
                 f"Belief-simplex grid ({scm.get('grid_points', ginfo['grid_points'])} points, "
-                f"γ = {_fmt(ginfo['gamma_default'], 0)}): policy-optimal counts u0/u1/u2 = {counts_s} "
-                f"(fractions {frac_s}); {scm.get('n_optimal_actions', 'n/a')} of 3 actions optimal somewhere; "
+                f"γ = {_fmt(ginfo['gamma_default'], 0)}): policy-optimal counts "
+                f"{'/'.join(f'u{i}' for i in range(n_actions_grid))} = {counts_s} "
+                f"(fractions {frac_s}); {scm.get('n_optimal_actions', 'n/a')} of {n_actions_grid} actions optimal somewhere; "
                 f"unexercised grid-optimal actions: {unex_s}."
             )
     losses = _sensitivity_model_losses(data, code)
@@ -3458,7 +3585,7 @@ def _observed_run_paragraph(data: PaperData, section: dict[str, Any], code: str)
     if isinstance(baseline, dict):
         bmetrics = baseline
         bits.append(
-            f"The v1 baseline used {bmetrics.get('distinct_actions', 'n/a')} of 3 actions "
+            f"The v1 baseline used {bmetrics.get('distinct_actions', 'n/a')} of {len(bmetrics.get('action_counts') or []) or 3} actions "
             f"({_named_action_counts(section, bmetrics.get('action_counts'))}), recorded checks: "
             f"{_criteria_status(bmetrics)}, normalized action entropy "
             f"{_fmt(bmetrics.get('action_entropy_normalized'))}, maximum single-action share "
@@ -3477,7 +3604,7 @@ def _worked_prose(worked: dict[str, Any] | None) -> str:
         )
     t0 = worked.get("t0") if isinstance(worked.get("t0"), dict) else {}
     actions = t0.get("actions") if isinstance(t0.get("actions"), list) else []
-    if len(actions) != 3:
+    if not (2 <= len(actions) <= 4):
         return "**Worked two-step example.** Worked-example evidence is incomplete for this build."
     t1 = worked.get("t1") if isinstance(worked.get("t1"), dict) else {}
     rows = [a for a in actions if isinstance(a, dict)]
@@ -3527,7 +3654,7 @@ def _ports_evaluation_paragraph(section: dict[str, Any]) -> str:
     return (
         f"**Ports and evaluation.** Consumes {_port_list(interop.get('consumes'))}; exposes "
         f"{_port_list(interop.get('exposes'))}. Evaluation: success = {_escape_md(success)}; failure = "
-        f"{_escape_md(failure)}. Limits: illustrative 3×3×3 formalization, not an empirical forecast or test of "
+        f"{_escape_md(failure)}. Limits: illustrative factored POMDP formalization, not an empirical forecast or test of "
         f"the theses ({n_limits} stated limits)."
     )
 
@@ -3564,7 +3691,9 @@ def render_model_subsection(
         f"{_sentence(_escape_md(_condense_preference(model.get('preference', ''))))} "
         f"{_sentence(_escape_md(_condense_prior(model.get('prior', ''))))} "
         f"{_sentence(_escape_md(_condense_dynamics(model.get('dynamics', ''))))} "
-        f"Key tradeoff: {_sentence(_escape_md(_condense_tradeoff(model.get('key_tradeoff', ''))))}"
+        f"Habit prior E: {_sentence(_escape_md(_condense_prior(model.get('habit', ''))))} "
+        f"Key tradeoff: {_sentence(_escape_md(_condense_tradeoff(model.get('key_tradeoff', ''))))} "
+        + _custom_elements_sentence(model)
     )
     blocks = [
         model_heading(number, code, name),
@@ -3588,9 +3717,8 @@ def render_model_subsection(
     fig = figures.get(f"fig:model-{code}")
     if fig is not None:
         blocks.append(
-            f"Figure {fig.number} shows the recorded matrices, closed-loop belief update, chosen-action EU/IG, and "
-            f"design-seed diagnostics for {name}; the caption lists the full state, observation, and action names and "
-            "provenance."
+            f"Figure {fig.number} shows recorded matrices, belief update, chosen-action EU/IG, and "
+            f"design-seed diagnostics for {name}; the caption lists full labels and provenance."
         )
         blocks.append(f"<!--GNNFIG:{fig.label}-->")
     return "\n\n".join(blocks).replace("deliberately dominated", "documented dominated")
@@ -3657,17 +3785,33 @@ def render_model_card(
     lines.append(f"- **Decision maker:** {model.get('decision_maker', '')}")
     lines.append(f"- **Horizon:** {model.get('horizon', '')}")
     for title, key in (
-        ("Hidden states", "hidden_states"),
-        ("Observations", "observations"),
+        ("Hidden state factors", "hidden_states"),
+        ("Observation modalities", "observations"),
         ("Actions", "actions"),
     ):
         lines.append(f"- **{title}:**")
         for item in model.get(key, []):
-            lines.append(f"  - `{item.get('index')}` **{item.get('name')}** — {item.get('meaning')}")
-    lines.append(f"- **Preference:** {model.get('preference', '')}")
-    lines.append(f"- **Dynamics:** {model.get('dynamics', '')}")
-    lines.append(f"- **Prior:** {model.get('prior', '')}")
+            levels = item.get("levels")
+            level_text = ""
+            if isinstance(levels, list) and levels:
+                level_text = f" · levels: {' / '.join(str(level) for level in levels)}"
+            gnn_name = item.get("gnn_name")
+            gnn_text = f" (`{gnn_name}`)" if isinstance(gnn_name, str) and gnn_name else ""
+            lines.append(f"  - `{item.get('index')}` **{item.get('name')}**{gnn_text}{level_text} — {item.get('meaning')}")
+    lines.append(f"- **Preference (C, modality log-preferences):** {model.get('preference', '')}")
+    lines.append(f"- **Dynamics (B, factor transitions):** {model.get('dynamics', '')}")
+    lines.append(f"- **Prior (D, factor priors):** {model.get('prior', '')}")
+    lines.append(f"- **Habit (E, action prior):** {model.get('habit', '')}")
     lines.append(f"- **Key tradeoff:** {model.get('key_tradeoff', '')}")
+    custom_elements = model.get("custom_elements") or []
+    if isinstance(custom_elements, list) and custom_elements:
+        lines.append("- **Custom situation elements:**")
+        for element in custom_elements:
+            if isinstance(element, dict):
+                lines.append(
+                    f"  - **{element.get('name', '')}** (`{element.get('kind', '')}`) — "
+                    f"{element.get('description', '')} *GNN mapping:* {element.get('gnn_mapping', '')}"
+                )
     lines.append("")
     scholarship = section.get("scholarship") if isinstance(section.get("scholarship"), dict) else {}
     lines.append("## Scholarship and modeling rationale")
@@ -3800,7 +3944,7 @@ def _action_diversity_counts(data: PaperData) -> tuple[Counter[int], int]:
         if not isinstance(entry, dict):
             continue
         ac = entry.get("action_counts")
-        if isinstance(ac, list) and len(ac) == 3 and all(isinstance(x, int) and not isinstance(x, bool) for x in ac):
+        if isinstance(ac, list) and 2 <= len(ac) <= 4 and all(isinstance(x, int) and not isinstance(x, bool) for x in ac):
             counts[sum(1 for x in ac if x > 0)] += 1
             n += 1
     return counts, n
@@ -4105,10 +4249,8 @@ def _render_results_design_seed(data: PaperData, tables: TableRegistry, figures:
     out.append("")
     if isinstance(baseline, dict):
         out.append(
-            f"Action diversity (single / two / three actions) moved from "
-            f"{bc.get('distinct_actions_1', 'n/a')} / {bc.get('distinct_actions_2', 'n/a')} / "
-            f"{bc.get('distinct_actions_3', 'n/a')} to {rc.get('distinct_actions_1', 'n/a')} / "
-            f"{rc.get('distinct_actions_2', 'n/a')} / {rc.get('distinct_actions_3', 'n/a')}, mean normalized action "
+            f"Action-breadth histograms moved from "
+            f"{_distinct_hist_text(bc).replace('/', ' / ')} to {_distinct_hist_text(rc).replace('/', ' / ')}, mean normalized action "
             f"entropy rose from {_fmt(bc.get('mean_action_entropy_normalized'))} to "
             f"{_fmt(rc.get('mean_action_entropy_normalized'))}, mean maximum single-action share fell from "
             f"{_fmt(bc.get('mean_max_action_share'))} to {_fmt(rc.get('mean_max_action_share'))}, and mean chosen "
@@ -4182,7 +4324,7 @@ def _render_results_multiseed(data: PaperData, tables: TableRegistry) -> list[st
         f"{models_all} of {overall.get('models', 'n/a')} models met them on every seed and "
         f"{models_any} met them on at least one seed; models failing any gate on any seed: {failing_s}; "
         f"failed-check counts across runs: {failure_text}. Across all runs the distinct-action histogram "
-        f"(1 / 2 / 3 actions) was {hist.get('1', 0)} / {hist.get('2', 0)} / {hist.get('3', 0)}."
+        f"was {_hist_text(hist).replace('/', ' / ')}."
     )
     out.append("")
     # Action diversity and belief-entropy range across seeds.
@@ -4335,10 +4477,10 @@ def _render_results_state_contingency(data: PaperData, tables: TableRegistry) ->
     mean_frac = _as_float(agg.get("mean_grid_optimal_observed_fraction"))
     unex = agg.get("models_unexercised_grid_optimal_actions") or []
     never = agg.get("models_with_never_optimal_on_grid_but_observed") or []
-    two_three = f"{hist.get('2', 0)} models with exactly two and {hist.get('3', 0)} with all three"
+    two_three = f"histogram {_hist_text(hist)}"
     out.append(
         f"Every model had at least two policy-optimal actions somewhere on the grid ({two_three}); the histogram of "
-        f"best-IG action counts (1 / 2 / 3) was {bighist.get('1', 0)} / {bighist.get('2', 0)} / {bighist.get('3', 0)}; "
+        f"best-IG action counts was {_hist_text(bighist)}; "
         f"total near-tie grid points were {agg.get('total_tie_points', 0)}. Every action observed in a seed-0 rollout "
         f"is policy-optimal on the grid (mean observed-fraction {_fmt(mean_frac)}); models with an observed action "
         f"never optimal on the grid: {', '.join(never) if isinstance(never, list) and never else 'none'}; models with "
@@ -4357,7 +4499,7 @@ def _render_results_state_contingency(data: PaperData, tables: TableRegistry) ->
                 else f" but leaves grid-optimal action(s) {m20_unex} unexercised at seed 0."
             )
             out.append(
-                "M20 (AI-assisted mathematical modeling) exercises all three actions at seed 0 "
+                "M20 (AI-assisted mathematical modeling) exercises all available actions at seed 0 "
                 f"(counts {counts}, grid-optimal n = {sc20.get('n_optimal_actions', 'n/a')})"
                 + m20_note
             )
@@ -4435,6 +4577,31 @@ def _render_results_paired(data: PaperData, tables: TableRegistry) -> list[str]:
     )
     out.append("")
     return out
+
+
+def _interop_strict_edge_sentence(isens: dict[str, Any] | None) -> str:
+    conds = isens.get("conditions", {}) if isinstance(isens, dict) else {}
+    if not isinstance(conds, dict) or not conds:
+        return "Degenerate edges (rate 0 or 1) were not reported."
+    total_edges = None
+    bad: list[str] = []
+    for name, cond in conds.items():
+        if not isinstance(cond, dict):
+            continue
+        summ = cond.get("summary") if isinstance(cond.get("summary"), dict) else {}
+        if total_edges is None and isinstance(summ.get("edges"), int):
+            total_edges = int(summ["edges"])
+        deg = summ.get("degenerate_edges")
+        if isinstance(deg, int) and deg > 0:
+            bad.append(f"{name.replace('_', ' ')} ({deg})")
+    edge_word = f"All {total_edges} chain-edge rates were" if total_edges else "Chain-edge rates were"
+    if not bad:
+        return f"{edge_word} strictly between 0 and 1 in every condition."
+    return (
+        f"{edge_word} strictly between 0 and 1 in every condition except "
+        + ", ".join(bad)
+        + " (number of degenerate edges with rate 0 or 1 in parentheses)."
+    )
 
 
 def _render_results_interop(data: PaperData, tables: TableRegistry, figures: dict[str, FigureSpec]) -> list[str]:
@@ -4522,8 +4689,7 @@ def _render_results_interop(data: PaperData, tables: TableRegistry, figures: dic
             f"substantial sampling spread: mean per-edge seed-block range {_fmt(sb.get('mean_edge_range'))} "
             f"(max {_fmt(sb.get('max_edge_range'))} for {sb.get('max_edge_range_key', 'n/a')}), horizon mean range "
             f"{_fmt(he.get('mean_edge_range'))} (max {_fmt(he.get('max_edge_range'))} for "
-            f"{he.get('max_edge_range_key', 'n/a')}). All 63 chain-edge rates remained strictly between 0 and 1 in "
-            "every condition."
+            f"{he.get('max_edge_range_key', 'n/a')}). " + _interop_strict_edge_sentence(isens)
         )
         out.append("")
     out.append(
@@ -4707,8 +4873,8 @@ def _two_three_action_sentence(data: PaperData) -> str:
             "illustrative dynamics."
         )
     return (
-        f"{hist.get('2', 'n/a')} of {agg.get('models', 'n/a')} models have exactly two policy-optimal actions on the "
-        f"grid and {hist.get('3', 'n/a')} have all three." + unused_detail
+        f"Across the {agg.get('models', 'n/a')} models the policy-optimal action-count histogram on the grid is "
+        f"{_hist_text(hist)}." + unused_detail
     )
 
 
@@ -4793,11 +4959,11 @@ def _remediation_details(data: PaperData) -> str:
         "each model card and manuscript subsection renders this rationale alongside the regenerated evidence. The "
         "scholarship block is qualitative reasoning and calibration planning, not empirical validation."
         "\n\n"
-        "What remains uncertain is not hidden. The models are illustrative hand-authored 3×3×3 POMDPs with no "
+        "What remains uncertain is not hidden. The models are illustrative hand-authored factored POMDPs with no "
         "empirical calibration; the five fixed seeds are not a population sample; the one-factor sensitivity screen "
         "is selected rather than exhaustive. " + _sensitivity_fragility_sentence(data) + " Across the corpus, "
         + _two_three_action_sentence(data) + " "
-        + (f"M20 now exercises all three actions at seed 0 (counts {m20_counts}). " if isinstance(m20_counts, list) else "")
+        + (f"M20 exercises all available actions at seed 0 (counts {m20_counts}). " if isinstance(m20_counts, list) else "")
         + _trace_limitation_sentence(data) + " "
         "Response rates are coarse paired-stream action-disagreement indicators under one horizon-1 engine and fixed "
         "chains, not causal effects or policy-distribution divergences; the PDF remains untagged (HTML is the "
@@ -4833,7 +4999,7 @@ def _front_matter(data: PaperData) -> str:
         "**Competing interests and non-endorsement.** The author is affiliated with the Active Inference "
         "Institute, which maintains Generalized Notation Notation (GNN), and co-authored the GNN notation and "
         "software. That is a material competing interest for a paper evaluating GNN; mitigations include the frozen "
-        "3×3×3 interface, the external GNN renderer and recorded evidence, regenerated v3 artifacts, and independent "
+        "factored GNN interface, the external GNN renderer and recorded evidence, regenerated v6 artifacts, and independent "
         "red-team reports. The author has no affiliation with Andreessen Horowitz; the source essays are cited as "
         "research material and this work is not sponsored by or endorsed by Andreessen Horowitz.\n\n"
         "**License.** Prose and documentation are CC BY 4.0; code and GNN model specifications are Apache-2.0; "
@@ -4866,11 +5032,8 @@ def _ai_abstract_sentence(data: PaperData) -> str:
         return (
             f"On the design seed 0, a structured v2/v3 refinement of the illustrative matrices raised the models "
             f"meeting all four recorded design checks from {bc.get('thresholds_passed', 'n/a')} to "
-            f"{rc.get('thresholds_passed', 'n/a')} of {rc.get('models', 'n/a')}, with action diversity "
-            f"(single/two/three) moving from {bc.get('distinct_actions_1', 'n/a')}/"
-            f"{bc.get('distinct_actions_2', 'n/a')}/{bc.get('distinct_actions_3', 'n/a')} to "
-            f"{rc.get('distinct_actions_1', 'n/a')}/{rc.get('distinct_actions_2', 'n/a')}/"
-            f"{rc.get('distinct_actions_3', 'n/a')} and mean normalized action entropy from "
+            f"{rc.get('thresholds_passed', 'n/a')} of {rc.get('models', 'n/a')}, with action-breadth histograms "
+            f"moving from {_distinct_hist_text(bc)} to {_distinct_hist_text(rc)} and mean normalized action entropy from "
             f"{_fmt(bc.get('mean_action_entropy_normalized'))} to {_fmt(rc.get('mean_action_entropy_normalized'))}."
         )
     return (
@@ -4919,10 +5082,7 @@ def _abstract_results(data: PaperData) -> str:
                 f"checks from {bc.get('thresholds_passed', 'n/a')} to {rc.get('thresholds_passed', 'n/a')} of "
                 f"{rc.get('models', 'n/a')} (one behavioral max-share criterion, an implied distinct-action "
                 f"statistic, and preference-gain/EFE-consistency sanity checks); action diversity "
-                f"(single/two/three) moved from {bc.get('distinct_actions_1', 'n/a')}/"
-                f"{bc.get('distinct_actions_2', 'n/a')}/{bc.get('distinct_actions_3', 'n/a')} to "
-                f"{rc.get('distinct_actions_1', 'n/a')}/{rc.get('distinct_actions_2', 'n/a')}/"
-                f"{rc.get('distinct_actions_3', 'n/a')}, mean normalized action entropy rose from "
+                f"moved from {_distinct_hist_text(bc)} to {_distinct_hist_text(rc)}, mean normalized action entropy rose from "
                 f"{_fmt(bc.get('mean_action_entropy_normalized'))} to "
                 f"{_fmt(rc.get('mean_action_entropy_normalized'))}, and mean chosen state information gain from "
                 f"{_fmt(bc.get('mean_chosen_info_gain'))} to {_fmt(rc.get('mean_chosen_info_gain'))} nats."
@@ -4937,8 +5097,8 @@ def _abstract_results(data: PaperData) -> str:
         parts.append(
             f"Across seeds 0–4, {overall.get('models_passing_all_seeds', 'n/a')} of {overall.get('models', 'n/a')} "
             f"models met all recorded checks on every seed ({overall.get('thresholds_passed', 'n/a')}/"
-            f"{overall.get('model_seeds', 'n/a')} model-seed runs; distinct actions 1/2/3 across runs "
-            f"{hist.get('1', 0)}/{hist.get('2', 0)}/{hist.get('3', 0)}), and the sign of mean belief-entropy "
+            f"{overall.get('model_seeds', 'n/a')} model-seed runs; distinct-actions histogram across runs "
+            f"{_hist_text(hist)}), and the sign of mean belief-entropy "
             "reduction varied by seed."
         )
     sc = data.state_contingency if isinstance(data.state_contingency, dict) else None
@@ -4949,7 +5109,7 @@ def _abstract_results(data: PaperData) -> str:
         parts.append(
             f"On a {agg.get('grid_points', ginfo['grid_points'])}-point belief simplex at "
             f"γ = {_fmt(ginfo['gamma_default'], 0)}, all {agg.get('models', 'n/a')} models had at least two "
-            f"policy-optimal actions and {h.get('3', 0)} had all three; every observed seed-0 action was grid-optimal."
+            f"policy-optimal actions (histogram {_hist_text(h)}); every observed seed-0 action was grid-optimal."
         )
     norm = data.normalized_metrics if isinstance(data.normalized_metrics, dict) else None
     if norm is not None and refined is not None and baseline is not None:
@@ -5020,7 +5180,7 @@ def _abstract_results(data: PaperData) -> str:
             f"and ranged {_fmt(min(cond_means)) if cond_means else 'n/a'}–{_fmt(max(cond_means)) if cond_means else 'n/a'} "
             f"across seed-block and horizon conditions (seed-block means {_fmt(_cm('shifted_seeds'))} and "
             f"{_fmt(_cm('third_seed_block'))}; T=12/T=48 means {_fmt(_cm('short_horizon'))} and {_fmt(_cm('long_horizon'))}); "
-            "all 63 edges remained strictly between 0 and 1. This is a mechanism check, not a causal effect."
+            + _interop_strict_edge_sentence(isens).replace("All ", "all ") + " This is a mechanism check, not a causal effect."
         )
     n_figs = _figures_count(data)
     if n_figs:
@@ -5075,8 +5235,8 @@ def _refined_conclusion_sentence(data: PaperData) -> str:
     )
     return (
         f"{rc.get('thresholds_passed', 'n/a')} of {rc.get('models', 'n/a')} models met all four recorded design "
-        f"checks on the design seed 0{baseline_clause}, and {rc.get('distinct_actions_3', 'n/a')} models used all "
-        f"three actions{ms_clause}"
+        f"checks on the design seed 0{baseline_clause}, with distinct-actions histogram {_distinct_hist_text(rc)}"
+        f"{ms_clause}"
     )
 
 
@@ -5104,8 +5264,7 @@ def _policy_diversity_discussion(data: PaperData) -> str:
         overall = ms.get("overall", {})
         hist = overall.get("distinct_actions_histogram", {})
         ms_sentence = (
-            f" Across seeds 0–4 the all-run distinct-action histogram was {hist.get('1', 0)}/{hist.get('2', 0)}/"
-            f"{hist.get('3', 0)} for one/two/three actions, and {overall.get('models_passing_all_seeds', 'n/a')} of "
+            f" Across seeds 0–4 the all-run distinct-action histogram was {_hist_text(hist)}, and {overall.get('models_passing_all_seeds', 'n/a')} of "
             f"{overall.get('models', 'n/a')} models met all recorded checks on every seed."
         )
     sc_sentence = ""
@@ -5114,13 +5273,12 @@ def _policy_diversity_discussion(data: PaperData) -> str:
         agg = sc.get("aggregates", {})
         h = agg.get("optimal_action_count_histogram", {})
         sc_sentence = (
-            f" Independently of the checks, the 231-point belief-simplex diagnostic found {h.get('3', 0)} models with "
-            f"all three actions policy-optimal somewhere and {h.get('2', 0)} with exactly two."
+            f" Independently of the checks, the 231-point belief-simplex diagnostic yielded a policy-optimal "
+            f"action-count histogram of {_hist_text(h)} across 1..k actions."
         )
     return base_sentence + (
-        f"After the v3 remediation, {rc.get('distinct_actions_1', 'n/a')} models use a single action, "
-        f"{rc.get('distinct_actions_2', 'n/a')} use two, and {rc.get('distinct_actions_3', 'n/a')} use all three on "
-        f"the design seed; mean normalized action entropy is {_fmt(rc.get('mean_action_entropy_normalized'))}, mean "
+        f"After the v6 factored redesign, the design-seed distinct-actions histogram is "
+        f"{_distinct_hist_text(rc)}; mean normalized action entropy is {_fmt(rc.get('mean_action_entropy_normalized'))}, mean "
         f"maximum single-action share is {_fmt(rc.get('mean_max_action_share'))}, and "
         f"{rc.get('thresholds_passed', 'n/a')} of {rc.get('models', 'n/a')} models meet all four recorded design "
         f"checks.{ms_sentence}{sc_sentence} The change is a belief-contingent redesign of illustrative matrices "
@@ -5173,7 +5331,7 @@ def _interop_rate_interpretation(data: PaperData) -> str:
     return (
         f"The default rate is modest and stable at the corpus level: across independent seed blocks the mean stayed "
         f"within a few thousandths of {_fmt_rate(rate)}, and horizon means at T = 12 and T = 48 were close to default; "
-        f"all 63 chain-edge rates stayed strictly between 0 and 1. Individual edges are much less precise (mean "
+        + _interop_strict_edge_sentence(isens).replace("All ", "all ") + " Individual edges are much less precise (mean "
         f"per-edge seed-block range {_fmt(sb.get('mean_edge_range'))}, max {_fmt(sb.get('max_edge_range'))} at "
         f"{sb.get('max_edge_range_key', 'n/a')}; horizon max {_fmt(he.get('max_edge_range'))} at "
         f"{he.get('max_edge_range_key', 'n/a')}), and chain-rank correlations are high across horizons "
@@ -5199,14 +5357,12 @@ def _ai_discussion_prose(data: PaperData) -> str:
     if bc:
         paragraphs.append(
             "**Matrix design as a design intervention, and what the checks measure.** The refinement redesigned the "
-            "illustrative A, B, C, D, and E matrices while keeping the frozen 3×3×3 GNN interface, section inventory, "
+            "illustrative A, B, C, D, and E matrices while keeping the frozen factored GNN interface, section inventory, "
             "ontology, and PyMDP pipeline unchanged. In v1 only "
             f"{bc.get('thresholds_passed', 'n/a')} of {bc.get('models', 'n/a')} models met all four recorded checks, "
-            f"with action histogram {bc.get('distinct_actions_1', 'n/a')}/{bc.get('distinct_actions_2', 'n/a')}/"
-            f"{bc.get('distinct_actions_3', 'n/a')} for one/two/three actions; after v3 remediation "
+            f"with action histogram {_distinct_hist_text(bc)}; after the v6 factored redesign "
             f"{rc.get('thresholds_passed', 'n/a')} of {rc.get('models', 'n/a')} models meet all four, with histogram "
-            f"{rc.get('distinct_actions_1', 'n/a')}/{rc.get('distinct_actions_2', 'n/a')}/"
-            f"{rc.get('distinct_actions_3', 'n/a')}. These checks are not four independent quality dimensions: "
+            f"{_distinct_hist_text(rc)}. These checks are not four independent quality dimensions: "
             "distinct actions ≥ 2 is implied by maximum single-action share ≤ 0.80 at these horizons, and "
             "preference gain > 0 and EFE recomputation consistency passed all 46 v1 models already. The change is "
             "therefore a documented post-hoc design intervention on illustrative priors, not a confirmatory test or "
@@ -5268,9 +5424,8 @@ def _ai_discussion_prose(data: PaperData) -> str:
             else "some observed seed-0 actions are never grid-optimal"
         )
         frags.append(
-            f"Independently of the checks, the belief-simplex diagnostic found {h.get('1', 0)}/"
-            f"{h.get('2', 0)}/{h.get('3', 0)} models with 1/2/3 policy-optimal actions (all 46 have at least two and "
-            f"{h.get('3', 0)} have all three); {observed_note} and {unex_note}."
+            f"Independently of the checks, the belief-simplex diagnostic gave policy-optimal action-count histogram "
+            f"{_hist_text(h)}; {observed_note} and {unex_note}."
         )
     if sens is not None:
         conds = sens.get("conditions", {})

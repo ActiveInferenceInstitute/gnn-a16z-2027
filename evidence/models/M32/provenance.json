@@ -1,37 +1,37 @@
 {
   "code": "M32",
   "model_file": "ideas/M32_agents-no-skin-in-game/model.gnn.md",
-  "model_file_sha256": "4fa6b2c3cec3f542ffd10b806576bda37ac84a0be168671383b9669d4b695ba9",
+  "model_file_sha256": "28b03e44f69b7ed5245fe3bdeb9c517f4da577ecaaac34cc7c64077b76acf297",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 6,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Accountable-Cofounder_Escalation_pymdp.py",
-    "artifact_sha256": "e878e7e75f48b53fd8c9e92df7fcb012d06e1d51aba954efa77d5793a66a75ed",
+    "artifact_sha256": "b40ad19da45482cc0c610e0a4141651cb12490c331cd921d28946996d89961d3",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 1.9273,
-    "artifact_sha256": "e878e7e75f48b53fd8c9e92df7fcb012d06e1d51aba954efa77d5793a66a75ed",
+    "runtime_seconds": 17.1596,
+    "artifact_sha256": "b40ad19da45482cc0c610e0a4141651cb12490c331cd921d28946996d89961d3",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

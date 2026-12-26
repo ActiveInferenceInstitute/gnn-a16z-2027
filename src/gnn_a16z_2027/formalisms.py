@@ -32,7 +32,7 @@ renderers; it does not attempt to be a general typesetting engine.
 
 Epistemic caveat
 ----------------
-Every model in this repository is an illustrative 3x3x3 categorical POMDP with
+Every model in this repository is an illustrative factored categorical POMDP with
 hand-authored prior matrices.  The gates and protocols below describe the
 internal design and evidence pipeline; they do not make the models empirical
 forecasts.
@@ -246,9 +246,9 @@ def _specs() -> list[dict[str, Any]]:
                 "vectors are rows or columns exactly as named below."
             ),
             "rows": (
-                ("$s \\in \\{0,1,2\\}$", "Hidden state index; three categorical states per model."),
-                ("$o \\in \\{0,1,2\\}$", "Observation index; three categorical observations per model."),
-                ("$u \\in \\{0,1,2\\}$", "Action index; three categorical actions per model."),
+                ("$s = (s_1,\\dots,s_F)$", "Joint hidden state over $F$ state factors; each factor has its own categorical levels."),
+                ("$o = (o_1,\\dots,o_M)$", "Joint observation over $M$ observation modalities; each modality has its own categorical outcomes."),
+                ("$u \\in \\{0,\\dots,A-1\\}$", "Action index for the single control factor; $A$ ranges from 2 to 4 across models."),
                 ("$\\pi$", "Policy variable; $q(\\pi=u)$ is the horizon-1 policy posterior."),
                 (
                     "$A[o,s] = P(o \\mid s)$",
@@ -263,8 +263,8 @@ def _specs() -> list[dict[str, Any]]:
                     "$C[o]$",
                     "Real log-preference over observations in nats; unnormalized, only differences matter.",
                 ),
-                ("$D[s]$", "Initial hidden-state prior; nonnegative and sums to 1."),
-                ("$E[u]$", "Habit/policy prior; nonnegative and sums to 1. Defaults to uniform $(1/3,1/3,1/3)$."),
+                ("$D[s]$", "Initial hidden-state prior over the joint state; nonnegative and sums to 1."),
+                ("$E[u]$", "Habit/policy prior over actions; nonnegative and sums to 1."),
                 ("$q_t(s)$", "Posterior belief after observing $o_t$; $q_0$ is posterior after the first observation."),
                 ("$q(s' \\mid u)$", "Predicted next-state distribution for action $u$ from the current belief."),
                 ("$q(o \\mid u)$", "Predicted observation distribution for action $u$."),
@@ -288,16 +288,20 @@ def _specs() -> list[dict[str, Any]]:
         {
             "id": "generative-model",
             "kind": "definition",
-            "title": "Generative model on the $3 \\times 3 \\times 3$ family",
+            "title": "Generative model on the factored categorical family",
             "statement_md": (
-                "The family is a categorical partially observable Markov decision process with "
-                "hidden states $s \\in \\{0,1,2\\}$, observations $o \\in \\{0,1,2\\}$, and actions "
-                "$u \\in \\{0,1,2\\}$. Its parameters are the initial-state prior $D[s]$, the "
-                "action-conditioned transition tensor $B[u,s',s] = P(s' \\mid s,u)$ (action slice, "
-                "rows next state, columns previous state), the likelihood $A[o,s] = P(o \\mid s)$ "
-                "(rows observation, columns state), the log-preference vector $C[o]$ in nats, and "
-                "the habit prior $E[u]$. Given an action sequence, the state-observation sample "
-                "path factorizes as [[eq:sample-path]], with the conditional independences in "
+                "The family is a factored categorical partially observable Markov decision process. "
+                "Each model declares $F$ state factors $s_f$ with levels $n_f$, $M$ observation "
+                "modalities $o_m$ with outcomes $m_m$, and one control factor with $A$ actions. Its "
+                "parameters are the factorized initial priors $D_f[s_f]$, the action-conditioned "
+                "factor transitions $B_f[u,s_f',s_f] = P(s_f' \\mid s_f,u)$ (action slice, rows next "
+                "state, columns previous state), the modality likelihoods "
+                "$A_m[o_m,\\mathbf{s}] = P(o_m \\mid s_1,\\dots,s_F)$ over all state factors, the "
+                "modality log-preferences $C_m[o_m]$ in nats, and the action habit prior $E[u]$. "
+                "The joint likelihood and transition are products over modalities and factors, "
+                "yielding joint matrices $A[o,s]$ and $B[u,s',s]$ used by evidence extraction and "
+                "simulation. Given an action sequence, the state-observation sample path factorizes "
+                "as [[eq:sample-path]], with the conditional independences in "
                 "[[eq:conditional-independence]]. Policies are not part of the generative model; "
                 "they are the variational posterior over actions in [[def:negative-efe-policy]]."
             ),
@@ -320,7 +324,7 @@ def _specs() -> list[dict[str, Any]]:
             ),
             "symbols": ("s", "o", "u", "A", "B", "C", "D", "E"),
             "caveat": (
-                "Every model in this repository is an illustrative 3x3x3 categorical POMDP with "
+                "Every model in this repository is an illustrative factored categorical POMDP with "
                 "hand-authored prior matrices, not an empirical forecast."
             ),
             "source_refs": (
@@ -350,15 +354,15 @@ def _specs() -> list[dict[str, Any]]:
                     "id": "initial-posterior",
                     "latex": (
                         "q_0(s) = \\frac{A[o_0,s]\\,D(s)}"
-                        "{\\sum_{s'=0}^{2} A[o_0,s']\\,D(s')}"
+                        "{\\sum_{s'} A[o_0,s']\\,D(s')}"
                     ),
                 },
                 {
                     "id": "propagated-posterior",
                     "latex": (
-                        "p_t(s) = \\sum_{s_{t-1}=0}^{2} B[u_{t-1}, s, s_{t-1}]\\,q_{t-1}(s_{t-1}), "
+                        "p_t(s) = \\sum_{s_{t-1}} B[u_{t-1}, s, s_{t-1}]\\,q_{t-1}(s_{t-1}), "
                         "\\qquad q_t(s) = \\frac{A[o_t,s]\\,p_t(s)}"
-                        "{\\sum_{s'=0}^{2} A[o_t,s']\\,p_t(s')}"
+                        "{\\sum_{s'} A[o_t,s']\\,p_t(s')}"
                     ),
                 },
             ),
@@ -389,19 +393,19 @@ def _specs() -> list[dict[str, Any]]:
                 {
                     "id": "predicted-state",
                     "latex": (
-                        "q(s' \\mid u) = \\sum_{s=0}^{2} B[u,s',s]\\,q(s)"
+                        "q(s' \\mid u) = \\sum_{s} B[u,s',s]\\,q(s)"
                     ),
                 },
                 {
                     "id": "predicted-observation",
                     "latex": (
-                        "q(o \\mid u) = \\sum_{s'=0}^{2} A[o,s']\\,q(s' \\mid u)"
+                        "q(o \\mid u) = \\sum_{s'} A[o,s']\\,q(s' \\mid u)"
                     ),
                 },
                 {
                     "id": "expected-utility",
                     "latex": (
-                        "EU(u) = \\sum_{o=0}^{2} q(o \\mid u)\\,C[o]"
+                        "EU(u) = \\sum_{o} q(o \\mid u)\\,C[o]"
                     ),
                 },
             ),
@@ -431,7 +435,7 @@ def _specs() -> list[dict[str, Any]]:
                 {
                     "id": "information-gain",
                     "latex": (
-                        "IG(u) = I(S';O) = \\sum_{s'=0}^{2}\\sum_{o=0}^{2} "
+                        "IG(u) = I(S';O) = \\sum_{s'}\\sum_{o} "
                         "q(s' \\mid u)\\,A[o,s']\\,"
                         "\\ln\\!\\left(\\frac{A[o,s']}{q(o \\mid u)}\\right)"
                     ),
@@ -440,7 +444,7 @@ def _specs() -> list[dict[str, Any]]:
                     "id": "entropy-decomposition",
                     "latex": (
                         "IG(u) = H\\big(q(s' \\mid u)\\big) - "
-                        "\\sum_{o=0}^{2} q(o \\mid u)\\,H\\big(q(s' \\mid u,o)\\big)"
+                        "\\sum_{o} q(o \\mid u)\\,H\\big(q(s' \\mid u,o)\\big)"
                     ),
                 },
                 {
@@ -469,8 +473,8 @@ def _specs() -> list[dict[str, Any]]:
                 "The one-step negative expected free energy under the PyMDP 1.0 sign convention "
                 "is [[eq:negative-efe]]: `neg-EFE(u) = EU(u) + IG(u) = -G(u)`. The policy "
                 "posterior is [[eq:policy-posterior]], with default precision $\\gamma = 16$ and "
-                "habit prior $E$; when $E$ is omitted the implementation uses the uniform "
-                "$(1/3,1/3,1/3)$. The numerically stable log-space form is "
+                "habit prior $E$; when $E$ is omitted the implementation uses a uniform prior over "
+                "the model's actions. The numerically stable log-space form is "
                 "[[eq:policy-log-softmax]]. PyMDP 1.0's historical `expected_free_energy` field "
                 "stores `neg-EFE` unchanged under its enabled utility and state-information "
                 "terms; it is not the risk-plus-ambiguity form of expected free energy."
@@ -486,7 +490,7 @@ def _specs() -> list[dict[str, Any]]:
                     "id": "policy-posterior",
                     "latex": (
                         "q(\\pi = u) = \\frac{E[u]\\,\\exp\\!\\big(\\gamma\\,"
-                        "\\mathrm{negEFE}(u)\\big)}{\\sum_{v=0}^{2} E[v]\\,"
+                        "\\mathrm{negEFE}(u)\\big)}{\\sum_{v} E[v]\\,"
                         "\\exp\\!\\big(\\gamma\\,\\mathrm{negEFE}(v)\\big)}"
                     ),
                 },
@@ -527,14 +531,14 @@ def _specs() -> list[dict[str, Any]]:
                 {
                     "id": "prior-predictive",
                     "latex": (
-                        "q_{\\mathrm{prior}}(o) = \\sum_{s=0}^{2} A[o,s]\\,D(s)"
+                        "q_{\\mathrm{prior}}(o) = \\sum_{s} A[o,s]\\,D(s)"
                     ),
                 },
                 {
                     "id": "preference-gain",
                     "latex": (
                         "PG = \\frac{1}{T}\\sum_{t=0}^{T-1} C[o_t] - "
-                        "\\sum_{o=0}^{2} q_{\\mathrm{prior}}(o)\\,C[o]"
+                        "\\sum_{o} q_{\\mathrm{prior}}(o)\\,C[o]"
                     ),
                 },
             ),
@@ -552,7 +556,8 @@ def _specs() -> list[dict[str, Any]]:
             "statement_md": (
                 "For a probability vector $p$ on $n$ categories, Shannon entropy and its "
                 "normalized form are [[eq:shannon-entropy]] and [[eq:normalized-entropy]], with "
-                "$0 \\ln 0 = 0$ and $n=3$ for actions, policies, and beliefs. The diagnostics use "
+                "$0 \\ln 0 = 0$, with $n$ the number of actions for action histograms and policies "
+                "and the joint state count for beliefs. The diagnostics use "
                 "the action histogram over a rollout, each timestep's policy posterior, and each "
                 "posterior belief vector. Belief-entropy reduction is "
                 "[[eq:belief-entropy-reduction]]; a negative value means uncertainty increased, "
@@ -665,14 +670,14 @@ def _specs() -> list[dict[str, Any]]:
                 {
                     "id": "t1-prediction",
                     "latex": (
-                        "p_1(s) = \\sum_{s_0=0}^{2} B[u_0, s, s_0]\\,q_0(s_0)"
+                        "p_1(s) = \\sum_{s_0} B[u_0, s, s_0]\\,q_0(s_0)"
                     ),
                 },
                 {
                     "id": "t1-posterior",
                     "latex": (
                         "q_1(s) = \\frac{A[o_1,s]\\,p_1(s)}"
-                        "{\\sum_{s'=0}^{2} A[o_1,s']\\,p_1(s')}"
+                        "{\\sum_{s'} A[o_1,s']\\,p_1(s')}"
                     ),
                 },
             ),
@@ -695,7 +700,7 @@ def _specs() -> list[dict[str, Any]]:
             "statement_md": (
                 "A model passes the v2 Active Inference design gates when its default seeded "
                 "rollout satisfies all four criteria:\n\n"
-                "1. Distinct actions at least 2 (stretch: all 3 actions used).\n"
+                "1. Distinct actions at least 2 (stretch: all available actions used).\n"
                 "2. Maximum single-action share at most 0.80 (stretch: at most 0.60).\n"
                 "3. Preference gain strictly greater than 0 ([[def:preference-gain]]).\n"
                 "4. EFE recomputation error at most $10^{-2}$ "
@@ -703,7 +708,7 @@ def _specs() -> list[dict[str, Any]]:
                 "The thresholds are the module constants `MIN_DISTINCT_ACTIONS = 2`, "
                 "`MAX_SINGLE_ACTION_SHARE = 0.80`, `MIN_PREFERENCE_GAIN = 0.0`, and "
                 "`MAX_EFE_RECOMPUTATION_ERROR = 1e-2` in `active_inference.py`. Stretch goals are "
-                "reported but not pass/fail: all three actions used, healthy normalized action "
+                "reported but not pass/fail: all available actions used, healthy normalized action "
                 "entropy, positive mean chosen information gain, and belief-entropy reduction or "
                 "maintained low uncertainty. These are design targets chosen after observing the "
                 "v1 baseline; they detect passive, single-action collapse, not empirical quality "
@@ -761,8 +766,8 @@ def _specs() -> list[dict[str, Any]]:
             "title": "Paired interoperability evaluation protocol",
             "statement_md": (
                 "For each chain and seed, the paired interoperability evaluation protocol is:\n\n"
-                "1. Parse every model's matrices from `InitialParameterization` and validate the "
-                "3x3x3 contract.\n"
+                "1. Parse every model's factorized parameters from `InitialParameterization`, compose the "
+                "joint matrices, and validate the factored POMDP contract.\n"
                 "2. Run each root generatively: $s_0 \\sim D$, $o_t \\sim A[:,s_t]$, an action from "
                 "the horizon-1 policy, then $s_{t+1} \\sim B[u_t,:,s_t]$.\n"
                 "3. For each coupled child with incoming edge $e$, set $o_t = m_e(u_t^{\\text{up}})$, "
@@ -1397,6 +1402,18 @@ def _fmt_vector(values: Sequence[float]) -> str:
     return "(" + ", ".join(f"{float(value):.6g}" for value in values) + ")"
 
 
+def _fmt_vector_compact(values: Sequence[float], max_items: int = 6) -> str:
+    vals = [float(value) for value in values]
+    if len(vals) <= max_items:
+        return _fmt_vector(vals)
+    head = vals[:3]
+    tail = vals[-2:]
+    return (
+        "(" + ", ".join(f"{v:.4g}" for v in head) + ", \\ldots, "
+        + ", ".join(f"{v:.4g}" for v in tail) + f") \\;[{len(vals)} entries]"
+    )
+
+
 def _label_items(items: Sequence[Mapping[str, Any]], prefix: str) -> tuple[str, ...]:
     labels = []
     for index, item in enumerate(items):
@@ -1410,10 +1427,27 @@ def _model_labels(section: Mapping[str, Any]) -> tuple[tuple[str, ...], tuple[st
     states = model.get("hidden_states") or ()
     observations = model.get("observations") or ()
     actions = model.get("actions") or ()
+
+    def factor_labels(items: Sequence[Mapping[str, Any]], prefix: str) -> tuple[str, ...]:
+        labels: list[str] = []
+        for index, item in enumerate(items):
+            if not isinstance(item, Mapping):
+                labels.append(f"{prefix}_{index} = {item}")
+                continue
+            tag = str(item.get("gnn_name") or f"{prefix}_{index}")
+            name = str(item.get("name") or "").strip()
+            levels = item.get("levels")
+            if isinstance(levels, Sequence) and not isinstance(levels, (str, bytes)) and levels:
+                size = int(item.get("size") or len(levels))
+                labels.append(f"{tag} ({name}, {size} levels)" if name else f"{tag} ({size} levels)")
+            else:
+                labels.append(f"{tag} = {name}" if name else tag)
+        return tuple(labels)
+
     return (
-        _label_items(states, "s"),
-        _label_items(observations, "o"),
-        _label_items(actions, "u"),
+        factor_labels(states, "s"),
+        factor_labels(observations, "o"),
+        factor_labels(actions, "u"),
     )
 
 
@@ -1456,10 +1490,21 @@ def model_equations_for(
         raise FormalismError("matrices must provide A, B, C, D, E") from exc
     validate_matrices(A, B, C, D, E)
     belief = [float(x) for x in (q0 if q0 is not None else D)]
-    if len(belief) != N_STATES:
-        raise FormalismError("q0 must have length 3")
+    n_states = len(D)
+    if len(belief) != n_states:
+        raise FormalismError(f"q0 must have length {n_states}")
+    n_obs = len(C)
+    n_actions = len(E)
     states, observations, actions = _model_labels(section)
     legend = states + observations + actions
+    action_names = [_action_name(section, index) for index in range(n_actions)]
+    if len(action_names) == 1:
+        action_text = f"`{action_names[0]}`"
+    else:
+        action_text = ", ".join(f"`{name}`" for name in action_names[:-1]) + f", and `{action_names[-1]}`"
+    s_max = n_states - 1
+    o_max = n_obs - 1
+    a_max = n_actions - 1
 
     equations = [
         ModelEquation(
@@ -1468,15 +1513,14 @@ def model_equations_for(
             label=f"eq:{code}.1",
             title="Prediction and observation prediction",
             latex_body=(
-                "q_{u}(s') = \\sum_{s=0}^{2} B[u,s',s]\\,q_0(s), \\qquad "
-                "q_{u}(o) = \\sum_{s'=0}^{2} A[o,s']\\,q_{u}(s'), \\qquad "
-                f"q_0 = {_fmt_vector(belief)}"
+                f"q_{{u}}(s') = \\sum_{{s=0}}^{{{s_max}}} B[u,s',s]\\,q_0(s), \\qquad "
+                f"q_{{u}}(o) = \\sum_{{s'=0}}^{{{s_max}}} A[o,s']\\,q_{{u}}(s'), \\qquad "
+                f"q_0 = {_fmt_vector_compact(belief)}"
             ),
             intro_md=(
-                f"At the evaluation belief $q_0$, action $u$ first predicts the next "
-                f"hidden state and then the observation. The three actions are "
-                f"`{_action_name(section, 0)}`, `{_action_name(section, 1)}`, and "
-                f"`{_action_name(section, 2)}`."
+                f"At the evaluation belief $q_0$ over {n_states} joint states, action $u$ first "
+                f"predicts the next hidden state and then the observation. The {n_actions} "
+                f"actions are {action_text}."
             ),
         ),
         ModelEquation(
@@ -1486,12 +1530,13 @@ def model_equations_for(
             title="Bayesian belief update",
             latex_body=(
                 "q_0(s) = \\frac{A[o_0,s]\\,D(s)}"
-                "{\\sum_{s'=0}^{2} A[o_0,s']\\,D(s')}, \\qquad "
-                "q_t(s) = \\frac{A[o_t,s]\\sum_{s_{t-1}=0}^{2} "
+                f"{{\\sum_{{s'=0}}^{{{s_max}}} A[o_0,s']\\,D(s')}}, \\qquad "
+                "q_t(s) = \\frac{A[o_t,s]\\sum_{s_{t-1}=0}^{"
+                f"{s_max}" + "} "
                 "B[u_{t-1},s,s_{t-1}]\\,q_{t-1}(s_{t-1})}"
-                "{\\sum_{s'=0}^{2} A[o_t,s']\\sum_{s_{t-1}=0}^{2} "
+                f"{{\\sum_{{s'=0}}^{{{s_max}}} A[o_t,s']\\sum_{{s_{{t-1}}=0}}^{{{s_max}}} "
                 "B[u_{t-1},s',s_{t-1}]\\,q_{t-1}(s_{t-1})}, \\qquad "
-                f"D = {_fmt_vector(D)}"
+                f"D = {_fmt_vector_compact(D)}"
             ),
             intro_md=(
                 "The first observation updates the prior $D$; later observations update "
@@ -1504,11 +1549,11 @@ def model_equations_for(
             label=f"eq:{code}.3",
             title="Expected utility",
             latex_body=(
-                "EU(u) = \\sum_{o=0}^{2} q_u(o)\\,C[o], \\qquad "
+                f"EU(u) = \\sum_{{o=0}}^{{{o_max}}} q_u(o)\\,C[o], \\qquad "
                 f"C = {_fmt_vector(C)}"
             ),
             intro_md=(
-                "The log-preference vector $C$ ranks the three observations; only "
+                f"The log-preference vector $C$ ranks the {n_obs} joint observations; only "
                 "differences of $C$ matter."
             ),
         ),
@@ -1518,7 +1563,7 @@ def model_equations_for(
             label=f"eq:{code}.4",
             title="Expected state information gain",
             latex_body=(
-                "IG(u) = \\sum_{s'=0}^{2}\\sum_{o=0}^{2} q_u(s')\\,A[o,s']\\,"
+                f"IG(u) = \\sum_{{s'=0}}^{{{s_max}}}\\sum_{{o=0}}^{{{o_max}}} q_u(s')\\,A[o,s']\\,"
                 "\\ln\\!\\left(\\frac{A[o,s']}{q_u(o)}\\right)"
             ),
             intro_md=(
@@ -1534,7 +1579,7 @@ def model_equations_for(
             latex_body=(
                 "\\mathrm{negEFE}(u) = EU(u) + IG(u), \\qquad "
                 "q(\\pi=u) = \\frac{E[u]\\exp\\!\\big(\\gamma\\,\\mathrm{negEFE}(u)\\big)}"
-                "{\\sum_{v=0}^{2} E[v]\\exp\\!\\big(\\gamma\\,\\mathrm{negEFE}(v)\\big)}, "
+                f"{{\\sum_{{v=0}}^{{{a_max}}} E[v]\\exp\\!\\big(\\gamma\\,\\mathrm{{negEFE}}(v)\\big)}}, "
                 f"\\qquad \\gamma = {_fmt_number(gamma)}, \\ E = {_fmt_vector(E)}"
             ),
             intro_md=(

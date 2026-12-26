@@ -1,4 +1,4 @@
-# Manuscript sources and build (v5.0)
+# Manuscript sources and build (v6.0)
 
 This directory holds the authored narrative sources for the IMRAD manuscript,
 the committed run-grounded figures, and (after a full build) the generated
@@ -10,12 +10,12 @@ Markdown, LaTeX, PDF, lightweight HTML, model cards, and hash manifest.
 | --- | --- |
 | `00_abstract.md` | Front matter and abstract; the results paragraph and analysis placeholders are interpolated from evidence by the builder. |
 | `01_introduction.md` | Problem, five research questions, four contributions, related work, and definitions. |
-| `02_methods.md` | Corpus provenance, GNN family, standalone protocol, auto-numbered formalisms, design checks and v3/v4/v5 analyses, interoperability, visualization/graphical abstracts/accessibility, reproducibility, and red-team remediation. |
+| `02_methods.md` | Corpus provenance, GNN family, standalone protocol, auto-numbered formalisms, design checks and v3/v4/v5/v6 analyses, interoperability, visualization/graphical abstracts/accessibility, reproducibility, and red-team remediation. |
 | `04_discussion.md` | Discussion, group comparison, response-rate interpretation, limitations, next steps, and scholarly positioning. |
 | `05_conclusion.md` | Conclusion. |
 | `06_data_and_code.md` | Data/code availability, reproduction commands, accessibility, author/competing-interest statements, citation audit, and licensing. |
 | `references.bib` | BibTeX bibliography resolved by pandoc `--citeproc` with author–date citations and an unnumbered reference list. |
-| `publication.json` | Canonical publication metadata: release 5.0.0, Zenodo concept DOI `10.5281/zenodo.25643073`, version DOI `10.5281/zenodo.25646329`, GitHub release, creators, and license. Read by the paper builder, graphical-abstract cover, manifest, and audit. |
+| `publication.json` | Canonical publication metadata: release 6.0.0, Zenodo concept DOI `10.5281/zenodo.25643073`, version DOI `10.5281/zenodo.25648136`, GitHub release `v6.0.0`, creators, and license. Read by the paper builder, graphical-abstract cover, manifest, and audit. |
 | `latex_preamble.tex` | Geometry, typography, tables, float placement, running heads, and dark-red hyperlink settings for the LaTeX/PDF output. |
 | `paper.css` | Stylesheet embedded in the HTML edition. |
 | `figures/` | 49 committed main-figure PNGs (`figures/fig_*.png`, `figures/models/Mxx.png`), 49 matching vector PDFs (`figures/pdf/fig_*.pdf`, `figures/models_pdf/Mxx.pdf`), and 47 full-page graphical abstract plates as PNG + vector PDF: `figures/graphical_abstract_cover.{png,pdf}` and `figures/abstracts/Mxx.{png,pdf}` (94 more files; 192 figure files total). Read-only inputs; do not hand-edit. |
@@ -84,7 +84,7 @@ exists only for development/tests and marks its outputs partial.
   `--embed-resources`, no base64); it embeds CSS inline, uses MathML for
   equations, and references `figures/...` relative to the output directory.
 - **Metadata:** consistent title, author (Daniel Ari Friedman), date
-  (`2026-12-24` from the frozen corpus), description, and seven keywords are
+  (`2026-12-24` from the frozen corpus extraction date), description, and seven keywords are
   written to YAML metadata, HTML meta/Highwire tags, and PDF `hypersetup`.
 
 ## Build (final)
@@ -125,13 +125,13 @@ Outputs written to `manuscript/` (or `--out-dir`):
   figures, and no base64 image data.
 - `gnn-a16z-2027.pdf` — compiled PDF containing the cover graphical abstract
   (page 1), 46 full-page idea graphical abstract plates (pages 2–47), the
-  contents/body, and the 49 vector main figures (381 pages in the reference
+  contents/body, and the 49 vector main figures (398 pages in the reference
   build).
 - `generated/models/Mxx.md` — full per-model Markdown cards with observed
   evidence, design intent, worked example, instantiated equations, and relative
   figure links.
 - `generated/manifest.json` — deterministic build manifest (`schema_version`
-  2.1, `paper_version` 5.0) recording SHA-256 hashes of every input (corpus, all
+  2.1, `paper_version` 6.0) recording SHA-256 hashes of every input (corpus, all
   46 sections and model files, narrative/support sources, every evidence JSON,
   all 98 main-figure files, and all 94 graphical abstract files: 538 inputs
   total), SHA-256 hashes of every deterministic text output (Markdown, LaTeX,

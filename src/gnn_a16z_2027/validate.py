@@ -10,7 +10,6 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 from . import gnn
-from .active_inference import validate_matrices as validate_active_matrices
 from .paths import (
     IDEAS_DIR,
     ROOT,
@@ -170,11 +169,32 @@ def validate_section_metadata(
         paras = [_norm_ws(p) for p in corpus_idea.get("paragraphs", [])]
         if not any(excerpt in p for p in paras):
             errs.append("source.excerpt is not a verbatim substring of any source paragraph")
-    # Semantic index ordering.
-    for key in ("hidden_states", "observations", "actions"):
-        items = section.get("gnn_model", {}).get(key, [])
-        if [x.get("index") for x in items] != [0, 1, 2]:
-            errs.append(f"gnn_model.{key} indices must be [0, 1, 2] in order")
+    # Semantic index ordering and factor/modality/action shape checks.
+    model = section.get("gnn_model", {}) if isinstance(section.get("gnn_model"), dict) else {}
+    for key, lo, hi in (("hidden_states", 2, 2), ("observations", 2, 4), ("actions", 2, 4)):
+        items = model.get(key, [])
+        if not isinstance(items, list) or not (lo <= len(items) <= hi):
+            errs.append(f"gnn_model.{key} must list {lo}-{hi} entries")
+            continue
+        if [x.get("index") for x in items] != list(range(len(items))):
+            errs.append(f"gnn_model.{key} indices must be 0..{len(items) - 1} in order")
+        for x in items:
+            if key in ("hidden_states", "observations"):
+                gnn_name = str(x.get("gnn_name", ""))
+                prefix = "s_" if key == "hidden_states" else "o_"
+                if not re.match(rf"^{prefix}[a-z][a-z0-9_]*$", gnn_name):
+                    errs.append(f"gnn_model.{key} gnn_name {gnn_name!r} must match {prefix}<snake_case>")
+                levels = x.get("levels", [])
+                if not isinstance(levels, list) or len(levels) != int(x.get("size", -1)):
+                    errs.append(f"gnn_model.{key} {gnn_name}: levels length must equal size")
+        names = [str(x.get("gnn_name", "")) for x in items if key != "actions"]
+        if key != "actions" and len(names) != len(set(names)):
+            errs.append(f"gnn_model.{key} gnn_name values must be unique")
+    custom = model.get("custom_elements", [])
+    if not isinstance(custom, list) or not (4 <= len(custom) <= 8):
+        errs.append("gnn_model.custom_elements must list 4-8 entries")
+    elif len({c.get("name") for c in custom if isinstance(c, dict)}) != len(custom):
+        errs.append("gnn_model.custom_elements names must be unique")
     return errs
 
 
@@ -198,7 +218,6 @@ def validate_gnn_text(path: Path, section: dict[str, Any]) -> tuple[list[str], d
     missing = [s for s in CANONICAL_SECTIONS if s not in secs]
     if missing:
         errs.append(f"model.gnn.md missing canonical sections: {missing}")
-    # Check order of those present using their positions in the file.
     positions = []
     for s in CANONICAL_SECTIONS:
         m = re.search(rf"^##\s+{re.escape(s)}\s*$", text, flags=re.M)
@@ -209,11 +228,12 @@ def validate_gnn_text(path: Path, section: dict[str, Any]) -> tuple[list[str], d
     extra = [s for s in secs if s not in CANONICAL_SECTIONS]
     if extra:
         errs.append(f"unexpected top-level sections: {extra}")
-    if secs.get("GNNSection") != REQUIRED_GNNSECTION_VALUE:
-        errs.append(f"GNNSection must be {REQUIRED_GNNSECTION_VALUE!r}")
+    gnnsection = secs.get("GNNSection")
+    if gnnsection not in ("ActInfFactored", "ActInfPOMDP"):
+        errs.append(f"GNNSection must be 'ActInfFactored' (or legacy 'ActInfPOMDP'), got {gnnsection!r}")
     if secs.get("GNNVersionAndFlags") != "GNN v1":
         errs.append("GNNVersionAndFlags must be 'GNN v1'")
-    model = section.get("gnn_model", {})
+    model = section.get("gnn_model", {}) if isinstance(section.get("gnn_model"), dict) else {}
     want_name = model.get("name")
     if secs.get("ModelName") != want_name:
         errs.append(f"ModelName {secs.get('ModelName')!r} != section gnn_model.name {want_name!r}")
@@ -225,51 +245,62 @@ def validate_gnn_text(path: Path, section: dict[str, Any]) -> tuple[list[str], d
     if not re.search(r"^Dynamic\s*$", time_body, flags=re.M):
         errs.append("Time must declare Dynamic")
     params = parse_model_parameters(secs.get("ModelParameters", ""))
-    if params.get("b_tensor_order") != "action_next_state_previous_state":
-        errs.append("ModelParameters.b_tensor_order must be action_next_state_previous_state")
-    for key, want in (
-        ("num_hidden_states", "3"),
-        ("num_obs", "3"),
-        ("num_actions", "3"),
-        ("num_timesteps", str(horizon)),
-    ):
-        if params.get(key) != want:
-            errs.append(f"ModelParameters.{key}={params.get(key)!r}, expected {want!r}")
-    # Ontology keys.
-    onto_body = secs.get("ActInfOntologyAnnotation", "")
-    onto_keys = {line.split("=", 1)[0].strip() for line in onto_body.splitlines() if "=" in line}
-    missing_onto = sorted(REQUIRED_ONTOLOGY_KEYS - onto_keys)
-    if missing_onto:
-        errs.append(f"ActInfOntologyAnnotation missing keys: {missing_onto}")
-    # Parameter symbols should all be present in A/B/C/D/E blocks.
-    init_body = secs.get("InitialParameterization", "")
-    for sym in ("A", "B", "C", "D", "E"):
-        if not re.search(rf"^{sym}\s*=", init_body, flags=re.M):
-            errs.append(f"InitialParameterization missing {sym}=...")
-    # Independent strict parsing/validation of numeric parameters (no GNN CLI).
-    try:
-        from .interop import parse_parameter_assignments
-
-        assignments = parse_parameter_assignments(init_body)
-    except Exception as exc:  # noqa: BLE001 - parser raises ModelParseError
-        errs.append(f"InitialParameterization parse error: {exc}")
+    if params.get("b_tensor_order") not in (None, "action_next_state_previous_state"):
+        errs.append(
+            "ModelParameters.b_tensor_order must be action_next_state_previous_state when declared"
+        )
+    if "num_timesteps" in params:
+        try:
+            if int(params["num_timesteps"]) != horizon:
+                errs.append(f"ModelParameters.num_timesteps={params['num_timesteps']!r}, expected {horizon!r}")
+        except ValueError:
+            errs.append("ModelParameters.num_timesteps must be an integer")
     else:
-        missing_assignments = [
-            sym for sym in ("A", "B", "C", "D", "E") if sym not in assignments
-        ]
-        if missing_assignments:
-            errs.append(f"InitialParameterization missing parameters: {missing_assignments}")
+        errs.append("ModelParameters must declare num_timesteps")
+    for key in ("num_hidden_states", "num_obs", "num_actions"):
+        if key not in params:
+            errs.append(f"ModelParameters must declare {key}")
         else:
             try:
-                validate_active_matrices(
-                    assignments["A"],
-                    assignments["B"],
-                    _unwrap_vector(assignments["C"]),
-                    _unwrap_vector(assignments["D"]),
-                    _unwrap_vector(assignments["E"]),
+                if int(params[key]) < 1:
+                    errs.append(f"ModelParameters.{key} must be positive")
+            except ValueError:
+                errs.append(f"ModelParameters.{key} must be an integer")
+    # Ontology annotation: must map the declared factor/modality/action variables.
+    onto_body = secs.get("ActInfOntologyAnnotation", "")
+    onto_keys = {line.split("=", 1)[0].strip() for line in onto_body.splitlines() if "=" in line}
+    if not onto_keys:
+        errs.append("ActInfOntologyAnnotation must contain variable mappings")
+    else:
+        for item in list(model.get("hidden_states", []) or []) + list(model.get("observations", []) or []):
+            gnn_name = str(item.get("gnn_name", ""))
+            if gnn_name and gnn_name not in onto_keys:
+                errs.append(f"ActInfOntologyAnnotation missing mapping for {gnn_name}")
+    # Independent factored/classic parse and matrix validation via interop.py.
+    try:
+        from .interop import ModelParseError, parse_model_file
+    except Exception as exc:  # pragma: no cover - internal import failure
+        errs.append(f"cannot import interop parser: {exc}")
+    else:
+        try:
+            parsed_model = parse_model_file(path)
+        except ModelParseError as exc:
+            errs.append(f"GNN matrix contract failed: {exc}")
+        else:
+            if parsed_model.n_actions != len(model.get("actions", []) or []):
+                errs.append(
+                    f"parsed action count {parsed_model.n_actions} != section actions {len(model.get('actions', []) or [])}"
                 )
-            except ValueError as exc:
-                errs.append(f"matrix validation failed: {exc}")
+            if model.get("hidden_states"):
+                want_factors = [str(x.get("gnn_name")) for x in model.get("hidden_states", [])]
+                have_factors = [str(x.get("gnn_name")) for x in parsed_model.factors]
+                if have_factors and have_factors != want_factors:
+                    errs.append(f"model state factors {have_factors} != section {want_factors}")
+            if model.get("observations"):
+                want_mods = [str(x.get("gnn_name")) for x in model.get("observations", [])]
+                have_mods = [str(x.get("gnn_name")) for x in parsed_model.modalities]
+                if have_mods and have_mods != want_mods:
+                    errs.append(f"model observation modalities {have_mods} != section {want_mods}")
     return errs, secs
 
 

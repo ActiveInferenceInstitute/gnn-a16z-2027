@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-26T03:49:47Z",
+  "generated_at": "2026-12-26T05:06:55Z",
   "source": {
     "gnn_version": "2026.12.16",
     "gnn_commit": "2a52a600b3b846574eb1885f2e726ac6265caa37",
     "pymdp_version": "1.0.5",
-    "evidence_summary_sha256": "3e21c5e47788de51bfd950aa666663a3226ec330cd6cf0292bc13e720c28e11f",
-    "evidence_generated_at": "2026-12-26T03:49:26Z",
-    "active_inference_summary_sha256": "835221964f8ec70b92777e9c4fdefc6ba9df1b43ee12c0ee2dfeedf3b92d0d44",
+    "evidence_summary_sha256": "0b04a35f22db7946211c9c0b5bb92967c11806ab59466b43ced29de36addf0d6",
+    "evidence_generated_at": "2026-12-26T05:06:20Z",
+    "active_inference_summary_sha256": "af3bd42fba71afd710342bd97f9713ca308a9b057eb472ffa0461d835e622470",
     "gamma_default": 16.0,
     "simplex_step": 0.05,
     "grid_points": 231,
@@ -38,41 +38,50 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        20,
-        180,
-        31
+        2,
+        187,
+        39,
+        3
       ],
       "optimal_action_fractions": [
-        0.08658008658008658,
-        0.7792207792207793,
-        0.1341991341991342
+        0.008658008658008658,
+        0.8095238095238095,
+        0.16883116883116883,
+        0.012987012987012988
       ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.6150932083807297,
+      "n_optimal_actions": 4,
+      "simplex_action_entropy_normalized": 0.41038785829075775,
       "best_ig_action_counts": [
-        17,
-        63,
-        151
+        26,
+        110,
+        3,
+        92
       ],
       "best_ig_action_fractions": [
-        0.0735930735930736,
-        0.2727272727272727,
-        0.6536796536796536
+        0.11255411255411256,
+        0.47619047619047616,
+        0.012987012987012988,
+        0.39826839826839827
       ],
-      "n_best_ig_actions": 3,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 4,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
-        8,
-        4
+        9,
+        2,
+        1
       ],
-      "observed_distinct_actions": 2,
+      "observed_distinct_actions": 3,
       "observed_actions": [
         1,
-        2
+        2,
+        3
       ],
       "unused_actions": [
         0
@@ -80,7 +89,8 @@
       "grid_optimal_actions": [
         0,
         1,
-        2
+        2,
+        3
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
@@ -89,10 +99,11 @@
       ],
       "observed_and_grid_optimal_actions": [
         1,
-        2
+        2,
+        3
       ],
-      "observed_grid_optimal_count": 2,
-      "grid_optimal_observed_fraction": 0.6666666666666666,
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 0.75,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M02": {
@@ -103,56 +114,68 @@
       "timesteps": 14,
       "grid_points": 231,
       "optimal_action_counts": [
-        59,
-        133,
-        39
+        0,
+        196,
+        12,
+        23
       ],
       "optimal_action_fractions": [
-        0.2554112554112554,
-        0.5757575757575758,
-        0.16883116883116883
+        0.0,
+        0.8484848484848485,
+        0.05194805194805195,
+        0.09956709956709957
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.8800099994196032,
+      "simplex_action_entropy_normalized": 0.37707667558996394,
       "best_ig_action_counts": [
-        97,
-        55,
-        79
+        84,
+        7,
+        113,
+        27
       ],
       "best_ig_action_fractions": [
-        0.4199134199134199,
-        0.23809523809523808,
-        0.341991341991342
+        0.36363636363636365,
+        0.030303030303030304,
+        0.48917748917748916,
+        0.11688311688311688
       ],
-      "n_best_ig_actions": 3,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
-      "all_actions_ever_optimal": true,
+      "all_actions_ever_optimal": false,
+      "n_actions": 4,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        4,
+        0,
         5,
+        4,
         5
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
-        0,
         1,
-        2
+        2,
+        3
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        0
+      ],
       "grid_optimal_actions": [
-        0,
         1,
-        2
+        2,
+        3
       ],
-      "grid_never_optimal_actions": [],
+      "grid_never_optimal_actions": [
+        0
+      ],
       "never_optimal_on_grid_but_observed": [],
       "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "observed_grid_optimal_count": 3,
       "grid_optimal_observed_fraction": 1.0,
@@ -166,36 +189,44 @@
       "timesteps": 16,
       "grid_points": 231,
       "optimal_action_counts": [
-        178,
-        42,
-        11
+        204,
+        9,
+        13,
+        5
       ],
       "optimal_action_fractions": [
-        0.7705627705627706,
-        0.18181818181818182,
-        0.047619047619047616
+        0.8831168831168831,
+        0.03896103896103896,
+        0.05627705627705628,
+        0.021645021645021644
       ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.5969043354984965,
+      "n_optimal_actions": 4,
+      "simplex_action_entropy_normalized": 0.3470445389213688,
       "best_ig_action_counts": [
-        7,
-        108,
-        116
+        19,
+        63,
+        42,
+        107
       ],
       "best_ig_action_fractions": [
-        0.030303030303030304,
-        0.4675324675324675,
-        0.5021645021645021
+        0.08225108225108226,
+        0.2727272727272727,
+        0.18181818181818182,
+        0.46320346320346323
       ],
-      "n_best_ig_actions": 3,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 4,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         5,
-        4,
-        7
+        2,
+        9,
+        0
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -203,22 +234,27 @@
         1,
         2
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        3
+      ],
       "grid_optimal_actions": [
         0,
         1,
-        2
+        2,
+        3
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [],
+      "never_observed_but_optimal_on_grid": [
+        3
+      ],
       "observed_and_grid_optimal_actions": [
         0,
         1,
         2
       ],
       "observed_grid_optimal_count": 3,
-      "grid_optimal_observed_fraction": 1.0,
+      "grid_optimal_observed_fraction": 0.75,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M04": {
@@ -229,59 +265,72 @@
       "timesteps": 14,
       "grid_points": 231,
       "optimal_action_counts": [
-        29,
-        93,
-        109
+        3,
+        149,
+        17,
+        62
       ],
       "optimal_action_fractions": [
-        0.12554112554112554,
-        0.4025974025974026,
-        0.47186147186147187
+        0.012987012987012988,
+        0.645021645021645,
+        0.0735930735930736,
+        0.2683982683982684
       ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.8931308273497088,
+      "n_optimal_actions": 4,
+      "simplex_action_entropy_normalized": 0.6378701124909995,
       "best_ig_action_counts": [
         0,
-        34,
-        197
+        17,
+        18,
+        196
       ],
       "best_ig_action_fractions": [
         0.0,
-        0.1471861471861472,
-        0.8528138528138528
+        0.0735930735930736,
+        0.07792207792207792,
+        0.8484848484848485
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 4,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        1,
+        0,
+        5,
         4,
-        9
+        5
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
-        0,
         1,
-        2
+        2,
+        3
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        0
+      ],
       "grid_optimal_actions": [
         0,
         1,
-        2
+        2,
+        3
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [],
+      "never_observed_but_optimal_on_grid": [
+        0
+      ],
       "observed_and_grid_optimal_actions": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "observed_grid_optimal_count": 3,
-      "grid_optimal_observed_fraction": 1.0,
+      "grid_optimal_observed_fraction": 0.75,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M05": {
@@ -292,36 +341,44 @@
       "timesteps": 18,
       "grid_points": 231,
       "optimal_action_counts": [
-        48,
-        113,
-        70
+        25,
+        10,
+        189,
+        7
       ],
       "optimal_action_fractions": [
-        0.2077922077922078,
-        0.48917748917748916,
-        0.30303030303030304
+        0.10822510822510822,
+        0.04329004329004329,
+        0.8181818181818182,
+        0.030303030303030304
       ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.9448809304411894,
+      "n_optimal_actions": 4,
+      "simplex_action_entropy_normalized": 0.46650008710320684,
       "best_ig_action_counts": [
-        48,
-        1,
-        182
+        23,
+        13,
+        10,
+        185
       ],
       "best_ig_action_fractions": [
-        0.2077922077922078,
-        0.004329004329004329,
-        0.7878787878787878
+        0.09956709956709957,
+        0.05627705627705628,
+        0.04329004329004329,
+        0.8008658008658008
       ],
-      "n_best_ig_actions": 3,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 4,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         9,
-        5,
-        4
+        1,
+        8,
+        0
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -329,22 +386,27 @@
         1,
         2
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        3
+      ],
       "grid_optimal_actions": [
         0,
         1,
-        2
+        2,
+        3
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [],
+      "never_observed_but_optimal_on_grid": [
+        3
+      ],
       "observed_and_grid_optimal_actions": [
         0,
         1,
         2
       ],
       "observed_grid_optimal_count": 3,
-      "grid_optimal_observed_fraction": 1.0,
+      "grid_optimal_observed_fraction": 0.75,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M06": {
@@ -355,48 +417,58 @@
       "timesteps": 20,
       "grid_points": 231,
       "optimal_action_counts": [
-        21,
-        174,
-        36
+        3,
+        162,
+        56,
+        10
       ],
       "optimal_action_fractions": [
-        0.09090909090909091,
-        0.7532467532467533,
-        0.15584415584415584
+        0.012987012987012988,
+        0.7012987012987013,
+        0.24242424242424243,
+        0.04329004329004329
       ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.6564015467742889,
+      "n_optimal_actions": 4,
+      "simplex_action_entropy_normalized": 0.5660439047912059,
       "best_ig_action_counts": [
-        122,
-        3,
-        106
+        80,
+        13,
+        9,
+        129
       ],
       "best_ig_action_fractions": [
-        0.5281385281385281,
-        0.012987012987012988,
-        0.4588744588744589
+        0.3463203463203463,
+        0.05627705627705628,
+        0.03896103896103896,
+        0.5584415584415584
       ],
-      "n_best_ig_actions": 3,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 4,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        9,
-        8,
-        3
+        5,
+        5,
+        6,
+        4
       ],
-      "observed_distinct_actions": 3,
+      "observed_distinct_actions": 4,
       "observed_actions": [
         0,
         1,
-        2
+        2,
+        3
       ],
       "unused_actions": [],
       "grid_optimal_actions": [
         0,
         1,
-        2
+        2,
+        3
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
@@ -404,9 +476,10 @@
       "observed_and_grid_optimal_actions": [
         0,
         1,
-        2
+        2,
+        3
       ],
-      "observed_grid_optimal_count": 3,
+      "observed_grid_optimal_count": 4,
       "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
@@ -418,101 +491,44 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        31,
-        110,
-        90
+        9,
+        140,
+        82,
+        0
       ],
       "optimal_action_fractions": [
-        0.1341991341991342,
-        0.47619047619047616,
-        0.38961038961038963
+        0.03896103896103896,
+        0.6060606060606061,
+        0.354978354978355,
+        0.0
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.9012124008631379,
+      "simplex_action_entropy_normalized": 0.5753372658076846,
       "best_ig_action_counts": [
-        21,
-        69,
-        141
+        14,
+        0,
+        40,
+        177
       ],
       "best_ig_action_fractions": [
-        0.09090909090909091,
-        0.2987012987012987,
-        0.6103896103896104
+        0.06060606060606061,
+        0.0,
+        0.17316017316017315,
+        0.7662337662337663
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
-      "all_actions_ever_optimal": true,
+      "all_actions_ever_optimal": false,
+      "n_actions": 4,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        0,
-        6,
-        6
-      ],
-      "observed_distinct_actions": 2,
-      "observed_actions": [
         1,
-        2
-      ],
-      "unused_actions": [
+        4,
+        7,
         0
-      ],
-      "grid_optimal_actions": [
-        0,
-        1,
-        2
-      ],
-      "grid_never_optimal_actions": [],
-      "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [
-        0
-      ],
-      "observed_and_grid_optimal_actions": [
-        1,
-        2
-      ],
-      "observed_grid_optimal_count": 2,
-      "grid_optimal_observed_fraction": 0.6666666666666666,
-      "observed_actions_grid_optimal_fraction": 1.0
-    },
-    "M08": {
-      "code": "M08",
-      "section": "The Company That Learns",
-      "part": 1,
-      "gamma": 16.0,
-      "timesteps": 12,
-      "grid_points": 231,
-      "optimal_action_counts": [
-        149,
-        44,
-        38
-      ],
-      "optimal_action_fractions": [
-        0.645021645021645,
-        0.19047619047619047,
-        0.1645021645021645
-      ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.8151876868228584,
-      "best_ig_action_counts": [
-        0,
-        64,
-        167
-      ],
-      "best_ig_action_fractions": [
-        0.0,
-        0.27705627705627706,
-        0.7229437229437229
-      ],
-      "n_best_ig_actions": 2,
-      "tie_points": 0,
-      "best_ig_tie_points": 0,
-      "all_actions_ever_optimal": true,
-      "tie_tolerance": 1e-09,
-      "observed_action_counts": [
-        5,
-        2,
-        5
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -520,13 +536,17 @@
         1,
         2
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        3
+      ],
       "grid_optimal_actions": [
         0,
         1,
         2
       ],
-      "grid_never_optimal_actions": [],
+      "grid_never_optimal_actions": [
+        3
+      ],
       "never_optimal_on_grid_but_observed": [],
       "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
@@ -538,6 +558,82 @@
       "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
+    "M08": {
+      "code": "M08",
+      "section": "The Company That Learns",
+      "part": 1,
+      "gamma": 16.0,
+      "timesteps": 12,
+      "grid_points": 231,
+      "optimal_action_counts": [
+        93,
+        125,
+        7,
+        6
+      ],
+      "optimal_action_fractions": [
+        0.4025974025974026,
+        0.5411255411255411,
+        0.030303030303030304,
+        0.025974025974025976
+      ],
+      "n_optimal_actions": 4,
+      "simplex_action_entropy_normalized": 0.6487618270401978,
+      "best_ig_action_counts": [
+        0,
+        19,
+        43,
+        169
+      ],
+      "best_ig_action_fractions": [
+        0.0,
+        0.08225108225108226,
+        0.18614718614718614,
+        0.7316017316017316
+      ],
+      "n_best_ig_actions": 3,
+      "tie_points": 0,
+      "best_ig_tie_points": 0,
+      "all_actions_ever_optimal": true,
+      "n_actions": 4,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
+      "tie_tolerance": 1e-09,
+      "observed_action_counts": [
+        4,
+        5,
+        0,
+        3
+      ],
+      "observed_distinct_actions": 3,
+      "observed_actions": [
+        0,
+        1,
+        3
+      ],
+      "unused_actions": [
+        2
+      ],
+      "grid_optimal_actions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "grid_never_optimal_actions": [],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [
+        2
+      ],
+      "observed_and_grid_optimal_actions": [
+        0,
+        1,
+        3
+      ],
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 0.75,
+      "observed_actions_grid_optimal_fraction": 1.0
+    },
     "M09": {
       "code": "M09",
       "section": "The Company That Learns",
@@ -546,36 +642,39 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        180,
-        45,
-        6
+        208,
+        16,
+        7
       ],
       "optimal_action_fractions": [
-        0.7792207792207793,
-        0.19480519480519481,
-        0.025974025974025976
+        0.9004329004329005,
+        0.06926406926406926,
+        0.030303030303030304
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.5532989191099454,
+      "simplex_action_entropy_normalized": 0.3507288865306828,
       "best_ig_action_counts": [
-        0,
-        33,
-        198
+        1,
+        46,
+        184
       ],
       "best_ig_action_fractions": [
-        0.0,
-        0.14285714285714285,
-        0.8571428571428571
+        0.004329004329004329,
+        0.19913419913419914,
+        0.7965367965367965
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        9,
-        2,
-        1
+        5,
+        4,
+        3
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -609,41 +708,50 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
+        33,
         91,
-        122,
-        18
+        0,
+        107
       ],
       "optimal_action_fractions": [
+        0.14285714285714285,
         0.3939393939393939,
-        0.5281385281385281,
-        0.07792207792207792
+        0.0,
+        0.46320346320346323
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.8219460883866858,
+      "simplex_action_entropy_normalized": 0.7223868892321997,
       "best_ig_action_counts": [
-        136,
-        30,
-        65
+        63,
+        94,
+        73,
+        1
       ],
       "best_ig_action_fractions": [
-        0.5887445887445888,
-        0.12987012987012986,
-        0.2813852813852814
+        0.2727272727272727,
+        0.4069264069264069,
+        0.31601731601731603,
+        0.004329004329004329
       ],
-      "n_best_ig_actions": 3,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
-      "all_actions_ever_optimal": true,
+      "all_actions_ever_optimal": false,
+      "n_actions": 4,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        6,
-        6,
-        0
+        3,
+        2,
+        0,
+        7
       ],
-      "observed_distinct_actions": 2,
+      "observed_distinct_actions": 3,
       "observed_actions": [
         0,
-        1
+        1,
+        3
       ],
       "unused_actions": [
         2
@@ -651,19 +759,20 @@
       "grid_optimal_actions": [
         0,
         1,
+        3
+      ],
+      "grid_never_optimal_actions": [
         2
       ],
-      "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [
-        2
-      ],
+      "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
         0,
-        1
+        1,
+        3
       ],
-      "observed_grid_optimal_count": 2,
-      "grid_optimal_observed_fraction": 0.6666666666666666,
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M11": {
@@ -674,31 +783,34 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        36,
-        140,
-        55
+        8,
+        154,
+        69
       ],
       "optimal_action_fractions": [
-        0.15584415584415584,
-        0.6060606060606061,
-        0.23809523809523808
+        0.03463203463203463,
+        0.6666666666666666,
+        0.2987012987012987
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.8509694328048005,
+      "simplex_action_entropy_normalized": 0.6805866941190044,
       "best_ig_action_counts": [
-        166,
-        1,
-        64
+        152,
+        3,
+        76
       ],
       "best_ig_action_fractions": [
-        0.7186147186147186,
-        0.004329004329004329,
-        0.27705627705627706
+        0.658008658008658,
+        0.012987012987012988,
+        0.329004329004329
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         2,
@@ -737,45 +849,47 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        20,
-        165,
-        46
+        4,
+        214,
+        13
       ],
       "optimal_action_fractions": [
-        0.08658008658008658,
-        0.7142857142857143,
-        0.19913419913419914
+        0.017316017316017316,
+        0.9264069264069265,
+        0.05627705627705628
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.7040969873490359,
+      "simplex_action_entropy_normalized": 0.27579107743235326,
       "best_ig_action_counts": [
-        0,
-        145,
-        86
+        2,
+        101,
+        128
       ],
       "best_ig_action_fractions": [
-        0.0,
-        0.6277056277056277,
-        0.3722943722943723
+        0.008658008658008658,
+        0.43722943722943725,
+        0.5541125541125541
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        0,
-        9,
-        3
+        1,
+        7,
+        4
       ],
-      "observed_distinct_actions": 2,
+      "observed_distinct_actions": 3,
       "observed_actions": [
+        0,
         1,
         2
       ],
-      "unused_actions": [
-        0
-      ],
+      "unused_actions": [],
       "grid_optimal_actions": [
         0,
         1,
@@ -783,15 +897,14 @@
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [
-        0
-      ],
+      "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
+        0,
         1,
         2
       ],
-      "observed_grid_optimal_count": 2,
-      "grid_optimal_observed_fraction": 0.6666666666666666,
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M13": {
@@ -802,31 +915,34 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        55,
-        132,
-        44
+        8,
+        191,
+        32
       ],
       "optimal_action_fractions": [
-        0.23809523809523808,
-        0.5714285714285714,
-        0.19047619047619047
+        0.03463203463203463,
+        0.8268398268398268,
+        0.13852813852813853
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.889595191167314,
+      "simplex_action_entropy_normalized": 0.4983665572249629,
       "best_ig_action_counts": [
-        82,
-        8,
-        141
+        104,
+        3,
+        124
       ],
       "best_ig_action_fractions": [
-        0.354978354978355,
-        0.03463203463203463,
-        0.6103896103896104
+        0.45021645021645024,
+        0.012987012987012988,
+        0.5367965367965368
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         6,
@@ -865,56 +981,68 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        42,
-        95,
-        94
+        0,
+        120,
+        38,
+        73
       ],
       "optimal_action_fractions": [
-        0.18181818181818182,
-        0.41125541125541126,
-        0.4069264069264069
+        0.0,
+        0.5194805194805194,
+        0.1645021645021645,
+        0.31601731601731603
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.9477850300878031,
+      "simplex_action_entropy_normalized": 0.722183373993484,
       "best_ig_action_counts": [
-        153,
-        0,
-        78
+        42,
+        3,
+        154,
+        32
       ],
       "best_ig_action_fractions": [
-        0.6623376623376623,
-        0.0,
-        0.33766233766233766
+        0.18181818181818182,
+        0.012987012987012988,
+        0.6666666666666666,
+        0.13852813852813853
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
-      "all_actions_ever_optimal": true,
+      "all_actions_ever_optimal": false,
+      "n_actions": 4,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        2,
-        3,
-        7
+        0,
+        5,
+        4,
+        3
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
-        0,
         1,
-        2
+        2,
+        3
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        0
+      ],
       "grid_optimal_actions": [
-        0,
         1,
-        2
+        2,
+        3
       ],
-      "grid_never_optimal_actions": [],
+      "grid_never_optimal_actions": [
+        0
+      ],
       "never_optimal_on_grid_but_observed": [],
       "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
-        0,
         1,
-        2
+        2,
+        3
       ],
       "observed_grid_optimal_count": 3,
       "grid_optimal_observed_fraction": 1.0,
@@ -928,36 +1056,39 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        74,
-        74,
-        83
+        172,
+        9,
+        50
       ],
       "optimal_action_fractions": [
-        0.3203463203463203,
-        0.3203463203463203,
-        0.3593073593073593
+        0.7445887445887446,
+        0.03896103896103896,
+        0.21645021645021645
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.9986352251587752,
+      "simplex_action_entropy_normalized": 0.6164930873183403,
       "best_ig_action_counts": [
-        26,
-        182,
-        23
+        15,
+        57,
+        159
       ],
       "best_ig_action_fractions": [
-        0.11255411255411256,
-        0.7878787878787878,
-        0.09956709956709957
+        0.06493506493506493,
+        0.24675324675324675,
+        0.6883116883116883
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        3,
-        4,
-        5
+        8,
+        1,
+        3
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -991,58 +1122,69 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        10,
-        100,
-        121
+        0,
+        0,
+        12,
+        219
       ],
       "optimal_action_fractions": [
-        0.04329004329004329,
-        0.4329004329004329,
-        0.5238095238095238
+        0.0,
+        0.0,
+        0.05194805194805195,
+        0.948051948051948
       ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.761941024807066,
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.14730760282640357,
       "best_ig_action_counts": [
-        3,
-        202,
-        26
+        4,
+        4,
+        134,
+        89
       ],
       "best_ig_action_fractions": [
-        0.012987012987012988,
-        0.8744588744588745,
-        0.11255411255411256
+        0.017316017316017316,
+        0.017316017316017316,
+        0.5800865800865801,
+        0.3852813852813853
       ],
-      "n_best_ig_actions": 3,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
-      "all_actions_ever_optimal": true,
+      "all_actions_ever_optimal": false,
+      "n_actions": 4,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        1,
-        7,
-        4
+        0,
+        0,
+        4,
+        8
       ],
-      "observed_distinct_actions": 3,
+      "observed_distinct_actions": 2,
       "observed_actions": [
-        0,
-        1,
-        2
+        2,
+        3
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        0,
+        1
+      ],
       "grid_optimal_actions": [
-        0,
-        1,
-        2
+        2,
+        3
       ],
-      "grid_never_optimal_actions": [],
+      "grid_never_optimal_actions": [
+        0,
+        1
+      ],
       "never_optimal_on_grid_but_observed": [],
       "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
-        0,
-        1,
-        2
+        2,
+        3
       ],
-      "observed_grid_optimal_count": 3,
+      "observed_grid_optimal_count": 2,
       "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
@@ -1055,35 +1197,38 @@
       "grid_points": 231,
       "optimal_action_counts": [
         0,
-        128,
-        103
+        183,
+        48
       ],
       "optimal_action_fractions": [
         0.0,
-        0.5541125541125541,
-        0.4458874458874459
+        0.7922077922077922,
+        0.2077922077922078
       ],
       "n_optimal_actions": 2,
-      "simplex_action_entropy_normalized": 0.6255886307633435,
+      "simplex_action_entropy_normalized": 0.4651475204212165,
       "best_ig_action_counts": [
-        0,
-        66,
-        165
+        28,
+        9,
+        194
       ],
       "best_ig_action_fractions": [
-        0.0,
-        0.2857142857142857,
-        0.7142857142857143
+        0.12121212121212122,
+        0.03896103896103896,
+        0.8398268398268398
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
-        4,
-        8
+        7,
+        5
       ],
       "observed_distinct_actions": 2,
       "observed_actions": [
@@ -1118,36 +1263,39 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        49,
-        126,
-        56
+        19,
+        183,
+        29
       ],
       "optimal_action_fractions": [
-        0.21212121212121213,
-        0.5454545454545454,
-        0.24242424242424243
+        0.08225108225108226,
+        0.7922077922077922,
+        0.12554112554112554
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.9130293721553148,
+      "simplex_action_entropy_normalized": 0.5921149730135519,
       "best_ig_action_counts": [
-        10,
-        194,
-        27
+        21,
+        207,
+        3
       ],
       "best_ig_action_fractions": [
-        0.04329004329004329,
-        0.8398268398268398,
-        0.11688311688311688
+        0.09090909090909091,
+        0.8961038961038961,
+        0.012987012987012988
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         1,
-        7,
-        4
+        8,
+        3
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -1181,45 +1329,47 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        82,
-        4,
-        145
+        48,
+        10,
+        173
       ],
       "optimal_action_fractions": [
-        0.354978354978355,
-        0.017316017316017316,
-        0.6277056277056277
+        0.2077922077922078,
+        0.04329004329004329,
+        0.7489177489177489
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.664655669644465,
+      "simplex_action_entropy_normalized": 0.6179994196662132,
       "best_ig_action_counts": [
-        86,
-        7,
-        138
+        43,
+        27,
+        161
       ],
       "best_ig_action_fractions": [
-        0.3722943722943723,
-        0.030303030303030304,
-        0.5974025974025974
+        0.18614718614718614,
+        0.11688311688311688,
+        0.696969696969697
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        5,
-        0,
+        4,
+        1,
         7
       ],
-      "observed_distinct_actions": 2,
+      "observed_distinct_actions": 3,
       "observed_actions": [
         0,
+        1,
         2
       ],
-      "unused_actions": [
-        1
-      ],
+      "unused_actions": [],
       "grid_optimal_actions": [
         0,
         1,
@@ -1227,15 +1377,14 @@
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [
-        1
-      ],
+      "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
         0,
+        1,
         2
       ],
-      "observed_grid_optimal_count": 2,
-      "grid_optimal_observed_fraction": 0.6666666666666666,
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M20": {
@@ -1246,36 +1395,39 @@
       "timesteps": 10,
       "grid_points": 231,
       "optimal_action_counts": [
-        94,
-        71,
-        66
+        26,
+        74,
+        131
       ],
       "optimal_action_fractions": [
-        0.4069264069264069,
-        0.30735930735930733,
-        0.2857142857142857
+        0.11255411255411256,
+        0.3203463203463203,
+        0.5670995670995671
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.9888953126246588,
+      "simplex_action_entropy_normalized": 0.8485175789795251,
       "best_ig_action_counts": [
-        85,
-        74,
-        72
+        80,
+        47,
+        104
       ],
       "best_ig_action_fractions": [
-        0.36796536796536794,
-        0.3203463203463203,
-        0.3116883116883117
+        0.3463203463203463,
+        0.20346320346320346,
+        0.45021645021645024
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        6,
+        4,
         3,
-        1
+        3
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -1310,35 +1462,38 @@
       "grid_points": 231,
       "optimal_action_counts": [
         0,
-        162,
-        69
+        164,
+        67
       ],
       "optimal_action_fractions": [
         0.0,
-        0.7012987012987013,
-        0.2987012987012987
+        0.70995670995671,
+        0.29004329004329005
       ],
       "n_optimal_actions": 2,
-      "simplex_action_entropy_normalized": 0.5550273762800416,
+      "simplex_action_entropy_normalized": 0.548137359710595,
       "best_ig_action_counts": [
-        89,
+        33,
         0,
-        142
+        198
       ],
       "best_ig_action_fractions": [
-        0.3852813852813853,
+        0.14285714285714285,
         0.0,
-        0.6147186147186147
+        0.8571428571428571
       ],
       "n_best_ig_actions": 2,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
-        11,
-        9
+        9,
+        11
       ],
       "observed_distinct_actions": 2,
       "observed_actions": [
@@ -1374,30 +1529,33 @@
       "grid_points": 231,
       "optimal_action_counts": [
         0,
-        106,
-        125
+        66,
+        165
       ],
       "optimal_action_fractions": [
         0.0,
-        0.4588744588744589,
-        0.5411255411255411
+        0.2857142857142857,
+        0.7142857142857143
       ],
       "n_optimal_actions": 2,
-      "simplex_action_entropy_normalized": 0.627847278799106,
+      "simplex_action_entropy_normalized": 0.5445684476282007,
       "best_ig_action_counts": [
-        0,
-        42,
-        189
+        3,
+        66,
+        162
       ],
       "best_ig_action_fractions": [
-        0.0,
-        0.18181818181818182,
-        0.8181818181818182
+        0.012987012987012988,
+        0.2857142857142857,
+        0.7012987012987013
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
@@ -1437,45 +1595,47 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        10,
-        149,
-        72
+        4,
+        96,
+        131
       ],
       "optimal_action_fractions": [
-        0.04329004329004329,
-        0.645021645021645,
-        0.3116883116883117
+        0.017316017316017316,
+        0.4155844155844156,
+        0.5670995670995671
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.7118964443439809,
+      "simplex_action_entropy_normalized": 0.6888857461168383,
       "best_ig_action_counts": [
-        127,
-        0,
-        104
+        37,
+        10,
+        184
       ],
       "best_ig_action_fractions": [
-        0.5497835497835498,
-        0.0,
-        0.45021645021645024
+        0.16017316017316016,
+        0.04329004329004329,
+        0.7965367965367965
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 8,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        0,
-        9,
-        3
+        4,
+        3,
+        5
       ],
-      "observed_distinct_actions": 2,
+      "observed_distinct_actions": 3,
       "observed_actions": [
+        0,
         1,
         2
       ],
-      "unused_actions": [
-        0
-      ],
+      "unused_actions": [],
       "grid_optimal_actions": [
         0,
         1,
@@ -1483,15 +1643,14 @@
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [
-        0
-      ],
+      "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
+        0,
         1,
         2
       ],
-      "observed_grid_optimal_count": 2,
-      "grid_optimal_observed_fraction": 0.6666666666666666,
+      "observed_grid_optimal_count": 3,
+      "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M24": {
@@ -1503,35 +1662,38 @@
       "grid_points": 231,
       "optimal_action_counts": [
         0,
-        207,
-        24
+        221,
+        10
       ],
       "optimal_action_fractions": [
         0.0,
-        0.8961038961038961,
-        0.1038961038961039
+        0.9567099567099567,
+        0.04329004329004329
       ],
       "n_optimal_actions": 2,
-      "simplex_action_entropy_normalized": 0.30361958949992807,
+      "simplex_action_entropy_normalized": 0.1622617000769538,
       "best_ig_action_counts": [
-        13,
-        0,
-        218
+        7,
+        3,
+        221
       ],
       "best_ig_action_fractions": [
-        0.05627705627705628,
-        0.0,
-        0.9437229437229437
+        0.030303030303030304,
+        0.012987012987012988,
+        0.9567099567099567
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
-        8,
-        8
+        7,
+        9
       ],
       "observed_distinct_actions": 2,
       "observed_actions": [
@@ -1566,36 +1728,39 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        13,
-        106,
-        112
+        10,
+        63,
+        158
       ],
       "optimal_action_fractions": [
-        0.05627705627705628,
-        0.4588744588744589,
-        0.48484848484848486
+        0.04329004329004329,
+        0.2727272727272727,
+        0.683982683982684
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.7922538286258772,
+      "simplex_action_entropy_normalized": 0.6827390671178446,
       "best_ig_action_counts": [
-        56,
-        175,
-        0
+        94,
+        133,
+        4
       ],
       "best_ig_action_fractions": [
-        0.24242424242424243,
-        0.7575757575757576,
-        0.0
+        0.4069264069264069,
+        0.5757575757575758,
+        0.017316017316017316
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         3,
-        5,
-        4
+        3,
+        6
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -1629,44 +1794,48 @@
       "timesteps": 14,
       "grid_points": 231,
       "optimal_action_counts": [
-        38,
-        146,
-        47
+        3,
+        169,
+        59
       ],
       "optimal_action_fractions": [
-        0.1645021645021645,
-        0.6320346320346321,
-        0.20346320346320346
+        0.012987012987012988,
+        0.7316017316017316,
+        0.2554112554112554
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.8290928299928857,
+      "simplex_action_entropy_normalized": 0.576780621046755,
       "best_ig_action_counts": [
-        0,
-        63,
-        168
+        3,
+        7,
+        221
       ],
       "best_ig_action_fractions": [
-        0.0,
-        0.2727272727272727,
-        0.7272727272727273
+        0.012987012987012988,
+        0.030303030303030304,
+        0.9567099567099567
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 8,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        1,
-        7,
-        6
-      ],
-      "observed_distinct_actions": 3,
-      "observed_actions": [
         0,
+        10,
+        4
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
         1,
         2
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        0
+      ],
       "grid_optimal_actions": [
         0,
         1,
@@ -1674,14 +1843,15 @@
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [],
+      "never_observed_but_optimal_on_grid": [
+        0
+      ],
       "observed_and_grid_optimal_actions": [
-        0,
         1,
         2
       ],
-      "observed_grid_optimal_count": 3,
-      "grid_optimal_observed_fraction": 1.0,
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 0.6666666666666666,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M27": {
@@ -1692,36 +1862,39 @@
       "timesteps": 10,
       "grid_points": 231,
       "optimal_action_counts": [
-        77,
-        120,
+        14,
+        183,
         34
       ],
       "optimal_action_fractions": [
-        0.3333333333333333,
-        0.5194805194805194,
+        0.06060606060606061,
+        0.7922077922077922,
         0.1471861471861472
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.8997190941178509,
+      "simplex_action_entropy_normalized": 0.5793198435316178,
       "best_ig_action_counts": [
-        32,
+        7,
         0,
-        199
+        224
       ],
       "best_ig_action_fractions": [
-        0.13852813852813853,
+        0.030303030303030304,
         0.0,
-        0.8614718614718615
+        0.9696969696969697
       ],
       "n_best_ig_actions": 2,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        5,
-        3,
-        2
+        1,
+        4,
+        5
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -1755,36 +1928,39 @@
       "timesteps": 10,
       "grid_points": 231,
       "optimal_action_counts": [
-        43,
-        108,
-        80
+        10,
+        183,
+        38
       ],
       "optimal_action_fractions": [
-        0.18614718614718614,
-        0.4675324675324675,
-        0.3463203463203463
+        0.04329004329004329,
+        0.7922077922077922,
+        0.1645021645021645
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.9426870202508608,
+      "simplex_action_entropy_normalized": 0.5619383544287849,
       "best_ig_action_counts": [
-        107,
-        1,
-        123
+        166,
+        7,
+        58
       ],
       "best_ig_action_fractions": [
-        0.46320346320346323,
-        0.004329004329004329,
-        0.5324675324675324
+        0.7186147186147186,
+        0.030303030303030304,
+        0.2510822510822511
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         2,
-        4,
-        4
+        5,
+        3
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -1818,44 +1994,48 @@
       "timesteps": 18,
       "grid_points": 231,
       "optimal_action_counts": [
-        28,
-        141,
-        62
+        9,
+        138,
+        84
       ],
       "optimal_action_fractions": [
-        0.12121212121212122,
-        0.6103896103896104,
-        0.2683982683982684
+        0.03896103896103896,
+        0.5974025974025974,
+        0.36363636363636365
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.8284331052236141,
+      "simplex_action_entropy_normalized": 0.7300585549481453,
       "best_ig_action_counts": [
-        115,
+        196,
         7,
-        109
+        28
       ],
       "best_ig_action_fractions": [
-        0.49783549783549785,
+        0.8484848484848485,
         0.030303030303030304,
-        0.47186147186147187
+        0.12121212121212122
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        8,
-        5,
-        5
-      ],
-      "observed_distinct_actions": 3,
-      "observed_actions": [
         0,
+        12,
+        6
+      ],
+      "observed_distinct_actions": 2,
+      "observed_actions": [
         1,
         2
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        0
+      ],
       "grid_optimal_actions": [
         0,
         1,
@@ -1863,14 +2043,15 @@
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [],
+      "never_observed_but_optimal_on_grid": [
+        0
+      ],
       "observed_and_grid_optimal_actions": [
-        0,
         1,
         2
       ],
-      "observed_grid_optimal_count": 3,
-      "grid_optimal_observed_fraction": 1.0,
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 0.6666666666666666,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M30": {
@@ -1881,58 +2062,62 @@
       "timesteps": 16,
       "grid_points": 231,
       "optimal_action_counts": [
-        57,
-        38,
-        136
+        0,
+        88,
+        143
       ],
       "optimal_action_fractions": [
-        0.24675324675324675,
-        0.1645021645021645,
-        0.5887445887445888
+        0.0,
+        0.38095238095238093,
+        0.6190476190476191
       ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.8684518788385273,
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.6048798520727896,
       "best_ig_action_counts": [
-        81,
-        1,
-        149
+        6,
+        69,
+        156
       ],
       "best_ig_action_fractions": [
-        0.35064935064935066,
-        0.004329004329004329,
-        0.645021645021645
+        0.025974025974025976,
+        0.2987012987012987,
+        0.6753246753246753
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
-      "all_actions_ever_optimal": true,
+      "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        6,
-        1,
-        9
+        0,
+        5,
+        11
       ],
-      "observed_distinct_actions": 3,
+      "observed_distinct_actions": 2,
       "observed_actions": [
-        0,
         1,
         2
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        0
+      ],
       "grid_optimal_actions": [
-        0,
         1,
         2
       ],
-      "grid_never_optimal_actions": [],
+      "grid_never_optimal_actions": [
+        0
+      ],
       "never_optimal_on_grid_but_observed": [],
       "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
-        0,
         1,
         2
       ],
-      "observed_grid_optimal_count": 3,
+      "observed_grid_optimal_count": 2,
       "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
@@ -1944,36 +2129,39 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        45,
-        113,
-        73
+        17,
+        143,
+        71
       ],
       "optimal_action_fractions": [
-        0.19480519480519481,
-        0.48917748917748916,
-        0.31601731601731603
+        0.0735930735930736,
+        0.6190476190476191,
+        0.30735930735930733
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.9397936949142833,
+      "simplex_action_entropy_normalized": 0.7750699264911385,
       "best_ig_action_counts": [
-        123,
-        3,
-        105
+        94,
+        10,
+        127
       ],
       "best_ig_action_fractions": [
-        0.5324675324675324,
-        0.012987012987012988,
-        0.45454545454545453
+        0.4069264069264069,
+        0.04329004329004329,
+        0.5497835497835498
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 12,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        4,
+        5,
         3,
-        5
+        4
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -2007,61 +2195,63 @@
       "timesteps": 10,
       "grid_points": 231,
       "optimal_action_counts": [
-        24,
-        80,
-        127
+        0,
+        154,
+        77
       ],
       "optimal_action_fractions": [
-        0.1038961038961039,
-        0.3463203463203463,
-        0.5497835497835498
+        0.0,
+        0.6666666666666666,
+        0.3333333333333333
       ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.847788574067051,
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.5793801642856949,
       "best_ig_action_counts": [
-        94,
-        1,
-        136
+        10,
+        13,
+        208
       ],
       "best_ig_action_fractions": [
-        0.4069264069264069,
-        0.004329004329004329,
-        0.5887445887445888
+        0.04329004329004329,
+        0.05627705627705628,
+        0.9004329004329005
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
-      "all_actions_ever_optimal": true,
+      "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        5,
         0,
-        5
+        4,
+        6
       ],
       "observed_distinct_actions": 2,
       "observed_actions": [
-        0,
-        2
-      ],
-      "unused_actions": [
-        1
-      ],
-      "grid_optimal_actions": [
-        0,
         1,
         2
       ],
-      "grid_never_optimal_actions": [],
-      "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [
-        1
+      "unused_actions": [
+        0
       ],
+      "grid_optimal_actions": [
+        1,
+        2
+      ],
+      "grid_never_optimal_actions": [
+        0
+      ],
+      "never_optimal_on_grid_but_observed": [],
+      "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
-        0,
+        1,
         2
       ],
       "observed_grid_optimal_count": 2,
-      "grid_optimal_observed_fraction": 0.6666666666666666,
+      "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M33": {
@@ -2072,31 +2262,34 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        109,
-        115,
-        7
+        12,
+        219,
+        0
       ],
       "optimal_action_fractions": [
-        0.47186147186147187,
-        0.49783549783549785,
-        0.030303030303030304
+        0.05194805194805195,
+        0.948051948051948,
+        0.0
       ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.7350989785894873,
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.18588149910092985,
       "best_ig_action_counts": [
-        125,
-        60,
-        46
+        192,
+        26,
+        13
       ],
       "best_ig_action_fractions": [
-        0.5411255411255411,
-        0.2597402597402597,
-        0.19913419913419914
+        0.8311688311688312,
+        0.11255411255411256,
+        0.05627705627705628
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
-      "all_actions_ever_optimal": true,
+      "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         4,
@@ -2113,20 +2306,19 @@
       ],
       "grid_optimal_actions": [
         0,
-        1,
+        1
+      ],
+      "grid_never_optimal_actions": [
         2
       ],
-      "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [
-        2
-      ],
+      "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
         0,
         1
       ],
       "observed_grid_optimal_count": 2,
-      "grid_optimal_observed_fraction": 0.6666666666666666,
+      "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M34": {
@@ -2138,35 +2330,38 @@
       "grid_points": 231,
       "optimal_action_counts": [
         0,
-        146,
-        85
+        199,
+        32
       ],
       "optimal_action_fractions": [
         0.0,
-        0.6320346320346321,
-        0.36796536796536794
+        0.8614718614718615,
+        0.13852813852813853
       ],
       "n_optimal_actions": 2,
-      "simplex_action_entropy_normalized": 0.5988135538027703,
+      "simplex_action_entropy_normalized": 0.3661734087019167,
       "best_ig_action_counts": [
         0,
-        87,
-        144
+        98,
+        133
       ],
       "best_ig_action_fractions": [
         0.0,
-        0.37662337662337664,
-        0.6233766233766234
+        0.42424242424242425,
+        0.5757575757575758
       ],
       "n_best_ig_actions": 2,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
-        8,
-        6
+        10,
+        4
       ],
       "observed_distinct_actions": 2,
       "observed_actions": [
@@ -2202,35 +2397,38 @@
       "grid_points": 231,
       "optimal_action_counts": [
         0,
-        138,
-        93
+        76,
+        155
       ],
       "optimal_action_fractions": [
         0.0,
-        0.5974025974025974,
-        0.4025974025974026
+        0.329004329004329,
+        0.670995670995671
       ],
       "n_optimal_actions": 2,
-      "simplex_action_entropy_normalized": 0.6135474588644309,
+      "simplex_action_entropy_normalized": 0.5766104019540362,
       "best_ig_action_counts": [
-        73,
-        2,
-        156
+        65,
+        6,
+        160
       ],
       "best_ig_action_fractions": [
-        0.31601731601731603,
-        0.008658008658008658,
-        0.6753246753246753
+        0.2813852813852814,
+        0.025974025974025976,
+        0.6926406926406926
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
-        9,
-        7
+        7,
+        9
       ],
       "observed_distinct_actions": 2,
       "observed_actions": [
@@ -2266,35 +2464,38 @@
       "grid_points": 231,
       "optimal_action_counts": [
         0,
-        125,
-        106
+        207,
+        24
       ],
       "optimal_action_fractions": [
         0.0,
-        0.5411255411255411,
-        0.4588744588744589
+        0.8961038961038961,
+        0.1038961038961039
       ],
       "n_optimal_actions": 2,
-      "simplex_action_entropy_normalized": 0.627847278799106,
+      "simplex_action_entropy_normalized": 0.30361958949992807,
       "best_ig_action_counts": [
-        0,
-        67,
-        164
+        1,
+        17,
+        213
       ],
       "best_ig_action_fractions": [
-        0.0,
-        0.29004329004329005,
-        0.70995670995671
+        0.004329004329004329,
+        0.0735930735930736,
+        0.922077922077922
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
-        6,
-        6
+        9,
+        3
       ],
       "observed_distinct_actions": 2,
       "observed_actions": [
@@ -2330,30 +2531,33 @@
       "grid_points": 231,
       "optimal_action_counts": [
         0,
-        98,
-        133
+        79,
+        152
       ],
       "optimal_action_fractions": [
         0.0,
-        0.42424242424242425,
-        0.5757575757575758
+        0.341991341991342,
+        0.658008658008658
       ],
       "n_optimal_actions": 2,
-      "simplex_action_entropy_normalized": 0.620441297312579,
+      "simplex_action_entropy_normalized": 0.5846898881463052,
       "best_ig_action_counts": [
-        0,
-        31,
-        200
+        1,
+        5,
+        225
       ],
       "best_ig_action_fractions": [
-        0.0,
-        0.1341991341991342,
-        0.8658008658008658
+        0.004329004329004329,
+        0.021645021645021644,
+        0.974025974025974
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
@@ -2394,30 +2598,33 @@
       "grid_points": 231,
       "optimal_action_counts": [
         0,
-        153,
-        78
+        213,
+        18
       ],
       "optimal_action_fractions": [
         0.0,
-        0.6623376623376623,
-        0.33766233766233766
+        0.922077922077922,
+        0.07792207792207792
       ],
       "n_optimal_actions": 2,
-      "simplex_action_entropy_normalized": 0.5820731633842439,
+      "simplex_action_entropy_normalized": 0.24910043351237252,
       "best_ig_action_counts": [
-        15,
-        22,
-        194
+        1,
+        67,
+        163
       ],
       "best_ig_action_fractions": [
-        0.06493506493506493,
-        0.09523809523809523,
-        0.8398268398268398
+        0.004329004329004329,
+        0.29004329004329005,
+        0.7056277056277056
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": false,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
@@ -2457,31 +2664,34 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        62,
-        93,
-        76
+        77,
+        141,
+        13
       ],
       "optimal_action_fractions": [
-        0.2683982683982684,
-        0.4025974025974026,
-        0.329004329004329
+        0.3333333333333333,
+        0.6103896103896104,
+        0.05627705627705628
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.9876634365421243,
+      "simplex_action_entropy_normalized": 0.7550098954128448,
       "best_ig_action_counts": [
-        19,
-        64,
-        148
+        16,
+        104,
+        111
       ],
       "best_ig_action_fractions": [
-        0.08225108225108226,
-        0.27705627705627706,
-        0.6406926406926406
+        0.06926406926406926,
+        0.45021645021645024,
+        0.4805194805194805
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         1,
@@ -2520,58 +2730,69 @@
       "timesteps": 15,
       "grid_points": 231,
       "optimal_action_counts": [
-        50,
-        15,
-        166
+        0,
+        0,
+        47,
+        184
       ],
       "optimal_action_fractions": [
-        0.21645021645021645,
-        0.06493506493506493,
-        0.7186147186147186
+        0.0,
+        0.0,
+        0.20346320346320346,
+        0.7965367965367965
       ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.679277312104041,
+      "n_optimal_actions": 2,
+      "simplex_action_entropy_normalized": 0.3644003303544805,
       "best_ig_action_counts": [
         0,
         0,
-        231
+        5,
+        226
       ],
       "best_ig_action_fractions": [
         0.0,
         0.0,
-        1.0
+        0.021645021645021644,
+        0.9783549783549783
       ],
-      "n_best_ig_actions": 1,
+      "n_best_ig_actions": 2,
       "tie_points": 0,
       "best_ig_tie_points": 0,
-      "all_actions_ever_optimal": true,
+      "all_actions_ever_optimal": false,
+      "n_actions": 4,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        6,
-        1,
-        8
+        0,
+        0,
+        9,
+        6
       ],
-      "observed_distinct_actions": 3,
+      "observed_distinct_actions": 2,
       "observed_actions": [
-        0,
-        1,
-        2
+        2,
+        3
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        0,
+        1
+      ],
       "grid_optimal_actions": [
-        0,
-        1,
-        2
+        2,
+        3
       ],
-      "grid_never_optimal_actions": [],
+      "grid_never_optimal_actions": [
+        0,
+        1
+      ],
       "never_optimal_on_grid_but_observed": [],
       "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
-        0,
-        1,
-        2
+        2,
+        3
       ],
-      "observed_grid_optimal_count": 3,
+      "observed_grid_optimal_count": 2,
       "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
@@ -2583,59 +2804,72 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        29,
-        39,
-        163
+        3,
+        1,
+        124,
+        103
       ],
       "optimal_action_fractions": [
-        0.12554112554112554,
-        0.16883116883116883,
-        0.7056277056277056
+        0.012987012987012988,
+        0.004329004329004329,
+        0.5367965367965368,
+        0.4458874458874459
       ],
-      "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.7344437598968622,
+      "n_optimal_actions": 4,
+      "simplex_action_entropy_normalized": 0.5583749876127745,
       "best_ig_action_counts": [
-        0,
-        37,
-        194
+        27,
+        4,
+        35,
+        165
       ],
       "best_ig_action_fractions": [
-        0.0,
-        0.16017316017316016,
-        0.8398268398268398
+        0.11688311688311688,
+        0.017316017316017316,
+        0.15151515151515152,
+        0.7142857142857143
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 4,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        5,
-        6,
-        1
+        2,
+        0,
+        7,
+        3
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
         0,
-        1,
-        2
+        2,
+        3
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        1
+      ],
       "grid_optimal_actions": [
         0,
         1,
-        2
+        2,
+        3
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [],
+      "never_observed_but_optimal_on_grid": [
+        1
+      ],
       "observed_and_grid_optimal_actions": [
         0,
-        1,
-        2
+        2,
+        3
       ],
       "observed_grid_optimal_count": 3,
-      "grid_optimal_observed_fraction": 1.0,
+      "grid_optimal_observed_fraction": 0.75,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M42": {
@@ -2647,47 +2881,57 @@
       "grid_points": 231,
       "optimal_action_counts": [
         0,
-        206,
-        25
+        62,
+        136,
+        33
       ],
       "optimal_action_fractions": [
         0.0,
-        0.8917748917748918,
-        0.10822510822510822
+        0.2683982683982684,
+        0.5887445887445888,
+        0.14285714285714285
       ],
-      "n_optimal_actions": 2,
-      "simplex_action_entropy_normalized": 0.3120193863983352,
+      "n_optimal_actions": 3,
+      "simplex_action_entropy_normalized": 0.680159967476727,
       "best_ig_action_counts": [
-        4,
-        6,
-        221
+        1,
+        1,
+        16,
+        213
       ],
       "best_ig_action_fractions": [
-        0.017316017316017316,
-        0.025974025974025976,
-        0.9567099567099567
+        0.004329004329004329,
+        0.004329004329004329,
+        0.06926406926406926,
+        0.922077922077922
       ],
-      "n_best_ig_actions": 3,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": false,
+      "n_actions": 4,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
-        10,
+        4,
+        6,
         4
       ],
-      "observed_distinct_actions": 2,
+      "observed_distinct_actions": 3,
       "observed_actions": [
         1,
-        2
+        2,
+        3
       ],
       "unused_actions": [
         0
       ],
       "grid_optimal_actions": [
         1,
-        2
+        2,
+        3
       ],
       "grid_never_optimal_actions": [
         0
@@ -2696,9 +2940,10 @@
       "never_observed_but_optimal_on_grid": [],
       "observed_and_grid_optimal_actions": [
         1,
-        2
+        2,
+        3
       ],
-      "observed_grid_optimal_count": 2,
+      "observed_grid_optimal_count": 3,
       "grid_optimal_observed_fraction": 1.0,
       "observed_actions_grid_optimal_fraction": 1.0
     },
@@ -2710,59 +2955,72 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        85,
-        72,
-        74
+        213,
+        2,
+        0,
+        16
       ],
       "optimal_action_fractions": [
-        0.36796536796536794,
-        0.3116883116883117,
-        0.3203463203463203
+        0.922077922077922,
+        0.008658008658008658,
+        0.0,
+        0.06926406926406926
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.9975290282656608,
+      "simplex_action_entropy_normalized": 0.21701489060390855,
       "best_ig_action_counts": [
-        9,
-        191,
-        31
+        21,
+        140,
+        10,
+        60
       ],
       "best_ig_action_fractions": [
-        0.03896103896103896,
-        0.8268398268398268,
-        0.1341991341991342
+        0.09090909090909091,
+        0.6060606060606061,
+        0.04329004329004329,
+        0.2597402597402597
       ],
-      "n_best_ig_actions": 3,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
-      "all_actions_ever_optimal": true,
+      "all_actions_ever_optimal": false,
+      "n_actions": 4,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        3,
-        6,
+        9,
+        0,
+        0,
         3
       ],
-      "observed_distinct_actions": 3,
+      "observed_distinct_actions": 2,
       "observed_actions": [
         0,
+        3
+      ],
+      "unused_actions": [
         1,
         2
       ],
-      "unused_actions": [],
       "grid_optimal_actions": [
         0,
         1,
+        3
+      ],
+      "grid_never_optimal_actions": [
         2
       ],
-      "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [],
+      "never_observed_but_optimal_on_grid": [
+        1
+      ],
       "observed_and_grid_optimal_actions": [
         0,
-        1,
-        2
+        3
       ],
-      "observed_grid_optimal_count": 3,
-      "grid_optimal_observed_fraction": 1.0,
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 0.6666666666666666,
       "observed_actions_grid_optimal_fraction": 1.0
     },
     "M44": {
@@ -2774,35 +3032,43 @@
       "grid_points": 231,
       "optimal_action_counts": [
         0,
-        108,
-        123
+        205,
+        26,
+        0
       ],
       "optimal_action_fractions": [
         0.0,
-        0.4675324675324675,
-        0.5324675324675324
+        0.8874458874458875,
+        0.11255411255411256,
+        0.0
       ],
       "n_optimal_actions": 2,
-      "simplex_action_entropy_normalized": 0.6290093622995461,
+      "simplex_action_entropy_normalized": 0.2537860941489707,
       "best_ig_action_counts": [
-        0,
-        119,
-        112
+        1,
+        3,
+        146,
+        81
       ],
       "best_ig_action_fractions": [
-        0.0,
-        0.5151515151515151,
-        0.48484848484848486
+        0.004329004329004329,
+        0.012987012987012988,
+        0.6320346320346321,
+        0.35064935064935066
       ],
-      "n_best_ig_actions": 2,
+      "n_best_ig_actions": 4,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": false,
+      "n_actions": 4,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         0,
-        3,
-        9
+        8,
+        4,
+        0
       ],
       "observed_distinct_actions": 2,
       "observed_actions": [
@@ -2810,14 +3076,16 @@
         2
       ],
       "unused_actions": [
-        0
+        0,
+        3
       ],
       "grid_optimal_actions": [
         1,
         2
       ],
       "grid_never_optimal_actions": [
-        0
+        0,
+        3
       ],
       "never_optimal_on_grid_but_observed": [],
       "never_observed_but_optimal_on_grid": [],
@@ -2837,36 +3105,39 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        27,
-        61,
-        143
+        12,
+        53,
+        166
       ],
       "optimal_action_fractions": [
-        0.11688311688311688,
-        0.26406926406926406,
-        0.6190476190476191
+        0.05194805194805195,
+        0.22943722943722944,
+        0.7186147186147186
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.8186668273261564,
+      "simplex_action_entropy_normalized": 0.6634271394160437,
       "best_ig_action_counts": [
-        125,
-        4,
-        102
+        108,
+        3,
+        120
       ],
       "best_ig_action_fractions": [
-        0.5411255411255411,
-        0.017316017316017316,
-        0.44155844155844154
+        0.4675324675324675,
+        0.012987012987012988,
+        0.5194805194805194
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
         3,
-        3,
-        6
+        2,
+        7
       ],
       "observed_distinct_actions": 3,
       "observed_actions": [
@@ -2900,44 +3171,48 @@
       "timesteps": 12,
       "grid_points": 231,
       "optimal_action_counts": [
-        69,
-        31,
-        131
+        18,
+        7,
+        206
       ],
       "optimal_action_fractions": [
-        0.2987012987012987,
-        0.1341991341991342,
-        0.5670995670995671
+        0.07792207792207792,
+        0.030303030303030304,
+        0.8917748917748918
       ],
       "n_optimal_actions": 3,
-      "simplex_action_entropy_normalized": 0.8666607932340895,
+      "simplex_action_entropy_normalized": 0.3704316557813662,
       "best_ig_action_counts": [
-        53,
-        10,
-        168
+        45,
+        3,
+        183
       ],
       "best_ig_action_fractions": [
-        0.22943722943722944,
-        0.04329004329004329,
-        0.7272727272727273
+        0.19480519480519481,
+        0.012987012987012988,
+        0.7922077922077922
       ],
       "n_best_ig_actions": 3,
       "tie_points": 0,
       "best_ig_tie_points": 0,
       "all_actions_ever_optimal": true,
+      "n_actions": 3,
+      "n_states": 6,
+      "sampling_method": "deterministic_vertices_midpoints_uniform_dirichlet_231",
       "tie_tolerance": 1e-09,
       "observed_action_counts": [
-        4,
-        1,
-        7
+        3,
+        0,
+        9
       ],
-      "observed_distinct_actions": 3,
+      "observed_distinct_actions": 2,
       "observed_actions": [
         0,
-        1,
         2
       ],
-      "unused_actions": [],
+      "unused_actions": [
+        1
+      ],
       "grid_optimal_actions": [
         0,
         1,
@@ -2945,14 +3220,15 @@
       ],
       "grid_never_optimal_actions": [],
       "never_optimal_on_grid_but_observed": [],
-      "never_observed_but_optimal_on_grid": [],
+      "never_observed_but_optimal_on_grid": [
+        1
+      ],
       "observed_and_grid_optimal_actions": [
         0,
-        1,
         2
       ],
-      "observed_grid_optimal_count": 3,
-      "grid_optimal_observed_fraction": 1.0,
+      "observed_grid_optimal_count": 2,
+      "grid_optimal_observed_fraction": 0.6666666666666666,
       "observed_actions_grid_optimal_fraction": 1.0
     }
   },
@@ -2961,38 +3237,35 @@
     "grid_points": 231,
     "optimal_action_count_histogram": {
       "1": 0,
-      "2": 11,
-      "3": 35
+      "2": 15,
+      "3": 24,
+      "4": 7
     },
     "best_ig_action_count_histogram": {
-      "1": 1,
-      "2": 18,
-      "3": 27
+      "1": 0,
+      "2": 4,
+      "3": 30,
+      "4": 12
     },
-    "mean_n_optimal_actions": 2.760869565217391,
-    "mean_simplex_action_entropy_normalized": 0.7602817428561448,
-    "mean_n_best_ig_actions": 2.5652173913043477,
+    "mean_n_optimal_actions": 2.8260869565217392,
+    "mean_simplex_action_entropy_normalized": 0.5158553423906802,
+    "mean_n_best_ig_actions": 3.1739130434782608,
     "mean_tie_points": 0.0,
     "total_tie_points": 0,
     "models_with_tie_points": [],
     "models_with_effectively_single_optimal_action": [],
     "models_with_all_actions_ever_optimal": [
       "M01",
-      "M02",
       "M03",
       "M04",
       "M05",
       "M06",
-      "M07",
       "M08",
       "M09",
-      "M10",
       "M11",
       "M12",
       "M13",
-      "M14",
       "M15",
-      "M16",
       "M18",
       "M19",
       "M20",
@@ -3002,61 +3275,66 @@
       "M27",
       "M28",
       "M29",
-      "M30",
       "M31",
-      "M32",
-      "M33",
       "M39",
-      "M40",
       "M41",
-      "M43",
       "M45",
       "M46"
     ],
     "models_unexercised_grid_optimal_actions": [
       "M01",
-      "M07",
-      "M10",
-      "M12",
-      "M19",
-      "M23",
-      "M32",
-      "M33"
+      "M03",
+      "M04",
+      "M05",
+      "M08",
+      "M26",
+      "M29",
+      "M41",
+      "M43",
+      "M46"
     ],
     "models_with_never_observed_grid_optimal_actions": [
       "M01",
-      "M07",
-      "M10",
-      "M12",
-      "M19",
-      "M23",
-      "M32",
-      "M33"
+      "M03",
+      "M04",
+      "M05",
+      "M08",
+      "M26",
+      "M29",
+      "M41",
+      "M43",
+      "M46"
     ],
     "unexercised_grid_optimal_actions_by_model": {
       "M01": [
         0
       ],
-      "M07": [
+      "M03": [
+        3
+      ],
+      "M04": [
         0
       ],
-      "M10": [
+      "M05": [
+        3
+      ],
+      "M08": [
         2
       ],
-      "M12": [
+      "M26": [
         0
       ],
-      "M19": [
-        1
-      ],
-      "M23": [
+      "M29": [
         0
       ],
-      "M32": [
+      "M41": [
         1
       ],
-      "M33": [
-        2
+      "M43": [
+        1
+      ],
+      "M46": [
+        1
       ]
     },
     "models_with_never_optimal_on_grid_but_observed": [],
@@ -3065,27 +3343,36 @@
     "observed_distinct_actions_histogram": {
       "1": 0,
       "2": 19,
-      "3": 27
+      "3": 26,
+      "4": 1
     },
     "observed_unused_actions_histogram": {
-      "0": 27,
-      "1": 19,
-      "2": 0,
-      "3": 0
+      "0": 16,
+      "1": 26,
+      "2": 4,
+      "3": 0,
+      "4": 0
     },
-    "mean_observed_distinct_actions": 2.5869565217391304,
-    "mean_observed_unused_actions": 0.41304347826086957,
+    "mean_observed_distinct_actions": 2.608695652173913,
+    "mean_observed_unused_actions": 0.7391304347826086,
     "models_with_unused_actions": [
       "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
       "M07",
+      "M08",
       "M10",
-      "M12",
+      "M14",
+      "M16",
       "M17",
-      "M19",
       "M21",
       "M22",
-      "M23",
       "M24",
+      "M26",
+      "M29",
+      "M30",
       "M32",
       "M33",
       "M34",
@@ -3093,8 +3380,12 @@
       "M36",
       "M37",
       "M38",
+      "M40",
+      "M41",
       "M42",
-      "M44"
+      "M43",
+      "M44",
+      "M46"
     ],
     "models_with_all_observed_actions_grid_optimal": [
       "M01",
@@ -3144,7 +3435,7 @@
       "M45",
       "M46"
     ],
-    "mean_grid_optimal_observed_fraction": 0.9420289855072465,
+    "mean_grid_optimal_observed_fraction": 0.9384057971014492,
     "mean_observed_actions_grid_optimal_fraction": 1.0
   },
   "groups": {
@@ -3161,26 +3452,32 @@
       "optimal_action_count_histogram": {
         "1": 0,
         "2": 0,
-        "3": 5
+        "3": 1,
+        "4": 4
       },
       "best_ig_action_count_histogram": {
         "1": 0,
-        "2": 1,
-        "3": 4
+        "2": 0,
+        "3": 1,
+        "4": 4
       },
-      "mean_n_optimal_actions": 3.0,
-      "mean_simplex_action_entropy_normalized": 0.7860038602179455,
-      "mean_n_best_ig_actions": 2.8,
+      "mean_n_optimal_actions": 3.8,
+      "mean_simplex_action_entropy_normalized": 0.4477758544792594,
+      "mean_n_best_ig_actions": 3.8,
       "observed_distinct_actions_histogram": {
         "1": 0,
-        "2": 1,
-        "3": 4
+        "2": 0,
+        "3": 5,
+        "4": 0
       },
-      "mean_observed_distinct_actions": 2.8,
-      "mean_grid_optimal_observed_fraction": 0.9333333333333333,
+      "mean_observed_distinct_actions": 3.0,
+      "mean_grid_optimal_observed_fraction": 0.8,
       "models_with_effectively_single_optimal_action": [],
       "models_unexercised_grid_optimal_actions": [
-        "M01"
+        "M01",
+        "M03",
+        "M04",
+        "M05"
       ]
     },
     "The Company That Learns": {
@@ -3199,28 +3496,29 @@
       "optimal_action_count_histogram": {
         "1": 0,
         "2": 0,
-        "3": 8
+        "3": 6,
+        "4": 2
       },
       "best_ig_action_count_histogram": {
         "1": 0,
-        "2": 3,
-        "3": 5
+        "2": 0,
+        "3": 6,
+        "4": 2
       },
-      "mean_n_optimal_actions": 3.0,
-      "mean_simplex_action_entropy_normalized": 0.7740885316597583,
-      "mean_n_best_ig_actions": 2.625,
+      "mean_n_optimal_actions": 3.25,
+      "mean_simplex_action_entropy_normalized": 0.5397503877722865,
+      "mean_n_best_ig_actions": 3.25,
       "observed_distinct_actions_histogram": {
         "1": 0,
-        "2": 3,
-        "3": 5
+        "2": 0,
+        "3": 7,
+        "4": 1
       },
-      "mean_observed_distinct_actions": 2.625,
-      "mean_grid_optimal_observed_fraction": 0.875,
+      "mean_observed_distinct_actions": 3.125,
+      "mean_grid_optimal_observed_fraction": 0.96875,
       "models_with_effectively_single_optimal_action": [],
       "models_unexercised_grid_optimal_actions": [
-        "M07",
-        "M10",
-        "M12"
+        "M08"
       ]
     },
     "Life, Reengineered": {
@@ -3238,28 +3536,29 @@
       "models": 8,
       "optimal_action_count_histogram": {
         "1": 0,
-        "2": 2,
-        "3": 6
+        "2": 3,
+        "3": 5,
+        "4": 0
       },
       "best_ig_action_count_histogram": {
         "1": 0,
-        "2": 3,
-        "3": 5
+        "2": 1,
+        "3": 5,
+        "4": 2
       },
-      "mean_n_optimal_actions": 2.75,
-      "mean_simplex_action_entropy_normalized": 0.8069447051901835,
-      "mean_n_best_ig_actions": 2.625,
+      "mean_n_optimal_actions": 2.625,
+      "mean_simplex_action_entropy_normalized": 0.5697376144911662,
+      "mean_n_best_ig_actions": 3.125,
       "observed_distinct_actions_histogram": {
         "1": 0,
         "2": 3,
-        "3": 5
+        "3": 5,
+        "4": 0
       },
       "mean_observed_distinct_actions": 2.625,
-      "mean_grid_optimal_observed_fraction": 0.9583333333333334,
+      "mean_grid_optimal_observed_fraction": 1.0,
       "models_with_effectively_single_optimal_action": [],
-      "models_unexercised_grid_optimal_actions": [
-        "M19"
-      ]
+      "models_unexercised_grid_optimal_actions": []
     },
     "Trust Under Fire": {
       "part": 2,
@@ -3276,26 +3575,29 @@
       "optimal_action_count_histogram": {
         "1": 0,
         "2": 2,
-        "3": 5
+        "3": 5,
+        "4": 0
       },
       "best_ig_action_count_histogram": {
         "1": 0,
-        "2": 6,
-        "3": 1
+        "2": 1,
+        "3": 6,
+        "4": 0
       },
       "mean_n_optimal_actions": 2.7142857142857144,
-      "mean_simplex_action_entropy_normalized": 0.7295880122329271,
-      "mean_n_best_ig_actions": 2.142857142857143,
+      "mean_simplex_action_entropy_normalized": 0.5423562542781422,
+      "mean_n_best_ig_actions": 2.857142857142857,
       "observed_distinct_actions_histogram": {
         "1": 0,
         "2": 3,
-        "3": 4
+        "3": 4,
+        "4": 0
       },
       "mean_observed_distinct_actions": 2.5714285714285716,
       "mean_grid_optimal_observed_fraction": 0.9523809523809524,
       "models_with_effectively_single_optimal_action": [],
       "models_unexercised_grid_optimal_actions": [
-        "M23"
+        "M26"
       ]
     },
     "The New Founder Class": {
@@ -3313,28 +3615,30 @@
       "models": 8,
       "optimal_action_count_histogram": {
         "1": 0,
-        "2": 3,
-        "3": 5
+        "2": 6,
+        "3": 2,
+        "4": 0
       },
       "best_ig_action_count_histogram": {
         "1": 0,
-        "2": 2,
-        "3": 6
+        "2": 1,
+        "3": 7,
+        "4": 0
       },
-      "mean_n_optimal_actions": 2.625,
-      "mean_simplex_action_entropy_normalized": 0.7574718153874087,
-      "mean_n_best_ig_actions": 2.75,
+      "mean_n_optimal_actions": 2.25,
+      "mean_simplex_action_entropy_normalized": 0.5152091746318224,
+      "mean_n_best_ig_actions": 2.875,
       "observed_distinct_actions_histogram": {
         "1": 0,
-        "2": 5,
-        "3": 3
+        "2": 7,
+        "3": 1,
+        "4": 0
       },
-      "mean_observed_distinct_actions": 2.375,
-      "mean_grid_optimal_observed_fraction": 0.9166666666666666,
+      "mean_observed_distinct_actions": 2.125,
+      "mean_grid_optimal_observed_fraction": 0.9583333333333334,
       "models_with_effectively_single_optimal_action": [],
       "models_unexercised_grid_optimal_actions": [
-        "M32",
-        "M33"
+        "M29"
       ]
     },
     "What We Buy, Watch, and Play": {
@@ -3355,25 +3659,32 @@
       "optimal_action_count_histogram": {
         "1": 0,
         "2": 4,
-        "3": 6
+        "3": 5,
+        "4": 1
       },
       "best_ig_action_count_histogram": {
-        "1": 1,
-        "2": 3,
-        "3": 6
+        "1": 0,
+        "2": 1,
+        "3": 5,
+        "4": 4
       },
-      "mean_n_optimal_actions": 2.6,
-      "mean_simplex_action_entropy_normalized": 0.7227784366763638,
-      "mean_n_best_ig_actions": 2.5,
+      "mean_n_optimal_actions": 2.7,
+      "mean_simplex_action_entropy_normalized": 0.4696395282465794,
+      "mean_n_best_ig_actions": 3.3,
       "observed_distinct_actions_histogram": {
         "1": 0,
-        "2": 4,
-        "3": 6
+        "2": 6,
+        "3": 4,
+        "4": 0
       },
-      "mean_observed_distinct_actions": 2.6,
-      "mean_grid_optimal_observed_fraction": 1.0,
+      "mean_observed_distinct_actions": 2.4,
+      "mean_grid_optimal_observed_fraction": 0.9083333333333334,
       "models_with_effectively_single_optimal_action": [],
-      "models_unexercised_grid_optimal_actions": []
+      "models_unexercised_grid_optimal_actions": [
+        "M41",
+        "M43",
+        "M46"
+      ]
     }
   }
 }

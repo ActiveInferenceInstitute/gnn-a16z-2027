@@ -335,7 +335,7 @@ def test_assemble_multiseed_counts_histograms_and_groups() -> None:
     assert overall["models_passing_any_seed"] == 2
     assert overall["models_failing_any_gate"] == 2
     assert overall["gate_failure_counts"]["max_action_share"] == 3
-    assert overall["distinct_actions_histogram"] == {"1": 2, "2": 3, "3": 1}
+    assert overall["distinct_actions_histogram"] == {"1": 2, "2": 3, "3": 1, "4": 0}
     assert overall["models_failing_gate_any_seed"]["distinct_actions"] == ["M03"]
     assert block["per_seed"]["0"]["thresholds_passed"] == 2
     assert block["per_seed"]["1"]["thresholds_passed"] == 1

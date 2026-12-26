@@ -1,439 +1,842 @@
 {
   "status": "success",
   "data": {
-    "num_states": 3,
-    "num_observations": 3,
-    "num_actions": 3,
+    "num_states": 6,
+    "num_observations": 6,
+    "num_actions": 4,
     "A_matrix": [
       [
-        0.8,
-        0.44,
-        0.05
+        0.6888,
+        0.3312,
+        0.33280000000000004,
+        0.054400000000000004,
+        0.0528,
+        0.0018
       ],
       [
-        0.14,
-        0.48,
-        0.25
+        0.1512,
+        0.38880000000000003,
+        0.1872,
+        0.2856,
+        0.06720000000000001,
+        0.028199999999999996
       ],
       [
-        0.06,
-        0.08,
-        0.7
+        0.09839999999999999,
+        0.1012,
+        0.2688,
+        0.0864,
+        0.16720000000000002,
+        0.0102
+      ],
+      [
+        0.021599999999999998,
+        0.1188,
+        0.1512,
+        0.4536,
+        0.21280000000000002,
+        0.1598
+      ],
+      [
+        0.032799999999999996,
+        0.0276,
+        0.0384,
+        0.0192,
+        0.22,
+        0.048
+      ],
+      [
+        0.0072,
+        0.0324,
+        0.021599999999999998,
+        0.10079999999999999,
+        0.28,
+        0.752
       ]
     ],
     "B_matrix": [
       [
         [
+          0.1768,
+          0.04760000000000001,
+          0.08320000000000001,
+          0.022400000000000003,
+          0.0728,
+          0.019600000000000003
+        ],
+        [
+          0.1632,
+          0.2924,
+          0.0768,
+          0.1376,
+          0.06720000000000001,
+          0.12040000000000001
+        ],
+        [
+          0.2912,
+          0.07840000000000001,
+          0.2184,
+          0.058800000000000005,
+          0.156,
+          0.042
+        ],
+        [
+          0.26880000000000004,
+          0.48160000000000003,
+          0.20159999999999997,
+          0.36119999999999997,
+          0.144,
+          0.258
+        ],
+        [
+          0.052000000000000005,
+          0.014000000000000002,
+          0.2184,
+          0.058800000000000005,
+          0.2912,
+          0.07840000000000001
+        ],
+        [
+          0.048,
+          0.08600000000000001,
+          0.20159999999999997,
+          0.36119999999999997,
+          0.26880000000000004,
+          0.48160000000000003
+        ]
+      ],
+      [
+        [
+          0.42160000000000003,
+          0.1488,
+          0.09520000000000002,
+          0.033600000000000005,
+          0.10880000000000001,
+          0.0384
+        ],
+        [
+          0.1984,
+          0.4712,
+          0.044800000000000006,
+          0.10640000000000001,
+          0.0512,
+          0.1216
+        ],
+        [
+          0.1768,
+          0.0624,
+          0.24480000000000002,
+          0.08639999999999999,
+          0.2584,
+          0.0912
+        ],
+        [
+          0.08320000000000001,
+          0.1976,
+          0.1152,
+          0.2736,
+          0.1216,
+          0.2888
+        ],
+        [
+          0.0816,
+          0.0288,
           0.34,
+          0.12,
+          0.3128,
+          0.1104
+        ],
+        [
+          0.0384,
+          0.0912,
           0.16,
-          0.14
-        ],
-        [
-          0.56,
-          0.42,
-          0.3
-        ],
-        [
-          0.1,
-          0.42,
-          0.56
+          0.38,
+          0.1472,
+          0.3496
         ]
       ],
       [
         [
-          0.62,
-          0.14,
-          0.16
+          0.288,
+          0.08639999999999999,
+          0.096,
+          0.0288,
+          0.06,
+          0.018
         ],
         [
-          0.26,
-          0.36,
-          0.38
+          0.192,
+          0.39359999999999995,
+          0.064,
+          0.13119999999999998,
+          0.04000000000000001,
+          0.082
         ],
         [
-          0.12,
-          0.5,
-          0.46
+          0.24,
+          0.072,
+          0.264,
+          0.07919999999999999,
+          0.192,
+          0.0576
+        ],
+        [
+          0.16000000000000003,
+          0.328,
+          0.17600000000000002,
+          0.36079999999999995,
+          0.128,
+          0.26239999999999997
+        ],
+        [
+          0.072,
+          0.021599999999999998,
+          0.24,
+          0.072,
+          0.348,
+          0.10439999999999999
+        ],
+        [
+          0.048,
+          0.09839999999999999,
+          0.16000000000000003,
+          0.328,
+          0.23199999999999998,
+          0.4755999999999999
         ]
       ],
       [
         [
-          0.48,
-          0.16,
-          0.1
+          0.3132,
+          0.08120000000000001,
+          0.09720000000000001,
+          0.0252,
+          0.0432,
+          0.011200000000000002
         ],
         [
-          0.4,
-          0.44,
-          0.32
+          0.2668,
+          0.49879999999999997,
+          0.0828,
+          0.1548,
+          0.0368,
+          0.0688
         ],
         [
-          0.12,
-          0.4,
-          0.58
+          0.1728,
+          0.044800000000000006,
+          0.28080000000000005,
+          0.0728,
+          0.162,
+          0.042
+        ],
+        [
+          0.1472,
+          0.2752,
+          0.23920000000000002,
+          0.4472,
+          0.138,
+          0.258
+        ],
+        [
+          0.054000000000000006,
+          0.014000000000000002,
+          0.162,
+          0.042,
+          0.33480000000000004,
+          0.0868
+        ],
+        [
+          0.046000000000000006,
+          0.08600000000000001,
+          0.138,
+          0.258,
+          0.2852,
+          0.5332
         ]
       ]
     ],
     "C_vector": [
-      -2.1,
-      0.5,
-      2.3
+      -2.8,
+      -0.5,
+      -0.4,
+      1.9,
+      1.4,
+      3.6999999999999997
     ],
     "D_vector": [
-      0.6,
-      0.26,
-      0.14
+      0.384,
+      0.216,
+      0.16640000000000002,
+      0.0936,
+      0.08960000000000001,
+      0.0504
     ],
     "E_vector": [
-      0.3,
-      0.42,
-      0.28
+      0.28,
+      0.36,
+      0.2,
+      0.16
     ],
     "state_variables": [
       {
-        "name": "s",
+        "name": "s_access_stage",
         "dimensions": [
           3,
           1
         ],
         "type": "float",
-        "comment": "Current belief q(s): s[0]=unmediated research (lab has research but no media distribution or audience access); s[1]=access in progress (lab engaged, research being packaged for science communication); s[2]=distribution access realized (lab research reaches broad audience; spinout/talent/brand access)"
+        "comment": null
       },
       {
-        "name": "s_prime",
+        "name": "s_lab_trust",
         "dimensions": [
-          3,
+          2,
           1
         ],
         "type": "float",
-        "comment": "Predicted next-state belief q(s')"
-      },
-      {
-        "name": "t",
-        "dimensions": [
-          1
-        ],
-        "type": "float",
-        "comment": "Discrete time step"
+        "comment": null
       }
     ],
     "observation_variables": [
       {
-        "name": "o",
+        "name": "o_demand_signal",
         "dimensions": [
           3,
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=weak demand signal (little audience engagement or awareness for the research); o[1]=early engagement signal (some audience traction or editorial progress); o[2]=strong demand proof (viewership like the essay's Paper Club example or clear access payoff)"
+        "comment": null
+      },
+      {
+        "name": "o_lab_signal",
+        "dimensions": [
+          2,
+          1
+        ],
+        "type": "float",
+        "comment": null
       }
     ],
     "action_variables": [
       {
         "name": "u",
         "dimensions": [
+          4,
           1
         ],
         "type": "float",
-        "comment": "Chosen action: u[0]=pitch labs directly (relationship-first access; strong from unmediated research; slow to sustain reach alone); u[1]=extend originals format (editorial packaging; converts engagement to proof, misaligned without lab access, saturates); u[2]=collaborate with MTS (distribution partner; best sustains realized reach, slower from unmediated research)"
-      },
-      {
-        "name": "π",
-        "dimensions": [
-          3
-        ],
-        "type": "float",
-        "comment": "Policy posterior over actions u[0], u[1], u[2]"
+        "comment": null
       }
     ],
     "state_factors": [
       {
-        "name": "s",
+        "name": "s_access_stage",
         "size": 3,
         "dimensions": [
           3,
           1
         ],
         "type": "float",
-        "comment": "Current belief q(s): s[0]=unmediated research (lab has research but no media distribution or audience access); s[1]=access in progress (lab engaged, research being packaged for science communication); s[2]=distribution access realized (lab research reaches broad audience; spinout/talent/brand access)",
+        "comment": null,
         "index": 0,
         "role": "factor"
       },
       {
-        "name": "s_prime",
-        "size": 3,
+        "name": "s_lab_trust",
+        "size": 2,
         "dimensions": [
-          3,
+          2,
           1
         ],
         "type": "float",
-        "comment": "Predicted next-state belief q(s')",
+        "comment": null,
         "index": 1,
-        "role": "bookkeeping"
+        "role": "factor"
       }
     ],
     "observation_modalities": [
       {
-        "name": "o",
+        "name": "o_demand_signal",
         "size": 3,
         "dimensions": [
           3,
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=weak demand signal (little audience engagement or awareness for the research); o[1]=early engagement signal (some audience traction or editorial progress); o[2]=strong demand proof (viewership like the essay's Paper Club example or clear access payoff)",
+        "comment": null,
         "index": 0,
+        "role": "factor"
+      },
+      {
+        "name": "o_lab_signal",
+        "size": 2,
+        "dimensions": [
+          2,
+          1
+        ],
+        "type": "float",
+        "comment": null,
+        "index": 1,
         "role": "factor"
       }
     ],
     "control_factors": [
       {
         "name": "u",
-        "size": 1,
+        "size": 4,
         "dimensions": [
+          4,
           1
         ],
         "type": "float",
-        "comment": "Chosen action: u[0]=pitch labs directly (relationship-first access; strong from unmediated research; slow to sustain reach alone); u[1]=extend originals format (editorial packaging; converts engagement to proof, misaligned without lab access, saturates); u[2]=collaborate with MTS (distribution partner; best sustains realized reach, slower from unmediated research)",
+        "comment": null,
         "index": 0,
         "role": "factor"
-      },
-      {
-        "name": "π",
-        "size": 3,
-        "dimensions": [
-          3
-        ],
-        "type": "float",
-        "comment": "Policy posterior over actions u[0], u[1], u[2]",
-        "index": 1,
-        "role": "bookkeeping"
       }
     ],
     "connections": [
       [
-        "D",
+        "D_access_stage",
         ">",
-        "s"
+        "s_access_stage"
       ],
       [
-        "s",
-        "-",
-        "A"
-      ],
-      [
-        "A",
-        "-",
-        "o"
-      ],
-      [
-        "s",
+        "B_access_stage",
         ">",
-        "s_prime"
+        "s_access_stage"
       ],
       [
-        "s",
-        "-",
-        "B"
-      ],
-      [
-        "C",
+        "(s_access_stage,u)",
         ">",
-        "G"
+        "B_access_stage"
       ],
       [
-        "E",
+        "D_lab_trust",
         ">",
-        "π"
+        "s_lab_trust"
       ],
       [
-        "G",
+        "B_lab_trust",
         ">",
-        "π"
+        "s_lab_trust"
       ],
       [
-        "π",
+        "(s_lab_trust,u)",
         ">",
-        "u"
+        "B_lab_trust"
       ],
       [
-        "B",
+        "(s_access_stage,s_lab_trust)",
         ">",
-        "u"
+        "A_demand_signal"
       ],
       [
-        "u",
+        "A_demand_signal",
         ">",
-        "s_prime"
+        "o_demand_signal"
+      ],
+      [
+        "C_demand_signal",
+        ">",
+        "o_demand_signal"
+      ],
+      [
+        "(s_access_stage,s_lab_trust)",
+        ">",
+        "A_lab_signal"
+      ],
+      [
+        "A_lab_signal",
+        ">",
+        "o_lab_signal"
+      ],
+      [
+        "C_lab_signal",
+        ">",
+        "o_lab_signal"
       ]
     ],
     "model_name": "Lab-to-Media Distribution Funnel",
-    "model_annotation": "A research-media editor or platform lead at an a16z-style media arm chooses how to give a lab a distribution platform: pitch the lab directly (u[0]), extend the originals format (u[1]), or collaborate with MTS (u[2]) while the lab's access funnel stage is hidden. Hidden states are unmediated research s[0], access in progress s[1] (lab engaged and research being packaged), and distribution access realized s[2] where audience reach can yield early spinout discovery, talent-scouting relationships, and brand goodwill; observations o[0] weak demand, o[1] early engagement, and o[2] strong demand proof are noisy because packaging progress can look weak or merely engaging while a single spike can look like proof. In this v5 refinement A makes unmediated labs more clearly weak-demand (o0 0.80, o1 0.14, o2 0.06) and access-in-progress slightly more likely to show early engagement (o1 0.48, o0 0.44, o2 0.08), sharpening the distinction between an uncontacted lab and one being packaged. C=(-2.1, 0.5, 2.3) ranks strong demand proof over early engagement over weak demand, D=(0.60, 0.26, 0.14) concentrates on unmediated research because labs need a distribution platform, and E=(0.30, 0.42, 0.28) reflects a media organization's originals-format habit. B gives the formats different mechanisms: direct pitching is relationship-first and best from unmediated s[0] into progress s[1]; originals packaging converts active engagement s[1] into realized access s[2] but stalls without lab access and saturates from s[2]; MTS collaboration is distribution-partner-first and best sustains s[2] while slower from s[0]. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of research-media strategy.",
+    "model_annotation": "An illustrative research-media editor or platform lead chooses how to give research labs distribution access and cultivate relationships. The model is an illustrative factored categorical POMDP with exactly two state factors: s_access_stage (Access stage, size 3: unmediated_research/access_in_progress/distribution_access_realized) and s_lab_trust (Lab trust, size 2: cold_or_unengaged/warm_trusted_partner), giving 6 joint states. Two observation modalities separate o_demand_signal (Demand signal, size 3: weak_demand/early_engagement/strong_demand_proof) and o_lab_signal (Lab signal, size 2: lab_guarded_or_absent/lab_open_to_distribution). One control factor chooses among 4 actions (u0 Pitch labs directly, u1 Extend originals format, u2 Collaborate with MTS, u3 Cultivate spinout and talent access); preference is C_demand_signal=(-1.9, 0.5, 2.3) ranks strong_demand_proof over early_engagement over weak_demand; C_lab_signal=(-0.9, 1.4) ranks lab_open_to_distribution over lab_guarded_or_absent. Prior is D_access_stage=(0.60, 0.26, 0.14) starts mostly unmediated because labs need a platform; D_lab_trust=(0.64, 0.36) starts mostly cold/unengaged, making joint prior concentrate on unmediated cold labs. Habit is E=(0.28, 0.36, 0.20, 0.16) reflects media habits of originals-format packaging and direct pitches, with less habit for MTS collaboration and scouting access. This is an illustrative factored categorical POMDP, not an empirical forecast; matrix values are authored illustrative priors, not fitted estimates.",
     "ontology_mapping": {
-      "A": "LikelihoodMatrix",
-      "B": "TransitionMatrix",
-      "C": "LogPreferenceVector",
-      "D": "PriorOverHiddenStates",
-      "E": "Habit",
-      "G": "ExpectedFreeEnergy",
-      "s": "HiddenState",
-      "s_prime": "NextHiddenState",
-      "o": "Observation",
-      "π": "PolicyVector",
+      "s_access_stage": "HiddenStateFactor0",
+      "s_lab_trust": "HiddenStateFactor1",
+      "o_demand_signal": "ObservationModality0",
+      "o_lab_signal": "ObservationModality1",
       "u": "Action",
-      "t": "Time"
+      "A_demand_signal": "LikelihoodMatrixModality0",
+      "A_lab_signal": "LikelihoodMatrixModality1",
+      "B_access_stage": "TransitionMatrixFactor0",
+      "B_lab_trust": "TransitionMatrixFactor1",
+      "C_demand_signal": "PreferenceModality0",
+      "C_lab_signal": "PreferenceModality1",
+      "D_access_stage": "PriorFactor0",
+      "D_lab_trust": "PriorFactor1",
+      "E": "Habit"
     },
     "num_timesteps": 12,
     "model_parameters": {
-      "b_tensor_order": "action_next_state_previous_state",
-      "num_hidden_states": 3,
-      "num_obs": 3,
-      "num_actions": 3,
+      "num_hidden_states": 6,
+      "num_obs": 6,
+      "num_actions": 4,
+      "num_factors": 2,
+      "num_modalities": 2,
+      "num_control_factors": 1,
+      "b_tensor_order_access_stage": "action_next_state_previous_state",
+      "b_tensor_order_lab_trust": "action_next_state_previous_state",
+      "num_hidden_states_access_stage": 3,
+      "num_hidden_states_lab_trust": 2,
+      "num_obs_demand_signal": 3,
+      "num_obs_lab_signal": 2,
       "num_timesteps": 12,
       "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.8,
-          0.44,
-          0.05
+          0.6888,
+          0.3312,
+          0.33280000000000004,
+          0.054400000000000004,
+          0.0528,
+          0.0018
         ],
         [
-          0.14,
-          0.48,
-          0.25
+          0.1512,
+          0.38880000000000003,
+          0.1872,
+          0.2856,
+          0.06720000000000001,
+          0.028199999999999996
         ],
         [
-          0.06,
-          0.08,
-          0.7
+          0.09839999999999999,
+          0.1012,
+          0.2688,
+          0.0864,
+          0.16720000000000002,
+          0.0102
+        ],
+        [
+          0.021599999999999998,
+          0.1188,
+          0.1512,
+          0.4536,
+          0.21280000000000002,
+          0.1598
+        ],
+        [
+          0.032799999999999996,
+          0.0276,
+          0.0384,
+          0.0192,
+          0.22,
+          0.048
+        ],
+        [
+          0.0072,
+          0.0324,
+          0.021599999999999998,
+          0.10079999999999999,
+          0.28,
+          0.752
         ]
       ],
       "B": [
         [
           [
+            0.1768,
+            0.04760000000000001,
+            0.08320000000000001,
+            0.022400000000000003,
+            0.0728,
+            0.019600000000000003
+          ],
+          [
+            0.1632,
+            0.2924,
+            0.0768,
+            0.1376,
+            0.06720000000000001,
+            0.12040000000000001
+          ],
+          [
+            0.2912,
+            0.07840000000000001,
+            0.2184,
+            0.058800000000000005,
+            0.156,
+            0.042
+          ],
+          [
+            0.26880000000000004,
+            0.48160000000000003,
+            0.20159999999999997,
+            0.36119999999999997,
+            0.144,
+            0.258
+          ],
+          [
+            0.052000000000000005,
+            0.014000000000000002,
+            0.2184,
+            0.058800000000000005,
+            0.2912,
+            0.07840000000000001
+          ],
+          [
+            0.048,
+            0.08600000000000001,
+            0.20159999999999997,
+            0.36119999999999997,
+            0.26880000000000004,
+            0.48160000000000003
+          ]
+        ],
+        [
+          [
+            0.42160000000000003,
+            0.1488,
+            0.09520000000000002,
+            0.033600000000000005,
+            0.10880000000000001,
+            0.0384
+          ],
+          [
+            0.1984,
+            0.4712,
+            0.044800000000000006,
+            0.10640000000000001,
+            0.0512,
+            0.1216
+          ],
+          [
+            0.1768,
+            0.0624,
+            0.24480000000000002,
+            0.08639999999999999,
+            0.2584,
+            0.0912
+          ],
+          [
+            0.08320000000000001,
+            0.1976,
+            0.1152,
+            0.2736,
+            0.1216,
+            0.2888
+          ],
+          [
+            0.0816,
+            0.0288,
             0.34,
+            0.12,
+            0.3128,
+            0.1104
+          ],
+          [
+            0.0384,
+            0.0912,
             0.16,
-            0.14
-          ],
-          [
-            0.56,
-            0.42,
-            0.3
-          ],
-          [
-            0.1,
-            0.42,
-            0.56
+            0.38,
+            0.1472,
+            0.3496
           ]
         ],
         [
           [
-            0.62,
-            0.14,
-            0.16
+            0.288,
+            0.08639999999999999,
+            0.096,
+            0.0288,
+            0.06,
+            0.018
           ],
           [
-            0.26,
-            0.36,
-            0.38
+            0.192,
+            0.39359999999999995,
+            0.064,
+            0.13119999999999998,
+            0.04000000000000001,
+            0.082
           ],
           [
-            0.12,
-            0.5,
-            0.46
+            0.24,
+            0.072,
+            0.264,
+            0.07919999999999999,
+            0.192,
+            0.0576
+          ],
+          [
+            0.16000000000000003,
+            0.328,
+            0.17600000000000002,
+            0.36079999999999995,
+            0.128,
+            0.26239999999999997
+          ],
+          [
+            0.072,
+            0.021599999999999998,
+            0.24,
+            0.072,
+            0.348,
+            0.10439999999999999
+          ],
+          [
+            0.048,
+            0.09839999999999999,
+            0.16000000000000003,
+            0.328,
+            0.23199999999999998,
+            0.4755999999999999
           ]
         ],
         [
           [
-            0.48,
-            0.16,
-            0.1
+            0.3132,
+            0.08120000000000001,
+            0.09720000000000001,
+            0.0252,
+            0.0432,
+            0.011200000000000002
           ],
           [
-            0.4,
-            0.44,
-            0.32
+            0.2668,
+            0.49879999999999997,
+            0.0828,
+            0.1548,
+            0.0368,
+            0.0688
           ],
           [
-            0.12,
-            0.4,
-            0.58
+            0.1728,
+            0.044800000000000006,
+            0.28080000000000005,
+            0.0728,
+            0.162,
+            0.042
+          ],
+          [
+            0.1472,
+            0.2752,
+            0.23920000000000002,
+            0.4472,
+            0.138,
+            0.258
+          ],
+          [
+            0.054000000000000006,
+            0.014000000000000002,
+            0.162,
+            0.042,
+            0.33480000000000004,
+            0.0868
+          ],
+          [
+            0.046000000000000006,
+            0.08600000000000001,
+            0.138,
+            0.258,
+            0.2852,
+            0.5332
           ]
         ]
       ],
       "C": [
-        -2.1,
-        0.5,
-        2.3
+        -2.8,
+        -0.5,
+        -0.4,
+        1.9,
+        1.4,
+        3.6999999999999997
       ],
       "D": [
-        0.6,
-        0.26,
-        0.14
+        0.384,
+        0.216,
+        0.16640000000000002,
+        0.0936,
+        0.08960000000000001,
+        0.0504
       ],
       "E": [
-        0.3,
-        0.42,
-        0.28
+        0.28,
+        0.36,
+        0.2,
+        0.16
       ]
     },
     "matrix_provenance": {
-      "A": {
+      "A_demand_signal": {
         "source": "InitialParameterization",
         "shape": [
+          3,
+          3,
+          2
+        ],
+        "derived": false
+      },
+      "A_lab_signal": {
+        "source": "InitialParameterization",
+        "shape": [
+          2,
+          3,
+          2
+        ],
+        "derived": false
+      },
+      "B_access_stage": {
+        "source": "InitialParameterization",
+        "shape": [
+          4,
           3,
           3
         ],
         "derived": false
       },
-      "B": {
+      "B_lab_trust": {
         "source": "InitialParameterization",
         "shape": [
-          3,
-          3,
-          3
+          4,
+          2,
+          2
         ],
-        "derived": false,
-        "declared_order": [
-          "action",
-          "next_state",
-          "previous_state"
-        ],
-        "declared_order_explicit": true,
-        "claimed_slice_convention": "rows_next_columns_previous",
-        "detected_order": [
-          "action",
-          "next_state",
-          "previous_state"
-        ],
-        "canonical_order": [
-          "next_state",
-          "previous_state",
-          "action"
-        ],
-        "contradiction": false,
-        "reason": null
+        "derived": false
       },
-      "C": {
+      "C_demand_signal": {
         "source": "InitialParameterization",
         "shape": [
           3
         ],
         "derived": false
       },
-      "D": {
+      "C_lab_signal": {
+        "source": "InitialParameterization",
+        "shape": [
+          2
+        ],
+        "derived": false
+      },
+      "D_access_stage": {
         "source": "InitialParameterization",
         "shape": [
           3
+        ],
+        "derived": false
+      },
+      "D_lab_trust": {
+        "source": "InitialParameterization",
+        "shape": [
+          2
         ],
         "derived": false
       },
       "E": {
         "source": "InitialParameterization",
         "shape": [
-          3
+          4
         ],
         "derived": false
       }
@@ -441,24 +844,81 @@
     "passive_model": false,
     "adapter_notes": [],
     "initial_parameterization": {
-      "A": [
+      "A_demand_signal": [
         [
-          0.8,
-          0.44,
-          0.05
+          [
+            0.84,
+            0.72
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.12,
+            0.03
+          ]
         ],
         [
-          0.14,
-          0.48,
-          0.25
+          [
+            0.12,
+            0.22
+          ],
+          [
+            0.42,
+            0.54
+          ],
+          [
+            0.38,
+            0.17
+          ]
         ],
         [
-          0.06,
-          0.08,
-          0.7
+          [
+            0.04,
+            0.06
+          ],
+          [
+            0.06,
+            0.12
+          ],
+          [
+            0.5,
+            0.8
+          ]
         ]
       ],
-      "B": [
+      "A_lab_signal": [
+        [
+          [
+            0.82,
+            0.46
+          ],
+          [
+            0.64,
+            0.16
+          ],
+          [
+            0.44,
+            0.06
+          ]
+        ],
+        [
+          [
+            0.18,
+            0.54
+          ],
+          [
+            0.36,
+            0.84
+          ],
+          [
+            0.56,
+            0.94
+          ]
+        ]
+      ],
+      "B_access_stage": [
         [
           [
             0.34,
@@ -509,42 +969,110 @@
             0.4,
             0.58
           ]
+        ],
+        [
+          [
+            0.58,
+            0.18,
+            0.08
+          ],
+          [
+            0.32,
+            0.52,
+            0.3
+          ],
+          [
+            0.1,
+            0.3,
+            0.62
+          ]
         ]
       ],
-      "C": [
-        -2.1,
+      "B_lab_trust": [
+        [
+          [
+            0.52,
+            0.14
+          ],
+          [
+            0.48,
+            0.86
+          ]
+        ],
+        [
+          [
+            0.68,
+            0.24
+          ],
+          [
+            0.32,
+            0.76
+          ]
+        ],
+        [
+          [
+            0.6,
+            0.18
+          ],
+          [
+            0.4,
+            0.82
+          ]
+        ],
+        [
+          [
+            0.54,
+            0.14
+          ],
+          [
+            0.46,
+            0.86
+          ]
+        ]
+      ],
+      "C_demand_signal": [
+        -1.9,
         0.5,
         2.3
       ],
-      "D": [
+      "C_lab_signal": [
+        -0.9,
+        1.4
+      ],
+      "D_access_stage": [
         0.6,
         0.26,
         0.14
       ],
+      "D_lab_trust": [
+        0.64,
+        0.36
+      ],
       "E": [
-        0.3,
-        0.42,
-        0.28
+        0.28,
+        0.36,
+        0.2,
+        0.16
       ]
     },
     "model_kind": "discrete",
-    "gnn_section": "ActInfPOMDP",
+    "gnn_section": "ActInfFactored",
     "gnn_version": "2026.12.12",
     "extraction_schema_version": "1.0.0",
-    "num_state_factors": 1,
-    "num_observation_modalities": 1,
+    "num_state_factors": 2,
+    "num_observation_modalities": 2,
     "num_control_factors": 1,
     "dimension_provenance": {
       "num_states": {
-        "value": 3,
-        "source": "variable_dimensions"
+        "value": 6,
+        "source": "ModelParameters"
       },
       "num_observations": {
-        "value": 3,
-        "source": "variable_dimensions"
+        "value": 6,
+        "source": "ModelParameters"
       },
       "num_actions": {
-        "value": 3,
+        "value": 4,
         "source": "ModelParameters"
       },
       "num_timesteps": {
@@ -552,8 +1080,40 @@
         "source": "ModelParameters"
       }
     },
-    "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# where A[o,s] = P(o | s) maps hidden states s[0..2] to observations o[0..2] and B[u,s',s] =\n# P(s_next | s_prev, u) for action slices u[0..2] in action_next_state_previous_state order.\n# Prediction after action u: q(s') = B[u] q(s), and q(o | u) = A q(s') = A B[u] q(s).\n# Bayesian belief update after observing o_t following previous action u_{t-1}:\n#   q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})), normalized to sum to 1,\n# where A[o_t, :] is the likelihood row for o_t and ⊙ is elementwise multiplication.\n# Pragmatic value with C=(-2.10, 0.50, 2.30), D=(0.60, 0.26, 0.14), E=(0.30, 0.42, 0.28):\n#   EU(u) = sum_o q(o | u) C[o] = -2.1 q(o0|u) + 0.5 q(o1|u) + 2.3 q(o2|u).\n# Epistemic value, expected state information gain:\n#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o,s'] log( A[o,s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention) and policy posterior:\n#   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic,\n#   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)), u_t ~ q(pi).\n# Mechanism: research labs need a distribution platform and relationship access, so direct pitching opens labs and originals packaging turns engagement into strong proof, while MTS collaboration supplies durable distribution once access is realized; using originals packaging without lab access or over-explaining an already-realized format backfires.\n# Exact t=0 and t=1 worked numeric values are generated in evidence/worked_examples/M43.json\n# and the manuscript table; they are not hand-copied into this model file."
+    "time": "Dynamic\nDiscreteTime=t\nModelTimeHorizon=12",
+    "equations": "# Factored categorical POMDP over two state factors and two observation modalities:\n# P(o_demand_signal, o_lab_signal | s_access_stage, s_lab_trust) = A_demand_signal[o | s] * A_lab_signal[o | s]\n# P(s_access_stage', s_lab_trust' | s_access_stage, s_lab_trust, u) = B_access_stage[u] * B_lab_trust[u]\n# Joint preference C(o) = C_demand_signal[o_demand_signal] + C_lab_signal[o_lab_signal]; joint prior D = D_access_stage x D_lab_trust.\n# q(s_t) is the joint belief over the Cartesian product of state factors; prediction q(s') = (B_f0[u] x B_f1[u]) q(s), q(o|u) = A q(s').\n# Bayesian update: q(s_t) proportional to A(o_t | s) * predicted q(s_t).\n# EU(u) = sum_o q(o|u) C(o); IG(u) = I(S'; O) under predictive joint; neg-EFE(u) = EU(u) + IG(u).\n# Policy posterior: q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)); E=E=(0.28, 0.36, 0.20, 0.16) reflects media habits of originals-format packaging and direct pitches, with less habit for MTS collaboration and scouting access. encoded numerically above.\n# Mechanism: B_access_stage (size 3): direct pitch u0 moves unmediated to progress 0.56 and progress to realized 0.42; originals u1 stalls unmediated 0.62 but converts progress to realized 0.50 and saturates realized (holds 0.46); MTS u2 is slow from unmediated 0.48 but builds from progress 0.40 and sustains realized 0.58; cultivate scouting u3 is weak from unmediated 0.58 but supports progress 0.30 and sustains realized 0.62 with progress drift 0.30. B_lab_trust (size 2): direct pitch and scouting build warm trust strongest (0.48/0.46 from cold, 0.86 from warm), originals weakens cold trust (cold stays 0.68), and all actions preserve warm trust partly.",
+    "factorization": {
+      "factorized": true,
+      "state_factors": [
+        {
+          "name": "access_stage",
+          "gnn_name": "s_access_stage",
+          "size": 3,
+          "index": 0
+        },
+        {
+          "name": "lab_trust",
+          "gnn_name": "s_lab_trust",
+          "size": 2,
+          "index": 1
+        }
+      ],
+      "observation_modalities": [
+        {
+          "name": "demand_signal",
+          "gnn_name": "o_demand_signal",
+          "size": 3,
+          "index": 0
+        },
+        {
+          "name": "lab_signal",
+          "gnn_name": "o_lab_signal",
+          "size": 2,
+          "index": 1
+        }
+      ],
+      "action_name": "u"
+    }
   },
   "error": null,
   "meta": {

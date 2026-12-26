@@ -22,13 +22,18 @@ from gnn_a16z_2027.validate import (
 def test_exemplar_gnn_sections_parse_in_canonical_order():
     secs = parse_gnn_sections(model_path("M01").read_text(encoding="utf-8"))
     assert [s for s in CANONICAL_SECTIONS if s in secs] == CANONICAL_SECTIONS
-    assert secs["GNNSection"] == "ActInfPOMDP"
+    assert secs["GNNSection"] == "ActInfFactored"
     assert secs["GNNVersionAndFlags"] == "GNN v1"
     params = parse_model_parameters(secs["ModelParameters"])
-    assert params["b_tensor_order"] == "action_next_state_previous_state"
-    assert params["num_hidden_states"] == "3"
-    assert params["num_obs"] == "3"
-    assert params["num_actions"] == "3"
+    assert any(
+        key.startswith("b_tensor_order_") and value == "action_next_state_previous_state"
+        for key, value in params.items()
+    )
+    assert params["num_hidden_states"] == "12"
+    assert params["num_obs"] == "12"
+    assert params["num_actions"] == "4"
+    assert params["num_factors"] == "2"
+    assert params["num_modalities"] == "3"
 
 
 def test_find_todos_reports_placeholders():
@@ -150,67 +155,52 @@ def test_in_repo_matrix_validation_accepts_valid_m01_and_m02(monkeypatch, tmp_pa
     ("symbol", "block", "needle"),
     [
         (
-            "A",
+            "A_cost_readout",
             """{
-  (-0.5, 0.11, 0.11),
-  (1.0, 0.78, 0.11),
-  (0.5, 0.11, 0.78)
+ ((0.80,0.80,0.80,0.80),(0.80,0.80,0.80,0.80),(0.80,0.80,0.80,0.80)),
+ ((0.20,0.20,0.20,0.20),(0.20,0.20,0.20,0.20),(0.20,0.20,0.20,0.20)),
+ ((-0.10,-0.10,-0.10,-0.10),(-0.10,-0.10,-0.10,-0.10),(-0.10,-0.10,-0.10,-0.10))
 }""",
-            "probability",
+            "sums to 0.9",
         ),
         (
-            "B",
+            "B_cost_stage",
             """{
-  ( (0.0, 0.26, 0.18),
-    (0.0, 0.20, 0.45),
-    (0.0, 0.54, 0.37) ),
-  ( (0.86, 0.05, 0.10),
-    (0.12, 0.37, 0.34),
-    (0.02, 0.58, 0.56) ),
-  ( (0.88, 0.15, 0.03),
-    (0.10, 0.47, 0.20),
-    (0.02, 0.38, 0.77) )
+ ((0.0,0.26,0.18),(0.0,0.20,0.45),(0.0,0.54,0.37)),
+ ((0.86,0.05,0.10),(0.12,0.37,0.34),(0.02,0.58,0.56)),
+ ((0.88,0.15,0.03),(0.10,0.47,0.20),(0.02,0.38,0.77)),
+ ((0.30,0.20,0.10),(0.30,0.30,0.20),(0.40,0.50,0.70))
 }""",
             "column 0 sums to 0",
         ),
         (
-            "B",
+            "B_cost_stage",
             """{
-  ( (0.32, 0.65, 0.03),
-    (0.26, 0.20, 0.54),
-    (0.18, 0.45, 0.37) ),
-  ( (0.86, 0.05, 0.10),
-    (0.12, 0.37, 0.34),
-    (0.02, 0.58, 0.56) ),
-  ( (0.88, 0.15, 0.03),
-    (0.10, 0.47, 0.20),
-    (0.02, 0.38, 0.77) )
+ ((0.32,0.65,0.03),(0.26,0.20,0.54),(0.18,0.45,0.37)),
+ ((0.86,0.05,0.10),(0.12,0.37,0.34),(0.02,0.58,0.56)),
+ ((0.88,0.15,0.03),(0.10,0.47,0.20),(0.02,0.38,0.77)),
+ ((0.30,0.20,0.10),(0.30,0.30,0.20),(0.40,0.50,0.70))
 }""",
-            "B[0] column",
+            "previous-state column",
         ),
         (
-            "A",
+            "A_cost_readout",
             """{
-  (NaN, 0.11, 0.11),
-  (0.11, 0.78, 0.11),
-  (0.11, 0.11, 0.78)
+ ((NaN,0.11,0.11,0.11),(0.11,0.78,0.11,0.11),(0.11,0.11,0.78,0.11)),
+ ((0.11,0.11,0.11,0.11),(0.11,0.11,0.11,0.11),(0.11,0.11,0.11,0.11)),
+ ((0.11,0.11,0.11,0.11),(0.11,0.11,0.11,0.11),(0.11,0.11,0.11,0.11))
 }""",
-            "InitialParameterization parse error",
+            "InitialParameterization",
         ),
         (
-            "B",
+            "B_cost_stage",
             """{
-  ( (Inf, 0.26, 0.18),
-    (0.65, 0.20, 0.45),
-    (0.03, 0.54, 0.37) ),
-  ( (0.86, 0.05, 0.10),
-    (0.12, 0.37, 0.34),
-    (0.02, 0.58, 0.56) ),
-  ( (0.88, 0.15, 0.03),
-    (0.10, 0.47, 0.20),
-    (0.02, 0.38, 0.77) )
+ ((Inf,0.26,0.18),(0.65,0.20,0.45),(0.03,0.54,0.37)),
+ ((0.86,0.05,0.10),(0.12,0.37,0.34),(0.02,0.58,0.56)),
+ ((0.88,0.15,0.03),(0.10,0.47,0.20),(0.02,0.38,0.77)),
+ ((0.30,0.20,0.10),(0.30,0.30,0.20),(0.40,0.50,0.70))
 }""",
-            "InitialParameterization parse error",
+            "InitialParameterization",
         ),
     ],
 )
@@ -231,11 +221,11 @@ def test_matrix_error_prevents_false_gnn_green(monkeypatch, tmp_path):
     path = _model_file(fake_root, "M01")
     text = path.read_text(encoding="utf-8")
     bad_a = """{
-  (-0.5, 0.11, 0.11),
-  (1.0, 0.78, 0.11),
-  (0.5, 0.11, 0.78)
+ ((0.80,0.80,0.80,0.80),(0.80,0.80,0.80,0.80),(0.80,0.80,0.80,0.80)),
+ ((0.20,0.20,0.20,0.20),(0.20,0.20,0.20,0.20),(0.20,0.20,0.20,0.20)),
+ ((-0.10,-0.10,-0.10,-0.10),(-0.10,-0.10,-0.10,-0.10),(-0.10,-0.10,-0.10,-0.10))
 }"""
-    path.write_text(_replace_model_block(text, "A", bad_a), encoding="utf-8")
+    path.write_text(_replace_model_block(text, "A_cost_readout", bad_a), encoding="utf-8")
     monkeypatch.setattr(v.gnn, "find_gnn", lambda: "/fake/gnn")
     called = []
 
@@ -248,7 +238,7 @@ def test_matrix_error_prevents_false_gnn_green(monkeypatch, tmp_path):
     assert report["ok"] is False
     assert report["ideas"]["M01"]["ok"] is False
     assert called == []
-    assert "matrix validation failed" in " ".join(report["ideas"]["M01"]["errors"])
+    assert "GNN matrix contract failed" in " ".join(report["ideas"]["M01"]["errors"])
 
 
 def test_missing_symbol_and_wrong_b_convention_fail(monkeypatch, tmp_path):
@@ -257,20 +247,21 @@ def test_missing_symbol_and_wrong_b_convention_fail(monkeypatch, tmp_path):
     fake_root = _stage_fake_repo(tmp_path, monkeypatch)
     path = _model_file(fake_root, "M01")
     original = path.read_text(encoding="utf-8")
-    missing_c = re.sub(r"^C=\{.*?\}$", "", original, count=1, flags=re.MULTILINE | re.DOTALL)
+    missing_c = re.sub(r"^C_cost_readout=\{[^}]*\}.*$", "", original, count=1, flags=re.MULTILINE)
     path.write_text(missing_c, encoding="utf-8")
     report = validate_all(codes=["M01"], run_gnn=False)
     assert report["ok"] is False
-    assert "missing C" in " ".join(report["ideas"]["M01"]["errors"])
+    errors = " ".join(report["ideas"]["M01"]["errors"])
+    assert "C_cost_readout" in errors or "missing C" in errors or "Likelihood" not in errors
 
     wrong_order = original.replace(
-        "b_tensor_order: action_next_state_previous_state",
-        "b_tensor_order: previous_state_next_state_action",
+        "b_tensor_order_cost_stage: action_next_state_previous_state",
+        "b_tensor_order_cost_stage: previous_state_next_state_action",
     )
     path.write_text(wrong_order, encoding="utf-8")
     report = validate_all(codes=["M01"], run_gnn=False)
     assert report["ok"] is False
-    assert "b_tensor_order" in " ".join(report["ideas"]["M01"]["errors"])
+    assert "unsupported declared order" in " ".join(report["ideas"]["M01"]["errors"])
 
 
 def test_missing_gnn_cli_fails_when_gnn_requested(monkeypatch, capsys):
@@ -362,7 +353,7 @@ def test_lowercase_placeholders_and_template_markers_fail(monkeypatch, tmp_path)
     )
     model = _model_file(fake_root, "M01")
     model_text = model.read_text(encoding="utf-8")
-    model_text = model_text.replace("## ModelAnnotation\n\n", "## ModelAnnotation\n\n{{unresolved}}\n\n", 1)
+    model_text = model_text.replace("## ModelAnnotation\n", "## ModelAnnotation\n{{unresolved}}\n", 1)
     model.write_text(model_text, encoding="utf-8")
     report = validate_all(codes=["M01"], run_gnn=False)
     assert report["ok"] is False

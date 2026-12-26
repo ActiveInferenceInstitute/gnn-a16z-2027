@@ -2,10 +2,10 @@
   "code": "M39",
   "model_name": "Pre-Intent Proactive Commerce",
   "gnn_valid": true,
-  "variables": 12,
-  "connections": 11,
-  "parsed_num_states": 3,
-  "parsed_num_observations": 3,
+  "variables": 14,
+  "connections": 16,
+  "parsed_num_states": 6,
+  "parsed_num_observations": 6,
   "parsed_num_actions": 3,
   "rendered": true,
   "executed": true,
@@ -13,16 +13,19 @@
   "num_timesteps": 12,
   "observation_counts": [
     4,
-    5,
-    3
+    1,
+    4,
+    0,
+    3,
+    0
   ],
   "action_counts": [
     1,
     8,
     3
   ],
-  "mean_variational_free_energy": 1.1381171643733978,
-  "mean_neg_efe": 0.5701885480019782,
+  "mean_variational_free_energy": 1.4542599419752757,
+  "mean_neg_efe": 0.3245413816637463,
   "all_beliefs_valid": true,
-  "runtime_seconds": 2.0153
+  "runtime_seconds": 8.5103
 }

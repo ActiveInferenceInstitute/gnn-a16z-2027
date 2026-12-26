@@ -1,54 +1,54 @@
 {
   "code": "M02",
   "model_file": "ideas/M02_superhuman-hardware-engineering/model.gnn.md",
-  "model_file_sha256": "d96d1d51daa45717d7fe221a78f09e39f9afc0839cb2ac81a2ca8797e4a7d677",
+  "model_file_sha256": "99b7cefc7c8a261a40b77859b6f4e1e00589dac659145f199b99d3ac7619f25e",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 17,
+    "connections_count": 20,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
-    "num_actions": 3,
+    "num_states": 12,
+    "num_observations": 12,
+    "num_actions": 4,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        12,
+        12
       ],
       "B_matrix": [
-        3,
-        3,
-        3
+        4,
+        12,
+        12
       ],
       "C_vector": [
-        3
+        12
       ],
       "D_vector": [
-        3
+        12
       ],
       "E_vector": [
-        3
+        4
       ]
     }
   },
   "render": {
     "ok": true,
     "artifact_filename": "Atoms-in-the-Loop_Hardware_Studio_pymdp.py",
-    "artifact_sha256": "ca85c4da822235efba1410278240c1a861c3d18a94fa7481da022fe072c2a3a0",
+    "artifact_sha256": "46b585829c9ffeb210739f484b9314e287188ccb20dc7a46ca9659912b149067",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.5273,
-    "artifact_sha256": "ca85c4da822235efba1410278240c1a861c3d18a94fa7481da022fe072c2a3a0",
+    "runtime_seconds": 10.2328,
+    "artifact_sha256": "46b585829c9ffeb210739f484b9314e287188ccb20dc7a46ca9659912b149067",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

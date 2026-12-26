@@ -2,27 +2,30 @@
   "code": "M11",
   "model_name": "Engineered Serendipity Broker",
   "gnn_valid": true,
-  "variables": 12,
-  "connections": 11,
-  "parsed_num_states": 3,
-  "parsed_num_observations": 3,
+  "variables": 14,
+  "connections": 16,
+  "parsed_num_states": 6,
+  "parsed_num_observations": 6,
   "parsed_num_actions": 3,
   "rendered": true,
   "executed": true,
   "simulation_success": true,
   "num_timesteps": 12,
   "observation_counts": [
-    5,
     4,
-    3
+    1,
+    1,
+    2,
+    0,
+    4
   ],
   "action_counts": [
     2,
     5,
     5
   ],
-  "mean_variational_free_energy": 1.1149239887793858,
-  "mean_neg_efe": 0.29937754737006295,
+  "mean_variational_free_energy": 1.6476482301950455,
+  "mean_neg_efe": 0.22804832748240894,
   "all_beliefs_valid": true,
-  "runtime_seconds": 2.0353
+  "runtime_seconds": 24.8135
 }

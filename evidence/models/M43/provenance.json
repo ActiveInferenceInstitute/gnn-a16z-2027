@@ -1,54 +1,54 @@
 {
   "code": "M43",
   "model_file": "ideas/M43_research-media-as-access/model.gnn.md",
-  "model_file_sha256": "42093a98677a23bf52c69e5ed5986e88d623d0b986468b8c8bfcd92636a67a61",
+  "model_file_sha256": "eeb95b0da1f3561140a54d336ba2a486219b6d9cb8269aeef41ec3ac5f326c8c",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
-    "num_actions": 3,
+    "num_states": 6,
+    "num_observations": 6,
+    "num_actions": 4,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
-        3,
-        3,
-        3
+        4,
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
-        3
+        4
       ]
     }
   },
   "render": {
     "ok": true,
     "artifact_filename": "Lab-to-Media_Distribution_Funnel_pymdp.py",
-    "artifact_sha256": "bb8efdb79d379bae6bd2eac3ff0263070335e5780f269b60275a4d4205f3dada",
+    "artifact_sha256": "ec696bdc2af8f6386de33e72838b5d06575ff3d447156de1dd0ecb50f5bb30ed",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.004,
-    "artifact_sha256": "bb8efdb79d379bae6bd2eac3ff0263070335e5780f269b60275a4d4205f3dada",
+    "runtime_seconds": 2.724,
+    "artifact_sha256": "ec696bdc2af8f6386de33e72838b5d06575ff3d447156de1dd0ecb50f5bb30ed",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

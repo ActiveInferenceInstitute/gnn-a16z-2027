@@ -1,37 +1,37 @@
 {
   "code": "M18",
   "model_file": "ideas/M18_brain-breakout-year/model.gnn.md",
-  "model_file_sha256": "52b7b023bf0929c4eb70535fc5955c6795901d3fd530489558362a4a610a8994",
+  "model_file_sha256": "6bf97bb40aaa6479025d5ff7ba56824b0657fbe3ccc89ad2c5e77b72d6b89fde",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 12,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        12
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        12,
+        12
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        12
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Brain-Interface_Translation_Cycle_pymdp.py",
-    "artifact_sha256": "36962121ac315393ebf6af0371f3b108fcfb5dc59aec2cafbd89a3bd88690829",
+    "artifact_sha256": "fdba08645b145289abfa080bfe4bdff94706b6830d5e0ee68ca71c1b777d6412",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0821,
-    "artifact_sha256": "36962121ac315393ebf6af0371f3b108fcfb5dc59aec2cafbd89a3bd88690829",
+    "runtime_seconds": 8.7618,
+    "artifact_sha256": "fdba08645b145289abfa080bfe4bdff94706b6830d5e0ee68ca71c1b777d6412",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

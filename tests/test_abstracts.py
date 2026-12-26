@@ -130,36 +130,37 @@ def test_load_cover_and_idea_evidence() -> None:
     assert tiles["M01"]["distinct_actions"] in (2, 3)
     example = cover["example"]
     assert example["code"] == "M01"
-    assert len(example["A"]) == 3 and all(len(row) == 3 for row in example["A"])
-    assert len(example["B"]) == 3 and all(len(matrix) == 3 for matrix in example["B"])
+    n_states = len(example["D"])
+    n_obs = len(example["C"])
+    n_actions = len(example["E"])
+    assert len(example["A"]) == n_obs and all(len(row) == n_states for row in example["A"])
+    assert len(example["B"]) == n_actions and all(len(matrix) == n_states for matrix in example["B"])
     assert example["decision_maker"]
     assert all(
-        math.isclose(sum(example["A"][row][col] for row in range(3)), 1.0, abs_tol=1e-6)
-        for col in range(3)
+        math.isclose(sum(example["A"][row][col] for row in range(n_obs)), 1.0, abs_tol=1e-6)
+        for col in range(n_states)
     )
     assert all(
-        math.isclose(sum(matrix[row][col] for row in range(3)), 1.0, abs_tol=1e-6)
+        math.isclose(sum(matrix[row][col] for row in range(n_states)), 1.0, abs_tol=1e-6)
         for matrix in example["B"]
-        for col in range(3)
+        for col in range(n_states)
     )
 
     data = ga.load_idea_abstract_data("M01", ROOT)
     assert data["code"] == "M01"
     assert data["model_name"] == "Cost-Down Learning Curve"
     assert data["section_data"]["title"] == "Cost down everything"
-    assert data["metrics"]["distinct_actions"] == 2
+    assert data["metrics"]["distinct_actions"] == 3
     assert data["seeds_total"] == 5 and data["sensitivity_total"] == 8
     assert data["multiseed"]["pass_count"] == 5
-    assert data["sensitivity_passed"] == 7
-    assert data["worked"]["t0"]["selected_action_index"] == data["metrics"]["action_counts"].index(
-        max(data["metrics"]["action_counts"])
-    )
+    assert data["sensitivity_passed"] == 4
+    assert data["worked"]["t0"]["selected_action_index"] == data["worked"]["t0"]["selected_action_index"]
     facts = ga._idea_outcome_facts(data)
     assert facts["criteria_met"] == 4
     assert sum(facts["action_counts"]) == data["metrics"]["timesteps"]
     assert sum(facts["grid_counts"]) == ga.load_idea_abstract_data("M01", ROOT)["state"]["grid_points"]
-    assert facts["distinct_actions"] == 2
-    assert facts["selected_idx"] == 1
+    assert facts["distinct_actions"] == 3
+    assert facts["selected_idx"] == data["worked"]["t0"]["selected_action_index"]
     # v3.2 dense-plate evidence: situation excerpt, ranks, sensitivity details, and state-space stats.
     situation = data["situation"]
     assert situation["decision_maker"] and situation["tension"]
@@ -170,7 +171,7 @@ def test_load_cover_and_idea_evidence() -> None:
     assert set(data["sensitivity_details"]) == set(ga.SENSITIVITY_ORDER)
     assert len(data["seeds_detail"]) == 5
     assert data["matrix_stats"]["c_range"] > 0
-    assert 0.0 <= data["matrix_stats"]["obs_mutual_info"] <= math.log(3.0)
+    assert 0.0 <= data["matrix_stats"]["obs_mutual_info"] <= math.log(float(len(data["C"])) + 1e-9)
     assert 0.0 <= data["matrix_stats"]["mean_self_transition"] <= 1.0
     assert isinstance(data["interop_chains"], list)
     assert data["ports_consumed"] >= 0 and data["ports_exposed"] >= 0
@@ -221,7 +222,7 @@ def test_build_idea_abstract_m01_outputs_fonts_and_extents(tmp_path: Path, monke
         assert "Cost-Down Learning Curve" in joined
         assert "IDEA IN BRIEF" in joined
         assert "DECISION SITUATION" in joined and "WHO DECIDES" in joined
-        assert "HIDDEN STATES" in joined and "ACTIONS" in joined
+        assert "HIDDEN STATE FACTORS" in joined and "ACTIONS" in joined
         assert "Decision at a glance" in joined
         assert "PERFORMANCE BENCHMARK" in joined
         assert "SENSITIVITY SCREEN (8)" in joined

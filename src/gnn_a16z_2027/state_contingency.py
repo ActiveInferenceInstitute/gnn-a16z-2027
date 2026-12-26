@@ -34,6 +34,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import random
 import subprocess
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
@@ -202,6 +203,36 @@ def simplex_grid(step: float = DEFAULT_SIMPLEX_STEP) -> list[list[float]]:
     return points
 
 
+def simplex_points(n_states: int, *, n_points: int = 231, seed: int = 20261224) -> list[list[float]]:
+    """Deterministic belief points for arbitrary state dimension.
+
+    Includes vertices, uniform belief, pairwise midpoints, and seeded Dirichlet
+    interior points up to ``n_points``. For ``n_states == 3`` the legacy uniform
+    step-0.05 grid (231 points) is returned elsewhere for backward compatibility.
+    """
+    if n_states < 2:
+        raise ValueError("n_states must be at least 2")
+    points: list[list[float]] = []
+    def add(vec: list[float]) -> None:
+        total = math.fsum(vec)
+        if total <= 0:
+            return
+        q = [max(0.0, x) / total for x in vec]
+        if not any(all(abs(a - b) < 1e-12 for a, b in zip(q, old, strict=False)) for old in points):
+            points.append(q)
+    for i in range(n_states):
+        add([1.0 if j == i else 0.0 for j in range(n_states)])
+    add([1.0 / n_states] * n_states)
+    for i in range(n_states):
+        for j in range(i + 1, n_states):
+            add([0.5 if k in (i, j) else 0.0 for k in range(n_states)])
+    rng = random.Random(seed)
+    while len(points) < n_points:
+        raw = [(-math.log(max(rng.random(), 1e-12))) for _ in range(n_states)]
+        add(raw)
+    return points[:n_points]
+
+
 def _validate_simplex_inputs(
     A: Sequence[Sequence[float]],
     B: Sequence[Sequence[Sequence[float]]],
@@ -237,9 +268,16 @@ def analyze_simplex(
 ) -> dict[str, Any]:
     """Evaluate the policy argmax and best-IG action over the belief simplex."""
     A2, B2, C2, D2, E2 = _validate_simplex_inputs(A, B, C, D, E)
-    points = simplex_grid(step)
-    optimal_counts = [0, 0, 0]
-    best_ig_counts = [0, 0, 0]
+    n_states = len(D2)
+    n_actions = len(B2)
+    if n_states == 3:
+        points = simplex_grid(step)
+        sampling_method = "uniform_simplex_grid_step_0.05"
+    else:
+        points = simplex_points(n_states, n_points=231)
+        sampling_method = "deterministic_vertices_midpoints_uniform_dirichlet_231"
+    optimal_counts = [0] * n_actions
+    best_ig_counts = [0] * n_actions
     tie_points = 0
     best_ig_tie_points = 0
     for q in points:
@@ -270,7 +308,10 @@ def analyze_simplex(
         "n_best_ig_actions": n_best_ig_actions,
         "tie_points": tie_points,
         "best_ig_tie_points": best_ig_tie_points,
-        "all_actions_ever_optimal": bool(n_optimal_actions == 3),
+        "all_actions_ever_optimal": bool(n_optimal_actions == n_actions),
+        "n_actions": n_actions,
+        "n_states": n_states,
+        "sampling_method": sampling_method,
         "tie_tolerance": float(tie_tolerance),
     }
 
@@ -281,14 +322,15 @@ def observed_rollout_facts(
 ) -> dict[str, Any]:
     """Compare seed-0 observed actions with grid-optimal and grid-best-IG sets."""
     action_list = [int(a) for a in actions]
-    if any(a not in (0, 1, 2) for a in action_list):
-        raise ModelEvidenceError("observed actions must be in {0, 1, 2}")
-    observed_counts = [action_list.count(u) for u in range(3)]
-    observed_actions = [u for u in range(3) if observed_counts[u] > 0]
-    unused_actions = [u for u in range(3) if observed_counts[u] == 0]
     grid_counts = [int(x) for x in grid_stats["optimal_action_counts"]]
-    grid_optimal_actions = [u for u in range(3) if grid_counts[u] > 0]
-    grid_never_optimal_actions = [u for u in range(3) if grid_counts[u] == 0]
+    n_actions = len(grid_counts)
+    if any(a < 0 or a >= n_actions for a in action_list):
+        raise ModelEvidenceError(f"observed actions must be in 0..{n_actions - 1}")
+    observed_counts = [action_list.count(u) for u in range(n_actions)]
+    observed_actions = [u for u in range(n_actions) if observed_counts[u] > 0]
+    unused_actions = [u for u in range(n_actions) if observed_counts[u] == 0]
+    grid_optimal_actions = [u for u in range(n_actions) if grid_counts[u] > 0]
+    grid_never_optimal_actions = [u for u in range(n_actions) if grid_counts[u] == 0]
     never_optimal_on_grid_but_observed = [
         u for u in observed_actions if grid_counts[u] == 0
     ]
@@ -366,8 +408,9 @@ def load_model_matrices(
         actions = [int(a) for a in raw_actions]
     except (TypeError, ValueError) as exc:
         raise ModelEvidenceError(f"{code}: invalid actions in simulation.json") from exc
-    if any(a not in (0, 1, 2) for a in actions):
-        raise ModelEvidenceError(f"{code}: actions must be in {{0,1,2}}")
+    n_actions = len(B2)
+    if any(a < 0 or a >= n_actions for a in actions):
+        raise ModelEvidenceError(f"{code}: actions must be in 0..{n_actions - 1}")
     return A2, B2, C2, D2, E2, gamma, actions
 
 
@@ -380,14 +423,25 @@ def _histogram(values: Sequence[int], keys: Sequence[int]) -> dict[str, int]:
     return out
 
 
+def _action_keys(entries: Sequence[Mapping[str, Any]]) -> tuple[int, ...]:
+    max_actions = 4
+    for entry in entries:
+        try:
+            max_actions = max(max_actions, int(entry.get("n_actions", 3)))
+        except (TypeError, ValueError):
+            pass
+    return tuple(range(1, max_actions + 1))
+
+
 def _aggregate_models(models: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
     entries = [models[code] for code in sorted(models)]
-    count_hist = _histogram([int(e["n_optimal_actions"]) for e in entries], (1, 2, 3))
-    best_ig_hist = _histogram([int(e["n_best_ig_actions"]) for e in entries], (1, 2, 3))
+    akeys = _action_keys(entries)
+    count_hist = _histogram([int(e["n_optimal_actions"]) for e in entries], akeys)
+    best_ig_hist = _histogram([int(e["n_best_ig_actions"]) for e in entries], akeys)
     observed_distinct_hist = _histogram(
-        [int(e["observed_distinct_actions"]) for e in entries], (1, 2, 3)
+        [int(e["observed_distinct_actions"]) for e in entries], akeys
     )
-    unused_hist = _histogram([len(e["unused_actions"]) for e in entries], (0, 1, 2, 3))
+    unused_hist = _histogram([len(e["unused_actions"]) for e in entries], (0,) + tuple(range(1, max(akeys) + 1)))
     models_single = sorted(
         code for code, e in models.items() if int(e["n_optimal_actions"]) < 2
     )
@@ -452,14 +506,15 @@ def _aggregate_models(models: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]
 
 def _group_summary(models: Mapping[str, Mapping[str, Any]], codes: Sequence[str]) -> dict[str, Any]:
     entries = [models[code] for code in codes]
+    akeys = _action_keys(entries)
     return {
         "models": len(entries),
         "codes": list(codes),
         "optimal_action_count_histogram": _histogram(
-            [int(e["n_optimal_actions"]) for e in entries], (1, 2, 3)
+            [int(e["n_optimal_actions"]) for e in entries], akeys
         ),
         "best_ig_action_count_histogram": _histogram(
-            [int(e["n_best_ig_actions"]) for e in entries], (1, 2, 3)
+            [int(e["n_best_ig_actions"]) for e in entries], akeys
         ),
         "mean_n_optimal_actions": _mean([float(e["n_optimal_actions"]) for e in entries]),
         "mean_simplex_action_entropy_normalized": _mean(
@@ -467,7 +522,7 @@ def _group_summary(models: Mapping[str, Mapping[str, Any]], codes: Sequence[str]
         ),
         "mean_n_best_ig_actions": _mean([float(e["n_best_ig_actions"]) for e in entries]),
         "observed_distinct_actions_histogram": _histogram(
-            [int(e["observed_distinct_actions"]) for e in entries], (1, 2, 3)
+            [int(e["observed_distinct_actions"]) for e in entries], akeys
         ),
         "mean_observed_distinct_actions": _mean(
             [float(e["observed_distinct_actions"]) for e in entries]

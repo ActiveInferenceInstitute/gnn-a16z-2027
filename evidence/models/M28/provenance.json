@@ -1,37 +1,37 @@
 {
   "code": "M28",
   "model_file": "ideas/M28_make-agentic-hacking-costly/model.gnn.md",
-  "model_file_sha256": "020e0c0e69c8b74031fc289bfdf0f3d5cd0bc28c21fcc93c52879d73c8674471",
+  "model_file_sha256": "706c9a3a414a2253539eca2e2339bee43858e967874ec492826d94c36d4a2535",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 12,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        12
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        12,
+        12
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        12
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Deception-Defense_Cost_Raiser_pymdp.py",
-    "artifact_sha256": "bcf9130438921f5ddcab238ecb034345a1f6ab01c1a740cf607a7b19890ea7a9",
+    "artifact_sha256": "ba01df2553a6ce5a99b0e30ebe1af61ffddfb2fdd4f71c6a77f4802e52a0ee96",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 1.936,
-    "artifact_sha256": "bcf9130438921f5ddcab238ecb034345a1f6ab01c1a740cf607a7b19890ea7a9",
+    "runtime_seconds": 27.6237,
+    "artifact_sha256": "ba01df2553a6ce5a99b0e30ebe1af61ffddfb2fdd4f71c6a77f4802e52a0ee96",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

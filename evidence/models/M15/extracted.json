@@ -1,88 +1,226 @@
 {
   "status": "success",
   "data": {
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 6,
+    "num_observations": 6,
     "num_actions": 3,
     "A_matrix": [
       [
-        0.64,
-        0.22,
-        0.16
+        0.6864,
+        0.29,
+        0.2304,
+        0.0352,
+        0.16240000000000002,
+        0.0096
       ],
       [
-        0.26,
-        0.74,
-        0.2
+        0.0936,
+        0.29,
+        0.1296,
+        0.12480000000000001,
+        0.11760000000000001,
+        0.0704
       ],
       [
-        0.1,
+        0.15839999999999999,
+        0.17,
+        0.35840000000000005,
+        0.1628,
+        0.1508,
+        0.0192
+      ],
+      [
+        0.021599999999999998,
+        0.17,
+        0.2016,
+        0.5772,
+        0.1092,
+        0.1408
+      ],
+      [
+        0.0352,
         0.04,
-        0.64
+        0.0512,
+        0.022000000000000002,
+        0.2668,
+        0.0912
+      ],
+      [
+        0.0048,
+        0.04,
+        0.0288,
+        0.07800000000000001,
+        0.1932,
+        0.6688000000000001
       ]
     ],
     "B_matrix": [
       [
         [
-          0.36,
-          0.2,
-          0.16
+          0.11399999999999999,
+          0.053200000000000004,
+          0.054,
+          0.0252,
+          0.054,
+          0.0252
         ],
         [
-          0.56,
-          0.64,
-          0.4
+          0.26599999999999996,
+          0.3268,
+          0.126,
+          0.1548,
+          0.126,
+          0.1548
         ],
         [
-          0.08,
-          0.16,
-          0.44
+          0.162,
+          0.07560000000000001,
+          0.198,
+          0.09240000000000001,
+          0.126,
+          0.058800000000000005
+        ],
+        [
+          0.378,
+          0.46440000000000003,
+          0.46199999999999997,
+          0.5676,
+          0.294,
+          0.36119999999999997
+        ],
+        [
+          0.024,
+          0.011200000000000002,
+          0.048,
+          0.022400000000000003,
+          0.12,
+          0.05600000000000001
+        ],
+        [
+          0.055999999999999994,
+          0.0688,
+          0.11199999999999999,
+          0.1376,
+          0.27999999999999997,
+          0.34400000000000003
         ]
       ],
       [
         [
-          0.58,
-          0.1,
-          0.12
+          0.32480000000000003,
+          0.19040000000000004,
+          0.0464,
+          0.027200000000000002,
+          0.0696,
+          0.0408
         ],
         [
-          0.32,
-          0.4,
-          0.46
+          0.23520000000000002,
+          0.36960000000000004,
+          0.0336,
+          0.05280000000000001,
+          0.05039999999999999,
+          0.0792
         ],
         [
-          0.1,
-          0.5,
-          0.42
+          0.19720000000000001,
+          0.11560000000000002,
+          0.23199999999999998,
+          0.136,
+          0.3132,
+          0.1836
+        ],
+        [
+          0.1428,
+          0.22440000000000002,
+          0.168,
+          0.264,
+          0.2268,
+          0.35640000000000005
+        ],
+        [
+          0.057999999999999996,
+          0.034,
+          0.3016,
+          0.1768,
+          0.19720000000000001,
+          0.11560000000000002
+        ],
+        [
+          0.042,
+          0.066,
+          0.2184,
+          0.3432,
+          0.1428,
+          0.22440000000000002
         ]
       ],
       [
         [
-          0.72,
-          0.08,
-          0.22
+          0.5032,
+          0.222,
+          0.054400000000000004,
+          0.024,
+          0.1632,
+          0.072
         ],
         [
-          0.18,
-          0.26,
-          0.46
+          0.2368,
+          0.518,
+          0.0256,
+          0.055999999999999994,
+          0.0768,
+          0.16799999999999998
         ],
         [
-          0.1,
-          0.66,
-          0.32
+          0.12240000000000001,
+          0.054,
+          0.1632,
+          0.072,
+          0.2992,
+          0.132
+        ],
+        [
+          0.0576,
+          0.126,
+          0.0768,
+          0.16799999999999998,
+          0.1408,
+          0.308
+        ],
+        [
+          0.054400000000000004,
+          0.024,
+          0.4624000000000001,
+          0.20400000000000001,
+          0.21760000000000002,
+          0.096
+        ],
+        [
+          0.0256,
+          0.055999999999999994,
+          0.21760000000000002,
+          0.476,
+          0.1024,
+          0.22399999999999998
         ]
       ]
     ],
     "C_vector": [
-      -2.2,
-      0.3,
-      2.3
+      -2.7,
+      -1.8000000000000003,
+      -0.2,
+      0.7,
+      1.7999999999999998,
+      2.6999999999999997
     ],
     "D_vector": [
-      0.66,
-      0.22,
-      0.12
+      0.4588,
+      0.1612,
+      0.17759999999999998,
+      0.0624,
+      0.10360000000000001,
+      0.0364
     ],
     "E_vector": [
       0.46,
@@ -91,287 +229,432 @@
     ],
     "state_variables": [
       {
-        "name": "s",
+        "name": "s_maturity",
         "dimensions": [
           3,
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief over s[0]=fragile tissue demo: neurons grow on chips but cultures are short-lived and microfluidics/bio-manufacturing immature, s[1]=viable large-scale assay: tissue samples exceeding 100M neurons remain viable for drug discovery and testing, s[2]=commercial bio-computing architecture: commercial traction and a credible path to a new computing architecture"
+        "comment": null
       },
       {
-        "name": "s_prime",
+        "name": "s_culture_health",
         "dimensions": [
-          3,
+          2,
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief over s'[0..2] with the same state meanings"
-      },
-      {
-        "name": "t",
-        "dimensions": [
-          1
-        ],
-        "type": "float",
-        "comment": "Discrete time step"
+        "comment": null
       }
     ],
     "observation_variables": [
       {
-        "name": "o",
+        "name": "o_commercial",
         "dimensions": [
           3,
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=viability failure: tissue dies or oxidation and manufacturing limits prevent sustained operation, o[1]=validation signal: viable neuron cultures produce useful assay results and early commercial traction, o[2]=commercial traction: commercial deployment or credible progress toward a transistor-supplanting architecture"
+        "comment": null
+      },
+      {
+        "name": "o_culture",
+        "dimensions": [
+          2,
+          1
+        ],
+        "type": "float",
+        "comment": null
       }
     ],
     "action_variables": [
       {
         "name": "u",
         "dimensions": [
+          3,
           1
         ],
         "type": "float",
-        "comment": "Chosen action index: u[0]=sustain and stabilize cultures through microfluidics and bio-manufacturing, u[1]=validate in drug discovery and testing using neuron-on-chip tissue assays, u[2]=scale toward a new bio-computing architecture"
-      },
-      {
-        "name": "π",
-        "dimensions": [
-          3
-        ],
-        "type": "float",
-        "comment": "Policy over the three actions u[0..2]"
+        "comment": null
       }
     ],
     "state_factors": [
       {
-        "name": "s",
+        "name": "s_maturity",
         "size": 3,
         "dimensions": [
           3,
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief over s[0]=fragile tissue demo: neurons grow on chips but cultures are short-lived and microfluidics/bio-manufacturing immature, s[1]=viable large-scale assay: tissue samples exceeding 100M neurons remain viable for drug discovery and testing, s[2]=commercial bio-computing architecture: commercial traction and a credible path to a new computing architecture",
+        "comment": null,
         "index": 0,
         "role": "factor"
       },
       {
-        "name": "s_prime",
-        "size": 3,
+        "name": "s_culture_health",
+        "size": 2,
         "dimensions": [
-          3,
+          2,
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief over s'[0..2] with the same state meanings",
+        "comment": null,
         "index": 1,
-        "role": "bookkeeping"
+        "role": "factor"
       }
     ],
     "observation_modalities": [
       {
-        "name": "o",
+        "name": "o_commercial",
         "size": 3,
         "dimensions": [
           3,
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=viability failure: tissue dies or oxidation and manufacturing limits prevent sustained operation, o[1]=validation signal: viable neuron cultures produce useful assay results and early commercial traction, o[2]=commercial traction: commercial deployment or credible progress toward a transistor-supplanting architecture",
+        "comment": null,
         "index": 0,
+        "role": "factor"
+      },
+      {
+        "name": "o_culture",
+        "size": 2,
+        "dimensions": [
+          2,
+          1
+        ],
+        "type": "float",
+        "comment": null,
+        "index": 1,
         "role": "factor"
       }
     ],
     "control_factors": [
       {
         "name": "u",
-        "size": 1,
+        "size": 3,
         "dimensions": [
+          3,
           1
         ],
         "type": "float",
-        "comment": "Chosen action index: u[0]=sustain and stabilize cultures through microfluidics and bio-manufacturing, u[1]=validate in drug discovery and testing using neuron-on-chip tissue assays, u[2]=scale toward a new bio-computing architecture",
+        "comment": null,
         "index": 0,
         "role": "factor"
-      },
-      {
-        "name": "π",
-        "size": 3,
-        "dimensions": [
-          3
-        ],
-        "type": "float",
-        "comment": "Policy over the three actions u[0..2]",
-        "index": 1,
-        "role": "bookkeeping"
       }
     ],
     "connections": [
       [
-        "D",
+        "D_maturity",
         ">",
-        "s"
+        "s_maturity"
       ],
       [
-        "s",
-        "-",
-        "A"
-      ],
-      [
-        "A",
-        "-",
-        "o"
-      ],
-      [
-        "s",
+        "(s_maturity,u)",
         ">",
-        "s_prime"
+        "B_maturity"
       ],
       [
-        "s",
-        "-",
-        "B"
-      ],
-      [
-        "C",
+        "B_maturity",
         ">",
-        "G"
+        "s_maturity"
       ],
       [
-        "E",
+        "D_culture_health",
         ">",
-        "π"
+        "s_culture_health"
       ],
       [
-        "G",
+        "(s_culture_health,u)",
         ">",
-        "π"
+        "B_culture_health"
       ],
       [
-        "π",
+        "B_culture_health",
         ">",
-        "u"
+        "s_culture_health"
       ],
       [
-        "B",
+        "(s_maturity,s_culture_health)",
         ">",
-        "u"
+        "A_commercial"
       ],
       [
-        "u",
+        "A_commercial",
         ">",
-        "s_prime"
+        "o_commercial"
+      ],
+      [
+        "C_commercial",
+        ">",
+        "o_commercial"
+      ],
+      [
+        "(s_maturity,s_culture_health)",
+        ">",
+        "A_culture"
+      ],
+      [
+        "A_culture",
+        ">",
+        "o_culture"
+      ],
+      [
+        "C_culture",
+        ">",
+        "o_culture"
       ]
     ],
     "model_name": "Bio-Computing Validation Gate",
-    "model_annotation": "A categorical Active Inference model of Guy Wuollet's bio-computing commercialization idea, in which the decision maker is a bio-computing platform or venture lead deciding whether to sustain and stabilize living neuron cultures, validate them in drug discovery, or scale toward a new computing architecture. Hidden state s[0] is a fragile tissue demo, s[1] is a viable large-scale assay, and s[2] is a commercial bio-computing architecture; observations o[0] are viability failure, o[1] is a validation signal, and o[2] is commercial traction. Actions u[0] sustain and stabilize cultures, u[1] validate in drug discovery and testing, and u[2] scale toward a new architecture. Living things die, so viability failures still occur at commercial scale (o[0] 0.16 in s[2]) and short-lived demos can still produce a validation signal (o[1] 0.26 in s[0]) or premature traction claim (o[2] 0.10 in s[0]); viable assays mostly yield validation signal (o[1] 0.74 in s[1]) and only rarely commercial traction (o[2] 0.04), while commercial architecture confirms traction in o[2] 0.64 of readouts. The log-preference vector C = (-2.2, 0.3, 2.3) favors commercial traction over validation signal over viability failure, the prior D = (0.66, 0.22, 0.12) starts mostly in the fragile tissue-demo state, and the habit prior E = (0.46, 0.24, 0.30) favors the operational default of sustaining cultures; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
+    "model_annotation": "A factored categorical Active Inference model of Guy Wuollet's bio-computing commercialization thesis, in which a platform or venture lead decides whether to stabilize cultures, validate in drug discovery, or scale toward a new architecture. State factor s_maturity distinguishes fragile_demo, viable_assay, and commercial_architecture while s_culture_health distinguishes oxidation_prone from microfluidic_stable, because living tissue viability and commercial stage vary semi-independently and can fail at any scale. Modalities o_commercial (viability_failure, validation_signal, commercial_traction) and o_culture (culture_unstable, culture_stable) are noisy: commercial scale still crashes 0.28 under oxidation-prone health, and viable assays rarely trace to traction (0.08-0.10). Actions are u[0] Stabilize cultures, u[1] Validate in drug discovery, and u[2] Scale toward new architecture. Log-preferences C_commercial = (-2.2, 0.3, 2.3) and C_culture = (-0.5, 0.4) reward commercial traction and stable cultures while penalizing viability failure; D_maturity = (0.62, 0.24, 0.14), D_culture_health = (0.74, 0.26), and E = (0.46, 0.24, 0.30) start mostly fragile/oxidation-prone with a maintenance habit; this is an illustrative factored categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
-      "A": "LikelihoodMatrix",
-      "B": "TransitionMatrix",
-      "C": "LogPreferenceVector",
-      "D": "PriorOverHiddenStates",
-      "E": "Habit",
-      "G": "ExpectedFreeEnergy",
-      "s": "HiddenState",
-      "s_prime": "NextHiddenState",
-      "o": "Observation",
-      "π": "PolicyVector",
+      "s_maturity": "HiddenStateFactor0",
+      "s_culture_health": "HiddenStateFactor1",
+      "o_commercial": "ObservationModality0",
+      "o_culture": "ObservationModality1",
       "u": "Action",
-      "t": "Time"
+      "A_commercial": "LikelihoodMatrixModality0",
+      "A_culture": "LikelihoodMatrixModality1",
+      "B_maturity": "TransitionMatrixFactor0",
+      "B_culture_health": "TransitionMatrixFactor1",
+      "C_commercial": "PreferenceModality0",
+      "C_culture": "PreferenceModality1",
+      "D_maturity": "PriorFactor0",
+      "D_culture_health": "PriorFactor1",
+      "E": "Habit"
     },
     "num_timesteps": 12,
     "model_parameters": {
-      "b_tensor_order": "action_next_state_previous_state",
-      "num_hidden_states": 3,
-      "num_obs": 3,
+      "num_hidden_states": 6,
+      "num_obs": 6,
       "num_actions": 3,
+      "num_factors": 2,
+      "num_modalities": 2,
+      "num_control_factors": 1,
+      "b_tensor_order_maturity": "action_next_state_previous_state",
+      "b_tensor_order_culture_health": "action_next_state_previous_state",
       "num_timesteps": 12,
       "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.64,
-          0.22,
-          0.16
+          0.6864,
+          0.29,
+          0.2304,
+          0.0352,
+          0.16240000000000002,
+          0.0096
         ],
         [
-          0.26,
-          0.74,
-          0.2
+          0.0936,
+          0.29,
+          0.1296,
+          0.12480000000000001,
+          0.11760000000000001,
+          0.0704
         ],
         [
-          0.1,
+          0.15839999999999999,
+          0.17,
+          0.35840000000000005,
+          0.1628,
+          0.1508,
+          0.0192
+        ],
+        [
+          0.021599999999999998,
+          0.17,
+          0.2016,
+          0.5772,
+          0.1092,
+          0.1408
+        ],
+        [
+          0.0352,
           0.04,
-          0.64
+          0.0512,
+          0.022000000000000002,
+          0.2668,
+          0.0912
+        ],
+        [
+          0.0048,
+          0.04,
+          0.0288,
+          0.07800000000000001,
+          0.1932,
+          0.6688000000000001
         ]
       ],
       "B": [
         [
           [
-            0.36,
-            0.2,
-            0.16
+            0.11399999999999999,
+            0.053200000000000004,
+            0.054,
+            0.0252,
+            0.054,
+            0.0252
           ],
           [
-            0.56,
-            0.64,
-            0.4
+            0.26599999999999996,
+            0.3268,
+            0.126,
+            0.1548,
+            0.126,
+            0.1548
           ],
           [
-            0.08,
-            0.16,
-            0.44
+            0.162,
+            0.07560000000000001,
+            0.198,
+            0.09240000000000001,
+            0.126,
+            0.058800000000000005
+          ],
+          [
+            0.378,
+            0.46440000000000003,
+            0.46199999999999997,
+            0.5676,
+            0.294,
+            0.36119999999999997
+          ],
+          [
+            0.024,
+            0.011200000000000002,
+            0.048,
+            0.022400000000000003,
+            0.12,
+            0.05600000000000001
+          ],
+          [
+            0.055999999999999994,
+            0.0688,
+            0.11199999999999999,
+            0.1376,
+            0.27999999999999997,
+            0.34400000000000003
           ]
         ],
         [
           [
-            0.58,
-            0.1,
-            0.12
+            0.32480000000000003,
+            0.19040000000000004,
+            0.0464,
+            0.027200000000000002,
+            0.0696,
+            0.0408
           ],
           [
-            0.32,
-            0.4,
-            0.46
+            0.23520000000000002,
+            0.36960000000000004,
+            0.0336,
+            0.05280000000000001,
+            0.05039999999999999,
+            0.0792
           ],
           [
-            0.1,
-            0.5,
-            0.42
+            0.19720000000000001,
+            0.11560000000000002,
+            0.23199999999999998,
+            0.136,
+            0.3132,
+            0.1836
+          ],
+          [
+            0.1428,
+            0.22440000000000002,
+            0.168,
+            0.264,
+            0.2268,
+            0.35640000000000005
+          ],
+          [
+            0.057999999999999996,
+            0.034,
+            0.3016,
+            0.1768,
+            0.19720000000000001,
+            0.11560000000000002
+          ],
+          [
+            0.042,
+            0.066,
+            0.2184,
+            0.3432,
+            0.1428,
+            0.22440000000000002
           ]
         ],
         [
           [
-            0.72,
-            0.08,
-            0.22
+            0.5032,
+            0.222,
+            0.054400000000000004,
+            0.024,
+            0.1632,
+            0.072
           ],
           [
-            0.18,
-            0.26,
-            0.46
+            0.2368,
+            0.518,
+            0.0256,
+            0.055999999999999994,
+            0.0768,
+            0.16799999999999998
           ],
           [
-            0.1,
-            0.66,
-            0.32
+            0.12240000000000001,
+            0.054,
+            0.1632,
+            0.072,
+            0.2992,
+            0.132
+          ],
+          [
+            0.0576,
+            0.126,
+            0.0768,
+            0.16799999999999998,
+            0.1408,
+            0.308
+          ],
+          [
+            0.054400000000000004,
+            0.024,
+            0.4624000000000001,
+            0.20400000000000001,
+            0.21760000000000002,
+            0.096
+          ],
+          [
+            0.0256,
+            0.055999999999999994,
+            0.21760000000000002,
+            0.476,
+            0.1024,
+            0.22399999999999998
           ]
         ]
       ],
       "C": [
-        -2.2,
-        0.3,
-        2.3
+        -2.7,
+        -1.8000000000000003,
+        -0.2,
+        0.7,
+        1.7999999999999998,
+        2.6999999999999997
       ],
       "D": [
-        0.66,
-        0.22,
-        0.12
+        0.4588,
+        0.1612,
+        0.17759999999999998,
+        0.0624,
+        0.10360000000000001,
+        0.0364
       ],
       "E": [
         0.46,
@@ -380,53 +663,67 @@
       ]
     },
     "matrix_provenance": {
-      "A": {
+      "A_commercial": {
         "source": "InitialParameterization",
         "shape": [
+          3,
+          3,
+          2
+        ],
+        "derived": false
+      },
+      "A_culture": {
+        "source": "InitialParameterization",
+        "shape": [
+          2,
+          3,
+          2
+        ],
+        "derived": false
+      },
+      "B_maturity": {
+        "source": "InitialParameterization",
+        "shape": [
+          3,
           3,
           3
         ],
         "derived": false
       },
-      "B": {
+      "B_culture_health": {
         "source": "InitialParameterization",
         "shape": [
           3,
-          3,
-          3
+          2,
+          2
         ],
-        "derived": false,
-        "declared_order": [
-          "action",
-          "next_state",
-          "previous_state"
-        ],
-        "declared_order_explicit": true,
-        "claimed_slice_convention": "rows_next_columns_previous",
-        "detected_order": [
-          "action",
-          "next_state",
-          "previous_state"
-        ],
-        "canonical_order": [
-          "next_state",
-          "previous_state",
-          "action"
-        ],
-        "contradiction": false,
-        "reason": null
+        "derived": false
       },
-      "C": {
+      "C_commercial": {
         "source": "InitialParameterization",
         "shape": [
           3
         ],
         "derived": false
       },
-      "D": {
+      "C_culture": {
+        "source": "InitialParameterization",
+        "shape": [
+          2
+        ],
+        "derived": false
+      },
+      "D_maturity": {
         "source": "InitialParameterization",
         "shape": [
           3
+        ],
+        "derived": false
+      },
+      "D_culture_health": {
+        "source": "InitialParameterization",
+        "shape": [
+          2
         ],
         "derived": false
       },
@@ -441,85 +738,182 @@
     "passive_model": false,
     "adapter_notes": [],
     "initial_parameterization": {
-      "A": [
-        [
-          0.64,
-          0.22,
-          0.16
-        ],
-        [
-          0.26,
-          0.74,
-          0.2
-        ],
-        [
-          0.1,
-          0.04,
-          0.64
-        ]
-      ],
-      "B": [
+      "A_commercial": [
         [
           [
+            0.78,
+            0.58
+          ],
+          [
             0.36,
-            0.2,
             0.16
           ],
           [
+            0.28,
+            0.08
+          ]
+        ],
+        [
+          [
+            0.18,
+            0.34
+          ],
+          [
             0.56,
+            0.74
+          ],
+          [
+            0.26,
+            0.16
+          ]
+        ],
+        [
+          [
+            0.04,
+            0.08
+          ],
+          [
+            0.08,
+            0.1
+          ],
+          [
+            0.46,
+            0.76
+          ]
+        ]
+      ],
+      "A_culture": [
+        [
+          [
+            0.88,
+            0.5
+          ],
+          [
             0.64,
-            0.4
+            0.22
+          ],
+          [
+            0.58,
+            0.12
+          ]
+        ],
+        [
+          [
+            0.12,
+            0.5
+          ],
+          [
+            0.36,
+            0.78
+          ],
+          [
+            0.42,
+            0.88
+          ]
+        ]
+      ],
+      "B_maturity": [
+        [
+          [
+            0.38,
+            0.18,
+            0.18
+          ],
+          [
+            0.54,
+            0.66,
+            0.42
           ],
           [
             0.08,
             0.16,
+            0.4
+          ]
+        ],
+        [
+          [
+            0.56,
+            0.08,
+            0.12
+          ],
+          [
+            0.34,
+            0.4,
+            0.54
+          ],
+          [
+            0.1,
+            0.52,
+            0.34
+          ]
+        ],
+        [
+          [
+            0.74,
+            0.08,
+            0.24
+          ],
+          [
+            0.18,
+            0.24,
             0.44
+          ],
+          [
+            0.08,
+            0.68,
+            0.32
+          ]
+        ]
+      ],
+      "B_culture_health": [
+        [
+          [
+            0.3,
+            0.14
+          ],
+          [
+            0.7,
+            0.86
           ]
         ],
         [
           [
             0.58,
-            0.1,
-            0.12
+            0.34
           ],
           [
-            0.32,
-            0.4,
-            0.46
-          ],
-          [
-            0.1,
-            0.5,
-            0.42
+            0.42,
+            0.66
           ]
         ],
         [
           [
-            0.72,
-            0.08,
-            0.22
+            0.68,
+            0.3
           ],
           [
-            0.18,
-            0.26,
-            0.46
-          ],
-          [
-            0.1,
-            0.66,
-            0.32
+            0.32,
+            0.7
           ]
         ]
       ],
-      "C": [
+      "C_commercial": [
         -2.2,
         0.3,
         2.3
       ],
-      "D": [
-        0.66,
-        0.22,
-        0.12
+      "C_culture": [
+        -0.5,
+        0.4
+      ],
+      "D_maturity": [
+        0.62,
+        0.24,
+        0.14
+      ],
+      "D_culture_health": [
+        0.74,
+        0.26
       ],
       "E": [
         0.46,
@@ -528,20 +922,20 @@
       ]
     },
     "model_kind": "discrete",
-    "gnn_section": "ActInfPOMDP",
+    "gnn_section": "ActInfFactored",
     "gnn_version": "2026.12.12",
     "extraction_schema_version": "1.0.0",
-    "num_state_factors": 1,
-    "num_observation_modalities": 1,
+    "num_state_factors": 2,
+    "num_observation_modalities": 2,
     "num_control_factors": 1,
     "dimension_provenance": {
       "num_states": {
-        "value": 3,
-        "source": "variable_dimensions"
+        "value": 6,
+        "source": "ModelParameters"
       },
       "num_observations": {
-        "value": 3,
-        "source": "variable_dimensions"
+        "value": 6,
+        "source": "ModelParameters"
       },
       "num_actions": {
         "value": 3,
@@ -552,8 +946,40 @@
         "source": "ModelParameters"
       }
     },
-    "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=viability failure: tissue dies or oxidation and manufacturing limits prevent sustained operation, o[1]=validation signal: viable neuron cultures produce useful assay results and early commercial traction,\n# o[2]=commercial traction: commercial deployment or credible progress toward a transistor-supplanting architecture; s[0]=fragile tissue demo: neurons grow on chips but cultures are short-lived and microfluidics/bio-manufacturing immature,\n# s[1]=viable large-scale assay: tissue samples exceeding 100M neurons remain viable for drug discovery and testing, s[2]=commercial bio-computing architecture: commercial traction and a credible path to a new computing architecture.\n# B[u, s_next, s_prev] = P(s_next | s_prev, u) for u[0]=sustain and stabilize cultures through microfluidics and bio-manufacturing,\n# u[1]=validate in drug discovery and testing using neuron-on-chip tissue assays, u[2]=scale toward a new bio-computing architecture.\n# Prediction: q(s') = B[u] q(s), i.e. q(s') = sum_s B[u, s', s] q(s), and q(o | u) = A q(s') = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observation o_t (likelihood row A[o_t, :]):\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o] = -2.20 q(o0 | u) + 0.30 q(o1 | u) + 2.30 q(o2 | u).\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u), where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.46, 0.24, 0.30)} and gamma = 16.\n# (Explicit E weighting: log E[u] is added to gamma * neg-EFE(u) before normalizing.)\n# Mechanism: sustaining cultures u[0] is the survival move from fragile s[0]; scaling u[2] is the\n# pragmatic conversion from viable assay s[1] to commercial s[2] but backfires on fragile tissue;\n# validation u[1] sustains commercial traction at s[2] through contracts and revenue.\n# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M15.json and the manuscript table."
+    "time": "Dynamic\nDiscreteTime=t\nModelTimeHorizon=12",
+    "equations": "# Factored categorical POMDP with joint hidden state s = (s_maturity, s_culture_health) and joint observation o = (o_commercial, o_culture).\n# Generative factorization: P(o | s) = A_commercial[o_commercial | s_maturity,s_culture_health] * A_culture[o_culture | s_maturity,s_culture_health].\n# Action-conditioned transitions: P(s' | s, u) = B_maturity[s_maturity' | s_maturity, u] * B_culture_health[s_culture_health' | s_culture_health, u].\n# Observation log-preference (additive across modalities): C(o) = C_commercial[o_commercial] + C_culture[o_culture], with C_commercial = {(-2.200, 0.300, 2.300)}; C_culture = {(-0.500, 0.400)}.\n# Joint belief prediction and update: q(s') = sum_s [prod_f B_f[s_f'|s_f,u]] q(s); after observing o_t, q(s_t) is proportional to [prod_m A_m[o_m | s_t]] q(s_t | u_{t-1}).\n# Expected utility (pragmatic value): EU(u) = E_{q(o|u)}[sum_m C_m[o_m]] = sum_m sum_{o_m} q(o_m | u) C_m[o_m].\n# Expected state information gain (epistemic value): IG(u) = I(S'; O) = sum_{s',o} q(s') A(o | s') log( A(o | s') / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention): neg-EFE(u) = EU(u) + IG(u), pragmatic EU plus epistemic IG.\n# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.460, 0.240, 0.300)} and gamma = 16.\n# Mechanism: u[0] stabilization improves s_culture_health and matures fragile demos but cannot create traction alone; u[1] validation converts viable assays to commercial traction while relying on existing culture stability; u[2] scaling converts viable assays best but backfires on fragile/oxidation-prone states and erodes commercial architecture without maintenance.\n# Exact t=0/t=1 worked values and seed traces are generated in evidence/worked_examples/M15.json and the manuscript table.",
+    "factorization": {
+      "factorized": true,
+      "state_factors": [
+        {
+          "name": "maturity",
+          "gnn_name": "s_maturity",
+          "size": 3,
+          "index": 0
+        },
+        {
+          "name": "culture_health",
+          "gnn_name": "s_culture_health",
+          "size": 2,
+          "index": 1
+        }
+      ],
+      "observation_modalities": [
+        {
+          "name": "commercial",
+          "gnn_name": "o_commercial",
+          "size": 3,
+          "index": 0
+        },
+        {
+          "name": "culture",
+          "gnn_name": "o_culture",
+          "size": 2,
+          "index": 1
+        }
+      ],
+      "action_name": "u"
+    }
   },
   "error": null,
   "meta": {

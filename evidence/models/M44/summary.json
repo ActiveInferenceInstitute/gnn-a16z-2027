@@ -2,27 +2,31 @@
   "code": "M44",
   "model_name": "Media-Cycle Position Tracker",
   "gnn_valid": true,
-  "variables": 12,
-  "connections": 11,
-  "parsed_num_states": 3,
-  "parsed_num_observations": 3,
-  "parsed_num_actions": 3,
+  "variables": 14,
+  "connections": 16,
+  "parsed_num_states": 6,
+  "parsed_num_observations": 6,
+  "parsed_num_actions": 4,
   "rendered": true,
   "executed": true,
   "simulation_success": true,
   "num_timesteps": 12,
   "observation_counts": [
-    5,
     3,
+    1,
+    1,
+    3,
+    0,
     4
   ],
   "action_counts": [
     0,
-    3,
-    9
+    8,
+    4,
+    0
   ],
-  "mean_variational_free_energy": 1.0785467252135277,
-  "mean_neg_efe": -0.12024270411994722,
+  "mean_variational_free_energy": 1.68637315928936,
+  "mean_neg_efe": 0.7750918613746762,
   "all_beliefs_valid": true,
-  "runtime_seconds": 1.9975
+  "runtime_seconds": 2.635
 }

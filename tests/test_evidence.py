@@ -706,7 +706,7 @@ def test_collect_model_records_extract_cardinality_failure(tmp_path, monkeypatch
     assert entry["simulation_success"] is False
     assert entry["observation_counts"] == [0, 0, 0]
     assert entry["action_counts"] == [0, 0, 0]
-    assert any("3/3/3" in error for error in run.errors)
+    assert any("matrix parse failed" in error or "extract" in error for error in run.errors)
     model_dir = out_dir / "models" / "M01"
     assert (model_dir / "gnn_validation.json").is_file()
     assert (model_dir / "extracted.json").is_file()
@@ -714,7 +714,7 @@ def test_collect_model_records_extract_cardinality_failure(tmp_path, monkeypatch
     assert (model_dir / "summary.json").is_file()
     provenance = json.loads((model_dir / "provenance.json").read_text(encoding="utf-8"))
     assert provenance["gnn_validation"]["compliance"] == "compliance"
-    assert provenance["extract"]["matrix_shapes"]["A_matrix"] == [2, 2]
+    assert provenance["extract"]["matrix_shapes"]["A_matrix"] is None
     assert provenance["render"]["skipped"] is True
     assert provenance["errors"]
     summary = json.loads((model_dir / "summary.json").read_text(encoding="utf-8"))
@@ -766,14 +766,13 @@ def test_collect_model_records_validate_failure_and_continues_to_extract(tmp_pat
     out_dir = tmp_path / "out"
     run = evidence.collect_model("M01", out_dir, timeout=5)
     assert run.ok is False
-    assert [call[0] for call in calls] == ["validate", "extract", "render"]
+    assert [call[0] for call in calls] == ["validate", "extract"]
     assert run.entry["gnn_valid"] is False
     assert run.entry["variables"] == 0
     assert run.entry["parsed_num_states"] == 3
     assert run.entry["rendered"] is False
     assert any("validate" in error for error in run.errors)
-    assert any("render" in error for error in run.errors)
-    assert (out_dir / "models" / "M01" / "render.json").is_file()
+    assert any("matrix parse failed" in error or "extract" in error for error in run.errors)
 
 
 # ---------------------------------------------------------------------------
@@ -818,16 +817,16 @@ def test_m01_real_pipeline_integration(tmp_path):
     assert entry["code"] == "M01"
     assert entry["model_name"] == "Cost-Down Learning Curve"
     assert entry["gnn_valid"] is True
-    assert entry["variables"] == 12
-    assert entry["connections"] == 11
-    assert (entry["parsed_num_states"], entry["parsed_num_observations"], entry["parsed_num_actions"]) == (3, 3, 3)
+    assert entry["variables"] == 17
+    assert entry["connections"] == 20
+    assert (entry["parsed_num_states"], entry["parsed_num_observations"], entry["parsed_num_actions"]) == (12, 12, 4)
     assert entry["rendered"] is True
     assert entry["executed"] is True
     assert entry["simulation_success"] is True
     assert entry["all_beliefs_valid"] is True
     assert entry["num_timesteps"] == 12
-    assert len(entry["observation_counts"]) == 3
-    assert len(entry["action_counts"]) == 3
+    assert len(entry["observation_counts"]) == 12
+    assert len(entry["action_counts"]) == 4
     assert sum(entry["observation_counts"]) == entry["num_timesteps"]
     assert sum(entry["action_counts"]) == entry["num_timesteps"]
     assert isinstance(entry["mean_variational_free_energy"], float)
@@ -861,7 +860,11 @@ def test_m01_real_pipeline_integration(tmp_path):
     assert stat.S_IMODE((model_dir / "rendered_pymdp.py").stat().st_mode) & 0o222 == 0
 
     sim = json.loads((model_dir / "simulation.json").read_text(encoding="utf-8"))
-    stats = evidence.summarize_simulation(sim)
+    stats = evidence.summarize_simulation(
+        sim,
+        n_obs=len(entry["observation_counts"]),
+        n_actions=len(entry["action_counts"]),
+    )
     assert entry["observation_counts"] == stats["observation_counts"]
     assert entry["action_counts"] == stats["action_counts"]
     assert entry["mean_variational_free_energy"] == pytest.approx(stats["mean_variational_free_energy"])
@@ -872,11 +875,11 @@ def test_m01_real_pipeline_integration(tmp_path):
     provenance = json.loads((model_dir / "provenance.json").read_text(encoding="utf-8"))
     assert provenance["gnn_validation"]["compliance"] == "compliance"
     assert provenance["extract"]["matrix_shapes"] == {
-        "A_matrix": [3, 3],
-        "B_matrix": [3, 3, 3],
-        "C_vector": [3],
-        "D_vector": [3],
-        "E_vector": [3],
+        "A_matrix": [12, 12],
+        "B_matrix": [4, 12, 12],
+        "C_vector": [12],
+        "D_vector": [12],
+        "E_vector": [4],
     }
     assert provenance["render"]["artifact_sha256"] == digest
     assert provenance["execution"]["returncode"] == 0

@@ -2,9 +2,9 @@
 
 # M33 — The fundraise becomes a function call
 
-> **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
+> **Generated file (v6 catalog).** This page is generated from [`section.yaml`](section.yaml),
 > frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
-> v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
+> evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
 > auto-numbered instantiated equations, a worked two-step example, the Active Inference
 > reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
 > edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
@@ -33,7 +33,7 @@
 
 ![Model 33 (M33) — Permissioned Seed-Round Matching: six-panel evidence figure](../../manuscript/figures/models/M33.png)
 
-**Model 33 (M33) — Permissioned Seed-Round Matching.** Six-panel evidence figure for the Big Idea “The fundraise becomes a function call” (Andrew Lee; The New Founder Class), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M33/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — likelihood `A[o,s]`; **B** — dynamics `B[u,s′,s]` (action slices u0–u2; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0 = Unmatched round; s1 = Permissioned match in progress; s2 = Capital answers at the milestone; o0 = Silence or slow pipeline; o1 = Qualified investor engagement; o2 = Terms and bidders; u0 = Work the manual list; u1 = Invoke the permissioned call; u2 = List publicly for sale. The model is a coarse illustrative 3×3×3 categorical POMDP with hand-authored priors, not an empirical forecast, fitted model, or test of the a16z thesis.
+**Model 33 (M33) — Permissioned Seed-Round Matching.** Six-panel evidence figure for the Big Idea “The fundraise becomes a function call” (Andrew Lee; The New Founder Class), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M33/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — joint likelihood `A[o,s]` composed from 2 observation modalities; **B** — joint dynamics `B[u,s′,s]` composed from 2 state factors (3 action slices u0–u2; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0–s5 = joint states over s_round(3: Unmatched/invisible/Permissioned match staging/Cleared terms/bidders) × s_verification(2: Unverified profile/System-verified data); o0–o5 = joint observations over o_market(3: Silence/slow pipeline/Qualified investor engagement/Terms and bidders) × o_evidence(2: Proxy/résumé claims/Connected-system verification); u0 = Work manual list & close; u1 = Invoke permissioned call; u2 = List publicly for sale. The model is an illustrative factored categorical POMDP with hand-authored priors and custom elements, not an empirical forecast, fitted model, or test of the a16z thesis.
 
 [PNG](../../manuscript/figures/models/M33.png) · [vector PDF](../../manuscript/figures/models_pdf/M33.pdf) · [Visualization format](../../docs/visualization.md)
 
@@ -45,14 +45,14 @@ These equations instantiate the shared family definitions for this model from `e
 
 These equations instantiate the shared family definitions for **M33: Permissioned Seed-Round Matching** at the recorded or supplied belief $q_0$; they are not a fitted model-specific law. The policy precision is $\gamma = 16$.
 
-*Index legend:* `s_0 = Unmatched round`; `s_1 = Permissioned match in progress`; `s_2 = Capital answers at the milestone`; `o_0 = Silence or slow pipeline`; `o_1 = Qualified investor engagement`; `o_2 = Terms and bidders`; `u_0 = Work the manual list`; `u_1 = Invoke the permissioned call`; `u_2 = List publicly for sale`
+*Index legend:* `s_round (Round matching stage, 3 levels)`; `s_verification (Verification depth, 2 levels)`; `o_market (Market response, 3 levels)`; `o_evidence (Evidence provenance, 2 levels)`; `u_0 = Work manual list & close`; `u_1 = Invoke permissioned call`; `u_2 = List publicly for sale`
 
 **M33.1 Prediction and observation prediction.**
 
-At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Work the manual list`, `Invoke the permissioned call`, and `List publicly for sale`.
+At the evaluation belief $q_0$ over 6 joint states, action $u$ first predicts the next hidden state and then the observation. The 3 actions are `Work manual list & close`, `Invoke permissioned call`, and `List publicly for sale`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.91147, 0.0850654, 0.0034642)
+q_{u}(s') = \sum_{s=0}^{5} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{5} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.305924, 0.551979, 0.0664835, 0.0564785, 0.014059, 0.00507567)
 \qquad \text{(M33.1)}
 $$
 
@@ -61,16 +61,16 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.74, 0.17, 0.09)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{5} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{5} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{5} A[o_t,s']\sum_{s_{t-1}=0}^{5} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.5616, 0.1584, 0.1482, 0.0418, 0.0702, 0.0198)
 \qquad \text{(M33.2)}
 $$
 
 **M33.3 Expected utility.**
 
-The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
+The log-preference vector $C$ ranks the 6 joint observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.5, 0.8, 2.4)
+EU(u) = \sum_{o=0}^{5} q_u(o)\,C[o], \qquad C = (-3.1, -1.3, -0.2, 1.6, 1.2, 3)
 \qquad \text{(M33.3)}
 $$
 
@@ -79,7 +79,7 @@ $$
 This is the mutual information between the predicted next state and the predicted observation under action $u$; zero-probability terms contribute 0.
 
 $$
-IG(u) = \sum_{s'=0}^{2}\sum_{o=0}^{2} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
+IG(u) = \sum_{s'=0}^{5}\sum_{o=0}^{5} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
 \qquad \text{(M33.4)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.64, 0.25, 0.11)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.6, 0.28, 0.12)
 \qquad \text{(M33.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Silence or slow pipeline” (index 0, C = -2.500); the prior is `D = (0.7400, 0.1700, 0.0900)` and the posterior after that observation is `q0 = (0.9115, 0.0851, 0.0035)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.718. Values are copied from [`evidence/worked_examples/M33.json`](../../evidence/worked_examples/M33.json).
+At `t = 0` the observation is `o1` — “Silence/slow pipeline × Connected-system verification” (index 1, C = -1.300); the prior is `D = (0.5616, 0.1584, 0.1482, 0.0418, 0.0702, 0.0198)` and the posterior after that observation is `q0 = (0.3059, 0.5520, 0.0665, 0.0565, 0.0141, 0.0051)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -1.069. Values are copied from [`evidence/worked_examples/M33.json`](../../evidence/worked_examples/M33.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Work the manual list | (0.413, 0.443, 0.144) | (0.382, 0.454, 0.164) | -0.200 | +0.224 | +0.024 | 0.640 | 0.0016 | yes (max \|Δ\| = 3.29e-08) |
-| **u1 — Invoke the permissioned call** (selected) | (0.188, 0.595, 0.216) | (0.280, 0.506, 0.215) | +0.221 | +0.242 | +0.463 | 0.250 | 0.6883 | yes (max \|Δ\| = 1.60e-07) |
-| u2 — List publicly for sale | (0.341, 0.368, 0.291) | (0.320, 0.421, 0.260) | +0.161 | +0.303 | +0.464 | 0.110 | 0.3102 | yes (max \|Δ\| = 1.76e-07) |
+| u0 — Work manual list & close | (0.193, 0.230, 0.186, 0.212, 0.090, 0.089) | (0.204, 0.197, 0.158, 0.243, 0.070, 0.127) | -0.067 | +0.522 | +0.455 | 0.600 | 3.41e-05 | yes (max \|Δ\| = 6.11e-08) |
+| **u1 — Invoke permissioned call** (selected) | (0.039, 0.180, 0.103, 0.468, 0.039, 0.169) | (0.082, 0.207, 0.091, 0.382, 0.038, 0.200) | +0.718 | +0.428 | +1.146 | 0.280 | 1.0000 | yes (max \|Δ\| = 3.09e-07) |
+| u2 — List publicly for sale | (0.231, 0.160, 0.212, 0.147, 0.147, 0.103) | (0.235, 0.155, 0.183, 0.193, 0.098, 0.136) | -0.133 | +0.532 | +0.399 | 0.120 | 2.77e-06 | yes (max \|Δ\| = 9.55e-08) |
 
-Highest policy probability at t = 0: u1 — Invoke the permissioned call, `q(π=u1) = 0.6883`, with EU = +0.221, IG = +0.242, and neg-EFE = +0.463 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Invoke the permissioned call (matches highest-probability action: yes). Max |Δneg-EFE| = 1.76e-07; max |Δq(π)| = 1.60e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Invoke permissioned call, `q(π=u1) = 1.0000`, with EU = +0.718, IG = +0.428, and neg-EFE = +1.146 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Invoke permissioned call (matches highest-probability action: yes). Max |Δneg-EFE| = 3.09e-07; max |Δq(π)| = 1.14e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Invoke the permissioned call”) and observation `o0` (“Silence or slow pipeline”), the predicted next state is `p1 = (0.1882, 0.5955, 0.2163)`, the unnormalized update is `(0.1205, 0.1548, 0.0043)`, and the posterior is `q1 = (0.4308, 0.5537, 0.0155)`. PyMDP's committed `simulation.beliefs[1]` is `(0.4308, 0.5537, 0.0155)`, with maximum absolute error 3.33e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Invoke permissioned call”) and observation `o0` (“Silence/slow pipeline × Proxy/résumé claims”), the predicted next state is `p1 = (0.0395, 0.1805, 0.1031, 0.4685, 0.0392, 0.1692)`, the unnormalized update is `(0.0236, 0.0105, 0.0364, 0.0082, 0.0027, 0.0003)`, and the posterior is `q1 = (0.2891, 0.1281, 0.4451, 0.1009, 0.0336, 0.0033)`. PyMDP's committed `simulation.beliefs[1]` is `(0.2891, 0.1281, 0.4451, 0.1009, 0.0336, 0.0033)`, with maximum absolute error 5.19e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the joint state-by-observation IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The founder cannot directly observe whether the round is unmatched and invisible to matching capital (s0), in a private verified permissioned match (s1), or answered by capital with terms and bidders (s2). Silence can mean either an unmatched pipeline or a quiet permissioned match (o0 is emitted 0.26 of the time from s1), slow manual emails can look like qualified engagement (o1 0.30 from s0), and signing delays can read as mere engagement (o1 from s2 is 0.26), so round stage must be inferred before choosing a route to market.
+The founder observes two modalities: o_market (silence/slow pipeline, qualified engagement, terms and bidders) and o_evidence (proxy/résumé claims vs connected-system verification), while the hidden factors are s_round (Unmatched/invisible, Permissioned match staging, Cleared terms/bidders) and s_verification (Unverified profile, System-verified data). Privacy makes staging+verified emit silence 0.22, slow manual emails emit engagement 0.26 from unmatched+unverified, and cleared terms with signing delays emit engagement 0.18, so both stage and verification must be inferred.
 
 ### Epistemic value
 
-All three actions spread predicted states across the noisy readouts. Over the 231-point grid at gamma 16, policy argmax splits u0 109, u1 115, u2 7; mean IG is 0.294 for u0, 0.289 for u1, 0.290 for u2; IG-maximal counts are u0 125, u1 60, u2 46. At the prior D the policy posterior is (0.013, 0.951, 0.036).
+Splitting evidence provenance from market response makes verification depth directly informative: A_evidence separates connected verification (0.90–0.96) from proxy claims (0.70–0.88) across all round stages. The permissioned call raises verification (0.72 unverified→verified) and spreads round predictions across staging and cleared states, while public listing spreads stage widely but degrades verification. At the prior D the one-step policy posterior is u1 permissioned call ≈1.00, u0/u2 ≈0.00.
 
 ### Pragmatic value
 
-C=(-2.5, 0.8, 2.4) prefers terms and bidders (o2) over qualified engagement (o1) and penalizes silence (o0). The permissioned call (u1) moves an unmatched round into a verified match and same-day staging (0.62 s1 from s0; 0.60 s2 from s1) and renews the next milestone after close; manual follow-through (u0) converts engagement into terms (0.38 to s2 from s1) and sustains cleared terms (0.64 s2 from s2); public listing (u2) erodes matched and cleared states through for-sale leakage and is pragmatically dominated outside the narrow unmatched corner.
+Joint preference sums C_market=(-2.2, 0.7, 2.1) and C_evidence=(-0.9, 0.9), so terms with verified data is best (+3.0), qualified engagement with verified data (+1.6) beats proxy-only engagement (-0.2), and silence with proxy claims is worst (-3.1). u1 verifies and stages; u0 converts staging to cleared and sustains cleared terms; u2 leaks stage and degrades verification.
 
 ### Policy reading
 
-Design intent: invoke the private permissioned call (u1) while the round is unmatched or a match is believed, switch to manual close follow-through (u0) once terms and bidders need a person to sign, and treat public listing (u2) as a leakage-heavy gamble that wins policy argmax only in a narrow unmatched corner. On seed 0 the realized action sequence is [1,1,1,0,0,1,1,1,0,0,1,1], counts u0=4, u1=8, u2=0 (max share 0.667, preference gain +0.818, mean chosen IG 0.286, observation trace 001220112101); switches follow noisy silence, engagement, and term readouts across discover-verify-stage-close. Across the 231-point grid policy argmax splits 109 manual, 115 permissioned call, and 7 public listing.
+Design intent: invoke the permissioned call (u1) while unmatched or staging and evidence is unverified, use manual close work (u0) when terms and bidders need a signer or cleared terms need sustaining, and treat public listing (u2) as leakage-heavy except possibly in a narrow unmatched corner. On seed 0 the policy realizes action trace 110101110011 with observation trace 105451135313, counts u0=4, u1=8, u2=0 (max share 0.667, preference gain +1.627, mean chosen IG 0.470). All seeds 0–4 pass thresholds; implications break down if verification or private calls are not trusted or if public listing does not carry adverse signal.
 
 ## Active inference evidence (v3)
 
@@ -135,20 +135,20 @@ Design intent: invoke the private permissioned call (u1) while the round is unma
 
 | Diagnostic | Value |
 | --- | --- |
-| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Work the manual list = 4; u1 Invoke the permissioned call = 8; u2 List publicly for sale = 0 |
+| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 14 variables, 16 connections; horizon 12 steps |
+| Action counts (seed 0) | u0 Work manual list & close = 4; u1 Invoke permissioned call = 8; u2 List publicly for sale = 0 |
 | Distinct actions (of 3, descriptive) | 2 |
 | Normalized action entropy | 0.579 |
 | Max single-action share | 0.667 |
-| Preference gain | +0.818 |
-| Mean chosen expected utility (EU) | 0.799 |
-| Mean chosen information gain (IG) | 0.286 |
-| Mean chosen neg-EFE | 1.085 |
-| Policy entropy (normalized mean) | 0.234 |
-| Belief entropy, initial → final | 0.286 → 0.743 (reduction -0.458) |
-| EFE recomputation max abs error | 3.29e-07 |
+| Preference gain | +1.627 |
+| Mean chosen expected utility (EU) | 1.138 |
+| Mean chosen information gain (IG) | 0.470 |
+| Mean chosen neg-EFE | 1.608 |
+| Policy entropy (normalized mean) | 0.196 |
+| Belief entropy, initial → final | 0.625 → 0.518 (reduction +0.107) |
+| EFE recomputation max abs error | 3.09e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.667 ≤ 0.8); preference-gain check met (PG +0.818 > 0); EFE-consistency check met (max |Δneg-EFE| 3.29e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.667 ≤ 0.8); preference-gain check met (PG +1.627 > 0); EFE-consistency check met (max |Δneg-EFE| 3.09e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -163,9 +163,9 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Distinct actions (of 3) | 1 | 2 |
 | Max single-action share (behavioral criterion) | 1.000 (not met) | 0.667 (met) |
 | Normalized action entropy | 0.000 | 0.579 |
-| Preference gain (raw nats) | +1.576 | +0.818 |
-| Mean chosen EU (raw nats) | 0.949 | 0.799 |
-| Mean chosen IG | 0.301 | 0.286 |
+| Preference gain (raw nats) | +1.576 | +1.627 |
+| Mean chosen EU (raw nats) | 0.949 | 1.138 |
+| Mean chosen IG | 0.301 | 0.470 |
 
 Per-model analysis: [`evidence/active_inference/M33.json`](../../evidence/active_inference/M33.json). Recomputed from `evidence/models/M33/extracted.json`, `evidence/models/M33/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M33.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.512–0.618 (mean 0.581); preference gain +0.818–+2.452 (mean +1.608); max action share 0.583–0.750 (mean 0.650).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.512–0.618 (mean 0.568); preference gain +1.627–+3.185 (mean +2.194); max action share 0.583–0.750 (mean 0.667).
 
-| Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
+| Seed | Action counts | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 4 / 8 / 0 | 2 | 0.579 | +0.818 | 0.667 | met |
-| 1 | 8 / 4 / 0 | 2 | 0.579 | +2.043 | 0.667 | met |
-| 2 | 5 / 7 / 0 | 2 | 0.618 | +1.227 | 0.583 | met |
-| 3 | 5 / 7 / 0 | 2 | 0.618 | +1.502 | 0.583 | met |
-| 4 | 9 / 3 / 0 | 2 | 0.512 | +2.452 | 0.750 | met |
+| 0 | 4 / 8 / 0 | 2 | 0.579 | +1.627 | 0.667 | met |
+| 1 | 5 / 7 / 0 | 2 | 0.618 | +2.469 | 0.583 | met |
+| 2 | 3 / 9 / 0 | 2 | 0.512 | +1.994 | 0.750 | met |
+| 3 | 3 / 9 / 0 | 2 | 0.512 | +1.694 | 0.750 | met |
+| 4 | 7 / 5 / 0 | 2 | 0.618 | +3.185 | 0.583 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -189,25 +189,25 @@ Seed variation comes from PyMDP/JAX observation and state sampling over the same
 
 Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not a gate:
 
-| Grid diagnostic | u0 — Work the manual list | u1 — Invoke the permissioned call | u2 — List publicly for sale |
+| Grid diagnostic | u0 — Work manual list & close | u1 — Invoke permissioned call | u2 — List publicly for sale |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 109 (47.2%) | 115 (49.8%) | 7 (3.0%) |
-| Best-IG grid points | 125 | 60 | 46 |
+| Policy-argmax grid points (of 231) | 12 (5.2%) | 219 (94.8%) | 0 (0.0%) |
+| Best-IG grid points | 192 | 26 | 13 |
 | Observed seed-0 action counts | 4 | 8 | 0 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.735); grid-optimal actions: u0 (Work the manual list), u1 (Invoke the permissioned call), u2 (List publicly for sale); observed seed-0 actions: u0 (Work the manual list), u1 (Invoke the permissioned call); unused in seed 0: u2 (List publicly for sale); grid-optimal actions never observed (unexercised key actions): u2 (List publicly for sale); observed actions never optimal on grid: none.
+`n_optimal_actions = 2/3` (normalized simplex action entropy 0.186); grid-optimal actions: u0 (Work manual list & close), u1 (Invoke permissioned call); observed seed-0 actions: u0 (Work manual list & close), u1 (Invoke permissioned call); unused in seed 0: u2 (List publicly for sale); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
-This model uses two of the three actions in its seed-0 rollout; the unused action is policy-optimal on part of the belief simplex but unexercised at seed 0, while every observed action is grid-optimal somewhere.
+This model uses 2 of 3 actions in its seed-0 rollout; the unused action is never policy-optimal on the grid (a documented dominated foil), while every observed action is grid-optimal somewhere.
 
 ### Scale-free payoff
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.309 | 0.167 | -0.142 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.735 | 0.673 | -0.062 |
-| Preference range `max C - min C` (raw nats) | 5.100 | 4.900 | -0.200 |
+| Normalized preference gain `PG / range(C)` | 0.309 | 0.267 | -0.042 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.735 | 0.695 | -0.040 |
+| Preference range `max C - min C` (raw nats) | 5.100 | 6.100 | +1.000 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -249,37 +249,47 @@ Model file: [`model.gnn.md`](model.gnn.md). The canonical GNN v1 sections and
 concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
-- **Model class:** `categorical_pomdp_3x3x3`
+- **Model class:** `factored_categorical_pomdp`
 - **Decision maker:** Founder of a seed-stage company choosing how to bring her round to market: work the manual list and close follow-through, invoke the private verified permissioned matching call, or list publicly for sale (an illustrative dominated foil).
-- **Preference (`C`):** C=(-2.5, 0.8, 2.4) ranks terms and bidders (o2) above qualified investor engagement (o1) and penalizes silence or a slow pipeline (o0): o0 < o1 < o2. Qualified engagement is valued positively because staging first believers and leads is progress, while silence and slow manual waiting are costly.
-- **Dynamics (`B`):** B encodes a discover-verify-stage-close cycle with a milestone refresh. Manual list work and close follow-through (u0) is slow from s0 (0.44 s0, 0.44 s1, 0.12 s2), converts engagement to terms from s1 (0.38 to s2, 0.48 s1), and sustains cleared terms from s2 (0.64 s2, 0.30 s1, 0.06 s0). The permissioned call (u1) verifies and stages from s0 (0.62 s1, 0.18 s2, 0.20 s0), stages same-day from s1 (0.60 s2, 0.34 s1), and renews the next milestone from s2 (0.24 s0, 0.42 s1, 0.34 s2). Public listing (u2) leaks the for-sale signal: from s1 it pushes back to s0 (0.46 s0, 0.34 s1, 0.20 s2) and from s2 it invites renegotiation (0.28 s0, 0.44 s1, 0.28 s2); from s0 it broadcasts noise across all states (0.33/0.37/0.30), high in information gain but low in quality.
-- **Prior (`D`):** D=(0.74, 0.17, 0.09) starts mostly on the unmatched manual round with meaningful uncertainty, matching the essay's picture of founders building lists and waiting on emails before any permissioned call exists.
-- **Key tradeoff:** Manual list-building is slow and habitually familiar (E[u0]=0.64) but needed for close follow-through and sustaining terms; the permissioned call is the discovery, verification, and staging engine that converts an unmatched or matched round and renews at the next milestone; public listing is mostly a leakage trap because being visibly for sale is a bad signal, though noisy broadcast information can make it briefly EFE-competitive in a narrow unmatched corner (7 of 231 grid beliefs at gamma 16). Because private staging often looks like silence (A[o0|s1]=0.26), the founder must infer the round's true stage rather than react to visible noise.
+- **Preference (`C`, modality log-preferences):** C_market=(-2.2, 0.7, 2.1) ranks terms and bidders above qualified engagement above silence; C_evidence=(-0.9, 0.9) favors connected-system verification over proxy claims. Jointly, terms with verified data is best (+3.0), silence with proxy claims worst (-3.1), and qualified engagement with verified data (+1.6) beats qualified engagement with unverified claims (-0.2).
+- **Dynamics (`B`, factor transitions):** B_round[u, next, prev] rows next state: u0 manual ((0.48,0.08,0.06),(0.40,0.40,0.30),(0.12,0.52,0.64)); u1 permissioned ((0.24,0.08,0.22),(0.60,0.40,0.40),(0.16,0.52,0.38)); u2 public ((0.38,0.48,0.30),(0.36,0.34,0.46),(0.26,0.18,0.24)). B_verification[u] (rows next unverified/verified, cols previous): u0 ((0.80,0.26),(0.20,0.74)); u1 ((0.28,0.12),(0.72,0.88)); u2 ((0.86,0.42),(0.14,0.58)). The permissioned call moves unmatched→staging 0.60 and verifies unverified data 0.72 but from cleared terms renews the next milestone by returning to staging 0.40; manual close and permissioned staging both clear terms at 0.52 from staging while manual sustains cleared terms at 0.64; public listing leaks staging→unmatched 0.48 and cleared→unmatched 0.30 and degrades verified data 0.42.
+- **Prior (`D`, factor priors):** D_round=(0.72, 0.19, 0.09) and D_verification=(0.78, 0.22) start mostly unmatched with unverified data, matching a founder who begins with a manual list and emails before any connected data or permissioned call exists.
+- **Habit (`E`, action prior):** E=(0.60, 0.28, 0.12) reflects the entrenched habit of manual list-building and email outreach, with permissioned calls second and public listing least habitual.
+- **Key tradeoff:** Manual list work is slow for discovery from unmatched rounds (0.48 stays unmatched) but provides close follow-through and signing that sustains cleared terms (0.64) and clears staging at 0.52. The permissioned call is the discovery and verification engine (unmatched→staging 0.60; unverified→verified 0.72) and renews the next milestone, but private staging often looks silent (A_market silence 0.22 at staging+verified) and repeated calls at cleared terms can churn stage. Public listing broadcasts noisily but leaks for-sale weakness, pushing staging back to unmatched 0.48 and degrading verification. The founder must infer both round stage and verification depth from separate modalities.
 - **Horizon:** 12 steps
 
-### Hidden states (`s`)
+### Hidden state factors (`s`)
 
-| Index | Name | Meaning |
-| ---: | --- | --- |
-| 0 | Unmatched round | The round is not in front of matching capital: the founder is manually building lists, sending emails, and waiting, and no verified permissioned match exists yet. |
-| 1 | Permissioned match in progress | Verified company facts from billing, bank, cap table, repositories, hiring pages, and reviews reach relevant investors through the private permissioned call; discovery, verification, and staging proceed without public exposure, so the match can look silent from outside. |
-| 2 | Capital answers at the milestone | Matching investors—first believer, seed lead, multistage fund—answer at the milestone with bidders or standard terms and a person signs, clearing the round. |
+| Index | GNN name | Name | Size | Levels | Meaning |
+| ---: | --- | --- | ---: | --- | --- |
+| 0 | `s_round` | Round matching stage | 3 | Unmatched/invisible / Permissioned match staging / Cleared terms/bidders | Whether the seed round is invisible to matching capital, being staged privately through the verified permissioned call, or answered with terms and bidders at a milestone. |
+| 1 | `s_verification` | Verification depth | 2 | Unverified profile / System-verified data | Whether the company is still represented by unverified profile claims or has connected billing, bank, cap-table, repository, and usage data once. |
 
-### Observations (`o`)
+### Observation modalities (`o`)
 
-| Index | Name | Meaning |
-| ---: | --- | --- |
-| 0 | Silence or slow pipeline | Few or no responses arrive and the manual process drags on, or a private permissioned match is still staging quietly without a public signal (A[o0\|s1]=0.26). |
-| 1 | Qualified investor engagement | Relevant investors examine the same verified company, request diligence, or stage into first-believer or lead conversations; signing delays inside a cleared round can also read this way (A[o1\|s2]=0.26). |
-| 2 | Terms and bidders | Bidders respond, a standard term sheet or self-signing SAFE appears, and the round clears at the milestone. |
+| Index | GNN name | Name | Size | Levels | Meaning |
+| ---: | --- | --- | ---: | --- | --- |
+| 0 | `o_market` | Market response | 3 | Silence/slow pipeline / Qualified investor engagement / Terms and bidders | Delayed market readout: silence or slow manual pipeline, qualified investor engagement, or terms and bidders at a milestone; private staging often looks silent. |
+| 1 | `o_evidence` | Evidence provenance | 2 | Proxy/résumé claims / Connected-system verification | Whether the observed company evidence looks like proxy or résumé claims or like connected-system verified numbers. |
+
+### Custom situation elements
+
+| Element | Kind | Description | GNN mapping |
+| --- | --- | --- | --- |
+| Private permissioned call | `action_lever` | A private, verified, permissioned matching call that joins a verified company to relevant investors while remaining invisible to outsiders. | Action u1; B_round moves unmatched to staging 0.60 and B_verification moves unverified to verified 0.72. |
+| Privacy-induced false silence | `observation_signal` | Because the call is private and permissioned, an actively staging match often produces no visible market noise. | A_market emits silence o0 with 0.42 at staging+unverified and 0.22 at staging+verified, while A_evidence still reads connected-system verification 0.92. |
+| Connect-once data layer | `instrument` | Founder connects billing, bank, cap table, repositories, hiring pages, and usage once so nobody asks whether the number is true. | State factor s_verification; B_verification under u1 retains verified data at 0.88 and converts unverified to verified at 0.72. |
+| Public for-sale leakage | `failure_mode` | Open listing makes the company visibly for sale, attracting noisy bids while eroding matched and cleared rounds. | Action u2; B_round sends staging to unmatched 0.48 and cleared to unmatched 0.30 with only 0.24 staying cleared; B_verification degrades verified to unverified at 0.42. |
+| Person who signs | `constraint` | Standard terms, a self-signing SAFE, and close follow-through still require a person to sign, maintaining manual close work as essential. | Action u0; B_round from staging clears at 0.52 and from cleared sustains cleared at 0.64; u1 clearing from staging is also 0.52. |
+| Milestone Wednesday refresh | `feedback` | A company that hits its milestone on Tuesday can get bidders on Wednesday; after close, the next milestone triggers a renewed call. | B_round under u1 from cleared returns to staging 0.40 and unmatched 0.22 while keeping cleared 0.38; A_market rewards cleared+verified with terms 0.78. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Work the manual list | Build an investor list, send warm emails, assemble verified company data, and handle close follow-through and signing by hand; slow for discovery from unmatched s0, but important for converting engagement to terms and sustaining cleared terms at s2. |
-| 1 | Invoke the permissioned call | State what the company has and needs through a private, verified, permissioned matching call that only relevant investors see, staging first believers, leads, and multistage funds and renewing the next milestone after close. |
-| 2 | List publicly for sale | Expose the raise to an open market or public listing where anyone can see the company is visibly for sale; leakage erodes matched and cleared rounds, with only a narrow high-uncertainty unmatched corner where its noisy broadcast information makes it EFE-competitive. |
+| 0 | Work manual list & close | Build an investor list, send warm emails, and handle diligence and close follow-through and signing by hand; slow for discovery from unmatched rounds but important for closing and sustaining cleared terms. |
+| 1 | Invoke permissioned call | State what the company has and needs through a private, verified, permissioned matching call that stages matching investors and renews at the next milestone. |
+| 2 | List publicly for sale | Expose the raise to an open listing where the company is visibly for sale; noisy broadcast can generate activity but leaks a bad signal and erodes matched and cleared rounds. |
 
 ## Scholarship and modeling rationale
 
@@ -290,45 +300,45 @@ remain hand-authored illustrative priors, not fitted estimates.
 
 ### Source grounding
 
-Formalizes Andrew Lee's argument that seed fundraising shifts from a manual months-long list-and-email process toward a private, verified, permissioned call where founders state what they have and need and capital answers. The source's workflow includes discover (agents find companies in repositories, hiring pages, and customer reviews), verify (connect billing, bank, and cap table once), stage (first believer, seed lead, and multistage fund see the same company the same day), and close (standard terms, a self-signing SAFE, and a person who signs). It describes the prototype at a16z speedrun's Demo Day (roughly 2K investors requesting 9K+ introductions to 80 companies) and states that the call is not a public listing because being visibly for sale is a bad signal, while a milestone on Tuesday can produce bidders on Wednesday. The model compresses this into a founder choosing manual list/close, permissioned call, or public listing over three round-matching states; it abstracts away investor-side ranking, protocol/API mechanics, term negotiation, and multi-investor cap-table assembly.
+Formalizes Andrew Lee’s argument that seed fundraising shifts from a manual months-long list-and-email process toward a private, verified, permissioned call where founders state what they have and need and capital answers. The source describes discover, verify (connect billing, bank, and cap table once), stage (first believer, seed lead, and multistage fund see the same verified company the same day), and close (standard terms, a self-signing SAFE, and a person who signs), notes that the call is private and permissioned rather than a public listing because being visibly for sale is a bad signal, and mentions a milestone on Tuesday producing bidders on Wednesday. The factored model represents founder route choice over round stage and verification depth with separate market-response and evidence-provenance modalities; it abstracts away investor-side ranking, protocol/API mechanics, term bargaining, and individual investor agents.
 
 ### Modeling choices
 
-- The founder is the decision maker because the essay's prescription addresses founders choosing how to raise, while investor agents appear only as noisy market responses.
-- The three hidden states are round-stage states (unmatched, permissioned match in progress, capital answers at the milestone) because the essay's mechanism is staging a verified company in front of matching capital until terms clear.
-- The observations separate silence/slow pipeline, qualified investor engagement, and terms/bidders, including privacy-induced false silence; this reflects the essay's claim that the permissioned call is invisible to outsiders and that market responses are delayed.
-- The actions contrast the manual list plus close follow-through, the private verified permissioned call, and public listing for sale, matching the essay's central contrast between the old process, the new call, and the listing it explicitly rejects.
-- C ranks terms and bidders above qualified engagement above silence; D starts mostly unmatched to reflect the manual starting point; E tilts toward manual list-building as the entrenched habit; horizon 12 covers a discover-verify-stage-close cycle plus milestone refresh.
+- The founder is the decision maker because the essay addresses how founders choose to raise, while investors appear as noisy market responses realized through the observation modalities.
+- Two state factors separate round matching stage (Unmatched, Permissioned staging, Cleared terms) from verification depth (Unverified profile vs System-verified data), because the essay treats connected data as a reusable foundation distinct from staging.
+- Two observation modalities separate market response (silence, qualified engagement, terms) from evidence provenance (proxy claims vs connected verification), capturing privacy-induced false silence and making verification inferable.
+- Three actions—manual list and close, permissioned call, and public listing—match the old workflow, the new call, and the listing the essay explicitly rejects; C_market/C_evidence reward terms plus verified data; D and E encode the manual, unverified starting habit.
+- Joint state and observation spaces each have six combinations, keeping the model small enough to inspect while representing round stage and verification separately; horizon 12 covers discover-verify-stage-close plus milestone refresh.
 
 ### Parameter rationale
 
-- The likelihood confusions are authored illustrative priors: a permissioned match often reads as silence (0.26) because the call is private, unmatched rounds emit slow-email engagement noise (0.30), and cleared rounds with signing delays read as qualified engagement (0.26). These values encode the essay's qualitative noise story and are not estimated from fundraising data.
-- The transition entries are authored illustrative priors: manual work is slow from s0 (0.44 stays unmatched, 0.44 to match) but sustains cleared terms at s2 (0.64 s2, 0.30 s1) through a person who signs; the permissioned call stages from s0 (0.62 to s1) and s1 (0.60 to s2) and refreshes the next milestone from s2; public listing leaks back to unmatched from matched and cleared states (0.46 and 0.28 to s0). They are hand-set to encode mechanisms and side effects, not fitted numbers.
-- C=(-2.5, 0.8, 2.4), D=(0.74, 0.17, 0.09), and E=(0.64, 0.25, 0.11) are authored priors capturing the stakes of silence versus terms, the manual-round starting point, and the habit of building lists and sending emails; they are illustrative, not observed distributions.
-- The horizon of 12 and gamma of 16 are simulation conventions for the 3x3x3 POMDP interface; the Demo Day figures in the essay are context for the idea, not parameters of this model.
+- All parameters are authored illustrative priors, not fitted estimates. A_market keeps staging private (silence 0.22 at staging+verified, 0.42 at staging+unverified) and makes terms+verified decisive (0.78); A_evidence makes connected verification readable at 0.90–0.96 versus proxy claims at 0.70–0.88.
+- B_round encodes slow manual discovery (0.48 stay unmatched from unmatched) and strong close/sustain (0.52 staging→cleared, 0.64 cleared retention), permissioned staging (0.60 unmatched→staging, 0.52 staging→cleared) with milestone renewal from cleared (0.40 staging, 0.22 unmatched), and public-listing leakage (0.48 staging→unmatched, 0.30 cleared→unmatched). B_verification encodes connect-once verification under u1 (0.72 unverified→verified, 0.88 retention) and degradation under public listing (0.42 verified→unverified).
+- C_market=(-2.2, 0.7, 2.1), C_evidence=(-0.9, 0.9), D_round=(0.72, 0.19, 0.09), D_verification=(0.78, 0.22), and E=(0.60, 0.28, 0.12) are authored priors for stakes, the manual unverified start, and the manual habit.
+- Horizon 12 and gamma 16 are interface conventions; Demo Day figures cited in the essay are context, not model parameters.
 
 ### Empirical anchors
 
 - Time from first investor contact to qualified conversations, term sheets, and signed documents for founders using manual outreach versus private matching channels, measured from fundraising CRM or platform logs.
-- Response and conversion rates when verified company data (billing, bank, cap-table, product usage) is connected once versus shared piecemeal, and whether qualified engagement predicts term sheets.
+- Response and conversion rates when verified company data (billing, bank, cap-table, usage) is connected once versus shared piecemeal, and whether qualified engagement predicts term sheets.
 - Leakage or negative-selection indicators when a raise becomes publicly visible compared with private permissioned matching, such as bidder quality, renegotiation frequency, or withdrawal rates.
-- Milestone-to-response latency, such as days between a verifiable company update and new investor engagement or bids, which could test the milestone-refresh dynamic.
+- Milestone-to-response latency in days between a verifiable company update and new investor engagement or bids.
 
 ### Rival explanations
 
-- A standard relationship-finance account says fundraising remains primarily driven by warm introductions and partner judgment, with software only speeding logistics; the model allows manual and permissioned routes to compete but cannot separate network access from verification quality.
-- An adverse-selection account says public listing is bad mainly because it signals weak bargaining position rather than because of leakage dynamics; the model represents public listing as state-eroding leakage and information gain, so it cannot distinguish signaling from information leakage.
-- A market-structure account attributes outcomes to investor concentration and terms rather than discovery costs; the model abstracts away investor theses, pricing, and term bargaining, so it cannot adjudicate between protocol efficiency and bargaining-power explanations.
+- A relationship-finance account says fundraising remains driven mainly by warm introductions and partner judgment, with software only speeding logistics; the model lets manual and permissioned routes compete but cannot separate network access from verification quality.
+- An adverse-selection account says public listing is bad mainly because it signals weak bargaining position rather than because of leakage dynamics; the model represents listing as stage erosion plus evidence degradation and noise.
+- A market-structure account attributes outcomes to investor concentration and terms rather than discovery costs; investor theses, pricing, and term bargaining are abstracted.
 
 ### Policy reading
 
-The model's contingent policy implies that founders should invoke the private permissioned call while unmatched or once a verified match is plausible, use manual close follow-through when terms and bidders need a person to sign, and avoid public listing except possibly in a narrow unmatched corner where noisy broadcast information might briefly help. For platform and institutional design, it supports building private verified routing and close tooling rather than open for-sale boards. These implications depend on the authored leakage transitions and privacy-noise entries; they break down if investors distrust private calls, if public listing does not actually erode matched rounds, or if manual relationship work dominates verification in practice.
+Contingent policies imply founders should invoke the private permissioned call while unmatched or staging and evidence unverified, use manual close work when terms need a signer or cleared terms need sustaining, and avoid public listing except possibly in a narrow unmatched corner. For platforms this supports private verified routing and close tooling rather than open for-sale boards. Implications break down if investors distrust private calls, if public listing does not erode terms, or if manual relationships dominate verification.
 
 ### Revision conditions
 
-- If observed founders using private verified matching still rely heavily on manual close work and get similar outcomes to public listing, the transition parameters for u0, u1, and u2 should be re-estimated or restructured.
-- If public listings do not lower subsequent bid quality or increase renegotiation once verified metrics are attached, the leakage assumptions for u2 should be weakened.
-- If the major bottleneck proves to be investor thesis matching rather than founder verification, the state space should add an investor-match dimension and separate the verification and staging stages currently compressed into s1.
+- If founders using private verified matching still rely on manual close work and get outcomes similar to public listing, the B_round and B_verification priors for u0, u1, and u2 should be revised.
+- If public listings do not lower bid quality or increase renegotiation once verified metrics are attached, the leakage and evidence-degradation terms for u2 should be weakened.
+- If investor-thesis matching rather than verification is the binding constraint, add an explicit investor-match factor and separate verification from staging.
 
 ## Interoperability
 
@@ -365,11 +375,11 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast of fundraising outcomes.
-- The model collapses discover, verify, stage, and close into three actions and three latent states and does not model individual investor agents, verification technology failures, or reputation dynamics beyond listing leakage.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative mechanism; they are not estimates fitted to fundraising or venture data. Privacy-induced false silence (A[o0|s1]=0.26) and signing-delay engagement noise (A[o1|s2]=0.26) are simplifying illustrative confusions.
-- Public listing (u2) is not a universal dummy foil: its noisy broadcast wins policy argmax only in a narrow unmatched corner (7 of 231 grid beliefs), while its leakage erodes matched and cleared states elsewhere; manual list work (u0) is kept genuinely competitive for close follow-through and sustaining terms as an illustrative simplification, not a claim that manual outreach matches the permissioned call.
-- Seeds 0-4 are checked at horizon 12 and gamma 16; the seed-0 trace is one seeded draw, not a unique optimum. The Demo Day prototype figures cited in the essay (roughly 2K investors, 9K+ introductions, 80 companies) describe the author's event and are not encoded as model parameters; t=0/t=1 worked values are generated under evidence/worked_examples/M33.json.
+- This is an illustrative factored categorical POMDP (2 state factors, 2 observation modalities, 3 actions, 6 joint states and 6 joint observations), not an empirical forecast or fundraising outcome study.
+- The model collapses discover, verify, stage, and close into three actions and does not represent individual investor agents, protocol APIs, verification failures, or term bargaining.
+- All matrix entries are authored illustrative priors encoding the essay’s qualitative mechanisms; they are not fitted to fundraising or venture data.
+- Public listing (u2) is not a universal dummy foil: it has noisy broadcast information but its leakage erodes stage and verification; manual work (u0) remains competitive for close and sustain.
+- Seeds 0–4 are checked at horizon 12 and gamma 16; seed-0 traces are one illustrative draw; worked t=0/t=1 values are generated from the committed factorized matrices in evidence.
 
 ## Evidence
 

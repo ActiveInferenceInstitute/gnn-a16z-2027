@@ -4,7 +4,7 @@
     "file": "ideas/M16_phase-infinity-convergence/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-peuw_o9v",
+    "render_dir": "gnn-render-28fc8bph",
     "artifact": "Phase-Infinity_Evidence_Loop_pymdp.py"
   },
   "error": null,

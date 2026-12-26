@@ -7,7 +7,7 @@ labels and ``corpus/ideas.yaml`` identity). Matplotlib and NumPy are imported
 lazily inside the plotting functions so that pure-Python helpers and the
 non-plotting test suite work in an environment without the visualization stack.
 
-Figures display the mechanics of illustrative 3x3x3 categorical POMDP models;
+Figures display the mechanics of illustrative factored categorical POMDP models;
 they are not empirical forecasts. Model figures are authored at print size
 (6.2 in wide, 300 dpi PNG plus vector PDF) with every text element >= 7 pt.
 """
@@ -63,9 +63,9 @@ CORPUS_MAP_FILENAME = "fig_corpus_map.png"
 INTEROP_FILENAME = "fig_interop_chains.png"
 
 # Okabe-Ito colorblind-friendly qualitative palette.
-STATE_COLORS = ("#0072B2", "#E69F00", "#009E73")
-OBS_COLORS = ("#CC79A7", "#56B4E9", "#D55E00")
-ACTION_COLORS = ("#332288", "#117733", "#AA4499")
+STATE_COLORS = ("#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00", "#999999", "#882255", "#117733", "#44AA99", "#DDCC77", "#AA4499")
+OBS_COLORS = ("#CC79A7", "#56B4E9", "#D55E00", "#009E73", "#E69F00", "#0072B2", "#999999", "#882255", "#117733", "#44AA99", "#DDCC77", "#AA4499")
+ACTION_COLORS = ("#332288", "#117733", "#AA4499", "#DDCC77", "#88CCEE", "#CC6677")
 EU_COLOR = "#0072B2"
 IG_COLOR = "#009E73"
 SECTION_PALETTE = ("#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9")
@@ -487,31 +487,44 @@ def _extract_labels(section: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(gnn_model, dict):
         gnn_model = {}
 
-    def grab(key: str, prefix: str) -> tuple[list[str], list[str]]:
+    def joint_items(key: str, prefix: str) -> tuple[list[str], list[str]]:
+        raw = gnn_model.get(key)
+        items = raw if isinstance(raw, list) else []
+        if key in ("hidden_states", "observations") and items and any(
+            isinstance(item, dict) and isinstance(item.get("levels"), list) for item in items
+        ):
+            import itertools as _it
+            level_lists: list[list[str]] = []
+            meanings: list[str] = []
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                levels = [str(x) for x in (item.get("levels") or [])]
+                size = int(item.get("size") or len(levels) or 1)
+                if len(levels) != size:
+                    levels = [f"level {i}" for i in range(size)]
+                level_lists.append(levels)
+                meanings.append(str(item.get("meaning") or ""))
+            combos = [" × ".join(str(x) for x in combo) for combo in _it.product(*level_lists)]
+            return combos, [meaning for meaning in meanings]
         names: list[str] = []
         meanings: list[str] = []
-        raw = gnn_model.get(key)
-        if isinstance(raw, list):
-            for index in range(3):
-                item = raw[index] if index < len(raw) else None
-                if isinstance(item, dict):
-                    name = item.get("name")
-                    names.append(str(name) if name not in (None, "") else f"{prefix}{index}")
-                    meanings.append(str(item.get("meaning") or ""))
-                elif item not in (None, ""):
-                    names.append(str(item))
-                    meanings.append("")
-                else:
-                    names.append(f"{prefix}{index}")
-                    meanings.append("")
-        else:
+        for index, item in enumerate(items):
+            if isinstance(item, dict):
+                name = item.get("name")
+                names.append(str(name) if name not in (None, "") else f"{prefix}{index}")
+                meanings.append(str(item.get("meaning") or ""))
+            elif item not in (None, ""):
+                names.append(str(item))
+                meanings.append("")
+        if not names:
             names = [f"{prefix}{index}" for index in range(3)]
             meanings = ["" for _ in range(3)]
         return names, meanings
 
-    state_names, state_meanings = grab("hidden_states", "s")
-    obs_names, obs_meanings = grab("observations", "o")
-    action_names, action_meanings = grab("actions", "u")
+    state_names, state_meanings = joint_items("hidden_states", "s")
+    obs_names, obs_meanings = joint_items("observations", "o")
+    action_names, action_meanings = joint_items("actions", "u")
     return {
         "states": state_names,
         "observations": obs_names,
@@ -524,27 +537,28 @@ def _extract_labels(section: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _matrix3(value: Any, name: str) -> list[list[float]]:
+def _matrix_any(value: Any, name: str) -> list[list[float]]:
     rows = [[float(x) for x in row] for row in value]
-    if len(rows) != 3 or any(len(row) != 3 for row in rows):
-        raise ValueError(f"{name} must be 3x3")
+    if not rows or not rows[0] or any(len(row) != len(rows[0]) for row in rows):
+        raise ValueError(f"{name} must be a non-empty rectangular matrix")
     return rows
 
 
-def _tensor3(value: Any, name: str) -> list[list[list[float]]]:
+def _tensor_any(value: Any, name: str) -> list[list[list[float]]]:
     slices = [[[float(x) for x in row] for row in block] for block in value]
-    if len(slices) != 3:
-        raise ValueError(f"{name} must have 3 action slices")
+    if not slices:
+        raise ValueError(f"{name} must have action slices")
+    n = len(slices[0])
     for u, block in enumerate(slices):
-        if len(block) != 3 or any(len(row) != 3 for row in block):
-            raise ValueError(f"{name}[{u}] must be 3x3")
+        if len(block) != n or any(len(row) != n for row in block):
+            raise ValueError(f"{name}[{u}] must be {n}x{n}")
     return slices
 
 
-def _vector3(value: Any, name: str) -> list[float]:
+def _vector_any(value: Any, name: str) -> list[float]:
     vec = [float(x) for x in value]
-    if len(vec) != 3:
-        raise ValueError(f"{name} must have length 3")
+    if not vec:
+        raise ValueError(f"{name} must be non-empty")
     return vec
 
 
@@ -564,11 +578,11 @@ def _extract_matrices(data: dict[str, Any]) -> dict[str, Any]:
         raise ValueError(f"extracted evidence is missing {'/'.join(names)}")
 
     return {
-        "A": _matrix3(pick("A_matrix", "A"), "A"),
-        "B": _tensor3(pick("B_matrix", "B"), "B"),
-        "C": _vector3(pick("C_vector", "C"), "C"),
-        "D": _vector3(pick("D_vector", "D"), "D"),
-        "E": _vector3(pick("E_vector", "E"), "E"),
+        "A": _matrix_any(pick("A_matrix", "A"), "A"),
+        "B": _tensor_any(pick("B_matrix", "B"), "B"),
+        "C": _vector_any(pick("C_vector", "C"), "C"),
+        "D": _vector_any(pick("D_vector", "D"), "D"),
+        "E": _vector_any(pick("E_vector", "E"), "E"),
     }
 
 
@@ -695,6 +709,7 @@ def load_model_data(code: str, root: Path | str | None = None) -> dict[str, Any]
         "metrics": metrics,
         "metrics_error": metrics_error,
         "validation": validation,
+        "factorization": extracted.get("factorization") if isinstance(extracted.get("factorization"), dict) else {},
         "model_parameters": params,
         "gamma": gamma,
         "versions": versions,
@@ -755,10 +770,12 @@ def _behavior_series(data: dict[str, Any]) -> dict[str, list[float]]:
     """Per-timestep chosen EU, chosen IG, max policy probability, policy entropy."""
     simulation = data.get("simulation") or {}
     actions = [int(a) for a in (simulation.get("actions") or [])]
+    n_states = len(data["D"])
+    n_actions = len(data["E"])
     beliefs_raw = simulation.get("beliefs") or []
     beliefs: list[list[float]] = []
     for row in beliefs_raw:
-        if isinstance(row, (list, tuple)) and len(row) == 3:
+        if isinstance(row, (list, tuple)) and len(row) == n_states:
             beliefs.append([float(x) for x in row])
         else:
             beliefs = []
@@ -779,7 +796,7 @@ def _behavior_series(data: dict[str, Any]) -> dict[str, list[float]]:
     }
     for timestep in range(timesteps):
         action = actions[timestep]
-        if action not in (0, 1, 2):
+        if action < 0 or action >= n_actions:
             continue
         try:
             rows = decompose_efe(A, B, C, beliefs[timestep], gamma=gamma, E=E)
@@ -789,13 +806,13 @@ def _behavior_series(data: dict[str, Any]) -> dict[str, list[float]]:
         probs: list[float]
         if timestep < len(policy) and isinstance(policy[timestep], (list, tuple)):
             raw = [max(0.0, float(x)) for x in policy[timestep]]
-            if len(raw) == 3 and sum(raw) > 0:
+            if len(raw) == n_actions and sum(raw) > 0:
                 total = sum(raw)
                 probs = [x / total for x in raw]
             else:
-                probs = [float(rows[u]["policy_prob"]) for u in range(3)]
+                probs = [float(rows[u]["policy_prob"]) for u in range(n_actions)]
         else:
-            probs = [float(rows[u]["policy_prob"]) for u in range(3)]
+            probs = [float(rows[u]["policy_prob"]) for u in range(n_actions)]
         series["t"].append(float(timestep))
         series["eu"].append(float(chosen["expected_utility"]))
         series["ig"].append(float(chosen["info_gain"]))
@@ -809,7 +826,8 @@ def _diagnostic_lines(data: dict[str, Any]) -> list[str]:
     lines: list[str] = []
     if isinstance(metrics, dict):
         counts = list(metrics.get("action_counts") or [0, 0, 0])
-        lines.append(f"actions {metrics.get('distinct_actions', 'n/a')}/3 · counts {counts}")
+        n_actions = int(metrics.get("num_actions") or len(counts))
+        lines.append(f"actions {metrics.get('distinct_actions', 'n/a')}/{n_actions} · counts {counts}")
         lines.append(
             f"action H {float(metrics.get('action_entropy_normalized', 0.0)):.2f}"
             f" · max share {float(metrics.get('max_action_share', 0.0)):.2f}"
@@ -959,125 +977,124 @@ def _panel_header(figure: Any, cell: Any, letter: str, title: str) -> Any:
 # ---------------------------------------------------------------------------
 
 
+def _index_palette(index: int, palette: tuple[str, ...]) -> str:
+    if index < len(palette):
+        return palette[index]
+    import colorsys
+    hue = (0.61803398875 * (index + 1)) % 1.0
+    r, g, b = colorsys.hsv_to_rgb(hue, 0.55, 0.85)
+    return f"#{int(r * 255):02x}{int(g * 255):02x}{int(b * 255):02x}"
+
+
+def _short_ticks(prefix: str, n: int) -> list[str]:
+    return [f"{prefix}{i}" for i in range(n)]
+
+
 def _plot_likelihood_panel(figure: Any, cell: Any, data: dict[str, Any], plt: Any, np: Any) -> None:
-    content = _panel_header(figure, cell, "A", "Likelihood A[o,s]")
+    content = _panel_header(figure, cell, "A", "Joint likelihood A[o,s]")
     ax = figure.add_subplot(content)
     A = np.asarray(data["A"], dtype=float)
     cmap = plt.get_cmap("Blues")
     ax.imshow(A, cmap=cmap, vmin=0.0, vmax=1.0, aspect="auto", interpolation="nearest")
-    _annotate_heatmap(ax, A, cmap)
-    ax.set_xticks(range(3), [f"s{i}" for i in range(3)], fontsize=TICK_FONT_SIZE)
-    ax.set_yticks(range(3), [f"o{i}" for i in range(3)], fontsize=TICK_FONT_SIZE)
-    ax.set_xlabel("hidden state s", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=1.5)
-    ax.set_ylabel("observation o", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=2.0)
+    rows, cols = A.shape
+    if rows <= 6 and cols <= 6:
+        _annotate_heatmap(ax, A, cmap)
+    ax.set_xticks(range(cols), _short_ticks("s", cols), fontsize=TICK_FONT_SIZE)
+    ax.set_yticks(range(rows), _short_ticks("o", rows), fontsize=TICK_FONT_SIZE)
+    ax.set_xlabel("joint hidden state s", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=1.5)
+    ax.set_ylabel("joint observation o", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=2.0)
     ax.tick_params(length=2, pad=1.5)
-    for boundary in (0.5, 1.5):
-        ax.axvline(boundary, color="white", linewidth=0.6)
-        ax.axhline(boundary, color="white", linewidth=0.6)
+    for boundary in [x + 0.5 for x in range(cols - 1)]:
+        ax.axvline(boundary, color="white", linewidth=0.4)
+    for boundary in [y + 0.5 for y in range(rows - 1)]:
+        ax.axhline(boundary, color="white", linewidth=0.4)
 
 
 def _plot_dynamics_panel(figure: Any, cell: Any, data: dict[str, Any], plt: Any, np: Any) -> None:
-    content = _panel_header(figure, cell, "B", "Dynamics B[u,s\u2032,s]")
-    sub = content.subgridspec(2, 1, height_ratios=[0.15, 1.0], hspace=0.02)
-    action_ax = figure.add_subplot(sub[0])
-    action_ax.axis("off")
-    action_ax.set_xlim(0.0, 1.0)
-    action_ax.set_ylim(0.0, 1.0)
-    ax = figure.add_subplot(sub[1])
-
+    content = _panel_header(figure, cell, "B", "Action-conditioned transitions B[u,s′,s]")
     B = np.asarray(data["B"], dtype=float)
-    matrix = np.concatenate([B[0], B[1], B[2]], axis=1)
+    n_actions, n_states, _ = B.shape
+    cols = min(n_actions, 4)
+    sub = content.subgridspec(1, cols, wspace=0.18)
     cmap = plt.get_cmap("Blues")
-    ax.imshow(matrix, cmap=cmap, vmin=0.0, vmax=1.0, aspect="auto", interpolation="nearest")
-    _annotate_heatmap(ax, matrix, cmap)
-    for action in range(3):
-        center = (1.5 + 3.0 * action) / 9.0
-        action_ax.text(
-            center,
-            0.45,
-            f"u{action}",
-            transform=action_ax.transAxes,
-            ha="center",
-            va="center",
-            fontsize=AXIS_LABEL_FONT_SIZE,
-            fontweight="bold",
-            color="#111111",
+    for action in range(n_actions):
+        ax = figure.add_subplot(sub[action]) if n_actions <= cols else figure.add_subplot(sub[action % cols])
+        mat = B[action]
+        ax.imshow(mat, cmap=cmap, vmin=0.0, vmax=1.0, aspect="auto", interpolation="nearest")
+        if n_states <= 4:
+            _annotate_heatmap(ax, mat, cmap)
+        ax.text(
+            0.04, 0.96, f"u{action}", transform=ax.transAxes, ha="left", va="top",
+            fontsize=TICK_FONT_SIZE, fontweight="bold", color="#111111",
+            bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.85, "pad": 1.0},
+            zorder=6,
         )
-    ax.set_xticks(
-        range(9),
-        [f"s{index % 3}" for index in range(9)],
-        fontsize=TICK_FONT_SIZE,
-    )
-    ax.set_yticks(range(3), [f"s{i}" for i in range(3)], fontsize=TICK_FONT_SIZE)
-    ax.set_xlabel("previous state s", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=1.5)
-    ax.set_ylabel("next state s\u2032", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=2.0)
-    ax.tick_params(length=2, pad=1.5)
-    for boundary in (0.5, 1.5):
-        ax.axhline(boundary, color="white", linewidth=0.6)
-    for boundary in range(1, 9):
-        linewidth = 1.2 if boundary in (3, 6) else 0.5
-        ax.axvline(boundary - 0.5, color="white", linewidth=linewidth)
+        xstep = max(1, math.ceil(n_states / 3))
+        xtick_pos = list(range(0, n_states, xstep))
+        ax.set_xticks(xtick_pos, [f"s{i}" for i in xtick_pos], fontsize=TICK_FONT_SIZE)
+        if action == 0:
+            ystep = max(1, math.ceil(n_states / 4))
+            ytick_pos = list(range(0, n_states, ystep))
+            ax.set_yticks(ytick_pos, [f"s′{i}" for i in ytick_pos], fontsize=TICK_FONT_SIZE)
+            ax.set_ylabel("next state", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=2.0)
+        else:
+            ax.set_yticks([])
+        ax.set_xlabel("prev. s", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=1.0)
+        ax.tick_params(length=2, pad=1.5)
 
 
 def _plot_parameters_panel(figure: Any, cell: Any, data: dict[str, Any], plt: Any, np: Any) -> None:
     content = _panel_header(figure, cell, "C", "C[o] log-pref, D[s], E[u]")
-    ax = figure.add_subplot(content)
-    values = list(data["C"]) + list(data["D"]) + list(data["E"])
-    positions = np.arange(9)
-    colors = [VECTOR_COLORS[0]] * 3 + [VECTOR_COLORS[1]] * 3 + [VECTOR_COLORS[2]] * 3
-    hatches = [VECTOR_HATCHES[0]] * 3 + [VECTOR_HATCHES[1]] * 3 + [VECTOR_HATCHES[2]] * 3
-    bars = ax.bar(positions, values, color=colors, edgecolor="#222222", linewidth=0.5, width=0.72)
-    for patch, hatch in zip(bars, hatches, strict=True):
-        patch.set_hatch(hatch)
-    ax.axhline(0.0, color="#333333", linewidth=0.8)
-
-    low = min(0.0, min(values)) if values else 0.0
-    high = max(0.0, max(values)) if values else 0.0
-    span = high - low
-    if span <= 1e-12:
-        low, high, span = -1.0, 1.0, 2.0
-    ax.set_ylim(low - 0.26 * span, high + 0.26 * span)
-    offset = 0.025 * span
-    for index, value in enumerate(values):
-        horizontal = float(value)
-        ax.text(
-            index,
-            horizontal + (offset if horizontal >= 0 else -offset),
-            f"{horizontal:.2f}",
-            ha="center",
-            va="bottom" if horizontal >= 0 else "top",
-            fontsize=CELL_FONT_SIZE,
-            color="#111111",
-        )
-    ax.set_xticks(
-        positions,
-        ["C:o0", "C:o1", "C:o2", "D:s0", "D:s1", "D:s2", "E:u0", "E:u1", "E:u2"],
-        fontsize=TICK_FONT_SIZE,
-    )
-    ax.set_ylabel("value (nats / prob.)", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=2.0)
-    ax.tick_params(axis="y", labelsize=TICK_FONT_SIZE, length=2, pad=1.5)
-    ax.tick_params(axis="x", labelsize=TICK_FONT_SIZE, length=2, pad=1.5)
-    ax.grid(axis="y", alpha=0.2, linewidth=0.4)
-    ax.set_axisbelow(True)
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
+    sub = content.subgridspec(3, 1, height_ratios=[1.0, 1.0, 0.85], hspace=0.72)
+    groups = [
+        ("C", list(data["C"]), "o", VECTOR_COLORS[0], VECTOR_HATCHES[0]),
+        ("D", list(data["D"]), "s", VECTOR_COLORS[1], VECTOR_HATCHES[1]),
+        ("E", list(data["E"]), "u", VECTOR_COLORS[2], VECTOR_HATCHES[2]),
+    ]
+    for row, (label, values, prefix, color, hatch) in enumerate(groups):
+        ax = figure.add_subplot(sub[row])
+        positions = np.arange(len(values))
+        bars = ax.bar(positions, values, color=color, edgecolor="#222222", linewidth=0.5, width=0.72)
+        for patch in bars:
+            patch.set_hatch(hatch)
+        ax.axhline(0.0, color="#333333", linewidth=0.7)
+        low = min(0.0, min(values)) if values else 0.0
+        high = max(0.0, max(values)) if values else 0.0
+        span = high - low or 1.0
+        ax.set_ylim(low - 0.22 * span, high + 0.22 * span)
+        if len(values) > 6:
+            step = max(1, math.ceil(len(values) / 6))
+            tick_pos = list(range(0, len(values), step))
+            ax.set_xticks(tick_pos, [f"{prefix}{i}" for i in tick_pos], fontsize=TICK_FONT_SIZE)
+        else:
+            ax.set_xticks(positions, _short_ticks(prefix, len(values)), fontsize=TICK_FONT_SIZE)
+        ax.set_ylabel(label, fontsize=AXIS_LABEL_FONT_SIZE, labelpad=2.0)
+        ax.tick_params(axis="y", labelsize=TICK_FONT_SIZE, length=2, pad=1.0)
+        ax.tick_params(axis="x", labelsize=TICK_FONT_SIZE, length=2, pad=0.8)
+        ax.grid(axis="y", alpha=0.2, linewidth=0.4)
+        ax.set_axisbelow(True)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
 
 
 def _plot_belief_panel(figure: Any, cell: Any, data: dict[str, Any], np: Any, patches: Any) -> None:
     content = _panel_header(figure, cell, "D", "Beliefs q(s_t) + s/o/u strips")
-    sub = content.subgridspec(1, 2, width_ratios=[1.0, 0.34], wspace=0.04)
-    left = sub[0].subgridspec(2, 1, height_ratios=[1.45, 1.0], hspace=0.05)
+    sub = content.subgridspec(1, 2, width_ratios=[1.0, 0.32], wspace=0.05)
+    left = sub[0].subgridspec(2, 1, height_ratios=[1.45, 1.0], hspace=0.08)
     ax_bel = figure.add_subplot(left[0])
     ax_strip = figure.add_subplot(left[1])
-    ax_legend = figure.add_subplot(sub[1])
-    ax_legend.axis("off")
+    ax_side = figure.add_subplot(sub[1])
+    ax_side.axis("off")
 
     simulation = data.get("simulation") or {}
     actions = [int(a) for a in (simulation.get("actions") or [])]
     observations = [int(o) for o in (simulation.get("observations") or [])]
+    n_states = len(data["D"])
+    n_obs = len(data["C"])
+    n_actions = len(data["E"])
     beliefs: list[list[float]] = []
     for row in simulation.get("beliefs") or []:
-        if not (isinstance(row, (list, tuple)) and len(row) == 3):
+        if not (isinstance(row, (list, tuple)) and len(row) == n_states):
             beliefs = []
             break
         beliefs.append([float(x) for x in row])
@@ -1087,51 +1104,23 @@ def _plot_belief_panel(figure: Any, cell: Any, data: dict[str, Any], np: Any, pa
         ax_bel.axis("off")
         ax_strip.axis("off")
         message = data.get("metrics_error") or "simulation evidence unavailable"
-        ax_bel.text(
-            0.5,
-            0.5,
-            _wrap_plain(f"Simulation evidence unavailable\n{message}", 38),
-            ha="center",
-            va="center",
-            fontsize=TICK_FONT_SIZE,
-            color="#333333",
-            transform=ax_bel.transAxes,
-        )
+        ax_bel.text(0.5, 0.5, _wrap_plain(f"Simulation evidence unavailable\n{message}", 38),
+                    ha="center", va="center", fontsize=TICK_FONT_SIZE, color="#333333",
+                    transform=ax_bel.transAxes)
         return
 
-    t = np.arange(timesteps)
-    line_styles = ("-", "--", ":")
-    markers = ("o", "s", "^")
-    legend_handles = []
-    from matplotlib.lines import Line2D
-
-    for state in range(3):
-        values = [beliefs[step][state] for step in range(timesteps)]
-        label = f"q(s{state})"
-        ax_bel.plot(
-            t,
-            values,
-            color=STATE_COLORS[state],
-            linestyle=line_styles[state],
-            linewidth=1.1,
-            marker=markers[state],
-            markersize=2.4 if timesteps > 16 else 3.0,
-            markevery=1,
-            label=label,
-            zorder=3,
-        )
-        legend_handles.append(
-            Line2D(
-                [0],
-                [0],
-                color=STATE_COLORS[state],
-                linestyle=line_styles[state],
-                linewidth=1.1,
-                marker=markers[state],
-                markersize=3.0,
-                label=label,
-            )
-        )
+    belief_matrix = np.asarray(beliefs[:timesteps], dtype=float).T  # shape (n_states, timesteps)
+    ax_bel.imshow(belief_matrix, aspect="auto", cmap="viridis", vmin=0.0, vmax=1.0, interpolation="nearest")
+    if n_states > 6:
+        bstep = max(1, math.ceil(n_states / 6))
+        btick = list(range(0, n_states, bstep))
+        ax_bel.set_yticks(btick, [f"s{i}" for i in btick], fontsize=TICK_FONT_SIZE)
+    else:
+        ax_bel.set_yticks(range(n_states), _short_ticks("s", n_states), fontsize=TICK_FONT_SIZE)
+    ax_bel.set_xticks(range(timesteps), [str(i) for i in range(timesteps)] if timesteps <= 12 else [])
+    ax_bel.tick_params(axis="both", length=2, pad=1.0, labelsize=TICK_FONT_SIZE)
+    ax_bel.set_ylabel("q(s) rows", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=2.0)
+    ax_bel.set_xlabel("timestep t", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=1.0)
 
     true_states_raw = simulation.get("true_states")
     if not isinstance(true_states_raw, list):
@@ -1144,55 +1133,9 @@ def _plot_belief_panel(figure: Any, cell: Any, data: dict[str, Any], np: Any, pa
             true_states = [int(v) for v in true_states_raw[:timesteps]]
         except (TypeError, ValueError):
             true_states = None
-
-    if true_states is not None and all(0 <= state <= 2 for state in true_states):
-        probs = [beliefs[step][true_states[step]] for step in range(timesteps)]
-        ax_bel.scatter(
-            t,
-            probs,
-            marker="D",
-            s=16,
-            facecolors="white",
-            edgecolors="#111111",
-            linewidths=0.9,
-            zorder=5,
-            label="true s_t",
-        )
-    legend_handles.append(
-        Line2D(
-            [0],
-            [0],
-            color="#111111",
-            linestyle="none",
-            marker="D",
-            markerfacecolor="white",
-            markeredgecolor="#111111",
-            markersize=3.6,
-            label="true s_t",
-        )
-    )
-    ax_legend.legend(
-        handles=legend_handles,
-        loc="center left",
-        frameon=False,
-        fontsize=LEGEND_FONT_SIZE,
-        borderpad=0.0,
-        labelspacing=0.32,
-        handlelength=1.4,
-        handletextpad=0.35,
-    )
-
-    ax_bel.set_xlim(-0.5, timesteps - 0.5)
-    ax_bel.set_ylim(-0.04, 1.06)
-    ax_bel.set_yticks([0.0, 0.5, 1.0], ["0", "0.5", "1"], fontsize=TICK_FONT_SIZE)
-    ax_bel.set_xticks(t)
-    ax_bel.set_xticklabels([])
-    ax_bel.set_ylabel("q(s)", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=2.0)
-    ax_bel.tick_params(axis="y", labelsize=TICK_FONT_SIZE, length=2, pad=1.5)
-    ax_bel.tick_params(axis="x", length=0)
-    ax_bel.grid(axis="y", alpha=0.2, linewidth=0.4)
-    ax_bel.spines["top"].set_visible(False)
-    ax_bel.spines["right"].set_visible(False)
+    if true_states is not None and all(0 <= state < n_states for state in true_states):
+        ax_bel.scatter(list(range(timesteps)), true_states, marker="D", s=14, facecolors="white",
+                       edgecolors="#111111", linewidths=0.8, zorder=5)
 
     rows = [
         ("s_t", true_states, STATE_COLORS),
@@ -1203,45 +1146,33 @@ def _plot_belief_panel(figure: Any, cell: Any, data: dict[str, Any], np: Any, pa
         for step in range(timesteps):
             if values is None or step >= len(values):
                 color = "#E6E6E6"
-                label = "\u2013"
+                label = "–"
             else:
                 value = values[step]
-                if 0 <= value <= 2:
-                    color = palette[value]
+                limit = n_states if row_index == 0 else (n_obs if row_index == 1 else n_actions)
+                if 0 <= value < limit:
+                    color = _index_palette(value, palette)
                     label = str(value)
                 else:
                     color = "#E6E6E6"
                     label = "?"
-            ax_strip.add_patch(
-                patches.Rectangle(
-                    (step - 0.5, row_index - 0.5),
-                    1.0,
-                    1.0,
-                    facecolor=color,
-                    edgecolor="white",
-                    linewidth=0.5,
-                )
-            )
-            ax_strip.text(
-                step,
-                row_index,
-                label,
-                ha="center",
-                va="center",
-                fontsize=CELL_FONT_SIZE,
-                color=_text_color(color),
-            )
+            ax_strip.add_patch(patches.Rectangle((step - 0.5, row_index - 0.5), 1.0, 1.0,
+                                                 facecolor=color, edgecolor="white", linewidth=0.4))
+            ax_strip.text(step, row_index, label, ha="center", va="center",
+                          fontsize=CELL_FONT_SIZE, color=_text_color(color))
     ax_strip.set_xlim(-0.5, timesteps - 0.5)
     ax_strip.set_ylim(2.5, -0.5)
-    ax_strip.set_yticks([0, 1, 2], [row[0] for row in rows], fontsize=TICK_FONT_SIZE)
+    ax_strip.set_yticks([0, 1, 2], ["s_t", "o_t", "u_t"], fontsize=TICK_FONT_SIZE)
     step_size = max(1, math.ceil(timesteps / 8))
     ticks = list(range(0, timesteps, step_size))
-    ax_strip.set_xticks(ticks, [str(value) for value in ticks], fontsize=TICK_FONT_SIZE)
+    ax_strip.set_xticks(ticks, [str(v) for v in ticks], fontsize=TICK_FONT_SIZE)
     ax_strip.set_xlabel("timestep t", fontsize=AXIS_LABEL_FONT_SIZE, labelpad=1.0)
     ax_strip.tick_params(axis="y", length=0, pad=1.0)
     ax_strip.tick_params(axis="x", labelsize=TICK_FONT_SIZE, length=2, pad=1.0)
     for spine in ax_strip.spines.values():
         spine.set_visible(False)
+    ax_side.text(0.0, 1.0, f"{n_states} states\n{n_obs} obs\n{n_actions} actions\n\n◆ true s_t",
+                 transform=ax_side.transAxes, ha="left", va="top", fontsize=LEGEND_FONT_SIZE, color="#111111")
 
 
 def _plot_behavior_panel(figure: Any, cell: Any, data: dict[str, Any], np: Any, patches: Any) -> None:
@@ -1516,14 +1447,15 @@ def _build_dashboard(
 
         # (a) distinct actions
         ax_actions = figure.add_subplot(grid[0, 0])
+        max_actions = max([3] + [int((record.get("metrics") or {}).get("num_actions", 3)) for record in records])
         style_bars(
             ax_actions,
             distinct,
-            (0.0, 3.35),
+            (0.0, max_actions + 0.35),
             "distinct actions used",
             f"(a) Distinct actions \u2014 {n_meet_actions}/{n_total} \u2265{MIN_DISTINCT_ACTIONS}",
         )
-        ax_actions.set_yticks([0, 1, 2, 3], ["0", "1", "2", "3"], fontsize=TICK_FONT_SIZE)
+        ax_actions.set_yticks(list(range(max_actions + 1)), [str(i) for i in range(max_actions + 1)], fontsize=TICK_FONT_SIZE)
         ax_actions.axhline(MIN_DISTINCT_ACTIONS, color="#222222", linestyle="--", linewidth=1.0)
 
         # (b) max single-action share
@@ -1736,8 +1668,9 @@ def _build_corpus_map(
                 identity_lines = wrapped.splitlines() if wrapped else [identity]
                 metrics = record.get("metrics")
                 if isinstance(metrics, dict):
+                    n_actions = int(metrics.get("num_actions") or len(metrics.get("action_counts") or []) or 3)
                     diagnostics = (
-                        f"{int(metrics.get('distinct_actions', 0))}/3 \u00b7 "
+                        f"{int(metrics.get('distinct_actions', 0))}/{n_actions} \u00b7 "
                         f"H {float(metrics.get('action_entropy_normalized', 0.0)):.2f} \u00b7 "
                         f"\u0394C {float(metrics.get('preference_gain', 0.0)):+.2f}"
                     )
@@ -1871,7 +1804,7 @@ def _build_corpus_map(
                     cursor_y = row_bottom
 
         key = (
-            "3/3 = distinct actions used \u00b7 H = normalized action entropy \u00b7 "
+            "k/n = distinct actions used / available \u00b7 H = normalized action entropy \u00b7 "
             "\u0394C = preference gain (nats)"
         )
         figure.text(

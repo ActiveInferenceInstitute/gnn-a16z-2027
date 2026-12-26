@@ -1,37 +1,37 @@
 {
   "code": "M25",
   "model_file": "ideas/M25_models-rebuild-software/model.gnn.md",
-  "model_file_sha256": "7ad6f34a6d6f9e5756a58258e2a44d6d8a7fdab2a563660220ac6f27a8c5e65b",
+  "model_file_sha256": "855ed56e129d64c6b6bcd925e3a1dddeb027d146e871f16e69dd773135c37dc3",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 12,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        12
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        12,
+        12
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        12
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Specification-First_Software_Rebuild_pymdp.py",
-    "artifact_sha256": "55fe599c2bb4c4da0b67d9cfe0f868d3a2b4a6dc8b8fcc482b525a1c07fdd257",
+    "artifact_sha256": "d101ebd8662514e8bbb2dc14e11186da5937035aa84bde2584992c746cfdcf33",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0275,
-    "artifact_sha256": "55fe599c2bb4c4da0b67d9cfe0f868d3a2b4a6dc8b8fcc482b525a1c07fdd257",
+    "runtime_seconds": 38.7465,
+    "artifact_sha256": "d101ebd8662514e8bbb2dc14e11186da5937035aa84bde2584992c746cfdcf33",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

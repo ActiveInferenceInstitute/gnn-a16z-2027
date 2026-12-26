@@ -65,7 +65,7 @@ KPI_CAPTION_FONT = 7.0
 ABSTRACT_SUBDIR = "abstracts"
 COVER_STEM = "graphical_abstract_cover"
 COMMENT = (
-    "Illustrative 3\u00d73\u00d73 GNN model \u2014 not an empirical forecast or validation."
+    "Illustrative factored GNN model \u2014 not an empirical forecast or validation."
 )
 
 INK = "#111111"
@@ -177,12 +177,14 @@ def _concise_excerpt(text: Any, max_chars: int = 260) -> str:
 
 def _obs_mutual_info(A: list[list[float]], D: list[float]) -> float:
     """Mutual information I(S;O) in nats when S~D and O|S~A[o,s]."""
-    q_o = [sum(float(A[o][s]) * float(D[s]) for s in range(3)) for o in range(3)]
+    n_obs = len(A)
+    n_states = len(D)
+    q_o = [sum(float(A[o][s]) * float(D[s]) for s in range(n_states)) for o in range(n_obs)]
     total = 0.0
-    for o in range(3):
+    for o in range(n_obs):
         if q_o[o] <= 0.0:
             continue
-        for s in range(3):
+        for s in range(n_states):
             a = float(A[o][s])
             if a <= 0.0 or float(D[s]) <= 0.0:
                 continue
@@ -191,7 +193,11 @@ def _obs_mutual_info(A: list[list[float]], D: list[float]) -> float:
 
 
 def _mean_self_transition(B: list[list[list[float]]]) -> float:
-    return sum(float(B[u][s][s]) for u in range(3) for s in range(3)) / 9.0
+    n_actions = len(B)
+    n_states = len(B[0]) if n_actions else 0
+    if n_actions <= 0 or n_states <= 0:
+        return 0.0
+    return sum(float(B[u][s][s]) for u in range(n_actions) for s in range(n_states)) / float(n_actions * n_states)
 
 
 def _corpus_ranks(active_models: dict[str, Any], code: str) -> dict[str, Any]:
@@ -587,8 +593,9 @@ def load_cover_abstract_data(root: Path | str | None = None) -> dict[str, Any]:
         if not isinstance(entry, dict):
             raise ValueError(f"active inference summary missing model {code}")
         counts_list = entry.get("action_counts")
-        if not (isinstance(counts_list, list) and len(counts_list) == 3):
+        if not (isinstance(counts_list, list) and len(counts_list) >= 2):
             raise ValueError(f"invalid action counts for {code}")
+        n_actions = int(entry.get("num_actions") or len(counts_list))
         tiles.append(
             {
                 "code": code,
@@ -596,6 +603,7 @@ def load_cover_abstract_data(root: Path | str | None = None) -> dict[str, Any]:
                 "section": str(idea.get("section", "")),
                 "color": group_colors.get(str(idea.get("section", "")), SECTION_COLORS[0]),
                 "action_counts": [int(x) for x in counts_list],
+                "n_actions": n_actions,
                 "distinct_actions": int(entry.get("distinct_actions", sum(1 for x in counts_list if x > 0))),
                 "action_entropy": float(entry.get("action_entropy_normalized", 0.0)),
             }
@@ -628,6 +636,8 @@ def load_cover_abstract_data(root: Path | str | None = None) -> dict[str, Any]:
         "D": example_base["D"],
         "E": example_base["E"],
         "labels": example_base["labels"],
+        "factorization": example_base.get("factorization") or {},
+        "n_actions": len(example_base["E"]),
     }
     return {
         "root": root_path,
@@ -758,22 +768,24 @@ def _idea_outcome_facts(data: dict[str, Any]) -> dict[str, Any]:
     metrics = data["metrics"]
     checks = metrics.get("checks") if isinstance(metrics.get("checks"), dict) else {}
     criteria_met = sum(1 for key in ("distinct_actions", "max_action_share", "preference_gain", "efe_recomputed") if checks.get(key))
+    n_actions = int(metrics.get("num_actions") or len(data.get("E") or []) or 3)
     try:
-        action_counts = [int(x) for x in metrics.get("action_counts", [0, 0, 0])]
+        action_counts = [int(x) for x in metrics.get("action_counts", [0] * n_actions)]
     except (TypeError, ValueError):
-        action_counts = [0, 0, 0]
-    grid_counts = data["state"].get("optimal_action_counts") or [0, 0, 0]
+        action_counts = [0] * n_actions
+    grid_counts = data["state"].get("optimal_action_counts") or [0] * n_actions
     try:
         grid_counts = [int(x) for x in grid_counts]
     except (TypeError, ValueError):
-        grid_counts = [0, 0, 0]
+        grid_counts = [0] * n_actions
     worked_t0 = data["worked"].get("t0") if isinstance(data["worked"], dict) else {}
     t0_actions = worked_t0.get("actions") if isinstance(worked_t0, dict) else []
-    if not isinstance(t0_actions, list) or len(t0_actions) != 3:
+    if not isinstance(t0_actions, list) or len(t0_actions) < 2:
         raise ValueError(f"worked example actions missing for {data['code']}")
     selected_idx = int(worked_t0.get("selected_action_index", 0))
     selected_action = next((row for row in t0_actions if int(row.get("index", -1)) == selected_idx), t0_actions[0])
     policy_probs = [float(row.get("policy_probability", 0.0)) for row in t0_actions]
+    n_actions = len(policy_probs) if policy_probs else n_actions
     actions_path = [int(a) for a in (data.get("simulation", {}).get("actions") or [])]
     return {
         "criteria_met": criteria_met,
@@ -793,6 +805,9 @@ def _idea_outcome_facts(data: dict[str, Any]) -> dict[str, Any]:
         "sensitivity_passed": int(data.get("sensitivity_passed", 0)),
         "sensitivity_total": int(data.get("sensitivity_total", 0)),
         "pg_norm": float(data["normalized_v2"].get("preference_gain_normalized", 0.0)),
+        "n_actions": n_actions,
+        "n_states": len(data["D"]),
+        "n_obs": len(data["C"]),
     }
 
 
@@ -810,8 +825,8 @@ def _plot_glance_panel(
     ax = figure.add_subplot(sub[0])
     probs = facts["policy_probs"]
     selected = facts["selected_idx"]
-    positions = np.arange(3)
-    colors = list(ACTION_COLORS)
+    positions = np.arange(len(probs))
+    colors = [ACTION_COLORS[i % len(ACTION_COLORS)] for i in range(len(probs))]
     bars = ax.barh(positions, probs, color=colors, edgecolor="#222222", linewidth=0.5, height=0.62)
     for idx, bar in enumerate(bars):
         if idx == selected:
@@ -828,7 +843,7 @@ def _plot_glance_panel(
             color=INK,
             fontweight="bold" if idx == selected else "normal",
         )
-    ax.set_yticks(positions, [f"u{i}" for i in range(3)], fontsize=7.0)
+    ax.set_yticks(positions, [f"u{i}" for i in range(len(probs))], fontsize=7.0)
     ax.invert_yaxis()
     ax.set_xlim(0.0, 1.30)
     ax.set_xticks([0.0, 0.5, 1.0], ["0", "0.5", "1"], fontsize=7.0)
@@ -852,7 +867,7 @@ def _plot_glance_panel(
     lines = [
         f"t=0  u{facts['selected_idx']} selected  q(\u03c0)={max_q:.2f}  share {facts['max_action_share']:.2f}",
         f"EU {_fmt_signed(eu)} \u00b7 IG {_fmt_signed(ig)} \u00b7 neg-EFE {_fmt_signed(efe)}",
-        f"seed-0 counts {counts[0]}/{counts[1]}/{counts[2]} \u00b7 grid opt {grid[0]}/{grid[1]}/{grid[2]}",
+        f"seed-0 counts {'/'.join(str(x) for x in counts)} \u00b7 grid opt {'/'.join(str(x) for x in grid)}",
         f"seeds {facts['seeds_passed']}/{facts['seeds_total']} \u00b7 sensitivity {facts['sensitivity_passed']}/{facts['sensitivity_total']} \u00b7 PG {_fmt_signed(facts['preference_gain'])}",
     ]
     y_positions = [0.88, 0.62, 0.37, 0.12]
@@ -922,7 +937,8 @@ def _draw_benchmark_band(
     min_pg_seed = min((d["preference_gain"] for d in seeds_detail), default=float(metrics.get("preference_gain", 0.0)))
     seed_actions = ",".join(str(d["distinct_actions"]) for d in seeds_detail) or "n/a"
     grid_counts = facts["grid_counts"]
-    best_ig = state.get("best_ig_action_counts") or [0, 0, 0]
+    n_actions = int(metrics.get("num_actions") or len(data.get("E") or []) or 3)
+    best_ig = state.get("best_ig_action_counts") or [0] * n_actions
     simplex_h = float(state.get("simplex_action_entropy_normalized", 0.0))
     sens_values = [sens[name] for name in SENSITIVITY_ORDER if name in sens]
     sens_pass = sum(1 for item in sens_values if item.get("passed"))
@@ -989,17 +1005,17 @@ def _draw_benchmark_band(
         width,
         height,
         lx,
-        top + 0.045,
+        top + 0.040,
         "PERFORMANCE BENCHMARK",
         fontsize=7.2,
         fontweight="bold",
         color=ACCENT,
     )
     lines = [
-        f"Seed 0: {crit}/4 criteria \u00b7 {distinct}/3 actions \u00b7 H {H:.2f}",
+        f"Seed 0: {crit}/4 criteria \u00b7 {distinct}/{n_actions} actions \u00b7 H {H:.2f}",
         f"share {share:.2f} \u00b7 PG {_fmt_signed(pg)} \u00b7 EU {_fmt_signed(eu)} \u00b7 IG {_fmt_signed(ig)}",
         f"Seeds 0-4: {facts['seeds_passed']}/{facts['seeds_total']} \u00b7 acts {seed_actions} \u00b7 minPG {_fmt_signed(min_pg_seed)}",
-        f"Simplex 231: {facts['n_optimal_actions']}/3 opt {grid_counts[0]}/{grid_counts[1]}/{grid_counts[2]} \u00b7 H {simplex_h:.2f}",
+        f"Simplex 231: {facts['n_optimal_actions']}/{n_actions} opt {'/'.join(str(x) for x in grid_counts)} \u00b7 H {simplex_h:.2f}",
         f"v1\u2192v3: H {h1:.2f}\u2192{H:.2f} \u00b7 share {s1:.2f}\u2192{share:.2f}",
         f"IG {ig1:.2f}\u2192{ig:.2f} \u00b7 PGn {p1:.2f}\u2192{p2:.2f} \u00b7 EUq {q1:.2f}\u2192{q2:.2f}",
         f"Rank/46: H {_rank_text(ranks.get('H'))} \u00b7 sh {_rank_text(ranks.get('share'))} \u00b7 "
@@ -1012,7 +1028,7 @@ def _draw_benchmark_band(
             width,
             height,
             lx,
-            top + 0.165 + idx * 0.085,
+            top + 0.135 + idx * 0.075,
             line,
             fontsize=7.0,
             color=INK,
@@ -1025,7 +1041,7 @@ def _draw_benchmark_band(
         width,
         height,
         mx,
-        top + 0.045,
+        top + 0.040,
         "SENSITIVITY SCREEN (8)",
         fontsize=7.2,
         fontweight="bold",
@@ -1033,15 +1049,15 @@ def _draw_benchmark_band(
     )
     cell_gap = 0.022
     cell_w = (mid_w - 0.12 - 3 * cell_gap) / 4.0
-    cell_h = 0.27
-    cells_top = top + 0.165
+    cell_h = 0.24
+    cells_top = top + 0.135
     for idx, name in enumerate(SENSITIVITY_ORDER):
         item = sens.get(name)
         if not item:
             continue
         row, col = divmod(idx, 4)
         cx = mx + col * (cell_w + cell_gap)
-        cy = cells_top + row * (cell_h + 0.025)
+        cy = cells_top + row * (cell_h + 0.022)
         passed = bool(item.get("passed"))
         fill = "#E4F2E8" if passed else "#F9E5E5"
         edge = "#2C7A4B" if passed else "#B00020"
@@ -1064,7 +1080,7 @@ def _draw_benchmark_band(
             width,
             height,
             cx + cell_w / 2.0,
-            cy + 0.035,
+            cy + 0.030,
             SENSITIVITY_LABELS.get(name, name[:7]),
             fontsize=7.0,
             color=INK,
@@ -1076,7 +1092,7 @@ def _draw_benchmark_band(
             width,
             height,
             cx + cell_w / 2.0,
-            cy + 0.145,
+            cy + 0.135,
             f"{int(item.get('gates_passed', 0))}/4 {mark}",
             fontsize=7.0,
             color=edge,
@@ -1091,7 +1107,7 @@ def _draw_benchmark_band(
         width,
         height,
         mx,
-        top + 0.805,
+        top + 0.700,
         summary,
         fontsize=7.0,
         color=INK,
@@ -1104,19 +1120,23 @@ def _draw_benchmark_band(
         width,
         height,
         rx,
-        top + 0.045,
+        top + 0.040,
         "STATE SPACE & CONTEXT",
         fontsize=7.2,
         fontweight="bold",
         color=ACCENT,
     )
+    factorization = data.get("factorization") if isinstance(data.get("factorization"), dict) else {}
+    n_factors = int(factorization.get("num_factors") or len(factorization.get("state_factors") or []) or 0)
+    n_modalities = int(factorization.get("num_modalities") or len(factorization.get("observation_modalities") or []) or 0)
+    shape_text = f"{n_factors}f/{n_modalities}m \u00b7 {facts['n_states']}\u00d7{facts['n_obs']}\u00d7{n_actions} \u00b7 T={T}"
     right_lines = [
-        f"3\u00d73\u00d73 POMDP \u00b7 T={T} \u00b7 \u03b3={gamma:.0f}",
-        f"A,B column-stoch \u00b7 C range {c_range:.2f}",
-        f"D=({D[0]:.2f}, {D[1]:.2f}, {D[2]:.2f})",
-        f"E=({E[0]:.2f}, {E[1]:.2f}, {E[2]:.2f})",
-        f"I(O;S) {obs_mi:.2f} nats \u00b7 self-tr {self_tr:.2f}",
-        f"Best-IG {best_ig[0]}/{best_ig[1]}/{best_ig[2]} \u00b7 ties {int(state.get('tie_points', 0))}",
+        shape_text,
+        f"\u03b3={gamma:.0f} \u00b7 C range {c_range:.2f}",
+        f"D max {max(D):.2f} \u00b7 min {min(D):.2f}",
+        f"E max {max(E):.2f} \u00b7 min {min(E):.2f}",
+        f"I(O;S) {obs_mi:.2f} nats \u00b7 self {self_tr:.2f}",
+        f"Best-IG {'/'.join(str(x) for x in best_ig)} \u00b7 ties {int(state.get('tie_points', 0))}",
         f"Interop {n_chains} chain(s) \u00b7 {data.get('ports_consumed', 0)}\u2192{data.get('ports_exposed', 0)} ports",
     ]
     for idx, line in enumerate(right_lines):
@@ -1125,16 +1145,16 @@ def _draw_benchmark_band(
             width,
             height,
             rx,
-            top + 0.165 + idx * 0.085,
+            top + 0.135 + idx * 0.075,
             line,
             fontsize=7.0,
             color=INK,
         )
     # Stacked grid-optimal action-share bar (231-point simplex).
     bar_x = rx
-    bar_top = top + 0.795
+    bar_top = top + 0.700
     bar_w = right_w - 0.12
-    bar_h = 0.055
+    bar_h = 0.050
     total = sum(int(x) for x in grid_counts) or 1
     cursor = bar_x
     figure.add_artist(
@@ -1159,7 +1179,7 @@ def _draw_benchmark_band(
                 (_fx(cursor, width), _fy_top(bar_top + bar_h, height)),
                 seg_w / width,
                 bar_h / height,
-                facecolor=ACTION_COLORS[action_idx],
+                facecolor=ACTION_COLORS[action_idx % len(ACTION_COLORS)],
                 edgecolor="white",
                 linewidth=0.25,
                 transform=figure.transFigure,
@@ -1168,6 +1188,56 @@ def _draw_benchmark_band(
             )
         )
         cursor += seg_w
+
+
+def _vocab_columns(data: dict[str, Any]) -> list[tuple[str, list[tuple[str, str]], tuple[str, ...]]]:
+    section = data.get("section_data") or {}
+    model = section.get("gnn_model") if isinstance(section, dict) else None
+    if not isinstance(model, dict):
+        model = {}
+    labels = data["labels"]
+
+    def factors(key: str) -> list[dict[str, Any]]:
+        raw = model.get(key)
+        if not isinstance(raw, list):
+            return []
+        return [item for item in raw if isinstance(item, dict)]
+
+    state_factors = factors("hidden_states")
+    obs_modalities = factors("observations")
+    actions_raw = factors("actions")
+    if state_factors and all(isinstance(item.get("levels"), list) for item in state_factors):
+        state_rows = [
+            (str(item.get("gnn_name") or f"s{i}"), str(item.get("name") or ""))
+            for i, item in enumerate(state_factors)
+        ]
+        state_detail = [
+            (str(item.get("gnn_name") or f"s{i}"), " / ".join(str(x) for x in item.get("levels") or []))
+            for i, item in enumerate(state_factors)
+        ]
+        state_title = f"HIDDEN STATE FACTORS ({len(state_factors)})"
+        state_rows = state_detail
+    else:
+        state_rows = [(f"s{i}", str(name)) for i, name in enumerate(labels["states"])]
+        state_title = f"HIDDEN STATES (s0\u2013s{max(0, len(state_rows) - 1)})"
+    if obs_modalities and all(isinstance(item.get("levels"), list) for item in obs_modalities):
+        obs_rows = [
+            (str(item.get("gnn_name") or f"o{i}"), " / ".join(str(x) for x in item.get("levels") or []))
+            for i, item in enumerate(obs_modalities)
+        ]
+        obs_title = f"OBSERVATION MODALITIES ({len(obs_modalities)})"
+    else:
+        obs_rows = [(f"o{i}", str(name)) for i, name in enumerate(labels["observations"])]
+        obs_title = f"OBSERVATIONS (o0\u2013o{max(0, len(obs_rows) - 1)})"
+    action_rows = [(f"u{i}", f"{a.get('name', '')}") for i, a in enumerate(actions_raw)] if actions_raw else [
+        (f"u{i}", str(name)) for i, name in enumerate(labels["actions"])
+    ]
+    action_title = f"ACTIONS ({len(action_rows)})"
+    return [
+        (state_title, state_rows, STATE_COLORS),
+        (obs_title, obs_rows, OBS_COLORS),
+        (action_title, action_rows, ACTION_COLORS),
+    ]
 
 
 def _draw_vocabulary_columns(
@@ -1182,28 +1252,24 @@ def _draw_vocabulary_columns(
     Returns the lowest top-coordinate (in inches) occupied by any vocabulary
     line, so the footer block can be placed below it without overlap.
     """
-    labels = data["labels"]
-    columns = [
-        ("HIDDEN STATES  s\u2080\u2013s\u2082", [f"s{i}  {name}" for i, name in enumerate(labels["states"])], STATE_COLORS),
-        ("OBSERVATIONS  o\u2080\u2013o\u2082", [f"o{i}  {name}" for i, name in enumerate(labels["observations"])], OBS_COLORS),
-        ("ACTIONS  u\u2080\u2013u\u2082", [f"u{i}  {name}" for i, name in enumerate(labels["actions"])], ACTION_COLORS),
-    ]
-    x_positions = [0.11, 2.13, 4.15]
-    vocab_heading_top = height - 1.21
-    items_top = vocab_heading_top + 0.130
-    line_h = 0.090
-    item_gap = 0.016
+    columns = _vocab_columns(data)
+    max_items = max((len(items) for _, items, _ in columns), default=3)
+    x_positions = [0.10, 2.28, 4.48]
+    col_widths = [2.15, 2.15, 1.50]
+    vocab_heading_top = height - 1.39
+    items_top = vocab_heading_top + 0.115
+    line_h = 0.084 if max_items <= 6 else 0.072
+    item_gap = 0.004 if max_items <= 6 else 0.004
     max_bottom = items_top
-    for x_in, (title, items, palette) in zip(x_positions, columns, strict=True):
+    for x_in, col_w, (title, items, palette) in zip(x_positions, col_widths, columns, strict=True):
         _text_top(figure, width, height, x_in, vocab_heading_top, title, fontsize=7.0, fontweight="bold", color=ACCENT)
         y_cursor = items_top
-        for idx, item in enumerate(items):
-            code, name = item.split("  ", 1) if "  " in item else (item, "")
+        for idx, (code, name) in enumerate(items):
             swatch = patches.Rectangle(
                 (_fx(x_in, width), _fy_top(y_cursor + 0.072, height)),
-                0.062 / width,
-                0.062 / height,
-                facecolor=palette[idx % 3],
+                0.070 / width,
+                0.070 / height,
+                facecolor=palette[idx % len(palette)],
                 edgecolor="#333333",
                 linewidth=0.35,
                 transform=figure.transFigure,
@@ -1211,7 +1277,23 @@ def _draw_vocabulary_columns(
                 clip_on=False,
             )
             figure.add_artist(swatch)
-            wrapped = _wrap_measured(f"{code}  {name}", 1.80, VOCAB_FONT, weight="bold")
+            label_text = f"{code}  {name}"
+            wrapped = _wrap_measured(label_text, col_w, VOCAB_FONT, weight="bold")
+            if len(wrapped) > 2:
+                # Keep the graphical-abstract vocabulary to at most two lines per
+                # item by trimming the trailing level list with an ellipsis.
+                text = label_text
+                while len(text) > len(code) + 4:
+                    candidate = text[:-1].rstrip(" /") + "\u2026"
+                    wrapped = _wrap_measured(candidate, col_w, VOCAB_FONT, weight="bold")
+                    if len(wrapped) <= 2:
+                        label_text = candidate
+                        break
+                    text = text[:-1]
+                else:
+                    wrapped = _wrap_measured(label_text, col_w, VOCAB_FONT, weight="bold")
+            else:
+                label_text = label_text
             for line_idx, line in enumerate(wrapped):
                 _text_top(
                     figure,
@@ -1241,12 +1323,11 @@ def _draw_idea_footer(
     divider_top = height - 2.30
     figure.add_artist(_line(figure, width, height, (0.10, divider_top), (width - 0.10, divider_top)))
     band_top = height - 2.25
-    _draw_benchmark_band(figure, width, height, band_top, 0.98, data, facts, patches)
+    _draw_benchmark_band(figure, width, height, band_top, 0.82, data, facts, patches)
     vocab_bottom = _draw_vocabulary_columns(figure, width, height, data, patches)
     how_to = (
-        "Reading: A likelihood \u00b7 B dynamics B[u,s\u2032,s] (rows s\u2032, cols s) \u00b7 C log-pref, D prior, "
-        "E habit \u00b7 D beliefs + s/o/u strips \u00b7 E chosen EU/IG + max q(\u03c0) \u00b7 F decision. "
-        "H entropy, sh share, PG gain, PGn/EUq norm, opt grid-optimal, rank 1=best."
+        "Reading: A joint likelihood \u00b7 B action-conditioned joint dynamics \u00b7 C log-pref, D prior, E habit \u00b7 "
+        "D beliefs + strips \u00b7 E EU/IG + max q(\u03c0) \u00b7 F decision. H entropy, sh share, PG gain, opt grid-optimal."
     )
     commit = data.get("gnn_commit", "unknown")
     provenance = (
@@ -1258,11 +1339,11 @@ def _draw_idea_footer(
         (_wrap_measured(how_to, 5.90, READING_FONT), MUTED),
         (_wrap_measured(provenance, 5.90, READING_FONT), MUTED),
     ]
-    line_h = 0.083
-    block_gap = 0.010
+    line_h = 0.084
+    block_gap = 0.004
     total_height = sum(len(lines) * line_h for lines, _ in blocks) + block_gap * (len(blocks) - 1)
-    bottom_margin = 0.07
-    start_top = max(vocab_bottom + 0.030, height - bottom_margin - total_height)
+    bottom_margin = 0.025
+    start_top = max(vocab_bottom + 0.016, height - bottom_margin - total_height)
     if start_top + total_height > height - 0.025:
         raise ValueError(f"idea footer text overflows the page for {data['code']}")
     y_cursor = start_top
@@ -1583,6 +1664,7 @@ def _draw_mini_matrix(
         return
     cw = w / cols
     ch = h / rows
+    show_numbers = rows <= 6 and cols <= 6
     for r in range(rows):
         for c in range(cols):
             fill, text_color = _mini_heat_fill(matrix[r][c])
@@ -1593,42 +1675,56 @@ def _draw_mini_matrix(
                     ch / height,
                     facecolor=fill,
                     edgecolor="#FFFFFF",
-                    linewidth=0.45,
+                    linewidth=0.35 if not show_numbers else 0.45,
                     transform=figure.transFigure,
                     zorder=2,
                     clip_on=False,
                 )
             )
+            if not show_numbers:
+                continue
             figure.text(
                 _fx(x + (c + 0.5) * cw, width),
                 _fy_top(y_top + (r + 0.5) * ch, height),
                 f"{float(matrix[r][c]):.2f}",
                 ha="center",
                 va="center",
-                fontsize=7.0,
+                fontsize=max(2.8, min(7.0, min(cw, ch) * 72.0 * 0.42)),
                 color=text_color,
                 transform=figure.transFigure,
                 zorder=3,
             )
-    for r, label in enumerate(row_labels[:rows]):
+    row_step = 1 if rows <= 6 else max(1, (rows + 3) // 4)
+    col_step = 1 if cols <= 6 else max(1, (cols + 3) // 4)
+    row_items = [r for r in range(rows) if r % row_step == 0 or r == rows - 1]
+    col_items = [c for c in range(cols) if c % col_step == 0 or c == cols - 1]
+    if rows > 6:
+        col_items = col_items[:4]
+    if cols > 6:
+        col_items = col_items[:4]
+    row_font = 7.0
+    col_font = 7.0
+    for r in row_items[:4]:
+        label = row_labels[r] if r < len(row_labels) else str(r)
         figure.text(
-            _fx(x - 0.035, width),
+            _fx(x - 0.018, width),
             _fy_top(y_top + (r + 0.5) * ch, height),
             str(label),
             ha="right",
             va="center",
-            fontsize=7.0,
+            fontsize=row_font,
             color=INK,
             transform=figure.transFigure,
         )
-    for c, label in enumerate(col_labels[:cols]):
+    for c in col_items:
+        label = col_labels[c] if c < len(col_labels) else str(c)
         figure.text(
             _fx(x + (c + 0.5) * cw, width),
-            _fy_top(y_top + h + 0.022, height),
+            _fy_top(y_top + h + 0.020, height),
             str(label),
             ha="center",
             va="top",
-            fontsize=7.0,
+            fontsize=col_font,
             color=INK,
             transform=figure.transFigure,
         )
@@ -1645,8 +1741,7 @@ def _kpi_rows(cover: dict[str, Any]) -> list[tuple[str, str]]:
     valid_passed = int(validation.get("passed", 0))
     runs_total = overall.get("model_seeds", 0)
     runs_passed = overall.get("thresholds_passed", 0)
-    d3 = int(active.get("distinct_actions_3", 0))
-    d2 = int(active.get("distinct_actions_2", 0))
+    mean_distinct = float(active.get("mean_distinct_actions", 0.0))
     entropy = float(active.get("mean_action_entropy_normalized", 0.0))
     base_entropy = float(base.get("mean_action_entropy_normalized", 0.0))
     edges = int(cover["interop_edges"])
@@ -1654,7 +1749,7 @@ def _kpi_rows(cover: dict[str, Any]) -> list[tuple[str, str]]:
     return [
         (f"{valid_passed}/{models_total}", "GNN strict + matrix validation"),
         (f"{runs_passed}/{runs_total}", "model-seed runs (0\u20134) pass criteria"),
-        (f"{d3} / {d2}", "models using 3 / 2 actions at seed 0"),
+        (f"{mean_distinct:.2f}", "mean distinct actions at seed 0"),
         (f"{entropy:.3f}", f"mean action entropy (v1 {base_entropy:.3f})"),
         (f"{chains} \u00b7 {edges}", f"interop chains \u00b7 edges; {models_total}/{models_total} covered"),
         (
@@ -1742,7 +1837,7 @@ def build_cover_abstract(
             height,
             0.11,
             1.22,
-            "Daniel Ari Friedman \u00b7 Active Inference Institute \u00b7 2026-12-24",
+            "Daniel Ari Friedman \u00b7 Active Inference Institute \u00b7 2026-12-25",
             fontsize=8.2,
             color=INK,
         )
@@ -1752,7 +1847,7 @@ def build_cover_abstract(
             height,
             0.11,
             1.37,
-            "46 illustrative 3\u00d73\u00d73 categorical POMDPs \u2014 a formal-methods corpus, not a forecast or empirical validation",
+            "46 illustrative factored categorical POMDPs \u2014 a formal-methods corpus, not a forecast or empirical validation",
             fontsize=7.2,
             color=MUTED,
             style="italic",
@@ -1765,8 +1860,8 @@ def build_cover_abstract(
         box_w = (width - 0.22 - 4 * box_gap) / 5.0
         pipeline = [
             ("1 \u00b7 SOURCE CORPUS", [f"{cover['n_models']} Big Ideas 2027", f"{cover['n_part1']} + {cover['n_part2']} = {cover['n_models']} essays", f"{cover['n_groups']} section groups"]),
-            ("2 \u00b7 MODEL CARDS", [f"{cover['n_models']} card sections", "s, o, u each \u00d7 3", "GNN v1 + model card"]),
-            ("3 \u00b7 GNN MODELS", [f"{cover['n_models']} \u00d7 3\u00d73\u00d73 POMDP", "strict GNN checks", "A\u2013E matrix tensors"]),
+            ("2 \u00b7 MODEL CARDS", [f"{cover['n_models']} card sections", "2 state factors", "2\u20134 obs + actions", "GNN v1 + model card"]),
+            ("3 \u00b7 GNN MODELS", [f"{cover['n_models']} factored POMDPs", "strict GNN checks", "factorized A\u2013E", "custom elements"]),
             ("4 \u00b7 LIVE EVIDENCE", ["GNN\u2192PyMDP evidence", "seeded, T = 10\u201320", f"{cover['worked'].get('models', 0)} worked examples"]),
             ("5 \u00b7 ANALYSIS", ["EU + IG policy", "robustness screen", f"simplex \u00b7 {cover['interop_summary'].get('n_chains', 0)} chains"]),
         ]
@@ -1841,23 +1936,23 @@ def build_cover_abstract(
             color=ACCENT,
         )
         who_lines = _wrap(f"WHO DECIDES: {example.get('decision_maker') or ''}", 51)
-        for idx, line in enumerate(who_lines[:3]):
+        for idx, line in enumerate(who_lines[:4]):
             _text_top(
                 figure,
                 width,
                 height,
                 left_x + 0.10,
-                mid_top + 0.195 + idx * 0.097,
+                mid_top + 0.185 + idx * 0.094,
                 line,
                 fontsize=7.0,
                 color=INK,
             )
-        matrix_top = mid_top + 0.585
+        matrix_top = mid_top + 0.72
         matrix_header_top = matrix_top - 0.108
         if example.get("A") and example.get("B"):
-            grid_w, grid_h = 0.69, 0.54
-            a_x = left_x + 0.59
-            b_x = left_x + 1.68
+            grid_w, grid_h = 0.95, 0.52
+            a_x = left_x + 0.48
+            b_x = left_x + 1.62
             _text_top(
                 figure,
                 width,
@@ -1882,6 +1977,11 @@ def build_cover_abstract(
                 color=ACCENT,
                 ha="center",
             )
+            A_ex = example["A"]
+            B_ex = example["B"][0]
+            obs_labels = [f"o{i}" for i in range(len(A_ex))]
+            state_labels = [f"s{i}" for i in range(len(A_ex[0]) if A_ex else 0)]
+            b_state_labels = [f"s{i}" for i in range(len(B_ex))]
             _draw_mini_matrix(
                 figure,
                 width,
@@ -1890,9 +1990,9 @@ def build_cover_abstract(
                 matrix_top,
                 grid_w,
                 grid_h,
-                example["A"],
-                [f"o{i}" for i in range(3)],
-                [f"s{i}" for i in range(3)],
+                A_ex,
+                obs_labels or [f"o{i}" for i in range(len(A_ex))],
+                state_labels or [f"s{i}" for i in range(len(A_ex[0]) if A_ex else 0)],
                 patches,
             )
             _draw_mini_matrix(
@@ -1903,9 +2003,9 @@ def build_cover_abstract(
                 matrix_top,
                 grid_w,
                 grid_h,
-                [row for row in example["B"][0]],
-                [f"s{i}" for i in range(3)],
-                [f"s{i}" for i in range(3)],
+                [row for row in B_ex],
+                b_state_labels,
+                state_labels or [f"s{i}" for i in range(len(B_ex[0]) if B_ex else 0)],
                 patches,
             )
         formulas = [
@@ -1973,7 +2073,7 @@ def build_cover_abstract(
             height,
             0.11,
             atlas_top + 0.165,
-            "Each tile: model code \u00b7 distinct actions / 3 \u00b7 seed-0 action share bar (u0 / u1 / u2; length = T). Colour = section group.",
+            "Each tile: model code \u00b7 distinct actions / available \u00b7 seed-0 action share bar (u slices; length = T). Colour = section group.",
             fontsize=7.0,
             color=MUTED,
         )
@@ -1995,7 +2095,7 @@ def build_cover_abstract(
                 height,
                 tx + tile_w - 0.055,
                 ty + 0.050,
-                f"{tile['distinct_actions']}/3",
+                f"{tile['distinct_actions']}/{tile.get('n_actions', len(tile['action_counts']))}",
                 fontsize=7.0,
                 color=MUTED,
                 ha="right",
@@ -2030,7 +2130,7 @@ def build_cover_abstract(
                         (_fx(cursor, width), _fy_top(bar_y + bar_h, height)),
                         seg_w / width,
                         bar_h / height,
-                        facecolor=ACTION_COLORS[action_idx],
+                        facecolor=ACTION_COLORS[action_idx % len(ACTION_COLORS)],
                         edgecolor="white",
                         linewidth=0.25,
                         transform=figure.transFigure,

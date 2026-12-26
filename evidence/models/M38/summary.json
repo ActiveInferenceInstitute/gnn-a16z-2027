@@ -2,27 +2,30 @@
   "code": "M38",
   "model_name": "Imagine-to-Make Custom Product",
   "gnn_valid": true,
-  "variables": 12,
-  "connections": 11,
-  "parsed_num_states": 3,
-  "parsed_num_observations": 3,
+  "variables": 14,
+  "connections": 16,
+  "parsed_num_states": 6,
+  "parsed_num_observations": 6,
   "parsed_num_actions": 3,
   "rendered": true,
   "executed": true,
   "simulation_success": true,
   "num_timesteps": 10,
   "observation_counts": [
-    5,
     2,
-    3
+    2,
+    2,
+    0,
+    0,
+    4
   ],
   "action_counts": [
     0,
     7,
     3
   ],
-  "mean_variational_free_energy": 1.050510549545288,
-  "mean_neg_efe": 0.1733995576699575,
+  "mean_variational_free_energy": 1.835059928894043,
+  "mean_neg_efe": 0.6440814738472302,
   "all_beliefs_valid": true,
-  "runtime_seconds": 1.9102
+  "runtime_seconds": 8.4625
 }

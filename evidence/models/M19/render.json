@@ -4,7 +4,7 @@
     "file": "ideas/M19_world-model-intuition/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-2t2moffw",
+    "render_dir": "gnn-render-tpc4s1a2",
     "artifact": "Inverse-Question_World_Model_pymdp.py"
   },
   "error": null,

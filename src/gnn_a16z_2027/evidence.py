@@ -204,14 +204,17 @@ def _is_number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
-def _histogram3(values: Any, field_name: str) -> list[int]:
+def _histogram_n(values: Any, field_name: str, size: int) -> list[int]:
     if not isinstance(values, list):
         raise ValueError(f"simulation field {field_name!r} must be a list")
-    counts = [0, 0, 0]
+    if size < 1:
+        raise ValueError("histogram size must be positive")
+    counts = [0] * size
     for value in values:
-        if isinstance(value, bool) or not isinstance(value, int) or value < 0 or value > 2:
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0 or value >= size:
             raise ValueError(
-                f"simulation field {field_name!r} contains out-of-range value {value!r}; expected 0..2"
+                f"simulation field {field_name!r} contains out-of-range value {value!r}; "
+                f"expected 0..{size - 1}"
             )
         counts[value] += 1
     return counts
@@ -242,7 +245,7 @@ def _mean_or_zero(values: list[float]) -> float:
     return float(sum(values) / len(values))
 
 
-def summarize_simulation(sim: Mapping[str, Any]) -> dict[str, Any]:
+def summarize_simulation(sim: Mapping[str, Any], *, n_obs: int = 3, n_actions: int = 3) -> dict[str, Any]:
     """Extract summary statistics from a ``pymdp_simulation_v1`` result dict.
 
     ``mean_neg_efe`` is the arithmetic mean of every numeric entry in the legacy
@@ -262,8 +265,8 @@ def summarize_simulation(sim: Mapping[str, Any]) -> dict[str, Any]:
     else:
         num_timesteps = 0
 
-    observation_counts = _histogram3(sim.get("observations", []), "observations")
-    action_counts = _histogram3(sim.get("actions", []), "actions")
+    observation_counts = _histogram_n(sim.get("observations", []), "observations", n_obs)
+    action_counts = _histogram_n(sim.get("actions", []), "actions", n_actions)
     vfe_values = _flatten_numbers(sim.get("variational_free_energy", []))
     neg_efe_values = _flatten_numbers(sim.get("expected_free_energy", []))
 
@@ -472,16 +475,15 @@ def _extract_problems(data: Mapping[str, Any]) -> list[str]:
     ns = _as_int(data.get("num_states"))
     no = _as_int(data.get("num_observations"))
     na = _as_int(data.get("num_actions"))
-    if (ns, no, na) != (3, 3, 3):
-        problems.append(
-            f"parsed cardinalities states/observations/actions={ns}/{no}/{na}, expected 3/3/3"
-        )
+    if min(ns, no, na) < 1:
+        problems.append(f"parsed cardinalities states/observations/actions={ns}/{no}/{na} must be positive")
+        return problems
     expected = {
-        "A_matrix": [3, 3],
-        "B_matrix": [3, 3, 3],
-        "C_vector": [3],
-        "D_vector": [3],
-        "E_vector": [3],
+        "A_matrix": [no, ns],
+        "B_matrix": [na, ns, ns],
+        "C_vector": [no],
+        "D_vector": [ns],
+        "E_vector": [na],
     }
     for key, want in expected.items():
         shape = _matrix_shape(data.get(key))
@@ -785,6 +787,7 @@ def collect_model(
     skipped_sim = False
     gnn_version = ""
     pymdp_version = ""
+    parsed_model = None
     mp = model_file_path(code)
 
     model_rel = _display_path(mp)
@@ -874,13 +877,14 @@ def collect_model(
         errors.append(extract_transport_error)
         provenance["extract"] = {"ok": False, "error": extract_transport_error}
     elif res is not None:
-        write_json(_envelope_or_error(res), model_dir / "extracted.json")
+        envelope = _envelope_or_error(res)
         payload = res.payload if isinstance(res.payload, dict) else {}
         data = payload.get("data") if isinstance(payload.get("data"), dict) else {}
         extract_command_ok = bool(res.ok and payload.get("status") == "success" and data)
         if isinstance(data.get("model_name"), str) and data["model_name"].strip():
             entry["model_name"] = data["model_name"].strip()
         if not extract_command_ok:
+            write_json(envelope, model_dir / "extracted.json")
             errors.append(f"gnn extract failed: {_failure_detail(res)}")
             provenance["extract"] = {
                 "ok": False,
@@ -888,6 +892,43 @@ def collect_model(
                 "error": payload.get("error"),
             }
         else:
+            try:
+                from .interop import parse_model_file
+                parsed_model = parse_model_file(mp)
+            except Exception as exc:  # noqa: BLE001
+                parsed_model = None
+                data["A_matrix"] = None
+                data["B_matrix"] = None
+                data["C_vector"] = None
+                data["D_vector"] = None
+                data["E_vector"] = None
+                problems = [f"model matrix parse failed: {exc}"]
+            else:
+                data["A_matrix"] = [list(row) for row in parsed_model.A]
+                data["B_matrix"] = [[list(row) for row in block] for block in parsed_model.B]
+                data["C_vector"] = list(parsed_model.C)
+                data["D_vector"] = list(parsed_model.D)
+                data["E_vector"] = list(parsed_model.E)
+                data["matrices"] = {
+                    "A": [list(row) for row in parsed_model.A],
+                    "B": [[list(row) for row in block] for block in parsed_model.B],
+                    "C": list(parsed_model.C),
+                    "D": list(parsed_model.D),
+                    "E": list(parsed_model.E),
+                }
+                data["num_states"] = parsed_model.n_states
+                data["num_observations"] = parsed_model.n_obs
+                data["num_actions"] = parsed_model.n_actions
+                data["factorization"] = {
+                    "factorized": parsed_model.factorized,
+                    "state_factors": [dict(x) for x in parsed_model.factors],
+                    "observation_modalities": [dict(x) for x in parsed_model.modalities],
+                    "action_name": parsed_model.action_name,
+                }
+                problems = _extract_problems(data)
+            if isinstance(envelope, dict):
+                envelope["data"] = data
+            write_json(envelope, model_dir / "extracted.json")
             ns = _as_int(data.get("num_states"))
             no = _as_int(data.get("num_observations"))
             na = _as_int(data.get("num_actions"))
@@ -898,7 +939,6 @@ def collect_model(
                 key: _matrix_shape(data.get(key))
                 for key in ("A_matrix", "B_matrix", "C_vector", "D_vector", "E_vector")
             }
-            problems = _extract_problems(data)
             provenance["extract"] = {
                 "ok": not problems,
                 "num_states": ns,
@@ -913,7 +953,7 @@ def collect_model(
 
     # ---- 3/4. render into temp dir, execute in clean temp cwd -----------------
     if not extract_ok:
-        log(f"[{code}] skipping render/execution (extract did not pass 3/3/3 checks)")
+        log(f"[{code}] skipping render/execution (extract did not pass matrix/cardinality checks)")
         provenance["render"] = {"ok": False, "skipped": True, "reason": "extract failed"}
         provenance["execution"] = {"ok": False, "skipped": True, "reason": "extract failed"}
     else:
@@ -1074,7 +1114,11 @@ def collect_model(
                                     sim = None
                                 if isinstance(sim, dict):
                                     try:
-                                        stats = summarize_simulation(sim)
+                                        stats = summarize_simulation(
+                                            sim,
+                                            n_obs=parsed_model.n_obs if parsed_model is not None else 3,
+                                            n_actions=parsed_model.n_actions if parsed_model is not None else 3,
+                                        )
                                     except ValueError as exc:
                                         errors.append(f"simulation summary error: {exc}")
                                     else:
@@ -1314,11 +1358,11 @@ def format_report_markdown(
         "- `mean_neg_efe` is the arithmetic mean of every numeric entry in the simulation field "
         "`expected_free_energy`. PyMDP 1.0 emits `neg_efe` (negative expected free energy) under "
         "that historical key; these values are **not** EFE. See `evidence/README.md`.",
-        "- `observation_counts` and `action_counts` are 3-bin histograms over the rollout's "
+        "- `observation_counts` and `action_counts` are joint-histogram bins over the rollout's "
         "`observations` and `actions`.",
         "- Rollouts use the GNN pipeline's PyMDP defaults (seeded); bitwise determinism across "
         "JAX/PyMDP versions is not claimed.",
-        "- These are illustrative 3x3x3 model rollouts, not empirical forecasts or tests of the "
+        "- These are illustrative categorical POMDP rollouts, not empirical forecasts or tests of the "
         "a16z Big Ideas 2027 theses.",
         "",
     ]

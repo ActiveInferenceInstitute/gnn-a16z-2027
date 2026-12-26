@@ -2,27 +2,30 @@
   "code": "M30",
   "model_name": "Spiky-Specialist Team Assembly",
   "gnn_valid": true,
-  "variables": 12,
-  "connections": 11,
-  "parsed_num_states": 3,
-  "parsed_num_observations": 3,
+  "variables": 14,
+  "connections": 16,
+  "parsed_num_states": 12,
+  "parsed_num_observations": 6,
   "parsed_num_actions": 3,
   "rendered": true,
   "executed": true,
   "simulation_success": true,
   "num_timesteps": 16,
   "observation_counts": [
-    5,
     4,
-    7
+    4,
+    0,
+    5,
+    1,
+    2
   ],
   "action_counts": [
-    6,
-    1,
-    9
+    0,
+    5,
+    11
   ],
-  "mean_variational_free_energy": 1.0827698782086372,
-  "mean_neg_efe": 0.5538029260933399,
+  "mean_variational_free_energy": 1.6733735874295235,
+  "mean_neg_efe": -0.4916775105521083,
   "all_beliefs_valid": true,
-  "runtime_seconds": 2.2033
+  "runtime_seconds": 28.0168
 }

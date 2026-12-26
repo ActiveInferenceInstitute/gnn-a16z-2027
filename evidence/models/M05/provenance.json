@@ -1,54 +1,54 @@
 {
   "code": "M05",
   "model_file": "ideas/M05_bits-wedge-atoms-prize/model.gnn.md",
-  "model_file_sha256": "96b3f63835abd9420f9f0847c40aabdde9305a2a45b2f79f3f737c5e7d23dbfa",
+  "model_file_sha256": "57b891a1fe27fbff7a39f1700115bcd654d9a0a8c21be8df2eb5f4df412c49fa",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 17,
+    "connections_count": 20,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
-    "num_actions": 3,
+    "num_states": 12,
+    "num_observations": 12,
+    "num_actions": 4,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        12,
+        12
       ],
       "B_matrix": [
-        3,
-        3,
-        3
+        4,
+        12,
+        12
       ],
       "C_vector": [
-        3
+        12
       ],
       "D_vector": [
-        3
+        12
       ],
       "E_vector": [
-        3
+        4
       ]
     }
   },
   "render": {
     "ok": true,
     "artifact_filename": "Bits-to-Atoms_Crossing_pymdp.py",
-    "artifact_sha256": "5904dfcf83bf15e7c5367526b259a62b720087b482cdf46c4c5cbb36df0a1144",
+    "artifact_sha256": "0048f06ce09c08d9a01a24ffb18b109927cbddac3ba606c90646c617e6302a77",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.2805,
-    "artifact_sha256": "5904dfcf83bf15e7c5367526b259a62b720087b482cdf46c4c5cbb36df0a1144",
+    "runtime_seconds": 23.5989,
+    "artifact_sha256": "0048f06ce09c08d9a01a24ffb18b109927cbddac3ba606c90646c617e6302a77",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

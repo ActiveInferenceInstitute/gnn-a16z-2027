@@ -1,37 +1,37 @@
 {
   "code": "M46",
   "model_file": "ideas/M46_fourth-age-of-orality/model.gnn.md",
-  "model_file_sha256": "b74ffad9ae685e0f530abaad9056f7da10e6de8fb670441d6d37a717ca35bec5",
+  "model_file_sha256": "7b96aefc17ab2b6c3d4c3077caacd6f17d6828f989f10b70e8410f6be08cbd16",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 6,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Voice-to-Writing_Thought_Loop_pymdp.py",
-    "artifact_sha256": "5dca6a4616049b0e63bc4cac786d04376f820fae340b58612fe424211cb0cd3f",
+    "artifact_sha256": "03cfed30f2cbe184e671981deb8bbb81771fbeb04186889e05eaf5d60060c5e3",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 1.9328,
-    "artifact_sha256": "5dca6a4616049b0e63bc4cac786d04376f820fae340b58612fe424211cb0cd3f",
+    "runtime_seconds": 2.5709,
+    "artifact_sha256": "03cfed30f2cbe184e671981deb8bbb81771fbeb04186889e05eaf5d60060c5e3",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

@@ -341,7 +341,7 @@ def test_model_equations_are_auto_numbered_and_referenceable():
         "D": extracted["D_vector"],
         "E": extracted["E_vector"],
     }
-    equations = model_equations_for(section, matrices, gamma=16.0, q0=[0.9, 0.05, 0.05])
+    equations = model_equations_for(section, matrices, gamma=16.0, q0=extracted["D_vector"])
     assert [equation.number for equation in equations.equations] == [
         "M01.1",
         "M01.2",
@@ -355,7 +355,7 @@ def test_model_equations_are_auto_numbered_and_referenceable():
     markdown = equations.as_markdown()
     assert "\\text{(M01.1)}" in markdown
     assert "\\text{(M01.5)}" in markdown
-    assert "s_0 = Early and expensive" in markdown
+    assert "s_cost_stage" in markdown and "Cost-down stage" in markdown
     assert "$\\gamma = 16$" in markdown
     latex = equations.as_latex()
     assert "\\tag{M01.1}\\label{eq:M01.1}" in latex
@@ -607,7 +607,8 @@ def test_committed_worked_example_evidence_matches_recomputation():
     assert m01["schema_version"] == "1.1"
     assert m01["check"]["pymdp_efe_within_tolerance"] is True
     assert m01["check"]["pymdp_t1_belief_within_tolerance"] is True
-    assert m01["t0"]["selected_action_label"] == "Commit volume"
+    selected_idx = m01["t0"]["selected_action_index"]
+    assert m01["t0"]["selected_action_label"] == m01["t0"]["actions"][selected_idx]["action_label"]
     assert math.isclose(sum(m01["t0"]["actions"][0]["expected_utility_terms"]), m01["t0"]["actions"][0]["expected_utility"], abs_tol=1e-9)
     assert math.isclose(sum(m01["t1"]["posterior_q1"]), 1.0, abs_tol=1e-9)
     assert summary["max_abs_t1_belief_error"] <= builder.TOLERANCE

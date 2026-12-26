@@ -17,7 +17,7 @@ without changing any model, matrix, or committed evidence:
    differences, bootstrap percentile intervals, sign counts, and gate
    transitions.
 
-Everything here is diagnostic of illustrative 3x3x3 categorical POMDPs under
+Everything here is diagnostic of illustrative categorical POMDPs (classic or factored) under
 hand-authored priors. The perturbations are selected one-factor checks, not a
 full uncertainty analysis, and the paired intervals are bootstrap summaries of
 this fixed 46-model corpus, not population inference.
@@ -202,11 +202,19 @@ def _quantile(sorted_values: Sequence[float], q: float) -> float:
 
 
 def _distinct_histogram(metrics: Sequence[dict[str, Any]]) -> dict[str, int]:
-    counts = {"1": 0, "2": 0, "3": 0}
+    max_actions = 4
+    for metric in metrics:
+        try:
+            max_actions = max(max_actions, int(metric.get("num_actions", 3)))
+        except (TypeError, ValueError):
+            pass
+    counts = {str(i): 0 for i in range(1, max_actions + 1)}
     for metric in metrics:
         value = int(metric.get("distinct_actions", 0))
-        if str(value) in counts:
-            counts[str(value)] += 1
+        key = str(value)
+        if key not in counts:
+            counts[key] = 0
+        counts[key] += 1
     return counts
 
 
@@ -290,9 +298,9 @@ def perturb_matrices(
     ``D[s]`` prior, ``E[u]`` policy prior):
 
     - ``c_scale_x``: ``C'[o] = x * C[o]`` (ordering and sign preserved).
-    - ``b_mix_uniform_w``: ``B'[u,n,p] = (1-w) B[u,n,p] + w/3``.
-    - ``a_mix_uniform_w``: ``A'[o,s] = (1-w) A[o,s] + w/3``.
-    - ``d_mix_uniform_w``: ``D'[s] = (1-w) D[s] + w/3`` (sum stays 1).
+    - ``b_mix_uniform_w``: ``B'[u,n,p] = (1-w) B[u,n,p] + w/S`` for S states.
+    - ``a_mix_uniform_w``: ``A'[o,s] = (1-w) A[o,s] + w/O`` for O observations.
+    - ``d_mix_uniform_w``: ``D'[s] = (1-w) D[s] + w/S`` (sum stays 1).
     - ``gamma_x``: matrices unchanged, ``gamma = x``.
 
     Every returned matrix set is checked with
@@ -329,20 +337,23 @@ def perturb_matrices(
     if kind == "c_scale":
         C2 = [value * entry for entry in C2]
     elif kind == "b_mix":
+        n_states = len(D2)
         B2 = [
             [
-                [(1.0 - value) * B2[u][nxt][prev] + value / 3.0 for prev in range(len(B2[u][nxt]))]
+                [(1.0 - value) * B2[u][nxt][prev] + value / n_states for prev in range(len(B2[u][nxt]))]
                 for nxt in range(len(B2[u]))
             ]
             for u in range(len(B2))
         ]
     elif kind == "a_mix":
+        n_obs = len(A2)
         A2 = [
-            [(1.0 - value) * A2[o][s] + value / 3.0 for s in range(len(A2[o]))]
+            [(1.0 - value) * A2[o][s] + value / n_obs for s in range(len(A2[o]))]
             for o in range(len(A2))
         ]
     elif kind == "d_mix":
-        D2 = [(1.0 - value) * entry + value / 3.0 for entry in D2]
+        n_states = len(D2)
+        D2 = [(1.0 - value) * entry + value / n_states for entry in D2]
     elif kind == "gamma":
         new_gamma = value
     else:  # pragma: no cover - guarded by CONDITION_SPECS
@@ -402,6 +413,9 @@ def load_spec(model_file: Path | str) -> dict[str, Any]:
     spec = parse_gnn_markdown(path.read_text(encoding="utf-8"), path)
     if spec is None:
         raise MissingModelError(f"GNN parser returned no spec for {path}")
+    from .interop import apply_model_to_spec, parse_model_file
+    model = parse_model_file(path)
+    apply_model_to_spec(spec, model)
     return copy.deepcopy(spec)
 
 

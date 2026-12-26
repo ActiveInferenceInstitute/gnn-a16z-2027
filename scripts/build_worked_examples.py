@@ -38,6 +38,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import sys
@@ -55,7 +56,6 @@ from gnn_a16z_2027.paths import corpus_ideas, load_yaml  # noqa: E402
 
 SCHEMA_VERSION = "1.1"
 TOLERANCE = 1e-5
-N = 3
 
 
 class WorkedExampleError(RuntimeError):
@@ -96,8 +96,10 @@ def _idea_section_path(ideas_dir: Path, code: str) -> Path:
     return matches[0] / "section.yaml"
 
 
-def _float_vector(value: Any, name: str, length: int = N) -> list[float]:
-    if not isinstance(value, (list, tuple)) or len(value) != length:
+def _float_vector(value: Any, name: str, *, length: int | None = None) -> list[float]:
+    if not isinstance(value, (list, tuple)) or not value:
+        raise WorkedExampleError(f"{name} must be a non-empty numeric vector")
+    if length is not None and len(value) != length:
         raise WorkedExampleError(f"{name} must be a length-{length} list")
     try:
         vector = [float(item) for item in value]
@@ -106,19 +108,27 @@ def _float_vector(value: Any, name: str, length: int = N) -> list[float]:
     return vector
 
 
-def _float_matrix(value: Any, name: str) -> list[list[float]]:
-    if not isinstance(value, (list, tuple)) or len(value) != N:
-        raise WorkedExampleError(f"{name} must have {N} rows")
-    rows: list[list[float]] = []
+def _float_matrix(value: Any, name: str, *, rows: int | None = None, cols: int | None = None) -> list[list[float]]:
+    if not isinstance(value, (list, tuple)) or not value:
+        raise WorkedExampleError(f"{name} must be a non-empty matrix")
+    if rows is not None and len(value) != rows:
+        raise WorkedExampleError(f"{name} must have {rows} rows")
+    out: list[list[float]] = []
+    n_cols = cols if cols is not None else (len(value[0]) if isinstance(value[0], (list, tuple)) else None)
     for index, row in enumerate(value):
-        rows.append(_float_vector(row, f"{name}[{index}]"))
-    return rows
+        out.append(_float_vector(row, f"{name}[{index}]", length=n_cols))
+    if not out or not out[0]:
+        raise WorkedExampleError(f"{name} must be non-empty")
+    return out
 
 
-def _float_tensor(value: Any, name: str) -> list[list[list[float]]]:
-    if not isinstance(value, (list, tuple)) or len(value) != N:
-        raise WorkedExampleError(f"{name} must have {N} action slices")
-    return [_float_matrix(block, f"{name}[{u}]") for u, block in enumerate(value)]
+def _float_tensor(value: Any, name: str, *, n_actions: int, n_states: int) -> list[list[list[float]]]:
+    if not isinstance(value, (list, tuple)) or len(value) != n_actions:
+        raise WorkedExampleError(f"{name} must have {n_actions} action slices")
+    return [
+        _float_matrix(block, f"{name}[{u}]", rows=n_states, cols=n_states)
+        for u, block in enumerate(value)
+    ]
 
 
 def _predict(
@@ -127,12 +137,14 @@ def _predict(
     u: int,
     q: Sequence[float],
 ) -> tuple[list[float], list[float]]:
+    n_states = len(q)
+    n_obs = len(A)
     q_next = [
-        sum(float(B[u][nxt][prev]) * float(q[prev]) for prev in range(N))
-        for nxt in range(N)
+        sum(float(B[u][nxt][prev]) * float(q[prev]) for prev in range(n_states))
+        for nxt in range(n_states)
     ]
     q_obs = [
-        sum(float(A[o][state]) * q_next[state] for state in range(N)) for o in range(N)
+        sum(float(A[o][state]) * q_next[state] for state in range(n_states)) for o in range(n_obs)
     ]
     return q_next, q_obs
 
@@ -181,17 +193,43 @@ def utc_now() -> str:
 # ---------------------------------------------------------------------------
 
 
-def _labels(section: Mapping[str, Any], key: str) -> list[str]:
+def _labels(section: Mapping[str, Any], key: str, expected: int) -> list[str]:
     model = section.get("gnn_model") or {}
     items = model.get(key) or ()
-    labels: list[str] = []
-    for index, item in enumerate(items):
-        if isinstance(item, Mapping):
-            labels.append(str(item.get("name", f"{key[:1]}{index}")))
-        else:
-            labels.append(str(item))
-    if len(labels) != N:
-        raise WorkedExampleError(f"section gnn_model.{key} must provide {N} labels")
+    if key == "actions":
+        labels = [str(item.get("name", f"u{index}")) if isinstance(item, Mapping) else str(item)
+                  for index, item in enumerate(items)]
+        if len(labels) != expected:
+            raise WorkedExampleError(
+                f"section gnn_model.actions must provide {expected} labels, got {len(labels)}"
+            )
+        return labels
+    if not isinstance(items, (list, tuple)) or not items:
+        raise WorkedExampleError(f"section gnn_model.{key} must be a non-empty list")
+    has_levels = any(isinstance(item, Mapping) and isinstance(item.get("levels"), list) for item in items)
+    if has_levels:
+        level_lists: list[list[str]] = []
+        for index, item in enumerate(items):
+            if not isinstance(item, Mapping):
+                raise WorkedExampleError(f"section gnn_model.{key}[{index}] must be a mapping")
+            levels = [str(x) for x in (item.get("levels") or [])]
+            size = int(item.get("size") or len(levels))
+            if len(levels) != size or not levels:
+                # fall back to generated level labels if a legacy fixture omitted levels
+                levels = [f"{item.get('name', 'level')} {i}" for i in range(size)]
+            level_lists.append(levels)
+        combos = list(itertools.product(*level_lists))
+        if len(combos) != expected:
+            raise WorkedExampleError(
+                f"section gnn_model.{key} factor level combinations {len(combos)} != joint size {expected}"
+            )
+        return [" × ".join(str(part) for part in combo) for combo in combos]
+    labels = [str(item.get("name", f"{key[:1]}{index}")) if isinstance(item, Mapping) else str(item)
+              for index, item in enumerate(items)]
+    if len(labels) != expected:
+        raise WorkedExampleError(
+            f"section gnn_model.{key} must provide {expected} joint labels, got {len(labels)}"
+        )
     return labels
 
 
@@ -224,11 +262,17 @@ def load_model_inputs(
     if not isinstance(section, Mapping):
         raise MissingWorkedExampleInput(f"{section_path} is not a mapping")
 
-    A = _float_matrix(data["A_matrix"], "A_matrix")
-    B = _float_tensor(data["B_matrix"], "B_matrix")
     C = _float_vector(data["C_vector"], "C_vector")
     D = _float_vector(data["D_vector"], "D_vector")
-    E = _float_vector(data["E_vector"], "E_vector")
+    n_states = len(D)
+    n_obs = len(C)
+    _raw_b = data["B_matrix"]
+    if not isinstance(_raw_b, (list, tuple)) or not _raw_b:
+        raise WorkedExampleError(f"{code}: B_matrix must be a non-empty tensor")
+    n_actions = len(_raw_b)
+    A = _float_matrix(data["A_matrix"], "A_matrix", rows=n_obs, cols=n_states)
+    B = _float_tensor(data["B_matrix"], "B_matrix", n_actions=n_actions, n_states=n_states)
+    E = _float_vector(data["E_vector"], "E_vector", length=n_actions)
     validate_matrices(A, B, C, D, E)
 
     gamma_value = (simulation.get("model_parameters") or {}).get("gamma", DEFAULT_GAMMA)
@@ -250,16 +294,16 @@ def load_model_inputs(
     ):
         if not isinstance(value, (list, tuple)) or not value:
             raise MissingWorkedExampleInput(f"{code}: simulation.json has no non-empty {name}")
-    if not isinstance(beliefs[0], (list, tuple)) or len(beliefs[0]) != N:
-        raise WorkedExampleError(f"{code}: simulation beliefs[0] must have length {N}")
-    if len(beliefs) < 2 or not isinstance(beliefs[1], (list, tuple)) or len(beliefs[1]) != N:
-        raise WorkedExampleError(f"{code}: simulation beliefs[1] must have length {N}")
+    if not isinstance(beliefs[0], (list, tuple)) or len(beliefs[0]) != n_states:
+        raise WorkedExampleError(f"{code}: simulation beliefs[0] must have length {n_states}")
+    if len(beliefs) < 2 or not isinstance(beliefs[1], (list, tuple)) or len(beliefs[1]) != n_states:
+        raise WorkedExampleError(f"{code}: simulation beliefs[1] must have length {n_states}")
     if len(observations) < 2:
         raise WorkedExampleError(f"{code}: simulation observations must have at least two steps")
-    if not isinstance(efe[0], (list, tuple)) or len(efe[0]) != N:
-        raise WorkedExampleError(f"{code}: simulation expected_free_energy[0] must have length {N}")
-    if not isinstance(policy[0], (list, tuple)) or len(policy[0]) != N:
-        raise WorkedExampleError(f"{code}: simulation policy_posterior[0] must have length {N}")
+    if not isinstance(efe[0], (list, tuple)) or len(efe[0]) != n_actions:
+        raise WorkedExampleError(f"{code}: simulation expected_free_energy[0] must have length {n_actions}")
+    if not isinstance(policy[0], (list, tuple)) or len(policy[0]) != n_actions:
+        raise WorkedExampleError(f"{code}: simulation policy_posterior[0] must have length {n_actions}")
 
     return {
         "code": code,
@@ -274,7 +318,7 @@ def load_model_inputs(
         "simulation": simulation,
         "actions": [int(value) for value in actions],
         "observations": [int(value) for value in observations],
-        "beliefs": [[float(value) for value in belief[:N]] for belief in beliefs[:2]],
+        "beliefs": [[float(value) for value in belief[:n_states]] for belief in beliefs[:2]],
         "expected_free_energy": [[float(value) for value in row] for row in efe],
         "policy_posterior": [[float(value) for value in row] for row in policy],
     }
@@ -346,44 +390,47 @@ def build_model_worked_example(
     q0 = inputs["beliefs"][0]
     q1_pymdp = inputs["beliefs"][1]
     selected = inputs["actions"][0]
-    if obs0 not in (0, 1, 2):
-        raise WorkedExampleError(f"{code}: first observation {obs0} is not in {{0,1,2}}")
-    if obs1 not in (0, 1, 2):
-        raise WorkedExampleError(f"{code}: second observation {obs1} is not in {{0,1,2}}")
-    if selected not in (0, 1, 2):
-        raise WorkedExampleError(f"{code}: first action {selected} is not in {{0,1,2}}")
+    n_states = len(D)
+    n_obs = len(C)
+    n_actions = len(B)
+    if obs0 < 0 or obs0 >= n_obs:
+        raise WorkedExampleError(f"{code}: first observation {obs0} is not in 0..{n_obs - 1}")
+    if obs1 < 0 or obs1 >= n_obs:
+        raise WorkedExampleError(f"{code}: second observation {obs1} is not in 0..{n_obs - 1}")
+    if selected < 0 or selected >= n_actions:
+        raise WorkedExampleError(f"{code}: first action {selected} is not in 0..{n_actions - 1}")
     if any(value < 0 for value in q0) or abs(sum(q0) - 1.0) > 1e-5:
         raise WorkedExampleError(f"{code}: beliefs[0] is not a probability vector")
     if any(value < 0 for value in q1_pymdp) or abs(sum(q1_pymdp) - 1.0) > 1e-5:
         raise WorkedExampleError(f"{code}: beliefs[1] is not a probability vector")
 
     labels = {
-        "states": _labels(section, "hidden_states"),
-        "observations": _labels(section, "observations"),
-        "actions": _labels(section, "actions"),
+        "states": _labels(section, "hidden_states", n_states),
+        "observations": _labels(section, "observations", n_obs),
+        "actions": _labels(section, "actions", n_actions),
     }
     pymdp_efe = inputs["expected_free_energy"][0]
     pymdp_policy = inputs["policy_posterior"][0]
     rows = decompose_efe(A, B, C, q0, gamma=gamma, E=E)
 
-    prior_obs = [sum(A[o][state] * D[state] for state in range(N)) for o in range(N)]
-    prior_predictive_expected_preference = sum(prior_obs[o] * C[o] for o in range(N))
+    prior_obs = [sum(A[o][state] * D[state] for state in range(n_states)) for o in range(n_obs)]
+    prior_predictive_expected_preference = sum(prior_obs[o] * C[o] for o in range(n_obs))
 
     action_rows: list[dict[str, Any]] = []
-    for u in range(N):
+    for u in range(n_actions):
         q_next, q_obs = _predict(A, B, u, q0)
         row = rows[u]
-        eu_terms = [q_obs[o] * C[o] for o in range(N)]
+        eu_terms = [q_obs[o] * C[o] for o in range(n_obs)]
         ig_terms = [
             [
                 q_next[state] * A[o][state] * math.log(A[o][state] / q_obs[o])
                 if q_next[state] * A[o][state] > 0.0 and q_obs[o] > 0.0
                 else 0.0
-                for o in range(N)
+                for o in range(n_obs)
             ]
-            for state in range(N)
+            for state in range(n_states)
         ]
-        ig_by_obs = [sum(ig_terms[state][o] for state in range(N)) for o in range(N)]
+        ig_by_obs = [sum(ig_terms[state][o] for state in range(n_states)) for o in range(n_obs)]
         eu_sum = sum(eu_terms)
         ig_sum = sum(ig_by_obs)
         if abs(eu_sum - float(row["expected_utility"])) > 1e-9:
@@ -410,14 +457,14 @@ def build_model_worked_example(
 
     # Timestep 1: predict through the recorded first action, then condition on
     # the recorded second observation and compare with PyMDP's beliefs[1].
-    p1 = [sum(B[selected][nxt][prev] * q0[prev] for prev in range(N)) for nxt in range(N)]
-    q_obs1 = [sum(A[o][s] * p1[s] for s in range(N)) for o in range(N)]
-    unnormalized_q1 = [A[obs1][s] * p1[s] for s in range(N)]
+    p1 = [sum(B[selected][nxt][prev] * q0[prev] for prev in range(n_states)) for nxt in range(n_states)]
+    q_obs1 = [sum(A[o][s] * p1[s] for s in range(n_states)) for o in range(n_obs)]
+    unnormalized_q1 = [A[obs1][s] * p1[s] for s in range(n_states)]
     normalizer = sum(unnormalized_q1)
     if normalizer <= 0.0 or not math.isfinite(normalizer):
         raise WorkedExampleError(f"{code}: t=1 observation normalizer is not positive")
     posterior_q1 = [value / normalizer for value in unnormalized_q1]
-    max_abs_t1_belief_error = max(abs(posterior_q1[i] - q1_pymdp[i]) for i in range(N))
+    max_abs_t1_belief_error = max(abs(posterior_q1[i] - q1_pymdp[i]) for i in range(n_states))
     t1_interpretation = (
         f"At t=1, action u_{selected}='{labels['actions'][selected]}' predicts p_1={_fmt_vector(p1)}; "
         f"observation o_{obs1}='{labels['observations'][obs1]}' gives unnormalized "
@@ -433,7 +480,7 @@ def build_model_worked_example(
         abs(row["pymdp_policy_probability"] - row["policy_probability"]) for row in action_rows
     )
     probabilities = [row["policy_probability"] for row in action_rows]
-    top = max(range(N), key=lambda index: probabilities[index])
+    top = max(range(n_actions), key=lambda index: probabilities[index])
     top_probability = probabilities[top]
     selected_is_top = abs(probabilities[selected] - top_probability) <= 1e-9
     all_finite = _all_finite(

@@ -4,7 +4,7 @@
     "file": "ideas/M06_self-improving-harness/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-d3y2881n",
+    "render_dir": "gnn-render-49d_lobc",
     "artifact": "Self-Improving_Harness_pymdp.py"
   },
   "error": null,

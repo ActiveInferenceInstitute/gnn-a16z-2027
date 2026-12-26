@@ -169,9 +169,9 @@ def test_validate_matrices_rejects_nonfinite_negative_and_bad_shapes():
     with pytest.raises(ValueError, match="B\\[0\\] column"):
         validate_matrices(A, transposed_b, C, D, E)
 
-    with pytest.raises(ValueError, match="3x3"):
+    with pytest.raises(ValueError, match="A column"):
         validate_matrices([[1.0, 0.0]], B, C, D, E)
-    with pytest.raises(ValueError, match="B\\[0\\] must be 3x3"):
+    with pytest.raises(ValueError, match="B\\[0\\] must have 3 next-state rows"):
         validate_matrices(A, [B[0][:2], B[1], B[2]], C, D, E)
     with pytest.raises(ValueError, match="C must have length 3"):
         validate_matrices(A, B, [0.0, 1.0], D, E)

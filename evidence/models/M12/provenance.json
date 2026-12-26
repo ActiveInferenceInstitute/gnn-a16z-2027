@@ -1,37 +1,37 @@
 {
   "code": "M12",
   "model_file": "ideas/M12_agents-close-intro-gap/model.gnn.md",
-  "model_file_sha256": "b21954baad57063205cb174e41f5b46bf89a6c3848eca2654137273d6df7a8fa",
+  "model_file_sha256": "567fafc28edeee5e7ad3b63695be9f694d07c395f6974c27b1d4303c5ded27a5",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 6,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Mutual-Consent_Introduction_Agent_pymdp.py",
-    "artifact_sha256": "8954152068098c28bbc11cc7d0b3da3c29fa50982e2b0f298ad47144018b393f",
+    "artifact_sha256": "9065f4e506deece1a8033b0125a0321876e0a266f56afba8423de5413b6fb4fe",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0518,
-    "artifact_sha256": "8954152068098c28bbc11cc7d0b3da3c29fa50982e2b0f298ad47144018b393f",
+    "runtime_seconds": 24.8128,
+    "artifact_sha256": "9065f4e506deece1a8033b0125a0321876e0a266f56afba8423de5413b6fb4fe",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

@@ -75,8 +75,10 @@ REQUIRED_GNN_KEYS = (
     "preference",
     "dynamics",
     "prior",
+    "habit",
     "key_tradeoff",
     "horizon",
+    "custom_elements",
 )
 REQUIRED_PORT_KEYS = ("port", "semantic_type", "description")
 REQUIRED_TRIPLE_FIELDS = ("index", "name", "meaning")
@@ -248,13 +250,32 @@ def section_incompleteness(section: Any) -> str | None:
     model = section.get("gnn_model")
     if not isinstance(model, dict) or any(key not in model for key in REQUIRED_GNN_KEYS):
         return "gnn_model block incomplete"
-    for key in ("hidden_states", "observations", "actions"):
+    for key, min_items, max_items in (("hidden_states", 2, 2), ("observations", 2, 4), ("actions", 2, 4)):
         items = model.get(key)
-        if not isinstance(items, list) or len(items) != 3:
-            return f"gnn_model.{key} must contain exactly 3 entries"
+        if not isinstance(items, list) or not (min_items <= len(items) <= max_items):
+            return f"gnn_model.{key} must contain {min_items}-{max_items} entries"
         for item in items:
-            if not isinstance(item, dict) or any(field_name not in item for field_name in REQUIRED_TRIPLE_FIELDS):
-                return f"gnn_model.{key} entries need {', '.join(REQUIRED_TRIPLE_FIELDS)}"
+            if not isinstance(item, dict):
+                return f"gnn_model.{key} entries must be mappings"
+            if key in ("hidden_states", "observations"):
+                needed = ("index", "gnn_name", "name", "size", "levels", "meaning")
+            else:
+                needed = REQUIRED_TRIPLE_FIELDS
+            if any(field_name not in item for field_name in needed):
+                return f"gnn_model.{key} entries need {', '.join(needed)}"
+            if key in ("hidden_states", "observations"):
+                levels = item.get("levels")
+                size = item.get("size")
+                if not isinstance(levels, list) or not isinstance(size, int) or len(levels) != size:
+                    return f"gnn_model.{key} levels must match declared size"
+    custom_elements = model.get("custom_elements")
+    if not isinstance(custom_elements, list) or not (4 <= len(custom_elements) <= 8):
+        return "gnn_model.custom_elements must contain 4-8 entries"
+    for element in custom_elements:
+        if not isinstance(element, dict) or any(
+            field_name not in element for field_name in ("name", "kind", "description", "gnn_mapping")
+        ):
+            return "gnn_model.custom_elements entries need name, kind, description, gnn_mapping"
 
     interop = section.get("interoperability")
     if not isinstance(interop, dict):
@@ -569,8 +590,13 @@ def _load_model_v3_evidence(
         params = simulation.get("model_parameters")
         if not isinstance(beliefs, list) or not beliefs:
             errors.append(f"malformed model evidence {base}/simulation.json: missing beliefs")
-        elif not isinstance(beliefs[0], list) or len(beliefs[0]) != 3:
-            errors.append(f"malformed model evidence {base}/simulation.json: beliefs[0] is not length-3")
+        elif not isinstance(beliefs[0], list) or len(beliefs[0]) < 2:
+            errors.append(f"malformed model evidence {base}/simulation.json: beliefs[0] is not a joint belief vector")
+        elif matrices is not None and len(beliefs[0]) != len(matrices["D"]):
+            errors.append(
+                f"malformed model evidence {base}/simulation.json: beliefs[0] length "
+                f"{len(beliefs[0])} != joint states {len(matrices['D'])}"
+            )
         gamma_value = params.get("gamma", DEFAULT_GAMMA) if isinstance(params, Mapping) else DEFAULT_GAMMA
         try:
             gamma = float(gamma_value)
@@ -854,14 +880,49 @@ def _action_counts_short(counts: Any) -> str:
     return " / ".join(_plain(count) for count in counts)
 
 
+def _model_n_actions(section: Mapping[str, Any]) -> int:
+    model = section.get("gnn_model") if isinstance(section, Mapping) else None
+    actions = model.get("actions") if isinstance(model, Mapping) else None
+    if isinstance(actions, Sequence) and not isinstance(actions, (str, bytes)) and actions:
+        return len(actions)
+    return 3
+
+
 def _model_label_legend(section: Mapping[str, Any]) -> str:
     model = section["gnn_model"]
+    states = model.get("hidden_states") or []
+    observations = model.get("observations") or []
+    actions = model.get("actions") or []
     pieces: list[str] = []
-    for prefix, key in (("s", "hidden_states"), ("o", "observations"), ("u", "actions")):
-        items = model[key]
-        for position, item in enumerate(items):
+    if states and isinstance(states[0], Mapping) and "gnn_name" in states[0]:
+        state_parts = []
+        joint = 1
+        for item in states:
+            size = int(item.get("size", len(item.get("levels") or [])) or 1)
+            joint *= size
+            levels = "/".join(_text(level) for level in (item.get("levels") or []))
+            state_parts.append(f"{_text(item.get('gnn_name'))}({size}: {levels})")
+        pieces.append(f"s0\u2013s{joint - 1} = joint states over " + " \u00d7 ".join(state_parts))
+    else:
+        for position, item in enumerate(states):
             index = int(item.get("index", position))
-            pieces.append(f"{prefix}{index} = {_text(item.get('name', ''))}")
+            pieces.append(f"s{index} = {_text(item.get('name', ''))}")
+    if observations and isinstance(observations[0], Mapping) and "gnn_name" in observations[0]:
+        obs_parts = []
+        joint = 1
+        for item in observations:
+            size = int(item.get("size", len(item.get("levels") or [])) or 1)
+            joint *= size
+            levels = "/".join(_text(level) for level in (item.get("levels") or []))
+            obs_parts.append(f"{_text(item.get('gnn_name'))}({size}: {levels})")
+        pieces.append(f"o0\u2013o{joint - 1} = joint observations over " + " \u00d7 ".join(obs_parts))
+    else:
+        for position, item in enumerate(observations):
+            index = int(item.get("index", position))
+            pieces.append(f"o{index} = {_text(item.get('name', ''))}")
+    for position, item in enumerate(actions):
+        index = int(item.get("index", position))
+        pieces.append(f"u{index} = {_text(item.get('name', ''))}")
     return "; ".join(pieces)
 
 
@@ -872,6 +933,7 @@ def _criteria_sentence(metrics: Mapping[str, Any], thresholds: Mapping[str, Any]
     pg_thr = values.get("min_preference_gain_exclusive", 0.0)
     efe_thr = values.get("max_efe_recomputation_error", 0.01)
     min_distinct = values.get("min_distinct_actions", 2)
+    n_actions = int(metrics.get("num_actions") or 3)
     parts = [
         f"behavioral criterion {_met_not(checks.get('max_action_share'))} "
         f"(max single-action share {_num(metrics.get('max_action_share'))} \u2264 "
@@ -881,7 +943,7 @@ def _criteria_sentence(metrics: Mapping[str, Any], thresholds: Mapping[str, Any]
         f"EFE-consistency check {_met_not(checks.get('efe_recomputed'))} "
         f"(max |\u0394neg-EFE| {_sci(metrics.get('efe_recomputation_max_abs_error'))} \u2264 "
         f"{_plain(efe_thr)})",
-        f"distinct-actions descriptive = {_plain(metrics.get('distinct_actions'))}/3 "
+        f"distinct-actions descriptive = {_plain(metrics.get('distinct_actions'))}/{n_actions} "
         f"(recorded minimum threshold {_plain(min_distinct)})",
     ]
     return (
@@ -962,14 +1024,20 @@ def _figure_lines(
     title = _text(section["title"])
     group = _text(section["section"])
     legend = _model_label_legend(section)
+    model = section["gnn_model"]
+    n_actions = _model_n_actions(section)
+    n_factors = len(model.get("hidden_states") or [])
+    n_modalities = len(model.get("observations") or [])
+    action_slice_text = f"u0\u2013u{n_actions - 1}" if n_actions > 1 else "u0"
     alt = f"Model {number} ({code}) \u2014 {model_name}: six-panel evidence figure"
     caption = (
         f"**Model {number} ({code}) \u2014 {model_name}.** Six-panel evidence figure for the "
         f"Big Idea \u201c{title}\u201d ({contributors}; {group}), generated from the committed "
         f"illustrative matrices and seed-0 PyMDP rollout in `evidence/models/{code}/` "
-        f"(GNN {gnn_version}; PyMDP {pymdp_version}). Panels: **A** \u2014 likelihood "
-        f"`A[o,s]`; **B** \u2014 dynamics `B[u,s\u2032,s]` (action slices u0\u2013u2; rows next "
-        f"state s\u2032, columns previous state s; each column sums to 1); **C** \u2014 "
+        f"(GNN {gnn_version}; PyMDP {pymdp_version}). Panels: **A** \u2014 joint likelihood "
+        f"`A[o,s]` composed from {n_modalities} observation modalities; **B** \u2014 joint dynamics "
+        f"`B[u,s\u2032,s]` composed from {n_factors} state factors ({n_actions} action slices "
+        f"{action_slice_text}; rows next state s\u2032, columns previous state s; each column sums to 1); **C** \u2014 "
         f"log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** \u2014 "
         f"closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and "
         f"chosen-action strips; **E** \u2014 chosen expected utility EU and expected state "
@@ -981,8 +1049,8 @@ def _figure_lines(
         f"expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE "
         f"convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; \u0394C, preference gain "
         f"in nats; max \u03c0, maximum policy posterior probability. Short codes in the figure map "
-        f"to the model-card labels: {legend}. The model is a coarse illustrative 3\u00d73\u00d73 "
-        f"categorical POMDP with hand-authored priors, not an empirical forecast, fitted model, "
+        f"to the model-card labels: {legend}. The model is an illustrative factored categorical "
+        f"POMDP with hand-authored priors and custom elements, not an empirical forecast, fitted model, "
         f"or test of the a16z thesis."
     )
     links = [f"[PNG]({png_rel})"]
@@ -1207,8 +1275,8 @@ def _worked_example_lines(
             f"posterior is `q1 = {_vec(t1.get('posterior_q1'), 4)}`. PyMDP's committed "
             f"`simulation.beliefs[1]` is `{_vec(t1.get('pymdp_q1'), 4)}`, with maximum absolute "
             f"error {_sci(t1.get('max_abs_belief_error'))} (within tolerance: "
-            f"{_yes_no(t1_check)}). The JSON also stores the per-observation EU terms and the 3\u00d73 "
-            f"IG contribution terms; both decompositions sum to the reported EU and IG.",
+            f"{_yes_no(t1_check)}). The JSON also stores the per-observation EU terms and the joint "
+            f"state-by-observation IG contribution terms; both decompositions sum to the reported EU and IG.",
             "",
         ]
     return lines
@@ -1302,10 +1370,11 @@ def _seed0_evidence_lines(
         if reduction is not None:
             belief_text += f" (reduction {_signed(reduction)})"
 
+    n_actions = _model_n_actions(section)
     rows = [
         ["Standalone pipeline and horizon", pipeline_text],
         ["Action counts (seed 0)", counts_text],
-        ["Distinct actions (of 3, descriptive)", _plain(metrics.get("distinct_actions"))],
+        [f"Distinct actions (of {n_actions}, descriptive)", _plain(metrics.get("distinct_actions"))],
         ["Normalized action entropy", _num(metrics.get("action_entropy_normalized"))],
         ["Max single-action share", _num(metrics.get("max_action_share"))],
         ["Preference gain", _signed(metrics.get("preference_gain"))],
@@ -1333,7 +1402,7 @@ def _seed0_evidence_lines(
         b_checks = baseline_model.get("checks") if isinstance(baseline_model.get("checks"), Mapping) else {}
         baseline_rows = [
             [
-                "Distinct actions (of 3)",
+                f"Distinct actions (of {n_actions})",
                 _plain(baseline_model.get("distinct_actions")),
                 _plain(metrics.get("distinct_actions")),
             ],
@@ -1472,7 +1541,7 @@ def _multiseed_lines(
     lines += _table(
         [
             "Seed",
-            "Action counts (u0 / u1 / u2)",
+            "Action counts",
             "Distinct",
             "Normalized action entropy",
             "Preference gain",
@@ -1514,7 +1583,8 @@ def _state_contingency_lines(
     opt_cells = []
     ig_cells = []
     obs_cells = []
-    for index in range(3):
+    n_actions = len(opt_counts) if opt_counts else _model_n_actions(section)
+    for index in range(n_actions):
         count = opt_counts[index] if index < len(opt_counts) else None
         fraction = opt_fractions[index] if index < len(opt_fractions) else None
         if fraction is None and _number(count) is not None and _number(grid_points):
@@ -1536,12 +1606,10 @@ def _state_contingency_lines(
         *_table(
             [
                 "Grid diagnostic",
-                _action_label(section, 0),
-                _action_label(section, 1),
-                _action_label(section, 2),
+                *[_action_label(section, index) for index in range(n_actions)],
             ],
             rows,
-            align=["---", "---:", "---:", "---:"],
+            align=["---", *["---:"] * n_actions],
         ),
         "",
     ]
@@ -1549,7 +1617,7 @@ def _state_contingency_lines(
     never_observed_optimal = state_contingency_model.get("never_observed_but_optimal_on_grid") or []
     observed_not_optimal = state_contingency_model.get("never_optimal_on_grid_but_observed") or []
     lines += [
-        f"`n_optimal_actions = {_plain(state_contingency_model.get('n_optimal_actions'))}/3` "
+        f"`n_optimal_actions = {_plain(state_contingency_model.get('n_optimal_actions'))}/{n_actions}` "
         f"(normalized simplex action entropy "
         f"{_num(state_contingency_model.get('simplex_action_entropy_normalized'))}); "
         f"grid-optimal actions: {_action_set_text(section, state_contingency_model.get('grid_optimal_actions'))}; "
@@ -1568,25 +1636,26 @@ def _state_contingency_lines(
     ]
     if unused:
         grid_never_optimal = state_contingency_model.get("grid_never_optimal_actions") or []
+        observed_count = len(state_contingency_model.get("observed_actions") or [])
         never_unused = [a for a in unused if a in grid_never_optimal]
         unexercised_unused = [a for a in unused if a not in grid_never_optimal]
         if never_unused and not unexercised_unused:
             lines += [
-                "This model uses two of the three actions in its seed-0 rollout; the unused action is "
+                f"This model uses {observed_count} of {n_actions} actions in its seed-0 rollout; the unused action is "
                 "never policy-optimal on the grid (a documented dominated foil), while every observed "
                 "action is grid-optimal somewhere.",
                 "",
             ]
         elif unexercised_unused and not never_unused:
             lines += [
-                "This model uses two of the three actions in its seed-0 rollout; the unused action is "
+                f"This model uses {observed_count} of {n_actions} actions in its seed-0 rollout; the unused action is "
                 "policy-optimal on part of the belief simplex but unexercised at seed 0, while every "
                 "observed action is grid-optimal somewhere.",
                 "",
             ]
         else:
             lines += [
-                f"This model uses two of the three actions in its seed-0 rollout; unused actions {unused}: "
+                f"This model uses {observed_count} of {n_actions} actions in its seed-0 rollout; unused actions {unused}: "
                 f"{never_unused} are never policy-optimal on the grid and {unexercised_unused} are "
                 "grid-optimal somewhere but unexercised, while every observed action is grid-optimal somewhere.",
                 "",
@@ -1770,9 +1839,9 @@ def render_idea_readme(
         "",
         f"# {code} \u2014 {_text(section['title'])}",
         "",
-        "> **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),",
+        "> **Generated file (v6 catalog).** This page is generated from [`section.yaml`](section.yaml),",
         "> frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed",
-        "> v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including",
+        "> evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including",
         "> auto-numbered instantiated equations, a worked two-step example, the Active Inference",
         "> reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:",
         "> edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun",
@@ -1873,26 +1942,60 @@ def render_idea_readme(
         "",
         f"- **Model class:** `{_text(model['model_class'])}`",
         f"- **Decision maker:** {_text(model['decision_maker'])}",
-        f"- **Preference (`C`):** {_text(model['preference'])}",
-        f"- **Dynamics (`B`):** {_text(model['dynamics'])}",
-        f"- **Prior (`D`):** {_text(model['prior'])}",
+        f"- **Preference (`C`, modality log-preferences):** {_text(model['preference'])}",
+        f"- **Dynamics (`B`, factor transitions):** {_text(model['dynamics'])}",
+        f"- **Prior (`D`, factor priors):** {_text(model['prior'])}",
+        f"- **Habit (`E`, action prior):** {_text(model.get('habit', ''))}",
         f"- **Key tradeoff:** {_text(model['key_tradeoff'])}",
         f"- **Horizon:** {int(model['horizon'])} steps",
         "",
     ]
 
     for heading, key in (
-        ("Hidden states (`s`)", "hidden_states"),
-        ("Observations (`o`)", "observations"),
-        ("Actions (`u`)", "actions"),
+        ("Hidden state factors (`s`)", "hidden_states"),
+        ("Observation modalities (`o`)", "observations"),
     ):
         lines += [f"### {heading}", ""]
         rows = [
-            [str(int(item["index"])), _text(item["name"]), _text(item["meaning"])]
+            [
+                str(int(item["index"])),
+                f"`{_text(item.get('gnn_name', ''))}`",
+                _text(item["name"]),
+                _text(item.get("size", len(item.get("levels") or []))),
+                " / ".join(_text(level) for level in (item.get("levels") or [])),
+                _text(item["meaning"]),
+            ]
             for item in model[key]
         ]
-        lines += _table(["Index", "Name", "Meaning"], rows, align=["---:", "---", "---"])
+        lines += _table(
+            ["Index", "GNN name", "Name", "Size", "Levels", "Meaning"],
+            rows,
+            align=["---:", "---", "---", "---:", "---", "---"],
+        )
         lines.append("")
+    lines += ["### Custom situation elements", ""]
+    custom_rows = [
+        [
+            _text(item.get("name", "")),
+            f"`{_text(item.get('kind', ''))}`",
+            _text(item.get("description", "")),
+            _text(item.get("gnn_mapping", "")),
+        ]
+        for item in (model.get("custom_elements") or [])
+    ]
+    lines += _table(
+        ["Element", "Kind", "Description", "GNN mapping"],
+        custom_rows,
+        align=["---", "---", "---", "---"],
+    )
+    lines.append("")
+    lines += ["### Actions (`u`)", ""]
+    action_rows = [
+        [str(int(item["index"])), _text(item["name"]), _text(item["meaning"])]
+        for item in model["actions"]
+    ]
+    lines += _table(["Index", "Name", "Meaning"], action_rows, align=["---:", "---", "---"])
+    lines.append("")
 
     lines += _scholarship_lines(section)
 
@@ -1967,9 +2070,29 @@ def _summary_count(summary: Mapping[str, Any] | None, key: str) -> Any:
     return counts.get(key) if isinstance(counts, Mapping) else None
 
 
-def _summary_histogram(summary: Mapping[str, Any] | None) -> str:
-    values = [_summary_count(summary, f"distinct_actions_{count}") for count in (1, 2, 3)]
+def _histogram_text(mapping: Any, *, max_key: int = 4) -> str:
+    if not isinstance(mapping, Mapping):
+        return " / ".join(["\u2014"] * max_key)
+    keys = sorted(str(key) for key in mapping)
+    if keys and all(key.isdigit() for key in keys):
+        top = min(max_key, max(int(key) for key in keys))
+        values = [mapping.get(str(count)) for count in range(1, top + 1)]
+    else:
+        values = [mapping.get(key) for key in keys]
     return " / ".join("\u2014" if value is None else _plain(value) for value in values)
+
+
+def _summary_histogram(summary: Mapping[str, Any] | None) -> str:
+    counts = (summary or {}).get("counts")
+    mapping = {
+        key.removeprefix("distinct_actions_"): value
+        for key, value in (counts or {}).items()
+        if isinstance(key, str) and key.startswith("distinct_actions_") and isinstance(value, (int, float))
+    } if isinstance(counts, Mapping) else {}
+    if not mapping:
+        return "\u2014 / \u2014 / \u2014"
+    top = max(int(key) for key in mapping if key.isdigit())
+    return " / ".join(_plain(mapping.get(str(count))) if mapping.get(str(count)) is not None else "\u2014" for count in range(1, top + 1))
 
 
 def _active_inference_glance_lines(
@@ -1985,7 +2108,7 @@ def _active_inference_glance_lines(
             "Models meeting recorded criteria (seed 0)",
             lambda summary: _plain(_summary_count(summary, "thresholds_passed")),
         ),
-        ("Distinct actions 1 / 2 / 3", _summary_histogram),
+        ("Distinct actions per model", _summary_histogram),
         ("Mean distinct actions", lambda summary: _num(_summary_count(summary, "mean_distinct_actions"))),
         (
             "Mean normalized action entropy",
@@ -2020,7 +2143,7 @@ def _active_inference_glance_lines(
             align=["---", "---:", "---:"],
         ),
         "",
-        "Caveat: these are diagnostics of illustrative 3x3x3 models under seed-0 PyMDP",
+        "Caveat: these are diagnostics of illustrative factored POMDP models under seed-0 PyMDP",
         "rollouts, not empirical validation, forecasts, or tests of any Big Idea. Threshold-guided",
         "refinement is model design: it shows the illustrative policy uses more than one action",
         "and steers observations toward its stated preferences, and nothing about real-world",
@@ -2227,8 +2350,7 @@ def _multiseed_index_lines(robustness: Mapping[str, Any] | None) -> list[str]:
         f"max share {_plain(checks_failed.get('max_action_share'))}, preference gain "
         f"{_plain(checks_failed.get('preference_gain'))}, EFE consistency "
         f"{_plain(checks_failed.get('efe_recomputed'))}. Distinct-action histogram over "
-        f"model-seeds: 1 action {_plain(histogram.get('1'))}, 2 actions {_plain(histogram.get('2'))}, "
-        f"3 actions {_plain(histogram.get('3'))}; means: distinct actions "
+        f"model-seeds: " + _histogram_text(histogram) + f" for 1..{max(3, len(histogram))} actions; means: distinct actions "
         f"{_num(means.get('distinct_actions'))}, normalized action entropy "
         f"{_num(means.get('action_entropy_normalized'))}, max share "
         f"{_num(means.get('max_action_share'))}, preference gain {_signed(means.get('preference_gain'))}, "
@@ -2435,24 +2557,15 @@ def _state_contingency_index_lines(state_contingency: Mapping[str, Any] | None) 
     rows = [
         ["Models", _plain(aggregates.get("models"))],
         ["Grid points per model", _plain(grid_points)],
-        [
-            "Grid-optimal actions per model (1 / 2 / 3)",
-            f"{_plain(opt_hist.get('1'))} / {_plain(opt_hist.get('2'))} / {_plain(opt_hist.get('3'))}",
-        ],
-        [
-            "Best-IG actions per model (1 / 2 / 3)",
-            f"{_plain(ig_hist.get('1'))} / {_plain(ig_hist.get('2'))} / {_plain(ig_hist.get('3'))}",
-        ],
+        ["Grid-optimal actions per model", _histogram_text(opt_hist)],
+        ["Best-IG actions per model", _histogram_text(ig_hist)],
         ["Mean grid-optimal actions", _num(aggregates.get("mean_n_optimal_actions"))],
         [
             "Mean normalized simplex action entropy",
             _num(aggregates.get("mean_simplex_action_entropy_normalized")),
         ],
         ["Mean best-IG actions", _num(aggregates.get("mean_n_best_ig_actions"))],
-        [
-            "Observed distinct actions (1 / 2 / 3)",
-            f"{_plain(obs_hist.get('1'))} / {_plain(obs_hist.get('2'))} / {_plain(obs_hist.get('3'))}",
-        ],
+        ["Observed distinct actions", _histogram_text(obs_hist)],
         [
             "Models with an unused action in seed 0",
             f"{len(unused_codes) if isinstance(unused_codes, list) else 'n/a'} "
@@ -2509,16 +2622,16 @@ def _state_contingency_index_lines(state_contingency: Mapping[str, Any] | None) 
         )
     if isinstance(unused_codes, list) and unused_codes:
         unused_sentence += (
-            f"{len(unused_codes)} models use two actions in seed 0: in {len(unused_never_opt)} the unused "
+            f"{len(unused_codes)} models leave at least one available action unused in seed 0: in {len(unused_never_opt)} an unused "
             "action is never policy-optimal on the grid (a documented dominated foil), and in "
             f"{len(unused_unexercised)} it is grid-optimal somewhere on the simplex but unexercised at seed 0"
             + (f" ({_code_list(unused_unexercised)})" if unused_unexercised else "")
-            + f", while all three actions remain grid-optimal in "
+            + f", while all actions remain grid-optimal in "
             f"{len(aggregates.get('models_with_all_actions_ever_optimal') or [])} models. "
         )
     if isinstance(unexercised_codes, list) and not unexercised_codes:
         m20_note = (
-            " (M20 uses all three actions)"
+            " (M20 exercises all available actions)"
             if _state_model_exercises_all(state_contingency, "M20")
             else ""
         )
@@ -2838,7 +2951,7 @@ def _audit_summary_lines(
         else "Matrix distance is unavailable or some `A`/`B` pairs coincide in this checkout"
     )
     m20_clause = (
-        " M20 exercises all three actions at seed 0 in this evidence."
+        " M20 exercises all available actions at seed 0 in this evidence."
         if _state_model_exercises_all(state_contingency, "M20")
         else ""
     )
@@ -2861,9 +2974,9 @@ def _audit_summary_lines(
             else:
                 n_unexercised_unused += 1
         unused_clause = (
-            f"; {len(unused_codes)} models use two actions at seed 0 ({n_never_unused} leave a never-policy-optimal "
+            f"; {len(unused_codes)} models leave at least one available action unused at seed 0 ({n_never_unused} leave a never-policy-optimal "
             f"action unused and {n_unexercised_unused} leave a grid-optimal action unexercised), an explicit "
-            "structural limit of the illustrative dynamics rather than evidence of three exercised levers in every model."
+            "structural limit of the illustrative dynamics rather than evidence of all levers exercised in every model."
         )
     else:
         unused_clause = "."
@@ -2929,16 +3042,16 @@ def _audit_summary_lines(
                 "",
             ]
     m20_residual = (
-        " M20's key action is reached after remediation;"
+        " M20 exercises all available actions at seed 0;"
         if _state_model_exercises_all(state_contingency, "M20")
         else ""
     )
     lines += [
         "- **Honest residual limitations.** Thresholds and criteria are post-hoc; distinct actions "
         "is implied by the max-share bound at T >= 5 and the EFE check is numerical bookkeeping; "
-        f"{_plain(len(unused_codes))} models use two actions at seed 0 ({n_never_unused} leave a "
-        f"never-policy-optimal foil unused and {n_unexercised_unused} leave a grid-optimal action "
-        f"unexercised);{m20_residual} the one-factor sensitivity screen is "
+        f"{_plain(len(unused_codes))} models leave at least one available action unused at seed 0 "
+        f"({n_never_unused} with a never-policy-optimal unused action and {n_unexercised_unused} "
+        f"leaving a grid-optimal action unexercised);{m20_residual} the one-factor sensitivity screen is "
         "selected, not a global uncertainty analysis; the bootstrap intervals are descriptive of "
         "this fixed authored corpus and exploratory; all models are illustrative hand-authored "
         "priors, not empirical forecasts or tests of any a16z thesis.",
@@ -2956,7 +3069,8 @@ def _state_model_exercises_all(state_contingency: Mapping[str, Any] | None, code
     entry = models.get(code)
     if not isinstance(entry, Mapping):
         return False
-    return int(entry.get("observed_distinct_actions") or 0) == 3 and not entry.get("unused_actions")
+    observed_counts = entry.get("observed_action_counts") or []
+    return bool(observed_counts) and all(int(x) > 0 for x in observed_counts) and not entry.get("unused_actions")
 
 
 def _caveats_lines() -> list[str]:
@@ -2972,8 +3086,8 @@ def _caveats_lines() -> list[str]:
         "at these horizons, `preference_gain > 0` is a near-automatic consequence of maximizing "
         "EU + IG, and the EFE recomputation check verifies bookkeeping. Thresholds were chosen "
         "after seeing v1, so passing them is a design achievement vulnerable to Goodhart effects.",
-        "- **Illustrative models, not empirical forecasts.** Every number describes a coarse "
-        "3x3x3 categorical POMDP with hand-authored illustrative priors. Nothing here is a fitted "
+        "- **Illustrative models, not empirical forecasts.** Every number describes an illustrative "
+        "factored categorical POMDP with hand-authored illustrative priors. Nothing here is a fitted "
         "or calibrated model, an empirical forecast, investment advice, or a test of any a16z "
         "*Big Ideas 2027* thesis.",
         "- **Paired bootstrap is exploratory.** Bootstrap intervals and standardized paired "
@@ -3059,7 +3173,7 @@ def _summary_figure_lines(
         f"**Figure \u2014 Corpus map.** All {total_models} models arranged in two columns "
         f"({part_summary}) and "
         "three section-group panels per column. Each row prints the compact identity `Mxx \u00b7 "
-        "ModelName` followed by `acts/3 \u00b7 H \u00b7 \u0394C` (distinct actions of 3, normalized "
+        "ModelName` followed by `acts/N \u00b7 H \u00b7 \u0394C` (distinct actions of available N, normalized "
         f"action entropy, preference gain in nats). Generated from committed evidence under "
         f"`evidence/models/` and `corpus/ideas.yaml` (GNN {gnn_version}; PyMDP {pymdp_version}); "
         "illustrative model mechanics, not an empirical forecast.",
@@ -3071,7 +3185,7 @@ def _summary_figure_lines(
         "Active inference dashboard",
         "Active inference dashboard: action breadth, concentration, preference gain, and chosen EU vs IG",
         f"**Figure \u2014 Active inference dashboard.** Four panels over all {total_models} models: "
-        "**(a)** distinct actions of 3 with the threshold guide; **(b)** max single-action share with the "
+        "**(a)** distinct actions of available N with the threshold guide; **(b)** max single-action share with the "
         f"{max_share_guide} guide; **(c)** preference gain in nats with the zero guide; **(d)** mean chosen "
         "expected utility EU versus mean chosen state information gain IG, with marker shape and "
         f"colour encoding section group. Generated from seed-0 committed evidence (GNN {gnn_version}; "
@@ -3153,15 +3267,15 @@ def render_ideas_index(
         "",
         "# Ideas \u2014 a16z Big Ideas 2027 as GNN models",
         "",
-        "> **Generated catalog (v3).** This file is generated from [`corpus/ideas.yaml`](../corpus/ideas.yaml),",
-        "> each idea's `section.yaml`, and committed v3 evidence under `evidence/` by",
+        "> **Generated catalog (v6).** This file is generated from [`corpus/ideas.yaml`](../corpus/ideas.yaml),",
+        "> each idea's `section.yaml`, and committed evidence under `evidence/` by",
         "> `scripts/build_repo.py`. Do not edit it by hand. Regenerate with",
         "> `python scripts/build_repo.py`; check drift with `python scripts/build_repo.py --check`.",
         "",
         "All 46 contributions in a16z's *Big Ideas 2027* (Part 1: 21, Part 2: 25) have one",
-        "directory each: a standalone 3x3x3 categorical POMDP (`model.gnn.md`), a structured",
-        "section (`section.yaml`), and a generated overview (`README.md`) with the v3 Active",
-        "Inference reading, instantiated equations, worked t=0 example, and v3 evidence. Each model",
+        "directory each: a standalone factored categorical POMDP (`model.gnn.md`), a structured",
+        "section (`section.yaml`), and a generated overview (`README.md`) with the Active",
+        "Inference reading, instantiated equations, worked t=0 example, and committed evidence. Each model",
         "is an illustrative formalization of the contribution's decision structure, not an",
         "empirical forecast or a test of the thesis (see",
         "[`docs/claims_and_limits.md`](../docs/claims_and_limits.md)).",
@@ -3261,10 +3375,10 @@ def render_ideas_index(
     lines += ["## Catalog", ""]
     lines.append("Rows follow frozen publication order (`M01`\u2013`M46`). Each code links to its")
     lines.append("idea README. The identity table lists attribution, section, and source files; the")
-    lines.append("v3 evidence table lists seed-0 action counts, distinct actions, multi-seed results,")
+    lines.append("evidence table lists seed-0 action counts, distinct actions, multi-seed results,")
     lines.append("grid-optimal actions, and recorded-criteria status (`\u2014` means no evidence entry in")
-    lines.append("this checkout). `Acts v3 (seed 0)` gives action counts in `u0 / u1 / u2` order;")
-    lines.append("`Optimal actions (grid)` gives the number of policy-optimal actions of 3 over the")
+    lines.append("this checkout). `Acts (seed 0)` gives action counts in action-index order;")
+    lines.append("`Optimal actions (grid)` gives the number of policy-optimal actions over the")
     lines.append("uniform belief-simplex grid; `Criteria (seed 0)` uses the calibrated recorded-criteria")
     lines.append("wording (behavioral max-share criterion, preference-gain and EFE-consistency checks,")
     lines.append("and descriptive distinct-actions count; not four independent quality gates).")
@@ -3321,7 +3435,8 @@ def render_ideas_index(
         counts = entry.get("action_counts")
         counts_cell = _action_counts_short(counts) if isinstance(counts, list) else "\u2014"
         distinct = entry.get("distinct_actions")
-        distinct_cell = f"{int(distinct)} / 3" if distinct is not None else "\u2014"
+        n_actions_available = len(counts) if isinstance(counts, list) and counts else _model_n_actions(sections.get(code, {}))
+        distinct_cell = f"{int(distinct)} / {n_actions_available}" if distinct is not None else "\u2014"
         passed = entry.get("thresholds_passed")
         criteria_cell = "met" if passed else "not met" if passed is not None else "\u2014"
         ms_entry = robustness_models.get(code)
@@ -3334,7 +3449,7 @@ def render_ideas_index(
             seeds_met_cell = "\u2014"
         sc_entry = state_models.get(code)
         if isinstance(sc_entry, Mapping) and sc_entry.get("n_optimal_actions") is not None:
-            optimal_cell = f"{_plain(sc_entry.get('n_optimal_actions'))} / 3"
+            optimal_cell = f"{_plain(sc_entry.get('n_optimal_actions'))} / {n_actions_available}"
         else:
             optimal_cell = "\u2014"
         evidence_rows.append(
@@ -3367,8 +3482,8 @@ def render_ideas_index(
         [
             "#",
             "Code",
-            "Acts v3 (seed 0)",
-            "Distinct / 3",
+            "Acts (seed 0)",
+            "Distinct / N",
             "Seeds 0\u20134 met",
             "Optimal actions (grid)",
             "Criteria (seed 0)",
@@ -3382,7 +3497,7 @@ def render_ideas_index(
         "",
         "Each idea directory `ideas/Mxx_<slug>/` contains:",
         "",
-        "- `README.md` \u2014 generated v3 overview of the contribution and its model: metadata,",
+        "- `README.md` \u2014 generated overview of the contribution and its model: metadata,",
         "  six-panel figure with short alt text and full caption, auto-numbered instantiated",
         "  equations, worked two-step (t = 0 policy, t = 1 update) example, Active Inference reading, v3 evidence",
         "  (seed-0 official rollout, v1 baseline contrast, multi-seed robustness, state contingency,",
@@ -3413,8 +3528,9 @@ def render_ideas_index(
         "value, policy reading) \u2192 \"active inference evidence (v3)\" (seed-0 rollout, baseline",
         "contrast, multi-seed robustness, state contingency, scale-free payoff, sensitivity) \u2192",
         "\"idea and request\" (thesis, request or prediction, verbatim source excerpt, mechanism,",
-        "bottleneck) \u2192 \"GNN model\" (decision maker, three hidden states, three observations,",
-        "three actions, preference/dynamics/prior, key tradeoff, horizon) \u2192",
+        "bottleneck) \u2192 \"GNN model\" (decision maker, factored state factors and observation",
+        "modalities with levels, custom situation elements, actions, habit and preference/dynamics/prior,",
+        "key tradeoff, horizon) \u2192",
         "\"interoperability\" (consumed and exposed signal ports) \u2192 \"evaluation signals\" (what",
         "would support or count against the thesis if tested) \u2192 \"assumptions and limits\" \u2192",
         "evidence paths.",

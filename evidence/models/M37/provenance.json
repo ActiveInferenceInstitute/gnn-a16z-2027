@@ -1,37 +1,37 @@
 {
   "code": "M37",
   "model_file": "ideas/M37_experiencemaxxing/model.gnn.md",
-  "model_file_sha256": "9427b403b259122b1616c6b61a64b6dce0d082dd98e0b86a26e183fe663271a6",
+  "model_file_sha256": "5ff20756f1465c54efb8f466dcc9a44f282c0cbc09e3c800cdb8853cf3558d63",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
+    "num_states": 6,
+    "num_observations": 6,
     "num_actions": 3,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
         3,
-        3,
-        3
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
         3
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Experience-Seeking_Consumer_Choice_pymdp.py",
-    "artifact_sha256": "54ae6e017358aa9ab87cb2620f6c9933745cbc7a98f4372da11a74f8eae847e7",
+    "artifact_sha256": "41d99d03116a3d7be2944bc426bfe4cdc209be7bee3c1362f4881e11c55f0adb",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0083,
-    "artifact_sha256": "54ae6e017358aa9ab87cb2620f6c9933745cbc7a98f4372da11a74f8eae847e7",
+    "runtime_seconds": 8.6422,
+    "artifact_sha256": "41d99d03116a3d7be2944bc426bfe4cdc209be7bee3c1362f4881e11c55f0adb",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

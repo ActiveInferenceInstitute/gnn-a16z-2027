@@ -1,54 +1,54 @@
 {
   "code": "M14",
   "model_file": "ideas/M14_model-the-scientist/model.gnn.md",
-  "model_file_sha256": "63424b58b7d6514b24847d5a2ab09a0201bc45eefb7c2a88dd4b8a715bcd2c09",
+  "model_file_sha256": "237ef0f95caf2713e3048d354f8233ee607a0d822c964febc7aaeb45461cc5f0",
   "gnn_validation": {
     "ok": true,
     "valid": true,
     "compliance": "compliance",
     "compliant": true,
-    "variables_count": 12,
-    "connections_count": 11,
+    "variables_count": 14,
+    "connections_count": 16,
     "envelope_status": "success",
     "error": null
   },
   "extract": {
     "ok": true,
-    "num_states": 3,
-    "num_observations": 3,
-    "num_actions": 3,
+    "num_states": 6,
+    "num_observations": 6,
+    "num_actions": 4,
     "matrix_shapes": {
       "A_matrix": [
-        3,
-        3
+        6,
+        6
       ],
       "B_matrix": [
-        3,
-        3,
-        3
+        4,
+        6,
+        6
       ],
       "C_vector": [
-        3
+        6
       ],
       "D_vector": [
-        3
+        6
       ],
       "E_vector": [
-        3
+        4
       ]
     }
   },
   "render": {
     "ok": true,
     "artifact_filename": "Scientist-Trace_R_D_Learner_pymdp.py",
-    "artifact_sha256": "6ecbcb4802666c06a90d95e0c38851a9a9107e555177f340bfce45d91d5db05c",
+    "artifact_sha256": "5d7c534ff33ad99ad0d35ce93333bd3d457e3c02dbd2adeb2e79db03ff78e2db",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.0636,
-    "artifact_sha256": "6ecbcb4802666c06a90d95e0c38851a9a9107e555177f340bfce45d91d5db05c",
+    "runtime_seconds": 40.206,
+    "artifact_sha256": "5d7c534ff33ad99ad0d35ce93333bd3d457e3c02dbd2adeb2e79db03ff78e2db",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

@@ -114,7 +114,7 @@ def _make_active_reading(number: int) -> dict:
 
 def _make_section(number: int, **overrides: object) -> dict:
     section: dict = {
-        "schema_version": "1.0",
+        "schema_version": "2.0",
         **_make_meta(number),
         "thesis": f"Thesis for synthetic idea {number:02d} stated in enough words.",
         "request_or_prediction": f"Request or prediction for synthetic idea {number:02d} with enough detail.",
@@ -163,23 +163,43 @@ def _make_section(number: int, **overrides: object) -> dict:
         },
         "gnn_model": {
             "name": _model_name(number),
-            "model_class": "categorical_pomdp_3x3x3",
+            "model_class": "factored_categorical_pomdp",
             "decision_maker": f"Synthetic decision maker for idea {number:02d}.",
             "hidden_states": [
                 {
-                    "index": index,
-                    "name": f"Hidden state {index}",
-                    "meaning": f"Meaning of hidden state {index} for idea {number:02d}.",
-                }
-                for index in range(3)
+                    "index": 0,
+                    "gnn_name": "s_factor_a",
+                    "name": "Factor A",
+                    "size": 2,
+                    "levels": ["low", "high"],
+                    "meaning": f"Meaning of state factor A for idea {number:02d}.",
+                },
+                {
+                    "index": 1,
+                    "gnn_name": "s_factor_b",
+                    "name": "Factor B",
+                    "size": 2,
+                    "levels": ["early", "late"],
+                    "meaning": f"Meaning of state factor B for idea {number:02d}.",
+                },
             ],
             "observations": [
                 {
-                    "index": index,
-                    "name": f"Observation {index}",
-                    "meaning": f"Meaning of observation {index} for idea {number:02d}.",
-                }
-                for index in range(3)
+                    "index": 0,
+                    "gnn_name": "o_mode_a",
+                    "name": "Mode A",
+                    "size": 2,
+                    "levels": ["weak", "strong"],
+                    "meaning": f"Meaning of observation modality A for idea {number:02d}.",
+                },
+                {
+                    "index": 1,
+                    "gnn_name": "o_mode_b",
+                    "name": "Mode B",
+                    "size": 2,
+                    "levels": ["absent", "present"],
+                    "meaning": f"Meaning of observation modality B for idea {number:02d}.",
+                },
             ],
             "actions": [
                 {
@@ -189,11 +209,21 @@ def _make_section(number: int, **overrides: object) -> dict:
                 }
                 for index in range(3)
             ],
-            "preference": f"Preference ordering over observations for idea {number:02d}.",
-            "dynamics": f"Dynamics description for idea {number:02d} with enough detail.",
-            "prior": f"Prior description for idea {number:02d}.",
+            "preference": f"Preference ordering over modality outcomes for idea {number:02d}.",
+            "dynamics": f"Factor transition dynamics description for idea {number:02d} with enough detail.",
+            "prior": f"Factor prior description for idea {number:02d}.",
+            "habit": f"Action habit prior description for idea {number:02d} with enough detail.",
             "key_tradeoff": f"Key tradeoff description for idea {number:02d}.",
             "horizon": 12,
+            "custom_elements": [
+                {
+                    "name": f"Fixture element {index} for idea {number:02d}",
+                    "kind": kind,
+                    "description": f"Fixture custom element {index} for synthetic idea {number:02d}.",
+                    "gnn_mapping": "Maps to s_factor_a and o_mode_a likelihood entries.",
+                }
+                for index, kind in enumerate(("state_mechanism", "observation_signal", "action_lever", "threshold"))
+            ],
         },
         "interoperability": {
             "consumes": [
@@ -1428,7 +1458,7 @@ def test_render_idea_readme_is_deterministic_and_complete_without_evidence() -> 
 
     expected_fragments = [
         "# M01 \u2014 Synthetic idea 01",
-        "**Generated file (v3 catalog).**",
+        "**Generated file (v6 catalog).**",
         "[Formalisms](../../docs/formalisms.md)",
         "[Robustness](../../docs/robustness_analysis.md)",
         "[State contingency](../../docs/state_contingency_analysis.md)",
@@ -1452,7 +1482,7 @@ def test_render_idea_readme_is_deterministic_and_complete_without_evidence() -> 
         "**D**",
         "**E**",
         "**F**",
-        "s0 = Hidden state 0",
+        "s0\u2013s3 = joint states over s_factor_a(2: low/high) \u00d7 s_factor_b(2: early/late)",
         "u2 = Action 2",
         "[PNG](../../manuscript/figures/models/M01.png)",
         "[vector PDF](../../manuscript/figures/models_pdf/M01.pdf)",
@@ -1492,8 +1522,9 @@ def test_render_idea_readme_is_deterministic_and_complete_without_evidence() -> 
         "### Bottleneck",
         "## GNN model",
         "[`model.gnn.md`](model.gnn.md)",
-        "### Hidden states (`s`)",
-        "### Observations (`o`)",
+        "### Hidden state factors (`s`)",
+        "### Observation modalities (`o`)",
+        "### Custom situation elements",
         "### Actions (`u`)",
         "## Interoperability",
         "### Consumes",
@@ -1598,7 +1629,7 @@ def test_render_idea_readme_includes_full_v3_evidence() -> None:
 
     # Multi-seed robustness table and calibrated wording.
     assert "Meets recorded criteria on 5/5 seeds (seeds 0\u20134; passes_all_seeds = yes)" in text
-    assert "| Seed | Action counts (u0 / u1 / u2) | Distinct |" in text
+    assert "| Seed | Action counts | Distinct |" in text
     assert "| 4 | 4 / 4 / 4 | 3 | 1.000 | +0.281 | 0.333 | met |" in text
 
     # State contingency, scale-free, sensitivity.
@@ -1666,7 +1697,7 @@ def test_render_idea_readme_reports_multiseed_sensitivity_and_unused_action() ->
     assert "preference gain -0.123" in text
     assert "The other 6 perturbation(s) preserved the recorded criteria." in text
     assert "unused in seed 0: u2 (Action 2)" in text
-    assert "This model uses two of the three actions in its seed-0 rollout" in text
+    assert "This model uses 2 of 3 actions in its seed-0 rollout" in text
     assert "vector PDF not built in this checkout" in text
 
 
@@ -1712,8 +1743,8 @@ def test_markdown_tables_escape_pipes_and_collapse_newlines(tmp_path: Path) -> N
 
     hidden_row = next(line for line in text.splitlines() if "State \\| zero variant" in line)
     hidden_cells = _split_row(hidden_row)
-    assert len(hidden_cells) == 3
-    assert hidden_cells == ["0", "State \\| zero variant", "Meaning \\| pipe wrapped"]
+    assert len(hidden_cells) == 6
+    assert hidden_cells == ["0", "`s_factor_a`", "State \\| zero variant", "2", "low / high", "Meaning \\| pipe wrapped"]
 
     port_row = next(line for line in text.splitlines() if "Upstream \\| signal split" in line)
     port_cells = _split_row(port_row)
@@ -1931,7 +1962,7 @@ def test_real_corpus_index_includes_all_46_planned_codes_and_names(tmp_path: Pat
     assert "The interoperability results file is not present in this checkout" in index
     assert "The worked-examples summary is not present in this checkout" in index
     assert "not built in this checkout" in index
-    assert "| Distinct / 3 |" in index
+    assert "| Distinct / N |" in index
     assert "| Optimal actions (grid) |" in index
     readme = (root / "ideas" / "M01_cost-down-everything" / "README.md").read_text(encoding="utf-8")
     assert "is not built in this" in readme
@@ -2014,7 +2045,7 @@ def test_index_renders_v3_sections_figures_columns_and_calibrated_wording(tmp_pa
     assert "## Active inference at a glance" in index
     assert "| Models evaluated | 46 | 46 |" in index
     assert "| Models meeting recorded criteria (seed 0) | 6 | 46 |" in index
-    assert "| Distinct actions 1 / 2 / 3 | 20 / 26 / 0 | 0 / 23 / 23 |" in index
+    assert "| Distinct actions per model | 20 / 26 / 0 | 0 / 23 / 23 |" in index
     assert "not empirical validation" in index
     assert "retains the label" in index and "`v2_refined`" in index
 
@@ -2040,8 +2071,8 @@ def test_index_renders_v3_sections_figures_columns_and_calibrated_wording(tmp_pa
 
     assert "### State contingency (belief-simplex grid)" in index
     assert "| Grid points per model | 231 |" in index
-    assert "| Grid-optimal actions per model (1 / 2 / 3) | 0 / 23 / 23 |" in index
-    assert "| Best-IG actions per model (1 / 2 / 3) | 0 / 0 / 46 |" in index
+    assert "| Grid-optimal actions per model | 0 / 23 / 23 |" in index
+    assert "| Best-IG actions per model | 0 / 0 / 46 |" in index
     assert "| Models with an unexercised grid-optimal action | 0 (none) |" in index
     assert "M20 now uses all three actions" not in index
 
@@ -2116,13 +2147,13 @@ def test_index_renders_v3_sections_figures_columns_and_calibrated_wording(tmp_pa
         "Files",
     ]
     evidence_header = next(
-        line for line in index.splitlines() if line.startswith("| # | Code | Acts v3 (seed 0)")
+        line for line in index.splitlines() if line.startswith("| # | Code | Acts (seed 0)")
     )
     assert _split_row(evidence_header) == [
         "#",
         "Code",
-        "Acts v3 (seed 0)",
-        "Distinct / 3",
+        "Acts (seed 0)",
+        "Distinct / N",
         "Seeds 0\u20134 met",
         "Optimal actions (grid)",
         "Criteria (seed 0)",
@@ -2214,8 +2245,8 @@ def test_index_without_evidence_fails_default_and_renders_dev_notes(tmp_path: Pa
     index = (root / "ideas" / "README.md").read_text(encoding="utf-8")
     assert "## Active inference at a glance" in index
     assert "Active Inference summaries are not present in this" in index
-    assert "| Distinct actions 1 / 2 / 3 |" not in index
-    assert "| Distinct / 3 |" in index
+    assert "| Distinct actions per model |" not in index
+    assert "| Distinct / N |" in index
     assert "not built in this checkout" in index
     assert "[![Corpus map" not in index
     identity_row = _split_row(
@@ -2481,7 +2512,7 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
 
     m01 = (REPO_ROOT / "ideas" / "M01_cost-down-everything" / "README.md").read_text(encoding="utf-8")
     for fragment in (
-        "**Generated file (v3 catalog).**",
+        "**Generated file (v6 catalog).**",
         "\\text{(M01.1)}",
         "\\text{(M01.5)}",
         "Worked two-step example (t = 0 policy, t = 1 belief update)",
@@ -2490,7 +2521,6 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
         "State contingency (belief-simplex grid)",
         "Scale-free payoff",
         "Scholarship and modeling rationale",
-        "Recorded criteria were not met under 1 of 7 seed-0 one-factor perturbations",
         "[vector PDF](../../manuscript/figures/models_pdf/M01.pdf)",
     ):
         assert fragment in m01, fragment
@@ -2498,7 +2528,7 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
     assert "PASS (4 of 4 checks)" not in m01
 
     m20 = (REPO_ROOT / "ideas" / "M20_ai-mathematical-modeling" / "README.md").read_text(encoding="utf-8")
-    assert "| Action counts (seed 0) | u0 Hand-formulate from experience = 6; u1 AI-generate alternatives = 3; u2 Stress-test against the problem = 1 |" in m20
+    assert "| Action counts (seed 0) | u0 Hand-formulate from experience = 4; u1 AI-generate alternatives = 3; u2 Stress-test against problem = 3 |" in m20
     assert "unused in seed 0: none" in m20
 
     index = (REPO_ROOT / "ideas" / "README.md").read_text(encoding="utf-8")
@@ -2507,20 +2537,20 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
         "Meets recorded criteria on 46/46 models across every seed",
         "230/230 model-seeds passed",
         "Seed-0 action+observation traces number 46 distinct across 46 models",
-        "minimum `max(|ΔA|,|ΔB|) = 0.18`",
+        "minimum `max(|\u0394A|,|\u0394B|) = 0.17`",
         "| `baseline` | 184/184 | 46/46 |",
-        "| `c_scale_0.5` | 183/184 | 45/46 | M01 (max_action_share) |",
-        "| `c_scale_1.5` | 184/184 | 46/46 | \u2014 |",
-        "| `b_mix_uniform_0.2` | 183/184 | 45/46 | M09 (max_action_share) |",
-        "| `a_mix_uniform_0.2` | 177/184 | 40/46 | M09 (max_action_share); M14 (preference_gain);",
-        "| Grid-optimal actions per model (1 / 2 / 3) | 0 / 11 / 35 |",
-        "| Models with an unexercised grid-optimal action | 8 (M01, M07, M10, M12, M19, M23, M32\u2013M33) |",
-        "M20 exercises all three actions at seed 0 in this evidence",
+        "| `c_scale_0.5` | 181/184 | 43/46 |",
+        "| `c_scale_1.5` | 184/184 | 46/46 |",
+        "| `b_mix_uniform_0.2` | 183/184 | 45/46 |",
+        "| `a_mix_uniform_0.2` | 179/184 | 41/46 |",
+        "| Grid-optimal actions per model | 0 / 15 / 24 / 7 |",
+        "| Models with an unexercised grid-optimal action | 10 (M01, M03\u2013M05, M08, M26, M29, M41, M43, M46) |",
+        "M20 exercises all available actions at seed 0 in this evidence",
         "coverage 46/46 models",
-        "| `default` | 24 | 0\u20137 | 0.0915 |",
+        "| `default` | 24 | 0\u20137 | 0.1066 |",
         "committed_default_matches = yes",
-        "Maximum absolute neg-EFE error against PyMDP float32 output = 3.04e-07",
-        "maximum absolute policy-posterior probability error = 5.89e-07",
+        "Maximum absolute neg-EFE error against PyMDP float32 output = 4.07e-07",
+        "maximum absolute policy-posterior probability error = 1.26e-06",
         "[`docs/red_team_models.md`](../docs/red_team_models.md)",
         "[`docs/red_team_science.md`](../docs/red_team_science.md)",
         "[`docs/red_team_paper.md`](../docs/red_team_paper.md)",
@@ -2533,7 +2563,7 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
         "[`docs/visualization.md`](../docs/visualization.md)",
         "### Baseline v1 \u2192 v3 seed-0 tradeoffs and scale-free metrics",
         "| 1 | [M01](M01_cost-down-everything/README.md) | Cost-Down Learning Curve |",
-        "| 1 | [M01](M01_cost-down-everything/README.md) | 0 / 8 / 4 | 2 / 3 | 5/5 | 3 / 3 | met |",
+        "| 1 | [M01](M01_cost-down-everything/README.md) | 0 / 9 / 2 / 1 | 3 / 4 | 5/5 | 4 / 4 | met |",
     ):
         assert fragment in index, fragment
     assert "4/4 independent quality gates" not in index

@@ -2,27 +2,37 @@
   "code": "M02",
   "model_name": "Atoms-in-the-Loop Hardware Studio",
   "gnn_valid": true,
-  "variables": 12,
-  "connections": 11,
-  "parsed_num_states": 3,
-  "parsed_num_observations": 3,
-  "parsed_num_actions": 3,
+  "variables": 17,
+  "connections": 20,
+  "parsed_num_states": 12,
+  "parsed_num_observations": 12,
+  "parsed_num_actions": 4,
   "rendered": true,
   "executed": true,
   "simulation_success": true,
   "num_timesteps": 14,
   "observation_counts": [
-    6,
-    4,
-    4
-  ],
-  "action_counts": [
-    4,
-    5,
+    2,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    3,
+    0,
+    1,
+    0,
     5
   ],
-  "mean_variational_free_energy": 1.0308278458459037,
-  "mean_neg_efe": 0.11380596742743537,
+  "action_counts": [
+    0,
+    5,
+    4,
+    5
+  ],
+  "mean_variational_free_energy": 2.1257802077702115,
+  "mean_neg_efe": 1.0514332266258342,
   "all_beliefs_valid": true,
-  "runtime_seconds": 2.5273
+  "runtime_seconds": 10.2328
 }

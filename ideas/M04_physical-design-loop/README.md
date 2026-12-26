@@ -2,9 +2,9 @@
 
 # M04 — The next killer model use case is physical design
 
-> **Generated file (v3 catalog).** This page is generated from [`section.yaml`](section.yaml),
+> **Generated file (v6 catalog).** This page is generated from [`section.yaml`](section.yaml),
 > frozen corpus metadata in [`corpus/ideas.yaml`](../../corpus/ideas.yaml), and committed
-> v3 evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
+> evidence under [`evidence/`](../../evidence/) by `scripts/build_repo.py`, including
 > auto-numbered instantiated equations, a worked two-step example, the Active Inference
 > reading, and v3 robustness/state-contingency/scale-free diagnostics. Do not edit it by hand:
 > edit `section.yaml` (and `model.gnn.md` for GNN matrices), regenerate evidence, then rerun
@@ -33,7 +33,7 @@
 
 ![Model 4 (M04) — Physical Design Verification Loop: six-panel evidence figure](../../manuscript/figures/models/M04.png)
 
-**Model 4 (M04) — Physical Design Verification Loop.** Six-panel evidence figure for the Big Idea “The next killer model use case is physical design” (Shangda Xu; Intelligence Gets Physical), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M04/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — likelihood `A[o,s]`; **B** — dynamics `B[u,s′,s]` (action slices u0–u2; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0 = Unverified design; s1 = Digitally verified design; s2 = Physically validated prototype; o0 = Verification failures; o1 = Digital checks pass; o2 = Physical test confirms; u0 = Run AI edit-and-check CAD loop; u1 = Run simulation and world model; u2 = Build, measure, and test. The model is a coarse illustrative 3×3×3 categorical POMDP with hand-authored priors, not an empirical forecast, fitted model, or test of the a16z thesis.
+**Model 4 (M04) — Physical Design Verification Loop.** Six-panel evidence figure for the Big Idea “The next killer model use case is physical design” (Shangda Xu; Intelligence Gets Physical), generated from the committed illustrative matrices and seed-0 PyMDP rollout in `evidence/models/M04/` (GNN 2026.12.16; PyMDP 1.0.5). Panels: **A** — joint likelihood `A[o,s]` composed from 3 observation modalities; **B** — joint dynamics `B[u,s′,s]` composed from 2 state factors (4 action slices u0–u3; rows next state s′, columns previous state s; each column sums to 1); **C** — log-preference `C[o]`, initial prior `D[s]`, and habit prior `E[u]`; **D** — closed-loop posterior beliefs `q(s_t)` with aligned true-state, observation, and chosen-action strips; **E** — chosen expected utility EU and expected state information gain IG with maximum policy posterior probability max π; **F** — diagnostics (action counts, distinct actions, normalized action entropy H, max single-action share, preference gain ΔC, mean chosen EU/IG, mean policy entropy and max policy probability, belief entropy initial → final, EFE recomputation max abs error, and recorded design-criteria status). Abbreviations: EU, expected utility; IG, expected state information gain; EFE, expected free energy in the PyMDP 1.0 neg-EFE convention (`neg-EFE = EU + IG`); H, normalized Shannon entropy; ΔC, preference gain in nats; max π, maximum policy posterior probability. Short codes in the figure map to the model-card labels: s0–s11 = joint states over s_verification_stage(3: unverified_design/digitally_verified/physically_validated) × s_rules_and_physical_base(4: incomplete_stable/incomplete_nondeterministic/spelled_out_stable/spelled_out_nondeterministic); o0–o11 = joint observations over o_verification_readout(3: rule_failures/digital_checks_pass/physical_test_confirms) × o_rule_audit_signal(2: rules_ambiguous/rules_spelled_out) × o_prototype_yield(2: prototype_fails_variance/working_prototype_measured); u0 = Edit and check CAD loop; u1 = Codify design rules; u2 = Simulate with world model; u3 = Build, measure, and test. The model is an illustrative factored categorical POMDP with hand-authored priors and custom elements, not an empirical forecast, fitted model, or test of the a16z thesis.
 
 [PNG](../../manuscript/figures/models/M04.png) · [vector PDF](../../manuscript/figures/models_pdf/M04.pdf) · [Visualization format](../../docs/visualization.md)
 
@@ -45,14 +45,14 @@ These equations instantiate the shared family definitions for this model from `e
 
 These equations instantiate the shared family definitions for **M04: Physical Design Verification Loop** at the recorded or supplied belief $q_0$; they are not a fitted model-specific law. The policy precision is $\gamma = 16$.
 
-*Index legend:* `s_0 = Unverified design`; `s_1 = Digitally verified design`; `s_2 = Physically validated prototype`; `o_0 = Verification failures`; `o_1 = Digital checks pass`; `o_2 = Physical test confirms`; `u_0 = Run AI edit-and-check CAD loop`; `u_1 = Run simulation and world model`; `u_2 = Build, measure, and test`
+*Index legend:* `s_verification_stage (Verification stage, 3 levels)`; `s_rules_and_physical_base (Rules and physical variance base, 4 levels)`; `o_verification_readout (Verification readout, 3 levels)`; `o_rule_audit_signal (Rule audit signal, 2 levels)`; `o_prototype_yield (Prototype yield signal, 2 levels)`; `u_0 = Edit and check CAD loop`; `u_1 = Codify design rules`; `u_2 = Simulate with world model`; `u_3 = Build, measure, and test`
 
 **M04.1 Prediction and observation prediction.**
 
-At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Run AI edit-and-check CAD loop`, `Run simulation and world model`, and `Build, measure, and test`.
+At the evaluation belief $q_0$ over 12 joint states, action $u$ first predicts the next hidden state and then the observation. The 4 actions are `Edit and check CAD loop`, `Codify design rules`, `Simulate with world model`, and `Build, measure, and test`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.73523, 0.230635, 0.0341357)
+q_{u}(s') = \sum_{s=0}^{11} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{11} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.3908, 0.1552, 0.0455, \ldots, 0.001716, 0.0009598) \;[12 entries]
 \qquad \text{(M04.1)}
 $$
 
@@ -61,16 +61,16 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.56, 0.31, 0.13)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{11} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{11} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{11} A[o_t,s']\sum_{s_{t-1}=0}^{11} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.2661, 0.1035, 0.1371, \ldots, 0.03182, 0.01238) \;[12 entries]
 \qquad \text{(M04.2)}
 $$
 
 **M04.3 Expected utility.**
 
-The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
+The log-preference vector $C$ ranks the 12 joint observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.25, 0.05, 1.55)
+EU(u) = \sum_{o=0}^{11} q_u(o)\,C[o], \qquad C = (-1.8, -1.15, -1.2, -0.55, -0.35, 0.3, 0.25, 0.9, 1.35, 2, 1.95, 2.6)
 \qquad \text{(M04.3)}
 $$
 
@@ -79,7 +79,7 @@ $$
 This is the mutual information between the predicted next state and the predicted observation under action $u$; zero-probability terms contribute 0.
 
 $$
-IG(u) = \sum_{s'=0}^{2}\sum_{o=0}^{2} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
+IG(u) = \sum_{s'=0}^{11}\sum_{o=0}^{11} q_u(s')\,A[o,s']\,\ln\!\left(\frac{A[o,s']}{q_u(o)}\right)
 \qquad \text{(M04.4)}
 $$
 
@@ -88,24 +88,25 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.44, 0.3, 0.26)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{3} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.32, 0.2, 0.22, 0.26)
 \qquad \text{(M04.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Verification failures” (index 0, C = -1.250); the prior is `D = (0.5600, 0.3100, 0.1300)` and the posterior after that observation is `q0 = (0.7352, 0.2306, 0.0341)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.286. Values are copied from [`evidence/worked_examples/M04.json`](../../evidence/worked_examples/M04.json).
+At `t = 0` the observation is `o4` — “digital_checks_pass × rules_ambiguous × prototype_fails_variance” (index 4, C = -0.350); the prior is `D = (0.2661, 0.1035, 0.1371, 0.0533, 0.1473, 0.0573, 0.0759, 0.0295, 0.0618, 0.0240, 0.0318, 0.0124)` and the posterior after that observation is `q0 = (0.3908, 0.1552, 0.0455, 0.0177, 0.2186, 0.1024, 0.0183, 0.0077, 0.0262, 0.0151, 0.0017, 0.0010)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.281. Values are copied from [`evidence/worked_examples/M04.json`](../../evidence/worked_examples/M04.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **u0 — Run AI edit-and-check CAD loop** (selected) | (0.256, 0.630, 0.113) | (0.382, 0.429, 0.189) | -0.162 | +0.084 | -0.079 | 0.440 | 0.4724 | yes (max \|Δ\| = 5.34e-07) |
-| u1 — Run simulation and world model | (0.520, 0.311, 0.168) | (0.438, 0.369, 0.192) | -0.231 | +0.124 | -0.107 | 0.300 | 0.2055 | yes (max \|Δ\| = 2.71e-07) |
-| u2 — Build, measure, and test | (0.566, 0.224, 0.210) | (0.441, 0.352, 0.207) | -0.212 | +0.142 | -0.070 | 0.260 | 0.3220 | yes (max \|Δ\| = 2.63e-07) |
+| u0 — Edit and check CAD loop | (0.130, 0.065, 0.028, 0.014, 0.350, 0.177, 0.073, 0.036, 0.070, 0.037, 0.014, 0.007) | (0.176, 0.056, 0.069, 0.030, 0.226, 0.099, 0.093, 0.051, 0.078, 0.055, 0.036, 0.031) | -0.095 | +0.286 | +0.191 | 0.320 | 0.0024 | yes (max \|Δ\| = 2.27e-08) |
+| **u1 — Codify design rules** (selected) | (0.055, 0.027, 0.145, 0.072, 0.091, 0.046, 0.237, 0.120, 0.038, 0.020, 0.097, 0.051) | (0.093, 0.032, 0.145, 0.071, 0.100, 0.049, 0.159, 0.107, 0.041, 0.038, 0.075, 0.090) | +0.209 | +0.387 | +0.597 | 0.200 | 0.9739 | yes (max \|Δ\| = 7.51e-08) |
+| u2 — Simulate with world model | (0.237, 0.117, 0.065, 0.032, 0.181, 0.093, 0.047, 0.024, 0.108, 0.057, 0.027, 0.014) | (0.219, 0.050, 0.088, 0.030, 0.202, 0.074, 0.084, 0.042, 0.076, 0.061, 0.036, 0.037) | -0.172 | +0.383 | +0.211 | 0.220 | 0.0022 | yes (max \|Δ\| = 1.89e-08) |
+| u3 — Build, measure, and test | (0.237, 0.117, 0.087, 0.042, 0.120, 0.062, 0.042, 0.021, 0.134, 0.070, 0.045, 0.024) | (0.211, 0.047, 0.097, 0.032, 0.181, 0.066, 0.084, 0.043, 0.078, 0.070, 0.042, 0.049) | -0.095 | +0.437 | +0.342 | 0.260 | 0.0215 | yes (max \|Δ\| = 2.13e-07) |
 
-Highest policy probability at t = 0: u0 — Run AI edit-and-check CAD loop, `q(π=u0) = 0.4724`, with EU = -0.162, IG = +0.084, and neg-EFE = -0.079 (neg-EFE = EU + IG).
-Sampled action at t = 0: u0 — Run AI edit-and-check CAD loop (matches highest-probability action: yes). Max |Δneg-EFE| = 9.43e-08; max |Δq(π)| = 5.34e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Codify design rules, `q(π=u1) = 0.9739`, with EU = +0.209, IG = +0.387, and neg-EFE = +0.597 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Codify design rules (matches highest-probability action: yes). Max |Δneg-EFE| = 2.13e-07; max |Δq(π)| = 8.03e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u0` (“Run AI edit-and-check CAD loop”) and observation `o0` (“Verification failures”), the predicted next state is `p1 = (0.2563, 0.6304, 0.1133)`, the unnormalized update is `(0.1538, 0.2143, 0.0136)`, and the posterior is `q1 = (0.4028, 0.5615, 0.0356)`. PyMDP's committed `simulation.beliefs[1]` is `(0.4028, 0.5615, 0.0356)`, with maximum absolute error 2.03e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Codify design rules”) and observation `o0` (“rule_failures × rules_ambiguous × prototype_fails_variance”), the predicted next state is `p1 = (0.0555, 0.0274, 0.1455, 0.0717, 0.0913, 0.0463, 0.2372, 0.1198, 0.0378, 0.0197, 0.0973, 0.0505)`, the unnormalized update is `(0.0238, 0.0136, 0.0153, 0.0085, 0.0118, 0.0082, 0.0054, 0.0033, 0.0013, 0.0012, 0.0005, 0.0004)`, and the posterior is `q1 = (0.2554, 0.1454, 0.1641, 0.0911, 0.1270, 0.0874, 0.0580, 0.0359, 0.0142, 0.0123, 0.0050, 0.0042)`. PyMDP's committed `simulation.beliefs[1]` is `(0.2554, 0.1454, 0.1641, 0.0911, 0.1270, 0.0874, 0.0580, 0.0359, 0.0142, 0.0123, 0.0050, 0.0042)`, with maximum absolute error 4.64e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the joint state-by-observation IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +116,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-Verification status is hidden: spelled-out CAD checks pass unverified designs 0.32 of the time through rule gaps, non-determinism and noisy checks make digitally verified s1 emit failures 0.34 of the time, and physical tests are noisy. Belief over unverified, digitally verified, and physically validated states must be updated from failures, digital passes, and physical confirmations.
+Verification stage, rule coverage, and physical variance are hidden: unverified designs can pass digital checks through rule gaps (o1 false positives in A_verification_readout), digitally verified designs can fail due to non-determinism, and the uncontrolled physical-variance factor adds persistent noise. Joint belief spans 12 combinations of s_verification_stage and s_rules_and_physical_base.
 
 ### Epistemic value
 
-Build-measure-test outcomes are noisy but can separate unverified, digitally verified, and physically validated designs, while simulation from partial verification tests physical-risk hypotheses and CAD checks test rule hypotheses. Exact IG, EU, neg-EFE, and t=0/t=1 worked values are generated from the committed matrices in evidence/worked_examples/M04.json and evidence, not hard-coded here.
+CAD edit-check and rule codification test the rule side, simulation tests physical risks from partial verification, and build-measure-test tests physical survival under non-determinism; rule-audit and prototype-yield modalities separate missing rules from true physical failure. Exact IG/EU values are generated in evidence, not hard-coded here.
 
 ### Pragmatic value
 
-C = (-1.25, 0.05, 1.55) makes physical confirmation the dominant valuable observation, digital passes only slight positive value (0.05), and failures costly. The rotated transition design makes CAD edit-check the expected-utility leader from pure s0, build-measure-test from digitally verified s1, and calibrated simulation from physically validated s2; exact decompositions are generated in evidence/worked_examples/M04.json and evidence.
+C_verification_readout=(-1.40,0.05,1.75), C_rule_audit_signal=(-0.20,0.40), and C_prototype_yield=(-0.20,0.45) sum across modalities, strongly valuing physical test confirmation over digital passes. Exact decompositions are generated in evidence.
 
 ### Policy reading
 
-Intended loop behavior is CAD edit-check from unverified s0, build-measure-test from digitally verified s1, and simulation at the validated frontier s2, with switching driven by inferred verification stage rather than a fixed cycle. All three levers are exercised on the default seed-0 rollout and all five seeds 0-4 pass the recorded criteria; each lever carries a named failure mode at the wrong stage. Noisy physical readouts can keep posterior entropy high, so entropy reduction is not claimed; exact traces and metrics are generated in evidence, not hand-coded here.
+Contingent policy should edit-check and codify rules on unverified designs, use simulation to catch physical risks before expensive builds, and commit to build-measure-test when digitally verified; repeated edits or builds at the validated frontier can churn or regress under non-determinism. Exact seed traces and metrics belong to generated evidence.
 
 ## Active inference evidence (v3)
 
@@ -135,20 +136,20 @@ Intended loop behavior is CAD edit-check from unverified s0, build-measure-test 
 
 | Diagnostic | Value |
 | --- | --- |
-| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 14 steps |
-| Action counts (seed 0) | u0 Run AI edit-and-check CAD loop = 1; u1 Run simulation and world model = 4; u2 Build, measure, and test = 9 |
-| Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.756 |
-| Max single-action share | 0.643 |
-| Preference gain | +0.207 |
-| Mean chosen expected utility (EU) | 0.146 |
-| Mean chosen information gain (IG) | 0.150 |
-| Mean chosen neg-EFE | 0.296 |
-| Policy entropy (normalized mean) | 0.697 |
-| Belief entropy, initial → final | 0.619 → 0.725 (reduction -0.107) |
-| EFE recomputation max abs error | 1.61e-07 |
+| Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 17 variables, 20 connections; horizon 14 steps |
+| Action counts (seed 0) | u0 Edit and check CAD loop = 0; u1 Codify design rules = 5; u2 Simulate with world model = 4; u3 Build, measure, and test = 5 |
+| Distinct actions (of 4, descriptive) | 3 |
+| Normalized action entropy | 0.789 |
+| Max single-action share | 0.357 |
+| Preference gain | +0.774 |
+| Mean chosen expected utility (EU) | 0.636 |
+| Mean chosen information gain (IG) | 0.360 |
+| Mean chosen neg-EFE | 0.996 |
+| Policy entropy (normalized mean) | 0.512 |
+| Belief entropy, initial → final | 0.693 → 0.500 (reduction +0.193) |
+| EFE recomputation max abs error | 4.99e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.643 ≤ 0.8); preference-gain check met (PG +0.207 > 0); EFE-consistency check met (max |Δneg-EFE| 1.61e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.357 ≤ 0.8); preference-gain check met (PG +0.774 > 0); EFE-consistency check met (max |Δneg-EFE| 4.99e-07 ≤ 0.01); distinct-actions descriptive = 3/4 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -160,12 +161,12 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
-| Distinct actions (of 3) | 1 | 3 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.643 (met) |
-| Normalized action entropy | 0.000 | 0.756 |
-| Preference gain (raw nats) | +0.955 | +0.207 |
-| Mean chosen EU (raw nats) | 1.135 | 0.146 |
-| Mean chosen IG | 0.221 | 0.150 |
+| Distinct actions (of 4) | 1 | 3 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.357 (met) |
+| Normalized action entropy | 0.000 | 0.789 |
+| Preference gain (raw nats) | +0.955 | +0.774 |
+| Mean chosen EU (raw nats) | 1.135 | 0.636 |
+| Mean chosen IG | 0.221 | 0.360 |
 
 Per-model analysis: [`evidence/active_inference/M04.json`](../../evidence/active_inference/M04.json). Recomputed from `evidence/models/M04/extracted.json`, `evidence/models/M04/simulation.json`.
 
@@ -173,15 +174,15 @@ Per-model analysis: [`evidence/active_inference/M04.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.600); normalized action entropy 0.593–0.797 (mean 0.705); preference gain +0.207–+1.100 (mean +0.596); max action share 0.571–0.643 (mean 0.614).
+Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.644–0.789 (mean 0.730); preference gain +0.774–+1.706 (mean +1.107); max action share 0.357–0.643 (mean 0.486).
 
-| Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
+| Seed | Action counts | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 1 / 4 / 9 | 3 | 0.756 | +0.207 | 0.643 | met |
-| 1 | 0 / 5 / 9 | 2 | 0.593 | +0.593 | 0.643 | met |
-| 2 | 1 / 5 / 8 | 3 | 0.797 | +0.593 | 0.571 | met |
-| 3 | 1 / 4 / 9 | 3 | 0.756 | +0.486 | 0.643 | met |
-| 4 | 0 / 8 / 6 | 2 | 0.622 | +1.100 | 0.571 | met |
+| 0 | 0 / 5 / 4 / 5 | 3 | 0.789 | +0.774 | 0.357 | met |
+| 1 | 0 / 2 / 3 / 9 | 3 | 0.644 | +0.988 | 0.643 | met |
+| 2 | 0 / 3 / 6 / 5 | 3 | 0.765 | +1.149 | 0.429 | met |
+| 3 | 0 / 5 / 3 / 6 | 3 | 0.765 | +0.917 | 0.429 | met |
+| 4 | 0 / 2 / 8 / 4 | 3 | 0.689 | +1.706 | 0.571 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -189,23 +190,25 @@ Seed variation comes from PyMDP/JAX observation and state sampling over the same
 
 Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not a gate:
 
-| Grid diagnostic | u0 — Run AI edit-and-check CAD loop | u1 — Run simulation and world model | u2 — Build, measure, and test |
-| --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 29 (12.6%) | 93 (40.3%) | 109 (47.2%) |
-| Best-IG grid points | 0 | 34 | 197 |
-| Observed seed-0 action counts | 1 | 4 | 9 |
+| Grid diagnostic | u0 — Edit and check CAD loop | u1 — Codify design rules | u2 — Simulate with world model | u3 — Build, measure, and test |
+| --- | ---: | ---: | ---: | ---: |
+| Policy-argmax grid points (of 231) | 3 (1.3%) | 149 (64.5%) | 17 (7.4%) | 62 (26.8%) |
+| Best-IG grid points | 0 | 17 | 18 | 196 |
+| Observed seed-0 action counts | 0 | 5 | 4 | 5 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.893); grid-optimal actions: u0 (Run AI edit-and-check CAD loop), u1 (Run simulation and world model), u2 (Build, measure, and test); observed seed-0 actions: u0 (Run AI edit-and-check CAD loop), u1 (Run simulation and world model), u2 (Build, measure, and test); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 4/4` (normalized simplex action entropy 0.638); grid-optimal actions: u0 (Edit and check CAD loop), u1 (Codify design rules), u2 (Simulate with world model), u3 (Build, measure, and test); observed seed-0 actions: u1 (Codify design rules), u2 (Simulate with world model), u3 (Build, measure, and test); unused in seed 0: u0 (Edit and check CAD loop); grid-optimal actions never observed (unexercised key actions): u0 (Edit and check CAD loop); observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+This model uses 3 of 4 actions in its seed-0 rollout; the unused action is policy-optimal on part of the belief simplex but unexercised at seed 0, while every observed action is grid-optimal somewhere.
 
 ### Scale-free payoff
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.217 | 0.074 | -0.143 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.758 | 0.499 | -0.259 |
-| Preference range `max C - min C` (raw nats) | 4.400 | 2.800 | -1.600 |
+| Normalized preference gain `PG / range(C)` | 0.217 | 0.176 | -0.041 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.758 | 0.554 | -0.204 |
+| Preference range `max C - min C` (raw nats) | 4.400 | 4.400 | 0.000 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -247,37 +250,50 @@ Model file: [`model.gnn.md`](model.gnn.md). The canonical GNN v1 sections and
 concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
-- **Model class:** `categorical_pomdp_3x3x3`
+- **Model class:** `factored_categorical_pomdp`
 - **Decision maker:** Physical-design engineer or AI design agent choosing which verification step to take next in the edit-check-test loop for an electrical or mechanical design.
-- **Preference (`C`):** C = (-1.25, 0.05, 1.55) ranks o2 (physical test confirms) above o1 (digital checks pass) above o0 (verification failures); in v5 the gap between physical confirmation and digital passes is widened because real build-measure-test is slower, costlier, and more expert-dependent closer to product.
-- **Dynamics (`B`):** B encodes a rotated non-monotone verification loop. The CAD loop u0 resolves rule failures from s0 (s1 0.62, s0 0.30, s2 0.08), reshapes checks from s1 (s2 0.18, s1 0.68), and churns validated designs at s2 (s2 0.38, s1 0.52). Simulation u1 is premature from s0 (s0 0.68), catches risks from s1 (s2 0.38, s1 0.54), and preserves s2 (s2 0.64, s1 0.30, s0 0.06). Build-measure-test u2 fails expensively from s0 (s0 0.74), converts s1 into physical validation (s2 0.58, s1 0.34), and risks regression at s2 (s2 0.52, s1 0.38).
-- **Prior (`D`):** D = (0.56, 0.31, 0.13) starts mostly unverified before the loop has run, with meaningful mass on digitally verified designs and a small chance a prototype is already validated.
-- **Key tradeoff:** Spending fast, cheap AI edit-and-check and simulation cycles to filter defects and avoid wasteful builds versus committing to slow, costly, non-deterministic build-measure-test loops that alone produce physical validation; the v5 preference raises the stakes of physical validation relative to digital rule passes.
+- **Preference (`C`, modality log-preferences):** Joint preference sums modality log-preferences so a joint outcome is preferred according to the sum of its modality outcomes: C_verification_readout=(-1.4, 0.05, 1.75) ranks 0:rule_failures < 1:digital_checks_pass < 2:physical_test_confirms; C_rule_audit_signal=(-0.2, 0.4) ranks 0:rules_ambiguous < 1:rules_spelled_out; C_prototype_yield=(-0.2, 0.45) ranks 0:prototype_fails_variance < 1:working_prototype_measured. Contrasts across modalities encode the stakes of the situation.
+- **Dynamics (`B`, factor transitions):** The CAD edit-check loop fixes rule violations on unverified designs but churns validated ones, codifying design rules makes checks verifiable, simulation catches physical risks without validating atoms, and build-measure-test converts digital verification into physical validation while non-deterministic parts risk regression. B_verification_stage over ['unverified_design', 'digitally_verified', 'physically_validated']: u0 Edit and check CAD loop: unverified_design->(0.30, 0.62, 0.08), digitally_verified->(0.14, 0.68, 0.18), physically_validated->(0.10, 0.52, 0.38); u1 Codify design rules: unverified_design->(0.42, 0.46, 0.12), digitally_verified->(0.12, 0.58, 0.30), physically_validated->(0.06, 0.30, 0.64); u2 Simulate with world model: unverified_design->(0.68, 0.24, 0.08), digitally_verified->(0.10, 0.54, 0.36), physically_validated->(0.04, 0.24, 0.72); u3 Build, measure, and test: unverified_design->(0.74, 0.18, 0.08), digitally_verified->(0.08, 0.34, 0.58), physically_validated->(0.10, 0.38, 0.52) B_rules_and_physical_base over ['incomplete_stable', 'incomplete_nondeterministic', 'spelled_out_stable', 'spelled_out_nondeterministic']: u0 Edit and check CAD loop: incomplete_stable->(0.74, 0.16, 0.08, 0.02), incomplete_nondeterministic->(0.27, 0.63, 0.03, 0.07), spelled_out_stable->(0.10, 0.02, 0.72, 0.16), spelled_out_nondeterministic->(0.04, 0.08, 0.26, 0.62); u1 Codify design rules: incomplete_stable->(0.25, 0.05, 0.57, 0.13), incomplete_nondeterministic->(0.09, 0.21, 0.21, 0.49), spelled_out_stable->(0.05, 0.01, 0.77, 0.17), spelled_out_nondeterministic->(0.02, 0.04, 0.28, 0.66); u2 Simulate with world model: incomplete_stable->(0.71, 0.15, 0.11, 0.03), incomplete_nondeterministic->(0.26, 0.60, 0.04, 0.10), spelled_out_stable->(0.10, 0.02, 0.72, 0.16), spelled_out_nondeterministic->(0.04, 0.08, 0.26, 0.62); u3 Build, measure, and test: incomplete_stable->(0.66, 0.14, 0.16, 0.04), incomplete_nondeterministic->(0.24, 0.56, 0.06, 0.14), spelled_out_stable->(0.11, 0.03, 0.71, 0.15), spelled_out_nondeterministic->(0.04, 0.10, 0.26, 0.60)
+- **Prior (`D`, factor priors):** The joint prior is the product of independent factor priors (renormalized if needed): D_verification_stage=(0.56, 0.31, 0.13) over 0=unverified_design, 1=digitally_verified, 2=physically_validated; D_rules_and_physical_base=(0.4752, 0.1848, 0.2448, 0.0952) over 0=incomplete_stable, 1=incomplete_nondeterministic, 2=spelled_out_stable, 3=spelled_out_nondeterministic, representing the situation's starting point before any observations.
+- **Habit (`E`, action prior):** E=(0.32, 0.2, 0.22, 0.26) is a non-uniform habit prior over actions u0=Edit and check CAD loop, u1=Codify design rules, u2=Simulate with world model, u3=Build, measure, and test. Habit tilts toward fast CAD edit-check loops and rule work, echoing the software coding-loop analogy.
+- **Key tradeoff:** Fast cheap digital checks and simulation cycles versus slow costly non-deterministic build-measure-test loops that alone establish physical validation; rule gaps and physical variance make both digital passes and physical failures noisy.
 - **Horizon:** 14 steps
 
-### Hidden states (`s`)
+### Hidden state factors (`s`)
 
-| Index | Name | Meaning |
-| ---: | --- | --- |
-| 0 | Unverified design | Design has unresolved rule violations, collisions, timing, or thermal risks and would likely fail if built; rule gaps let it still pass digital checks (o1 0.32). |
-| 1 | Digitally verified design | Spelled-out CAD and electrical rules and simulation checks pass, but physical uncertainty remains and noisy checks or non-determinism can still emit failures (o0 0.34). |
-| 2 | Physically validated prototype | Real-world build, measurement, and test confirm a working prototype robust to non-determinism and provide a calibrated physical baseline for further iteration. |
+| Index | GNN name | Name | Size | Levels | Meaning |
+| ---: | --- | --- | ---: | --- | --- |
+| 0 | `s_verification_stage` | Verification stage | 3 | unverified_design / digitally_verified / physically_validated | Whether the design is unverified, digitally verified, or physically validated. |
+| 1 | `s_rules_and_physical_base` | Rules and physical variance base | 4 | incomplete_stable / incomplete_nondeterministic / spelled_out_stable / spelled_out_nondeterministic | Combined rule coverage and exogenous physical manufacturing variance (rule coverage is action-conditioned; variance persists as an exogenous component). |
 
-### Observations (`o`)
+### Observation modalities (`o`)
 
-| Index | Name | Meaning |
-| ---: | --- | --- |
-| 0 | Verification failures | Rule checks or simulations flag defects; most likely at s0 (0.60) but still possible at s1 (0.34) from non-determinism and noisy checks, and at s2 (0.12). |
-| 1 | Digital checks pass | Design satisfies spelled-out CAD/electrical rules; common at s1 (0.50) but also emitted by unverified s0 through rule gaps (0.32) and by s2 (0.28). |
-| 2 | Physical test confirms | Real-world build and measurement confirm the prototype works; strongly specific to s2 (0.60) with small s1 early-success leakage (0.16). |
+| Index | GNN name | Name | Size | Levels | Meaning |
+| ---: | --- | --- | ---: | --- | --- |
+| 0 | `o_verification_readout` | Verification readout | 3 | rule_failures / digital_checks_pass / physical_test_confirms | Noisy verification signal mixing false digital passes, non-deterministic failures, and physical confirmation. |
+| 1 | `o_rule_audit_signal` | Rule audit signal | 2 | rules_ambiguous / rules_spelled_out | Whether the rule set is spelled out enough for verifiable CAD checks. |
+| 2 | `o_prototype_yield` | Prototype yield signal | 2 | prototype_fails_variance / working_prototype_measured | Whether real build and measurement yield a working prototype. |
+
+### Custom situation elements
+
+| Element | Kind | Description | GNN mapping |
+| --- | --- | --- | --- |
+| Spelled-out rulebook | `instrument` | Alignment, collision, dimension, and electrical rules make CAD behavior machine-verifiable. | State factor s_rules_and_physical_base and action u1 Codify design rules. |
+| Rule-gap false digital pass | `failure_mode` | Incomplete rule sets let an unverified design pass digital checks. | A_verification_readout o1 false-positive mass when s_rules_and_physical_base is incomplete. |
+| Physical non-determinism | `state_mechanism` | The same design file on the same machine can produce slightly different parts, making physical validation noisy. | Uncontrolled factor s_rules_and_physical_base with fixed B_rules_and_physical_base and A_prototype_yield penalty. |
+| Fast CAD edit-check loop | `feedback` | AI edits a design and reruns spelled-out checks in seconds, exploring more options quickly. | Action u0 Edit and check CAD loop and B_verification_stage u0. |
+| Overheating board simulation | `instrument` | Better simulation and world models catch thermal or electrical problems before building. | Action u2 Simulate with world model and A_verification_readout transitions. |
+| Slow expert prototype test | `resource` | Closer to product, build-measure-test gets slower, costlier, and more dependent on human expertise. | Action u3 Build, measure, and test and high-stakes C_verification_readout. |
+| Small-batch prototype economics | `threshold` | Cheaper paths to a working prototype make products for a few hundred customers viable. | C_verification_readout and C_prototype_yield preference stakes. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Run AI edit-and-check CAD loop | Have AI edit the design and rerun spelled-out geometric or electrical rule checks in seconds; resolves rule failures from s0 (s1 0.62), reshapes checks from s1 (s1 0.68), and adds churn at the validated frontier s2 (s1 0.52). |
-| 1 | Run simulation and world model | Predict physical behavior and catch problems like an overheating board before building; premature before rules are clean (s0 0.68), catches risks from s1 without physical validation (s2 0.38), and preserves the validated frontier at s2 (s2 0.64). |
-| 2 | Build, measure, and test | Commit to the slow, costly physical loop with real parts and human expertise; failure-prone from s0 (s0 0.74), converts digital verification from s1 into physical validation (s2 0.58), and risks regression from non-determinism at s2 (s2 0.52, s1 0.38). |
+| 0 | Edit and check CAD loop | Have AI edit the design and rerun spelled-out geometric or electrical checks in seconds. |
+| 1 | Codify design rules | Spell out alignment, collision, dimension, and electrical rules so machines can verify them. |
+| 2 | Simulate with world model | Use simulation to catch thermal or electrical problems before building. |
+| 3 | Build, measure, and test | Commit to a slow, costly physical prototype loop with real parts and human expertise. |
 
 ## Scholarship and modeling rationale
 
@@ -288,22 +304,22 @@ remain hand-authored illustrative priors, not fitted estimates.
 
 ### Source grounding
 
-Formalizes Shangda Xu's argument that physical design is the next coding-like AI use case: CAD and chip-layout checks are verifiable when rules are spelled out (alignment, collision, fixed dimensions), so AI can edit-check-retry in seconds and explore more designs, while physical verification is slower, costlier, less deterministic (the same file can yield slightly different parts), and more dependent on human expertise closer to product; better simulation and world models catch problems like overheating before builds and cheaper prototypes can make small-batch products viable. It models an engineer or AI design agent choosing CAD loop, simulation, or build-measure-test; it abstracts away specific EDA/MCAD tools, rule complexity, prototyping costs, and certification regimes.
+Formalizes Shangda Xu's argument that physical design is the next coding-like AI use case: CAD and chip-layout checks are verifiable when rules are spelled out (alignment, collision, fixed dimensions), so AI can edit-check-retry in seconds and explore more designs, while physical verification is slower, costlier, less deterministic (the same file can yield slightly different parts), and more dependent on human expertise closer to product; better simulation and world models catch problems like overheating before builds and cheaper prototypes can make small-batch products viable. It models an engineer or AI design agent choosing CAD loop, simulation, or build-measure-test; it abstracts away specific EDA/MCAD tools, rule complexity, prototyping costs, and certification regimes. In v6 the model is a factored categorical POMDP with state factors s_verification_stage (3 levels: unverified_design, digitally_verified, physically_validated), s_rules_and_physical_base (4 levels: incomplete_stable, incomplete_nondeterministic, spelled_out_stable, spelled_out_nondeterministic), observation modalities o_verification_readout (3 levels), o_rule_audit_signal (2 levels), o_prototype_yield (2 levels), and actions u0=Edit and check CAD loop, u1=Codify design rules, u2=Simulate with world model, u3=Build, measure, and test.
 
 ### Modeling choices
 
-- The decision maker is a physical-design engineer or AI design agent choosing the next verification step, mirroring the essay's edit-check-test loop for electrical and mechanical design.
-- States are unverified, digitally verified, and physically validated design, compressing the essay's progression from rule-checked bits to non-deterministic atoms.
-- Observations are verification failures, digital checks pass, and physical test confirms, with deliberate false positives from rule gaps and noisy physical non-determinism.
-- Actions are AI edit-and-check CAD loop, simulation/world models, and build-measure-test, matching the three levers the essay contrasts across software-like and physical verification.
-- C ranks physical confirmation well above digital passes above failures, raising the stakes of physical validation because real tests are slower, costlier, and more expert-dependent near product.
+- The decision maker is a physical-design engineer or AI design agent choosing the next verification step in the edit-check-test loop.
+- Two state factors separate verification stage (3) and a combined rules/physical-variance base (4: incomplete/spelled-out rules crossed with stable/nondeterministic parts), giving 12 joint states while keeping physical non-determinism as a persistent component.
+- Three modalities separate verification readout (3), rule audit signal (2), and prototype yield (2) for 12 joint observations, making false digital passes and noisy physical failures explicit.
+- Four actions distinguish CAD edit-check, codifying rules, simulation with world models, and build-measure-test because the essay contrasts fast verifiable CAD loops with slower physical prototypes.
+- C strongly prices physical confirmation above digital passes and failures, D starts mostly unverified, and E favors CAD/rule work; the factored lens makes rule-gap and variance risks explicit while omitting detailed EDA/MCAD tool semantics.
 
 ### Parameter rationale
 
-- A lets unverified s0 emit digital passes o1 0.32 and digitally verified s1 emit failures o0 0.34 to represent rule gaps and physical non-determinism; s2 emits o2 0.60 with o1 0.28 and o0 0.12; all are authored illustrative priors, not measured error rates.
-- B is a rotated loop: CAD edit-check fixes s0 rules (s1 0.62), build-measure-test converts s1 to s2 (0.58) but risks regression at s2 (0.52), and calibrated simulation holds s2 (0.64); these qualitative mechanisms are hand-set illustrative values, never fitted numbers.
-- C=(-1.25,0.05,1.55), D=(0.56,0.31,0.13), E=(0.44,0.30,0.26), and horizon 14 are authored priors reflecting higher value and stakes for physical validation, mostly unverified starts, and an AI-CAD habit.
-- The 3x3x3 lens clarifies when fast digital checks substitute for or delay costly physical tests, but it cannot estimate design-cycle cost or prototype success in a specific engineering domain.
+- Observation confusions are authored illustrative priors: o_verification_readout maps state (0, 0) to (0.58, 0.37, 0.05) and state (2, 3) to (0.13, 0.23, 0.64); o_rule_audit_signal maps state (0, 0) to (0.86, 0.14) and state (2, 3) to (0.14, 0.86); o_prototype_yield maps state (0, 0) to (0.86, 0.14) and state (2, 3) to (0.44, 0.56). These A matrices define 3 conditionally independent modalities across 2 factors and are hand-set, never fitted or estimated numbers.
+- Transition mechanisms are hand-authored: B_verification_stage action 0 sends level0->(0.30, 0.62, 0.08) and level2->(0.10, 0.52, 0.38), action 1 sends level0->(0.42, 0.46, 0.12) and level2->(0.06, 0.30, 0.64); B_rules_and_physical_base action 0 sends level0->(0.74, 0.16, 0.08, 0.02) and level3->(0.04, 0.08, 0.26, 0.62), action 1 sends level0->(0.25, 0.05, 0.57, 0.13) and level3->(0.02, 0.04, 0.28, 0.66). Each controlled B tensor uses action slices with rows next state and columns previous state and is an illustrative prior, not estimated data.
+- Preference stakes use C_verification_readout=(-1.4, 0.05, 1.75) C_rule_audit_signal=(-0.2, 0.4) C_prototype_yield=(-0.2, 0.45); D_verification_stage=(0.56, 0.31, 0.13) D_rules_and_physical_base=(0.4752, 0.1848, 0.2448, 0.0952); E=(0.32, 0.2, 0.22, 0.26). These are authored illustrative log-preferences, priors, and habits, not fitted numbers.
+- The factored model has 2 state factors (12 joint states), 3 observation modalities (12 joint observations), 4 actions, and horizon 14; the 3x3x3 flat lens is intentionally replaced to expose cross-factor mechanisms, while still being an illustrative coarse model, not an empirical forecast.
 
 ### Empirical anchors
 
@@ -320,7 +336,7 @@ Formalizes Shangda Xu's argument that physical design is the next coding-like AI
 
 ### Policy reading
 
-The policy implies using the fast CAD edit-check loop on unverified designs, committing to build-measure-test when digital verification is credible, and relying on calibrated simulation to preserve a physically validated frontier; it cautions that over-editing validated designs causes churn and repeated builds can regress under non-determinism. The implication breaks down when rule sets are incomplete, when physical tests are destructive or safety-critical, or when simulation fidelity is too low to preserve a validated frontier.
+The model implies using fast CAD edit-check loops and rule codification to resolve verifiable defects, simulation to catch thermal/electrical risks before fabrication, and build-measure-test to reach physical validation, while avoiding unnecessary churn or repeated builds at the validated frontier. These implications break down when explicit rule coverage is incomplete, when certification demands physical tests regardless of simulation, or when non-determinism is too small or too large for the assumed transitions.
 
 ### Revision conditions
 
@@ -364,11 +380,11 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical design-productivity model or a forecast for any engineering domain.
-- It collapses electrical and mechanical design, CAD rule checks, simulation, and physical testing into three actions and three observation classes.
-- Physical non-determinism and expensive human expertise appear only as noisy observation and transition probabilities, not as explicit physical-process models.
-- Matrix entries and the 14-step horizon are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to engineering workflow data.
-- This v5.0.0 scholarship-enrichment pass widens the preference gap between physical validation and digital checks; all five seeds 0-4 pass the recorded criteria, though noisy readouts can raise posterior entropy and seed-0 preference gain remains modest.
+- This is a coarse illustrative factored categorical POMDP (schema 2.0, 12 joint states, 12 joint observations, 4 actions), not a 3x3x3 model, an empirical forecast, or a test of the thesis.
+- All observation likelihoods, transition probabilities, preferences, priors, habits, and horizon values are hand-set illustrative priors chosen to encode the essay's qualitative mechanisms; they are not fitted or estimated from field data.
+- State factors and observation modalities are conditionally independent given the action and joint state by construction (product A and B), which simplifies real-world correlations and omits detailed institutional, financial, and technical constraints.
+- Simulation behavior (distinct actions, preference gain, and seed traces) diagnoses the authored matrices under a horizon-1 PyMDP policy with gamma=16 and is not evidence of real-world efficacy; exact traces and metrics belong to generated evidence.
+- Custom elements describe domain mechanisms narratively and map them to factors, modalities, actions, or parameters; they are not extra latent variables in the numerical model.
 
 ## Evidence
 
