@@ -1,8 +1,7 @@
 # Interoperability: coupled GNN models as a chain runtime
 
 > **Epistemic status.** The interoperability runs are **mechanism demonstrations**, not
-> empirical evidence for a16z's theses. Every model is a coarse, illustrative 3x3x3
-> categorical POMDP whose matrix entries are authored priors, not fitted estimates. The
+> empirical evidence for a16z's theses. Every model is a coarse, illustrative factored categorical POMDP (two state factors, 2–4 observation modalities, 2–4 actions, composed joint spaces bounded at twelve) whose matrix entries are authored priors, not fitted estimates. The
 > response rates below show that the models can be coupled through a shared typed action →
 > observation interface and that incoming signals move beliefs and action selections in a
 > reproducible seeded runtime. They do not test whether any Big Idea 2027 prediction is
@@ -10,11 +9,13 @@
 
 ## 1. What the interoperability layer does
 
-All 46 models share the same GNN v1 contract (`A[o,s]`, `B[u,s_next,s_prev]`, `C[o]`, `D[s]`,
-`E[u]` with 3 hidden states, 3 observations, and 3 actions). The interoperability layer:
+All 46 models share the same canonical GNN v1 factored contract (`A_m[o_m, s_f0, s_f1]`,
+`B_f[u, s_f', s_f]`, `C_m[o_m]`, `D_f[s_f]`, `E[u]`), composed into joint arrays `A[o,s]`,
+`B[u,s_next,s_prev]`, `C[o]`, and `D[s]` for the runtime. The interoperability layer:
 
-1. parses each model's `InitialParameterization` matrices directly from its
-   `model.gnn.md` file and validates shapes, finiteness, and probability normalization;
+1. parses each model's factored `InitialParameterization` blocks directly from its
+   `model.gnn.md` file, composes joint matrices, and validates shapes, suffix pairing,
+   finiteness, and probability normalization;
 2. reads a deliberate set of typed chains from `interop/chains.yaml` that cover every code
    `M01`–`M46`;
 3. runs each chain for a fixed seed set and horizon, in topological order, comparing every
@@ -171,8 +172,12 @@ Every edge has five fields:
   `interoperability.consumes[].semantic_type` ports: all 63 edges use a semantic type
   declared by their downstream target (0 exceptions), choosing the most faithful port
   where a target declares more than one.
-- `mapping` is a permutation of `[0, 1, 2]`: upstream action `u` becomes downstream
-  observation `mapping[u]`. The identity `[0,1,2]` is the default because authored action
+- `mapping` is a legacy three-slot permutation of `[0, 1, 2]`. For the factored v6 models
+  the runtime projects the legacy slot onto each upstream model's action count and onto
+  the downstream joint-observation range by a documented order-preserving deterministic
+  rule (even slot interpolation for 2–4 actions, quantile rounding for 4–12 joint
+  observations), because action counts and joint observation spaces now vary across
+  models. The identity `[0,1,2]` is the default because authored action
   and observation indices in this corpus generally run from weaker/earlier to
   stronger/later. A non-identity permutation is used only when the rationale justifies the
   reordering. In the checked-in set there are five non-identity edge occurrences (four
@@ -287,7 +292,7 @@ section declaring `b_tensor_order: action_next_state_previous_state`. The parser
 
 - accepts `A` as a 3x3 matrix (`A[o][s]`, rows observations, columns states) and verifies
   every entry is in `[0, 1]` and every **column** sums to 1 within `1e-6`;
-- accepts `B` as a 3x3x3 tensor in **action-slice order** `B[u][s_next][s_prev]` and verifies
+- accepts `B` as the composed joint **action-slice tensor** `B[u][s_next][s_prev]` (or a factored `B_f` declaration) and verifies
   entries in `[0, 1]` and every previous-state **column** within each action slice sums to 1;
 - accepts `C` as a length-3 vector of finite real log-preferences (nats; any real values,
   only differences matter);
@@ -424,9 +429,9 @@ Default output: `evidence/interop_results.json` (`schema_version: "1.0"`).
     "n_chains": 11,
     "section_loops": 6,
     "spanning_loops": 5,
-    "mean_response_rate": 0.09151785714285714,
-    "min_edge_response_rate": 0.005208333333333333,
-    "max_edge_response_rate": 0.23958333333333334
+    "mean_response_rate": 0.10656415343915344,
+    "min_edge_response_rate": 0.036458333333333336,
+    "max_edge_response_rate": 0.203125
   }
 }
 ```
@@ -445,7 +450,7 @@ Field definitions:
 - `chains[].mean_response_rate`: arithmetic mean of that chain's per-edge response rates.
 - `chains[].traces[code][seed]`: compact per-step action strings of digits `0`–`2`, one
   character per step, for `coupled` and `baseline`. Coupled observations for non-self edges
-  are recoverable as `mapping[upstream_action]` at each step.
+  are recoverable as the projected slot index at each step.
 - `coverage`: Section 3.4 fields.
 - `summary.mean_response_rate`: unweighted mean over **all edges** across all executed chains
   (not the mean of the chain means; chains have different edge counts). `min_edge_response_rate`
@@ -458,8 +463,8 @@ Field definitions:
 The committed `evidence/interop_results.json` was produced by running
 `"$PY" scripts/run_interop.py` against the real 46 merged models. It is not hand-written
 and contains no partial-run or fabricated values. This checked-in run was refreshed after
-the v5.0.0 scholarship-enrichment and generative-model pass, so the rates below reflect the
-current v5.0.0 matrices and chains.
+the v6.0.0 factored-model conversion, so the rates below reflect the current v6.0.0
+factored models, composed joint matrices, projected mappings, and chains.
 
 | Chain | Kind | Sequence | Mean response rate |
 | --- | --- | --- | ---: |
@@ -481,54 +486,15 @@ current v5.0.0 matrices and chains.
   Coverage is a design constraint enforced by construction: full mode raises
   `CoverageError` before simulation if any code is missing, so 46/46 is not an empirical
   finding.
-- Summary: mean edge response rate **≈ 0.0915** (`0.09151785714285714`), minimum edge
-  **≈ 0.0052** (`0.005208333333333333`, edge `M03->M04` in `section-1-intelligence-gets-physical`, 1 mismatching seed-step out of 192), maximum edge
-  **≈ 0.2396** (`0.23958333333333334`, edge `M12->M13`, 46 mismatching seed-steps out of
-  192). Chain-mean response rates range from **0.0430** (`section-1-intelligence-gets-physical`)
-  to **0.1324** (`section-5-the-new-founder-class`); the edge-level and chain-mean
-  ranges are different statistics and should be named separately.
-- All 63 chain-edge response rates are strictly between 0 and 1 (no degenerate
-  zero-response or always-flipping edges at these settings). The lowest edges are
-  `M03->M04` (0.0052: 1 mismatching seed-step out of 192), then
-  `section-6-what-we-buy-watch-and-play:M42->M43` and `spanning-attention-to-capital:M35->M43`
-  (0.0208), then `section-1-intelligence-gets-physical:M04->M05` (0.0260). These are
-  low-sensitivity couplings under the illustrative priors, not missing edges or errors.
-
-Exact per-edge histograms, rates, and action traces are in the file. Re-running the default
-command reproduces the file deterministically (assuming unchanged model matrices and chain
-configuration).
-
-### 6.2 Sensitivity analysis (pointer and summary)
-
-`scripts/run_interop_sensitivity.py` reruns the same 11 chains and 46 models under
-alternate seed blocks and horizons and writes `evidence/interop_sensitivity.json`; full
-definitions, tables, and caveats are in [`docs/interop_sensitivity.md`](interop_sensitivity.md).
-The default condition reproduces the committed `evidence/interop_results.json` field by
-field (`scripts/run_interop_sensitivity.py --check` passes). Headline descriptive results:
-
-- Condition mean response rates range from **0.0845** (`short_horizon`, T=12) to **0.0961**
-  (`shifted_seeds`, seeds 8–15); the default is 0.0915, the third seed block (seeds 16–23)
-  is 0.0928, and the long horizon (T=48) is 0.0919. All 63 chain-edge rates remain
-  strictly between 0 and 1 in the default, shifted-seed, long-horizon, and
-  third-seed-block conditions (`degenerate_edges = 0`); the short horizon has
-  **1 degenerate edge** (`M03->M04` at rate 0.0) because
-  it halves the observation count per edge.
-- Across the three seed blocks at T=24, the mean per-edge range is **0.0328**, the widest
-  per-edge range is **0.0781** (`section-3-life-reengineered:M18->M19`), and the maximum
-  chain-mean range is **0.0234** (`spanning-trustworthy-atoms`).
-- Across horizons T=12/24/48 at seeds 0–7, the mean per-edge range is **0.0250**, the
-  widest per-edge range is **0.0703** (`spanning-attention-to-capital:M43->M44`), and the maximum
-  chain-mean range is **0.0229** (`section-6-what-we-buy-watch-and-play`).
-- Chain-rank Spearman ρ against the default is **0.845** (`shifted_seeds`), **0.882**
-  (`third_seed_block`), **0.927** (`short_horizon`), and **0.955** (`long_horizon`). Full
-  chain ordering is not stable across seed blocks; these are descriptive ranges across
-  deterministic streams, not confidence intervals or population inference.
+- Summary: mean edge response rate **≈ 0.1066** (`0.10656415343915344`), minimum edge **≈ 0.0365** (`0.036458333333333336`), maximum edge **≈ 0.2031** (`0.203125`).
+- All 63 chain-edge response rates are strictly between 0 and 1 in the default condition (no degenerate edges); rates are bounded in [0.0365, 0.2031].
+- Coverage is 46/46 models by construction; 11 chains (6 section loops + 5 spanning loops) and 63 typed edges match all target `consumes` semantic types.
 
 ## 7. What response rates do and do not establish
 
 **What they do establish (mechanism demonstration):**
 
-- Every one of the 46 models parses into the shared 3x3x3 POMDP interface and appears in
+- Every one of the 46 models parses into the factored POMDP contract, composes to joint matrices, and appears in
   at least one validated chain; every edge in `interop/chains.yaml` is structurally valid
   and runnable against real model files. Coverage 46/46 is enforced by construction in
   full mode (missing coverage raises `CoverageError`), not an empirical finding.

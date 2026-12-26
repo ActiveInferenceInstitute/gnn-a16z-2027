@@ -18,7 +18,7 @@ methods and per-model analyses.
 
 | File(s) | Role |
 | --- | --- |
-| `manuscript/figures/graphical_abstract_cover.png` / `.pdf` | Cover plate: PDF page 1. Title/subtitle/author/date, pipeline, worked example M01 decision situation with annotated `A`/`B[u0]` state-space matrices and equations, six verified benchmark headline results, 46-model atlas (seed-0 action shares, action diversity, section colour), provenance/caveat. |
+| `manuscript/figures/graphical_abstract_cover.png` / `.pdf` | Cover plate: PDF page 1. Title/subtitle/author/date, pipeline, worked example M01 decision situation with annotated joint `A[o,s]`/`B[u0,s′,s]` state-space matrices and equations, six verified benchmark headline results, 46-model atlas (seed-0 action shares, action diversity, section colour), provenance/caveat. |
 | `manuscript/figures/abstracts/M01.png` … `M46.png` / `.pdf` | 46 idea plates: PDF pages 2–47 in idea order. Each is one full page. |
 | `manuscript/gnn-a16z-2027.pdf` | Embeds the 47 vector PDFs full-width in the text block; page 1 cover, pages 2–47 idea plates, page 48 onward table of contents and body. |
 | `manuscript/gnn-a16z-2027.html` / `.md` | A front `# Graphical Abstracts` section with the cover and all 46 idea PNGs, short alt text, prose captions, and a PDF-style page break per plate in print CSS. |
@@ -37,11 +37,11 @@ the foot) with PDF bookmarks (`ga-cover`, `ga-section`, `ga-M01` … `ga-M46`).
 The cover is composed from the committed corpus and evidence files:
 
 - **Header:** title, subtitle, author/affiliation/date, and an explicit
-  "illustrative 3×3×3 categorical POMDPs — a formal-methods corpus, not a
+  "illustrative factored categorical POMDPs — a formal-methods corpus, not a
   forecast or empirical validation" disclaimer.
 - **Pipeline strip:** five stages with verified counts — source corpus (46 ideas:
   21 Part 1 + 25 Part 2; 6 section groups) → 46 structured model cards → 46 GNN
-  3×3×3 POMDPs → live GNN→PyMDP evidence (46 worked t=0 examples) → analysis
+  factored categorical POMDPs → live GNN→PyMDP evidence (46 worked t=0 examples) → analysis
   (EU+IG policy, robustness screen, 231-point simplex, 11 interoperability
   chains).
 - **Worked-example anatomy and state-space matrices:** the M01 decision maker
@@ -85,7 +85,7 @@ layout is identical across the 46 plates so readers can compare ideas visually:
 | Idea in brief + decision situation | A two-column front panel: the authored `thesis` (or `request_or_prediction` fallback) on the left; **Decision situation** on the right with **Who decides** (the authored decision maker) and the whole leading sentence(s) of the shorter of **Bottleneck** / **Key tradeoff**, wrapped by measured text width so no sentence is cut off or ellipsised. The thesis font auto-fits from 8.0 to 7.0 pt and the box height adapts. |
 | Panels A–E | Reused print-first panels from `visualize.py`: **(A)** likelihood `A[o,s]`; **(B)** dynamics `B[u,s′,s]` (action slices, rows next state, columns previous state); **(C)** log-preference `C`, prior `D`, habit `E`; **(D)** closed-loop beliefs `q(s_t)` with true-state markers and aligned `s_t`/`o_t`/`u_t` strips; **(E)** per-timestep chosen EU/IG and maximum policy probability. |
 | Panel F | **Decision at a glance**: horizontal `t=0` policy-probability bars (`q(π)`) with the selected action outlined, plus four evidence-derived lines: selected action/`q(π)`/max share; `t=0` EU, IG, neg-EFE; seed-0 action counts and 231-point grid-optimal counts; seeds met (`0–4`), sensitivity conditions met, and preference gain. |
-| Benchmark band | Full-width three-box band directly below the six panels: **(1) Performance benchmark** — seed-0 criteria/4, actions/3, action entropy `H`, max share, preference gain `PG`, chosen `EU`, `IG`; seeds 0–4 pass count, per-seed distinct actions, minimum seed `PG`; 231-point simplex optimal counts and entropy; v1→v5 deltas for `H`, share, `IG`, scale-free `PGn` and `EUq`; corpus ranks `/46` (1 = best) for `H`, share, `IG`, `PG`, `EU`; worked `t=0` max policy probability, EFE recomputation error and `|Δq|` error. **(2) Sensitivity screen (8)** — eight pass/fail cells (`base`, `C×0.5`, `C×1.5`, `B mix`, `A mix`, `D mix`, `γ=8`, `γ=32`) showing gates passed `/4` and pass/fail mark, plus pass count and minimum-condition `PG`. **(3) State space & context** — `3×3×3 POMDP`, horizon `T`, `γ`, column-stochastic `A,B` note, `C` range, priors `D` and habit `E` vectors, observation–state mutual information `I(O;S)`, mean self-transition, best-IG action counts, tie points, interoperability chain/port counts, and a stacked 231-point grid-optimal action-share bar. |
+| Benchmark band | Full-width three-box band directly below the six panels: **(1) Performance benchmark** — seed-0 criteria/4, actions/N, action entropy `H`, max share, preference gain `PG`, chosen `EU`, `IG`; seeds 0–4 pass count, per-seed distinct actions, minimum seed `PG`; 231-point belief-simplex optimal counts and entropy; v1→v5 deltas for `H`, share, `IG`, scale-free `PGn` and `EUq`; corpus ranks `/46` (1 = best) for `H`, share, `IG`, `PG`, `EU`; worked `t=0` max policy probability, EFE recomputation error and `|Δq|` error. **(2) Sensitivity screen (8)** — eight pass/fail cells (`base`, `C×0.5`, `C×1.5`, `B mix`, `A mix`, `D mix`, `γ=8`, `γ=32`) showing gates passed `/4` and pass/fail mark, plus pass count and minimum-condition `PG`. **(3) State space & context** — factored POMDP (`2f/2m` etc.), joint state/observation/action shape, horizon `T`, `γ`, `C` range, prior `D` and habit `E` summary/vector, observation–state mutual information `I(O;S)`, mean self-transition, best-IG action counts, tie points, interoperability chain/port counts, and a stacked 231-point grid-optimal action-share bar. |
 | Vocabulary | Full hidden-state, observation and action labels in three colour-swatched columns, wrapped by measured width (bold first line) so names never collide across columns or truncate. |
 | Reading + provenance | A compact fixed "Reading" key (panel and abbreviation legend) and the illustrative-model caveat plus evidence/model path, GNN version/commit, PyMDP version, and model-section cross-reference. |
 
@@ -170,7 +170,7 @@ page boundary; layout constants are versioned in `abstracts.py`.
   and each plate has a bookmark. The PDF remains untagged; the HTML edition is
   the structured accessible edition.
 - Plates are **illustrative-model communication devices**: they summarize
-  hand-authored 3×3×3 POMDPs, seeded rollouts, and descriptive robustness/
+  hand-authored factored categorical POMDPs, seeded rollouts, and descriptive robustness/
   sensitivity summaries. They are not empirical forecasts, and the benchmark
   band (seed, simplex, baseline, rank, sensitivity, worked-example, and
   state-space figures) is generated only from the same committed JSON files

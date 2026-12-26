@@ -54,7 +54,7 @@ at a different commit can behave differently.
 | 1. Lint and unit tests | `uv run ruff check src scripts tests`; `uv run pytest` | Repository logic (validator, catalog, evidence helpers) works without `GNN_HOME`. | Missing dev dependencies; unit test failure; tests skip live-GNN checks when GNN is unavailable. Does not validate the models with GNN or execute rollouts. |
 | 2. In-repo schema and semantic validator | `uv run python scripts/validate_repo.py --no-gnn --verbose` | Schema conformance, frozen metadata equality, verbatim excerpt, no placeholders, duplicate-key YAML rejection, local GNN text structure, and strict local A–E matrix/probability validation (shapes, finiteness, non-negativity, column sums, declared B convention). | Schema/metadata drift, paraphrased excerpt, leftover placeholders, duplicate YAML keys, wrong section order/name/horizon, invalid or unparsable matrices. Does not parse the model with the live GNN CLI. |
 | 3. GNN strict validation | `"$GNNBIN" validate ideas/M01_cost-down-everything/model.gnn.md --strict --json`; `"$PY" scripts/validate_repo.py --gnn --verbose` | Live GNN syntax/structural compliance under `--strict`. | `GNN_HOME` unset or venv missing (error and nonzero exit with `gnn_validation_ran: false`; use `--no-gnn` for in-repo checks only); GNN version drift; strict parse errors. Does not establish truth or semantic quality. |
-| 4. Extraction | `"$GNNBIN" extract ideas/M01_cost-down-everything/model.gnn.md --json`; collector | Model extracts to the declared 3x3x3 canonical POMDP with consistent shapes/cardinalities. | Extraction errors; wrong dimensions/shapes/counts. Structural only. |
+| 4. Extraction | `"$GNNBIN" extract ideas/M01_cost-down-everything/model.gnn.md --json`; collector | Model extracts factorized parameters and composes consistent joint shapes/cardinalities. | Extraction errors; wrong dimensions/shapes/counts. Structural only. |
 | 5. Rendering | `"$GNNBIN" render ideas/M01_cost-down-everything/model.gnn.md --framework pymdp --json`; collector | Live renderer emits a PyMDP script artifact from the model. | Renderer errors, unsupported shapes, missing output. Artifact is not executed inside the GNN checkout. |
 | 6. PyMDP simulation | `"$PY" scripts/collect_evidence.py --codes M01 --out-dir /tmp/evidence-M01 --verbose` | Rendered script executes a seeded rollout in a clean temp cwd and emits simulation outputs/evidence. | Wrong interpreter/imports, cwd inside GNN checkout, timeout, invalid outputs/NaNs. Rollout is not empirical evidence. |
 | 7. Active Inference quality gates | `"$PY" scripts/score_active_inference.py --codes M01,M02 --thresholds` or `--all` | Real GNN parser + PyMDP rollout shows ≥2 actions, max single-action share ≤0.80, preference gain >0, and EU+IG recomputation matching PyMDP neg-EFE within 1e-2. | Single-action collapse, threshold misses, EFE convention/shape errors, GNN interpreter missing. Thresholds are design targets, not empirical truth. |
@@ -111,7 +111,7 @@ What it proves: for selected codes (or all 46):
   and counts 3/3/3 plus matching timesteps, `ActInfOntologyAnnotation` has all 12
   required keys, and `InitialParameterization` defines `A`, `B`, `C`, `D`, `E`.
 - The numeric parameters parse independently of the GNN CLI into the canonical
-  3x3x3 shapes: all entries are finite numbers, `A` and every `B[u]` slice are
+  factored and composed joint shapes: all entries are finite numbers, `A` and every `B[u]` slice are
   non-negative probabilities with columns summing to 1 (B rows are next states
   and columns are previous states), `D` and `E` are probability vectors summing
   to 1, and `C` is a finite length-3 log-preference vector (arbitrary real
@@ -183,7 +183,7 @@ Direct check of one model:
 In the evidence pipeline, extraction is run for each model and recorded in
 `evidence/models/<code>/extracted.json` (verbatim GNN envelope); the collector
 checks that parsed cardinalities are 3/3/3 and that matrix shapes are consistent
-(A 3x3, B 3x3x3, C/D/E length 3) before rendering/executing. A model with
+(composed joint A, B, C, D, E after factored suffix-pair and shape checks) before rendering/executing. A model with
 inconsistent parsed shapes/counts is marked failed and not executed.
 
 What it proves: the GNN extractor can parse the model into its canonical POMDP
@@ -426,7 +426,7 @@ What the audit checks (all 91 checks must pass on the integrated release):
   (1860 px wide, valid signature/size) and 49 main vector PDFs exist, plus all 47
   full-page graphical abstract PNG plates (1860×2556 px; cover + 46 ideas) and
   47 vector PDF plates; `manuscript/generated/manifest.json` (schema 2.1,
-  paper version 5.0) hashes exactly all 538 expected inputs (corpus,
+  paper version 6.0) hashes exactly all 538 expected inputs (corpus,
   sections/models, evidence, narrative/support sources, 98 main figure files,
   and 94 graphical abstract files) and all 49 deterministic outputs
   (Markdown/TeX/HTML + 46 model cards), plus the PDF SHA-256, and every recorded

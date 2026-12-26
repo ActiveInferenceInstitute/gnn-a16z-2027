@@ -8,7 +8,7 @@ This directory holds the declarative cross-model interoperability layer for
 analysis in [`docs/interop_sensitivity.md`](../docs/interop_sensitivity.md).
 
 > **Epistemic status.** Response rates are mechanism demonstrations on illustrative
-> 3x3x3 POMDPs, not empirical evidence for a16z's theses, forecasts, or effect sizes.
+> factored categorical POMDPs, not empirical evidence for a16z's theses, forecasts, or effect sizes. Legacy three-slot edge mappings are projected deterministically onto factored action and joint-observation ranges by the runtime.
 
 ## What is here
 

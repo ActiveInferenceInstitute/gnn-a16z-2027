@@ -12,10 +12,13 @@ Notation (GNN)** models and an IMRAD research paper.
 - **Read the live GNN spec before authoring models.** The GNN source of truth is
   `ActiveInferenceInstitute/Generalized_Notation_Notation`; set `GNN_HOME` to a
   checkout and use its `.venv/bin/gnn` and `.venv/bin/python`.
-- **All models are 3x3x3 categorical POMDPs** with canonical GNN v1 sections and
-  the `action_next_state_previous_state` B convention declared in the file. Follow
-  `templates/model_3x3.gnn.md`, `docs/model_authoring.md`, and the v2 contract in
-  `docs/v2_active_inference_refinement.md`.
+- **All models are custom factored categorical POMDPs** (schema `2.0`,
+  `model_class: factored_categorical_pomdp`) with exactly 2 named state factors (GNN PyMDP renderer composes A in 2D/3D)
+  and 2-4 observation modalities, 2-4 actions, 4-8 bespoke `custom_elements`, canonical
+  GNN v1 sections (`GNNSection=ActInfFactored`), and the
+  `action_next_state_previous_state` B convention declared per controlled factor.
+  Follow `templates/model_factored.gnn.md`, `docs/model_authoring.md`, and the v2
+  contract in `docs/v2_active_inference_refinement.md`.
 - **Every section carries the v2 `active_inference` reading** (`inference_problem`,
   `epistemic_value`, `pragmatic_value`, `policy_reading`); every model must pass the
   Active Inference quality gates (at least 2 actions, max single-action share ≤ 0.80,
@@ -76,7 +79,8 @@ export PYTHONPATH=src
 
 `v2_refined` is the retained label for the refined Active Inference evidence
 family; after the v3 remediation, v4.0.0 model-specific redesign, and v5.0.0
-scholarship-enrichment pass it describes the regenerated refined models. See
+scholarship-enrichment pass, and the v6.0.0 factored-model architecture pass it
+describes the regenerated refined models. See
 `docs/red_team_remediation.md` for the v3 record and the v4/v5 addenda.
 Generated READMEs, figures, paper outputs, and the paper manifest are derived:
 rebuild them, never hand-edit. The four red-team reports and

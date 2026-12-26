@@ -395,3 +395,41 @@ export PYTHONPATH=src
 
 The four red-team reports are retained verbatim in this directory as the audit
 trail for the v2 → v3 changes above.
+
+## 8. v6.0.0 addendum: factored-model architecture pass
+
+Version 6.0.0 converts every model from the earlier shared 3×3×3 single-factor template
+into a custom **factored categorical POMDP** with exactly two named state factors
+(2–4 levels each), two to four named observation modalities (2–4 levels each), two to
+four actions, and 4–8 bespoke `custom_elements` per situation. Section schema 2.0
+requires the factored model card fields and `model_class: factored_categorical_pomdp`;
+each GNN file uses `GNNSection = ActInfFactored` with suffix-paired `A_m`/`B_f`/`C_m`/`D_f`
+blocks, per-factor tensor-order declarations, and composed joint matrices for the live
+evidence pipeline.
+
+- **Validation and evidence.** All 46 models pass strict GNN validation, in-repo
+  factored-matrix validation, extraction/composition, rendering, execution, and seeded
+  simulation (46/46). Joint state/observation spaces are bounded at twelve: 22 models
+  have 6 joint states, 2 have 8, 22 have 12; 38 have 2 observation modalities and 8 have
+  3; 30 have 3 actions and 16 have 4.
+- **Analyses.** Generalization to arbitrary joint lengths covers Active Inference
+  metrics, worked two-step examples (46/46; max |Δ neg-EFE| 4.07e-7, max |Δq(π)|
+  1.26e-6, max |Δt1| 1.06e-7), state-contingency diagnostics (231 points per model;
+  policy-optimal histogram 0/15/24/7 for 1/2/3/4 actions), normalized payoff (PG_norm
+  0.253 → 0.182, 6 up / 40 down; chosen-EU quantile 0.741 → 0.603, 1 up / 45 down),
+  multi-seed robustness (230/230 model-seeds; 46/46 all seeds), one-factor sensitivity
+  (baseline 184/184 gates; worst condition a_mix_uniform_0.2 at 179/184), and
+  interoperability with deterministic projection of legacy three-slot mappings onto
+  factored action and joint-observation ranges (11 chains, 63 edges, coverage 46/46;
+  default mean edge response 0.1066; 1 degenerate edge only at short horizon T=12).
+- **Artifacts and release.** All evidence, analyses, worked examples, 49 main figures
+  (98 files), 47 graphical abstract plates (94 files), catalog READMEs, and the IMRAD
+  manuscript were regenerated from the factored models. The release is version 6.0.0,
+  paper 6.0, 398 pages, with version DOI `10.5281/zenodo.25648136` and concept DOI
+  `10.5281/zenodo.25643073`. Release audit passes 91/91 checks.
+- **Residual limits.** The models remain illustrative hand-authored priors with bounded
+  12-state/12-observation joint spaces; they are not empirical forecasts or tests of the
+  source theses. Two state factors are required because the external GNN PyMDP renderer
+  composes `A` only in 2D or 3D; this constraint is enforced and disclosed. Post-hoc
+  thresholds, held-out-seed diagnostics, one-factor sensitivity, and exploratory
+  bootstrap intervals remain as recorded above.

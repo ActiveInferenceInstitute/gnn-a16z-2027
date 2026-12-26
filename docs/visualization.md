@@ -10,7 +10,7 @@ structured labels in `ideas/Mxx_<slug>/section.yaml`, the frozen identity in
 `evidence/interop_results.json`.
 
 > **Epistemic caveat.** These figures display the mechanics of coarse,
-> illustrative 3x3x3 categorical POMDP models and their seeded rollouts. They
+> illustrative factored categorical POMDP models (composed joint matrices) and their seeded rollouts. They
 > are not empirical forecasts, fitted models, tests of the a16z Big Ideas 2027
 > theses, or investment advice. Matrix values are explicit illustrative priors
 > chosen by the model author; diagnostics are consequences of those priors under

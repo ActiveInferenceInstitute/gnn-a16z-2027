@@ -17,7 +17,7 @@ corpus/ideas.yaml + archived source snapshots in corpus/sources/
         ▼
 ideas/Mxx_<slug>/  (46 independent idea modules)
   section.yaml    structured section + model card (schema/section.schema.json)
-  model.gnn.md    standalone GNN v1 3x3x3 categorical POMDP
+  model.gnn.md    standalone GNN v1 factored categorical POMDP
   README.md       generated overview (scripts/build_repo.py; never hand-edited)
         │
         ├──► validation
@@ -61,12 +61,12 @@ generated pages and that evidence.
 | Path | Role | Notes |
 | --- | --- | --- |
 | `corpus/` | Frozen source corpus and provenance | Raw archived HTML, clean markdown archives, `ideas.yaml` (authoritative corpus), `ideas.json` mirror, `manifest.json` hashes/metadata. |
-| `schema/section.schema.json` | JSON Schema (draft 2020-12) for `section.yaml` | All fields required; shapes, enums, ranges, and metadata constants are enforced. |
-| `templates/model_3x3.gnn.md` | Canonical GNN 3x3x3 model template | Fixed 13 canonical GNN sections, 12 variables, 11 connections, 12 ontology mappings, and the declared `action_next_state_previous_state` B convention. |
+| `schema/section.schema.json` | JSON Schema 2.0 (draft 2020-12) for `section.yaml` | Factored state factors/modalities/actions, 4–8 custom elements, required `active_inference` and `scholarship`; shapes, enums, ranges, and metadata constants are enforced. |
+| `templates/model_factored.gnn.md` | Canonical GNN factored model template | Canonical 13 GNN sections, two state factors, observation modalities, factorized `A_m`/`B_f`/`C_m`/`D_f`/`E`, per-factor `action_next_state_previous_state` declarations, and ontology mappings. `templates/model_3x3.gnn.md` is retained as the legacy 3×3×3 reference. |
 | `ideas/Mxx_<slug>/` | One module per frozen contribution | Contains authored `section.yaml` and `model.gnn.md`, plus generated `README.md`. |
 | `ideas/README.md` | Generated catalog of all 46 ideas | Counts by part and section group; table of codes, model names, titles, contributors, teams, section, and file links; notes on reading a section. |
 | `src/gnn_a16z_2027/paths.py` | Shared path constants and YAML/JSON helpers | Repository root, directory constants, YAML loading/writing, corpus and section loaders. |
-| `src/gnn_a16z_2027/validate.py` | In-repo validator | JSON Schema validation, corpus metadata consistency, verbatim excerpt check, TODO detection, GNN text structure checks, optional live GNN `validate --strict`; builds the JSON report. |
+| `src/gnn_a16z_2027/validate.py` | In-repo validator | Schema 2.0 validation, corpus metadata consistency, verbatim excerpt check, placeholder detection, factored GNN text/structure checks, suffix pairing and composed-matrix validation, optional live GNN `validate --strict`; builds the JSON report. |
 | `src/gnn_a16z_2027/gnn.py` | Thin wrapper around the external GNN CLI | Locates the GNN executable (`GNN_BIN`, `GNN_HOME`, or `PATH`) and Python (`GNN_PYTHON`, `GNN_HOME`, or sibling), calls `validate` / `extract` / `render`, and runs rendered scripts in a caller-supplied clean working directory. |
 | `src/gnn_a16z_2027/evidence.py` | Evidence collection pipeline | Runs validate/extract/render/simulation per model, checks extracted cardinalities and shapes, records provenance and hashes, writes per-model and aggregate evidence. |
 | `src/gnn_a16z_2027/catalog.py` | Deterministic catalog/README generator | Loads corpus + sections, detects incomplete/missing sections, renders per-idea READMEs and the ideas index, writes only marked generated files, supports check mode. |

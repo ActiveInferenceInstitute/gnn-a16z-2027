@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "gnn-a16z-2027",
   "description": "46 standalone and interoperable Generalized Notation Notation models covering every contribution in a16z Big Ideas 2027 Parts 1 and 2, with structured sections and an IMRAD paper.",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027",
   "programmingLanguage": [
@@ -40,10 +40,10 @@
   "datePublished": "2026-12-25",
   "identifier": [
     "https://doi.org/10.5281/zenodo.25643073",
-    "https://doi.org/10.5281/zenodo.25646329"
+    "https://doi.org/10.5281/zenodo.25648136"
   ],
   "citation": "https://doi.org/10.5281/zenodo.25643073",
-  "releaseNotes": "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v5.0.0",
+  "releaseNotes": "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v6.0.0",
   "isPartOf": {
     "@type": "Collection",
     "name": "gnn-a16z-2027 Zenodo releases",

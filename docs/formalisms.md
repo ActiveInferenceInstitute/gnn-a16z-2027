@@ -9,8 +9,9 @@ Worked examples cover two steps: the t=0 policy arithmetic (with EU and IG term
 decompositions) and the t=1 Bayesian belief update, both checked against the
 committed PyMDP rollout.
 
-> **Epistemic caveat.** Every model is an illustrative 3x3x3 categorical POMDP
-> with hand-authored prior matrices.  The gates and protocols describe the
+> **Epistemic caveat.** Every model is an illustrative factored categorical POMDP
+> with hand-authored prior matrices (two named state factors, 2–4 observation
+> modalities, 2–4 actions; joint states and observations bounded at twelve).  The gates and protocols describe the
 > repository's design and evidence pipeline.  They do not make the models
 > empirical forecasts, calibration evidence, or tests of any a16z thesis.
 

@@ -10,7 +10,7 @@ posterior beliefs, and writes a stable summary schema for the manuscript and
 audits.
 
 > **Epistemic caveat.** Every number here is a diagnostic of an illustrative
-> 3x3x3 categorical POMDP under hand-authored prior parameters. The rollouts are
+> factored categorical POMDP (composed joint matrices) under hand-authored prior parameters. The rollouts are
 > consequences of those priors, not empirical evidence, forecasts, or tests of
 > any a16z *Big Ideas 2027* thesis. See `docs/claims_and_limits.md`. In
 > particular, passing the quality thresholds shows only that the illustrative
@@ -23,7 +23,7 @@ For each code (`M01`–`M46`, in frozen publication order from
 `corpus/ideas.yaml`):
 
 - `evidence/models/<code>/extracted.json` — the GNN `extract` envelope. Its
-  `data` block supplies the canonical 3x3x3 matrices:
+  `data` block supplies the composed joint matrices (factorization metadata is also recorded):
   `A_matrix` (`A[o][s] = P(o | s)`, columns sum to 1),
   `B_matrix` (`B[u][s'][s] = P(s' | s, u)`, action slices, rows = next states,
   columns = previous states; each column sums to 1),

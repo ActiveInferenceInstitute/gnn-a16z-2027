@@ -1,5 +1,12 @@
 # V2 Active Inference Refinement Guide
 
+> **Version note (v6.0.0).** This guide is the retained historical v2 refinement contract
+> for the original 3×3×3 interface. Since v6.0.0 every model is a two-state-factor factored
+> categorical POMDP under schema 2.0; see `docs/model_authoring.md` and
+> `templates/model_factored.gnn.md` for the current authoring contract. The Active Inference
+> scoring gates and evidence loop below remain in force for composed joint matrices.
+
+
 This guide is the contract for the v2 refinement pass over all 46 idea modules. The
 first release proved that every model is valid GNN and executable. This pass makes
 each model a **substantive Active Inference demonstration** and gives the manuscript
