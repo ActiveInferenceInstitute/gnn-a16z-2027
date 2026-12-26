@@ -24,161 +24,161 @@
     ]
   },
   "t0": {
-    "observation_index": 0,
-    "observation_label": "Unexpected behavior or escape signal",
+    "observation_index": 1,
+    "observation_label": "Contained with residual uncertainty",
     "prior_D": [
-      0.66,
-      0.22,
+      0.62,
+      0.26,
       0.12
     ],
     "posterior_q0": [
-      0.9100145697593689,
-      0.06386066973209381,
-      0.026124820113182068
+      0.5199999809265137,
+      0.4025806784629822,
+      0.07741934806108475
     ],
-    "prior_predictive_expected_preference": -0.6888400000000002,
-    "observed_preference_C_o0": -2.2,
+    "prior_predictive_expected_preference": -0.16340000000000002,
+    "observed_preference_C_o0": 0.5,
     "actions": [
       {
         "index": 0,
         "action_label": "Ship with broad tool access",
         "predicted_next_state": [
-          0.7912917751073837,
-          0.15185777336359024,
-          0.0568505111336708
+          0.7022451642155647,
+          0.1747612977027893,
+          0.12299354553222656
         ],
         "predicted_observation": [
-          0.6325010541558265,
-          0.23479188599586487,
-          0.13270711945295333
+          0.4272381959259509,
+          0.29106787469983103,
+          0.2816939368247986
         ],
-        "expected_utility": -0.9923591900026798,
+        "expected_utility": -0.34743762731850114,
         "expected_utility_terms": [
-          -1.3915023191428184,
-          0.09391675439834596,
-          0.30522637474179265
+          -1.2817145877778526,
+          0.14553393734991552,
+          0.788743023109436
         ],
-        "info_gain": 0.16520424217287533,
+        "info_gain": 0.1671894800721871,
         "info_gain_terms": [
           [
-            0.11043566724716544,
-            -0.048556919015969,
-            -0.032038958063032794
+            0.12450674583013777,
+            -0.02060911354597316,
+            -0.06355569700575117
           ],
           [
-            -0.03339675764586067,
-            0.10358774537827863,
-            0.008331860004471017
+            -0.025378337715520716,
+            0.04196197301286386,
+            0.029318321473160498
           ],
           [
-            -0.011339563117721128,
-            -0.004115294519808134,
-            0.07229646190535195
+            -0.007531163952097372,
+            -0.009230397953734927,
+            0.09770714992910229
           ]
         ],
         "info_gain_by_observation": [
-          0.06569934648358364,
-          0.05091553184250149,
-          0.048589363846790176
+          0.09159724416251967,
+          0.012122461513155774,
+          0.06346977439651161
         ],
-        "neg_efe": -0.8271549478298045,
-        "policy_probability": 1.4190503468422753e-09,
-        "pymdp_neg_efe": -0.827154815196991,
-        "pymdp_policy_probability": 1.4190518760059945e-09
+        "neg_efe": -0.18024814724631405,
+        "policy_probability": 4.6072144591344957e-11,
+        "pymdp_neg_efe": -0.18024790287017822,
+        "pymdp_policy_probability": 4.6072406306718605e-11
       },
       {
         "index": 1,
         "action_label": "Contain and monitor",
         "predicted_next_state": [
-          0.3119884076714516,
-          0.38179973244667054,
-          0.30621191948652265
+          0.08079999968409539,
+          0.6641290375590324,
+          0.2550709702074528
         ],
         "predicted_observation": [
-          0.3349445773601532,
-          0.344775637370348,
-          0.32027984487414357
+          0.11837832297682761,
+          0.39080413198769093,
+          0.49081755248606207
         ],
-        "expected_utility": 0.13767582796633224,
+        "expected_utility": 1.2145562440243363,
         "expected_utility_terms": [
-          -0.7368780701923371,
-          0.13791025494813922,
-          0.7366436432105301
+          -0.35513496893048285,
+          0.19540206599384546,
+          1.3742891469609737
         ],
-        "info_gain": 0.31363699917113375,
+        "info_gain": 0.11120402265390063,
         "info_gain_terms": [
           [
-            0.19427784909896495,
-            -0.038323161637823275,
-            -0.03462243917384599
+            0.07447357292989752,
+            -0.008561282272653204,
+            -0.014490977819501072
           ],
           [
-            -0.04513124899799836,
-            0.16362727409711816,
-            -0.039601371663778605
+            -0.011204882061956883,
+            0.06553506669812889,
+            -0.04346290266963103
           ],
           [
-            -0.03771820441223017,
-            -0.038636351376825494,
-            0.18976465323755254
+            -0.009071105998999284,
+            -0.03417385389659572,
+            0.09216038774521142
           ]
         ],
         "info_gain_by_observation": [
-          0.11142839568873641,
-          0.0866677610824694,
-          0.11554084239992794
+          0.054197584868941356,
+          0.02279993052887997,
+          0.034206507256079315
         ],
-        "neg_efe": 0.451312827137466,
-        "policy_probability": 0.9999683428515325,
-        "pymdp_neg_efe": 0.4513128399848938,
-        "pymdp_policy_probability": 0.9999682903289795
+        "neg_efe": 1.3257602666782369,
+        "policy_probability": 0.9930653202043763,
+        "pymdp_neg_efe": 1.3257601261138916,
+        "pymdp_policy_probability": 0.9930652379989624
       },
       {
         "index": 2,
         "action_label": "Test and harden the gate",
         "predicted_next_state": [
-          0.5347750690579414,
-          0.33158202290534977,
-          0.1336429676413536
+          0.35323869705200195,
+          0.2074838687479496,
+          0.43927744165062904
         ],
         "predicted_observation": [
-          0.47551933226585386,
-          0.323118161636591,
-          0.20136256570219993
+          0.23441237999796866,
+          0.2792898065626621,
+          0.48629782088994983
         ],
-        "expected_utility": -0.4537613652151824,
+        "expected_utility": 0.7980416617792846,
         "expected_utility_terms": [
-          -1.0461425309848786,
-          0.1292472646546364,
-          0.4631339011150598
+          -0.7032371399939059,
+          0.13964490328133106,
+          1.3616338984918595
         ],
-        "info_gain": 0.27375865807862954,
+        "info_gain": 0.25061652254545586,
         "info_gain_terms": [
           [
-            0.19057901092128054,
-            -0.060138174592532595,
-            -0.0394912332511997
+            0.18560885452871856,
+            -0.006572984314256696,
+            -0.06282830186144522
           ],
           [
-            -0.057787251386922145,
-            0.1563032418601666,
-            -0.006693660723509773
+            -0.01767579324451631,
+            0.05393280523314151,
+            -0.012772279657797293
           ],
           [
-            -0.022081813565729063,
-            -0.01564860152248302,
-            0.12871714033955867
+            -0.021624307092255858,
+            -0.029337812464921953,
+            0.16188634141878908
           ]
         ],
         "info_gain_by_observation": [
-          0.11070994596862933,
-          0.08051646574515098,
-          0.0825322463648492
+          0.1463087541919464,
+          0.018022008453962866,
+          0.08628575989954657
         ],
-        "neg_efe": -0.18000270713655286,
-        "policy_probability": 3.165572941713415e-05,
-        "pymdp_neg_efe": -0.18000265955924988,
-        "pymdp_policy_probability": 3.165573798469268e-05
+        "neg_efe": 1.0486581843247404,
+        "policy_probability": 0.0069346797495514565,
+        "pymdp_neg_efe": 1.0486581325531006,
+        "pymdp_policy_probability": 0.006934689357876778
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Contain and monitor",
-    "max_abs_efe_error": 1.3263281350983647e-07,
-    "max_abs_policy_probability_error": 5.2522552973499614e-08,
-    "interpretation": "At t=0 the observation o_0='Unexpected behavior or escape signal' (C=-2.2000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.9100, 0.0639, 0.0261). Action u_1='Contain and monitor' has the highest computed policy probability (0.999968), combining EU=+0.137676 and IG=+0.313637 (neg-EFE=+0.451313). The sampled action was the same, u_1='Contain and monitor' (policy probability 0.999968). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 2.4437613582728446e-07,
+    "max_abs_policy_probability_error": 8.220541392045533e-08,
+    "interpretation": "At t=0 the observation o_1='Contained with residual uncertainty' (C=+0.5000) updates the prior D=(0.6200, 0.2600, 0.1200) to q_0=(0.5200, 0.4026, 0.0774). Action u_1='Contain and monitor' has the highest computed policy probability (0.993065), combining EU=+1.214556 and IG=+0.111204 (neg-EFE=+1.325760). The sampled action was the same, u_1='Contain and monitor' (policy probability 0.993065). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Unexpected behavior or escape signal",
     "predicted_next_state": [
-      0.3119884076714516,
-      0.38179973244667054,
-      0.30621191948652265
+      0.08079999968409539,
+      0.6641290375590324,
+      0.2550709702074528
     ],
     "predicted_observation": [
-      0.3349445773601532,
-      0.344775637370348,
-      0.32027984487414357
+      0.11837832297682761,
+      0.39080413198769093,
+      0.49081755248606207
     ],
     "unnormalized_posterior": [
-      0.23711118983030322,
-      0.061087957191467285,
-      0.03674543033838272
+      0.046863999816775324,
+      0.06641290375590324,
+      0.005101419404149056
     ],
     "posterior_q1": [
-      0.7079117139291571,
-      0.1823822844750274,
-      0.10970600159581552
+      0.39588328874999257,
+      0.561022508900582,
+      0.0430942023494255
     ],
     "pymdp_q1": [
-      0.7079117894172668,
-      0.1823822557926178,
-      0.10970599949359894
+      0.39588335156440735,
+      0.5610224604606628,
+      0.0430942066013813
     ],
-    "max_abs_belief_error": 7.548810976309994e-08,
-    "interpretation": "At t=1, action u_1='Contain and monitor' predicts p_1=(0.3120, 0.3818, 0.3062); observation o_0='Unexpected behavior or escape signal' gives unnormalized q_1=(0.2371, 0.0611, 0.0367)/ 0.334945 = (0.7079, 0.1824, 0.1097), matching PyMDP beliefs[1] to max |Δ| = 7.549e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 6.281441478073191e-08,
+    "interpretation": "At t=1, action u_1='Contain and monitor' predicts p_1=(0.0808, 0.6641, 0.2551); observation o_0='Unexpected behavior or escape signal' gives unnormalized q_1=(0.0469, 0.0664, 0.0051)/ 0.118378 = (0.3959, 0.5610, 0.0431), matching PyMDP beliefs[1] to max |Δ| = 6.281e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

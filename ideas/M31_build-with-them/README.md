@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M31: Design-Part
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Build from the whiteboard`, `Co-build with a design partner`, and `Test paid pull`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.926125, 0.0635576, 0.0103178)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.880435, 0.0988142, 0.020751)
 \qquad \text{(M31.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.68, 0.22, 0.1)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.66, 0.2, 0.14)
 \qquad \text{(M31.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.4, 0.3, 2.1)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.6, 0.6, 2.4)
 \qquad \text{(M31.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.45, 0.35, 0.2)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.48, 0.34, 0.18)
 \qquad \text{(M31.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Thin or no sign-up” (index 0, C = -2.400); the prior is `D = (0.6800, 0.2200, 0.1000)` and the posterior after that observation is `q0 = (0.9261, 0.0636, 0.0103)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.722. Values are copied from [`evidence/worked_examples/M31.json`](../../evidence/worked_examples/M31.json).
+At `t = 0` the observation is `o0` — “Thin or no sign-up” (index 0, C = -2.600); the prior is `D = (0.6600, 0.2000, 0.1400)` and the posterior after that observation is `q0 = (0.8804, 0.0988, 0.0208)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.307. Values are copied from [`evidence/worked_examples/M31.json`](../../evidence/worked_examples/M31.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Build from the whiteboard | (0.759, 0.147, 0.094) | (0.526, 0.323, 0.151) | -0.850 | +0.175 | -0.675 | 0.450 | 5.07e-07 | yes (max \|Δ\| = 5.54e-08) |
-| **u1 — Co-build with a design partner** (selected) | (0.321, 0.461, 0.218) | (0.287, 0.461, 0.252) | -0.023 | +0.269 | +0.247 | 0.350 | 1.0000 | yes (max \|Δ\| = 7.19e-08) |
-| u2 — Test paid pull | (0.668, 0.198, 0.134) | (0.475, 0.345, 0.180) | -0.659 | +0.221 | -0.438 | 0.200 | 9.94e-06 | yes (max \|Δ\| = 1.10e-07) |
+| u0 — Build from the whiteboard | (0.798, 0.141, 0.061) | (0.463, 0.372, 0.165) | -0.584 | +0.085 | -0.499 | 0.480 | 1.76e-07 | yes (max \|Δ\| = 1.24e-07) |
+| **u1 — Co-build with a design partner** (selected) | (0.095, 0.755, 0.150) | (0.211, 0.533, 0.255) | +0.383 | +0.111 | +0.495 | 0.340 | 0.9999 | yes (max \|Δ\| = 1.45e-07) |
+| u2 — Test paid pull | (0.591, 0.242, 0.167) | (0.378, 0.388, 0.235) | -0.186 | +0.164 | -0.022 | 0.180 | 1.36e-04 | yes (max \|Δ\| = 3.22e-08) |
 
-Highest policy probability at t = 0: u1 — Co-build with a design partner, `q(π=u1) = 1.0000`, with EU = -0.023, IG = +0.269, and neg-EFE = +0.247 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Co-build with a design partner (matches highest-probability action: yes). Max |Δneg-EFE| = 1.10e-07; max |Δq(π)| = 7.19e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Co-build with a design partner, `q(π=u1) = 0.9999`, with EU = +0.383, IG = +0.111, and neg-EFE = +0.495 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Co-build with a design partner (matches highest-probability action: yes). Max |Δneg-EFE| = 1.45e-07; max |Δq(π)| = 1.69e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Co-build with a design partner”) and observation `o0` (“Thin or no sign-up”), the predicted next state is `p1 = (0.3208, 0.4614, 0.2178)`, the unnormalized update is `(0.2118, 0.0646, 0.0109)`, and the posterior is `q1 = (0.7372, 0.2249, 0.0379)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7372, 0.2249, 0.0379)`, with maximum absolute error 3.74e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Co-build with a design partner”) and observation `o0` (“Thin or no sign-up”), the predicted next state is `p1 = (0.0952, 0.7545, 0.1503)`, the unnormalized update is `(0.0514, 0.1509, 0.0090)`, and the posterior is `q1 = (0.2433, 0.7140, 0.0427)`. PyMDP's committed `simulation.beliefs[1]` is `(0.2433, 0.7140, 0.0427)`, with maximum absolute error 6.50e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The founder cannot directly observe whether the product is still a whiteboard guess, is being shaped by a committed design partner's real workflow, or has reached validated pull with paid contracts and expansion; partner and prospect responses are noisy signals (o0, o1, o2), so the evidence position must be inferred before choosing the next loop action.
+The founder cannot directly observe whether the product is still a whiteboard guess, is being shaped by a committed design partner's real workflow, or has reached validated pull with paid contracts and expansion. Friendly uncommitted prospects can emit an engagement-like signal from speculative build (o1 from s0 = 0.34) and a free pilot can look like paid pull (o2 from s0 = 0.12); partner-shaped learning still meets declines from other prospects (o0 from s1 = 0.20) and early conversions (o2 from s1 = 0.18); validated pull shows ongoing partner workflow requests (o1 from s2 = 0.18) and occasional churn (0.12).
 
 ### Epistemic value
 
-Co-building with a design partner (u1) has the highest mean state information gain over the 21x21 belief simplex (mean IG 0.270) and is IG-maximal at pure speculative and partner-learning beliefs and in 112/231 grid beliefs, because its mixed transitions spread predicted state mass across states that A distinguishes. Testing paid pull (u2) is slightly more informative at the skeptical prior D (IG 0.291 vs 0.273) and on 91/231 grid beliefs because it separates stalled, converted, and eroded outcomes; u1 is still selected at D because its pragmatic EU is much higher (0.073 vs -0.245). Whiteboard building (u0) is IG-optimal on 28/231 grid beliefs but is never EFE-optimal.
+Information gain comes from actions that spread predicted next-state mass across evidence positions the likelihood only partly separates. Co-building can resolve speculative build into partner-shaped learning, continued guessing, or early paid conversion; paid-pull testing can resolve partner-shaped learning into validated pull, friendly non-signing, or alienation; vision-led building can reveal whether a validated-pull position survives without partner demands or slips back to guesswork. Because friendly feedback and free pilots mimic stronger signals, the founder learns by watching whether engagement produces paid conversion and whether validated pull persists without roadmap capture.
 
 ### Pragmatic value
 
-C=(-2.4, 0.3, 2.1) prefers paid pull and expansion (o2) over partner engagement (o1) and penalizes thin or no sign-up (o0). Co-building moves speculative mass toward partner-shaped learning and sustains validated pull, while testing paid pull converts partner-shaped learning into validated pull; u0 keeps or regresses mass toward speculative build.
+C = (-2.6, 0.6, 2.4) prefers paid pull and expansion over partner engagement and penalizes thin or no sign-up. Co-building is the pragmatic route from speculative build to partner-shaped learning (s0->s1 = 0.78) and partially converts to paid pull (s1->s2 = 0.38) while over-customization erodes validated pull (s2->s1 = 0.60); testing paid pull is the conversion move from partner-shaped learning (s1->s2 = 0.74) but stalls from speculative build (s0->s0 = 0.66) and erodes pull under repeated selling pressure (s2->s1 = 0.62); vision-led building is misaligned before a committed partner exists yet sustains validated pull against roadmap capture once pull is established (s2->s2 = 0.76).
 
 ### Policy reading
 
-The intended discovery loop pairs co-building (u1) with early or sustained-pull beliefs and paid-pull testing (u2) with inferred partner-shaped learning; whiteboard building (u0) is a dominated foil. The seed-0 rollout actually took u1 seven times and u2 five times ([1,1,2,2,1,1,1,2,1,2,2,1], max share 0.583, policy entropy 0.26), and its switches track noisy observations that shift belief between speculative/validated and partner-shaped states rather than a fixed cycle. No step selected u0 because it is never EFE-optimal on the 231-point simplex grid; across seeds 0-4 the worst single-action share is 0.583.
+Design intent: co-build with a design partner when speculative build is believed, test paid pull when partner-shaped learning is inferred, and use vision-led whiteboard building to sustain validated pull against roadmap capture by the loudest partner; whiteboard building before partner evidence is the old failed playbook. On seed 0 the 12-step rollout uses all three actions with counts u0/u1/u2 = [4, 3, 5], max single-action share 0.417, preference gain +0.173, action sequence [1,2,0,2,0,1,2,2,0,0,1,2], and observation sequence [0,0,2,1,2,0,0,1,2,2,0,1]. Seeds 0-4 all exercise all three actions and pass the recorded thresholds (max share 0.42-0.50, preference gain +0.173 to +1.957); switches follow noisy prospect, partner, and paid-pull readouts rather than a fixed cycle.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ The intended discovery loop pairs co-building (u1) with early or sustained-pull 
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Build from the whiteboard = 0; u1 Co-build with a design partner = 7; u2 Test paid pull = 5 |
-| Distinct actions (of 3, descriptive) | 2 |
-| Normalized action entropy | 0.618 |
-| Max single-action share | 0.583 |
-| Preference gain | +0.497 |
-| Mean chosen expected utility (EU) | 0.410 |
-| Mean chosen information gain (IG) | 0.254 |
-| Mean chosen neg-EFE | 0.664 |
-| Policy entropy (normalized mean) | 0.263 |
-| Belief entropy, initial → final | 0.267 → 0.589 (reduction -0.322) |
-| EFE recomputation max abs error | 1.79e-07 |
+| Action counts (seed 0) | u0 Build from the whiteboard = 4; u1 Co-build with a design partner = 3; u2 Test paid pull = 5 |
+| Distinct actions (of 3, descriptive) | 3 |
+| Normalized action entropy | 0.981 |
+| Max single-action share | 0.417 |
+| Preference gain | +0.173 |
+| Mean chosen expected utility (EU) | 0.799 |
+| Mean chosen information gain (IG) | 0.181 |
+| Mean chosen neg-EFE | 0.980 |
+| Policy entropy (normalized mean) | 0.173 |
+| Belief entropy, initial → final | 0.383 → 0.505 (reduction -0.122) |
+| EFE recomputation max abs error | 2.71e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.497 > 0); EFE-consistency check met (max |Δneg-EFE| 1.79e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.417 ≤ 0.8); preference-gain check met (PG +0.173 > 0); EFE-consistency check met (max |Δneg-EFE| 2.71e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -160,12 +160,12 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
-| Distinct actions (of 3) | 2 | 2 |
-| Max single-action share (behavioral criterion) | 0.833 (not met) | 0.583 (met) |
-| Normalized action entropy | 0.410 | 0.618 |
-| Preference gain (raw nats) | +0.847 | +0.497 |
-| Mean chosen EU (raw nats) | 0.797 | 0.410 |
-| Mean chosen IG | 0.276 | 0.254 |
+| Distinct actions (of 3) | 2 | 3 |
+| Max single-action share (behavioral criterion) | 0.833 (not met) | 0.417 (met) |
+| Normalized action entropy | 0.410 | 0.981 |
+| Preference gain (raw nats) | +0.847 | +0.173 |
+| Mean chosen EU (raw nats) | 0.797 | 0.799 |
+| Mean chosen IG | 0.276 | 0.181 |
 
 Per-model analysis: [`evidence/active_inference/M31.json`](../../evidence/active_inference/M31.json). Recomputed from `evidence/models/M31/extracted.json`, `evidence/models/M31/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M31.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.618–0.631 (mean 0.626); preference gain +0.497–+1.921 (mean +1.262); max action share 0.500–0.583 (mean 0.533).
+Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.836–0.981 (mean 0.922); preference gain +0.173–+1.957 (mean +1.160); max action share 0.417–0.500 (mean 0.450).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 0 / 7 / 5 | 2 | 0.618 | +0.497 | 0.583 | met |
-| 1 | 0 / 5 / 7 | 2 | 0.618 | +1.472 | 0.583 | met |
-| 2 | 0 / 6 / 6 | 2 | 0.631 | +1.321 | 0.500 | met |
-| 3 | 0 / 6 / 6 | 2 | 0.631 | +1.097 | 0.500 | met |
-| 4 | 0 / 6 / 6 | 2 | 0.631 | +1.921 | 0.500 | met |
+| 0 | 4 / 3 / 5 | 3 | 0.981 | +0.173 | 0.417 | met |
+| 1 | 5 / 2 / 5 | 3 | 0.936 | +1.840 | 0.417 | met |
+| 2 | 4 / 2 / 6 | 3 | 0.921 | +0.707 | 0.500 | met |
+| 3 | 5 / 2 / 5 | 3 | 0.936 | +1.123 | 0.417 | met |
+| 4 | 6 / 1 / 5 | 3 | 0.836 | +1.957 | 0.500 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,23 +191,21 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Build from the whiteboard | u1 — Co-build with a design partner | u2 — Test paid pull |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 0 (0.0%) | 124 (53.7%) | 107 (46.3%) |
-| Best-IG grid points | 28 | 112 | 91 |
-| Observed seed-0 action counts | 0 | 7 | 5 |
+| Policy-argmax grid points (of 231) | 45 (19.5%) | 110 (47.6%) | 76 (32.9%) |
+| Best-IG grid points | 119 | 5 | 107 |
+| Observed seed-0 action counts | 4 | 3 | 5 |
 
-`n_optimal_actions = 2/3` (normalized simplex action entropy 0.628); grid-optimal actions: u1 (Co-build with a design partner), u2 (Test paid pull); observed seed-0 actions: u1 (Co-build with a design partner), u2 (Test paid pull); unused in seed 0: u0 (Build from the whiteboard); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.945); grid-optimal actions: u0 (Build from the whiteboard), u1 (Co-build with a design partner), u2 (Test paid pull); observed seed-0 actions: u0 (Build from the whiteboard), u1 (Co-build with a design partner), u2 (Test paid pull); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
-
-This model uses two of the three actions in its seed-0 rollout; the unused action is never policy-optimal on the grid (a documented dominated foil), while every observed action is grid-optimal somewhere.
 
 ### Scale-free payoff
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.188 | 0.110 | -0.078 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.710 | 0.624 | -0.086 |
-| Preference range `max C - min C` (raw nats) | 4.500 | 4.500 | 0.000 |
+| Normalized preference gain `PG / range(C)` | 0.188 | 0.035 | -0.154 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.710 | 0.680 | -0.031 |
+| Preference range `max C - min C` (raw nats) | 4.500 | 5.000 | +0.500 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -250,11 +248,11 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** Founder of a pre-seed or seed-stage startup choosing how to run the next cycle of the design-partner discovery loop: keep building from the whiteboard, co-build with a committed design partner, or test paid pull against agreed success metrics.
-- **Preference (`C`):** C=(-2.4, 0.3, 2.1) ranks validated pull (o2, paid pull and expansion) above partner engagement (o1) and penalizes thin or no sign-up (o0): o0 < o1 < o2.
-- **Dynamics (`B`):** B makes whiteboard building (u0) keep speculative build at s0 (0.78) and pull partner-shaped or validated states back to s0 (0.51 and 0.41). Co-building (u1) uses spread, probe-like transitions: from s0 it puts 0.46 on s1 and nonzero mass on all three states, from s1 it puts 0.48 on s1 and 0.47 on s2, and from s2 it renews s1 (0.47) while sustaining s2 (0.41). Testing paid pull (u2) stalls from s0 (0.72 to s0), converts s1 to validated pull (0.76 to s2), and over-pressures s2 back into partner-shaped learning (0.71 to s1). The u1 slice is the most informative on average because its mixed columns preserve spread across states the A matrix can distinguish.
-- **Prior (`D`):** D=(0.68, 0.22, 0.10) starts near speculative build with meaningful uncertainty because the founder begins without a committed design partner or real workflow evidence.
-- **Key tradeoff:** Co-building with a partner generates the most state information and sustains validated pull, but converting to paid pull is the pragmatic move once partner-shaped learning is inferred; repeated paid-pull testing without partner renewal erodes validated pull back into partner-shaped learning. Whiteboard building (u0) is a deliberate dominated foil: it is never EFE-optimal on the belief simplex and keeps the loop in low-preference speculation.
+- **Decision maker:** Founder of a pre-seed or seed-stage startup choosing how to run the next cycle of the design-partner discovery loop: build from the founder's own whiteboard/product vision, co-build with a committed design partner, or test paid pull against agreed success metrics.
+- **Preference (`C`):** C = (-2.6, 0.6, 2.4) ranks validated pull (o2, paid pull and expansion) above partner engagement (o1) and strongly penalizes thin or no sign-up (o0): o0 < o1 < o2.
+- **Dynamics (`B`):** B makes whiteboard building (u0) the old failed playbook from speculative or partner-shaped states (s0->s0 = 0.84, s1->s0 = 0.58) yet the vision-keeper move that sustains validated pull against roadmap capture once pull exists (s2->s2 = 0.76, s2->s1 = 0.20). Co-building (u1) moves speculative build to partner-shaped learning (s0->s1 = 0.78) and partially converts to paid pull (s1->s2 = 0.38) but over-customization erodes validated pull (s2->s1 = 0.60). Testing paid pull (u2) stalls from speculative build (s0->s0 = 0.66), converts partner-shaped learning into validated pull (s1->s2 = 0.74), and repeated selling pressure erodes validated pull (s2->s1 = 0.62). A lets friendly uncommitted prospects mimic engagement (o1 from s0 = 0.34) and free pilots mimic paid pull (o2 from s0 = 0.12).
+- **Prior (`D`):** D = (0.66, 0.20, 0.14) starts near speculative build with meaningful uncertainty because the founder begins without a committed design partner or real workflow evidence.
+- **Key tradeoff:** Co-building with a design partner moves a speculative guess into partner-shaped learning (s0->s1 = 0.78), testing paid pull converts partner learning into validated contracts (s1->s2 = 0.74) but stalls from guesses (s0->s0 = 0.66) and erodes pull under repeated selling pressure (s2->s1 = 0.62), while vision-led whiteboard building is the old failed playbook before a partner exists yet preserves validated pull once the loudest partner threatens the roadmap (s2->s2 = 0.76).
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -263,23 +261,23 @@ model card is the structured summary from `section.yaml`.
 | ---: | --- | --- |
 | 0 | Speculative whiteboard build | The product is built on the founder's whiteboard assumptions with no committed design partner or real workflow evidence yet. |
 | 1 | Partner-shaped learning | A committed design partner is using a working prototype and feeding real documents, edge cases, and workflow evidence back into fast iterations. |
-| 2 | Validated pull | Partners pay, expand usage, bring peers, or ask to roll out across their company, the earliest signs of product-market fit. |
+| 2 | Validated pull | Partners pay, expand usage, bring peers, or ask to roll out across their company, producing validated pull and the earliest signs of product-market fit. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Thin or no sign-up | Prospects decline a pilot or offer only polite, uncommitted feedback, signaling weak demand that the founder needs to investigate. |
-| 1 | Partner engagement | A partner shares real documents, edge cases, and data, flags bugs, and iterates through an hours-long feedback loop. |
-| 2 | Paid pull and expansion | A partner signs a paid contract, expands usage, refers peers, or asks to roll the product out across the company. |
+| 0 | Thin or no sign-up | Prospects decline a pilot or offer only polite, uncommitted feedback; dominant from speculative build (0.54) but partner-shaped learning still meets declines from other prospects (0.20) and validated pull shows occasional churn (0.12). |
+| 1 | Partner engagement | A partner shares real documents, edge cases, and data, flags bugs, and iterates through an hours-long feedback loop; dominant from partner-shaped learning (0.62), but friendly uncommitted prospects can emit engagement-like signals (0.34) and validated pull shows ongoing partner workflow requests (0.18). |
+| 2 | Paid pull and expansion | A partner signs a paid contract, expands usage, refers peers, or asks to roll the product out across the company; dominant from validated pull (0.72), but a free pilot can look like paid pull (0.12) and an early partner conversion can appear from partner-shaped learning (0.18). |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Build from the whiteboard | Keep building a speculative MVP on the founder's own assumptions before finding a committed customer; an illustrative dominated foil for the old build-first playbook. |
-| 1 | Co-build with a design partner | Recruit committed design partners and ship a working prototype and daily fixes alongside their real workflow; the probe action in the early, uncertain region. |
-| 2 | Test paid pull | Pitch a prototype or free pilot to many prospects and convert committed partners against agreed success metrics into paid contracts and rollout. |
+| 0 | Build from the whiteboard | Build from the founder's whiteboard/product vision (old build-first playbook): guessing before a committed customer mostly stalls in speculative build (s0->s0 = 0.84, s0->s1 = 0.12, s0->s2 = 0.04), ignoring partner evidence pulls partner-shaped learning back to guesswork (s1->s0 = 0.58, s1->s1 = 0.32, s1->s2 = 0.10), but once pull is validated, keeping the founder's roadmap against loud-partner capture sustains validated pull (s2->s2 = 0.76, s2->s1 = 0.20, s2->s0 = 0.04). |
+| 1 | Co-build with a design partner | Co-build with a design partner: moves speculative build into partner-shaped learning fast (s0->s1 = 0.78, s0->s0 = 0.10, s0->s2 = 0.12); partner feedback converts to some paid contracts but one-off custom work and friendly non-signers keep the loop in s1 (s1->s1 = 0.56, s1->s2 = 0.38, s1->s0 = 0.06); over-customizing to the loudest partner erodes validated pull toward partner-shaped work (s2->s1 = 0.60, s2->s2 = 0.34, s2->s0 = 0.06). |
+| 2 | Test paid pull | Test paid pull by pitching a prototype or free pilot and converting against agreed success metrics: cheap market test but stalls from whiteboard guesses (s0->s0 = 0.66, s0->s1 = 0.24, s0->s2 = 0.10); converts partner-shaped learning into paid pull (s1->s2 = 0.74, s1->s1 = 0.18, s1->s0 = 0.08); repeated selling pressure or procurement slog erodes validated pull back toward partner-shaped learning (s2->s1 = 0.62, s2->s2 = 0.28, s2->s0 = 0.10). |
 
 ## Interoperability
 
@@ -317,11 +315,9 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether design-partner-first building outperforms other approaches.
-- The model collapses the founder's many levers (recruiting partners, scoping pilots, pricing, saying no, and protecting the roadmap) into three actions and three latent states.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and were re-authored in v3 with model-specific A/B dynamics and v2 Active Inference terms; they are not estimates fitted to startup or product-discovery data.
-- Whiteboard building (u0) is a deliberate illustrative foil: it is never EFE-optimal on the 21x21 belief simplex and is not selected on the seed-0 rollout; the essay's four design-partner risks are represented only indirectly as transition and observation uncertainty.
-- This model card reports one seeded trajectory (seed 0) alongside checks on seeds 0-4 at horizon 12 and gamma 16; the trajectory is illustrative rather than a unique optimum, and validated pull is assumed to decay unless sustained by partner contact or pitching.
-- On seed 0 the posterior belief entropy rises from 0.27 to 0.59 (and varies across seeds 0-4) because partner/prospect readouts are noisy and the horizon-1 policy does not plan to reduce future uncertainty; this is a side effect of exploration and observation noise, not a claim that the founder becomes more certain.
+- The model collapses the founder's many levers (recruiting partners, scoping pilots, pricing, saying no, protecting the roadmap) into three actions and three latent states.
+- Whiteboard/vision-led building (u0) is the old failed build-first playbook before a partner exists yet also represents the founder keeping the product vision against loud-partner roadmap capture once validated pull exists; this dual role is an illustrative modeling choice, not a claim the essay recommends building first.
+- Matrix entries are illustrative priors chosen to encode qualitative claims; friendly-prospect engagement mimicry (o1 from s0 = 0.34) and free-pilot paid mimicry (o2 from s0 = 0.12) are illustrative confusions, and seeds 0-4 pass (max share 0.42-0.50, preference gain +0.173 to +1.957) without establishing real startup outcomes.
 
 ## Evidence
 

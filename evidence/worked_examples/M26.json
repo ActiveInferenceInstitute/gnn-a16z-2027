@@ -24,204 +24,204 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Hedge absorbing pressure",
+    "observation_index": 0,
+    "observation_label": "Assumption under stress",
     "prior_D": [
-      0.56,
+      0.64,
       0.24,
-      0.2
+      0.12
     ],
     "posterior_q0": [
-      0.4302600622177124,
-      0.43971630930900574,
-      0.13002364337444305
+      0.8695652484893799,
+      0.12111802399158478,
+      0.009316767565906048
     ],
-    "prior_predictive_expected_preference": -0.3592000000000001,
-    "observed_preference_C_o0": 0.4,
+    "prior_predictive_expected_preference": -0.6779200000000001,
+    "observed_preference_C_o0": -2.4,
     "actions": [
       {
         "index": 0,
         "action_label": "Widen security margins",
         "predicted_next_state": [
-          0.1783924373984337,
-          0.6882269614934922,
-          0.1333806160092354
+          0.14260870143771173,
+          0.7910559333488346,
+          0.06633540526032447
         ],
         "predicted_observation": [
-          0.2935839287221432,
-          0.5024264853715897,
-          0.20398960080742837
+          0.3081540498875082,
+          0.5182459839999676,
+          0.173600006159395
         ],
-        "expected_utility": 0.0038630727362632677,
+        "expected_utility": -0.06380671294748796,
         "expected_utility_terms": [
-          -0.6458846431887151,
-          0.2009705941486359,
-          0.44877712177634244
+          -0.7395697197300197,
+          0.2591229919999838,
+          0.416640014782548
         ],
-        "info_gain": 0.14864641427743563,
+        "info_gain": 0.12858356257812692,
         "info_gain_terms": [
           [
-            0.09537757798383494,
-            -0.03055498569815383,
-            -0.01335863055461986
+            0.08190536257301355,
+            -0.025990046667422332,
+            -0.008875472381535873
           ],
           [
-            -0.03328672463613451,
-            0.08972242212408256,
-            -0.03626937029391352
+            -0.03494784579162412,
+            0.06952415921321033,
+            -0.023823122574133063
           ],
           [
-            -0.013873045082973406,
-            -0.024232696050609587,
-            0.11512186648592285
+            -0.005417533915724825,
+            -0.011645511481534159,
+            0.08785357360387741
           ]
         ],
         "info_gain_by_observation": [
-          0.04821780826472702,
-          0.03493474037531914,
-          0.06549386563738946
+          0.041539982865664606,
+          0.031888601064253834,
+          0.05515497864820847
         ],
-        "neg_efe": 0.1525094870136989,
-        "policy_probability": 0.056350634788917955,
-        "pymdp_neg_efe": 0.15250955522060394,
-        "pymdp_policy_probability": 0.05635063350200653
+        "neg_efe": 0.06477684963063896,
+        "policy_probability": 0.833836441002726,
+        "pymdp_neg_efe": 0.0647769644856453,
+        "pymdp_policy_probability": 0.8338366150856018
       },
       {
         "index": 1,
         "action_label": "Layer defense in depth",
         "predicted_next_state": [
-          0.3371158480644226,
-          0.34340426057577134,
-          0.3194799062609673
+          0.515527968853712,
+          0.2728571542166174,
+          0.21161491697654128
         ],
         "predicted_observation": [
-          0.3304718747615814,
-          0.3708463414311409,
-          0.2986817987084389
+          0.44027703497298054,
+          0.3179900747805834,
+          0.24173293029330672
         ],
-        "expected_utility": 0.07840036925554289,
+        "expected_utility": -0.31751081384092555,
         "expected_utility_terms": [
-          -0.7270381244754791,
-          0.14833853657245638,
-          0.6570999571585656
+          -1.0566648839351533,
+          0.1589950373902917,
+          0.5801590327039361
         ],
-        "info_gain": 0.2513963943417904,
+        "info_gain": 0.31777460329697244,
         "info_gain_terms": [
           [
-            0.1539048680709361,
-            -0.031125098743736878,
-            -0.0355280230786606
+            0.16732662797434972,
+            -0.03100375577833337,
+            -0.040618719769026694
           ],
           [
-            -0.02636377419590109,
-            0.10942152269723257,
-            -0.0364293854940041
+            -0.03736720223782413,
+            0.10394375704353982,
+            -0.02086450090046416
           ],
           [
-            -0.036254449975430834,
-            -0.036700336150427004,
-            0.19047107121178225
+            -0.020302544206935186,
+            -0.02474697028918161,
+            0.22140791146084804
           ]
         ],
         "info_gain_by_observation": [
-          0.09128664389960417,
-          0.041596087803068685,
-          0.11851366263911756
+          0.1096568815295904,
+          0.04819303097602484,
+          0.15992469079135718
         ],
-        "neg_efe": 0.3297967635973333,
-        "policy_probability": 0.9078067422625625,
-        "pymdp_neg_efe": 0.32979685068130493,
-        "pymdp_policy_probability": 0.907806932926178
+        "neg_efe": 0.0002637894560468812,
+        "policy_probability": 0.15993845708495205,
+        "pymdp_neg_efe": 0.0002638399600982666,
+        "pymdp_policy_probability": 0.15993833541870117
       },
       {
         "index": 2,
         "action_label": "Build agility and flexible hardware",
         "predicted_next_state": [
-          0.48326242059469227,
-          0.2138061499595642,
-          0.3029314443469048
+          0.5664596498385072,
+          0.26204970018938184,
+          0.1714906900189817
         ],
         "predicted_observation": [
-          0.3945011891305447,
-          0.32485296008586884,
-          0.2806458656847477
+          0.47151430453695353,
+          0.3194236153755337,
+          0.20906212013438347
         ],
-        "expected_utility": -0.12054052754640596,
+        "expected_utility": -0.47017343487840135,
         "expected_utility_terms": [
-          -0.8679026160871984,
-          0.12994118403434754,
-          0.6174209045064449
+          -1.1316343308886885,
+          0.15971180768776685,
+          0.5017490883225203
         ],
-        "info_gain": 0.2561666284125132,
+        "info_gain": 0.2885792838516172,
         "info_gain_terms": [
           [
-            0.16413895472241605,
-            -0.0279807321591113,
-            -0.04852213636289889
+            0.15667799592306628,
+            -0.03470376127050139,
+            -0.0405190974561354
           ],
           [
-            -0.025501937102376644,
-            0.08567961471509188,
-            -0.020816843722475758
+            -0.04055733522617312,
+            0.099119484460938,
+            -0.01471106700523535
           ],
           [
-            -0.03866848443445869,
-            -0.02597453034168075,
-            0.19381272309800732
+            -0.01692318136800887,
+            -0.020147270100444276,
+            0.2003435158941113
           ]
         ],
         "info_gain_by_observation": [
-          0.09996853318558072,
-          0.031724352214299825,
-          0.12447374301263267
+          0.09919747932888429,
+          0.04426845308999233,
+          0.14511335143274057
         ],
-        "neg_efe": 0.13562610086610724,
-        "policy_probability": 0.03584262294851943,
-        "pymdp_neg_efe": 0.13562598824501038,
-        "pymdp_policy_probability": 0.035842519253492355
+        "neg_efe": -0.18159415102678417,
+        "policy_probability": 0.006225101912321872,
+        "pymdp_neg_efe": -0.18159416317939758,
+        "pymdp_policy_probability": 0.0062250904738903046
       }
     ],
-    "selected_action_index": 1,
-    "selected_action_label": "Layer defense in depth",
+    "selected_action_index": 0,
+    "selected_action_label": "Widen security margins",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 1,
-    "highest_policy_probability_action_label": "Layer defense in depth",
-    "max_abs_efe_error": 1.1262109686493993e-07,
-    "max_abs_policy_probability_error": 1.9066361545139188e-07,
-    "interpretation": "At t=0 the observation o_1='Hedge absorbing pressure' (C=+0.4000) updates the prior D=(0.5600, 0.2400, 0.2000) to q_0=(0.4303, 0.4397, 0.1300). Action u_1='Layer defense in depth' has the highest computed policy probability (0.907807), combining EU=+0.078400 and IG=+0.251396 (neg-EFE=+0.329797). The sampled action was the same, u_1='Layer defense in depth' (policy probability 0.907807). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Widen security margins",
+    "max_abs_efe_error": 1.1485500633900969e-07,
+    "max_abs_policy_probability_error": 1.7408287578124515e-07,
+    "interpretation": "At t=0 the observation o_0='Assumption under stress' (C=-2.4000) updates the prior D=(0.6400, 0.2400, 0.1200) to q_0=(0.8696, 0.1211, 0.0093). Action u_0='Widen security margins' has the highest computed policy probability (0.833836), combining EU=-0.063807 and IG=+0.128584 (neg-EFE=+0.064777). The sampled action was the same, u_0='Widen security margins' (policy probability 0.833836). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
-    "action_index": 1,
-    "action_label": "Layer defense in depth",
+    "action_index": 0,
+    "action_label": "Widen security margins",
     "observation_index": 0,
     "observation_label": "Assumption under stress",
     "predicted_next_state": [
-      0.3371158480644226,
-      0.34340426057577134,
-      0.3194799062609673
+      0.14260870143771173,
+      0.7910559333488346,
+      0.06633540526032447
     ],
     "predicted_observation": [
-      0.3304718747615814,
-      0.3708463414311409,
-      0.2986817987084389
+      0.3081540498875082,
+      0.5182459839999676,
+      0.173600006159395
     ],
     "unnormalized_posterior": [
-      0.2224964597225189,
-      0.08241702253818511,
-      0.025558392500877384
+      0.09982609100639821,
+      0.205674542670697,
+      0.0026534162104129787
     ],
     "posterior_q1": [
-      0.6732689729891197,
-      0.249391941742833,
-      0.07733908526804727
+      0.32394865828581443,
+      0.6674406607532128,
+      0.008610680960972636
     ],
     "pymdp_q1": [
-      0.6732689738273621,
-      0.24939191341400146,
-      0.07733908295631409
+      0.32394862174987793,
+      0.66744065284729,
+      0.008610676042735577
     ],
-    "max_abs_belief_error": 2.8328831530588516e-08,
-    "interpretation": "At t=1, action u_1='Layer defense in depth' predicts p_1=(0.3371, 0.3434, 0.3195); observation o_0='Assumption under stress' gives unnormalized q_1=(0.2225, 0.0824, 0.0256)/ 0.330472 = (0.6733, 0.2494, 0.0773), matching PyMDP beliefs[1] to max |Δ| = 2.833e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 3.653593649843856e-08,
+    "interpretation": "At t=1, action u_0='Widen security margins' predicts p_1=(0.1426, 0.7911, 0.0663); observation o_0='Assumption under stress' gives unnormalized q_1=(0.0998, 0.2057, 0.0027)/ 0.308154 = (0.3239, 0.6674, 0.0086), matching PyMDP beliefs[1] to max |Δ| = 3.654e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

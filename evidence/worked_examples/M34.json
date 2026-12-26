@@ -27,158 +27,158 @@
     "observation_index": 0,
     "observation_label": "Proxy signals only",
     "prior_D": [
-      0.76,
-      0.17,
+      0.79,
+      0.14,
       0.07
     ],
     "posterior_q0": [
-      0.9673030972480774,
-      0.011191574856638908,
-      0.02150537632405758
+      0.949799656867981,
+      0.023623716086149216,
+      0.02657666802406311
     ],
-    "prior_predictive_expected_preference": -0.4690500000000001,
-    "observed_preference_C_o0": -2.5,
+    "prior_predictive_expected_preference": -0.62974,
+    "observed_preference_C_o0": -2.2,
     "actions": [
       {
         "index": 0,
         "action_label": "Screen on proxies",
         "predicted_next_state": [
-          0.8066469561308621,
-          0.11010094877332449,
-          0.08325214352458715
+          0.8396836454421281,
+          0.11417422972619534,
+          0.04614216580986977
         ],
         "predicted_observation": [
-          0.4828135631125419,
-          0.31041050428226585,
-          0.2067759810339659
+          0.49605920612588517,
+          0.39856264037862416,
+          0.10537819447368384
         ],
-        "expected_utility": -0.5245252507304771,
+        "expected_utility": -0.7165587808749078,
         "expected_utility_terms": [
-          -1.2070339077813548,
-          0.1862463025693595,
-          0.4962623544815182
+          -1.0913302534769473,
+          0.07971252807572483,
+          0.2950589445263147
         ],
-        "info_gain": 0.16278940624163746,
+        "info_gain": 0.09919104514989488,
         "info_gain_terms": [
           [
-            0.08580349071943114,
-            -0.04980368122653907,
-            -0.020135718982166543
+            0.06649993210346541,
+            -0.038185480860265096,
+            -0.018508582092524796
           ],
           [
-            -0.009177243941964295,
-            0.11467070975051041,
-            -0.006376293669859862
+            -0.016666411028876147,
+            0.07150175534677466,
+            -0.002516665788608259
           ],
           [
-            -0.014429123503296077,
-            -0.008827681847074552,
-            0.0710649489425963
+            -0.008419695659486989,
+            -0.006494958098921632,
+            0.05198115122833772
           ]
         ],
         "info_gain_by_observation": [
-          0.06219712327417076,
-          0.05603934667689679,
-          0.04455293629056989
+          0.04141382541510228,
+          0.02682131638758794,
+          0.030955903347204664
         ],
-        "neg_efe": -0.3617358444888396,
-        "policy_probability": 9.658330528398084e-08,
-        "pymdp_neg_efe": -0.36173582077026367,
-        "pymdp_policy_probability": 9.658354827024596e-08
+        "neg_efe": -0.6173677357250129,
+        "policy_probability": 1.256104779199938e-07,
+        "pymdp_neg_efe": -0.6173678040504456,
+        "pymdp_policy_probability": 1.2561034168356855e-07
       },
       {
         "index": 1,
         "action_label": "Verify traction numbers",
         "predicted_next_state": [
-          0.29359009550884363,
-          0.5017972591333091,
-          0.20461269378662109
+          0.1935034877806902,
+          0.6237692730873824,
+          0.18272728011012077
         ],
         "predicted_observation": [
-          0.2139819502992555,
-          0.5748890775132923,
-          0.21112902061622588
+          0.19308944030180575,
+          0.6264105933375658,
+          0.18050000733882188
         ],
-        "expected_utility": 0.3166882202387786,
+        "expected_utility": 0.2058853705522417,
         "expected_utility_terms": [
-          -0.5349548757481388,
-          0.34493344650797536,
-          0.506709649478942
+          -0.4247967686639727,
+          0.12528211866751315,
+          0.5054000205487013
         ],
-        "info_gain": 0.390445151144969,
+        "info_gain": 0.23670091667249019,
         "info_gain_terms": [
           [
-            0.16979464133908087,
-            -0.06155091856408217,
-            -0.008429635804214948
+            0.1193945988388192,
+            -0.03942159780458741,
+            -0.012596367806302891
           ],
           [
-            -0.02957634622355579,
-            0.23193099226445782,
-            -0.029374288800542474
+            -0.04396958928286711,
+            0.1537294980917667,
+            -0.04060509337683853
           ],
           [
-            -0.012152949304407466,
-            -0.04187204963574326,
-            0.1716757058739765
+            -0.0023088317901079495,
+            -0.04141816709392384,
+            0.14389646689653204
           ]
         ],
         "info_gain_by_observation": [
-          0.12806534581111761,
-          0.12850802406463238,
-          0.13387178126921906
+          0.07311617776584414,
+          0.07288973319325545,
+          0.09069500571339062
         ],
-        "neg_efe": 0.7071333713837475,
-        "policy_probability": 0.9999669659991066,
-        "pymdp_neg_efe": 0.7071332931518555,
-        "pymdp_policy_probability": 0.9999669790267944
+        "neg_efe": 0.4425862872247319,
+        "policy_probability": 0.9999858003729911,
+        "pymdp_neg_efe": 0.4425863027572632,
+        "pymdp_policy_probability": 0.9999858140945435
       },
       {
         "index": 2,
         "action_label": "Commit to a meeting or early check",
         "predicted_next_state": [
-          0.6034957500174641,
-          0.2777068376168609,
-          0.11879746079444886
+          0.6486395525559783,
+          0.2258468759804964,
+          0.12551361244171858
         ],
         "predicted_observation": [
-          0.37499038464985784,
-          0.4248910010911524,
-          0.20011866268776357
+          0.41038474527485663,
+          0.44058280558213586,
+          0.14903249012120068
         ],
-        "expected_utility": -0.20225657051932067,
+        "expected_utility": -0.39743890614889565,
         "expected_utility_terms": [
-          -0.9374759616246446,
-          0.2549346006546914,
-          0.48028479045063255
+          -0.9028464396046847,
+          0.08811656111642718,
+          0.41729097233936185
         ],
-        "info_gain": 0.29802296074963985,
+        "info_gain": 0.19388413480006284,
         "info_gain_terms": [
           [
-            0.15265671037253098,
-            -0.08273111936249643,
-            -0.011509664288104524
+            0.12146975973605315,
+            -0.05225300060548614,
+            -0.03228344965258244
           ],
           [
-            -0.02104214981205781,
-            0.20728159851430733,
-            -0.015810237297637295
+            -0.029542008804284595,
+            0.12242141162868495,
+            -0.011240628514216536
           ],
           [
-            -0.01638646017747678,
-            -0.0185639346835576,
-            0.10412821748413202
+            -0.01861930289820903,
+            -0.02005759287672939,
+            0.11398894678683284
           ]
         ],
         "info_gain_by_observation": [
-          0.11522810038299638,
-          0.1059865444682533,
-          0.0768083158983902
+          0.07330844803355951,
+          0.050110818146469414,
+          0.07046486862003387
         ],
-        "neg_efe": 0.09576639023031919,
-        "policy_probability": 3.2937417588127183e-05,
-        "pymdp_neg_efe": 0.09576642513275146,
-        "pymdp_policy_probability": 3.293747067800723e-05
+        "neg_efe": -0.20355477134883282,
+        "policy_probability": 1.4074016531047975e-05,
+        "pymdp_neg_efe": -0.20355477929115295,
+        "pymdp_policy_probability": 1.4074011232878547e-05
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Verify traction numbers",
-    "max_abs_efe_error": 7.823189207556425e-08,
-    "max_abs_policy_probability_error": 1.3027687817412925e-08,
-    "interpretation": "At t=0 the observation o_0='Proxy signals only' (C=-2.5000) updates the prior D=(0.7600, 0.1700, 0.0700) to q_0=(0.9673, 0.0112, 0.0215). Action u_1='Verify traction numbers' has the highest computed policy probability (0.999967), combining EU=+0.316688 and IG=+0.390445 (neg-EFE=+0.707133). The sampled action was the same, u_1='Verify traction numbers' (policy probability 0.999967). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 6.832543264501112e-08,
+    "max_abs_policy_probability_error": 1.3721552338807896e-08,
+    "interpretation": "At t=0 the observation o_0='Proxy signals only' (C=-2.2000) updates the prior D=(0.7900, 0.1400, 0.0700) to q_0=(0.9498, 0.0236, 0.0266). Action u_1='Verify traction numbers' has the highest computed policy probability (0.999986), combining EU=+0.205885 and IG=+0.236701 (neg-EFE=+0.442586). The sampled action was the same, u_1='Verify traction numbers' (policy probability 0.999986). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Proxy signals only",
     "predicted_next_state": [
-      0.29359009550884363,
-      0.5017972591333091,
-      0.20461269378662109
+      0.1935034877806902,
+      0.6237692730873824,
+      0.18272728011012077
     ],
     "predicted_observation": [
-      0.2139819502992555,
-      0.5748890775132923,
-      0.21112902061622588
+      0.19308944030180575,
+      0.6264105933375658,
+      0.18050000733882188
     ],
     "unnormalized_posterior": [
-      0.17028225539512928,
-      0.015053917773999273,
-      0.028645777130126955
+      0.11029698803499341,
+      0.04990154184699059,
+      0.032890910419821735
     ],
     "posterior_q1": [
-      0.7957785932738166,
-      0.07035134390048434,
-      0.13387006282569908
+      0.5712222680981168,
+      0.258437446237312,
+      0.17034028566457107
     ],
     "pymdp_q1": [
-      0.7957785725593567,
-      0.07035135477781296,
-      0.13387006521224976
+      0.5712222456932068,
+      0.2584373950958252,
+      0.17034028470516205
     ],
-    "max_abs_belief_error": 2.0714459925130768e-08,
-    "interpretation": "At t=1, action u_1='Verify traction numbers' predicts p_1=(0.2936, 0.5018, 0.2046); observation o_0='Proxy signals only' gives unnormalized q_1=(0.1703, 0.0151, 0.0286)/ 0.213982 = (0.7958, 0.0704, 0.1339), matching PyMDP beliefs[1] to max |Δ| = 2.071e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 5.114148682316966e-08,
+    "interpretation": "At t=1, action u_1='Verify traction numbers' predicts p_1=(0.1935, 0.6238, 0.1827); observation o_0='Proxy signals only' gives unnormalized q_1=(0.1103, 0.0499, 0.0329)/ 0.193089 = (0.5712, 0.2584, 0.1703), matching PyMDP beliefs[1] to max |Δ| = 5.114e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

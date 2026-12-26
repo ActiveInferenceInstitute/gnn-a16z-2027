@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.84,
+        0.6,
+        0.34,
+        0.12
+      ],
+      [
         0.32,
-        0.08
+        0.5,
+        0.28
       ],
       [
-        0.12,
-        0.52,
-        0.16
-      ],
-      [
-        0.04,
+        0.08,
         0.16,
-        0.76
+        0.6
       ]
     ],
     "B_matrix": [
       [
         [
-          0.36,
-          0.22,
-          0.16
+          0.3,
+          0.14,
+          0.1
         ],
         [
-          0.59,
+          0.62,
           0.68,
-          0.48
+          0.52
         ],
         [
-          0.05,
-          0.1,
-          0.36
+          0.08,
+          0.18,
+          0.38
+        ]
+      ],
+      [
+        [
+          0.68,
+          0.08,
+          0.06
+        ],
+        [
+          0.24,
+          0.54,
+          0.3
+        ],
+        [
+          0.08,
+          0.38,
+          0.64
         ]
       ],
       [
         [
           0.74,
-          0.1,
-          0.05
-        ],
-        [
-          0.21,
-          0.72,
-          0.23
-        ],
-        [
-          0.05,
-          0.18,
-          0.72
-        ]
-      ],
-      [
-        [
-          0.78,
           0.08,
-          0.08
+          0.1
         ],
         [
-          0.17,
-          0.32,
-          0.34
+          0.18,
+          0.34,
+          0.38
         ],
         [
-          0.05,
-          0.6,
-          0.58
+          0.08,
+          0.58,
+          0.52
         ]
       ]
     ],
     "C_vector": [
-      -1.3,
-      0.12,
-      1.25
+      -1.25,
+      0.1,
+      1.4
     ],
     "D_vector": [
-      0.64,
-      0.27,
-      0.09
+      0.56,
+      0.31,
+      0.13
     ],
     "E_vector": [
-      0.36,
-      0.33,
-      0.31
+      0.44,
+      0.3,
+      0.26
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Belief over s[0]=unverified, s[1]=digitally verified, s[2]=physically validated"
+        "comment": "Belief: s[0]=unverified design, s[1]=digitally verified design, s[2]=physically validated prototype"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Predicted next-state belief over the same three verification stages"
+        "comment": "Predicted next-state belief over the same three verification states"
       },
       {
         "name": "t",
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Belief over s[0]=unverified, s[1]=digitally verified, s[2]=physically validated",
+        "comment": "Belief: s[0]=unverified design, s[1]=digitally verified design, s[2]=physically validated prototype",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Predicted next-state belief over the same three verification stages",
+        "comment": "Predicted next-state belief over the same three verification states",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Physical Design Verification Loop",
-    "model_annotation": "A physical-design engineer or AI design agent chooses the next verification step for an electrical or mechanical design: run the AI edit-and-check CAD loop (u0), run simulation and world models (u1), or build, measure, and test a prototype (u2). The hidden state is the design's verification stage: s0 unverified, s1 digitally verified by spelled-out rules and checks, and s2 physically validated at the frontier. Observations are noisy verification readouts - verification failures (o0), digital checks passing (o1), or a physical test confirming the prototype (o2) - and passing every digital check does not guarantee survival in a non-uniform physical world, so the stage must be inferred. C = (-1.30, 0.12, 1.25) ranks o2 above o1 above o0; B differs from a simple stage ladder: fast CAD edit-checks resolve rule failures from s0 to s1 (0.59), build-measure-test converts digital verification into physical validation (0.60 from s1), and simulation/world models are calibrated at the validated frontier where they preserve s2 (0.72 from s2), while simulation before the rules are right and CAD at the validated frontier mostly waste effort or slip back. D = (0.64, 0.27, 0.09) starts mostly unverified with meaningful mass on digitally verified designs so the first readout can change the action, and E = (0.36, 0.33, 0.31) is nearly flat across the three loop levers. The intended policy is a minimal horizon-1 Active Inference policy that edits and checks from the unverified corner, builds and tests once digital checks pass, and simulates to iterate at the validated frontier; physical non-determinism (the same file can produce slightly different parts) makes build-test outcomes informative but noisy. This is an illustrative 3x3x3 categorical POMDP formalizing the verification-loop decision structure of the essay, not an empirical model of engineering cycle time.",
+    "model_annotation": "A physical-design engineer or AI design agent chooses the next verification step: run the fast AI edit-and-check CAD loop (u0), run simulation and world models (u1), or build, measure, and test a physical prototype (u2). Hidden states are s0 an unverified design, s1 a digitally verified design, and s2 a physically validated prototype. Observations are noisy verification readouts: o0 verification failures, o1 digital checks pass, and o2 physical test confirms, where rule gaps let an unverified design pass digital checks and physical non-determinism makes digitally verified designs fail or pass noisily. Preferences C = (-1.25, 0.10, 1.40) rank o2 above o1 above o0, so survival in physical test is valued above merely passing rules. Prior D = (0.56, 0.31, 0.13) starts mostly unverified with meaningful digital progress, and habit E = (0.44, 0.30, 0.26) reflects an AI-coding-style bias toward cheap edit-check loops. Transitions are a rotated loop rather than a simple ladder: CAD edit-check is the early rule-fixing lever and causes churn at the validated frontier, build-measure-test converts digital verification to physical validation but risks regression from non-determinism, and calibrated simulation preserves the validated frontier. This is an illustrative 3x3x3 categorical POMDP, not an empirical design-productivity model.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,88 +294,88 @@
     "matrices": {
       "A": [
         [
-          0.84,
+          0.6,
+          0.34,
+          0.12
+        ],
+        [
           0.32,
-          0.08
+          0.5,
+          0.28
         ],
         [
-          0.12,
-          0.52,
-          0.16
-        ],
-        [
-          0.04,
+          0.08,
           0.16,
-          0.76
+          0.6
         ]
       ],
       "B": [
         [
           [
-            0.36,
-            0.22,
-            0.16
+            0.3,
+            0.14,
+            0.1
           ],
           [
-            0.59,
+            0.62,
             0.68,
-            0.48
+            0.52
           ],
           [
-            0.05,
-            0.1,
-            0.36
+            0.08,
+            0.18,
+            0.38
+          ]
+        ],
+        [
+          [
+            0.68,
+            0.08,
+            0.06
+          ],
+          [
+            0.24,
+            0.54,
+            0.3
+          ],
+          [
+            0.08,
+            0.38,
+            0.64
           ]
         ],
         [
           [
             0.74,
-            0.1,
-            0.05
-          ],
-          [
-            0.21,
-            0.72,
-            0.23
-          ],
-          [
-            0.05,
-            0.18,
-            0.72
-          ]
-        ],
-        [
-          [
-            0.78,
             0.08,
-            0.08
+            0.1
           ],
           [
-            0.17,
-            0.32,
-            0.34
+            0.18,
+            0.34,
+            0.38
           ],
           [
-            0.05,
-            0.6,
-            0.58
+            0.08,
+            0.58,
+            0.52
           ]
         ]
       ],
       "C": [
-        -1.3,
-        0.12,
-        1.25
+        -1.25,
+        0.1,
+        1.4
       ],
       "D": [
-        0.64,
-        0.27,
-        0.09
+        0.56,
+        0.31,
+        0.13
       ],
       "E": [
-        0.36,
-        0.33,
-        0.31
+        0.44,
+        0.3,
+        0.26
       ]
     },
     "matrix_provenance": {
@@ -442,88 +442,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.84,
+          0.6,
+          0.34,
+          0.12
+        ],
+        [
           0.32,
-          0.08
+          0.5,
+          0.28
         ],
         [
-          0.12,
-          0.52,
-          0.16
-        ],
-        [
-          0.04,
+          0.08,
           0.16,
-          0.76
+          0.6
         ]
       ],
       "B": [
         [
           [
-            0.36,
-            0.22,
-            0.16
+            0.3,
+            0.14,
+            0.1
           ],
           [
-            0.59,
+            0.62,
             0.68,
-            0.48
+            0.52
           ],
           [
-            0.05,
-            0.1,
-            0.36
+            0.08,
+            0.18,
+            0.38
+          ]
+        ],
+        [
+          [
+            0.68,
+            0.08,
+            0.06
+          ],
+          [
+            0.24,
+            0.54,
+            0.3
+          ],
+          [
+            0.08,
+            0.38,
+            0.64
           ]
         ],
         [
           [
             0.74,
-            0.1,
-            0.05
-          ],
-          [
-            0.21,
-            0.72,
-            0.23
-          ],
-          [
-            0.05,
-            0.18,
-            0.72
-          ]
-        ],
-        [
-          [
-            0.78,
             0.08,
-            0.08
+            0.1
           ],
           [
-            0.17,
-            0.32,
-            0.34
+            0.18,
+            0.34,
+            0.38
           ],
           [
-            0.05,
-            0.6,
-            0.58
+            0.08,
+            0.58,
+            0.52
           ]
         ]
       ],
       "C": [
-        -1.3,
-        0.12,
-        1.25
+        -1.25,
+        0.1,
+        1.4
       ],
       "D": [
-        0.64,
-        0.27,
-        0.09
+        0.56,
+        0.31,
+        0.13
       ],
       "E": [
-        0.36,
-        0.33,
-        0.31
+        0.44,
+        0.3,
+        0.26
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=14",
-    "equations": "# Generative model over the physical-design verification loop:\n#   s_t in {s0 unverified, s1 digitally verified, s2 physically validated}\n#   o_t in {o0 verification failures, o1 digital checks pass, o2 physical test confirms}\n#   u_t in {u0 AI CAD loop, u1 simulation/world models, u2 build, measure, test}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) (rows o, columns s) and\n# B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s'), where A[o, :] is the\n#    likelihood row over hidden states.\n#\n# 2. Bayesian belief update after observing o_t, having taken u_{t-1}:\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )\n#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n#    A physical test that fails after digital checks pass moves belief back toward s1\n#    and re-opens CAD or simulation checks instead of blindly repeating expensive builds.\n#\n# 3. Pragmatic term, expected utility of a confirmed design, with C substituted:\n#    EU(u) = sum_o q(o | u) C[o] = -1.30 q(o0|u) + 0.12 q(o1|u) + 1.25 q(o2|u).\n#\n# 4. Epistemic term, expected state information gain about verification stage:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ),\n#    with 0 log 0 = 0. At pure s0 the CAD loop is IG-best (0.183 vs 0.175 for\n#    simulation and 0.164 for build-test); across the simplex build-measure-test\n#    is IG-maximal on 193 of 231 points because physical tests resolve\n#    non-determinism and verification status.\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), and with precision gamma = 16\n#    q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), E = (0.36, 0.33, 0.31), u_t ~ q(pi).\n#\n# Worked t=0 check at the seed-0 first observation o0 and posterior\n# q0 = sigma(log A[o0,:] + log D) = (0.8517, 0.1369, 0.0114):\n#   action   q(s'|u)                q(o|u)                EU      IG     neg-EFE  q(pi=u)\n#   u0       (0.339, 0.601, 0.060)  (0.482, 0.363, 0.156)  -0.388  0.188  -0.200   0.909\n#   u1       (0.645, 0.280, 0.075)  (0.637, 0.235, 0.128)  -0.640  0.217  -0.423   0.024\n#   u2       (0.676, 0.192, 0.131)  (0.640, 0.202, 0.158)  -0.611  0.257  -0.353   0.068\n# The policy chooses the CAD loop u0 at t=0 on expected utility; build-test has\n# slightly higher immediate IG (0.257) but much lower EU from the unverified\n# belief, while at s1 build-test is both EU-best and IG-best.\n#\n# Reading: edit-and-check (u0) while s0 is believed, build-measure-test (u2)\n# while s1 dominates, and simulate (u1) while s2 dominates. On a 21x21 simplex\n# grid the EFE-optimal counts are u0=24, u1=61, u2=146 (of 231), and IG-maximal\n# counts are u0=16, u1=22, u2=193. Pure-state policy is sharp: p(u0|s0)=0.994,\n# p(u2|s1)=1.000, p(u1|s2)=0.874; at s2 simulation wins on EU (0.536 vs 0.367\n# for build-test) even though CAD/build carry higher raw state information gain."
+    "equations": "# Generative model over the physical-design verification loop:\n#   s_t in {s0 unverified, s1 digitally verified, s2 physically validated}\n#   o_t in {o0 verification failures, o1 digital checks pass, o2 physical test confirms}\n#   u_t in {u0 AI CAD edit-check, u1 simulation/world models, u2 build, measure, test}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) (rows o, columns s) and\n# B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction under action u:\n#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).\n#    CAD edit-check u0 resolves rule failures from s0 but churns validated\n#    designs; build-measure-test u2 converts digital verification into physical\n#    validation from s1 but carries non-deterministic regression at s2; simulation\n#    u1 preserves the validated frontier at s2.\n#\n# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )\n#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n#    A digital pass from s0 is possible through rule gaps, and a physical failure\n#    from s1 is possible through non-determinism, so both readouts require updating.\n#\n# 3. Pragmatic term, expected utility of physical verification with C substituted:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -1.25 q(o0 | u) + 0.10 q(o1 | u) + 1.40 q(o2 | u).\n#    A design that survives physical test is valued above one that only passes digital checks.\n#\n# 4. Epistemic term, expected state information gain about verification stage:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),\n#    with 0 log 0 = 0. Physical build-test outcomes are noisy but can separate\n#    unverified, digitally verified, and physically validated designs.\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.\n#    With precision gamma = 16, habit E = (0.44, 0.30, 0.26), and u_t sampled\n#    from the policy posterior:\n#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).\n#\n# The structure is designed so an unverified belief favors the CAD loop u0, a\n# digitally verified belief favors build-measure-test u2, and a physically\n# validated belief favors calibrated simulation u1. Exact t=0/t=1 worked values\n# are generated from these committed parameters in evidence/worked_examples/M04.json\n# and the manuscript table, not hand-copied here."
   },
   "error": null,
   "meta": {

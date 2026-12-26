@@ -27,158 +27,158 @@
     "observation_index": 0,
     "observation_label": "Dismissible anomaly",
     "prior_D": [
-      0.64,
-      0.24,
-      0.12
+      0.7,
+      0.21,
+      0.09
     ],
     "posterior_q0": [
-      0.9102844595909119,
-      0.0787746012210846,
-      0.010940917767584324
+      0.9175475835800171,
+      0.0710359439253807,
+      0.011416487395763397
     ],
-    "prior_predictive_expected_preference": -0.70112,
-    "observed_preference_C_o0": -2.2,
+    "prior_predictive_expected_preference": -0.6728499999999997,
+    "observed_preference_C_o0": -2.8,
     "actions": [
       {
         "index": 0,
         "action_label": "Dismiss as fringe",
         "predicted_next_state": [
-          0.8537855440564454,
-          0.10916848459281027,
-          0.03704594993032515
+          0.8355433535575867,
+          0.11694714725017548,
+          0.04750951409339905
         ],
         "predicted_observation": [
-          0.6874553490872495,
-          0.2046039327353239,
-          0.10794069675700739
+          0.5395989936113358,
+          0.29281827062368393,
+          0.1675827506661415
         ],
-        "expected_utility": -1.193090662032403,
+        "expected_utility": -0.9726756356614829,
         "expected_utility_terms": [
-          -1.512401767991949,
-          0.08184157309412957,
-          0.23746953286541628
+          -1.5108771821117402,
+          0.10248639471828937,
+          0.43571515173196795
         ],
-        "info_gain": 0.13219789266607582,
+        "info_gain": 0.08079446472821986,
         "info_gain_terms": [
           [
-            0.08410785722395352,
-            -0.039757477642048365,
-            -0.025883423267342297
+            0.07195180959523137,
+            -0.025823589214841243,
+            -0.03348712580216602
           ],
           [
-            -0.026332225081652918,
-            0.07967672163576714,
-            0.010048683701591617
+            -0.02274673366039293,
+            0.03128663165042535,
+            0.028130377982180814
           ],
           [
-            -0.004854823347506862,
-            -0.0008543337044873156,
-            0.0560469131478013
+            -0.006261226688500632,
+            0.0035327441183211797,
+            0.034211576747961964
           ]
         ],
         "info_gain_by_observation": [
-          0.05292080879479374,
-          0.03906491028923146,
-          0.04021217358205062
+          0.04294384924633781,
+          0.008995786553905285,
+          0.028854828927976757
         ],
-        "neg_efe": -1.0608927693663273,
-        "policy_probability": 4.2582392359877625e-11,
-        "pymdp_neg_efe": -1.0608925819396973,
-        "pymdp_policy_probability": 4.258257288447531e-11
+        "neg_efe": -0.891881170933263,
+        "policy_probability": 9.34770809256252e-09,
+        "pymdp_neg_efe": -0.8918812274932861,
+        "pymdp_policy_probability": 9.347712826013321e-09
       },
       {
         "index": 1,
         "action_label": "Attempt independent replication",
         "predicted_next_state": [
-          0.3299343490414322,
-          0.36533915989100935,
-          0.30472646964713934
+          0.320896410793066,
+          0.4961945103108883,
+          0.18290909379720688
         ],
         "predicted_observation": [
-          0.3383461645150557,
-          0.3381579792229459,
-          0.32349583484157923
+          0.28932144196927545,
+          0.3973775957286358,
+          0.31330097720324995
         ],
-        "expected_utility": 0.10259246640753009,
+        "expected_utility": 0.14356466171950125,
         "expected_utility_terms": [
-          -0.7443615619331226,
-          0.13526319168917836,
-          0.7116908366514744
+          -0.8101000375139712,
+          0.1390821585050225,
+          0.8145825407284499
         ],
-        "info_gain": 0.3482349019914794,
+        "info_gain": 0.14462028048999703,
         "info_gain_terms": [
           [
-            0.21494398877762136,
-            -0.040229450442106414,
-            -0.035351927626248364
+            0.15164034156669834,
+            -0.03539275083507451,
+            -0.03695465815309683
           ],
           [
-            -0.04150263146403358,
-            0.14916476304365447,
-            -0.038551059359148813
+            -0.0470284829322988,
+            0.05699318602768545,
+            0.013797007015831463
           ],
           [
-            -0.029132559312383816,
-            -0.034586496759077726,
-            0.20348027513320227
+            -0.017265086741597154,
+            -0.006504585973355722,
+            0.06533531051520482
           ]
         ],
         "info_gain_by_observation": [
-          0.14430879800120397,
-          0.07434881584247033,
-          0.1295772881478051
+          0.08734677189280239,
+          0.01509584921925522,
+          0.04217765937793945
         ],
-        "neg_efe": 0.4508273683990095,
-        "policy_probability": 0.989543256032914,
-        "pymdp_neg_efe": 0.45082736015319824,
-        "pymdp_policy_probability": 0.9895433187484741
+        "neg_efe": 0.2881849422094983,
+        "policy_probability": 0.9776610133368969,
+        "pymdp_neg_efe": 0.2881847620010376,
+        "pymdp_policy_probability": 0.9776610136032104
       },
       {
         "index": 2,
         "action_label": "Seek theoretical reconciliation",
         "predicted_next_state": [
-          0.39098467949777843,
-          0.40175054177641867,
-          0.2072647573053837
+          0.4486173428595066,
+          0.3342663891613483,
+          0.21711628288030624
         ],
         "predicted_observation": [
-          0.38764638539329177,
-          0.35307570497654384,
-          0.2592778882097453
+          0.3446523518115282,
+          0.3619355655610561,
+          0.29341209752857683
         ],
-        "expected_utility": -0.1411804118131847,
+        "expected_utility": -0.07547768355160953,
         "expected_utility_terms": [
-          -0.852822047865242,
-          0.14123028199061755,
-          0.5704113540614397
+          -0.9650265850722789,
+          0.12667744794636962,
+          0.7628714535742998
         ],
-        "info_gain": 0.3256131374129405,
+        "info_gain": 0.1689416403860842,
         "info_gain_terms": [
           [
-            0.21323377446219968,
-            -0.05020520110897283,
-            -0.03583701530346594
+            0.16332076401871673,
+            -0.038582880577557946,
+            -0.04813231734531404
           ],
           [
-            -0.0554755649332961,
-            0.1529315004619325,
-            -0.02639092935368442
+            -0.04104055433443874,
+            0.05400773773686561,
+            0.016748403050857695
           ],
           [
-            -0.021224642179010492,
-            -0.025135124804518162,
-            0.17371634017175624
+            -0.022773652640287294,
+            -0.00041911710039442703,
+            0.08581325757763662
           ]
         ],
         "info_gain_by_observation": [
-          0.13653356734989308,
-          0.0775911745484415,
-          0.11148839551460589
+          0.0995065570439907,
+          0.015005740058913237,
+          0.054429343283180276
         ],
-        "neg_efe": 0.18443272559975582,
-        "policy_probability": 0.010456743924503634,
-        "pymdp_neg_efe": 0.18443265557289124,
-        "pymdp_policy_probability": 0.010456734336912632
+        "neg_efe": 0.09346395683447467,
+        "policy_probability": 0.022338977315394963,
+        "pymdp_neg_efe": 0.09346392005681992,
+        "pymdp_policy_probability": 0.022339029237627983
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Attempt independent replication",
-    "max_abs_efe_error": 1.8742662999393644e-07,
-    "max_abs_policy_probability_error": 6.271556007853007e-08,
-    "interpretation": "At t=0 the observation o_0='Dismissible anomaly' (C=-2.2000) updates the prior D=(0.6400, 0.2400, 0.1200) to q_0=(0.9103, 0.0788, 0.0109). Action u_1='Attempt independent replication' has the highest computed policy probability (0.989543), combining EU=+0.102592 and IG=+0.348235 (neg-EFE=+0.450827). The sampled action was the same, u_1='Attempt independent replication' (policy probability 0.989543). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.8020846070943008e-07,
+    "max_abs_policy_probability_error": 5.192223302002974e-08,
+    "interpretation": "At t=0 the observation o_0='Dismissible anomaly' (C=-2.8000) updates the prior D=(0.7000, 0.2100, 0.0900) to q_0=(0.9175, 0.0710, 0.0114). Action u_1='Attempt independent replication' has the highest computed policy probability (0.977661), combining EU=+0.143565 and IG=+0.144620 (neg-EFE=+0.288185). The sampled action was the same, u_1='Attempt independent replication' (policy probability 0.977661). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Dismissible anomaly",
     "predicted_next_state": [
-      0.3299343490414322,
-      0.36533915989100935,
-      0.30472646964713934
+      0.320896410793066,
+      0.4961945103108883,
+      0.18290909379720688
     ],
     "predicted_observation": [
-      0.3383461645150557,
-      0.3381579792229459,
-      0.32349583484157923
+      0.28932144196927545,
+      0.3973775957286358,
+      0.31330097720324995
     ],
     "unnormalized_posterior": [
-      0.2573487922523171,
-      0.06576104878038168,
-      0.015236323482356968
+      0.19895577469170092,
+      0.07939112164974213,
+      0.010974545627832412
     ],
     "posterior_q1": [
-      0.7606079785806633,
-      0.19436026081346475,
-      0.04503176060587199
+      0.6876634283912807,
+      0.2744045553947332,
+      0.037932016213986154
     ],
     "pymdp_q1": [
-      0.7606080174446106,
-      0.19436030089855194,
-      0.04503176361322403
+      0.6876634359359741,
+      0.27440449595451355,
+      0.03793202340602875
     ],
-    "max_abs_belief_error": 4.008508719399728e-08,
-    "interpretation": "At t=1, action u_1='Attempt independent replication' predicts p_1=(0.3299, 0.3653, 0.3047); observation o_0='Dismissible anomaly' gives unnormalized q_1=(0.2573, 0.0658, 0.0152)/ 0.338346 = (0.7606, 0.1944, 0.0450), matching PyMDP beliefs[1] to max |Δ| = 4.009e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 5.9440219635220615e-08,
+    "interpretation": "At t=1, action u_1='Attempt independent replication' predicts p_1=(0.3209, 0.4962, 0.1829); observation o_0='Dismissible anomaly' gives unnormalized q_1=(0.1990, 0.0794, 0.0110)/ 0.289321 = (0.6877, 0.2744, 0.0379), matching PyMDP beliefs[1] to max |Δ| = 5.944e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

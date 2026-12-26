@@ -1,7 +1,7 @@
 {
   "code": "M32",
   "model_file": "ideas/M32_agents-no-skin-in-game/model.gnn.md",
-  "model_file_sha256": "78ce3eee84fce34ca775ebe4a85c95e83a34e6b0d3a6ceef27bf9e9b92d666e5",
+  "model_file_sha256": "cfda9e2671c407d05a7e641c28e0b5251f2fd65b1ce5aa90857a9dd9278c29af",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Accountable-Cofounder_Escalation_pymdp.py",
-    "artifact_sha256": "b4054c3fa55fad39539052bdeb39b9545fe29b812c75eec7811c4e0f43a17889",
+    "artifact_sha256": "21528bb328e337e8595eaa95aa1fe07df081229a2156a77a10b00d9c2e031318",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.2516,
-    "artifact_sha256": "b4054c3fa55fad39539052bdeb39b9545fe29b812c75eec7811c4e0f43a17889",
+    "runtime_seconds": 2.2212,
+    "artifact_sha256": "21528bb328e337e8595eaa95aa1fe07df081229a2156a77a10b00d9c2e031318",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

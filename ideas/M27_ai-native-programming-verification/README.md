@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M27: Spec-Led Ve
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Reuse and prove open-source fragments`, `Generate implementation and proof`, and `Author and gatekeep reusable spec`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.925419, 0.0585997, 0.0159817)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.314123, 0.524383, 0.161495)
 \qquad \text{(M27.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.64, 0.22, 0.14)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.62, 0.23, 0.15)
 \qquad \text{(M27.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.6, 0.3, 2.2)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.9, 0.4, 2.5)
 \qquad \text{(M27.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.34, 0.36, 0.3)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.24, 0.52, 0.24)
 \qquad \text{(M27.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Bug or spec gap” (index 0, C = -2.600); the prior is `D = (0.6400, 0.2200, 0.1400)` and the posterior after that observation is `q0 = (0.9254, 0.0586, 0.0160)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.853. Values are copied from [`evidence/worked_examples/M27.json`](../../evidence/worked_examples/M27.json).
+At `t = 0` the observation is `o1` — “Proof check succeeds” (index 1, C = +0.400); the prior is `D = (0.6200, 0.2300, 0.1500)` and the posterior after that observation is `q0 = (0.3141, 0.5244, 0.1615)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -1.203. Values are copied from [`evidence/worked_examples/M27.json`](../../evidence/worked_examples/M27.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Reuse and prove open-source fragments | (0.551, 0.339, 0.110) | (0.473, 0.330, 0.197) | -0.698 | +0.263 | -0.435 | 0.340 | 3.53e-06 | yes (max \|Δ\| = 1.51e-07) |
-| **u1 — Generate implementation and proof** (selected) | (0.148, 0.725, 0.126) | (0.222, 0.505, 0.273) | +0.175 | +0.171 | +0.346 | 0.360 | 1.0000 | yes (max \|Δ\| = 7.97e-08) |
-| u2 — Author and gatekeep reusable spec | (0.599, 0.187, 0.214) | (0.494, 0.269, 0.236) | -0.685 | +0.292 | -0.393 | 0.300 | 6.12e-06 | yes (max \|Δ\| = 6.08e-08) |
+| **u0 — Reuse and prove open-source fragments** (selected) | (0.243, 0.485, 0.273) | (0.329, 0.480, 0.190) | -0.287 | +0.252 | -0.036 | 0.240 | 0.6905 | yes (max \|Δ\| = 2.32e-07) |
+| u1 — Generate implementation and proof | (0.264, 0.526, 0.211) | (0.345, 0.492, 0.162) | -0.400 | +0.246 | -0.154 | 0.520 | 0.2266 | yes (max \|Δ\| = 3.30e-07) |
+| u2 — Author and gatekeep reusable spec | (0.378, 0.253, 0.370) | (0.404, 0.368, 0.228) | -0.457 | +0.289 | -0.168 | 0.240 | 0.0829 | yes (max \|Δ\| = 6.80e-08) |
 
-Highest policy probability at t = 0: u1 — Generate implementation and proof, `q(π=u1) = 1.0000`, with EU = +0.175, IG = +0.171, and neg-EFE = +0.346 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Generate implementation and proof (matches highest-probability action: yes). Max |Δneg-EFE| = 1.51e-07; max |Δq(π)| = 7.52e-09 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u0 — Reuse and prove open-source fragments, `q(π=u0) = 0.6905`, with EU = -0.287, IG = +0.252, and neg-EFE = -0.036 (neg-EFE = EU + IG).
+Sampled action at t = 0: u0 — Reuse and prove open-source fragments (matches highest-probability action: yes). Max |Δneg-EFE| = 1.94e-07; max |Δq(π)| = 3.30e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Generate implementation and proof”) and observation `o0` (“Bug or spec gap”), the predicted next state is `p1 = (0.1484, 0.7253, 0.1263)`, the unnormalized update is `(0.1128, 0.1015, 0.0076)`, and the posterior is `q1 = (0.5083, 0.4576, 0.0341)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5083, 0.4576, 0.0341)`, with maximum absolute error 3.11e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u0` (“Reuse and prove open-source fragments”) and observation `o0` (“Bug or spec gap”), the predicted next state is `p1 = (0.2428, 0.4847, 0.2725)`, the unnormalized update is `(0.1942, 0.0969, 0.0382)`, and the posterior is `q1 = (0.5898, 0.2944, 0.1159)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5898, 0.2944, 0.1159)`, with maximum absolute error 1.91e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The team lead must infer whether a component is unverified AI-generated code, a machine-checked implementation, or grounded in a reviewed reusable specification. Bug reports, proof checks, and spec-adoption signals are noisy and cross-contaminate: a checked implementation can still show interface bugs, a reviewed spec can emit proof-like checks, and churning code or specs can flip the posture.
+The team lead must infer whether a component is unverified AI-generated code, a machine-checked implementation, or grounded in a reviewed reusable specification. Unverified code can pass a shallow auto-generated proof check (0.16); a checked implementation still shows spec or integration gaps (o0 = 0.20); a reviewed spec produces many downstream passing proof checks (o1 = 0.34) as well as human-review gap signals (0.14); and churning code or specs can flip the posture.
 
 ### Epistemic value
 
-Authoring and gatekeeping a reusable specification (u2) is the decisive probe: it maximizes IG at every one of the 231 grid beliefs (mean IG 0.316, above 0.272 for reuse-and-proof and 0.231 for generate-plus-proof) because spec review can resolve into a reviewed spec, checked code, or a spec-gap signal. Reuse-and-prove fragments (u0) and generate-plus-proof (u1) never maximize IG on the grid; their value is mainly pragmatic. At seed-0 t=0, u2's IG lead (0.292 vs u1 0.171) does not overcome u1's pragmatic advantage (neg-EFE 0.346 vs -0.393).
+Information gain comes from actions that spread predicted next-state mass across postures the likelihood only partly separates. Reuse-and-prove fragments can resolve into checked code, unverified code, or a reusable spec; spec authoring can resolve into spec drift, checked code, or a reviewed spec; generate-plus-proof can resolve into checked code, lingering unverified code, or a spec extraction. Because proof checks and spec-adoption signals cross-contaminate, the lead learns posture by watching whether proof passes repeat, whether human review finds gaps, and whether reuse produces drift.
 
 ### Pragmatic value
 
-C = (-2.6, 0.3, 2.2) strongly rewards a reviewed reusable specification and penalizes defects. At pure unverified code (s0) generating implementation-plus-proof wins (neg-EFE 0.349, p=1.000); at pure machine-checked implementation (s1) reuse-and-prove fragments sustains verification best (neg-EFE 0.462, p=0.841) while spec authoring risks regression (neg-EFE 0.327); at pure reviewed spec (s2) authoring and gatekeeping specs wins (neg-EFE 0.498, p=0.964) despite its information value. The seed-0 t=0 bug signal makes generation-plus-proof dominant (p=1.000), showing that pragmatic gain, not IG, drives the opening move.
+C = (-2.9, 0.4, 2.5) strongly rewards a reviewed reusable specification, modestly rewards a passing proof check, and strongly penalizes bugs or spec gaps. Generating implementation-plus-proof is the pragmatic fast route out of unverified code; reuse-and-prove fragments is the pragmatic consolidator on a machine-checked implementation; authoring and gatekeeping is the sustaining move on a reviewed spec but risks spec drift or regression elsewhere.
 
 ### Policy reading
 
-Design intent: generate implementation-plus-proof when unverified code is believed, reuse and prove fragments to retain a machine-checked implementation, and author or gatekeep a reusable specification when that ground truth is credible. All three actions are genuine essay levers, and the seed-0 rollout uses each: counts u0/u1/u2 = [1, 6, 3] over 10 steps with sequence [1, 1, 2, 1, 2, 1, 1, 0, 2, 1]. Generation-plus-proof dominates early after the bug signal, spec authoring appears as proof/spec evidence accumulates, and reuse-and-prove appears once for consolidation at t=7; all seeds 0-4 exercise three actions. Switches track proof checks, spec-adoption signals, and bug reports, with max single-action share 0.50-0.60.
+Design intent: generate implementation-plus-proof when unverified code is believed, reuse and prove open-source fragments to consolidate a machine-checked implementation, and author or gatekeep a reusable specification when that ground truth is credible. On seed 0 the 10-step rollout uses all three actions with counts u0/u1/u2 = [5, 3, 2], max single-action share 0.500, and preference gain +1.033; switches track bug/spec-gap, proof-check, and spec-adoption readouts. Seeds 0-4 all pass the recorded thresholds (max share 0.50-0.80, preference gain +0.163 to +1.903); seed 1 sits at the 0.80 max-share threshold boundary, noted as a residual diagnostic rather than hidden.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: generate implementation-plus-proof when unverified code is believ
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 10 steps |
-| Action counts (seed 0) | u0 Reuse and prove open-source fragments = 1; u1 Generate implementation and proof = 6; u2 Author and gatekeep reusable spec = 3 |
+| Action counts (seed 0) | u0 Reuse and prove open-source fragments = 5; u1 Generate implementation and proof = 3; u2 Author and gatekeep reusable spec = 2 |
 | Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.817 |
-| Max single-action share | 0.600 |
-| Preference gain | +0.563 |
-| Mean chosen expected utility (EU) | 0.101 |
-| Mean chosen information gain (IG) | 0.243 |
-| Mean chosen neg-EFE | 0.344 |
-| Policy entropy (normalized mean) | 0.530 |
-| Belief entropy, initial → final | 0.277 → 0.903 (reduction -0.626) |
-| EFE recomputation max abs error | 1.65e-07 |
+| Normalized action entropy | 0.937 |
+| Max single-action share | 0.500 |
+| Preference gain | +1.033 |
+| Mean chosen expected utility (EU) | -0.122 |
+| Mean chosen information gain (IG) | 0.229 |
+| Mean chosen neg-EFE | 0.107 |
+| Policy entropy (normalized mean) | 0.465 |
+| Belief entropy, initial → final | 0.907 → 0.821 (reduction +0.086) |
+| EFE recomputation max abs error | 2.03e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.600 ≤ 0.8); preference-gain check met (PG +0.563 > 0); EFE-consistency check met (max |Δneg-EFE| 1.65e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +1.033 > 0); EFE-consistency check met (max |Δneg-EFE| 2.03e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,11 +161,11 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 1 | 3 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.600 (met) |
-| Normalized action entropy | 0.000 | 0.817 |
-| Preference gain (raw nats) | +1.068 | +0.563 |
-| Mean chosen EU (raw nats) | 1.050 | 0.101 |
-| Mean chosen IG | 0.119 | 0.243 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.500 (met) |
+| Normalized action entropy | 0.000 | 0.937 |
+| Preference gain (raw nats) | +1.068 | +1.033 |
+| Mean chosen EU (raw nats) | 1.050 | -0.122 |
+| Mean chosen IG | 0.119 | 0.229 |
 
 Per-model analysis: [`evidence/active_inference/M27.json`](../../evidence/active_inference/M27.json). Recomputed from `evidence/models/M27/extracted.json`, `evidence/models/M27/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M27.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.817–0.937 (mean 0.882); preference gain +0.183–+2.003 (mean +0.757); max action share 0.500–0.600 (mean 0.520).
+Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.455–0.937 (mean 0.785); preference gain +0.163–+1.903 (mean +0.907); max action share 0.500–0.800 (mean 0.580).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 1 / 6 / 3 | 3 | 0.817 | +0.563 | 0.600 | met |
-| 1 | 3 / 5 / 2 | 3 | 0.937 | +0.563 | 0.500 | met |
-| 2 | 5 / 4 / 1 | 3 | 0.859 | +0.473 | 0.500 | met |
-| 3 | 5 / 4 / 1 | 3 | 0.859 | +0.183 | 0.500 | met |
-| 4 | 3 / 2 / 5 | 3 | 0.937 | +2.003 | 0.500 | met |
+| 0 | 5 / 3 / 2 | 3 | 0.937 | +1.033 | 0.500 | met |
+| 1 | 8 / 2 / 0 | 2 | 0.455 | +0.943 | 0.800 | met |
+| 2 | 4 / 5 / 1 | 3 | 0.859 | +0.163 | 0.500 | met |
+| 3 | 5 / 4 / 1 | 3 | 0.859 | +0.493 | 0.500 | met |
+| 4 | 6 / 1 / 3 | 3 | 0.817 | +1.903 | 0.600 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Reuse and prove open-source fragments | u1 — Generate implementation and proof | u2 — Author and gatekeep reusable spec |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 26 (11.3%) | 153 (66.2%) | 52 (22.5%) |
-| Best-IG grid points | 0 | 0 | 231 |
-| Observed seed-0 action counts | 1 | 6 | 3 |
+| Policy-argmax grid points (of 231) | 78 (33.8%) | 111 (48.1%) | 42 (18.2%) |
+| Best-IG grid points | 38 | 0 | 193 |
+| Observed seed-0 action counts | 5 | 3 | 2 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.778); grid-optimal actions: u0 (Reuse and prove open-source fragments), u1 (Generate implementation and proof), u2 (Author and gatekeep reusable spec); observed seed-0 actions: u0 (Reuse and prove open-source fragments), u1 (Generate implementation and proof), u2 (Author and gatekeep reusable spec); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.936); grid-optimal actions: u0 (Reuse and prove open-source fragments), u1 (Generate implementation and proof), u2 (Author and gatekeep reusable spec); observed seed-0 actions: u0 (Reuse and prove open-source fragments), u1 (Generate implementation and proof), u2 (Author and gatekeep reusable spec); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,19 +203,15 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.214 | 0.117 | -0.096 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.770 | 0.563 | -0.207 |
-| Preference range `max C - min C` (raw nats) | 5.000 | 4.800 | -0.200 |
+| Normalized preference gain `PG / range(C)` | 0.214 | 0.191 | -0.022 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.770 | 0.515 | -0.255 |
+| Preference range `max C - min C` (raw nats) | 5.000 | 5.400 | +0.400 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
 ### Parameter sensitivity (seed 0)
 
-Recorded criteria were not met under 1 of 7 seed-0 one-factor perturbations:
-
-- `a_mix_uniform_0.2`: lost `preference_gain` (action counts `3 / 6 / 1`, distinct actions 3, max share 0.600, preference gain -0.181).
-
-The other 6 perturbation(s) preserved the recorded criteria. This is a selected one-factor fragility screen, not a global sensitivity analysis or posterior predictive check; see [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
+Met recorded criteria under all seed-0 parameter perturbations (7 one-factor conditions: `a_mix_uniform_0.2`, `b_mix_uniform_0.2`, `c_scale_0.5`, `c_scale_1.5`, `d_mix_uniform_0.3`, `gamma_32`, `gamma_8`). Conditions: C salience scaled, A/B/D mixed toward uniform, and gamma overridden one at a time; this is a selected fragility screen, not a global sensitivity analysis or posterior predictive check. See [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
 ## Idea and request
 
@@ -252,11 +248,11 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** Software team lead, working with human specification reviewers, choosing how a component is specified, implemented, and verified in an AI-native programming workflow.
-- **Preference (`C`):** C = (-2.6, 0.3, 2.2) ranks o2 spec adopted and reviewed (2.2) above o1 proof check succeeds (0.3) above o0 bug or spec gap (-2.6): a human-reviewed reusable specification is the highest-value ground truth, a proof check is a positive intermediate, and defects or spec gaps are strongly penalized.
-- **Dynamics (`B`):** Generation-plus-proof (u1) is the fast route out of unverified slop (s0->s1 = 0.74) but over-generating churns a checked implementation; reuse-and-prove fragments (u0) is the safe retention move at a checked implementation (s1->s1 = 0.62) and a hedge that occasionally yields a reusable spec (s1->s2 = 0.22); authoring and gatekeeping specs (u2) creates reviewed ground truth from checked code (s1->s2 = 0.38) and only partially sustains it (s2->s2 = 0.40) unless the loop keeps producing and reviewing specs.
-- **Prior (`D`):** D = (0.64, 0.22, 0.14) begins mostly in unverified AI-generated code under code-volume pressure, with a modest checked minority and a small reviewed-spec base.
-- **Key tradeoff:** Avoiding AI slop by generating implementation-plus-proof quickly versus investing human review in reusable specs; reuse-and-prove fragments sits between them as a way to retain checked implementations without pretending the spec library is mature.
+- **Decision maker:** Software team lead, working with human specification reviewers, choosing how a component is specified, implemented, reused, and verified in an AI-native programming workflow.
+- **Preference (`C`):** C = (-2.9, 0.4, 2.5) ranks o2 spec adopted and reviewed (2.5) above o1 proof check succeeds (0.4) above o0 bug or spec gap (-2.9): a human-reviewed reusable specification is the highest-value ground truth, a proof check is a positive intermediate, and defects or spec gaps are strongly penalized.
+- **Dynamics (`B`):** Generation-plus-proof (u1) is the fast route out of unverified slop (s0->s1 = 0.68) but over-generating churns a checked implementation (s1->s0 = 0.34); reuse-and-prove fragments (u0) consolidates checked code and extracts reusable interfaces (s1->s1 = 0.58, s1->s2 = 0.30) while over-reuse erodes a reviewed spec (s2->s0 = 0.18); authoring and gatekeeping specs (u2) is the sustaining move on a reviewed spec (s2->s2 = 0.64) but risks spec drift from unverified code (s0->s0 = 0.54) and spec-bug regression from checked code (s1->s0 = 0.36, s1->s2 = 0.34). A encodes false proof passes on unverified code and downstream proof traffic from a reviewed spec.
+- **Prior (`D`):** D = (0.62, 0.23, 0.15) begins mostly in unverified AI-generated code under code-volume pressure, with a modest checked minority and a small reviewed-spec base.
+- **Key tradeoff:** Avoiding AI slop by generating implementation-plus-proof quickly versus investing human review in reusable specs; reuse-and-prove fragments consolidates checked implementations and can extract interfaces without pretending the spec library is mature, while spec authoring is risky before code evidence exists.
 - **Horizon:** 10 steps
 
 ### Hidden states (`s`)
@@ -264,24 +260,24 @@ model card is the structured summary from `section.yaml`.
 | Index | Name | Meaning |
 | ---: | --- | --- |
 | 0 | Unverified AI-generated code | Implementation produced without a formally checked specification, carrying AI-slop bug risk. |
-| 1 | Machine-checked implementation | AI generated an implementation together with a proof that it satisfies the specification. |
-| 2 | Reviewed reusable specification | Human-gatekept specification in a spec library serves as ground truth for reuse and contributions. |
+| 1 | Machine-checked implementation | AI generated an implementation together with a machine-checkable proof that it satisfies the specification, though the specification or integration may still harbor gaps. |
+| 2 | Reviewed reusable specification | Human-gatekept specification in a reusable library serves as ground truth for downstream implementations and contributions. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Bug or spec gap | A defect, failed check, or ambiguous specification reveals risk of bugs creeping in; most likely from unverified AI code but also possible from a checked implementation or churned spec. |
-| 1 | Proof check succeeds | Machine-checkable proof verifies the implementation against its specification; the main readout of a machine-checked implementation, with some cross-talk from reviewed specs. |
-| 2 | Spec adopted and reviewed | A human-reviewed specification becomes reusable ground truth for downstream implementations; the cleanest readout of the reviewed-spec posture. |
+| 0 | Bug or spec gap | A defect, failed check, or ambiguous specification reveals risk of bugs creeping in; dominant from unverified AI code (0.80), but integration or spec gaps can surface from checked code (0.20) and human spec review can uncover gaps (0.14). |
+| 1 | Proof check succeeds | Machine-checkable proof verifies the implementation against its specification; dominant from a checked implementation (0.72), but a shallow auto-generated proof harness can pass on unverified code (0.16) and downstream proofs are discharged against a reviewed spec (0.34). |
+| 2 | Spec adopted and reviewed | A human-reviewed reusable specification is adopted as ground truth; dominant from the reviewed-spec posture (0.52), while checked code can be reused as a de facto reference (0.08) and unverified code can carry plausible docs (0.04). |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Reuse and prove open-source fragments | The essay's reuse lever: copy and adapt fragments from several repositories and prove the combined code satisfies the spec; mostly stalls on unverified code (s0->s0 = 0.58, s0->s1 = 0.32), sustains a checked implementation (s1->s1 = 0.62, s1->s2 = 0.22), and loses ground from a reviewed spec (s2->s0 = 0.32, s2->s1 = 0.42, s2->s2 = 0.26). |
-| 1 | Generate implementation and proof | Have AI produce both the implementation and a machine-checkable proof against a specification; moves unverified code to a checked implementation (s0->s1 = 0.74), churns checked code somewhat (s1->s0 = 0.24, s1->s1 = 0.56), and extracts checked code from a reviewed spec (s2->s1 = 0.48). |
-| 2 | Author and gatekeep reusable spec | Write or carefully review a declarative specification for a reusable spec library; mostly stalls on unverified code (s0->s0 = 0.62), carries spec-bug regression risk from a checked implementation (s1->s0 = 0.36, s1->s2 = 0.38), and partially sustains a reviewed reusable spec (s2->s2 = 0.40). |
+| 0 | Reuse and prove open-source fragments | Reuse and prove open-source fragments: adapt code from several repositories and prove the combined code satisfies the spec; partially converts unverified code (s0->s1 = 0.40, s0->s0 = 0.48), consolidates a checked implementation and extracts reusable interfaces (s1->s1 = 0.58, s1->s2 = 0.30, s1->s0 = 0.12), and over-reuse or spec drift erodes a reviewed spec (s2->s0 = 0.18, s2->s1 = 0.34, s2->s2 = 0.48). |
+| 1 | Generate implementation and proof | Generate an implementation and machine-checkable proof with AI; the fast route out of unverified code (s0->s1 = 0.68, s0->s0 = 0.22), churns a checked implementation when repeated (s1->s0 = 0.34, s1->s1 = 0.46, s1->s2 = 0.20), and turns a reviewed spec into checked code while the spec remains ground truth (s2->s1 = 0.44, s2->s2 = 0.46, s2->s0 = 0.10). |
+| 2 | Author and gatekeep reusable spec | Author and gatekeep a reusable specification with human review; writing specs without an implementation risks spec drift from intent (s0->s0 = 0.54, s0->s2 = 0.28, s0->s1 = 0.18), reviewing checked code yields a spec with spec-bug regression risk (s1->s2 = 0.34, s1->s0 = 0.36, s1->s1 = 0.30), and maintaining/gatekeeping sustains a reviewed reusable spec (s2->s2 = 0.64, s2->s1 = 0.24, s2->s0 = 0.12). |
 
 ## Interoperability
 
@@ -318,8 +314,8 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This 3x3x3 workflow POMDP is hand-authored and illustrative rather than a forecast or empirical test of the 2027 prediction.
 - Action u0 captures the essay's reuse-and-prove-open-source-fragments lever; the coarse state space cannot represent proof assistants, language design, or the social governance of spec libraries.
-- Only three postures appear—unverified code, checked implementation, reviewed reusable spec—so spec drift from human intent is represented solely through the noisy bug/spec-gap readout.
-- Seeds 0-4 all pass and exercise all three actions (max single-action share 0.50-0.60); these threshold checks are illustrative diagnostics, not evidence about real software-engineering outcomes.
+- Only three postures appear—unverified code, checked implementation, reviewed reusable spec—so spec drift from human intent is represented solely through the noisy bug/spec-gap readout and likelihood confusions are hand-set priors.
+- Seeds 0-4 all pass the recorded thresholds (max share 0.50-0.80, preference gain +0.163 to +1.903), though seed 1 reaches the 0.80 max-share boundary and seed 2's preference gain (+0.163) is modest; these diagnostics do not establish software-engineering outcomes.
 
 ## Evidence
 

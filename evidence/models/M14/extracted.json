@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.9,
-        0.14,
-        0.04
-      ],
-      [
-        0.08,
-        0.74,
+        0.54,
+        0.24,
         0.16
       ],
       [
-        0.02,
-        0.12,
-        0.8
+        0.18,
+        0.54,
+        0.4
+      ],
+      [
+        0.28,
+        0.22,
+        0.44
       ]
     ],
     "B_matrix": [
       [
         [
-          0.86,
-          0.28,
-          0.03
-        ],
-        [
-          0.12,
-          0.6,
-          0.16
-        ],
-        [
-          0.02,
-          0.12,
-          0.81
-        ]
-      ],
-      [
-        [
-          0.28,
-          0.1,
-          0.06
-        ],
-        [
-          0.62,
-          0.72,
-          0.42
+          0.84,
+          0.36,
+          0.1
         ],
         [
           0.1,
-          0.18,
-          0.52
-        ]
-      ],
-      [
-        [
-          0.76,
-          0.04,
-          0.18
+          0.44,
+          0.24
         ],
         [
+          0.06,
           0.2,
-          0.18,
+          0.66
+        ]
+      ],
+      [
+        [
+          0.22,
+          0.08,
+          0.1
+        ],
+        [
+          0.64,
+          0.64,
           0.48
         ],
         [
-          0.04,
+          0.14,
+          0.28,
+          0.42
+        ]
+      ],
+      [
+        [
+          0.72,
+          0.06,
+          0.14
+        ],
+        [
+          0.2,
+          0.16,
+          0.5
+        ],
+        [
+          0.08,
           0.78,
-          0.34
+          0.36
         ]
       ]
     ],
     "C_vector": [
-      -2.0,
-      0.15,
-      2.25
+      -2.3,
+      0.25,
+      2.4
     ],
     "D_vector": [
-      0.5,
-      0.32,
+      0.56,
+      0.26,
       0.18
     ],
     "E_vector": [
-      0.4,
-      0.34,
-      0.26
+      0.55,
+      0.26,
+      0.19
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief: s[0]=nature-only, s[1]=trace-trained apprentice, s[2]=closed-loop runner"
+        "comment": "Current hidden-state belief over s[0]=nature-only modeling: predicts proteins, materials, or cells but lacks expert R&D process knowledge, s[1]=trace-trained R&D apprentice: learned from expert traces, can interpret results and propose next steps, s[2]=closed-loop R&D runner: iterative programs with experimental feedback and expert grading feeding back"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief over s[0]=nature-only, s[1]=trace-trained apprentice, s[2]=closed-loop runner"
+        "comment": "Next hidden-state belief over s'[0..2] with the same state meanings"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=physical bottleneck, o[1]=trace-trained progress, o[2]=R&D outcome gains"
+        "comment": "Observation: o[0]=physical bottleneck: experiments slow and expensive, model predictions do not speed R&D outcomes, o[1]=trace-trained progress: better expert judgment on R&D sequences and use of experimental feedback, o[2]=R&D outcome gains: higher fab yields or shorter drug cycles, plus new mechanistic data (can be confounded)"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index: u[0]=model nature, u[1]=collect traces, u[2]=closed-loop R&D"
+        "comment": "Chosen action index: u[0]=model nature only: train foundation models on natural-world data (proteins, materials, cells), u[1]=collect and train on expert R&D traces from notebooks, instrument logs, simulations with expert grading, u[2]=run closed-loop R&D, feeding experimental outcomes back into training"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy posterior over u[0]=model nature, u[1]=collect traces, u[2]=closed-loop R&D"
+        "comment": "Policy over the three actions u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief: s[0]=nature-only, s[1]=trace-trained apprentice, s[2]=closed-loop runner",
+        "comment": "Current hidden-state belief over s[0]=nature-only modeling: predicts proteins, materials, or cells but lacks expert R&D process knowledge, s[1]=trace-trained R&D apprentice: learned from expert traces, can interpret results and propose next steps, s[2]=closed-loop R&D runner: iterative programs with experimental feedback and expert grading feeding back",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief over s[0]=nature-only, s[1]=trace-trained apprentice, s[2]=closed-loop runner",
+        "comment": "Next hidden-state belief over s'[0..2] with the same state meanings",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=physical bottleneck, o[1]=trace-trained progress, o[2]=R&D outcome gains",
+        "comment": "Observation: o[0]=physical bottleneck: experiments slow and expensive, model predictions do not speed R&D outcomes, o[1]=trace-trained progress: better expert judgment on R&D sequences and use of experimental feedback, o[2]=R&D outcome gains: higher fab yields or shorter drug cycles, plus new mechanistic data (can be confounded)",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index: u[0]=model nature, u[1]=collect traces, u[2]=closed-loop R&D",
+        "comment": "Chosen action index: u[0]=model nature only: train foundation models on natural-world data (proteins, materials, cells), u[1]=collect and train on expert R&D traces from notebooks, instrument logs, simulations with expert grading, u[2]=run closed-loop R&D, feeding experimental outcomes back into training",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy posterior over u[0]=model nature, u[1]=collect traces, u[2]=closed-loop R&D",
+        "comment": "Policy over the three actions u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Scientist-Trace R&D Learner",
-    "model_annotation": "This is a compact categorical Active Inference model of the \"model the scientist\" thesis in \"Model the scientist, not just the science: AI learns to do R&D\". The decision maker is an R&D platform lead choosing how to invest the next unit of effort, and the hidden state s is the platform's R&D capability stage: s[0] nature-only modeling that remains bottlenecked by physical experiments, s[1] a trace-trained apprentice that has learned expert R&D judgment, and s[2] a closed-loop R&D runner whose experimental and expert-grading feedback feed the model. Observations o are noisy capability readouts: o[0] physical-experiment bottleneck, o[1] trace-trained progress, and o[2] R&D outcome gains such as higher fab yields or shorter drug cycles. Actions u are u[0] model nature only, u[1] collect and train on expert traces, and u[2] run closed-loop R&D; C prefers outcome gains over trace-trained progress over physical bottlenecks, and D starts mostly in nature-only modeling with a substantial trace tail. B embeds a reversal: modeling nature is a trap at s[0] but consolidates s[2] by turning fresh loop outcomes into better physical-world models, trace collection is the probe and pathway from s[0] to s[1], and closed-loop R&D converts s[1] to s[2] but stalls from s[0] and erodes s[2] without new modeling. Because capability stage is never directly observed, the platform must infer it from progress signals and change the investment mix as belief updates. The intended adaptive policy collects traces at the broad low-capability prior, shifts to closed-loop runs once trace-trained capability is evident, and consolidates with nature modeling at the closed-loop state; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
+    "model_annotation": "A categorical Active Inference model of Lisha Li's 'model the scientist, not just the science' thesis, in which the decision maker is an R&D platform or AI-for-science lead choosing how to invest in modeling nature, collecting expert R&D traces, and running closed-loop experimental programs. Hidden state s[0] is nature-only modeling, s[1] is a trace-trained R&D apprentice, and s[2] is a closed-loop R&D runner; observations o[0] are a physical-experiment bottleneck, o[1] is trace-trained progress, and o[2] are R&D outcome gains such as fab yields or shorter drug cycles. Actions u[0] model nature only, u[1] collect and train on expert traces, and u[2] run closed-loop R&D. Observation noise reflects real R&D confounding and physical bottlenecks: outcome gains can arise from unrelated process engineering in s[0] (o[2] 0.28), trace-trained progress is noisy across states (0.18/0.54/0.40), and even a closed-loop runner still hits physical-experiment bottlenecks (o[0] 0.16 in s[2]) with only o[2] 0.44 confirmed outcome gains. The log-preference vector C = (-2.3, 0.25, 2.4) ranks outcome gains above trace-trained progress above bottleneck, the prior D = (0.56, 0.26, 0.18) starts mostly in nature-only modeling, and the habit prior E = (0.55, 0.26, 0.19) strongly favors the familiar nature-modeling default; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,93 +289,94 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 12
+      "num_timesteps": 12,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.9,
-          0.14,
-          0.04
-        ],
-        [
-          0.08,
-          0.74,
+          0.54,
+          0.24,
           0.16
         ],
         [
-          0.02,
-          0.12,
-          0.8
+          0.18,
+          0.54,
+          0.4
+        ],
+        [
+          0.28,
+          0.22,
+          0.44
         ]
       ],
       "B": [
         [
           [
-            0.86,
-            0.28,
-            0.03
-          ],
-          [
-            0.12,
-            0.6,
-            0.16
-          ],
-          [
-            0.02,
-            0.12,
-            0.81
-          ]
-        ],
-        [
-          [
-            0.28,
-            0.1,
-            0.06
-          ],
-          [
-            0.62,
-            0.72,
-            0.42
+            0.84,
+            0.36,
+            0.1
           ],
           [
             0.1,
-            0.18,
-            0.52
-          ]
-        ],
-        [
-          [
-            0.76,
-            0.04,
-            0.18
+            0.44,
+            0.24
           ],
           [
+            0.06,
             0.2,
-            0.18,
+            0.66
+          ]
+        ],
+        [
+          [
+            0.22,
+            0.08,
+            0.1
+          ],
+          [
+            0.64,
+            0.64,
             0.48
           ],
           [
-            0.04,
+            0.14,
+            0.28,
+            0.42
+          ]
+        ],
+        [
+          [
+            0.72,
+            0.06,
+            0.14
+          ],
+          [
+            0.2,
+            0.16,
+            0.5
+          ],
+          [
+            0.08,
             0.78,
-            0.34
+            0.36
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.15,
-        2.25
+        -2.3,
+        0.25,
+        2.4
       ],
       "D": [
-        0.5,
-        0.32,
+        0.56,
+        0.26,
         0.18
       ],
       "E": [
-        0.4,
-        0.34,
-        0.26
+        0.55,
+        0.26,
+        0.19
       ]
     },
     "matrix_provenance": {
@@ -442,88 +443,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.9,
-          0.14,
-          0.04
-        ],
-        [
-          0.08,
-          0.74,
+          0.54,
+          0.24,
           0.16
         ],
         [
-          0.02,
-          0.12,
-          0.8
+          0.18,
+          0.54,
+          0.4
+        ],
+        [
+          0.28,
+          0.22,
+          0.44
         ]
       ],
       "B": [
         [
           [
-            0.86,
-            0.28,
-            0.03
-          ],
-          [
-            0.12,
-            0.6,
-            0.16
-          ],
-          [
-            0.02,
-            0.12,
-            0.81
-          ]
-        ],
-        [
-          [
-            0.28,
-            0.1,
-            0.06
-          ],
-          [
-            0.62,
-            0.72,
-            0.42
+            0.84,
+            0.36,
+            0.1
           ],
           [
             0.1,
-            0.18,
-            0.52
-          ]
-        ],
-        [
-          [
-            0.76,
-            0.04,
-            0.18
+            0.44,
+            0.24
           ],
           [
+            0.06,
             0.2,
-            0.18,
+            0.66
+          ]
+        ],
+        [
+          [
+            0.22,
+            0.08,
+            0.1
+          ],
+          [
+            0.64,
+            0.64,
             0.48
           ],
           [
-            0.04,
+            0.14,
+            0.28,
+            0.42
+          ]
+        ],
+        [
+          [
+            0.72,
+            0.06,
+            0.14
+          ],
+          [
+            0.2,
+            0.16,
+            0.5
+          ],
+          [
+            0.08,
             0.78,
-            0.34
+            0.36
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.15,
-        2.25
+        -2.3,
+        0.25,
+        2.4
       ],
       "D": [
-        0.5,
-        0.32,
+        0.56,
+        0.26,
         0.18
       ],
       "E": [
-        0.4,
-        0.34,
-        0.26
+        0.55,
+        0.26,
+        0.19
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model for the scientist-trace R&D learner:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) maps s[0]=nature-only, s[1]=trace-trained apprentice, s[2]=closed-loop runner to\n# o[0]=physical bottleneck, o[1]=trace-trained progress, o[2]=R&D outcome gains.\n# B[u, s', s] = P(s' | s, u) for u[0]=model nature, u[1]=collect traces, u[2]=closed-loop R&D.\n# Prediction: q(s') = B[u] q(s), with q(s'_j) = sum_i B[u, s'_j, s_i] q(s_i);\n# predictive observation q(o | u) = A q(s'), with likelihood A[o, s'] = P(o | s').\n# Bayesian belief update after observing o_t:\n# q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})),\n# i.e. q(s_t = j) ∝ A[o_t, j] sum_i B[u_{t-1}, j, i] q(s_{t-1} = i).\n# Pragmatic term (expected utility): EU(u) = sum_o q(o | u) C[o]\n# = -2.0 q(o0 | u) + 0.15 q(o1 | u) + 2.25 q(o2 | u), with C = (-2.0, 0.15, 2.25).\n# Epistemic term (expected state information gain): IG(u) = I(S'; O)\n# = sum_{s',o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy: neg-EFE(u) = EU(u) + IG(u) (PyMDP 1.0 sign convention).\n# Policy posterior: q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), with E = (0.40, 0.34, 0.26) and gamma = 16.\n# Pragmatic work: trace collection is the entry investment at the low-capability prior D (EU 0.094, neg-EFE\n# 0.479, policy mass 0.831 vs 0.168 for u2 and 0.00 for u0); closed-loop R&D converts s1 to s2, and\n# nature modeling consolidates s2.\n# Epistemic work: trace collection is IG-maximal only at pure s0 (IG 0.376 vs 0.300 for u2 and 0.199 for\n# u0) and 6/231 nearby grid points; over most of the simplex u2 (115 grid points, mean IG 0.469) and u0\n# (110 points, mean IG 0.455) are higher-IG because their outcome spreads separate more states. Trace\n# collection is selected at D for pragmatic entry value, not because it leads on IG there."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=physical bottleneck: experiments slow and expensive, model predictions do not speed R&D outcomes, o[1]=trace-trained progress: better expert judgment on R&D sequences and use of experimental feedback,\n# o[2]=R&D outcome gains: higher fab yields or shorter drug cycles, plus new mechanistic data (can be confounded); s[0]=nature-only modeling: predicts proteins, materials, or cells but lacks expert R&D process knowledge,\n# s[1]=trace-trained R&D apprentice: learned from expert traces, can interpret results and propose next steps, s[2]=closed-loop R&D runner: iterative programs with experimental feedback and expert grading feeding back.\n# B[u, s_next, s_prev] = P(s_next | s_prev, u) for u[0]=model nature only: train foundation models on natural-world data (proteins, materials, cells),\n# u[1]=collect and train on expert R&D traces from notebooks, instrument logs, simulations with expert grading, u[2]=run closed-loop R&D, feeding experimental outcomes back into training.\n# Prediction: q(s') = B[u] q(s), i.e. q(s') = sum_s B[u, s', s] q(s), and q(o | u) = A q(s') = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observation o_t (likelihood row A[o_t, :]):\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o] = -2.30 q(o0 | u) + 0.25 q(o1 | u) + 2.40 q(o2 | u).\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u), where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.55, 0.26, 0.19)} and gamma = 16.\n# (Explicit E weighting: log E[u] is added to gamma * neg-EFE(u) before normalizing.)\n# Mechanism: collecting expert traces u[1] is the entry investment from nature-only s[0];\n# closed-loop R&D u[2] converts trace-trained s[1] into s[2]; modeling nature u[0] consolidates\n# mechanisms from closed-loop s[2] but traps s[0] and erodes s[1].\n# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M14.json and the manuscript table."
   },
   "error": null,
   "meta": {

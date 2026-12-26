@@ -27,158 +27,158 @@
     "observation_index": 0,
     "observation_label": "Finished product only",
     "prior_D": [
-      0.7,
-      0.22,
+      0.72,
+      0.2,
       0.08
     ],
     "posterior_q0": [
-      0.9705373048782349,
-      0.006354706361889839,
-      0.02310802973806858
+      0.8787879347801208,
+      0.11784511059522629,
+      0.00336700351908803
     ],
-    "prior_predictive_expected_preference": -0.16488999999999998,
-    "observed_preference_C_o0": -2.2,
+    "prior_predictive_expected_preference": -0.60256,
+    "observed_preference_C_o0": -2.6,
     "actions": [
       {
         "index": 0,
         "action_label": "Judge the finished artifact",
         "predicted_next_state": [
-          0.7770826444029808,
-          0.14759677005931737,
-          0.07532062651589515
+          0.7630976843181998,
+          0.1581481528840959,
+          0.07875421169213952
         ],
         "predicted_observation": [
-          0.38200769966561343,
-          0.4365372213749215,
-          0.18145511993765834
+          0.4884532239459455,
+          0.3606296467440203,
+          0.1509171782044694
         ],
-        "expected_utility": -0.24306386793586407,
+        "expected_utility": -0.652003742094487,
         "expected_utility_terms": [
-          -0.8404169392643496,
-          0.15278802748122253,
-          0.444565043847263
+          -1.2699783822594584,
+          0.18031482337201016,
+          0.43765981679296123
         ],
-        "info_gain": 0.1565404109478501,
+        "info_gain": 0.1417126964232998,
         "info_gain_terms": [
           [
-            0.0851727360503226,
-            -0.053927251295697406,
-            -0.01564541329243332
+            0.0760311972106096,
+            -0.015283326250984797,
+            -0.038747326577309
           ],
           [
-            -0.005376737309207355,
-            0.10903105113486475,
-            -0.008927413638183057
+            -0.024640613072745555,
+            0.04358601318578354,
+            -0.0016625211500115732
           ],
           [
-            -0.010095001968158006,
-            -0.011354896386007639,
-            0.06766333765234954
+            -0.005033199686449517,
+            -0.010398956042882539,
+            0.11786142880728964
           ]
         ],
         "info_gain_by_observation": [
-          0.06970099677295724,
-          0.0437489034531597,
-          0.04309051072173316
+          0.04635738445141452,
+          0.017903730891916207,
+          0.07745158107996906
         ],
-        "neg_efe": -0.08652345698801397,
-        "policy_probability": 2.3041271306883102e-08,
-        "pymdp_neg_efe": -0.08652323484420776,
-        "pymdp_policy_probability": 2.3041339503038216e-08
+        "neg_efe": -0.5102910456711871,
+        "policy_probability": 2.476118860574782e-07,
+        "pymdp_neg_efe": -0.5102907419204712,
+        "pymdp_policy_probability": 2.4761220629443415e-07
       },
       {
         "index": 1,
         "action_label": "Run a revision interview",
         "predicted_next_state": [
-          0.03130560480058193,
-          0.6463142962194979,
-          0.32238013995811343
+          0.20309765485115347,
+          0.6005387519858778,
+          0.19636364205740392
         ],
         "predicted_observation": [
-          0.05372784726228565,
-          0.6961922299275174,
-          0.25007996378839015
+          0.2898747632108629,
+          0.44092931584808975,
+          0.26919596983548255
         ],
-        "expected_utility": 0.7381619277791585,
+        "expected_utility": 0.2474585860987006,
         "expected_utility_terms": [
-          -0.11820126397702843,
-          0.24366728047463107,
-          0.6126959112815559
+          -0.7536743843482436,
+          0.22046465792404488,
+          0.7806683125228994
         ],
-        "info_gain": 0.31344792335914085,
+        "info_gain": 0.23370618615041616,
         "info_gain_terms": [
           [
-            0.03290626787445244,
-            -0.007432822188519788,
-            -0.002237007891273278
+            0.08170129035005201,
+            -0.017949617920730472,
+            -0.019715306644771086
           ],
           [
-            -0.010866781797355566,
-            0.19085296741184155,
-            -0.04738521171646235
+            -0.005828003476750204,
+            0.0954876091303039,
+            -0.05496827798497712
           ],
           [
-            0.020027503449297428,
-            -0.08170389985058567,
-            0.21928690806774606
+            -0.010500415001079186,
+            -0.03066554849699722,
+            0.19614445619536555
           ]
         ],
         "info_gain_by_observation": [
-          0.0420669895263943,
-          0.10171624537273609,
-          0.16966468846001043
+          0.06537287187222263,
+          0.04687244271257621,
+          0.12146087156561736
         ],
-        "neg_efe": 1.0516098511382994,
-        "policy_probability": 0.9999997965571902,
-        "pymdp_neg_efe": 1.0516098737716675,
-        "pymdp_policy_probability": 0.9999997615814209
+        "neg_efe": 0.4811647722491168,
+        "policy_probability": 0.9926711535672482,
+        "pymdp_neg_efe": 0.48116496205329895,
+        "pymdp_policy_probability": 0.9926712512969971
       },
       {
         "index": 2,
         "action_label": "Center revision history in hiring",
         "predicted_next_state": [
-          0.6329925179108977,
-          0.28833623332902797,
-          0.07867128973826767
+          0.5148148470185696,
+          0.2715151658281684,
+          0.21367003604769708
         ],
         "predicted_observation": [
-          0.3145868999043479,
-          0.5191044118529186,
-          0.1663087292209268
+          0.37889025842361146,
+          0.358156248492375,
+          0.2629535419784486
         ],
-        "expected_utility": -0.10294824904977334,
+        "expected_utility": -0.04347127591770131,
         "expected_utility_terms": [
-          -0.6920911797895655,
-          0.18168654414852148,
-          0.40745638659127065
+          -0.9851146719013898,
+          0.1790781242461875,
+          0.762565271737501
         ],
-        "info_gain": 0.23168682233062018,
+        "info_gain": 0.2751157749240253,
         "info_gain_terms": [
           [
-            0.12837870782564034,
-            -0.08340332440473838,
-            -0.003916659980933861
+            0.12713520872078274,
+            -0.009106078702674032,
+            -0.04900834446561394
           ],
           [
-            -0.009943780333711114,
-            0.1655451042372407,
-            -0.016434778023972453
+            -0.02299406583552864,
+            0.07591403385123184,
+            -0.023960369691489868
           ],
           [
-            -0.0090164391302134,
-            -0.014858256991874944,
-            0.07533624913318329
+            -0.0125702694755632,
+            -0.028037207700650133,
+            0.21774286822353048
           ]
         ],
         "info_gain_by_observation": [
-          0.10941848836171583,
-          0.06728352284062737,
-          0.05498481112827698
+          0.0915708734096909,
+          0.03877074744790768,
+          0.14477415406642669
         ],
-        "neg_efe": 0.12873857328084684,
-        "policy_probability": 1.8040153847740907e-07,
-        "pymdp_neg_efe": 0.1287384331226349,
-        "pymdp_policy_probability": 1.8040110205674864e-07
+        "neg_efe": 0.23164449900632397,
+        "policy_probability": 0.00732859882086571,
+        "pymdp_neg_efe": 0.2316443920135498,
+        "pymdp_policy_probability": 0.007328564766794443
       }
     ],
     "selected_action_index": 1,
@@ -186,42 +186,42 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Run a revision interview",
-    "max_abs_efe_error": 2.2214380621110585e-07,
-    "max_abs_policy_probability_error": 3.4975769280798374e-08,
-    "interpretation": "At t=0 the observation o_0='Finished product only' (C=-2.2000) updates the prior D=(0.7000, 0.2200, 0.0800) to q_0=(0.9705, 0.0064, 0.0231). Action u_1='Run a revision interview' has the highest computed policy probability (1.000000), combining EU=+0.738162 and IG=+0.313448 (neg-EFE=+1.051610). The sampled action was the same, u_1='Run a revision interview' (policy probability 1.000000). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 3.037507159131536e-07,
+    "max_abs_policy_probability_error": 9.772974884914021e-08,
+    "interpretation": "At t=0 the observation o_0='Finished product only' (C=-2.6000) updates the prior D=(0.7200, 0.2000, 0.0800) to q_0=(0.8788, 0.1178, 0.0034). Action u_1='Run a revision interview' has the highest computed policy probability (0.992671), combining EU=+0.247459 and IG=+0.233706 (neg-EFE=+0.481165). The sampled action was the same, u_1='Run a revision interview' (policy probability 0.992671). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
     "action_label": "Run a revision interview",
-    "observation_index": 1,
-    "observation_label": "Revision moves and rationale",
+    "observation_index": 0,
+    "observation_label": "Finished product only",
     "predicted_next_state": [
-      0.03130560480058193,
-      0.6463142962194979,
-      0.32238013995811343
+      0.20309765485115347,
+      0.6005387519858778,
+      0.19636364205740392
     ],
     "predicted_observation": [
-      0.05372784726228565,
-      0.6961922299275174,
-      0.25007996378839015
+      0.2898747632108629,
+      0.44092931584808975,
+      0.26919596983548255
     ],
     "unnormalized_posterior": [
-      0.011270017728209493,
-      0.6139985814085229,
-      0.07092363079078495
+      0.117796639813669,
+      0.1681508505560458,
+      0.003927272841148078
     ],
     "posterior_q1": [
-      0.016188083181254188,
-      0.8819382851665094,
-      0.10187363165223637
+      0.40637080133802633,
+      0.5800810277289583,
+      0.013548170933015205
     ],
     "pymdp_q1": [
-      0.016188081353902817,
-      0.8819382786750793,
-      0.10187363624572754
+      0.4063708782196045,
+      0.580081045627594,
+      0.013548167422413826
     ],
-    "max_abs_belief_error": 6.491430060151515e-09,
-    "interpretation": "At t=1, action u_1='Run a revision interview' predicts p_1=(0.0313, 0.6463, 0.3224); observation o_1='Revision moves and rationale' gives unnormalized q_1=(0.0113, 0.6140, 0.0709)/ 0.696192 = (0.0162, 0.8819, 0.1019), matching PyMDP beliefs[1] to max |Δ| = 6.491e-09. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 7.688157815932684e-08,
+    "interpretation": "At t=1, action u_1='Run a revision interview' predicts p_1=(0.2031, 0.6005, 0.1964); observation o_0='Finished product only' gives unnormalized q_1=(0.1178, 0.1682, 0.0039)/ 0.289875 = (0.4064, 0.5801, 0.0135), matching PyMDP beliefs[1] to max |Δ| = 7.688e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

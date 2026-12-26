@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M01: Cost-Down L
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Pilot small batch`, `Commit volume`, and `Verticalize and automate`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.302537, 0.642811, 0.0546519)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.784515, 0.195896, 0.0195895)
 \qquad \text{(M01.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.62, 0.26, 0.12)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.58, 0.28, 0.14)
 \qquad \text{(M01.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2, 0.14, 1.65)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.3, -0.15, 2.2)
 \qquad \text{(M01.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.36, 0.36, 0.28)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.34, 0.42, 0.24)
 \qquad \text{(M01.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o1` — “Emerging cost decline” (index 1, C = +0.140); the prior is `D = (0.6200, 0.2600, 0.1200)` and the posterior after that observation is `q0 = (0.3025, 0.6428, 0.0547)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.756. Values are copied from [`evidence/worked_examples/M01.json`](../../evidence/worked_examples/M01.json).
+At `t = 0` the observation is `o0` — “High cost pressure” (index 0, C = -2.300); the prior is `D = (0.5800, 0.2800, 0.1400)` and the posterior after that observation is `q0 = (0.7845, 0.1959, 0.0196)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.648. Values are copied from [`evidence/worked_examples/M01.json`](../../evidence/worked_examples/M01.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Pilot small batch | (0.427, 0.453, 0.120) | (0.401, 0.425, 0.174) | -0.455 | +0.380 | -0.075 | 0.360 | 1.03e-04 | yes (max \|Δ\| = 6.08e-08) |
-| **u1 — Commit volume** (selected) | (0.286, 0.376, 0.338) | (0.287, 0.376, 0.337) | +0.034 | +0.456 | +0.490 | 0.360 | 0.8643 | yes (max \|Δ\| = 2.26e-07) |
-| u2 — Verticalize and automate | (0.347, 0.326, 0.327) | (0.330, 0.345, 0.325) | -0.076 | +0.466 | +0.390 | 0.280 | 0.1356 | yes (max \|Δ\| = 2.73e-07) |
+| u0 — Pilot small batch | (0.366, 0.493, 0.141) | (0.369, 0.425, 0.206) | -0.457 | +0.137 | -0.320 | 0.340 | 0.4698 | yes (max \|Δ\| = 1.43e-07) |
+| **u1 — Commit volume** (selected) | (0.480, 0.342, 0.178) | (0.392, 0.397, 0.211) | -0.495 | +0.169 | -0.326 | 0.420 | 0.5262 | yes (max \|Δ\| = 1.48e-07) |
+| u2 — Verticalize and automate | (0.668, 0.203, 0.129) | (0.456, 0.380, 0.164) | -0.744 | +0.147 | -0.597 | 0.240 | 0.0040 | yes (max \|Δ\| = 5.48e-08) |
 
-Highest policy probability at t = 0: u1 — Commit volume, `q(π=u1) = 0.8643`, with EU = +0.034, IG = +0.456, and neg-EFE = +0.490 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Commit volume (matches highest-probability action: yes). Max |Δneg-EFE| = 1.32e-07; max |Δq(π)| = 2.73e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Commit volume, `q(π=u1) = 0.5262`, with EU = -0.495, IG = +0.169, and neg-EFE = -0.326 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Commit volume (matches highest-probability action: yes). Max |Δneg-EFE| = 1.43e-07; max |Δq(π)| = 1.48e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Commit volume”) and observation `o0` (“High cost pressure”), the predicted next state is `p1 = (0.2857, 0.3759, 0.3384)`, the unnormalized update is `(0.2286, 0.0451, 0.0135)`, and the posterior is `q1 = (0.7958, 0.1570, 0.0471)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7958, 0.1570, 0.0471)`, with maximum absolute error 9.10e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Commit volume”) and observation `o0` (“High cost pressure”), the predicted next state is `p1 = (0.4797, 0.3424, 0.1779)`, the unnormalized update is `(0.2782, 0.1027, 0.0107)`, and the posterior is `q1 = (0.7105, 0.2623, 0.0273)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7105, 0.2623, 0.0273)`, with maximum absolute error 1.95e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The program lead never observes its learning-curve stage directly: cost readouts are noisy, and an apparent decline in s1 can leak into either high cost pressure (o0) or low-cost equilibrium (o2) through transient supplier or mix effects, so the belief over s0/s1/s2 must be inferred from repeated observations before capital is committed.
+The program lead never observes the learning-curve stage directly: the emerging-decline readout o1 is emitted by s0 (0.36), s1 (0.52), and s2 (0.26), so an apparent decline can be a transient supplier or product-mix artifact, ordinary scaling noise, or mature price noise. Belief over early/expensive, proven-scaling, and mature low-cost states must be updated from repeated o0/o1/o2 readouts and the effects of the chosen lever.
 
 ### Epistemic value
 
-Cost readouts make the pilot a genuine early probe: from a pure-s0 belief its state-information gain is 0.319, ahead of commit volume's 0.235 and automation's 0.175, and it is also the best expected-utility move there. Once the belief is mixed, however, automation becomes the most frequent information winner (122 of 231 simplex points; commit volume 64, pilot 45). The s1 scaling region is therefore pragmatic rather than information-led: at pure s1 commit volume's EU is 0.504 against 0.386 for automation, with close IG values (0.359 versus 0.403).
+Because o1 is ambiguous across all three stages, distinguishing a proven learning rate from an early artifact or mature pricing is informative; actions whose transitions spread probability across s0/s1/s2 yield state information gain about the true stage. The pilot is designed as the cheap probe from pure s0, while mixed beliefs may favor other levers for pragmatic reasons. Exact IG, EU, neg-EFE, and t=0/t=1 worked values are generated from the committed matrices in evidence/worked_examples/M01.json and evidence, not hard-coded here.
 
 ### Pragmatic value
 
-The log-preference vector C = (-2.00, 0.14, 1.65) prices high cost pressure at -2.00, an emerging decline at 0.14, and low-cost equilibrium at 1.65. Reading the matrices at pure states, piloting is least bad in s0 (EU -0.455 vs -1.073 for volume and -1.210 for automation), committing volume leads in s1 (0.504 vs 0.386 automation), and automation leads in s2 (0.757 vs 0.627 volume). The seed-0 rollout realizes a preference gain of +0.508 over the prior-predictive mean.
+C = (-2.30, -0.15, 2.20) prices high cost pressure at -2.30, ambiguous emerging decline at -0.15, and low-cost equilibrium at +2.20. The transition design makes piloting the expected-utility leader from pure s0, volume commitment from proven scaling s1, and automation from mature s2; exact numeric EU/EFE decompositions are generated in evidence/worked_examples/M01.json and evidence.
 
 ### Policy reading
 
-The intended policy is stage-contingent: pilot from an early/expensive belief, commit volume once scaling is inferred, and automate at maturity. The belief simplex supports all three choices (best neg-EFE counts of 35, 125, 71 over the 21x21 grid; pure-state posterior p(u0|s0)=1.000, p(u1|s1)=0.807, p(u2|s2)=0.775), with clear early and mature basins and softer competition at s1/s2. On the default seed-0 trajectory of 12 steps, the observed policy took u0 three times, u1 six times, and u2 three times along [1,0,1,2,2,1,0,1,2,1,1,0], so every lever is exercised and the switching tracks inferred stages rather than a fixed cycle. Posterior entropy falls 0.73 to 0.37 on that seed, though a late contradictory readout can reverse the trend on other seeds.
+Intended behavior is stage-contingent: pilot when s0 is strongly believed, commit volume once s1 scaling is inferred, and automate at mature s2; because o1 is ambiguous, the policy may wait for o0 or o2 confirmation before switching. The pilot optimal region is narrow near pure s0, and the mixed prior D = (0.58, 0.28, 0.14) with volume habit E = (0.34, 0.42, 0.24) favors volume commitment or automation early; the default seed-0 rollout exercises u1 and u2 rather than the pilot while meeting the recorded criteria. Exact traces and metrics are generated in evidence, not claimed here, and this is illustrative rather than an empirical cost forecast.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ The intended policy is stage-contingent: pilot from an early/expensive belief, c
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Pilot small batch = 3; u1 Commit volume = 6; u2 Verticalize and automate = 3 |
-| Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.946 |
-| Max single-action share | 0.500 |
-| Preference gain | +0.508 |
-| Mean chosen expected utility (EU) | 0.110 |
-| Mean chosen information gain (IG) | 0.384 |
-| Mean chosen neg-EFE | 0.494 |
-| Policy entropy (normalized mean) | 0.389 |
-| Belief entropy, initial → final | 0.732 → 0.374 (reduction +0.359) |
-| EFE recomputation max abs error | 2.34e-07 |
+| Action counts (seed 0) | u0 Pilot small batch = 0; u1 Commit volume = 8; u2 Verticalize and automate = 4 |
+| Distinct actions (of 3, descriptive) | 2 |
+| Normalized action entropy | 0.579 |
+| Max single-action share | 0.667 |
+| Preference gain | +0.581 |
+| Mean chosen expected utility (EU) | 0.278 |
+| Mean chosen information gain (IG) | 0.183 |
+| Mean chosen neg-EFE | 0.461 |
+| Policy entropy (normalized mean) | 0.434 |
+| Belief entropy, initial → final | 0.534 → 0.959 (reduction -0.424) |
+| EFE recomputation max abs error | 1.92e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +0.508 > 0); EFE-consistency check met (max |Δneg-EFE| 2.34e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.667 ≤ 0.8); preference-gain check met (PG +0.581 > 0); EFE-consistency check met (max |Δneg-EFE| 1.92e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -160,12 +160,12 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
-| Distinct actions (of 3) | 1 | 3 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.500 (met) |
-| Normalized action entropy | 0.000 | 0.946 |
-| Preference gain (raw nats) | +1.077 | +0.508 |
-| Mean chosen EU (raw nats) | 1.038 | 0.110 |
-| Mean chosen IG | 0.123 | 0.384 |
+| Distinct actions (of 3) | 1 | 2 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.667 (met) |
+| Normalized action entropy | 0.000 | 0.579 |
+| Preference gain (raw nats) | +1.077 | +0.581 |
+| Mean chosen EU (raw nats) | 1.038 | 0.278 |
+| Mean chosen IG | 0.123 | 0.183 |
 
 Per-model analysis: [`evidence/active_inference/M01.json`](../../evidence/active_inference/M01.json). Recomputed from `evidence/models/M01/extracted.json`, `evidence/models/M01/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M01.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.579–0.981 (mean 0.826); preference gain +0.508–+1.903 (mean +0.961); max action share 0.417–0.667 (mean 0.567).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.512–0.618 (mean 0.589); preference gain +0.190–+2.065 (mean +1.021); max action share 0.583–0.750 (mean 0.633).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 3 / 6 / 3 | 3 | 0.946 | +0.508 | 0.500 | met |
-| 1 | 2 / 7 / 3 | 3 | 0.873 | +0.917 | 0.583 | met |
-| 2 | 4 / 5 / 3 | 3 | 0.981 | +0.560 | 0.417 | met |
-| 3 | 1 / 8 / 3 | 3 | 0.750 | +0.917 | 0.667 | met |
-| 4 | 0 / 4 / 8 | 2 | 0.579 | +1.903 | 0.667 | met |
+| 0 | 0 / 8 / 4 | 2 | 0.579 | +0.581 | 0.667 | met |
+| 1 | 0 / 7 / 5 | 2 | 0.618 | +1.135 | 0.583 | met |
+| 2 | 0 / 7 / 5 | 2 | 0.618 | +1.135 | 0.583 | met |
+| 3 | 0 / 9 / 3 | 2 | 0.512 | +0.190 | 0.750 | met |
+| 4 | 0 / 5 / 7 | 2 | 0.618 | +2.065 | 0.583 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,27 +191,33 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Pilot small batch | u1 — Commit volume | u2 — Verticalize and automate |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 35 (15.2%) | 141 (61.0%) | 55 (23.8%) |
-| Best-IG grid points | 45 | 64 | 122 |
-| Observed seed-0 action counts | 3 | 6 | 3 |
+| Policy-argmax grid points (of 231) | 20 (8.7%) | 180 (77.9%) | 31 (13.4%) |
+| Best-IG grid points | 15 | 63 | 153 |
+| Observed seed-0 action counts | 0 | 8 | 4 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.846); grid-optimal actions: u0 (Pilot small batch), u1 (Commit volume), u2 (Verticalize and automate); observed seed-0 actions: u0 (Pilot small batch), u1 (Commit volume), u2 (Verticalize and automate); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.615); grid-optimal actions: u0 (Pilot small batch), u1 (Commit volume), u2 (Verticalize and automate); observed seed-0 actions: u1 (Commit volume), u2 (Verticalize and automate); unused in seed 0: u0 (Pilot small batch); grid-optimal actions never observed (unexercised key actions): u0 (Pilot small batch); observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+This model uses two of the three actions in its seed-0 rollout; the unused action is policy-optimal on part of the belief simplex but unexercised at seed 0, while every observed action is grid-optimal somewhere.
 
 ### Scale-free payoff
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.269 | 0.139 | -0.130 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.759 | 0.578 | -0.181 |
-| Preference range `max C - min C` (raw nats) | 4.000 | 3.650 | -0.350 |
+| Normalized preference gain `PG / range(C)` | 0.269 | 0.129 | -0.140 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.759 | 0.573 | -0.187 |
+| Preference range `max C - min C` (raw nats) | 4.000 | 4.500 | +0.500 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
 ### Parameter sensitivity (seed 0)
 
-Met recorded criteria under all seed-0 parameter perturbations (7 one-factor conditions: `a_mix_uniform_0.2`, `b_mix_uniform_0.2`, `c_scale_0.5`, `c_scale_1.5`, `d_mix_uniform_0.3`, `gamma_32`, `gamma_8`). Conditions: C salience scaled, A/B/D mixed toward uniform, and gamma overridden one at a time; this is a selected fragility screen, not a global sensitivity analysis or posterior predictive check. See [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
+Recorded criteria were not met under 1 of 7 seed-0 one-factor perturbations:
+
+- `c_scale_0.5`: lost `max_action_share` (action counts `0 / 10 / 2`, distinct actions 2, max share 0.833, preference gain +0.193).
+
+The other 6 perturbation(s) preserved the recorded criteria. This is a selected one-factor fragility screen, not a global sensitivity analysis or posterior predictive check; see [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
 ## Idea and request
 
@@ -247,36 +253,36 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** Hardware program lead choosing how aggressively to industrialize a hardware category.
-- **Preference (`C`):** C = (-2.00, 0.14, 1.65) ranks o2 (low-cost equilibrium) above o1 (emerging cost decline) above o0 (high cost pressure), so pragmatic value rewards genuinely low unit cost rather than merely a visible decline.
-- **Dynamics (`B`):** B makes the pilot the cheap early learning lever: from s0 it moves to s1 with 0.56 (stays s0 0.38, reaches s2 0.06), whereas committing volume (stays s0 0.76) or verticalizing (stays s0 0.84) before proof mainly leaves the program expensive. From s1 committing volume advances toward s2 with 0.46 (s1 0.46, s0 0.08), slightly ahead of automation (s2 0.44, s1 0.42, s0 0.14). At s2 automation holds low cost with 0.64 (s1 0.30, s0 0.06), committing volume holds s2 0.56 and slips to s1 0.36 (s0 0.08), while a pilot at scale is mostly wasted (s0 0.30, s1 0.48, s2 0.22).
-- **Prior (`D`):** D = (0.62, 0.26, 0.12) starts the program mostly in the early-and-expensive stage while leaving substantial mass on a proven learning rate and a small chance the program is already mature, so cost readouts must be used to update the policy.
-- **Key tradeoff:** Paying a cheap pilot to learn whether a learning rate exists versus committing volume or automation early to try to move down the curve faster, with the risk that premature volume or automation strands capital in an expensive configuration.
+- **Decision maker:** Hardware program lead choosing how aggressively to industrialize a hardware category across piloting, volume commitment, and verticalization/automation.
+- **Preference (`C`):** C = (-2.30, -0.15, 2.20) ranks o2 (low-cost equilibrium) above o1 (ambiguous emerging decline) above o0 (high cost pressure): high cost pressure is heavily penalized, an ambiguous decline is still mildly negative because it can be noise, and low-cost equilibrium carries the large payoff.
+- **Dynamics (`B`):** B encodes asymmetric cost-down mechanisms. Piloting u0 from s0 moves to s1 with 0.48 (stays s0 0.42, s2 0.10), from s1 mostly holds s1 0.56 with erosion to s0 0.18, and at s2 preserves s2 0.58 (s1 0.36). Committing volume u1 from s0 mostly locks capital in s0 0.58 (s1 0.34, s2 0.08), from s1 carries scaling into s2 0.52 (s1 0.36), and at s2 holds s2 0.68 (s1 0.26). Verticalizing/automating u2 is premature from s0 (stays s0 0.80), consolidates partially from s1 (s2 0.34, s1 0.46), and resolves the cost floor at s2 (s2 0.78, s1 0.18).
+- **Prior (`D`):** D = (0.58, 0.28, 0.14) starts the program mostly early and expensive with real mass on proven scaling and a smaller chance of maturity; because o1 is ambiguous across stages, cost readouts update the belief gradually.
+- **Key tradeoff:** Paying for a cheap pilot to prove the learning rate, committing volume so the learning curve can work, and risking premature automation that locks an unproven design; habit E = (0.34, 0.42, 0.24) tilts toward volume commitment while o1 can mislead.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Early and expensive | Low-volume, high-unit-cost production with an unproven learning rate and most learning still ahead. |
-| 1 | Learning rate proven, volume scaling | A pilot or first production run has demonstrated a measurable learning rate, and committed volume is converting cumulative output into falling unit costs. |
-| 2 | Mature low-cost equilibrium | Automated, verticalized production where costs are low and stable enough to expand demand. |
+| 0 | Early and expensive | Low-volume, high-unit-cost production where the learning rate is unproven; emerging cost-decline readouts are frequently transient supplier or product-mix artifacts. |
+| 1 | Learning rate proven, volume scaling | Cumulative output has begun to show a measurable learning rate and committed volume turns experience into falling unit cost, though scaling noise keeps stage readouts ambiguous. |
+| 2 | Mature low-cost equilibrium | Verticalized and automated production at low stable unit cost supporting wide deployment; pricing or mix effects can still emit an emerging-decline readout. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | High cost pressure | Unit costs remain high and volume is too thin to reveal a learning curve. |
-| 1 | Emerging cost decline | Production experience is beginning to show up as measurable unit-cost reductions. |
-| 2 | Low-cost equilibrium | Costs sit at a scale-produced level that supports wide deployment. |
+| 0 | High cost pressure | Costs remain high and volume is too thin to reveal a durable learning curve; strongly associated with s0 (0.58) but still emitted at s1 (0.30). |
+| 1 | Emerging cost decline | Deliberately ambiguous readout emitted by every stage (s0 0.36, s1 0.52, s2 0.26): it can be a transient supplier/mix effect, scaling noise, or mature pricing noise. |
+| 2 | Low-cost equilibrium | Scale-produced low cost supporting wide deployment; strongly specific to s2 (0.68) with only small s1 (0.18) and s0 (0.06) leakage. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Pilot small batch | Fund a limited pilot whose main payoff is proving whether a learning rate exists, without committing large production volume. |
-| 1 | Commit volume | Place a large enough order to move production down the learning curve. |
-| 2 | Verticalize and automate | Bring key steps in-house and automate them to remove cost and supplier friction. |
+| 0 | Pilot small batch | Fund a limited pilot whose main payoff is proving whether a learning rate exists without large volume commitment; cheap proof from s0 but scale-eroding from s1 and low-volume tinkering at s2. |
+| 1 | Commit volume | Place a large enough order for the learning curve to work; risky capital lock-in from an unproven s0 design, the scaling engine from s1, and the sustaining lever at s2. |
+| 2 | Verticalize and automate | Bring key steps in-house and automate to remove supplier and labor cost; premature lock-in from s0, partial consolidation from s1, and the lever that resolves the cost floor at s2. |
 
 ## Interoperability
 
@@ -310,10 +316,10 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical cost model or a forecast for any hardware category.
-- The model collapses distinct levers (deleting parts, swapping components, verticalizing, automating, and committing volume) into three actions and represents the learning curve with only three hidden states.
-- The matrix entries, horizons, and seed-0 policy trace are illustrative priors and consequences of those priors, not estimates fitted to manufacturing data.
-- This v3 remediation makes the pilot/commit/automate policy state-contingent and verified across seeds 0-4 (all pass the recorded criteria; seed-0 action counts are u0=3, u1=6, u2=3), but the policy can still use only two actions on some seeds and is not claimed to be an industry forecast.
-- Cost readouts are noisy: seed-0 belief entropy falls from 0.73 to 0.37, but a rare contradictory readout can transiently raise posterior entropy on another seed, so entropy reduction is a possible outcome of inference rather than a guarantee.
+- The model collapses distinct levers (questioning requirements, deleting parts, swapping components, verticalizing, automating, and committing volume) into three actions and represents the learning curve with only three hidden states.
+- Matrix entries, horizon, and all policy outcomes are hand-set illustrative priors and their consequences, not estimates fitted to manufacturing data; o1 is intentionally ambiguous across stages.
+- This v4.0.0 redesign makes the observation model and transition mechanisms idea-specific and state-contingent; the pilot u0 is optimal only near pure s0 and is not exercised on the default seed-0 rollout, which still meets the recorded thresholds.
+- No entropy-reduction or optimality claim is made; noise in o1 can keep posterior entropy high or make it rise, and exact seed-0/seed-1..4 metrics belong to generated evidence rather than hand-authored text.
 
 ## Evidence
 

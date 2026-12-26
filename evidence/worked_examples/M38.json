@@ -27,158 +27,158 @@
     "observation_index": 0,
     "observation_label": "Generic or stalled outcome",
     "prior_D": [
-      0.7,
-      0.21,
-      0.09
+      0.73,
+      0.2,
+      0.07
     ],
     "posterior_q0": [
-      0.8888888955116272,
-      0.08888888359069824,
-      0.022222215309739113
+      0.88295978307724,
+      0.09960866719484329,
+      0.01743151806294918
     ],
-    "prior_predictive_expected_preference": -0.9140999999999998,
-    "observed_preference_C_o0": -2.3,
+    "prior_predictive_expected_preference": -0.5774399999999998,
+    "observed_preference_C_o0": -1.9,
     "actions": [
       {
         "index": 0,
         "action_label": "Pick in-stock mass-produced item",
         "predicted_next_state": [
-          0.7942222210392356,
-          0.15599999662488698,
-          0.049777776747941975
+          0.8374172662571073,
+          0.11217359744012356,
+          0.05040910463780165
         ],
         "predicted_observation": [
-          0.6162488870829343,
-          0.3035288861714303,
-          0.08022222115769982
+          0.6079096229873598,
+          0.2983661226600409,
+          0.09372422268763185
         ],
-        "expected_utility": -1.1034275550436972,
+        "expected_utility": -0.7229532088233532,
         "expected_utility_terms": [
-          -1.4173724402907488,
-          0.12141155446857213,
-          0.19253333077847956
+          -1.1550282836759838,
+          0.17901967359602455,
+          0.253055401256606
         ],
-        "info_gain": 0.12496892216130276,
+        "info_gain": 0.08691929660766141,
         "info_gain_terms": [
           [
-            0.08897847119096527,
-            -0.04476322711979557,
-            -0.02210863988328542
+            0.0638156089494855,
+            -0.029968084136642332,
+            -0.022409894352744358
           ],
           [
-            -0.03530636836872085,
-            0.07997552212507213,
-            0.003437766273760766
+            -0.024349102591424882,
+            0.05086700795061305,
+            0.0007270365358360034
           ],
           [
-            -0.01032795233288449,
-            -0.004153053658219268,
-            0.0692364039344102
+            -0.01036278778061919,
+            -0.0033790550022715616,
+            0.061978567035429186
           ]
         ],
         "info_gain_by_observation": [
-          0.04334415048935993,
-          0.031059241347057287,
-          0.050565530324885546
+          0.02910371857744143,
+          0.01751986881169916,
+          0.04029570921852083
         ],
-        "neg_efe": -0.9784586328823944,
-        "policy_probability": 2.468425623034777e-05,
-        "pymdp_neg_efe": -0.9784588813781738,
-        "pymdp_policy_probability": 2.4684160962351598e-05
+        "neg_efe": -0.6360339122156918,
+        "policy_probability": 4.860340070408391e-06,
+        "pymdp_neg_efe": -0.6360337734222412,
+        "pymdp_policy_probability": 4.860349235968897e-06
       },
       {
         "index": 1,
         "action_label": "Visualize and customize with AI",
         "predicted_next_state": [
-          0.35244444463402036,
-          0.5853333285823464,
-          0.062222221195697786
+          0.2606759095937014,
+          0.6076200440153479,
+          0.13170401472598314
         ],
         "predicted_observation": [
-          0.40295110996365546,
-          0.4833511078156531,
-          0.113697776632756
+          0.365831792909652,
+          0.47347504702359433,
+          0.1606931284017861
         ],
-        "expected_utility": -0.46057244587153184,
+        "expected_utility": 0.022876068370640268,
         "expected_utility_terms": [
-          -0.9267875529164075,
-          0.19334044312626125,
-          0.27287466391861437
+          -0.6950804065283388,
+          0.2840850282141566,
+          0.43387144668482247
         ],
-        "info_gain": 0.1654076050916756,
+        "info_gain": 0.15768078756080753,
         "info_gain_terms": [
           [
-            0.1472914324987297,
-            -0.05921949733669021,
-            -0.014727446455455857
+            0.10988663250952113,
+            -0.0406259680350014,
+            -0.015408322826666114
           ],
           [
-            -0.07279340828346927,
-            0.12033733237321087,
-            -0.007514138164926936
+            -0.04549101300760425,
+            0.10157254021969679,
+            -0.02882101827348611
           ],
           [
-            -0.009209149718438092,
-            -0.010981300583621423,
-            0.07222378076233682
+            -0.017710814566277894,
+            -0.022208427025578258,
+            0.11648717856620364
           ]
         ],
         "info_gain_by_observation": [
-          0.06528887449682234,
-          0.050136534452899235,
-          0.049982196141954024
+          0.04668480493563899,
+          0.03873814515911713,
+          0.07225783746605141
         ],
-        "neg_efe": -0.2951648407798563,
-        "policy_probability": 0.9912603363273352,
-        "pymdp_neg_efe": -0.29516491293907166,
-        "pymdp_policy_probability": 0.9912603497505188
+        "neg_efe": 0.1805568559314478,
+        "policy_probability": 0.9997526527440165,
+        "pymdp_neg_efe": 0.18055686354637146,
+        "pymdp_policy_probability": 0.9997525811195374
       },
       {
         "index": 2,
         "action_label": "Order custom make",
         "predicted_next_state": [
-          0.615999999716878,
-          0.27244444455951455,
-          0.11155555013567209
+          0.6915190165862442,
+          0.17763072960078718,
+          0.1308502221480012
         ],
         "predicted_observation": [
-          0.5245244435094297,
-          0.3499644433684647,
-          0.12551110753417016
+          0.5382885666675866,
+          0.3187130455374718,
+          0.14299835612997414
         ],
-        "expected_utility": -0.765193784642294,
+        "expected_utility": -0.44542488779500133,
         "expected_utility_terms": [
-          -1.2064062200716883,
-          0.1399857773473859,
-          0.3012266580820084
+          -1.0227482766684146,
+          0.19122782732248308,
+          0.38609556155093017
         ],
-        "info_gain": 0.20240714638706742,
+        "info_gain": 0.16183337916502533,
         "info_gain_terms": [
           [
-            0.14048903225172854,
-            -0.055764159222213415,
-            -0.028176204826351074
+            0.1098925014670772,
+            -0.036607962879351856,
+            -0.03603458180919807
           ],
           [
-            -0.05112276850203184,
-            0.11407506686320673,
-            -0.006190593688094873
+            -0.03250810232116887,
+            0.07328432157144267,
+            -0.006353193051296824
           ],
           [
-            -0.020628734646981443,
-            -0.01248338270835636,
-            0.12220889086616117
+            -0.024671198423287573,
+            -0.010670311393896433,
+            0.12550190600470507
           ]
         ],
         "info_gain_by_observation": [
-          0.06873752910271526,
-          0.045827524932636955,
-          0.08784209235171522
+          0.05271320072262076,
+          0.026006047298194383,
+          0.08311413114421017
         ],
-        "neg_efe": -0.5627866382552267,
-        "policy_probability": 0.008714979416434314,
-        "pymdp_neg_efe": -0.5627867579460144,
-        "pymdp_policy_probability": 0.008714970201253891
+        "neg_efe": -0.283591508629976,
+        "policy_probability": 0.00024248691591304767,
+        "pymdp_neg_efe": -0.28359144926071167,
+        "pymdp_policy_probability": 0.0002424872072879225
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Visualize and customize with AI",
-    "max_abs_efe_error": 2.484957793980058e-07,
-    "max_abs_policy_probability_error": 1.3423183564675867e-08,
-    "interpretation": "At t=0 the observation o_0='Generic or stalled outcome' (C=-2.3000) updates the prior D=(0.7000, 0.2100, 0.0900) to q_0=(0.8889, 0.0889, 0.0222). Action u_1='Visualize and customize with AI' has the highest computed policy probability (0.991260), combining EU=-0.460572 and IG=+0.165408 (neg-EFE=-0.295165). The sampled action was the same, u_1='Visualize and customize with AI' (policy probability 0.991260). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.3879345062139947e-07,
+    "max_abs_policy_probability_error": 7.162447912545389e-08,
+    "interpretation": "At t=0 the observation o_0='Generic or stalled outcome' (C=-1.9000) updates the prior D=(0.7300, 0.2000, 0.0700) to q_0=(0.8830, 0.0996, 0.0174). Action u_1='Visualize and customize with AI' has the highest computed policy probability (0.999753), combining EU=+0.022876 and IG=+0.157681 (neg-EFE=+0.180557). The sampled action was the same, u_1='Visualize and customize with AI' (policy probability 0.999753). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Generic or stalled outcome",
     "predicted_next_state": [
-      0.35244444463402036,
-      0.5853333285823464,
-      0.062222221195697786
+      0.2606759095937014,
+      0.6076200440153479,
+      0.13170401472598314
     ],
     "predicted_observation": [
-      0.40295110996365546,
-      0.4833511078156531,
-      0.113697776632756
+      0.365831792909652,
+      0.47347504702359433,
+      0.1606931284017861
     ],
     "unnormalized_posterior": [
-      0.25376000013649463,
-      0.14047999885976314,
-      0.00871111096739769
+      0.17725961852371697,
+      0.1701336123242974,
+      0.01843856206163764
     ],
     "posterior_q1": [
-      0.6297538184207576,
-      0.3486278989836605,
-      0.021618282595581875
+      0.4845385829205229,
+      0.46505966846439345,
+      0.0504017486150837
     ],
     "pymdp_q1": [
-      0.6297538876533508,
-      0.3486279249191284,
-      0.021618280559778214
+      0.48453858494758606,
+      0.46505972743034363,
+      0.05040174722671509
     ],
-    "max_abs_belief_error": 6.923259321389708e-08,
-    "interpretation": "At t=1, action u_1='Visualize and customize with AI' predicts p_1=(0.3524, 0.5853, 0.0622); observation o_0='Generic or stalled outcome' gives unnormalized q_1=(0.2538, 0.1405, 0.0087)/ 0.402951 = (0.6298, 0.3486, 0.0216), matching PyMDP beliefs[1] to max |Δ| = 6.923e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 5.896595017818029e-08,
+    "interpretation": "At t=1, action u_1='Visualize and customize with AI' predicts p_1=(0.2607, 0.6076, 0.1317); observation o_0='Generic or stalled outcome' gives unnormalized q_1=(0.1773, 0.1701, 0.0184)/ 0.365832 = (0.4845, 0.4651, 0.0504), matching PyMDP beliefs[1] to max |Δ| = 5.897e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

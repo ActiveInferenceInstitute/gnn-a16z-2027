@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M19: Inverse-Que
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Run forward simulation`, `Ask inverse question`, and `Run fast physical check`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.324365, 0.591928, 0.083707)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.765661, 0.226218, 0.00812065)
 \qquad \text{(M19.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.62, 0.24, 0.14)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.6, 0.26, 0.14)
 \qquad \text{(M19.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.2, 0.4, 2.4)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.6, 0.3, 2.8)
 \qquad \text{(M19.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.42, 0.34, 0.24)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.5, 0.3, 0.2)
 \qquad \text{(M19.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o1` — “Testable lead” (index 1, C = +0.400); the prior is `D = (0.6200, 0.2400, 0.1400)` and the posterior after that observation is `q0 = (0.3244, 0.5919, 0.0837)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.693. Values are copied from [`evidence/worked_examples/M19.json`](../../evidence/worked_examples/M19.json).
+At `t = 0` the observation is `o0` — “Ungrounded answer” (index 0, C = -2.600); the prior is `D = (0.6000, 0.2600, 0.1400)` and the posterior after that observation is `q0 = (0.7657, 0.2262, 0.0081)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.033. Values are copied from [`evidence/worked_examples/M19.json`](../../evidence/worked_examples/M19.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Run forward simulation | (0.398, 0.436, 0.166) | (0.430, 0.370, 0.200) | -0.316 | +0.274 | -0.042 | 0.420 | 6.68e-05 | yes (max \|Δ\| = 1.54e-07) |
-| u1 — Ask inverse question | (0.254, 0.385, 0.360) | (0.334, 0.348, 0.319) | +0.170 | +0.300 | +0.470 | 0.340 | 0.1970 | yes (max \|Δ\| = 2.83e-07) |
-| **u2 — Run fast physical check** (selected) | (0.308, 0.190, 0.501) | (0.352, 0.249, 0.399) | +0.281 | +0.299 | +0.580 | 0.240 | 0.8029 | yes (max \|Δ\| = 2.56e-07) |
+| u0 — Run forward simulation | (0.553, 0.325, 0.122) | (0.343, 0.406, 0.251) | -0.068 | +0.112 | +0.044 | 0.500 | 0.0223 | yes (max \|Δ\| = 5.17e-08) |
+| u1 — Ask inverse question | (0.226, 0.631, 0.143) | (0.292, 0.477, 0.231) | +0.031 | +0.131 | +0.162 | 0.300 | 0.0889 | yes (max \|Δ\| = 2.87e-07) |
+| **u2 — Run fast physical check** (selected) | (0.577, 0.196, 0.227) | (0.317, 0.364, 0.318) | +0.176 | +0.156 | +0.332 | 0.200 | 0.8889 | yes (max \|Δ\| = 2.86e-07) |
 
-Highest policy probability at t = 0: u2 — Run fast physical check, `q(π=u2) = 0.8029`, with EU = +0.281, IG = +0.299, and neg-EFE = +0.580 (neg-EFE = EU + IG).
-Sampled action at t = 0: u2 — Run fast physical check (matches highest-probability action: yes). Max |Δneg-EFE| = 1.54e-07; max |Δq(π)| = 2.83e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u2 — Run fast physical check, `q(π=u2) = 0.8889`, with EU = +0.176, IG = +0.156, and neg-EFE = +0.332 (neg-EFE = EU + IG).
+Sampled action at t = 0: u2 — Run fast physical check (matches highest-probability action: yes). Max |Δneg-EFE| = 1.47e-07; max |Δq(π)| = 2.87e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u2` (“Run fast physical check”) and observation `o0` (“Ungrounded answer”), the predicted next state is `p1 = (0.3081, 0.1904, 0.5015)`, the unnormalized update is `(0.2403, 0.0419, 0.0702)`, and the posterior is `q1 = (0.6819, 0.1189, 0.1992)`. PyMDP's committed `simulation.beliefs[1]` is `(0.6819, 0.1189, 0.1992)`, with maximum absolute error 1.40e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u2` (“Run fast physical check”) and observation `o0` (“Ungrounded answer”), the predicted next state is `p1 = (0.5766, 0.1965, 0.2269)`, the unnormalized update is `(0.2537, 0.0589, 0.0045)`, and the posterior is `q1 = (0.7999, 0.1858, 0.0143)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7999, 0.1858, 0.0143)`, with maximum absolute error 4.91e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The research lead must infer how far an AI world model's answer is actually grounded against the physical world: whether it is an unverified guess, a checkable candidate, or a verified insight. The true grounding status is hidden because observations are noisy readouts of the answer and cannot directly distinguish a plausible artifact from a real lead.
+The research lead must infer whether the world model's current answer is an unverified guess s0, a checkable candidate s1, or a verified insight s2. Grounding is hidden because fluent model outputs can look like testable or verified answers, checks can be ambiguous, and verified insights continue to generate testable leads, so trust must be updated from noisy model and experiment readouts.
 
 ### Epistemic value
 
-Inverse questioning (u1) has the highest mean expected state information gain over a 21x21 belief-simplex grid (0.298 versus 0.274 for u0 and 0.278 for u2), is IG-maximal at every pure grounding state, and wins IG on 126 of 231 grid beliefs because its answer can land across all three statuses. At the prior D it is essentially tied with u2 on IG (0.303 versus 0.305), and on some mixed beliefs a fast check is slightly more diagnostic; the epistemic term therefore supports u1 near the ungrounded corner rather than being the sole reason for choosing it.
+Inverse questioning (u1) is the broad candidate generator from s0, spreading predictions across ungrounded and checkable statuses so observations reveal whether a lead is noise or testable. Fast physical checks (u2) are highly diagnostic once a candidate is checkable s1, while forward simulation (u0) provides little new state information when the insight is already verified s2. Exact IG values depend on the committed priors and are generated in evidence.
 
 ### Pragmatic value
 
-C=(-2.2, 0.4, 2.4) prefers verified answers (o2) over testable leads (o1) over ungrounded answers (o0). Inverse questions spread an unverified guess across all three statuses (s2=0.34 from s0), fast physical checks convert a checkable candidate to a verified insight with probability 0.71, and forward simulation preserves a verified insight with probability 0.76.
+C = (-2.6, 0.3, 2.8) prefers verified answers o2 over testable leads o1 over ungrounded answers o0. Inverse questioning moves s0 toward s1 (0.66), a fast physical check converts s1 into s2 (0.78), and forward simulation preserves s2 (0.80); questioning from s2 risks disturbing verified insight (only 0.32 remains s2), and checking from s0 wastes effort on a vague guess (0.74 stays s0).
 
 ### Policy reading
 
-Design intent: choose u1 at pure s0 (p=1.000), u2 at pure s1 (p=1.000), and u0 at pure s2 (p=0.924). On the seed-0 12-step rollout all three actions are exercised (u0=6, u1=4, u2=2; max share 0.50), with switches following the noisy observations as the belief moves among grounding states; the top-versus-second policy margin is at least 0.20 at every step. Across seeds 0-4 every run uses all three actions (maximum share <=0.583) and passes the recorded criteria. None of the three tools is a foil: forward simulation is the conservative choice when the belief favors verified insight.
+Design intent: ask inverse questions (u1) when belief concentrates on unverified s0, run a fast physical check (u2) once belief favors a checkable candidate s1, and preserve verified insight with forward simulation (u0) at s2; noisy observations switch the belief among grounding states and thus among tools. Exact rollout traces and threshold metrics are generated by the evidence pipeline from the committed matrices.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: choose u1 at pure s0 (p=1.000), u2 at pure s1 (p=1.000), and u0 a
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Run forward simulation = 6; u1 Ask inverse question = 4; u2 Run fast physical check = 2 |
-| Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.921 |
-| Max single-action share | 0.500 |
-| Preference gain | +1.226 |
-| Mean chosen expected utility (EU) | 0.544 |
-| Mean chosen information gain (IG) | 0.258 |
-| Mean chosen neg-EFE | 0.801 |
-| Policy entropy (normalized mean) | 0.336 |
-| Belief entropy, initial → final | 0.804 → 0.550 (reduction +0.254) |
-| EFE recomputation max abs error | 1.71e-07 |
+| Action counts (seed 0) | u0 Run forward simulation = 5; u1 Ask inverse question = 0; u2 Run fast physical check = 7 |
+| Distinct actions (of 3, descriptive) | 2 |
+| Normalized action entropy | 0.618 |
+| Max single-action share | 0.583 |
+| Preference gain | +0.408 |
+| Mean chosen expected utility (EU) | 0.861 |
+| Mean chosen information gain (IG) | 0.200 |
+| Mean chosen neg-EFE | 1.062 |
+| Policy entropy (normalized mean) | 0.124 |
+| Belief entropy, initial → final | 0.528 → 0.999 (reduction -0.472) |
+| EFE recomputation max abs error | 1.83e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +1.226 > 0); EFE-consistency check met (max |Δneg-EFE| 1.71e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.408 > 0); EFE-consistency check met (max |Δneg-EFE| 1.83e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -160,12 +160,12 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
-| Distinct actions (of 3) | 1 | 3 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.500 (met) |
-| Normalized action entropy | 0.000 | 0.921 |
-| Preference gain (raw nats) | +1.088 | +1.226 |
-| Mean chosen EU (raw nats) | 1.614 | 0.544 |
-| Mean chosen IG | 0.176 | 0.258 |
+| Distinct actions (of 3) | 1 | 2 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.583 (met) |
+| Normalized action entropy | 0.000 | 0.618 |
+| Preference gain (raw nats) | +1.088 | +0.408 |
+| Mean chosen EU (raw nats) | 1.614 | 0.861 |
+| Mean chosen IG | 0.176 | 0.200 |
 
 Per-model analysis: [`evidence/active_inference/M19.json`](../../evidence/active_inference/M19.json). Recomputed from `evidence/models/M19/extracted.json`, `evidence/models/M19/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M19.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.873–0.946 (mean 0.919); preference gain +0.843–+1.993 (mean +1.466); max action share 0.417–0.583 (mean 0.500).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.512–0.618 (mean 0.589); preference gain +0.408–+1.758 (mean +1.045); max action share 0.583–0.750 (mean 0.633).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 6 / 4 / 2 | 3 | 0.921 | +1.226 | 0.500 | met |
-| 1 | 6 / 2 / 4 | 3 | 0.921 | +1.826 | 0.500 | met |
-| 2 | 6 / 3 / 3 | 3 | 0.946 | +1.443 | 0.500 | met |
-| 3 | 5 / 5 / 2 | 3 | 0.936 | +0.843 | 0.417 | met |
-| 4 | 7 / 2 / 3 | 3 | 0.873 | +1.993 | 0.583 | met |
+| 0 | 5 / 0 / 7 | 2 | 0.618 | +0.408 | 0.583 | met |
+| 1 | 8 / 0 / 4 | 2 | 0.579 | +1.308 | 0.667 | met |
+| 2 | 7 / 0 / 5 | 2 | 0.618 | +0.858 | 0.583 | met |
+| 3 | 5 / 0 / 7 | 2 | 0.618 | +0.891 | 0.583 | met |
+| 4 | 9 / 0 / 3 | 2 | 0.512 | +1.758 | 0.750 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,21 +191,23 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Run forward simulation | u1 — Ask inverse question | u2 — Run fast physical check |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 23 (10.0%) | 100 (43.3%) | 108 (46.8%) |
-| Best-IG grid points | 42 | 126 | 63 |
-| Observed seed-0 action counts | 6 | 4 | 2 |
+| Policy-argmax grid points (of 231) | 88 (38.1%) | 6 (2.6%) | 137 (59.3%) |
+| Best-IG grid points | 94 | 10 | 127 |
+| Observed seed-0 action counts | 5 | 0 | 7 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.863); grid-optimal actions: u0 (Run forward simulation), u1 (Ask inverse question), u2 (Run fast physical check); observed seed-0 actions: u0 (Run forward simulation), u1 (Ask inverse question), u2 (Run fast physical check); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.703); grid-optimal actions: u0 (Run forward simulation), u1 (Ask inverse question), u2 (Run fast physical check); observed seed-0 actions: u0 (Run forward simulation), u2 (Run fast physical check); unused in seed 0: u1 (Ask inverse question); grid-optimal actions never observed (unexercised key actions): u1 (Ask inverse question); observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+This model uses two of the three actions in its seed-0 rollout; the unused action is policy-optimal on part of the belief simplex but unexercised at seed 0, while every observed action is grid-optimal somewhere.
 
 ### Scale-free payoff
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.242 | 0.267 | +0.025 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.803 | 0.596 | -0.207 |
-| Preference range `max C - min C` (raw nats) | 4.500 | 4.600 | +0.100 |
+| Normalized preference gain `PG / range(C)` | 0.242 | 0.076 | -0.166 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.803 | 0.641 | -0.162 |
+| Preference range `max C - min C` (raw nats) | 4.500 | 5.400 | +0.900 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -247,36 +249,36 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** A scientific research lead using an AI world model to turn a question into a verified discovery.
-- **Preference (`C`):** C=(-2.2, 0.4, 2.4) favors verified answers over testable leads over ungrounded answers: o2 (verified answer) is preferred to o1 (testable lead), which is preferred to o0 (ungrounded answer).
-- **Dynamics (`B`):** B makes forward simulation preserve the current grounding state, with column s2 keeping s2 at 0.76. Inverse questioning spreads its answer across all three statuses from every starting belief (columns s0=(0.30,0.36,0.34), s1=(0.24,0.40,0.36), s2=(0.18,0.38,0.44)) and can disturb a verified insight, so it is a broad information probe as well as a candidate generator. Fast physical checks cannot ground an unverified guess on their own (column s0 keeps s0 at 0.70), convert a checkable candidate into a verified insight (column s1 has s2=0.71), and reconfirm a verified insight less strongly than simulation (column s2 has s2=0.66 with 0.22 leak to s1).
-- **Prior (`D`):** D=(0.62, 0.24, 0.14) starts mostly on the unverified-guess state with a smaller share on checkable candidates and verified insights, reflecting that a world model's intuition must still be grounded before it can be trusted.
-- **Key tradeoff:** Using cheap inverse questions to generate and search over candidates when grounding is uncertain versus paying for fast physical checks to turn testable candidates into verified insights, then maintaining verified insights through grounded forward simulation.
+- **Decision maker:** A scientific research lead using an AI world model to turn a question into a verified discovery by choosing among forward simulation, inverse questioning, and fast physical checking.
+- **Preference (`C`):** C = (-2.6, 0.3, 2.8) favors verified answers over testable leads over ungrounded answers: o2 (verified answer) most preferred, o1 (testable lead) next, and o0 (ungrounded answer) least preferred; asymmetric magnitudes reflect the high value of grounded insight and the cost of acting on an ungrounded guess.
+- **Dynamics (`B`):** B gives each tool a distinct causal signature. u0 forward simulation is assumption-locked from s0 (stays unverified 0.68), often too coarse to confirm s1 (s1 0.62, s2 0.24), and preserves verified s2 best (0.80). u1 inverse questioning is a candidate generator from s0 (checkable s1 0.66, noise s0 0.24, false-verified 0.10), refines s1 without physical confirmation (s1 0.54, s2 0.28, s0 0.18), and disturbs verified s2 (s2 0.32, s1 0.44, s0 0.24). u2 fast physical check is weak on vague s0 (0.74 stays s0), converts checkable s1 to verified s2 (0.78), and reconfirms s2 less strongly than simulation (0.56).
+- **Prior (`D`):** D = (0.60, 0.26, 0.14) starts mostly on the unverified-guess state with substantial checkable-candidate mass and a smaller verified share, reflecting that a world model's intuition must be grounded before it can be trusted.
+- **Key tradeoff:** Using cheap inverse questions to search broadly over candidate answers when grounding is uncertain versus paying for fast physical checks to verify a checkable candidate and preserving verified insight with forward simulation; questioning too much churns candidates and disturbs grounded knowledge, while simulating early locks in unverified assumptions.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Unverified guess | The world model's answer is plausible but has not been grounded or checked against the physical world. |
-| 1 | Checkable candidate | The answer points to a concrete prediction or experiment that can be tested quickly. |
-| 2 | Verified insight | The answer survived physical-world verification and can be trusted and searched over. |
+| 0 | Unverified guess | The world model's answer is fluent and plausible, but it has not been grounded or checked against the physical world; confident output can masquerade as a verified answer. |
+| 1 | Checkable candidate | The answer points to a concrete prediction, experiment, or location that can be tested quickly in the physical world or a self-driving lab. |
+| 2 | Verified insight | The answer survived physical-world verification and can be trusted, searched over, and extended to direct answers; verification remains provisional as new predictions arise. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Ungrounded answer | The model output conflicts with data, cannot be checked, or looks like an artifact of absorbed noise. |
-| 1 | Testable lead | The answer is coherent and points to a concrete experiment or check that has not yet been run. |
-| 2 | Verified answer | An experiment or fast physical check confirms the world model's prediction. |
+| 0 | Ungrounded answer | The answer conflicts with data, cannot be checked, or looks like absorbed noise or a vague guess. |
+| 1 | Testable lead | A coherent answer pointing to a concrete experiment or check that has not yet been run; can arise from an ungrounded guess when the world model sounds fluent. |
+| 2 | Verified answer | An experiment or fast physical check confirms the world model's prediction; can be falsely suggested by confident but unchecked model output. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Run forward simulation | Ask "What happens if...?" and work through a conventional forward simulation or trial. |
-| 1 | Ask inverse question | Ask "What would make this happen?" to query the world model for candidate causes or solutions. |
-| 2 | Run fast physical check | Test the candidate quickly in the physical world, for example through a self-driving lab. |
+| 0 | Run forward simulation | Ask 'What happens if...?' and work through a conventional forward simulation; slow and assumption-locked but good at stress-testing and preserving verified insights. |
+| 1 | Ask inverse question | Ask 'What would make this happen?' to query the world model for candidate causes or solutions; cheap and broad, but can confabulate plausible leads and disturb verified insights. |
+| 2 | Run fast physical check | Test a candidate quickly in the physical world, for example with a self-driving lab; decisive when a candidate is checkable but uninformative on a vague unverified guess. |
 
 ## Interoperability
 
@@ -312,11 +314,10 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether AI will develop trustworthy world-model intuition.
-- The model collapses forward simulation, inverse questioning, and physical verification into three actions and represents trust in a world model with only three hidden states.
-- Matrix entries are illustrative priors authored for the v2/v3 Active Inference refinement, with observation noise and transition geometry specific to this idea; they are not estimates fitted to scientific discovery data.
-- All three actions are retained as genuine alternatives (none is an intentionally dominated foil); seeds 0-4 were checked for robustness and all pass, but the policy margins are consequences of the illustrative priors rather than empirical behavior.
-- The model does not represent the specific domains Kominers names (preference simulation, self-driving labs, drug discovery, dark matter); it stays at the level of a generic research question.
+- Coarse 3x3x3 illustrative POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether AI will develop trustworthy world-model intuition.
+- The model collapses forward simulation, inverse questioning, and physical verification or self-driving labs into three actions and represents grounding with only three hidden states; the specific domains Kominers names (preference simulation, drug discovery, dark matter) are not represented.
+- Observation noise captures fluent false positives and ambiguous checks, and all matrix entries are hand-set illustrative priors authored for the v4 situation-specific redesign, not fitted to scientific-discovery data.
+- All three tools are retained as genuine alternatives with state-contingent roles; EU, IG, and EFE behavior and realized action use depend on the committed priors and are reported from generated evidence rather than asserted as empirical behavior.
 
 ## Evidence
 

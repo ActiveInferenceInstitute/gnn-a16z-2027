@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.66,
-        0.14,
-        0.05
+        0.54,
+        0.2,
+        0.06
       ],
       [
-        0.26,
-        0.71,
-        0.23
+        0.34,
+        0.62,
+        0.22
       ],
       [
-        0.08,
-        0.15,
+        0.12,
+        0.18,
         0.72
       ]
     ],
     "B_matrix": [
       [
         [
-          0.78,
-          0.51,
-          0.41
-        ],
-        [
-          0.13,
-          0.35,
-          0.39
-        ],
-        [
-          0.09,
-          0.14,
-          0.2
-        ]
-      ],
-      [
-        [
-          0.33,
-          0.22,
-          0.12
-        ],
-        [
-          0.46,
-          0.48,
-          0.47
-        ],
-        [
-          0.21,
-          0.3,
-          0.41
-        ]
-      ],
-      [
-        [
-          0.72,
-          0.01,
+          0.84,
+          0.58,
           0.04
         ],
         [
-          0.19,
-          0.23,
-          0.71
+          0.12,
+          0.32,
+          0.2
         ],
         [
-          0.09,
-          0.76,
-          0.25
+          0.04,
+          0.1,
+          0.76
+        ]
+      ],
+      [
+        [
+          0.1,
+          0.06,
+          0.06
+        ],
+        [
+          0.78,
+          0.56,
+          0.6
+        ],
+        [
+          0.12,
+          0.38,
+          0.34
+        ]
+      ],
+      [
+        [
+          0.66,
+          0.08,
+          0.1
+        ],
+        [
+          0.24,
+          0.18,
+          0.62
+        ],
+        [
+          0.1,
+          0.74,
+          0.28
         ]
       ]
     ],
     "C_vector": [
-      -2.4,
-      0.3,
-      2.1
+      -2.6,
+      0.6,
+      2.4
     ],
     "D_vector": [
-      0.68,
-      0.22,
-      0.1
+      0.66,
+      0.2,
+      0.14
     ],
     "E_vector": [
-      0.45,
-      0.35,
-      0.2
+      0.48,
+      0.34,
+      0.18
     ],
     "state_variables": [
       {
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Design-Partner Discovery Loop",
-    "model_annotation": "An illustrative 3x3x3 categorical POMDP of the design-partner-first playbook in \"Build with them, not for them\", where a pre-seed or seed founder chooses the next cycle of the discovery loop. Hidden state s is the product's evidence position: speculative whiteboard build (s0), partner-shaped learning with a committed design partner (s1), or validated pull with paid contracts and expansion (s2); observations o are noisy readouts of thin or no sign-up (o0), partner engagement with real documents and fast fixes (o1), and paid pull and expansion (o2). Actions u are whiteboard building (u0, an illustrative dominated foil), co-building with a design partner (u1), and testing paid pull against agreed success metrics (u2). C=(-2.4, 0.3, 2.1) orders o0 < o1 < o2, while D=(0.68, 0.22, 0.10) starts near speculative build with meaningful uncertainty because no committed partner or real workflow evidence exists yet. Because the evidence position is observed only through noisy partner and prospect signals, the founder must infer it: co-building has the highest mean information gain over the belief simplex and is chosen under early uncertainty, paid-pull testing converts inferred partner engagement into validated pull, and co-building sustains validated pull when paid-pull pressure would erode it. The seed-0 run stays between u1 and u2 (7 and 5 choices; max share 0.583) as partner and prospect readouts move belief between speculative/validated and partner-shaped states, while whiteboard building (u0) is EFE-dominated over the belief simplex and appears only as the old-playbook foil. This is an illustrative model, not an empirical forecast of startup or product-discovery outcomes.",
+    "model_annotation": "An illustrative 3x3x3 categorical POMDP of the design-partner-first playbook in \"Build with them, not for them\", where a pre-seed or seed founder chooses the next cycle of the discovery loop. Hidden state s is the product's evidence position: speculative whiteboard build (s[0]), partner-shaped learning with a committed design partner (s[1]), or validated pull with paid contracts and expansion (s[2]); observations o are noisy readouts of thin or no sign-up (o[0]), partner engagement with real documents and fast fixes (o[1]), and paid pull and expansion (o[2]). The likelihood encodes the essay's design-partner risks strongly: friendly uncommitted prospects can emit an engagement-like signal from speculative build (0.34) and free pilots can mimic paid pull (0.12); partner-shaped learning still meets declines from other prospects (0.20) and some early conversions (0.18); validated pull shows ongoing workflow requests (0.18) and occasional churn (0.12). Actions u are whiteboard building from the founder's own product vision (u[0]), co-building with a design partner (u[1]), and testing paid pull against agreed success metrics (u[2]); co-building moves speculative build into partner-shaped learning (0.78), paid-pull testing converts partner learning into validated pull (0.74) but stalls from speculative build (0.66), and vision-led building sustains validated pull against roadmap capture by the loudest partner (0.76) even though it is the old failed playbook before pull exists. C = (-2.6, 0.6, 2.4) orders o[0] < o[1] < o[2], while D = (0.66, 0.20, 0.14) starts near speculative build with meaningful uncertainty; the habit prior E = (0.48, 0.34, 0.18) leans toward the old build-first playbook, and this is an illustrative model, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,88 +294,88 @@
     "matrices": {
       "A": [
         [
-          0.66,
-          0.14,
-          0.05
+          0.54,
+          0.2,
+          0.06
         ],
         [
-          0.26,
-          0.71,
-          0.23
+          0.34,
+          0.62,
+          0.22
         ],
         [
-          0.08,
-          0.15,
+          0.12,
+          0.18,
           0.72
         ]
       ],
       "B": [
         [
           [
-            0.78,
-            0.51,
-            0.41
-          ],
-          [
-            0.13,
-            0.35,
-            0.39
-          ],
-          [
-            0.09,
-            0.14,
-            0.2
-          ]
-        ],
-        [
-          [
-            0.33,
-            0.22,
-            0.12
-          ],
-          [
-            0.46,
-            0.48,
-            0.47
-          ],
-          [
-            0.21,
-            0.3,
-            0.41
-          ]
-        ],
-        [
-          [
-            0.72,
-            0.01,
+            0.84,
+            0.58,
             0.04
           ],
           [
-            0.19,
-            0.23,
-            0.71
+            0.12,
+            0.32,
+            0.2
           ],
           [
-            0.09,
-            0.76,
-            0.25
+            0.04,
+            0.1,
+            0.76
+          ]
+        ],
+        [
+          [
+            0.1,
+            0.06,
+            0.06
+          ],
+          [
+            0.78,
+            0.56,
+            0.6
+          ],
+          [
+            0.12,
+            0.38,
+            0.34
+          ]
+        ],
+        [
+          [
+            0.66,
+            0.08,
+            0.1
+          ],
+          [
+            0.24,
+            0.18,
+            0.62
+          ],
+          [
+            0.1,
+            0.74,
+            0.28
           ]
         ]
       ],
       "C": [
-        -2.4,
-        0.3,
-        2.1
+        -2.6,
+        0.6,
+        2.4
       ],
       "D": [
-        0.68,
-        0.22,
-        0.1
+        0.66,
+        0.2,
+        0.14
       ],
       "E": [
-        0.45,
-        0.35,
-        0.2
+        0.48,
+        0.34,
+        0.18
       ]
     },
     "matrix_provenance": {
@@ -401,7 +401,7 @@
           "previous_state"
         ],
         "declared_order_explicit": true,
-        "claimed_slice_convention": null,
+        "claimed_slice_convention": "rows_next_columns_previous",
         "detected_order": [
           "action",
           "next_state",
@@ -442,88 +442,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.66,
-          0.14,
-          0.05
+          0.54,
+          0.2,
+          0.06
         ],
         [
-          0.26,
-          0.71,
-          0.23
+          0.34,
+          0.62,
+          0.22
         ],
         [
-          0.08,
-          0.15,
+          0.12,
+          0.18,
           0.72
         ]
       ],
       "B": [
         [
           [
-            0.78,
-            0.51,
-            0.41
-          ],
-          [
-            0.13,
-            0.35,
-            0.39
-          ],
-          [
-            0.09,
-            0.14,
-            0.2
-          ]
-        ],
-        [
-          [
-            0.33,
-            0.22,
-            0.12
-          ],
-          [
-            0.46,
-            0.48,
-            0.47
-          ],
-          [
-            0.21,
-            0.3,
-            0.41
-          ]
-        ],
-        [
-          [
-            0.72,
-            0.01,
+            0.84,
+            0.58,
             0.04
           ],
           [
-            0.19,
-            0.23,
-            0.71
+            0.12,
+            0.32,
+            0.2
           ],
           [
-            0.09,
-            0.76,
-            0.25
+            0.04,
+            0.1,
+            0.76
+          ]
+        ],
+        [
+          [
+            0.1,
+            0.06,
+            0.06
+          ],
+          [
+            0.78,
+            0.56,
+            0.6
+          ],
+          [
+            0.12,
+            0.38,
+            0.34
+          ]
+        ],
+        [
+          [
+            0.66,
+            0.08,
+            0.1
+          ],
+          [
+            0.24,
+            0.18,
+            0.62
+          ],
+          [
+            0.1,
+            0.74,
+            0.28
           ]
         ]
       ],
       "C": [
-        -2.4,
-        0.3,
-        2.1
+        -2.6,
+        0.6,
+        2.4
       ],
       "D": [
-        0.68,
-        0.22,
-        0.1
+        0.66,
+        0.2,
+        0.14
       ],
       "E": [
-        0.45,
-        0.35,
-        0.2
+        0.48,
+        0.34,
+        0.18
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model for the Design-Partner Discovery Loop:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with s in {s0=speculative whiteboard build, s1=partner-shaped learning, s2=validated pull},\n# o in {o0=thin or no sign-up, o1=partner engagement, o2=paid pull and expansion},\n# u in {u0=build from whiteboard, u1=co-build with design partner, u2=test paid pull}.\n# A[o, s] = P(o | s) is the noisy readout of the evidence position; B[u, s', s] = P(s' | s, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1})\n#    (equivalently q(s_t) propto A[o_t, :] * B[u_{t-1}] q(s_{t-1}) elementwise).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.4 q(o0 | u) + 0.3 q(o1 | u) + 2.1 q(o2 | u), with C = (-2.4, 0.3, 2.1).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.45, 0.35, 0.20).\n# Worked one-step values at the initial prior D = (0.68, 0.22, 0.10):\n#    u0: EU=-0.712, IG=0.206, neg-EFE=-0.506, q(pi)=0.000\n#    u1: EU= 0.073, IG=0.273, neg-EFE= 0.346, q(pi)=0.995\n#    u2: EU=-0.245, IG=0.291, neg-EFE= 0.046, q(pi)=0.005\n# The pragmatic term rewards movement toward o2 (paid pull) and away from o0; the epistemic\n# term rewards spread across states that the likelihood distinguishes. Over the 21x21 belief\n# simplex u1 is IG-optimal in 112/231 grid beliefs (highest mean IG 0.270) and u2 in 91/231;\n# u2 is slightly more informative than u1 at the skeptical prior D (0.291 vs 0.273) because it\n# sharply separates stalled, converted, and eroded states, but u1's higher EU wins at D.\n# u0 is never EFE-optimal anywhere on the belief simplex (0/231); it is a deliberate foil.\n# Action selection: u_t ~ q(pi = u). At high belief in s0 or s2 the policy selects u1 (co-build);\n# at high belief in s1 it selects u2 (test paid pull). On seed 0 the rollout is [1,1,2,2,1,1,1,2,1,2,2,1]\n# (counts [0,7,5], max share 0.583), switching as observations revise belief rather than by fixed cycling."
+    "equations": "# Generative model for the Design-Partner Discovery Loop:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with s in {s0=speculative whiteboard build, s1=partner-shaped learning, s2=validated pull},\n# o in {o0=thin or no sign-up, o1=partner engagement, o2=paid pull and expansion},\n# u in {u0=build from whiteboard/product vision, u1=co-build with design partner, u2=test paid pull}.\n# A[o, s] = P(o | s) is the noisy readout of the evidence position; B[u, s', s] = P(s' | s, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1})\n#    (equivalently q(s_t) propto A[o_t, :] * B[u_{t-1}] q(s_{t-1}) elementwise).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.6 q(o0 | u) + 0.6 q(o1 | u) + 2.4 q(o2 | u), with C = (-2.6, 0.6, 2.4).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.48, 0.34, 0.18).\n# Mechanism: co-building is the move from speculative build to partner-shaped\n# learning and sustains validated pull when it protects the product vision;\n# testing paid pull converts partner learning into validated contracts but\n# stalls from guesses and erodes pull under repeated selling pressure;\n# vision-led whiteboard building is the old failed playbook before a partner\n# exists yet preserves validated pull once the loudest partner threatens\n# roadmap capture. Exact t=0/t=1 worked values are generated in\n# evidence/worked_examples/M31.json and the manuscript table."
   },
   "error": null,
   "meta": {

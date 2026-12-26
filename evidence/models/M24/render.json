@@ -4,7 +4,7 @@
     "file": "ideas/M24_security-new-moat/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-k4bbp4o9",
+    "render_dir": "gnn-render-e5dcd6e2",
     "artifact": "Trust-Moat_Investment_Game_pymdp.py"
   },
   "error": null,

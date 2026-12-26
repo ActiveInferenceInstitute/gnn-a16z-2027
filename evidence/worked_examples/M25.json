@@ -27,158 +27,158 @@
     "observation_index": 0,
     "observation_label": "Vulnerability or attack exposure",
     "prior_D": [
-      0.66,
-      0.14,
-      0.2
+      0.64,
+      0.12,
+      0.24
     ],
     "posterior_q0": [
-      0.9281249642372131,
-      0.03281250596046448,
-      0.0390624962747097
+      0.898876428604126,
+      0.019261637702584267,
+      0.0818619504570961
     ],
-    "prior_predictive_expected_preference": -0.616,
-    "observed_preference_C_o0": -2.0,
+    "prior_predictive_expected_preference": -0.70032,
+    "observed_preference_C_o0": -2.5,
     "actions": [
       {
         "index": 0,
         "action_label": "Patch vulnerabilities",
         "predicted_next_state": [
-          0.7119999731332064,
-          0.14071874909102916,
-          0.1472812442481518
+          0.6761155825480818,
+          0.13107544388622044,
+          0.19280899032950402
         ],
         "predicted_observation": [
-          0.5442543549716472,
-          0.26545999027937656,
-          0.19028562122136355
+          0.5165444716505705,
+          0.2998764088187367,
+          0.18357913629449904
         ],
-        "expected_utility": -0.6929025936889647,
+        "expected_utility": -0.7491786021215839,
         "expected_utility_terms": [
-          -1.0885087099432944,
-          0.05309199805587531,
-          0.3425141181984544
+          -1.2913611791264263,
+          0.11995056352749467,
+          0.42223201347734773
         ],
-        "info_gain": 0.2520511395854031,
+        "info_gain": 0.22412351518969978,
         "info_gain_terms": [
           [
-            0.1434543578661338,
-            -0.04032009810390543,
-            -0.0493558141172268
+            0.1438390357218614,
+            -0.04125451431616086,
+            -0.045631406786664615
           ],
           [
-            -0.025530742675448664,
-            -0.013738286305027912,
-            0.15484674421869649
+            -0.01955786924330252,
+            -0.013174583793374576,
+            0.1415236214929001
           ],
           [
-            -0.024953073492187998,
-            0.11173310128743959,
-            -0.004085049093069925
+            -0.036427730598930876,
+            0.09354756040568832,
+            0.0012594023076834084
           ]
         ],
         "info_gain_by_observation": [
-          0.09297054169849714,
-          0.05767471687850624,
-          0.10140588100839976
+          0.08785343587962802,
+          0.03911846229615288,
+          0.09715161701391889
         ],
-        "neg_efe": -0.4408514541035616,
-        "policy_probability": 1.67217760472952e-07,
-        "pymdp_neg_efe": -0.440851628780365,
-        "pymdp_policy_probability": 1.6721750739634444e-07
+        "neg_efe": -0.5250550869318842,
+        "policy_probability": 1.0193454818957635e-09,
+        "pymdp_neg_efe": -0.5250552296638489,
+        "pymdp_policy_probability": 1.0193442756545323e-09
       },
       {
         "index": 1,
         "action_label": "Rebuild from formal specification",
         "predicted_next_state": [
-          0.3453437382727862,
-          0.48618748418986796,
-          0.1684687440097332
+          0.3004173383116722,
+          0.5615730473399163,
+          0.1380096311122179
         ],
         "predicted_observation": [
-          0.32383686406016354,
-          0.2423543666407466,
-          0.43380873577147727
+          0.2786796178944409,
+          0.24727383929789068,
+          0.4740465595714749
         ],
-        "expected_utility": 0.18165286959648136,
+        "expected_utility": 0.49251757799744633,
         "expected_utility_terms": [
-          -0.6476737281203271,
-          0.048470873328149325,
-          0.7808557243886591
+          -0.6966990447361022,
+          0.09890953571915628,
+          1.0903070870143923
         ],
-        "info_gain": 0.3527061832110117,
+        "info_gain": 0.3031488653617575,
         "info_gain_terms": [
           [
-            0.19867216268264784,
-            -0.01326697462886086,
-            -0.04670641728015817
+            0.19368274569434316,
+            -0.005003729312138569,
+            -0.040224896568614124
           ],
           [
-            -0.05791940648741122,
-            -0.04303881326875596,
-            0.22248831104432593
+            -0.05606907776082786,
+            -0.039114467410703964,
+            0.20145298470773013
           ],
           [
-            -0.01979625159800794,
-            0.13915929530485271,
-            -0.026885722557620607
+            -0.01159625118578857,
+            0.08399569043855892,
+            -0.023974133240801634
           ]
         ],
         "info_gain_by_observation": [
-          0.12095650459722868,
-          0.0828535074072359,
-          0.14889617120654716
+          0.12601741674772673,
+          0.03987749371571639,
+          0.13725395489831438
         ],
-        "neg_efe": 0.5343590528074931,
-        "policy_probability": 0.9993993720134122,
-        "pymdp_neg_efe": 0.5343589782714844,
-        "pymdp_policy_probability": 0.9993994235992432
+        "neg_efe": 0.7956664433592038,
+        "policy_probability": 0.9999953698074776,
+        "pymdp_neg_efe": 0.7956664562225342,
+        "pymdp_policy_probability": 0.9999953508377075
       },
       {
         "index": 2,
         "action_label": "Design isolation mechanism",
         "predicted_next_state": [
-          0.4052499860525131,
-          0.13493749782443046,
-          0.4598124825954437
+          0.3381380493938923,
+          0.11242375779896975,
+          0.5494382095709444
         ],
         "predicted_observation": [
-          0.35395373795628543,
-          0.434804984113574,
-          0.2112412444025278
+          0.3390950308267027,
+          0.4474000067338348,
+          0.2135049792032689
         ],
-        "expected_utility": -0.24071223916530599,
+        "expected_utility": -0.1777161222057044,
         "expected_utility_terms": [
-          -0.7079074759125709,
-          0.0869609968227148,
-          0.3802342399245501
+          -0.8477375770667568,
+          0.17896000269353393,
+          0.49106145216751845
         ],
-        "info_gain": 0.31528455327458116,
+        "info_gain": 0.21963355907731974,
         "info_gain_terms": [
           [
-            0.20718859158854214,
-            -0.06294182722883068,
-            -0.031478981964760344
+            0.1715577065445519,
+            -0.05174728225002569,
+            -0.026395578170107334
           ],
           [
-            -0.01751501370379893,
-            -0.019832134218444857,
-            0.13748897952155664
+            -0.012989474796259916,
+            -0.018496482756005087,
+            0.10848221369033166
           ],
           [
-            -0.058120115478276814,
-            0.18093478663456938,
-            -0.020439731875975378
+            -0.06449411902362034,
+            0.12589259665416952,
+            -0.01217602081571496
           ]
         ],
         "info_gain_by_observation": [
-          0.1315534624064664,
-          0.09816082518729384,
-          0.08557026568082092
+          0.09407411272467164,
+          0.05564883164813874,
+          0.06991061470450936
         ],
-        "neg_efe": 0.07457231410927517,
-        "policy_probability": 0.0006004607688273558,
-        "pymdp_neg_efe": 0.07457229495048523,
-        "pymdp_policy_probability": 0.0006004613824188709
+        "neg_efe": 0.04191743687161534,
+        "policy_probability": 4.629173176889461e-06,
+        "pymdp_neg_efe": 0.04191744327545166,
+        "pymdp_policy_probability": 4.6291725084302016e-06
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Rebuild from formal specification",
-    "max_abs_efe_error": 1.7467680341054503e-07,
-    "max_abs_policy_probability_error": 5.1585830940226174e-08,
-    "interpretation": "At t=0 the observation o_0='Vulnerability or attack exposure' (C=-2.0000) updates the prior D=(0.6600, 0.1400, 0.2000) to q_0=(0.9281, 0.0328, 0.0391). Action u_1='Rebuild from formal specification' has the highest computed policy probability (0.999399), combining EU=+0.181653 and IG=+0.352706 (neg-EFE=+0.534359). The sampled action was the same, u_1='Rebuild from formal specification' (policy probability 0.999399). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.4273196469183347e-07,
+    "max_abs_policy_probability_error": 1.8969770088084204e-08,
+    "interpretation": "At t=0 the observation o_0='Vulnerability or attack exposure' (C=-2.5000) updates the prior D=(0.6400, 0.1200, 0.2400) to q_0=(0.8989, 0.0193, 0.0819). Action u_1='Rebuild from formal specification' has the highest computed policy probability (0.999995), combining EU=+0.492518 and IG=+0.303149 (neg-EFE=+0.795666). The sampled action was the same, u_1='Rebuild from formal specification' (policy probability 0.999995). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Vulnerability or attack exposure",
     "predicted_next_state": [
-      0.3453437382727862,
-      0.48618748418986796,
-      0.1684687440097332
+      0.3004173383116722,
+      0.5615730473399163,
+      0.1380096311122179
     ],
     "predicted_observation": [
-      0.32383686406016354,
-      0.2423543666407466,
-      0.43380873577147727
+      0.2786796178944409,
+      0.24727383929789068,
+      0.4740465595714749
     ],
     "unnormalized_posterior": [
-      0.24864749155640606,
-      0.058342498102784156,
-      0.01684687440097332
+      0.21029213681817055,
+      0.044925843787193304,
+      0.023461637289077044
     ],
     "posterior_q1": [
-      0.76781713001708,
-      0.1801601503031634,
-      0.05202271967975656
+      0.7546017839662233,
+      0.16120965044602023,
+      0.08418856558775645
     ],
     "pymdp_q1": [
-      0.7678171396255493,
-      0.18016014993190765,
-      0.05202272906899452
+      0.7546018362045288,
+      0.16120962798595428,
+      0.0841885581612587
     ],
-    "max_abs_belief_error": 9.608469353494797e-09,
-    "interpretation": "At t=1, action u_1='Rebuild from formal specification' predicts p_1=(0.3453, 0.4862, 0.1685); observation o_0='Vulnerability or attack exposure' gives unnormalized q_1=(0.2486, 0.0583, 0.0168)/ 0.323837 = (0.7678, 0.1802, 0.0520), matching PyMDP beliefs[1] to max |Δ| = 9.608e-09. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 5.22383054590847e-08,
+    "interpretation": "At t=1, action u_1='Rebuild from formal specification' predicts p_1=(0.3004, 0.5616, 0.1380); observation o_0='Vulnerability or attack exposure' gives unnormalized q_1=(0.2103, 0.0449, 0.0235)/ 0.278680 = (0.7546, 0.1612, 0.0842), matching PyMDP beliefs[1] to max |Δ| = 5.224e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

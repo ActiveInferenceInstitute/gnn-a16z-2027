@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.8,
-        0.12,
-        0.04
+        0.58,
+        0.3,
+        0.06
       ],
       [
-        0.15,
-        0.76,
-        0.14
+        0.36,
+        0.52,
+        0.26
       ],
       [
-        0.05,
-        0.12,
-        0.82
+        0.06,
+        0.18,
+        0.68
       ]
     ],
     "B_matrix": [
       [
         [
-          0.38,
-          0.46,
-          0.3
-        ],
-        [
-          0.56,
-          0.4,
-          0.48
-        ],
-        [
-          0.06,
-          0.14,
-          0.22
-        ]
-      ],
-      [
-        [
-          0.76,
-          0.08,
-          0.08
-        ],
-        [
-          0.2,
-          0.46,
-          0.36
-        ],
-        [
-          0.04,
-          0.46,
-          0.56
-        ]
-      ],
-      [
-        [
-          0.84,
-          0.14,
+          0.42,
+          0.18,
           0.06
         ],
         [
-          0.13,
-          0.42,
-          0.3
+          0.48,
+          0.56,
+          0.36
         ],
         [
-          0.03,
-          0.44,
-          0.64
+          0.1,
+          0.26,
+          0.58
+        ]
+      ],
+      [
+        [
+          0.58,
+          0.12,
+          0.06
+        ],
+        [
+          0.34,
+          0.36,
+          0.26
+        ],
+        [
+          0.08,
+          0.52,
+          0.68
+        ]
+      ],
+      [
+        [
+          0.8,
+          0.2,
+          0.04
+        ],
+        [
+          0.14,
+          0.46,
+          0.18
+        ],
+        [
+          0.06,
+          0.34,
+          0.78
         ]
       ]
     ],
     "C_vector": [
-      -2.0,
-      0.14,
-      1.65
+      -2.3,
+      -0.15,
+      2.2
     ],
     "D_vector": [
-      0.62,
-      0.26,
-      0.12
+      0.58,
+      0.28,
+      0.14
     ],
     "E_vector": [
-      0.36,
-      0.36,
-      0.28
+      0.34,
+      0.42,
+      0.24
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Belief over s[0]=early/expensive, s[1]=proven and scaling, s[2]=mature low cost"
+        "comment": "Belief: s[0]=early/expensive unproven learning rate, s[1]=learning rate proven/volume scaling, s[2]=mature low-cost equilibrium"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Predicted next-state belief over the same three stages"
+        "comment": "Predicted next-state belief over the same three cost-down regimes"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=high cost pressure, o[1]=emerging decline, o[2]=low-cost equilibrium"
+        "comment": "Observation: o[0]=high cost pressure, o[1]=ambiguous emerging decline, o[2]=low-cost equilibrium"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Action: u[0]=pilot small batch, u[1]=commit volume, u[2]=verticalize/automate"
+        "comment": "Action: u[0]=pilot small batch, u[1]=commit production volume, u[2]=verticalize and automate"
       },
       {
         "name": "π",
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Belief over s[0]=early/expensive, s[1]=proven and scaling, s[2]=mature low cost",
+        "comment": "Belief: s[0]=early/expensive unproven learning rate, s[1]=learning rate proven/volume scaling, s[2]=mature low-cost equilibrium",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Predicted next-state belief over the same three stages",
+        "comment": "Predicted next-state belief over the same three cost-down regimes",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=high cost pressure, o[1]=emerging decline, o[2]=low-cost equilibrium",
+        "comment": "Observation: o[0]=high cost pressure, o[1]=ambiguous emerging decline, o[2]=low-cost equilibrium",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Action: u[0]=pilot small batch, u[1]=commit volume, u[2]=verticalize/automate",
+        "comment": "Action: u[0]=pilot small batch, u[1]=commit production volume, u[2]=verticalize and automate",
         "index": 0,
         "role": "factor"
       },
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Cost-Down Learning Curve",
-    "model_annotation": "A hardware program lead chooses each step among piloting a small batch (u0), committing production volume (u1), and verticalizing plus automating production (u2) to drive unit cost down. The hidden state is the program's position on the cost-down curve: s0 is early and expensive with an unproven learning rate, s1 has a proven learning rate and is scaling with committed volume, and s2 is a mature low-cost equilibrium. The lead sees only noisy cost-trajectory readouts - high cost pressure (o0), an emerging cost decline (o1), or a low-cost equilibrium (o2) - and an apparent decline can be a transient supplier or mix effect, so the state must be inferred before capital is committed. C = (-2.00, 0.14, 1.65) ranks o2 above o1 above o0, while B encodes the essay's asymmetry: piloting is the cheap way to prove a learning rate from s0, committing volume converts a proven rate into scaling and has a real chance to hold s2, and verticalizing/automating resolves the remaining cost floor best once mature; premature commitment or automation mostly strands the program in s0. D = (0.62, 0.26, 0.12) starts mostly early but leaves meaningful uncertainty about whether learning is already proven, and E = (0.36, 0.36, 0.28) mildly favors the two volume-side levers. The design intent is a minimal horizon-1 Active Inference policy that pilots while s0 dominates, commits volume while s1 dominates, and automates while s2 dominates, switching as cost readouts change the belief rather than on a fixed schedule. This is an illustrative 3x3x3 categorical POMDP formalizing the decision structure of the essay, not an empirical cost model or a forecast for any hardware category.",
+    "model_annotation": "A hardware program lead chooses the next industrialization move in a cost-down program: pilot a small batch (u0), commit production volume (u1), or verticalize and automate (u2). Hidden states are s0 early-and-expensive with an unproven learning rate, s1 learning-rate-proven volume scaling, and s2 a mature low-cost equilibrium. Observations are noisy cost-trajectory readouts where o0 signals high cost pressure, o1 an emerging cost decline, and o2 a low-cost equilibrium; o1 is deliberately ambiguous because supplier or product-mix effects can mimic a decline at s0 and pricing noise can produce o1 at s2. Preferences C = (-2.30, -0.15, 2.20) rank o2 above o1 above o0; prior D = (0.58, 0.28, 0.14) starts mostly early-and-expensive, and habit E = (0.34, 0.42, 0.24) tilts toward committing volume. Transitions encode the essay's asymmetry: a cheap pilot proves the learning rate from s0, volume commitment carries s1 into s2 while failing expensively if locked into an unproven design at s0, and automation resolves the cost floor at s2 while premature automation strands capital at s0. This is an illustrative 3x3x3 categorical POMDP, not an empirical cost model or forecast for any hardware category.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,88 +294,88 @@
     "matrices": {
       "A": [
         [
-          0.8,
-          0.12,
-          0.04
+          0.58,
+          0.3,
+          0.06
         ],
         [
-          0.15,
-          0.76,
-          0.14
+          0.36,
+          0.52,
+          0.26
         ],
         [
-          0.05,
-          0.12,
-          0.82
+          0.06,
+          0.18,
+          0.68
         ]
       ],
       "B": [
         [
           [
-            0.38,
-            0.46,
-            0.3
-          ],
-          [
-            0.56,
-            0.4,
-            0.48
-          ],
-          [
-            0.06,
-            0.14,
-            0.22
-          ]
-        ],
-        [
-          [
-            0.76,
-            0.08,
-            0.08
-          ],
-          [
-            0.2,
-            0.46,
-            0.36
-          ],
-          [
-            0.04,
-            0.46,
-            0.56
-          ]
-        ],
-        [
-          [
-            0.84,
-            0.14,
+            0.42,
+            0.18,
             0.06
           ],
           [
-            0.13,
-            0.42,
-            0.3
+            0.48,
+            0.56,
+            0.36
           ],
           [
-            0.03,
-            0.44,
-            0.64
+            0.1,
+            0.26,
+            0.58
+          ]
+        ],
+        [
+          [
+            0.58,
+            0.12,
+            0.06
+          ],
+          [
+            0.34,
+            0.36,
+            0.26
+          ],
+          [
+            0.08,
+            0.52,
+            0.68
+          ]
+        ],
+        [
+          [
+            0.8,
+            0.2,
+            0.04
+          ],
+          [
+            0.14,
+            0.46,
+            0.18
+          ],
+          [
+            0.06,
+            0.34,
+            0.78
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.14,
-        1.65
+        -2.3,
+        -0.15,
+        2.2
       ],
       "D": [
-        0.62,
-        0.26,
-        0.12
+        0.58,
+        0.28,
+        0.14
       ],
       "E": [
-        0.36,
-        0.36,
-        0.28
+        0.34,
+        0.42,
+        0.24
       ]
     },
     "matrix_provenance": {
@@ -442,88 +442,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.8,
-          0.12,
-          0.04
+          0.58,
+          0.3,
+          0.06
         ],
         [
-          0.15,
-          0.76,
-          0.14
+          0.36,
+          0.52,
+          0.26
         ],
         [
-          0.05,
-          0.12,
-          0.82
+          0.06,
+          0.18,
+          0.68
         ]
       ],
       "B": [
         [
           [
-            0.38,
-            0.46,
-            0.3
-          ],
-          [
-            0.56,
-            0.4,
-            0.48
-          ],
-          [
-            0.06,
-            0.14,
-            0.22
-          ]
-        ],
-        [
-          [
-            0.76,
-            0.08,
-            0.08
-          ],
-          [
-            0.2,
-            0.46,
-            0.36
-          ],
-          [
-            0.04,
-            0.46,
-            0.56
-          ]
-        ],
-        [
-          [
-            0.84,
-            0.14,
+            0.42,
+            0.18,
             0.06
           ],
           [
-            0.13,
-            0.42,
-            0.3
+            0.48,
+            0.56,
+            0.36
           ],
           [
-            0.03,
-            0.44,
-            0.64
+            0.1,
+            0.26,
+            0.58
+          ]
+        ],
+        [
+          [
+            0.58,
+            0.12,
+            0.06
+          ],
+          [
+            0.34,
+            0.36,
+            0.26
+          ],
+          [
+            0.08,
+            0.52,
+            0.68
+          ]
+        ],
+        [
+          [
+            0.8,
+            0.2,
+            0.04
+          ],
+          [
+            0.14,
+            0.46,
+            0.18
+          ],
+          [
+            0.06,
+            0.34,
+            0.78
           ]
         ]
       ],
       "C": [
-        -2.0,
-        0.14,
-        1.65
+        -2.3,
+        -0.15,
+        2.2
       ],
       "D": [
-        0.62,
-        0.26,
-        0.12
+        0.58,
+        0.28,
+        0.14
       ],
       "E": [
-        0.36,
-        0.36,
-        0.28
+        0.34,
+        0.42,
+        0.24
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model over the cost-down program:\n#   s_t in {s0 early/expensive, s1 proven and scaling, s2 mature low cost}\n#   o_t in {o0 high cost pressure, o1 emerging decline, o2 low-cost equilibrium}\n#   u_t in {u0 pilot, u1 commit volume, u2 verticalize/automate}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) (rows o, columns s) and\n# B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s'), where the row A[o, :]\n#    gives P(o | s') over hidden states and q(o0 | u) is the predicted\n#    high-cost-pressure probability for action u.\n#\n# 2. Bayesian belief update after observing o_t, having taken u_{t-1}:\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )\n#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n#    A surprising o0 after a pilot pulls belief back toward s0 and delays further\n#    volume commitment until the decline is re-confirmed.\n#\n# 3. Pragmatic term, expected utility of lower unit cost, with C substituted:\n#    EU(u) = sum_o q(o | u) C[o] = -2.00 q(o0|u) + 0.14 q(o1|u) + 1.65 q(o2|u).\n#\n# 4. Epistemic term, expected state information gain about the learning stage:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ),\n#    with 0 log 0 = 0. The pilot is IG-maximal at pure s0 (0.319 vs 0.235 and\n#    0.175), where its cheap outcome separates an unproven from a proven rate.\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), and with precision gamma = 16\n#    q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), E = (0.36, 0.36, 0.28), u_t ~ q(pi).\n#\n# Worked t=0 check at the seed-0 first observation o1 and posterior\n# q0 = sigma(log A[o1,:] + log D) = (0.3025, 0.6428, 0.0547):\n#   action   q(s'|u)                q(o|u)                EU      IG     neg-EFE  q(pi=u)\n#   u0       (0.427, 0.453, 0.120)  (0.401, 0.425, 0.174)  -0.455  0.380  -0.075   0.000\n#   u1       (0.286, 0.376, 0.338)  (0.287, 0.376, 0.337)   0.034  0.456   0.490   0.864\n#   u2       (0.347, 0.326, 0.327)  (0.330, 0.345, 0.325)  -0.076  0.466   0.390   0.136\n# The policy chooses u1 at t=0 because its expected utility advantage outweighs\n# u2's small information-gain lead; at pure s0, u0 is both EU-best and IG-best.\n#\n# Reading: pilot (u0) while s0 is believed, commit volume (u1) while s1 dominates,\n# and verticalize/automate (u2) while s2 dominates. On a 21x21 simplex grid the\n# EFE-optimal counts are u0=35, u1=125, u2=71 (of 231), and the IG-maximal counts\n# are u0=45, u1=64, u2=122: automation is the most frequent information source\n# across mixed beliefs, while the pilot is the early-stage learner. Policy\n# margins are sharp at pure s0 (p(u0)=1.000) and moderate at s1/s2\n# (p(u1)=0.807, p(u2)=0.775), so switching follows the inferred stage."
+    "equations": "# Generative model over the cost-down program:\n#   s_t in {s0 early/expensive, s1 learning rate proven and scaling, s2 mature low cost}\n#   o_t in {o0 high cost pressure, o1 ambiguous emerging decline, o2 low-cost equilibrium}\n#   u_t in {u0 pilot small batch, u1 commit volume, u2 verticalize and automate}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) (rows o, columns s) and\n# B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction under action u:\n#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).\n#    B makes the pilot a cheap proof step out of s0, volume commitment the scaling\n#    engine from s1, and automation the consolidation lever at s2, with premature\n#    commitment or automation locking capital in s0 and a visible o1 decline\n#    requiring confirmation because A lets s0/s1/s2 all emit it.\n#\n# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )\n#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n#    An o1 readout could be a transient supplier or mix effect, so o0 or o2\n#    readouts are needed to move belief decisively between s0, s1, and s2.\n#\n# 3. Pragmatic term, expected utility of cost-down progress with C substituted:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.30 q(o0 | u) - 0.15 q(o1 | u) + 2.20 q(o2 | u).\n#    High cost pressure is penalized; genuinely low unit cost dominates the payoff.\n#\n# 4. Epistemic term, expected state information gain about the learning stage:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),\n#    with 0 log 0 = 0. The ambiguous o1 readout makes distinguishing proven\n#    scaling from an early cost artifact and from mature pricing informative.\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.\n#    With precision gamma = 16, habit E = (0.34, 0.42, 0.24), and u_t sampled\n#    from the policy posterior:\n#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).\n#\n# The structure is designed so a strong s0 belief favors piloting (u0), a strong\n# s1 belief favors committing volume (u1), and a strong s2 belief favors\n# automation (u2); the pilot's optimal region is narrow and the mixed prior with\n# its volume-commitment habit favors u1 or u2 early. Exact t=0/t=1 worked values\n# are generated from these committed parameters in evidence/worked_examples/M01.json\n# and the manuscript table, not hand-copied here."
   },
   "error": null,
   "meta": {

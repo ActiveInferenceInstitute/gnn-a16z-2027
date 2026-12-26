@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.48,
-        0.01,
-        0.1
+        0.58,
+        0.28,
+        0.02
       ],
       [
-        0.36,
-        0.95,
-        0.22
+        0.34,
+        0.58,
+        0.12
       ],
       [
-        0.16,
-        0.04,
-        0.68
+        0.08,
+        0.14,
+        0.86
       ]
     ],
     "B_matrix": [
       [
         [
-          0.79,
-          0.43,
-          0.33
+          0.8,
+          0.5,
+          0.34
         ],
         [
-          0.14,
-          0.39,
-          0.4
+          0.13,
+          0.36,
+          0.44
         ],
         [
           0.07,
-          0.18,
-          0.27
+          0.14,
+          0.22
         ]
       ],
       [
         [
-          0.03,
-          0.09,
-          0.07
+          0.22,
+          0.08,
+          0.1
         ],
         [
-          0.65,
-          0.47,
-          0.54
+          0.62,
+          0.46,
+          0.44
         ],
         [
-          0.32,
-          0.44,
-          0.39
+          0.16,
+          0.46,
+          0.46
         ]
       ],
       [
         [
-          0.65,
-          0.01,
-          0.09
+          0.58,
+          0.04,
+          0.12
         ],
         [
           0.28,
-          0.21,
-          0.66
+          0.2,
+          0.56
         ],
         [
-          0.07,
-          0.78,
-          0.25
+          0.14,
+          0.76,
+          0.32
         ]
       ]
     ],
     "C_vector": [
-      -2.2,
-      0.35,
-      2.45
+      -2.6,
+      0.5,
+      2.9
     ],
     "D_vector": [
-      0.7,
-      0.22,
+      0.72,
+      0.2,
       0.08
     ],
     "E_vector": [
-      0.56,
+      0.58,
       0.3,
-      0.14
+      0.12
     ],
     "state_variables": [
       {
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Revision-History Talent Signal",
-    "model_annotation": "An illustrative 3x3x3 categorical POMDP of the revision-history thesis in \"The hiring signal is in the edit history\", where a recruiter or hiring manager chooses how to evaluate a candidate when AI can produce a polished memo or prototype for anyone. Hidden state s tracks what evaluation has revealed about process: a polished output with opaque process (s0), revision behavior observed under a flawed-answer exercise (s1), or verified intervention judgment where edit history shows where to intervene and what to interrogate (s2); observations o are noisy readouts of the finished product only (o0), revision moves and rationale (o1), and confirmed intervention judgment (o2). Actions u are judging the finished artifact (u0, an illustrative dominated foil), running a revision interview with a plausible AI-generated answer containing a consequential flaw (u1), and centering revision history in the hiring decision (u2). C=(-2.2, 0.35, 2.45) orders o0 < o1 < o2, while D=(0.70, 0.22, 0.08) starts mostly on the opaque-process state with meaningful uncertainty, reflecting that candidates present finished products that look the same on paper. Because process quality is hidden behind a polished artifact, the evaluator must infer whether revision behavior has been surfaced and whether intervention judgment is verified: the revision interview has the highest mean information gain and is selected under early uncertainty, centering revision history converts inferred revision behavior into verified intervention judgment, and interviewing again sustains verification when repeated centering would erode it. The seed-0 run uses revision interviews (u1) seven times and revision-history-centered decisions (u2) five times (max share 0.583) as artifact and revision readouts revise belief, while judging the finished artifact (u0) is never EFE-optimal over the belief simplex and remains the artifact-only foil. This is an illustrative model, not an empirical forecast or a validated selection instrument.",
+    "model_annotation": "An illustrative 3x3x3 categorical POMDP of the revision-history thesis in “The hiring signal is in the edit history”, where a recruiter or hiring manager chooses how to evaluate a candidate when AI can produce a polished memo or prototype for anyone. Hidden state s tracks what evaluation has revealed about process: a polished output with opaque process (s0), revision behavior observed under a flawed-answer exercise (s1), or verified intervention judgment (s2); observations o are noisy readouts of the finished product only (o0), revision moves and rationale (o1), and confirmed intervention judgment (o2). Actions u are judging the finished artifact (u0), running a revision interview with a plausible AI-generated answer containing a consequential flaw (u1), and centering revision history in the hiring decision (u2); C=(-2.6, 0.5, 2.9) ranks o0 < o1 < o2, D=(0.72, 0.20, 0.08) starts mostly opaque, and E=(0.58, 0.30, 0.12) tilts toward artifact judging. Polished artifacts can mimic fluent revision rationale (A[o1|s0]=0.34), observed revisions can still read like a finished product (A[o0|s1]=0.28), and verified judgment reads sharply as confirmed judgment (A[o2|s2]=0.86) with some visible process (A[o1|s2]=0.12) and rare artifact-only misreading (A[o0|s2]=0.02); the interview surfaces behavior, centering converts it into verified judgment while repeated centering without fresh interviews calcifies, and artifact judging regresses; this is illustrative, not a validated selection instrument or empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,88 +294,88 @@
     "matrices": {
       "A": [
         [
-          0.48,
-          0.01,
-          0.1
+          0.58,
+          0.28,
+          0.02
         ],
         [
-          0.36,
-          0.95,
-          0.22
+          0.34,
+          0.58,
+          0.12
         ],
         [
-          0.16,
-          0.04,
-          0.68
+          0.08,
+          0.14,
+          0.86
         ]
       ],
       "B": [
         [
           [
-            0.79,
-            0.43,
-            0.33
+            0.8,
+            0.5,
+            0.34
           ],
           [
-            0.14,
-            0.39,
-            0.4
+            0.13,
+            0.36,
+            0.44
           ],
           [
             0.07,
-            0.18,
-            0.27
+            0.14,
+            0.22
           ]
         ],
         [
           [
-            0.03,
-            0.09,
-            0.07
+            0.22,
+            0.08,
+            0.1
           ],
           [
-            0.65,
-            0.47,
-            0.54
+            0.62,
+            0.46,
+            0.44
           ],
           [
-            0.32,
-            0.44,
-            0.39
+            0.16,
+            0.46,
+            0.46
           ]
         ],
         [
           [
-            0.65,
-            0.01,
-            0.09
+            0.58,
+            0.04,
+            0.12
           ],
           [
             0.28,
-            0.21,
-            0.66
+            0.2,
+            0.56
           ],
           [
-            0.07,
-            0.78,
-            0.25
+            0.14,
+            0.76,
+            0.32
           ]
         ]
       ],
       "C": [
-        -2.2,
-        0.35,
-        2.45
+        -2.6,
+        0.5,
+        2.9
       ],
       "D": [
-        0.7,
-        0.22,
+        0.72,
+        0.2,
         0.08
       ],
       "E": [
-        0.56,
+        0.58,
         0.3,
-        0.14
+        0.12
       ]
     },
     "matrix_provenance": {
@@ -442,88 +442,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.48,
-          0.01,
-          0.1
+          0.58,
+          0.28,
+          0.02
         ],
         [
-          0.36,
-          0.95,
-          0.22
+          0.34,
+          0.58,
+          0.12
         ],
         [
-          0.16,
-          0.04,
-          0.68
+          0.08,
+          0.14,
+          0.86
         ]
       ],
       "B": [
         [
           [
-            0.79,
-            0.43,
-            0.33
+            0.8,
+            0.5,
+            0.34
           ],
           [
-            0.14,
-            0.39,
-            0.4
+            0.13,
+            0.36,
+            0.44
           ],
           [
             0.07,
-            0.18,
-            0.27
+            0.14,
+            0.22
           ]
         ],
         [
           [
-            0.03,
-            0.09,
-            0.07
+            0.22,
+            0.08,
+            0.1
           ],
           [
-            0.65,
-            0.47,
-            0.54
+            0.62,
+            0.46,
+            0.44
           ],
           [
-            0.32,
-            0.44,
-            0.39
+            0.16,
+            0.46,
+            0.46
           ]
         ],
         [
           [
-            0.65,
-            0.01,
-            0.09
+            0.58,
+            0.04,
+            0.12
           ],
           [
             0.28,
-            0.21,
-            0.66
+            0.2,
+            0.56
           ],
           [
-            0.07,
-            0.78,
-            0.25
+            0.14,
+            0.76,
+            0.32
           ]
         ]
       ],
       "C": [
-        -2.2,
-        0.35,
-        2.45
+        -2.6,
+        0.5,
+        2.9
       ],
       "D": [
-        0.7,
-        0.22,
+        0.72,
+        0.2,
         0.08
       ],
       "E": [
-        0.56,
+        0.58,
         0.3,
-        0.14
+        0.12
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model for Revision-History Talent Signal:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with s in {s0=polished output with opaque process, s1=revision behavior observed, s2=verified intervention judgment},\n# o in {o0=finished product only, o1=revision moves and rationale, o2=intervention judgment confirmed},\n# u in {u0=judge the finished artifact, u1=run a revision interview, u2=center revision history in hiring}.\n# A[o, s] = P(o | s) is the noisy readout of process evidence; B[u, s', s] = P(s' | s, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1})\n#    (equivalently q(s_t) propto A[o_t, :] * B[u_{t-1}] q(s_{t-1}) elementwise).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.2 q(o0 | u) + 0.35 q(o1 | u) + 2.45 q(o2 | u), with C = (-2.2, 0.35, 2.45).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.56, 0.30, 0.14).\n# Worked one-step values at the initial prior D = (0.70, 0.22, 0.08):\n#    u0: EU=-0.107, IG=0.215, neg-EFE= 0.109, q(pi)=0.000\n#    u1: EU= 0.757, IG=0.328, neg-EFE= 1.084, q(pi)=1.000\n#    u2: EU= 0.237, IG=0.304, neg-EFE= 0.541, q(pi)=0.000\n# The pragmatic term rewards confirmed intervention judgment (o2) and revision moves (o1)\n# while penalizing the finished product alone (o0); the epistemic term rewards outcomes that\n# separate opaque process, observed revisions, and verified judgment. Over the 21x21 belief\n# simplex u1 has the highest mean IG (0.336) and is IG-optimal in 152/231 grid beliefs (u2 78,\n# u0 1); at pure s2 u0 has essentially the same IG as u1 (0.341 vs 0.340) but is pragmatically\n# dominated. u0 is never EFE-optimal anywhere on the simplex (0/231) and is a deliberate foil.\n# Action selection: u_t ~ q(pi = u). At high belief in s0 or s2 the policy selects u1 (revision\n# interview); at high belief in s1 it selects u2 (center revision history). On seed 0 the\n# rollout is [1,2,1,2,1,1,1,2,1,2,2,1] (counts [0,7,5], max share 0.583), with switches driven\n# by noisy artifact and revision observations rather than fixed cycling."
+    "equations": "# Generative model for Revision-History Talent Signal:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).\n# 1. Prediction of next state and observation under action u:\n#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).\n# 2. Bayesian belief update after observing o_t following action u_{t-1}:\n#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n# 3. Pragmatic value (expected utility) of action u:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -2.60 q(o0 | u) +0.50 q(o1 | u) +2.90 q(o2 | u), with C = (-2.60, 0.50, 2.90).\n# 4. Epistemic value (expected state information gain) of action u:\n#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).\n# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):\n#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,\n#    with E = (0.58, 0.30, 0.12).\n#\n# Judging the finished artifact (u0) is the legacy habit: it keeps process opaque from s0\n# (0.80), regresses observed revisions to artifact-only (0.50 to s0 from s1), and erodes\n# verified judgment (0.34 s0, 0.44 s1 from s2). A revision interview (u1) surfaces revisions\n# from s0 (0.62 to s1, only 0.22 left opaque), keeps mass across observed revisions and\n# verified judgment from s1 (0.46 s1, 0.46 s2), and refreshes verification from s2 (0.44 s1,\n# 0.46 s2). Centering revision history (u2) converts observed revision behavior into verified\n# intervention judgment (0.76 to s2 from s1), stalls from opaque process (0.58 s0), and\n# calcifies/erodes from s2 under repeated centering without a fresh interview (0.56 to s1).\n# Polished artifacts can mimic fluent rationale (A[o1|s0]=0.34), while verified judgment reads\n# sharply as confirmed judgment (A[o2|s2]=0.86) with rare artifact-only misreading (A[o0|s2]=0.02).\n#\n# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices\n# in evidence/worked_examples/M36.json and the manuscript worked-example table; they\n# are not hand-copied here."
   },
   "error": null,
   "meta": {

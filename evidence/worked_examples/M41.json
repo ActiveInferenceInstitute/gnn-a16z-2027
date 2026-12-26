@@ -27,158 +27,158 @@
     "observation_index": 0,
     "observation_label": "Attention-grabbing noise",
     "prior_D": [
-      0.68,
-      0.27,
-      0.05
+      0.13,
+      0.86,
+      0.01
     ],
     "posterior_q0": [
-      0.8737151026725769,
-      0.11894272267818451,
-      0.007342145312577486
+      0.02932882308959961,
+      0.9701071977615356,
+      0.0005640153540298343
     ],
-    "prior_predictive_expected_preference": -0.6567399999999999,
-    "observed_preference_C_o0": -1.8,
+    "prior_predictive_expected_preference": -0.63862,
+    "observed_preference_C_o0": -1.9,
     "actions": [
       {
         "index": 0,
         "action_label": "Expand reach and broadcast",
         "predicted_next_state": [
-          0.7775036495458334,
-          0.1747723873052746,
-          0.04772393381223083
+          0.5828539411583915,
+          0.3371122512291186,
+          0.080033843817655
         ],
         "predicted_observation": [
-          0.5900158423403277,
-          0.31164756756080314,
-          0.09833656076220795
+          0.2746108389910078,
+          0.582849992970447,
+          0.14253920424371028
         ],
-        "expected_utility": -0.7718611244199329,
+        "expected_utility": 0.11175849258721343,
         "expected_utility_terms": [
-          -1.0620285162125898,
-          0.09349427026824093,
-          0.1966731215244159
+          -0.5217605940829148,
+          0.2914249964852235,
+          0.34209409018490466
         ],
-        "info_gain": 0.11855590438063121,
+        "info_gain": 0.221073904069285,
         "info_gain_terms": [
           [
-            0.0930296046224354,
-            -0.04284279143952697,
-            -0.0262941192499212
+            -0.057902800980902114,
+            0.13246170254173237,
+            -0.020659076873931235
           ],
           [
-            -0.03773030191391704,
-            0.0686914936558166,
-            0.01361205445641985
+            0.15808704209838728,
+            -0.06177738405529133,
+            -0.01750163797095593
           ],
           [
-            -0.007628662242136709,
-            -0.0022482623554014414,
-            0.05996688884686272
+            -0.005316226265130819,
+            -0.01676407623912185,
+            0.11044636181449864
           ]
         ],
         "info_gain_by_observation": [
-          0.04767064046638165,
-          0.02360043986088819,
-          0.047284824053361374
+          0.09486801485235435,
+          0.053920242247319186,
+          0.07228564696961148
         ],
-        "neg_efe": -0.6533052200393017,
-        "policy_probability": 2.6132638015935337e-06,
-        "pymdp_neg_efe": -0.6533052325248718,
-        "pymdp_policy_probability": 2.613259994177497e-06
+        "neg_efe": 0.33283239665649844,
+        "policy_probability": 0.17565136143417118,
+        "pymdp_neg_efe": 0.3328322768211365,
+        "pymdp_policy_probability": 0.17565098404884338
       },
       {
         "index": 1,
         "action_label": "Scroll the global feed",
         "predicted_next_state": [
-          0.2134508018102497,
-          0.6392657666932792,
-          0.1472834021598101
+          0.617439390765503,
+          0.28309081674553455,
+          0.0994698286941275
         ],
         "predicted_observation": [
-          0.31462201744634655,
-          0.4752158450300805,
-          0.2101621081869118
+          0.2469313118000049,
+          0.5947634733685758,
+          0.15830525103658438
         ],
-        "expected_utility": -0.0034306615205760282,
+        "expected_utility": 0.20814484675208111,
         "expected_utility_terms": [
-          -0.5663196314034238,
-          0.14256475350902414,
-          0.4203242163738236
+          -0.4691694924200093,
+          0.2973817366842879,
+          0.37993260248780253
         ],
-        "info_gain": 0.1619013218425301,
+        "info_gain": 0.2306961046676253,
         "info_gain_terms": [
           [
-            0.11948887366004564,
-            -0.03427529973057176,
-            -0.015324232551781378
+            -0.053466679869096055,
+            0.13057700308409903,
+            -0.028362384156830674
           ],
           [
-            -0.041536889041652716,
-            0.08943093227890872,
-            -0.02789299231351033
+            0.15080011944820365,
+            -0.05382524114299922,
+            -0.01647895269121203
           ],
           [
-            -0.016134547221086017,
-            -0.023094441737286805,
-            0.11123991849946474
+            -0.006290211832364072,
+            -0.02117733662626388,
+            0.12891978845408855
           ]
         ],
         "info_gain_by_observation": [
-          0.061817437397306906,
-          0.03206119081105016,
-          0.06802269363417303
+          0.09104322774674352,
+          0.05557442531483593,
+          0.08407845160604585
         ],
-        "neg_efe": 0.15847066032195406,
-        "policy_probability": 0.9999720743883815,
-        "pymdp_neg_efe": 0.1584707796573639,
-        "pymdp_policy_probability": 0.9999721050262451
+        "neg_efe": 0.4388409514197064,
+        "policy_probability": 0.8209706222298081,
+        "pymdp_neg_efe": 0.43884098529815674,
+        "pymdp_policy_probability": 0.8209710121154785
       },
       {
         "index": 2,
         "action_label": "Share within tiny circle",
         "predicted_next_state": [
-          0.706284857010469,
-          0.20646107952110468,
-          0.08725403413176536
+          0.3818838270241395,
+          0.5290468322439119,
+          0.0890693769371137
         ],
         "predicted_observation": [
-          0.5509303817229346,
-          0.323133910839539,
-          0.12593567810086534
+          0.3659262398973573,
+          0.49288710212106823,
+          0.14118669418673963
         ],
-        "expected_utility": -0.64286315764769,
+        "expected_utility": -0.10996823869626965,
         "expected_utility_terms": [
-          -0.9916746871012824,
-          0.0969401732518617,
-          0.2518713562017307
+          -0.6952598558049788,
+          0.24644355106053412,
+          0.3388480660481751
         ],
-        "info_gain": 0.16085143905268331,
+        "info_gain": 0.23626405346438822,
         "info_gain_terms": [
           [
-            0.11839475516750288,
-            -0.04530921606894015,
-            -0.032621471089683336
+            -0.05109330832413828,
+            0.13672615049944575,
+            -0.013171665855735636
           ],
           [
-            -0.041175087835016916,
-            0.07666265317912874,
-            0.007908368761799203
+            0.1569675197857382,
+            -0.06679414102840589,
+            -0.027163545339862143
           ],
           [
-            -0.013469103821386571,
-            -0.004931611066050632,
-            0.09539215182533009
+            -0.006683501690373932,
+            -0.016118162838637505,
+            0.12359470825635767
           ]
         ],
         "info_gain_by_observation": [
-          0.0637505635110994,
-          0.026421826044137953,
-          0.07067904949744595
+          0.09919070977122599,
+          0.05381384663240236,
+          0.08325949706075988
         ],
-        "neg_efe": -0.4820117185950067,
-        "policy_probability": 2.531234781673068e-05,
-        "pymdp_neg_efe": -0.48201149702072144,
-        "pymdp_policy_probability": 2.5312394427601248e-05
+        "neg_efe": 0.12629581476811857,
+        "policy_probability": 0.0033780163360207435,
+        "pymdp_neg_efe": 0.1262957751750946,
+        "pymdp_policy_probability": 0.0033780138473957777
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Scroll the global feed",
-    "max_abs_efe_error": 2.2157428525293454e-07,
-    "max_abs_policy_probability_error": 3.0637863579485725e-08,
-    "interpretation": "At t=0 the observation o_0='Attention-grabbing noise' (C=-1.8000) updates the prior D=(0.6800, 0.2700, 0.0500) to q_0=(0.8737, 0.1189, 0.0073). Action u_1='Scroll the global feed' has the highest computed policy probability (0.999972), combining EU=-0.003431 and IG=+0.161901 (neg-EFE=+0.158471). The sampled action was the same, u_1='Scroll the global feed' (policy probability 0.999972). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.1983536196691347e-07,
+    "max_abs_policy_probability_error": 3.898856704154241e-07,
+    "interpretation": "At t=0 the observation o_0='Attention-grabbing noise' (C=-1.9000) updates the prior D=(0.1300, 0.8600, 0.0100) to q_0=(0.0293, 0.9701, 0.0006). Action u_1='Scroll the global feed' has the highest computed policy probability (0.820971), combining EU=+0.208145 and IG=+0.230696 (neg-EFE=+0.438841). The sampled action was the same, u_1='Scroll the global feed' (policy probability 0.820971). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Attention-grabbing noise",
     "predicted_next_state": [
-      0.2134508018102497,
-      0.6392657666932792,
-      0.1472834021598101
+      0.617439390765503,
+      0.28309081674553455,
+      0.0994698286941275
     ],
     "predicted_observation": [
-      0.31462201744634655,
-      0.4752158450300805,
-      0.2101621081869118
+      0.2469313118000049,
+      0.5947634733685758,
+      0.15830525103658438
     ],
     "unnormalized_posterior": [
-      0.14941556126717478,
-      0.15342378400638698,
-      0.011782672172784808
+      0.07409272689186036,
+      0.16985449004732073,
+      0.002984094860823825
     ],
     "posterior_q1": [
-      0.4749049748009294,
-      0.4876447784921817,
-      0.037450246706888984
+      0.3000539961974109,
+      0.6878612874534502,
+      0.01208471634913886
     ],
     "pymdp_q1": [
-      0.47490501403808594,
-      0.4876447916030884,
-      0.037450242787599564
+      0.3000539541244507,
+      0.6878612637519836,
+      0.012084712274372578
     ],
-    "max_abs_belief_error": 3.9237156523874717e-08,
-    "interpretation": "At t=1, action u_1='Scroll the global feed' predicts p_1=(0.2135, 0.6393, 0.1473); observation o_0='Attention-grabbing noise' gives unnormalized q_1=(0.1494, 0.1534, 0.0118)/ 0.314622 = (0.4749, 0.4876, 0.0375), matching PyMDP beliefs[1] to max |Δ| = 3.924e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 4.207296022684659e-08,
+    "interpretation": "At t=1, action u_1='Scroll the global feed' predicts p_1=(0.6174, 0.2831, 0.0995); observation o_0='Attention-grabbing noise' gives unnormalized q_1=(0.0741, 0.1699, 0.0030)/ 0.246931 = (0.3001, 0.6879, 0.0121), matching PyMDP beliefs[1] to max |Δ| = 4.207e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

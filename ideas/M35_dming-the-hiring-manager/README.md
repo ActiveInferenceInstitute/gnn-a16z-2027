@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M35: Hiring-Mana
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Publish a conventional JD`, `Become the public honeypot`, and `Run upside-down hiring`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.972263, 0.0131387, 0.0145985)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.925057, 0.0680778, 0.00686499)
 \qquad \text{(M35.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.74, 0.18, 0.08)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.77, 0.17, 0.06)
 \qquad \text{(M35.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.3, 0.2, 2.6)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2, 0.9, 2.7)
 \qquad \text{(M35.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.6, 0.28, 0.12)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.64, 0.26, 0.1)
 \qquad \text{(M35.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “AI slop and silence” (index 0, C = -2.300); the prior is `D = (0.7400, 0.1800, 0.0800)` and the posterior after that observation is `q0 = (0.9723, 0.0131, 0.0146)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.876. Values are copied from [`evidence/worked_examples/M35.json`](../../evidence/worked_examples/M35.json).
+At `t = 0` the observation is `o0` — “AI slop and silence” (index 0, C = -2.000); the prior is `D = (0.7700, 0.1700, 0.0600)` and the posterior after that observation is `q0 = (0.9251, 0.0681, 0.0069)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.966. Values are copied from [`evidence/worked_examples/M35.json`](../../evidence/worked_examples/M35.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Publish a conventional JD | (0.809, 0.117, 0.074) | (0.595, 0.284, 0.121) | -0.997 | +0.209 | -0.788 | 0.600 | 2.69e-08 | yes (max \|Δ\| = 5.68e-08) |
-| **u1 — Become the public honeypot** (selected) | (0.314, 0.520, 0.166) | (0.264, 0.574, 0.162) | -0.070 | +0.419 | +0.349 | 0.280 | 1.0000 | yes (max \|Δ\| = 1.09e-08) |
-| u2 — Run upside-down hiring | (0.644, 0.322, 0.034) | (0.480, 0.432, 0.088) | -0.788 | +0.304 | -0.484 | 0.120 | 6.99e-07 | yes (max \|Δ\| = 1.92e-08) |
+| u0 — Publish a conventional JD | (0.791, 0.151, 0.059) | (0.711, 0.200, 0.089) | -1.002 | +0.181 | -0.821 | 0.640 | 3.36e-08 | yes (max \|Δ\| = 7.39e-08) |
+| **u1 — Become the public honeypot** (selected) | (0.249, 0.599, 0.152) | (0.389, 0.456, 0.155) | +0.049 | +0.261 | +0.311 | 0.260 | 1.0000 | yes (max \|Δ\| = 8.50e-08) |
+| u2 — Run upside-down hiring | (0.596, 0.270, 0.134) | (0.587, 0.276, 0.137) | -0.557 | +0.286 | -0.271 | 0.100 | 3.51e-05 | yes (max \|Δ\| = 2.28e-07) |
 
-Highest policy probability at t = 0: u1 — Become the public honeypot, `q(π=u1) = 1.0000`, with EU = -0.070, IG = +0.419, and neg-EFE = +0.349 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Become the public honeypot (matches highest-probability action: yes). Max |Δneg-EFE| = 5.68e-08; max |Δq(π)| = 1.09e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Become the public honeypot, `q(π=u1) = 1.0000`, with EU = +0.049, IG = +0.261, and neg-EFE = +0.311 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Become the public honeypot (matches highest-probability action: yes). Max |Δneg-EFE| = 2.28e-07; max |Δq(π)| = 8.50e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Become the public honeypot”) and observation `o0` (“AI slop and silence”), the predicted next state is `p1 = (0.3141, 0.5200, 0.1659)`, the unnormalized update is `(0.2262, 0.0208, 0.0166)`, and the posterior is `q1 = (0.8582, 0.0789, 0.0629)`. PyMDP's committed `simulation.beliefs[1]` is `(0.8582, 0.0789, 0.0629)`, with maximum absolute error 4.85e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Become the public honeypot”) and observation `o0` (“AI slop and silence”), the predicted next state is `p1 = (0.2494, 0.5989, 0.1517)`, the unnormalized update is `(0.2095, 0.1677, 0.0121)`, and the posterior is `q1 = (0.5381, 0.4308, 0.0312)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5381, 0.4308, 0.0312)`, with maximum absolute error 5.48e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The hiring manager cannot directly observe whether the role is unseen behind a conventional job description, has become a public honeypot drawing top-talent attention, or is moving into upside-down hiring through direct DMs; inbound slop, social attention, and DMs are noisy signals (o0, o1, o2), so the hiring funnel state must be inferred before choosing how to show up.
+The hiring manager cannot directly observe whether the role is unseen behind a conventional JD (s0), has become a public honeypot drawing attention (s1), or is moving into upside-down hiring through direct DMs (s2). Inbound slop and silence can come from an unseen role or from a public post that drew slop alongside vanity clicks (o1 0.11 from s0, o0 0.28 from s1), and continued attention persists inside live conversations (o1 0.26 from s2), so funnel state must be inferred before choosing how to show up.
 
 ### Epistemic value
 
-Becoming the public honeypot (u1) has the highest mean state information gain over the 21x21 belief simplex (mean IG 0.415) and is IG-maximal at the prior D, at pure unseen and attention states, and in a plurality of 103/231 grid beliefs, because its mixed transitions keep predicted state mass across the funnel states that A distinguishes. Upside-down hiring (u2) is IG-optimal on 78/231 grid beliefs and conventional JD publishing (u0) on 50/231 (including pure conversations), but u0 is never EFE-optimal.
+Becoming the public honeypot (u1) and running upside-down hiring (u2) spread predicted attention across states the likelihood distinguishes. Over the 231-point grid at gamma 16, policy argmax splits u0 0, u1 146, u2 85; mean IG is 0.286 for u0, 0.281 for u1, 0.316 for u2; IG-maximal counts are u0 71, u1 2, u2 158. At the prior D the policy posterior is (0.000, 0.999, 0.001).
 
 ### Pragmatic value
 
-C=(-2.3, 0.2, 2.6) prefers a direct DM from a top candidate (o2) over top-talent attention (o1) and penalizes AI slop and silence (o0). Becoming the public honeypot moves the unseen role into attention, running upside-down hiring converts attention into direct candidate conversations, and public presence sustains those conversations; a conventional JD keeps or regresses the role toward being unseen.
+C=(-2.0, 0.9, 2.7) prefers a direct DM from a top candidate (o2) over top-talent attention (o1) and penalizes AI slop and silence (o0). Public honeypot reach (u1) moves an unseen role into attention (0.60 s1 from s0) and replenishes presence after conversations; upside-down DM hiring (u2) converts attention into direct conversations (0.71 to s2 from s1); conventional JD publishing (u0) keeps or regresses the funnel toward unseen slop.
 
 ### Policy reading
 
-The intended funnel becomes the public honeypot (u1) while the role is unseen or already in conversations and runs upside-down DM hiring (u2) once top-talent attention is inferred, leaving conventional JD publishing (u0) as a dominated foil. Seed 0 realized [1,1,2,1,2,1,1,2,1,2,2,1,2,1,2,1] (u1=9, u2=7, max share 0.562, policy entropy 0.06), with switches driven by noisy attention/DM observations; u0 was never selected and is EFE-dominated on all 231 grid beliefs. Across seeds 0-4 the largest action share never exceeds 0.562.
+Design intent: become the public honeypot (u1) while the role is unseen and whenever attention needs replenishing, then run upside-down DM hiring (u2) once honeypot attention is inferred, leaving conventional JD publishing (u0) as the legacy process habit (never policy-argmax on the 231-point grid; policy argmax: u1 146, u2 85, u0 0). On seed 0 the realized action sequence is [1,1,2,1,1,2,1,2,1,2,2,2,1,1,1,1], counts u0=0, u1=10, u2=6 (max share 0.625, preference gain +1.747, mean chosen IG 0.284, observation trace 0012200121012222), with switches driven by noisy attention/slop/DM readouts.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ The intended funnel becomes the public honeypot (u1) while the role is unseen or
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 16 steps |
-| Action counts (seed 0) | u0 Publish a conventional JD = 0; u1 Become the public honeypot = 9; u2 Run upside-down hiring = 7 |
+| Action counts (seed 0) | u0 Publish a conventional JD = 0; u1 Become the public honeypot = 10; u2 Run upside-down hiring = 6 |
 | Distinct actions (of 3, descriptive) | 2 |
-| Normalized action entropy | 0.624 |
-| Max single-action share | 0.562 |
-| Preference gain | +1.201 |
-| Mean chosen expected utility (EU) | 0.669 |
-| Mean chosen information gain (IG) | 0.341 |
-| Mean chosen neg-EFE | 1.010 |
-| Policy entropy (normalized mean) | 0.061 |
-| Belief entropy, initial → final | 0.133 → 0.108 (reduction +0.025) |
-| EFE recomputation max abs error | 1.69e-07 |
+| Normalized action entropy | 0.602 |
+| Max single-action share | 0.625 |
+| Preference gain | +1.747 |
+| Mean chosen expected utility (EU) | 0.676 |
+| Mean chosen information gain (IG) | 0.284 |
+| Mean chosen neg-EFE | 0.960 |
+| Policy entropy (normalized mean) | 0.116 |
+| Belief entropy, initial → final | 0.263 → 0.366 (reduction -0.103) |
+| EFE recomputation max abs error | 2.28e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.562 ≤ 0.8); preference-gain check met (PG +1.201 > 0); EFE-consistency check met (max |Δneg-EFE| 1.69e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.625 ≤ 0.8); preference-gain check met (PG +1.747 > 0); EFE-consistency check met (max |Δneg-EFE| 2.28e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,11 +161,11 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 1 | 2 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.562 (met) |
-| Normalized action entropy | 0.000 | 0.624 |
-| Preference gain (raw nats) | +2.446 | +1.201 |
-| Mean chosen EU (raw nats) | 1.508 | 0.669 |
-| Mean chosen IG | 0.249 | 0.341 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.625 (met) |
+| Normalized action entropy | 0.000 | 0.602 |
+| Preference gain (raw nats) | +2.446 | +1.747 |
+| Mean chosen EU (raw nats) | 1.508 | 0.676 |
+| Mean chosen IG | 0.249 | 0.284 |
 
 Per-model analysis: [`evidence/active_inference/M35.json`](../../evidence/active_inference/M35.json). Recomputed from `evidence/models/M35/extracted.json`, `evidence/models/M35/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M35.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.624–0.631 (mean 0.625); preference gain +1.201–+2.120 (mean +1.662); max action share 0.500–0.562 (mean 0.550).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.602–0.631 (mean 0.619); preference gain +1.522–+2.584 (mean +1.888); max action share 0.500–0.625 (mean 0.550).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 0 / 9 / 7 | 2 | 0.624 | +1.201 | 0.562 | met |
-| 1 | 0 / 9 / 7 | 2 | 0.624 | +1.814 | 0.562 | met |
-| 2 | 0 / 9 / 7 | 2 | 0.624 | +2.120 | 0.562 | met |
-| 3 | 0 / 7 / 9 | 2 | 0.624 | +1.207 | 0.562 | met |
-| 4 | 0 / 8 / 8 | 2 | 0.631 | +1.970 | 0.500 | met |
+| 0 | 0 / 10 / 6 | 2 | 0.602 | +1.747 | 0.625 | met |
+| 1 | 0 / 8 / 8 | 2 | 0.631 | +1.816 | 0.500 | met |
+| 2 | 0 / 8 / 8 | 2 | 0.631 | +1.522 | 0.500 | met |
+| 3 | 0 / 6 / 10 | 2 | 0.602 | +1.772 | 0.625 | met |
+| 4 | 0 / 8 / 8 | 2 | 0.631 | +2.584 | 0.500 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Publish a conventional JD | u1 — Become the public honeypot | u2 — Run upside-down hiring |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 0 (0.0%) | 147 (63.6%) | 84 (36.4%) |
-| Best-IG grid points | 50 | 103 | 78 |
-| Observed seed-0 action counts | 0 | 9 | 7 |
+| Policy-argmax grid points (of 231) | 0 (0.0%) | 146 (63.2%) | 85 (36.8%) |
+| Best-IG grid points | 71 | 2 | 158 |
+| Observed seed-0 action counts | 0 | 10 | 6 |
 
-`n_optimal_actions = 2/3` (normalized simplex action entropy 0.597); grid-optimal actions: u1 (Become the public honeypot), u2 (Run upside-down hiring); observed seed-0 actions: u1 (Become the public honeypot), u2 (Run upside-down hiring); unused in seed 0: u0 (Publish a conventional JD); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 2/3` (normalized simplex action entropy 0.599); grid-optimal actions: u1 (Become the public honeypot), u2 (Run upside-down hiring); observed seed-0 actions: u1 (Become the public honeypot), u2 (Run upside-down hiring); unused in seed 0: u0 (Publish a conventional JD); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -205,9 +205,9 @@ This model uses two of the three actions in its seed-0 rollout; the unused actio
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.499 | 0.245 | -0.254 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.777 | 0.606 | -0.171 |
-| Preference range `max C - min C` (raw nats) | 4.900 | 4.900 | 0.000 |
+| Normalized preference gain `PG / range(C)` | 0.499 | 0.372 | -0.127 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.777 | 0.569 | -0.208 |
+| Preference range `max C - min C` (raw nats) | 4.900 | 4.700 | -0.200 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -251,10 +251,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A hiring manager choosing how to show up to attract top talent: publish a conventional job description, become a public honeypot on socials, or run upside-down hiring through direct DMs.
-- **Preference (`C`):** C=(-2.3, 0.2, 2.6) ranks a direct DM from a top candidate (o2) above top-talent attention (o1) and penalizes AI slop and silence (o0): o0 < o1 < o2.
-- **Dynamics (`B`):** B encodes the attention funnel. Publishing a conventional JD (u0) keeps the role unseen (0.82 from s0); from s1 it regresses to s0 (0.50) or stays in s1 (0.36), and from s2 it regresses to s0 (0.37) or s1 (0.38) with 0.25 left in s2. Becoming the public honeypot (u1) uses spread, probe-like transitions: from s0 it moves 0.52 to attention with nonzero mass on every state, from s1 it keeps 0.43 in attention and 0.44 in conversations, and from s2 it replenishes attention (0.60 to s1) while sustaining conversations (0.31 in s2). Running upside-down DM hiring (u2) stalls from s0 (0.66 back to s0), converts attention into direct candidate conversations (0.83 to s2), and repeated DM hiring without replenishing public presence erodes conversations back to attention (0.62 to s1).
-- **Prior (`D`):** D=(0.74, 0.18, 0.08) starts with most mass on the unseen state and meaningful uncertainty, reflecting the essay's starting point of companies writing JDs and updating careers pages while struggling to get top talent's attention.
-- **Key tradeoff:** A conventional job description is cheap but buried in AI slop and is EFE-dominated in this model; becoming the public honeypot has the highest mean information gain and wins attention, while upside-down DM hiring converts attention into conversations but erodes when repeated without replenishing public presence. u0 is a deliberate illustrative foil: it is never EFE-optimal on the 21x21 belief simplex (0/231).
+- **Preference (`C`):** C=(-2.0, 0.9, 2.7) ranks a direct DM from a top candidate (o2) above top-talent attention (o1) and penalizes AI slop and silence (o0): o0 < o1 < o2. Attention is positively valued (status and reach) but worth less than a direct conversation that can shape a role around the candidate.
+- **Dynamics (`B`):** B encodes a reach-convert-replenish cycle rather than a one-way ladder. Publishing a conventional JD (u0) keeps s0 unseen (0.82) and regresses attention (0.44 to s0, 0.40 s1, 0.16 s2) or conversations (0.30 s0, 0.49 s1, 0.21 s2). Becoming the public honeypot (u1) turns an unseen role into attention (0.60 to s1 from s0, 0.14 s2), sustains attention (0.60 s1 from s1, 0.28 s2), and replenishes public presence from conversations (0.46 s2, 0.44 s1, 0.10 s0 from s2). Upside-down DM hiring (u2) stalls from s0 (0.64 stays unseen), converts honeypot attention into direct DMs (0.71 to s2 from s1, 0.24 s1), and erodes conversations back to attention when repeated without fresh public presence (0.58 to s1, 0.28 s2, 0.14 s0 from s2).
+- **Prior (`D`):** D=(0.77, 0.17, 0.06) starts mostly on the unseen state with meaningful uncertainty, reflecting the essay's starting point of companies writing JDs and updating careers pages while struggling to get top talent's attention.
+- **Key tradeoff:** A conventional job description is cheap and habitual (E[u0]=0.64) but buried in AI slop and regresses attention into process; becoming a public honeypot is the reach move that makes the role hard to scroll past; upside-down DM hiring is the conversion move that shapes roles around candidates but erodes conversations when repeated without replenishing public presence. Public posts attract slop alongside attention (A[o0|s1]=0.28), so the hiring manager must infer whether the funnel holds unseen, attention, or live conversations before choosing.
 - **Horizon:** 16 steps
 
 ### Hidden states (`s`)
@@ -262,24 +262,24 @@ model card is the structured summary from `section.yaml`.
 | Index | Name | Meaning |
 | ---: | --- | --- |
 | 0 | Unseen by top talent | The role sits behind a conventional job description and careers page, unseen by top candidates and buried in AI slop applications. |
-| 1 | Honeypot attention | The hiring manager is a visible public face whose new-media-native pitch makes the opportunity hard to scroll past and draws top-talent attention. |
-| 2 | Upside-down hiring in progress | Top candidates DM the hiring manager directly over socials, and the role is shaped around the person rather than the person fitted to a fixed opening. |
+| 1 | Honeypot attention | The hiring manager is a visible public face whose new-media-native pitch makes the opportunity hard to scroll past and draws top-talent attention on socials. |
+| 2 | Upside-down hiring in progress | Top candidates DM the hiring manager directly over socials, group chats, and threads, and the role is shaped around the person rather than the person fitted to a fixed opening. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | AI slop and silence | Generic applications and AI-generated resumes arrive while top talent pays no attention. |
-| 1 | Top-talent attention | Top engineers and operators notice, follow, and engage with the hiring manager's posts and opportunities on socials. |
+| 0 | AI slop and silence | Generic AI-generated applications, resumes, and replies arrive while top talent pays no attention; public posts can attract slop alongside real reach (A[o0\|s1]=0.28). |
+| 1 | Top-talent attention | Top engineers and operators notice, follow, and engage with the hiring manager's posts and opportunities on socials; unseen postings can show vanity attention (A[o1\|s0]=0.11). |
 | 2 | Direct DM from a top candidate | A top candidate DMs the hiring manager or joins a thread or group chat to talk about the role and how it could be shaped. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Publish a conventional JD | Stay behind the scenes: write a job description, update the careers page, and sift through resumes; an illustrative dominated old-pipeline foil. |
-| 1 | Become the public honeypot | Become the public face of the role, post new-media-native pitches on socials (especially X), and feature the hiring manager and teammates on careers pages. |
-| 2 | Run upside-down hiring | Meet great people over DMs, group chats, and threads and shape the role around them instead of filling a fixed opening. |
+| 0 | Publish a conventional JD | Stay behind the scenes: write a job description, update the careers page, and sift through resumes; the conventional pipeline habit that keeps the role unseen or regresses attention and conversations toward process and slop. |
+| 1 | Become the public honeypot | Become the public face of the role, post new-media-native pitches on socials (especially X), and feature the hiring manager and teammates on careers pages so the role is hard to scroll past. |
+| 2 | Run upside-down hiring | Meet great people over DMs, group chats, and threads and shape the role around them instead of filling a fixed opening; converts honeypot attention into direct conversations, but repeated outreach without fresh public presence erodes conversations. |
 
 ## Interoperability
 
@@ -317,10 +317,10 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast of hiring outcomes.
-- The model compresses the essay's social media, DM, group chat, thread, and careers-page tactics into three actions and three latent states.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and were re-authored in v3 with model-specific A/B dynamics and v2 Active Inference terms; they are not estimates fitted to recruiting or labor-market data.
-- Publishing a conventional JD (u0) is a deliberate illustrative foil: it is never EFE-optimal on the 21x21 belief simplex and is not selected on the seed-0 rollout. The sharp o1 likelihood for honeypot attention is a simplifying modeling choice that makes public presence the highest-information action, not an empirical claim about social reach.
-- Results were checked on seeds 0-4 at horizon 16 and gamma 16; the seed-0 rollout is one illustrative draw, not a unique optimum. The model does not represent candidate quality beyond a three-state attention funnel and treats "the top 0.01% of engineers and operators" as the essay's descriptive phrase rather than a measured threshold.
+- The model compresses social media, DMs, group chats, threads, and careers-page tactics into three actions and three latent states and does not represent candidate quality beyond a three-state attention funnel.
+- Matrix entries are illustrative priors chosen to encode the essay's qualitative mechanism; they are not estimates fitted to recruiting or labor-market data. Vanity-attention noise from unseen roles (A[o1|s0]=0.11) and slop alongside honeypot reach (A[o0|s1]=0.28) are simplifying illustrative confusions.
+- Publishing a conventional JD (u0) is a disfavored legacy habit in this illustrative model and is never policy-argmax on the 231-point grid; this is not a claim that conventional postings never work. The essay's phrase 'top 0.01% of engineers and operators' is treated as descriptive context rather than a measured threshold.
+- Seeds 0-4 are checked at horizon 16 and gamma 16; the seed-0 rollout is one illustrative draw, not a unique optimum; t=0/t=1 worked values are generated under evidence/worked_examples/M35.json.
 
 ## Evidence
 

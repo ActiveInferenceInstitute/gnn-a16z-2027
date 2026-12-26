@@ -1,7 +1,7 @@
 {
   "code": "M29",
   "model_file": "ideas/M29_billion-dollar-lemonade-stand/model.gnn.md",
-  "model_file_sha256": "9de14ed51cb38b581e882fd6d08d9b214552c555ec6995876d84e637042b4ccf",
+  "model_file_sha256": "b205583dea329967228e39f912d99a5f3b47b0a56a370f655fcd962f5924d4a9",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "AI-Native_Student_Venture_Launch_pymdp.py",
-    "artifact_sha256": "69eac9003d88198d3174803d8d182b5053e1d67ff00169096a00f868bc0dad5e",
+    "artifact_sha256": "43bea8cf79cf3b855f156712d067b08ee536cf47c23fbd02b1bc6dbfe16f94f8",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.5134,
-    "artifact_sha256": "69eac9003d88198d3174803d8d182b5053e1d67ff00169096a00f868bc0dad5e",
+    "runtime_seconds": 2.6698,
+    "artifact_sha256": "43bea8cf79cf3b855f156712d067b08ee536cf47c23fbd02b1bc6dbfe16f94f8",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

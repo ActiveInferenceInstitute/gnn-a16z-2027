@@ -27,158 +27,158 @@
     "observation_index": 0,
     "observation_label": "Lossy physical feedback",
     "prior_D": [
-      0.68,
-      0.25,
-      0.07
+      0.7,
+      0.22,
+      0.08
     ],
     "posterior_q0": [
-      0.9196093082427979,
-      0.07513148337602615,
-      0.005259205121546984
+      0.8451704382896423,
+      0.140625,
+      0.014204541221261024
     ],
-    "prior_predictive_expected_preference": -0.5670599999999999,
-    "observed_preference_C_o0": -1.45,
+    "prior_predictive_expected_preference": -0.78864,
+    "observed_preference_C_o0": -1.8,
     "actions": [
       {
         "index": 0,
         "action_label": "Improve simulation and world models",
         "predicted_next_state": [
-          0.6308940596319735,
-          0.26534936097450557,
-          0.10375657613389194
+          0.65585225969553,
+          0.21463067702949046,
+          0.12951704278588294
         ],
         "predicted_observation": [
-          0.5008498837362975,
-          0.34114229798261075,
-          0.15800781502146277
+          0.5361982846021652,
+          0.3138624934434891,
+          0.14993920146524906
         ],
-        "expected_utility": -0.4867079420914686,
+        "expected_utility": -0.6945671451207996,
         "expected_utility_terms": [
-          -0.7262323314176313,
-          0.03411422979826108,
-          0.20541015952790162
+          -0.9651569122838974,
+          0.015693124672174454,
+          0.25489664249092336
         ],
-        "info_gain": 0.25946539551712006,
+        "info_gain": 0.14688022529021783,
         "info_gain_terms": [
           [
-            0.16486539221389723,
-            -0.06088624239878463,
-            -0.03665368049271508
+            0.1059597302350172,
+            -0.04223416468435002,
+            -0.03296068187853595
           ],
           [
-            -0.04844780931808242,
-            0.13350959006324362,
-            -0.004495095123512252
+            -0.030783189849171565,
+            0.06958966473126448,
+            -0.010786535172156005
           ],
           [
-            -0.010489486748491738,
-            -0.012569086094742768,
-            0.1346318134163081
+            -0.021750235288908133,
+            -0.004140181033269227,
+            0.11398581823032704
           ]
         ],
         "info_gain_by_observation": [
-          0.10592809614732307,
-          0.060054261569716216,
-          0.09348303780008076
+          0.05342630509693751,
+          0.02321531901364523,
+          0.07023860117963508
         ],
-        "neg_efe": -0.22724254657434856,
-        "policy_probability": 0.011113784663498112,
-        "pymdp_neg_efe": -0.22724255919456482,
-        "pymdp_policy_probability": 0.011113776825368404
+        "neg_efe": -0.5476869198305818,
+        "policy_probability": 0.035171601843449696,
+        "pymdp_neg_efe": -0.5476869940757751,
+        "pymdp_policy_probability": 0.03517166152596474
       },
       {
         "index": 1,
         "action_label": "Build physical test pipeline",
         "predicted_next_state": [
-          0.3236063088849187,
-          0.577655895622447,
-          0.09873779223300516
+          0.3591761294379831,
+          0.4864772631600499,
+          0.15434658691287043
         ],
         "predicted_observation": [
-          0.3293709973860532,
-          0.4913505616476759,
-          0.17927843770664184
+          0.4348062414467335,
+          0.4018465827703476,
+          0.1633471552938223
         ],
-        "expected_utility": -0.19539092102637512,
+        "expected_utility": -0.48486874146610504,
         "expected_utility_terms": [
-          -0.4775879462097771,
-          0.04913505616476759,
-          0.2330619690186344
+          -0.7826512346041203,
+          0.020092329138517384,
+          0.2776901639994979
         ],
-        "info_gain": 0.2522317199732082,
+        "info_gain": 0.16318587687893576,
         "info_gain_terms": [
           [
-            0.18221877759512614,
-            -0.05720604448987553,
-            -0.021253081597069217
+            0.10922214074711782,
+            -0.044431362218028965,
+            -0.02051186167499441
           ],
           [
-            -0.06673182128543666,
-            0.14311178791301654,
-            -0.019999415813037238
+            -0.03306426988652398,
+            0.09040945726046916,
+            -0.027781785904265496
           ],
           [
-            -0.008326776478188443,
-            -0.017725156208639146,
-            0.11814345033731175
+            -0.02268478591777374,
+            -0.015613487387851559,
+            0.12764183186078695
           ]
         ],
         "info_gain_by_observation": [
-          0.10716017983150104,
-          0.06818058721450188,
-          0.0768909529272053
+          0.053473084942820104,
+          0.030364607654588635,
+          0.07934818428152704
         ],
-        "neg_efe": 0.05684079894683308,
-        "policy_probability": 0.9886707003277352,
-        "pymdp_neg_efe": 0.05684082210063934,
-        "pymdp_policy_probability": 0.9886707067489624
+        "neg_efe": -0.32168286458716927,
+        "policy_probability": 0.9592473310306259,
+        "pymdp_neg_efe": -0.32168304920196533,
+        "pymdp_policy_probability": 0.9592472910881042
       },
       {
         "index": 2,
         "action_label": "Codify process knowledge and supply capacity",
         "predicted_next_state": [
-          0.7621187016088515,
-          0.17389932504855096,
-          0.06398197008296848
+          0.7026136226952077,
+          0.18755681455135348,
+          0.10982954226434231
         ],
         "predicted_observation": [
-          0.5791086359694599,
-          0.29963275710120796,
-          0.12125860366970301
+          0.5562806708976628,
+          0.30441135742962366,
+          0.13930795118361713
         ],
-        "expected_utility": -0.6521080616749821,
+        "expected_utility": -0.7492611227321626,
         "expected_utility_terms": [
-          -0.8397075221557169,
-          0.029963275710120797,
-          0.15763618477061392
+          -1.001305207615793,
+          0.015220567871481183,
+          0.23682351701214913
         ],
-        "info_gain": 0.1898286795854421,
+        "info_gain": 0.1312467681855649,
         "info_gain_terms": [
           [
-            0.11949107468946253,
-            -0.05179709864824431,
-            -0.03217273077898377
+            0.0959471476342779,
+            -0.040089617827722614,
+            -0.031176951971653332
           ],
           [
-            -0.03579032502965984,
-            0.10329027385596302,
-            0.0034989189730038374
+            -0.029382804010273943,
+            0.06402286274567236,
+            -0.008322425882938581
           ],
           [
-            -0.0068399557419203194,
-            -0.0064225999011243776,
-            0.09657112216694536
+            -0.018847878331828768,
+            -0.0025705926429538876,
+            0.10166702847298578
           ]
         ],
         "info_gain_by_observation": [
-          0.07686079391788236,
-          0.045070575306594335,
-          0.06789731036096543
+          0.04771646529217519,
+          0.021362652274995855,
+          0.06216765061839387
         ],
-        "neg_efe": -0.46227938208954,
-        "policy_probability": 0.00021551500876664363,
-        "pymdp_neg_efe": -0.4622794985771179,
-        "pymdp_policy_probability": 0.0002155144902644679
+        "neg_efe": -0.6180143545465977,
+        "policy_probability": 0.005581067125924334,
+        "pymdp_neg_efe": -0.618014395236969,
+        "pymdp_policy_probability": 0.005581079516559839
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Build physical test pipeline",
-    "max_abs_efe_error": 1.1648757791693498e-07,
-    "max_abs_policy_probability_error": 7.838129707782304e-09,
-    "interpretation": "At t=0 the observation o_0='Lossy physical feedback' (C=-1.4500) updates the prior D=(0.6800, 0.2500, 0.0700) to q_0=(0.9196, 0.0751, 0.0053). Action u_1='Build physical test pipeline' has the highest computed policy probability (0.988671), combining EU=-0.195391 and IG=+0.252232 (neg-EFE=+0.056841). The sampled action was the same, u_1='Build physical test pipeline' (policy probability 0.988671). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.8461479606157738e-07,
+    "max_abs_policy_probability_error": 5.968251504118172e-08,
+    "interpretation": "At t=0 the observation o_0='Lossy physical feedback' (C=-1.8000) updates the prior D=(0.7000, 0.2200, 0.0800) to q_0=(0.8452, 0.1406, 0.0142). Action u_1='Build physical test pipeline' has the highest computed policy probability (0.959247), combining EU=-0.484869 and IG=+0.163186 (neg-EFE=-0.321683). The sampled action was the same, u_1='Build physical test pipeline' (policy probability 0.959247). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Lossy physical feedback",
     "predicted_next_state": [
-      0.3236063088849187,
-      0.577655895622447,
-      0.09873779223300516
+      0.3591761294379831,
+      0.4864772631600499,
+      0.15434658691287043
     ],
     "predicted_observation": [
-      0.3293709973860532,
-      0.4913505616476759,
-      0.17927843770664184
+      0.4348062414467335,
+      0.4018465827703476,
+      0.1633471552938223
     ],
     "unnormalized_posterior": [
-      0.23299654239714146,
-      0.09242494329959153,
-      0.003949511689320206
+      0.24423976801782854,
+      0.17513181473761796,
+      0.015434658691287044
     ],
     "posterior_q1": [
-      0.7073984784520904,
-      0.2806104485006036,
-      0.011991073047306027
+      0.5617209339156863,
+      0.4027812805881093,
+      0.035497785496204484
     ],
     "pymdp_q1": [
-      0.7073984742164612,
-      0.2806103825569153,
-      0.011991072446107864
+      0.5617209672927856,
+      0.40278124809265137,
+      0.03549778088927269
     ],
-    "max_abs_belief_error": 6.59436883432285e-08,
-    "interpretation": "At t=1, action u_1='Build physical test pipeline' predicts p_1=(0.3236, 0.5777, 0.0987); observation o_0='Lossy physical feedback' gives unnormalized q_1=(0.2330, 0.0924, 0.0039)/ 0.329371 = (0.7074, 0.2806, 0.0120), matching PyMDP beliefs[1] to max |Δ| = 6.594e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 3.3377099306619584e-08,
+    "interpretation": "At t=1, action u_1='Build physical test pipeline' predicts p_1=(0.3592, 0.4865, 0.1543); observation o_0='Lossy physical feedback' gives unnormalized q_1=(0.2442, 0.1751, 0.0154)/ 0.434806 = (0.5617, 0.4028, 0.0355), matching PyMDP beliefs[1] to max |Δ| = 3.338e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

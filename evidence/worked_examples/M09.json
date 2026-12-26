@@ -24,204 +24,204 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Responsive engagement",
+    "observation_index": 0,
+    "observation_label": "Stalled and misaligned",
     "prior_D": [
-      0.58,
-      0.27,
-      0.15
+      0.54,
+      0.3,
+      0.16
     ],
     "posterior_q0": [
-      0.30271396040916443,
-      0.5824635028839111,
-      0.11482255905866623
+      0.7954174280166626,
+      0.17184941470623016,
+      0.03273322433233261
     ],
-    "prior_predictive_expected_preference": -0.5803200000000001,
-    "observed_preference_C_o0": 0.1,
+    "prior_predictive_expected_preference": -0.5938800000000001,
+    "observed_preference_C_o0": -2.2,
     "actions": [
       {
         "index": 0,
         "action_label": "Phone the human with authority",
         "predicted_next_state": [
-          0.23624217733740804,
-          0.5057620067894459,
-          0.25799583822488786
+          0.15443536311388015,
+          0.48232409343123434,
+          0.3632406105101109
         ],
         "predicted_observation": [
-          0.30090104997456074,
-          0.405767855219543,
-          0.2933311171576381
+          0.28256826865375045,
+          0.38231557446420195,
+          0.3351162239372731
         ],
-        "expected_utility": 0.11267926175370811,
+        "expected_utility": 0.22322027138397105,
         "expected_utility_terms": [
-          -0.6318922049465776,
-          0.0405767855219543,
-          0.7039946811783314
+          -0.621650191038251,
+          0.05734733616963029,
+          0.7875231262525918
         ],
-        "info_gain": 0.27081545759593617,
+        "info_gain": 0.17599760119214256,
         "info_gain_terms": [
           [
-            0.175518419175362,
-            -0.03526431572300561,
-            -0.023694258226406743
+            0.10400269500517557,
+            -0.017257501545833845,
+            -0.013130699678534339
           ],
           [
-            -0.04131712524388638,
-            0.132935358621772,
-            -0.0444575618643411
+            -0.001233091260193744,
+            0.07714429740098817,
+            -0.04979128488723168
           ],
           [
-            -0.024960120744042,
-            -0.03474528151744239,
-            0.1668003431179264
+            -0.03773161821168526,
+            -0.03641372133100912,
+            0.1504085257004668
           ]
         ],
         "info_gain_by_observation": [
-          0.10924117318743364,
-          0.062925761381324,
-          0.09864852302717857
+          0.06503798553329657,
+          0.02347307452414521,
+          0.0874865411347008
         ],
-        "neg_efe": 0.3834947193496443,
-        "policy_probability": 0.012273940303533942,
-        "pymdp_neg_efe": 0.38349470496177673,
-        "pymdp_policy_probability": 0.012273907661437988
+        "neg_efe": 0.39921787257611363,
+        "policy_probability": 0.9999497594739835,
+        "pymdp_neg_efe": 0.399217814207077,
+        "pymdp_policy_probability": 0.9999496936798096
       },
       {
         "index": 1,
         "action_label": "Request access and set up meetings",
         "predicted_next_state": [
-          0.2469728519022465,
-          0.33799583062529565,
-          0.41503133982419965
+          0.4670376867055893,
+          0.3406546872854233,
+          0.1923076930642128
         ],
         "predicted_observation": [
-          0.2851398709982634,
-          0.3379102375343442,
-          0.3769499138191342
+          0.4508812161743641,
+          0.3392294823944569,
+          0.20988936848640444
         ],
-        "expected_utility": 0.33967708782300327,
+        "expected_utility": -0.4478142372813822,
         "expected_utility_terms": [
-          -0.5987937290963531,
-          0.03379102375343442,
-          0.904679793165922
+          -0.9919386755836012,
+          0.050884422359168534,
+          0.49324001594305045
         ],
-        "info_gain": 0.3082881618428394,
+        "info_gain": 0.20952419318159565,
         "info_gain_terms": [
           [
-            0.1938551622751272,
-            -0.030086664898672406,
-            -0.029106539857382402
+            0.15738891962944612,
+            -0.03878705703265316,
+            -0.030968355873079695
           ],
           [
-            -0.023974887144182437,
-            0.12718860713503244,
-            -0.04496966425897585
+            -0.045441976209384415,
+            0.07566589104820141,
+            -0.003288217648058345
           ],
           [
-            -0.03881294914122265,
-            -0.039184604472736195,
-            0.19337970220585174
+            -0.02896218742265562,
+            -0.01329975938040037,
+            0.13721693607017973
           ]
         ],
         "info_gain_by_observation": [
-          0.1310673259897221,
-          0.05791733776362384,
-          0.11930349808949349
+          0.0829847559974061,
+          0.023579074635147884,
+          0.1029603625490417
         ],
-        "neg_efe": 0.6479652496658427,
-        "policy_probability": 0.9441003471776286,
-        "pymdp_neg_efe": 0.6479653716087341,
-        "pymdp_policy_probability": 0.9441003203392029
+        "neg_efe": -0.23829004409978655,
+        "policy_probability": 4.335770076938087e-05,
+        "pymdp_neg_efe": -0.23829030990600586,
+        "pymdp_policy_probability": 4.3357544200262055e-05
       },
       {
         "index": 2,
         "action_label": "Parallelize outreach as a swarm",
         "predicted_next_state": [
-          0.300083499699831,
-          0.3493528264760971,
-          0.3505636961758137
+          0.5424550406634807,
+          0.252078572511673,
+          0.20546645388007165
         ],
         "predicted_observation": [
-          0.32496951683163644,
-          0.33873529052883383,
-          0.33629521499127146
+          0.4816962749689817,
+          0.3146913454741239,
+          0.2036124466121197
         ],
-        "expected_utility": 0.15854605968549834,
+        "expected_utility": -0.5340388535721601,
         "expected_utility_terms": [
-          -0.6824359853464366,
-          0.033873529052883385,
-          0.8071085159790515
+          -1.05973180493176,
+          0.047203701821118584,
+          0.47848924953848126
         ],
-        "info_gain": 0.3163439338727232,
+        "info_gain": 0.22113456258387748,
         "info_gain_terms": [
           [
-            0.20493865863437277,
-            -0.03666646706987261,
-            -0.03296855077256359
+            0.15698374973778334,
+            -0.03527520635525986,
+            -0.035310328898451065
           ],
           [
-            -0.033916151771308564,
-            0.13093406054158932,
-            -0.03930423916777281
+            -0.03829244164980882,
+            0.0658335923395498,
+            -0.0009024941722630991
           ],
           [
-            -0.035534261301673684,
-            -0.03328606097516825,
-            0.1921469457551206
+            -0.032302276935730734,
+            -0.010198692073080553,
+            0.15059866059113847
           ]
         ],
         "info_gain_by_observation": [
-          0.13548824556139052,
-          0.06098153249654846,
-          0.1198741558147842
+          0.08638903115224378,
+          0.02035969391120939,
+          0.1143858375204243
         ],
-        "neg_efe": 0.47488999355822153,
-        "policy_probability": 0.04362571251883747,
-        "pymdp_neg_efe": 0.47489017248153687,
-        "pymdp_policy_probability": 0.04362574592232704
+        "neg_efe": -0.3129042909882826,
+        "policy_probability": 6.882825247197104e-06,
+        "pymdp_neg_efe": -0.312904417514801,
+        "pymdp_policy_probability": 6.8828144321742e-06
       }
     ],
-    "selected_action_index": 1,
-    "selected_action_label": "Request access and set up meetings",
+    "selected_action_index": 0,
+    "selected_action_label": "Phone the human with authority",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 1,
-    "highest_policy_probability_action_label": "Request access and set up meetings",
-    "max_abs_efe_error": 1.7892331533042594e-07,
-    "max_abs_policy_probability_error": 3.340348957159289e-08,
-    "interpretation": "At t=0 the observation o_1='Responsive engagement' (C=+0.1000) updates the prior D=(0.5800, 0.2700, 0.1500) to q_0=(0.3027, 0.5825, 0.1148). Action u_1='Request access and set up meetings' has the highest computed policy probability (0.944100), combining EU=+0.339677 and IG=+0.308288 (neg-EFE=+0.647965). The sampled action was the same, u_1='Request access and set up meetings' (policy probability 0.944100). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Phone the human with authority",
+    "max_abs_efe_error": 2.658062193128252e-07,
+    "max_abs_policy_probability_error": 6.579417388685727e-08,
+    "interpretation": "At t=0 the observation o_0='Stalled and misaligned' (C=-2.2000) updates the prior D=(0.5400, 0.3000, 0.1600) to q_0=(0.7954, 0.1718, 0.0327). Action u_0='Phone the human with authority' has the highest computed policy probability (0.999950), combining EU=+0.223220 and IG=+0.175998 (neg-EFE=+0.399218). The sampled action was the same, u_0='Phone the human with authority' (policy probability 0.999950). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
-    "action_index": 1,
-    "action_label": "Request access and set up meetings",
+    "action_index": 0,
+    "action_label": "Phone the human with authority",
     "observation_index": 0,
     "observation_label": "Stalled and misaligned",
     "predicted_next_state": [
-      0.2469728519022465,
-      0.33799583062529565,
-      0.41503133982419965
+      0.15443536311388015,
+      0.48232409343123434,
+      0.3632406105101109
     ],
     "predicted_observation": [
-      0.2851398709982634,
-      0.3379102375343442,
-      0.3769499138191342
+      0.28256826865375045,
+      0.38231557446420195,
+      0.3351162239372731
     ],
     "unnormalized_posterior": [
-      0.19263882448375227,
-      0.06759916612505913,
-      0.02490188038945198
+      0.1111934614419937,
+      0.13505074616074564,
+      0.036324061051011096
     ],
     "posterior_q1": [
-      0.675594134939219,
-      0.23707370662824925,
-      0.08733215843253167
+      0.3935100780132053,
+      0.4779402400848916,
+      0.12854968190190302
     ],
     "pymdp_q1": [
-      0.67559415102005,
-      0.23707367479801178,
-      0.08733216673135757
+      0.3935100734233856,
+      0.47794029116630554,
+      0.1285496950149536
     ],
-    "max_abs_belief_error": 3.183023747355129e-08,
-    "interpretation": "At t=1, action u_1='Request access and set up meetings' predicts p_1=(0.2470, 0.3380, 0.4150); observation o_0='Stalled and misaligned' gives unnormalized q_1=(0.1926, 0.0676, 0.0249)/ 0.285140 = (0.6756, 0.2371, 0.0873), matching PyMDP beliefs[1] to max |Δ| = 3.183e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 5.108141393206367e-08,
+    "interpretation": "At t=1, action u_0='Phone the human with authority' predicts p_1=(0.1544, 0.4823, 0.3632); observation o_0='Stalled and misaligned' gives unnormalized q_1=(0.1112, 0.1351, 0.0363)/ 0.282568 = (0.3935, 0.4779, 0.1285), matching PyMDP beliefs[1] to max |Δ| = 5.108e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

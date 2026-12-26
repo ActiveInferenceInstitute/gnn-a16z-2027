@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M38: Imagine-to-
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Pick in-stock mass-produced item`, `Visualize and customize with AI`, and `Order custom make`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.888889, 0.0888889, 0.0222222)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.88296, 0.0996087, 0.0174315)
 \qquad \text{(M38.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.7, 0.21, 0.09)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.73, 0.2, 0.07)
 \qquad \text{(M38.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.3, 0.4, 2.4)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.9, 0.6, 2.7)
 \qquad \text{(M38.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.46, 0.33, 0.21)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.62, 0.27, 0.11)
 \qquad \text{(M38.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Generic or stalled outcome” (index 0, C = -2.300); the prior is `D = (0.7000, 0.2100, 0.0900)` and the posterior after that observation is `q0 = (0.8889, 0.0889, 0.0222)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.914. Values are copied from [`evidence/worked_examples/M38.json`](../../evidence/worked_examples/M38.json).
+At `t = 0` the observation is `o0` — “Generic or stalled outcome” (index 0, C = -1.900); the prior is `D = (0.7300, 0.2000, 0.0700)` and the posterior after that observation is `q0 = (0.8830, 0.0996, 0.0174)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.577. Values are copied from [`evidence/worked_examples/M38.json`](../../evidence/worked_examples/M38.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Pick in-stock mass-produced item | (0.794, 0.156, 0.050) | (0.616, 0.304, 0.080) | -1.103 | +0.125 | -0.978 | 0.460 | 2.47e-05 | yes (max \|Δ\| = 2.48e-07) |
-| **u1 — Visualize and customize with AI** (selected) | (0.352, 0.585, 0.062) | (0.403, 0.483, 0.114) | -0.461 | +0.165 | -0.295 | 0.330 | 0.9913 | yes (max \|Δ\| = 7.22e-08) |
-| u2 — Order custom make | (0.616, 0.272, 0.112) | (0.525, 0.350, 0.126) | -0.765 | +0.202 | -0.563 | 0.210 | 0.0087 | yes (max \|Δ\| = 1.20e-07) |
+| u0 — Pick in-stock mass-produced item | (0.837, 0.112, 0.050) | (0.608, 0.298, 0.094) | -0.723 | +0.087 | -0.636 | 0.620 | 4.86e-06 | yes (max \|Δ\| = 1.39e-07) |
+| **u1 — Visualize and customize with AI** (selected) | (0.261, 0.608, 0.132) | (0.366, 0.473, 0.161) | +0.023 | +0.158 | +0.181 | 0.270 | 0.9998 | yes (max \|Δ\| = 7.16e-08) |
+| u2 — Order custom make | (0.692, 0.178, 0.131) | (0.538, 0.319, 0.143) | -0.445 | +0.162 | -0.284 | 0.110 | 2.42e-04 | yes (max \|Δ\| = 5.94e-08) |
 
-Highest policy probability at t = 0: u1 — Visualize and customize with AI, `q(π=u1) = 0.9913`, with EU = -0.461, IG = +0.165, and neg-EFE = -0.295 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Visualize and customize with AI (matches highest-probability action: yes). Max |Δneg-EFE| = 2.48e-07; max |Δq(π)| = 1.34e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Visualize and customize with AI, `q(π=u1) = 0.9998`, with EU = +0.023, IG = +0.158, and neg-EFE = +0.181 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Visualize and customize with AI (matches highest-probability action: yes). Max |Δneg-EFE| = 1.39e-07; max |Δq(π)| = 7.16e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Visualize and customize with AI”) and observation `o0` (“Generic or stalled outcome”), the predicted next state is `p1 = (0.3524, 0.5853, 0.0622)`, the unnormalized update is `(0.2538, 0.1405, 0.0087)`, and the posterior is `q1 = (0.6298, 0.3486, 0.0216)`. PyMDP's committed `simulation.beliefs[1]` is `(0.6298, 0.3486, 0.0216)`, with maximum absolute error 6.92e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Visualize and customize with AI”) and observation `o0` (“Generic or stalled outcome”), the predicted next state is `p1 = (0.2607, 0.6076, 0.1317)`, the unnormalized update is `(0.1773, 0.1701, 0.0184)`, and the posterior is `q1 = (0.4845, 0.4651, 0.0504)`. PyMDP's committed `simulation.beliefs[1]` is `(0.4845, 0.4651, 0.0504)`, with maximum absolute error 5.90e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The shopper-creator cannot directly observe whether the product is still a vague or generic idea s0, a refined custom design s1, or a realized one-of-a-kind product s2; design previews, delivery notices, and stalls are noisy observations o0/o1/o2, and a delivered product can briefly look delayed, so production progress must be inferred before choosing whether to customize or order.
+The shopper-creator cannot directly observe whether the product is still a vague or generic idea (s0), a refined custom design close to a buildable specification (s1), or a realized one-of-a-kind product made and shipped (s2). Slick renders make vague ideas emit fitting-preview readouts (o1 0.26 from s0), production feasibility stalls make refined designs look generic (o0 0.28 from s1), and shipping glitches make delivered products look stalled or preview-like (o0 0.14, o1 0.22 from s2), so production readiness must be inferred before customizing or ordering.
 
 ### Epistemic value
 
-Ordering custom make is the IG-maximal action across almost the entire belief simplex (230 of 231 grid beliefs; one-hot IG 0.256 at s1 and 0.283 at s2) because routing and delivery outcomes distinguish realized from refined or stalled states. Customization is only marginally more informative at the pure vague corner (IG 0.167 versus 0.162 at s0) and one grid belief is IG-optimal for customization; in-stock purchasing is never IG-optimal and is a deliberately dominated foil.
+Ordering custom make (u2) spreads predicted outcomes most across the states the likelihood distinguishes. Over the 231-point grid at gamma 16, policy argmax splits u0 0, u1 154, u2 77; mean IG is 0.157 for u0, 0.170 for u1, 0.208 for u2; IG-maximal counts are u0 16, u1 20, u2 195. At the prior D the policy posterior is (0.000, 0.997, 0.003).
 
 ### Pragmatic value
 
-C ranks delivered custom product o2 above fitting design preview o1 above generic or stalled outcome o0. Customization moves vague s0 to refined s1 (0.56) and iterates on s1, ordering converts refined s1 into realized s2 (0.55) with remake or backtrack risk, and picking in stock u0 keeps the product generic; the policy refines while design readiness is vague and orders once a fitting preview makes refined s1 plausible.
+C=(-1.9, 0.6, 2.7) ranks delivered custom product o2 above fitting design preview o1 above generic or stalled outcome o0. Customizing (u1) moves vague s0 to refined s1 (0.60) and begins a fresh iteration from s2 (0.58 s1); ordering (u2) converts refined s1 into realized s2 (0.58 to s2 from s1) with remake risk, but mostly stalls from vague s0 (0.76 s0) and remake-resets from s2 when no new design is ready (0.26 s0, 0.60 s1, 0.14 s2); in-stock purchasing keeps or pulls products generic.
 
 ### Policy reading
 
-Design intent: customize while the design is vague or a new iteration starts, order once a refined preview is credible, and return to customization after a stall, remake, or reset following delivery; picking in stock u0 is a deliberately dominated foil. Observed seed-0 rollout: actions [1,2,2,2,2,1,2,2,2,1], counts u1 customize=3, u2 order=7, u0 in-stock=0 (max share 0.700; mean chosen IG 0.247; preference gain 0.764). Across seeds 0-4 the u1/u2 counts are [3,7], [3,7], [4,6], [4,6], [3,7], all passing; observed switches follow belief updates after previews and delivery or stall observations rather than fixed alternation.
+Design intent: customize with AI (u1) while the idea is vague and after a delivery to start the next item, order a custom make (u2) once a refined design is credible, and treat in-stock purchasing (u0) as the incumbent habit (never policy-argmax on the 231-point grid; policy argmax: u1 154, u2 77, u0 0). On seed 0 the realized action sequence is [1,1,1,2,1,2,1,1,1,2], counts u0=0, u1=7, u2=3 (max share 0.700, preference gain +0.557, mean chosen IG 0.189, observation trace 0021200021), with switches driven by preview, stall, and delivery readouts.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: customize while the design is vague or a new iteration starts, or
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 10 steps |
-| Action counts (seed 0) | u0 Pick in-stock mass-produced item = 0; u1 Visualize and customize with AI = 3; u2 Order custom make = 7 |
+| Action counts (seed 0) | u0 Pick in-stock mass-produced item = 0; u1 Visualize and customize with AI = 7; u2 Order custom make = 3 |
 | Distinct actions (of 3, descriptive) | 2 |
 | Normalized action entropy | 0.556 |
 | Max single-action share | 0.700 |
-| Preference gain | +0.764 |
-| Mean chosen expected utility (EU) | -0.315 |
-| Mean chosen information gain (IG) | 0.247 |
-| Mean chosen neg-EFE | -0.068 |
-| Policy entropy (normalized mean) | 0.360 |
-| Belief entropy, initial → final | 0.368 → 0.523 (reduction -0.155) |
-| EFE recomputation max abs error | 2.48e-07 |
+| Preference gain | +0.557 |
+| Mean chosen expected utility (EU) | 0.247 |
+| Mean chosen information gain (IG) | 0.189 |
+| Mean chosen neg-EFE | 0.436 |
+| Policy entropy (normalized mean) | 0.338 |
+| Belief entropy, initial → final | 0.373 → 0.569 (reduction -0.195) |
+| EFE recomputation max abs error | 2.00e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.700 ≤ 0.8); preference-gain check met (PG +0.764 > 0); EFE-consistency check met (max |Δneg-EFE| 2.48e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.700 ≤ 0.8); preference-gain check met (PG +0.557 > 0); EFE-consistency check met (max |Δneg-EFE| 2.00e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -163,9 +163,9 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Distinct actions (of 3) | 1 | 2 |
 | Max single-action share (behavioral criterion) | 1.000 (not met) | 0.700 (met) |
 | Normalized action entropy | 0.000 | 0.556 |
-| Preference gain (raw nats) | +1.207 | +0.764 |
-| Mean chosen EU (raw nats) | 0.954 | -0.315 |
-| Mean chosen IG | 0.247 | 0.247 |
+| Preference gain (raw nats) | +1.207 | +0.557 |
+| Mean chosen EU (raw nats) | 0.954 | 0.247 |
+| Mean chosen IG | 0.247 | 0.189 |
 
 Per-model analysis: [`evidence/active_inference/M38.json`](../../evidence/active_inference/M38.json). Recomputed from `evidence/models/M38/extracted.json`, `evidence/models/M38/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M38.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.556–0.613 (mean 0.579); preference gain +0.094–+1.774 (mean +0.606); max action share 0.600–0.700 (mean 0.660).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.556–0.631 (mean 0.609); preference gain +0.557–+1.727 (mean +0.949); max action share 0.500–0.700 (mean 0.580).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 0 / 3 / 7 | 2 | 0.556 | +0.764 | 0.700 | met |
-| 1 | 0 / 3 / 7 | 2 | 0.556 | +0.234 | 0.700 | met |
-| 2 | 0 / 4 / 6 | 2 | 0.613 | +0.094 | 0.600 | met |
-| 3 | 0 / 4 / 6 | 2 | 0.613 | +0.164 | 0.600 | met |
-| 4 | 0 / 3 / 7 | 2 | 0.556 | +1.774 | 0.700 | met |
+| 0 | 0 / 7 / 3 | 2 | 0.556 | +0.557 | 0.700 | met |
+| 1 | 0 / 6 / 4 | 2 | 0.613 | +1.267 | 0.600 | met |
+| 2 | 0 / 5 / 5 | 2 | 0.631 | +0.597 | 0.500 | met |
+| 3 | 0 / 5 / 5 | 2 | 0.631 | +0.597 | 0.500 | met |
+| 4 | 0 / 6 / 4 | 2 | 0.613 | +1.727 | 0.600 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Pick in-stock mass-produced item | u1 — Visualize and customize with AI | u2 — Order custom make |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 0 (0.0%) | 72 (31.2%) | 159 (68.8%) |
-| Best-IG grid points | 0 | 1 | 230 |
-| Observed seed-0 action counts | 0 | 3 | 7 |
+| Policy-argmax grid points (of 231) | 0 (0.0%) | 154 (66.7%) | 77 (33.3%) |
+| Best-IG grid points | 16 | 20 | 195 |
+| Observed seed-0 action counts | 0 | 7 | 3 |
 
-`n_optimal_actions = 2/3` (normalized simplex action entropy 0.565); grid-optimal actions: u1 (Visualize and customize with AI), u2 (Order custom make); observed seed-0 actions: u1 (Visualize and customize with AI), u2 (Order custom make); unused in seed 0: u0 (Pick in-stock mass-produced item); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 2/3` (normalized simplex action entropy 0.579); grid-optimal actions: u1 (Visualize and customize with AI), u2 (Order custom make); observed seed-0 actions: u1 (Visualize and customize with AI), u2 (Order custom make); unused in seed 0: u0 (Pick in-stock mass-produced item); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -205,9 +205,9 @@ This model uses two of the three actions in its seed-0 rollout; the unused actio
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.262 | 0.163 | -0.100 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.729 | 0.422 | -0.307 |
-| Preference range `max C - min C` (raw nats) | 4.600 | 4.700 | +0.100 |
+| Normalized preference gain `PG / range(C)` | 0.262 | 0.121 | -0.141 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.729 | 0.467 | -0.263 |
+| Preference range `max C - min C` (raw nats) | 4.600 | 4.600 | 0.000 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -250,35 +250,35 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A shopper-creator deciding whether to fall back on an in-stock mass-produced item, iterate on a custom design with AI, or order a one-of-a-kind product to be made and shipped.
-- **Preference (`C`):** C=(-2.3, 0.40, 2.4) puts a delivered custom product (o2) first, a fitting design preview (o1) second, and a generic or stalled outcome (o0) last.
-- **Dynamics (`B`):** B models a design-iteration loop with remakes. Picking in stock (u0) keeps vague supply generic and pulls refined or realized states back toward bulk generic outcomes. Customizing with AI (u1) moves vague s0 into refined design s1 (0.56), iterates on s1 (0.84 stays refined), and begins a fresh iteration from a realized product s2 (0.58 back to s1, 0.26 to vague s0). Ordering a custom make (u2) mostly stalls from vague s0 (0.66 stays vague), converts refined s1 to realized s2 with remake risk (0.55 to s2, 0.25 stays refined, 0.20 to vague s0), and from realized s2 sustains delivery only partially (0.42) while resetting much of the pipeline to vague s0 (0.52) or refined s1 (0.06) for another item.
-- **Prior (`D`):** D=(0.70, 0.21, 0.09) starts mostly vague or generic, reflecting the essay's point that most goods are still bulk in-stock items designed by someone else, while leaving meaningful mass on refined and realized states so design readiness must be inferred from previews and deliveries.
-- **Key tradeoff:** Customization is the EFE-optimal entry move from vague design beliefs (63 of 231 grid beliefs; IG 0.167 versus 0.162 for ordering at pure s0), while ordering is EFE-optimal over refined/realized beliefs (168 of 231) and is the IG-maximal action across almost the whole simplex (230 of 231; IG 0.283 at s2). Ordering from a realized state is intentionally soft (policy 0.647 versus 0.353 for customization at one-hot s2 because a new order or variant can re-enter the design pipeline), while picking in stock u0 is a deliberately dominated incumbent foil.
+- **Preference (`C`):** C=(-1.9, 0.6, 2.7) puts a delivered custom product (o2) first, a fitting design preview (o1) second, and a generic or stalled outcome (o0) last: o0 < o1 < o2. A fitting preview is worth something because design progress is real, but only delivery realizes the one-of-a-kind product.
+- **Dynamics (`B`):** B models a design-iteration and remake loop. Picking in stock (u0) keeps vague supply generic (0.88 from s0), pulls refined designs back toward bulk generic (0.54 s0, 0.34 s1), and replaces realized products with bulk supply (0.38 s0, 0.44 s1, 0.18 s2 from s2). Customizing with AI (u1) moves vague s0 into refined design (0.60 to s1, 0.12 s2), iterates on s1 (0.68 s1, 0.22 s2), and begins a fresh iteration after delivery from s2 (0.58 s1, 0.22 s2, 0.20 s0). Ordering a custom make (u2) mostly stalls from vague s0 (0.76 s0, 0.16 s1, 0.08 s2), converts refined s1 to realized s2 with remake risk (0.58 s2, 0.26 s1, 0.16 s0), and remake-resets from s2 under repeated ordering without a new design (0.60 s1, 0.26 s0, 0.14 s2).
+- **Prior (`D`):** D=(0.73, 0.20, 0.07) starts mostly vague or generic, reflecting the essay's point that most goods are still bulk in-stock items designed by someone else, while leaving meaningful mass on refined and realized states so design readiness must be inferred from previews and deliveries.
+- **Key tradeoff:** Picking in stock is habitual (E[u0]=0.62) and safe but keeps or pulls products back to bulk generic supply; customizing with AI is the design-iteration move from vague ideas and the way to start the next item after delivery; ordering is the conversion move from a refined design to a realized product, but mostly stalls from vague ideas and remake-resets after delivery. Because renders can look buildable before production is feasible (A[o1|s0]=0.26) and delivery glitches can look stalled or preview-like, production readiness must be inferred; u0 is a deliberately disfavored incumbent habit (never policy-argmax on the 231-point grid; policy argmax: u1 154, u2 77, u0 0).
 - **Horizon:** 10 steps
 
 ### Hidden states (`s`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Vague or generic product | The idea is still unformed or defaults to a mass-produced product designed by someone else, made in bulk, and held in inventory. |
-| 1 | Refined custom design | AI visualization and customization have converged on a specific design that is close to a buildable production specification. |
+| 0 | Vague or generic product | The idea is still unformed or defaults to a mass-produced product designed by someone else, made in bulk, and held in inventory; slick AI visuals can make it look closer to buildable than it is. |
+| 1 | Refined custom design | AI visualization and customization have converged on a specific design close to a buildable production specification, though factory routing and supply feasibility are not yet proven. |
 | 2 | Realized one-of-a-kind product | Patterns, supplies, and factory routing are matched and the custom physical product is made and shipped to the customer. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Generic or stalled outcome | The item looks generic or misrouted, the design does not translate into production, or making and shipping stall. |
-| 1 | Fitting design preview | The AI-generated visualization or adjustment looks right to the consumer but no physical one-of-a-kind product has yet been delivered. |
+| 0 | Generic or stalled outcome | The item looks generic or misrouted, the design does not translate into production, or making and shipping stall; a delivery glitch can also look stalled (A[o0\|s2]=0.14). |
+| 1 | Fitting design preview | The AI-generated visualization or adjustment looks right to the consumer but no physical one-of-a-kind product has yet been delivered; a slick render of a vague idea can imitate this (A[o1\|s0]=0.26) and delivery tracking can look preview-like (A[o1\|s2]=0.22). |
 | 2 | Custom product delivered | A one-of-a-kind physical product matching the imagined design arrives quickly after ordering. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Pick in-stock mass-produced item | Choose an existing product designed by someone else that is made in bulk and already held in inventory. |
-| 1 | Visualize and customize with AI | Generate, adjust, and refine the imagined product design with AI until it looks right. |
-| 2 | Order custom make | Send the refined design for pattern and supply generation, factory routing, making, and quick shipment. |
+| 0 | Pick in-stock mass-produced item | Choose an existing product designed by someone else that is made in bulk and already held in inventory; the incumbent habit that keeps or pulls products back to generic bulk supply. |
+| 1 | Visualize and customize with AI | Generate, adjust, and refine the imagined product design with AI until it looks right; turns vague ideas into refined designs, iterates on designs, and begins a fresh iteration after delivery. |
+| 2 | Order custom make | Send the refined design for pattern and supply generation, factory routing, making, and quick shipment; converts refined designs into realized products, mostly stalls from vague ideas, and remake-resets when repeated after delivery. |
 
 ## Interoperability
 
@@ -315,11 +315,10 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not an empirical forecast or a test of whether custom physical products become common in 2027.
-- The model compresses visualization, customization, pattern generation, supply selection, and factory routing into three hidden states and three actions.
-- It does not represent factory capacity, materials costs, returns, shipping logistics, or design intellectual property.
-- Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative mechanism, not estimates fitted to manufacturing or retail data.
-- Picking an in-stock mass-produced item u0 is a deliberately dominated incumbent foil and is never selected on seeds 0-4; ordering from a realized state is intentionally soft because another order or variant can re-enter the design pipeline, and all entries remain illustrative.
-- On the seed-0 rollout normalized belief entropy rises from 0.37 to 0.52 because previews, remakes, and delivery resets are noisy and the one-step policy does not plan future information; the final entropy is reported candidly.
+- The model compresses visualization, customization, pattern generation, supply selection, factory routing, and shipment into three hidden states and three actions, and does not represent factory capacity, materials costs, returns, shipping logistics, design intellectual property, or platform trust.
+- Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative mechanism; they are not estimates fitted to manufacturing or retail data. Render-versus-feasibility confusion (A[o1|s0]=0.26, A[o0|s1]=0.28) and delivery glitches (A[o0|s2]=0.14, A[o1|s2]=0.22) are simplifying illustrative confusions.
+- Picking an in-stock mass-produced item (u0) is a deliberately disfavored incumbent habit and is never policy-argmax on the 231-point grid; ordering from a realized state remake-resets unless a new design is ready, and ordering a vague idea mostly stalls (0.76), reflecting an illustrative reading of the essay's infinite-options loop.
+- Seeds 0-4 are checked at horizon 10 and gamma 16; the seed-0 rollout is one illustrative draw, not a unique optimum; t=0/t=1 worked values are generated from the committed matrices under evidence/worked_examples/M38.json and the manuscript table.
 
 ## Evidence
 

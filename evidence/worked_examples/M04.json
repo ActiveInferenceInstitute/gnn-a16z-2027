@@ -27,158 +27,158 @@
     "observation_index": 0,
     "observation_label": "Verification failures",
     "prior_D": [
-      0.64,
-      0.27,
-      0.09
+      0.56,
+      0.31,
+      0.13
     ],
     "posterior_q0": [
-      0.851711094379425,
-      0.13688214123249054,
-      0.01140684075653553
+      0.7352297902107239,
+      0.23063458502292633,
+      0.03413567319512367
     ],
-    "prior_predictive_expected_preference": -0.6212679999999999,
-    "observed_preference_C_o0": -1.3,
+    "prior_predictive_expected_preference": -0.29283000000000003,
+    "observed_preference_C_o0": -1.25,
     "actions": [
       {
         "index": 0,
         "action_label": "Run AI edit-and-check CAD loop",
         "predicted_next_state": [
-          0.3385551595687866,
-          0.6010646852850914,
-          0.0603802315145731
+          0.25627134628593917,
+          0.630424537807703,
+          0.11330416433513164
         ],
         "predicted_observation": [
-          0.48155745185017584,
-          0.3628410925388336,
-          0.15560153197944165
+          0.38170365034639836,
+          0.4289442657291889,
+          0.1893521323531866
         ],
-        "expected_utility": -0.38798184132626656,
+        "expected_utility": -0.16914215106561784,
         "expected_utility_terms": [
-          -0.6260246874052287,
-          0.043540931104660036,
-          0.19450191497430208
+          -0.47712956293299796,
+          0.04289442657291889,
+          0.26509298529446124
         ],
-        "info_gain": 0.18762461643495393,
+        "info_gain": 0.08351973334148703,
         "info_gain_terms": [
           [
-            0.15822583030363815,
-            -0.044952266676926575,
-            -0.018395990495695867
+            0.06954463182803468,
+            -0.024028493303031837,
+            -0.01766389783716848
           ],
           [
-            -0.07861051833709297,
-            0.11247675014359208,
-            0.0026807829168717574
+            -0.02479940586547864,
+            0.04831608477658178,
+            -0.01698964882616025
           ],
           [
-            -0.008670595970340847,
-            -0.00791020798376868,
-            0.07278083253467686
+            -0.015733227453793706,
+            -0.013531969528010609,
+            0.0784056595505141
           ]
         ],
         "info_gain_by_observation": [
-          0.07094471599620433,
-          0.05961427548289683,
-          0.05706562495585275
+          0.02901199850876233,
+          0.010755621945539334,
+          0.04375211288718536
         ],
-        "neg_efe": -0.20035722489131264,
-        "policy_probability": 0.9088501176004777,
-        "pymdp_neg_efe": -0.20035728812217712,
-        "pymdp_policy_probability": 0.9088498950004578
+        "neg_efe": -0.0856224177241308,
+        "policy_probability": 0.4936850558542029,
+        "pymdp_neg_efe": -0.08562232553958893,
+        "pymdp_policy_probability": 0.49368566274642944
       },
       {
         "index": 1,
         "action_label": "Run simulation and world model",
         "predicted_next_state": [
-          0.6445247660018504,
-          0.2800380448810756,
-          0.07543726548552514
+          0.5204551645368338,
+          0.31123852752149106,
+          0.16830635637044905
         ],
         "predicted_observation": [
-          0.6370479590423405,
-          0.23503271773606538,
-          0.12791939959004522
+          0.43829096084386115,
+          0.3692906961962581,
+          0.1924183913886547
         ],
-        "expected_utility": -0.6400591711391582,
+        "expected_utility": -0.24154888349108403,
         "expected_utility_terms": [
-          -0.8281623467550426,
-          0.028203926128327846,
-          0.15989924948755652
+          -0.5478637010548264,
+          0.03692906961962581,
+          0.26938574794411657
         ],
-        "info_gain": 0.2167267607769754,
+        "info_gain": 0.12440095930840496,
         "info_gain_terms": [
           [
-            0.14972815502414433,
-            -0.05199249696623891,
-            -0.029970940977118585
+            0.09806832716564716,
+            -0.02385985193134734,
+            -0.036542010162598955
           ],
           [
-            -0.06170012788920976,
-            0.11563726447266486,
-            0.010026412277351803
+            -0.026871931278717977,
+            0.047156367106897155,
+            -0.009187677062363751
           ],
           [
-            -0.012521489556658518,
-            -0.004641515098252717,
-            0.10216149949029289
+            -0.026162709585925665,
+            -0.013044157844337372,
+            0.1148446029011517
           ]
         ],
         "info_gain_by_observation": [
-          0.07550653757827605,
-          0.05900325240817323,
-          0.08221697079052612
+          0.04503368630100352,
+          0.010252357331212443,
+          0.06911491567618899
         ],
-        "neg_efe": -0.42333241036218283,
-        "policy_probability": 0.023513291310119724,
-        "pymdp_neg_efe": -0.4233323335647583,
-        "pymdp_policy_probability": 0.023513339459896088
+        "neg_efe": -0.11714792418267907,
+        "policy_probability": 0.2032623317743897,
+        "pymdp_neg_efe": -0.11714795231819153,
+        "pymdp_policy_probability": 0.20326219499111176
       },
       {
         "index": 2,
         "action_label": "Build, measure, and test",
         "predicted_next_state": [
-          0.6761977721750736,
-          0.19247149709612132,
-          0.1313308070972562
+          0.5659343788772822,
+          0.22372867695987225,
+          0.21033699259161948
         ],
         "predicted_observation": [
-          0.6401034722656012,
-          0.2022418402865529,
-          0.15765476381629706
+          0.4408688166037202,
+          0.35185769764631986,
+          0.2072735341787338
         ],
-        "expected_utility": -0.6107970383405238,
+        "expected_utility": -0.22571730313979088,
         "expected_utility_terms": [
-          -0.8321345139452815,
-          0.024269020834386347,
-          0.19706845477037133
+          -0.5510860207546502,
+          0.03518576976463199,
+          0.2901829478502273
         ],
-        "info_gain": 0.25740860503840285,
+        "info_gain": 0.14247624475348813,
         "info_gain_terms": [
           [
-            0.1543681917712058,
-            -0.04235479437165893,
-            -0.037096971155724974
+            0.1046465724161378,
+            -0.017187351027772794,
+            -0.04310213762129629
           ],
           [
-            -0.04270150110216572,
-            0.09451689966474058,
-            0.00045473198959353883
+            -0.01976253427445801,
+            0.03930703361505562,
+            -0.009266502694168299
           ],
           [
-            -0.021849277378150123,
-            -0.004923127471510153,
-            0.15699445309207283
+            -0.032844263254384776,
+            -0.013453663553717738,
+            0.1341390911480926
           ]
         ],
         "info_gain_by_observation": [
-          0.08981741329088996,
-          0.04723897782157151,
-          0.12035221392594139
+          0.05203977488729501,
+          0.00866601903356509,
+          0.08177045083262802
         ],
-        "neg_efe": -0.35338843330212094,
-        "policy_probability": 0.06763659108940252,
-        "pymdp_neg_efe": -0.353388249874115,
-        "pymdp_policy_probability": 0.06763683259487152
+        "neg_efe": -0.08324105838630275,
+        "policy_probability": 0.3030526123714073,
+        "pymdp_neg_efe": -0.08324111998081207,
+        "pymdp_policy_probability": 0.3030521869659424
       }
     ],
     "selected_action_index": 0,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Run AI edit-and-check CAD loop",
-    "max_abs_efe_error": 1.8342800595094744e-07,
-    "max_abs_policy_probability_error": 2.415054689980378e-07,
-    "interpretation": "At t=0 the observation o_0='Verification failures' (C=-1.3000) updates the prior D=(0.6400, 0.2700, 0.0900) to q_0=(0.8517, 0.1369, 0.0114). Action u_0='Run AI edit-and-check CAD loop' has the highest computed policy probability (0.908850), combining EU=-0.387982 and IG=+0.187625 (neg-EFE=-0.200357). The sampled action was the same, u_0='Run AI edit-and-check CAD loop' (policy probability 0.908850). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 9.218454187498448e-08,
+    "max_abs_policy_probability_error": 6.068922265289878e-07,
+    "interpretation": "At t=0 the observation o_0='Verification failures' (C=-1.2500) updates the prior D=(0.5600, 0.3100, 0.1300) to q_0=(0.7352, 0.2306, 0.0341). Action u_0='Run AI edit-and-check CAD loop' has the highest computed policy probability (0.493685), combining EU=-0.169142 and IG=+0.083520 (neg-EFE=-0.085622). The sampled action was the same, u_0='Run AI edit-and-check CAD loop' (policy probability 0.493685). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Verification failures",
     "predicted_next_state": [
-      0.3385551595687866,
-      0.6010646852850914,
-      0.0603802315145731
+      0.25627134628593917,
+      0.630424537807703,
+      0.11330416433513164
     ],
     "predicted_observation": [
-      0.48155745185017584,
-      0.3628410925388336,
-      0.15560153197944165
+      0.38170365034639836,
+      0.4289442657291889,
+      0.1893521323531866
     ],
     "unnormalized_posterior": [
-      0.28438633403778074,
-      0.19234069929122924,
-      0.004830418521165848
+      0.1537628077715635,
+      0.21434434285461904,
+      0.013596499720215796
     ],
     "posterior_q1": [
-      0.5905553593764347,
-      0.3994138156355871,
-      0.01003082498797819
+      0.4028329507250529,
+      0.5615464841902881,
+      0.03562056508465898
     ],
     "pymdp_q1": [
-      0.5905554294586182,
-      0.3994137644767761,
-      0.010030822828412056
+      0.402832955121994,
+      0.5615465044975281,
+      0.0356205552816391
     ],
-    "max_abs_belief_error": 7.0082183500908e-08,
-    "interpretation": "At t=1, action u_0='Run AI edit-and-check CAD loop' predicts p_1=(0.3386, 0.6011, 0.0604); observation o_0='Verification failures' gives unnormalized q_1=(0.2844, 0.1923, 0.0048)/ 0.481557 = (0.5906, 0.3994, 0.0100), matching PyMDP beliefs[1] to max |Δ| = 7.008e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 2.030724000068318e-08,
+    "interpretation": "At t=1, action u_0='Run AI edit-and-check CAD loop' predicts p_1=(0.2563, 0.6304, 0.1133); observation o_0='Verification failures' gives unnormalized q_1=(0.1538, 0.2143, 0.0136)/ 0.381704 = (0.4028, 0.5615, 0.0356), matching PyMDP beliefs[1] to max |Δ| = 2.031e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

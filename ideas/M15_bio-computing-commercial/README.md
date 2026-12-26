@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M15: Bio-Computi
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Sustain and stabilize cultures`, `Validate in drug discovery and testing`, and `Scale toward new architecture`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.175676, 0.761671, 0.0626536)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.870569, 0.0997527, 0.0296785)
 \qquad \text{(M15.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.52, 0.31, 0.17)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.66, 0.22, 0.12)
 \qquad \text{(M15.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.1, 0.25, 2.3)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.2, 0.3, 2.3)
 \qquad \text{(M15.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.38, 0.33, 0.29)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.46, 0.24, 0.3)
 \qquad \text{(M15.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o1` — “Validation signal” (index 1, C = +0.250); the prior is `D = (0.5200, 0.3100, 0.1700)` and the posterior after that observation is `q0 = (0.1757, 0.7617, 0.0627)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.467. Values are copied from [`evidence/worked_examples/M15.json`](../../evidence/worked_examples/M15.json).
+At `t = 0` the observation is `o0` — “Viability failure” (index 0, C = -2.200); the prior is `D = (0.6600, 0.2200, 0.1200)` and the posterior after that observation is `q0 = (0.8706, 0.0998, 0.0297)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.600. Values are copied from [`evidence/worked_examples/M15.json`](../../evidence/worked_examples/M15.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Sustain and stabilize cultures | (0.173, 0.685, 0.142) | (0.208, 0.584, 0.208) | +0.188 | +0.379 | +0.567 | 0.380 | 2.77e-06 | yes (max \|Δ\| = 1.55e-08) |
-| u1 — Validate in drug discovery and testing | (0.242, 0.544, 0.214) | (0.258, 0.487, 0.255) | +0.167 | +0.481 | +0.647 | 0.330 | 8.73e-06 | yes (max \|Δ\| = 1.58e-08) |
-| **u2 — Scale toward new architecture** (selected) | (0.174, 0.239, 0.588) | (0.186, 0.280, 0.533) | +0.905 | +0.478 | +1.383 | 0.290 | 1.0000 | yes (max \|Δ\| = 6.42e-08) |
+| **u0 — Sustain and stabilize cultures** (selected) | (0.338, 0.563, 0.099) | (0.352, 0.524, 0.123) | -0.333 | +0.203 | -0.130 | 0.460 | 0.8232 | yes (max \|Δ\| = 8.65e-08) |
+| u1 — Validate in drug discovery and testing | (0.518, 0.332, 0.149) | (0.423, 0.410, 0.167) | -0.424 | +0.226 | -0.197 | 0.240 | 0.1476 | yes (max \|Δ\| = 1.10e-07) |
+| u2 — Scale toward new architecture | (0.641, 0.196, 0.162) | (0.473, 0.344, 0.182) | -0.518 | +0.206 | -0.312 | 0.300 | 0.0292 | yes (max \|Δ\| = 1.90e-07) |
 
-Highest policy probability at t = 0: u2 — Scale toward new architecture, `q(π=u2) = 1.0000`, with EU = +0.905, IG = +0.478, and neg-EFE = +1.383 (neg-EFE = EU + IG).
-Sampled action at t = 0: u2 — Scale toward new architecture (matches highest-probability action: yes). Max |Δneg-EFE| = 6.42e-08; max |Δq(π)| = 5.65e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u0 — Sustain and stabilize cultures, `q(π=u0) = 0.8232`, with EU = -0.333, IG = +0.203, and neg-EFE = -0.130 (neg-EFE = EU + IG).
+Sampled action at t = 0: u0 — Sustain and stabilize cultures (matches highest-probability action: yes). Max |Δneg-EFE| = 1.90e-07; max |Δq(π)| = 8.65e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u2` (“Scale toward new architecture”) and observation `o0` (“Viability failure”), the predicted next state is `p1 = (0.1739, 0.2386, 0.5875)`, the unnormalized update is `(0.1496, 0.0191, 0.0176)`, and the posterior is `q1 = (0.8029, 0.1024, 0.0946)`. PyMDP's committed `simulation.beliefs[1]` is `(0.8029, 0.1024, 0.0946)`, with maximum absolute error 4.51e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u0` (“Sustain and stabilize cultures”) and observation `o0` (“Viability failure”), the predicted next state is `p1 = (0.3381, 0.5632, 0.0987)`, the unnormalized update is `(0.2164, 0.1239, 0.0118)`, and the posterior is `q1 = (0.6145, 0.3519, 0.0336)`. PyMDP's committed `simulation.beliefs[1]` is `(0.6145, 0.3519, 0.0336)`, with maximum absolute error 2.21e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-A venture or platform lead gating neuron-on-chip investment must estimate tissue maturity without direct access to culture health: viability failures, assay validation signals, and commercial traction each carry noise, and the starting belief is dominated by the fragile-demo state because living cultures can die.
+A venture or platform lead gating neuron-on-chip investment must estimate tissue maturity without direct access to culture health. Viability failures, assay validation signals, and commercial traction each carry noise: living cultures crash even at commercial scale (o[0] 0.12 in s[2]), fragile demos can produce validation signals (0.26) or traction claims (0.10), and viable assays mostly show validation signal (0.74) with rare traction (0.04).
 
 ### Epistemic value
 
-Scaling toward a new architecture is the most informative move on our belief grid, winning the IG comparison at 160 of 231 points (grid mean 0.512 vs 0.499 for validation and 0.395 for sustaining cultures) because its result can land in fragile, viable, or commercial readouts. Validation is the IG leader across 71 mid-maturity points, including pure s1 (0.405 vs 0.383 for sustaining and 0.330 for scaling), while sustaining cultures never tops IG anywhere on the grid (0/231); its role is purely pragmatic survival at s0.
+Sustaining, validation, and scaling produce different viability and traction readouts; scaling tests whether a viable assay converts, validation tests commercial usefulness, and maintenance reveals durability. Exact information-gain rankings are recomputed from these matrices in evidence rather than assumed, and maintenance can be pragmatically required even when it is not the most informative probe.
 
 ### Pragmatic value
 
-Under C = (-2.1, 0.25, 2.3), sustaining cultures is the only move with positive EU at pure fragile s0 (0.187 vs -0.935 for scaling and -1.088 for validation) because it keeps tissue alive long enough to mature. Scaling converts viable s1 into commercial traction (EU 1.349 at pure s1), and validation holds s2 through contracts and revenue (EU 1.083 at pure s2). The prior D leaves sustaining (0.451) and scaling (0.546) close, so the opening observation resolves the route.
+C = (-2.2, 0.3, 2.3) prefers commercial traction o[2] over validation signal o[1] over viability failure o[0]. Sustaining and stabilizing cultures u[0] is the pragmatic survival move from fragile s[0], scaling toward a new architecture u[2] is the pragmatic conversion move from viable s[1], and validation in drug discovery u[1] is the pragmatic sustaining move from commercial s[2]; the habit prior E = (0.46, 0.24, 0.30) tilts toward sustaining cultures.
 
 ### Policy reading
 
-Design intent is a validation gate: stabilize fragile cultures, scale once a viable large-scale assay is evident, and validate to preserve commercial traction, returning to culture work if viability slips. The seed-0 run yields u0=3, u1=4, u2=5 over trace 2-0-2-1-1-0-2-1-1-2-0-2, with mean chosen EU 0.855 and IG 0.398, so every gate action is used. Seed 4 begins without the fragile state and leans on validation, a belief-contingent shift rather than a collapse; remaining stuck in maintenance without scale-up or scaling from a fragile base would signal failed inference.
+The intended policy is a validation gate: sustain fragile cultures, scale once a viable large-scale assay is evident, and validate to preserve commercial traction while returning to culture work if viability slips; scaling from a fragile base or maintaining cultures forever without scale-up are the diagnostic failure modes. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M15.json and the manuscript table.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent is a validation gate: stabilize fragile cultures, scale once a via
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Sustain and stabilize cultures = 3; u1 Validate in drug discovery and testing = 4; u2 Scale toward new architecture = 5 |
+| Action counts (seed 0) | u0 Sustain and stabilize cultures = 3; u1 Validate in drug discovery and testing = 3; u2 Scale toward new architecture = 6 |
 | Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.981 |
-| Max single-action share | 0.417 |
-| Preference gain | +0.983 |
-| Mean chosen expected utility (EU) | 0.855 |
-| Mean chosen information gain (IG) | 0.398 |
-| Mean chosen neg-EFE | 1.253 |
-| Policy entropy (normalized mean) | 0.052 |
-| Belief entropy, initial → final | 0.625 → 0.230 (reduction +0.395) |
-| EFE recomputation max abs error | 1.79e-07 |
+| Normalized action entropy | 0.946 |
+| Max single-action share | 0.500 |
+| Preference gain | +0.192 |
+| Mean chosen expected utility (EU) | 0.137 |
+| Mean chosen information gain (IG) | 0.276 |
+| Mean chosen neg-EFE | 0.413 |
+| Policy entropy (normalized mean) | 0.610 |
+| Belief entropy, initial → final | 0.414 → 0.791 (reduction -0.377) |
+| EFE recomputation max abs error | 2.78e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.417 ≤ 0.8); preference-gain check met (PG +0.983 > 0); EFE-consistency check met (max |Δneg-EFE| 1.79e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +0.192 > 0); EFE-consistency check met (max |Δneg-EFE| 2.78e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,11 +161,11 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 2 | 3 |
-| Max single-action share (behavioral criterion) | 0.750 (met) | 0.417 (met) |
-| Normalized action entropy | 0.512 | 0.981 |
-| Preference gain (raw nats) | +0.774 | +0.983 |
-| Mean chosen EU (raw nats) | 0.480 | 0.855 |
-| Mean chosen IG | 0.313 | 0.398 |
+| Max single-action share (behavioral criterion) | 0.750 (met) | 0.500 (met) |
+| Normalized action entropy | 0.512 | 0.946 |
+| Preference gain (raw nats) | +0.774 | +0.192 |
+| Mean chosen EU (raw nats) | 0.480 | 0.137 |
+| Mean chosen IG | 0.313 | 0.276 |
 
 Per-model analysis: [`evidence/active_inference/M15.json`](../../evidence/active_inference/M15.json). Recomputed from `evidence/models/M15/extracted.json`, `evidence/models/M15/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M15.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.512–0.981 (mean 0.835); preference gain +0.983–+2.254 (mean +1.389); max action share 0.417–0.750 (mean 0.550).
+Across seeds 0–4: distinct actions 2–3 (mean 2.600); normalized action entropy 0.631–0.946 (mean 0.765); preference gain +0.192–+1.692 (mean +0.942); max action share 0.500–0.583 (mean 0.533).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 3 / 4 / 5 | 3 | 0.981 | +0.983 | 0.417 | met |
-| 1 | 2 / 3 / 7 | 3 | 0.873 | +1.008 | 0.583 | met |
-| 2 | 2 / 7 / 3 | 3 | 0.873 | +1.521 | 0.583 | met |
-| 3 | 2 / 5 / 5 | 3 | 0.936 | +1.179 | 0.417 | met |
-| 4 | 0 / 9 / 3 | 2 | 0.512 | +2.254 | 0.750 | met |
+| 0 | 3 / 3 / 6 | 3 | 0.946 | +0.192 | 0.500 | met |
+| 1 | 4 / 1 / 7 | 3 | 0.808 | +1.150 | 0.583 | met |
+| 2 | 6 / 0 / 6 | 2 | 0.631 | +0.900 | 0.500 | met |
+| 3 | 4 / 1 / 7 | 3 | 0.808 | +0.775 | 0.583 | met |
+| 4 | 6 / 0 / 6 | 2 | 0.631 | +1.692 | 0.500 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Sustain and stabilize cultures | u1 — Validate in drug discovery and testing | u2 — Scale toward new architecture |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 64 (27.7%) | 43 (18.6%) | 124 (53.7%) |
-| Best-IG grid points | 0 | 71 | 160 |
-| Observed seed-0 action counts | 3 | 4 | 5 |
+| Policy-argmax grid points (of 231) | 69 (29.9%) | 75 (32.5%) | 87 (37.7%) |
+| Best-IG grid points | 12 | 190 | 29 |
+| Observed seed-0 action counts | 3 | 3 | 6 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.913); grid-optimal actions: u0 (Sustain and stabilize cultures), u1 (Validate in drug discovery and testing), u2 (Scale toward new architecture); observed seed-0 actions: u0 (Sustain and stabilize cultures), u1 (Validate in drug discovery and testing), u2 (Scale toward new architecture); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.996); grid-optimal actions: u0 (Sustain and stabilize cultures), u1 (Validate in drug discovery and testing), u2 (Scale toward new architecture); observed seed-0 actions: u0 (Sustain and stabilize cultures), u1 (Validate in drug discovery and testing), u2 (Scale toward new architecture); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,9 +203,9 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.221 | 0.223 | +0.002 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.594 | 0.672 | +0.077 |
-| Preference range `max C - min C` (raw nats) | 3.500 | 4.400 | +0.900 |
+| Normalized preference gain `PG / range(C)` | 0.221 | 0.043 | -0.179 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.594 | 0.519 | -0.075 |
+| Preference range `max C - min C` (raw nats) | 3.500 | 4.500 | +1.000 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -247,11 +247,11 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** A bio-computing platform or venture lead deciding whether to sustain and stabilize cultures, validate in drug discovery, or scale toward a new computing architecture.
-- **Preference (`C`):** C = (-2.1, 0.25, 2.3) favors commercial validation: o2 (commercial traction) is most preferred, o1 (validation signal) next, and o0 (viability failure) least preferred.
-- **Dynamics (`B`):** B encodes action-conditioned viability and traction. u0 sustain and stabilize cultures matures fragile s0 into viable s1 (next s1 0.76), holds s1 (0.68), but cannot hold commercial s2 (next s1 0.54, s2 0.28). u1 validate in drug discovery is premature from s0 (stays s0 0.74), sustains s1 (0.64), and keeps s2 alive through contracts and revenue (next s2 0.58, s1 0.34). u2 scale toward a new architecture mostly fails from s0 (stays s0 0.68), converts s1 strongly to s2 (0.72), and erodes s2 when repeated without maintenance (next s2 0.40, s1 0.46).
-- **Prior (`D`):** D = (0.52, 0.31, 0.17) starts mostly in the fragile tissue-demo state, reflecting the essay's warning that living things die and that bio-computing is only now approaching first commercial traction.
-- **Key tradeoff:** Investing in microfluidics and bio-manufacturing to keep fragile tissue alive, and in drug-discovery validation, versus scaling toward a transistor-supplanting architecture before viability is proven; the silicon fallback is an outside option rather than a modeled action because the essay's decision is whether and how far to push the bio-computing gate.
+- **Decision maker:** A bio-computing platform or venture lead deciding whether to sustain and stabilize neuron cultures, validate them in drug discovery and testing, or scale toward a new computing architecture.
+- **Preference (`C`):** C = (-2.2, 0.3, 2.3) favors commercial validation: o[2] (commercial traction) is most preferred, o[1] (validation signal) next, and o[0] (viability failure) least preferred.
+- **Dynamics (`B`):** B encodes action-conditioned viability and traction. Sustaining cultures u[0] matures fragile s[0] toward viable s[1] (next s1=0.56, s0=0.36, s2=0.08), holds viable s[1] (s1=0.64, s0=0.20, s2=0.16), and maintains commercial s[2] modestly (s2=0.44, s1=0.40, s0=0.16). Validation u[1] is premature from fragile s[0] (s0=0.58, s1=0.32, s2=0.10), converts viable s[1] toward commercial traction (s2=0.46, s1=0.40, s0=0.14), and sustains commercial s[2] through contracts and revenue (s2=0.42, s1=0.46, s0=0.12). Scaling u[2] backfires on fragile s[0] (s0=0.72, s1=0.18, s2=0.10), converts viable s[1] strongly to s[2] (s2=0.66, s1=0.26, s0=0.08), and erodes s[2] when repeated without maintenance (s2=0.32, s1=0.46, s0=0.22).
+- **Prior (`D`):** D = (0.66, 0.22, 0.12) starts mostly in the fragile tissue-demo state, reflecting the essay's warning that living things die and that bio-computing is only now approaching first commercial traction.
+- **Key tradeoff:** Investing in microfluidics and bio-manufacturing to keep fragile tissue alive versus scaling toward a transistor-supplanting architecture before viability is proven, or validating drug-discovery applications before cultures are durable; living cultures can crash at any stage.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -260,23 +260,23 @@ model card is the structured summary from `section.yaml`.
 | ---: | --- | --- |
 | 0 | Fragile tissue demo | Neurons grow on chips but cultures are short-lived and microfluidics and bio-manufacturing are immature. |
 | 1 | Viable large-scale assay | Tissue samples exceeding 100M neurons remain viable long enough to serve drug discovery and testing. |
-| 2 | Commercial bio-computing architecture | Bio-computing achieves commercial traction and a credible path to a new computing architecture. |
+| 2 | Commercial bio-computing architecture | Bio-computing achieves commercial traction and a credible path to a new computing architecture, while still requiring operational maintenance. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Viability failure | Tissue dies or oxidation and manufacturing limits prevent sustained operation. |
-| 1 | Validation signal | Viable neuron cultures produce useful assay results and early commercial traction in drug discovery and testing. |
-| 2 | Commercial traction | Demonstrated commercial deployment or credible progress toward a transistor-supplanting architecture. |
+| 0 | Viability failure | Tissue dies or oxidation and manufacturing limits prevent sustained operation; still possible at commercial scale. |
+| 1 | Validation signal | Viable neuron cultures produce useful assay results and early commercial traction; short-lived demos can also produce a signal. |
+| 2 | Commercial traction | Demonstrated commercial deployment or credible progress toward a transistor-supplanting architecture; claims can run ahead of durable tissue. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Sustain and stabilize cultures | Invest in microfluidics and bio-manufacturing to keep neuron cultures alive and mature fragile demos into viable assays. |
-| 1 | Validate in drug discovery and testing | Advance neuron-on-chip tissue assays into drug discovery and testing applications. |
-| 2 | Scale toward new architecture | Invest in scaling bio-computing toward a general transistor-supplanting architecture. |
+| 0 | Sustain and stabilize cultures | Invest in microfluidics and bio-manufacturing to keep neuron cultures alive and mature fragile demos into viable assays; cannot grow commercial traction by itself. |
+| 1 | Validate in drug discovery and testing | Advance neuron-on-chip tissue assays into drug discovery and testing contracts; premature from fragile demos but sustains commercial revenue once traction exists. |
+| 2 | Scale toward new architecture | Invest in scaling bio-computing toward a general transistor-supplanting architecture; converts viable assays but backfires on fragile cultures and erodes without maintenance. |
 
 ## Interoperability
 
@@ -312,10 +312,10 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- Illustrative 3x3x3 POMDP of the bio-computing validation gate, not an empirical forecast of tissue viability, commercial adoption, or silicon replacement; seeds 0-4 pass the recorded behavioral, preference-gain, and EFE-consistency checks.
+- Illustrative 3x3x3 POMDP of the bio-computing validation gate, not an empirical forecast of tissue viability, commercial adoption, or silicon replacement.
 - Microfluidics, bio-manufacturing, viability, and commercial traction are compressed into three states and actions; the 80-year history and 100M-neuron claim are not modeled numerically.
 - All parameter values are illustrative priors, not fitted to biological or market data; the silicon fallback is an outside option rather than a fourth action.
-- Sustaining cultures is deliberately not IG-maximal anywhere on the simplex even though it is pragmatically necessary from s0; epistemic prose follows the computed grid ranking rather than an intuition that maintenance is the probe.
+- In this v4 redesign, A, B, C, D, and E are hand-set illustrative priors: viability failures persist at commercial scale, maintenance supports survival but cannot create traction by itself, and scaling erodes commercial architecture without maintenance; recorded evidence covers generated rollouts and worked examples.
 
 ## Evidence
 

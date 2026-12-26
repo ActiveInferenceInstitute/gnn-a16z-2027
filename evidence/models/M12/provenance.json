@@ -1,7 +1,7 @@
 {
   "code": "M12",
   "model_file": "ideas/M12_agents-close-intro-gap/model.gnn.md",
-  "model_file_sha256": "31d97f1f74d1daf502360bbc9ae3ce0fb5596f5cbbbe17925e11471a355a5e63",
+  "model_file_sha256": "1eca5e7490aac0332b1d1bf257003961944c087d5d4621b0e6bd9af142f3906a",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Mutual-Consent_Introduction_Agent_pymdp.py",
-    "artifact_sha256": "135bf8c434a0110d00f7702d9044b348c71f539e33463863be191ccaa52c654c",
+    "artifact_sha256": "d74b69774e616df6626545eedd5386fd65145d02063b5b8bf12600e05e7c3a3d",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.389,
-    "artifact_sha256": "135bf8c434a0110d00f7702d9044b348c71f539e33463863be191ccaa52c654c",
+    "runtime_seconds": 2.3378,
+    "artifact_sha256": "d74b69774e616df6626545eedd5386fd65145d02063b5b8bf12600e05e7c3a3d",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

@@ -24,204 +24,204 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Early engagement signal",
+    "observation_index": 0,
+    "observation_label": "Weak demand signal",
     "prior_D": [
-      0.62,
-      0.24,
+      0.6,
+      0.26,
       0.14
     ],
     "posterior_q0": [
-      0.3401920199394226,
-      0.5925925970077515,
-      0.06721536815166473
+      0.7870836853981018,
+      0.20114362239837646,
+      0.011772614903748035
     ],
-    "prior_predictive_expected_preference": -0.6585199999999999,
-    "observed_preference_C_o0": 0.2,
+    "prior_predictive_expected_preference": -0.7673200000000001,
+    "observed_preference_C_o0": -2.1,
     "actions": [
       {
         "index": 0,
         "action_label": "Pitch labs directly",
         "predicted_next_state": [
-          0.168449923992157,
-          0.6641426515579224,
-          0.16740740954875946
+          0.3014395987056196,
+          0.5287789697013796,
+          0.1697813542932272
         ],
         "predicted_observation": [
-          0.2327412824094296,
-          0.5285717342972756,
-          0.23868696839213374
+          0.4868502807676793,
+          0.33391400042884056,
+          0.17923564150370658
         ],
-        "expected_utility": 0.06986832514643669,
+        "expected_utility": -0.4431866139391812,
         "expected_utility_terms": [
-          -0.4654825648188592,
-          0.10571434685945512,
-          0.42963654310584076
+          -1.0223855896121266,
+          0.16695700021442028,
+          0.4122419754585251
         ],
-        "info_gain": 0.285340640467039,
+        "info_gain": 0.21585163624960757,
         "info_gain_terms": [
           [
-            0.15889979671151738,
-            -0.032207752485099425,
-            -0.013955823954530771
+            0.11082218097500271,
+            -0.03548352398850195,
+            -0.019792948674421357
           ],
           [
-            -0.04726032821379674,
-            0.14779321336642343,
-            -0.04960579234423804
+            -0.013798947852904355,
+            0.07791969834699285,
+            -0.03412421096485761
           ],
           [
-            -0.01287283004966544,
-            -0.031136950304826543,
-            0.16568710774125517
+            -0.0193205547729922,
+            -0.012284638474138892,
+            0.16191458165542838
           ]
         ],
         "info_gain_by_observation": [
-          0.0987666384480552,
-          0.08444851057649747,
-          0.10212549144248637
+          0.07770267834910616,
+          0.030151535884352005,
+          0.10799742201614941
         ],
-        "neg_efe": 0.3552089656134757,
-        "policy_probability": 0.0024855742198782,
-        "pymdp_neg_efe": 0.35520899295806885,
-        "pymdp_policy_probability": 0.00248557492159307
+        "neg_efe": -0.22733497768957361,
+        "policy_probability": 0.5590354763493761,
+        "pymdp_neg_efe": -0.227335125207901,
+        "pymdp_policy_probability": 0.5590348243713379
       },
       {
         "index": 1,
         "action_label": "Extend originals format",
         "predicted_next_state": [
-          0.23534978136420254,
-          0.32507543891668317,
-          0.4395747648179531
+          0.5180356104671955,
+          0.28152705593034627,
+          0.20043725630268455
         ],
         "predicted_observation": [
-          0.2510621291533113,
-          0.3332507481127977,
-          0.41568710783272983
+          0.543592084707506,
+          0.2624974574783817,
+          0.1939103805143386
         ],
-        "expected_utility": 0.31276268541485075,
+        "expected_utility": -0.564300773963593,
         "expected_utility_terms": [
-          -0.5021242583066226,
-          0.06665014962255954,
-          0.7482367940989137
+          -1.1415433778857627,
+          0.13124872873919086,
+          0.4459938751829787
         ],
-        "info_gain": 0.40601862534893063,
+        "info_gain": 0.25324735980807755,
         "info_gain_terms": [
           [
-            0.20809696344369946,
-            -0.027628986946877244,
-            -0.027332416575036305
+            0.14590677216966577,
+            -0.04103402184354879,
+            -0.03646094805135398
           ],
           [
-            -0.026580808062725902,
-            0.18030514855702892,
-            -0.04952870757868617
+            -0.02162336418919542,
+            0.07264894159863135,
+            -0.01994043663351128
           ],
           [
-            -0.035466593830010246,
-            -0.05337114123574137,
-            0.2375251675772794
+            -0.023913929685961687,
+            -0.002444356309193155,
+            0.18010870275254473
           ]
         ],
         "info_gain_by_observation": [
-          0.14604956155096332,
-          0.0993050203744103,
-          0.16066404342355692
+          0.10036947829450867,
+          0.029170563445889402,
+          0.12370731806767947
         ],
-        "neg_efe": 0.7187813107637814,
-        "policy_probability": 0.9917900944759237,
-        "pymdp_neg_efe": 0.7187812924385071,
-        "pymdp_policy_probability": 0.9917900562286377
+        "neg_efe": -0.31105341415551546,
+        "policy_probability": 0.20503694619881935,
+        "pymdp_neg_efe": -0.3110535144805908,
+        "pymdp_policy_probability": 0.20503683388233185
       },
       {
         "index": 2,
         "action_label": "Collaborate with MTS",
         "predicted_next_state": [
-          0.3391495019197464,
-          0.3455967065691948,
-          0.3152537766098976
+          0.41116041006520393,
+          0.40710390478372577,
+          0.18173560785129667
         ],
         "predicted_observation": [
-          0.32868283924758435,
-          0.34722907776236533,
-          0.3240880680888891
+          0.5170596964439378,
+          0.29848736377377066,
+          0.18445286248251797
         ],
-        "expected_utility": -0.004561340382695192,
+        "expected_utility": -0.5123400969355927,
         "expected_utility_terms": [
-          -0.6573656784951687,
-          0.06944581555247308,
-          0.5833585225600004
+          -1.0858253625322694,
+          0.14924368188688533,
+          0.4242415837097913
         ],
-        "info_gain": 0.41594284060511144,
+        "info_gain": 0.2353991704409436,
         "info_gain_terms": [
           [
-            0.22861271116150667,
-            -0.04204427765574731,
-            -0.03432201231401594
+            0.13185328700832627,
+            -0.04102090074319871,
+            -0.027705206633926154
           ],
           [
-            -0.04129297235654866,
-            0.1814631083132848,
-            -0.04061182998847117
+            -0.021897568987918864,
+            0.08099311398248424,
+            -0.02720650344985106
           ],
           [
-            -0.0296822506478343,
-            -0.040090167938314075,
-            0.23391053203125145
+            -0.021227948705788282,
+            -0.008053917035733348,
+            0.16966481500654954
           ]
         ],
         "info_gain_by_observation": [
-          0.1576374881571237,
-          0.09932866271922342,
-          0.15897668972876433
+          0.08872776931461912,
+          0.03191829620355218,
+          0.11475310492277233
         ],
-        "neg_efe": 0.41138150022241626,
-        "policy_probability": 0.0057243313041980244,
-        "pymdp_neg_efe": 0.4113815128803253,
-        "pymdp_policy_probability": 0.005724331829696894
+        "neg_efe": -0.2769409264946491,
+        "policy_probability": 0.23592757745180448,
+        "pymdp_neg_efe": -0.27694082260131836,
+        "pymdp_policy_probability": 0.23592832684516907
       }
     ],
-    "selected_action_index": 1,
-    "selected_action_label": "Extend originals format",
+    "selected_action_index": 0,
+    "selected_action_label": "Pitch labs directly",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 1,
-    "highest_policy_probability_action_label": "Extend originals format",
-    "max_abs_efe_error": 2.734459314535087e-08,
-    "max_abs_policy_probability_error": 3.824728600498872e-08,
-    "interpretation": "At t=0 the observation o_1='Early engagement signal' (C=+0.2000) updates the prior D=(0.6200, 0.2400, 0.1400) to q_0=(0.3402, 0.5926, 0.0672). Action u_1='Extend originals format' has the highest computed policy probability (0.991790), combining EU=+0.312763 and IG=+0.406019 (neg-EFE=+0.718781). The sampled action was the same, u_1='Extend originals format' (policy probability 0.991790). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Pitch labs directly",
+    "max_abs_efe_error": 1.475183273869085e-07,
+    "max_abs_policy_probability_error": 7.49393364585238e-07,
+    "interpretation": "At t=0 the observation o_0='Weak demand signal' (C=-2.1000) updates the prior D=(0.6000, 0.2600, 0.1400) to q_0=(0.7871, 0.2011, 0.0118). Action u_0='Pitch labs directly' has the highest computed policy probability (0.559035), combining EU=-0.443187 and IG=+0.215852 (neg-EFE=-0.227335). The sampled action was the same, u_0='Pitch labs directly' (policy probability 0.559035). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
-    "action_index": 1,
-    "action_label": "Extend originals format",
+    "action_index": 0,
+    "action_label": "Pitch labs directly",
     "observation_index": 0,
     "observation_label": "Weak demand signal",
     "predicted_next_state": [
-      0.23534978136420254,
-      0.32507543891668317,
-      0.4395747648179531
+      0.3014395987056196,
+      0.5287789697013796,
+      0.1697813542932272
     ],
     "predicted_observation": [
-      0.2510621291533113,
-      0.3332507481127977,
-      0.41568710783272983
+      0.4868502807676793,
+      0.33391400042884056,
+      0.17923564150370658
     ],
     "unnormalized_posterior": [
-      0.183572829464078,
-      0.04551056144833565,
-      0.021978738240897657
+      0.23512288699038328,
+      0.24323832606263462,
+      0.008489067714661359
     ],
     "posterior_q1": [
-      0.7311848668023487,
-      0.18127210823000944,
-      0.08754302496764187
+      0.4829470091290383,
+      0.4996162797299604,
+      0.017436711141001208
     ],
     "pymdp_q1": [
-      0.7311848998069763,
-      0.18127211928367615,
-      0.08754300326108932
+      0.4829469919204712,
+      0.4996163249015808,
+      0.017436709254980087
     ],
-    "max_abs_belief_error": 3.3004627586485924e-08,
-    "interpretation": "At t=1, action u_1='Extend originals format' predicts p_1=(0.2353, 0.3251, 0.4396); observation o_0='Weak demand signal' gives unnormalized q_1=(0.1836, 0.0455, 0.0220)/ 0.251062 = (0.7312, 0.1813, 0.0875), matching PyMDP beliefs[1] to max |Δ| = 3.300e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 4.5171620388639866e-08,
+    "interpretation": "At t=1, action u_0='Pitch labs directly' predicts p_1=(0.3014, 0.5288, 0.1698); observation o_0='Weak demand signal' gives unnormalized q_1=(0.2351, 0.2432, 0.0085)/ 0.486850 = (0.4829, 0.4996, 0.0174), matching PyMDP beliefs[1] to max |Δ| = 4.517e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

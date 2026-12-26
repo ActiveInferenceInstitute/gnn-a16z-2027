@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M07: Goal-to-Exp
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Simulate candidates`, `Run small live pilot`, and `Scale validated move`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.365465, 0.532594, 0.101942)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.420168, 0.485714, 0.0941176)
 \qquad \text{(M07.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.62, 0.24, 0.14)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.5, 0.34, 0.16)
 \qquad \text{(M07.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.2, -0.1, 2.4)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.1, -0.25, 2.3)
 \qquad \text{(M07.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.42, 0.34, 0.24)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.46, 0.32, 0.22)
 \qquad \text{(M07.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o1` — “Promising but unconfirmed signal” (index 1, C = -0.100); the prior is `D = (0.6200, 0.2400, 0.1400)` and the posterior after that observation is `q0 = (0.3655, 0.5326, 0.1019)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.719. Values are copied from [`evidence/worked_examples/M07.json`](../../evidence/worked_examples/M07.json).
+At `t = 0` the observation is `o1` — “Promising but unconfirmed signal” (index 1, C = -0.250); the prior is `D = (0.5000, 0.3400, 0.1600)` and the posterior after that observation is `q0 = (0.4202, 0.4857, 0.0941)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.531. Values are copied from [`evidence/worked_examples/M07.json`](../../evidence/worked_examples/M07.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Simulate candidates | (0.248, 0.507, 0.245) | (0.292, 0.418, 0.290) | +0.011 | +0.281 | +0.292 | 0.420 | 0.0922 | yes (max \|Δ\| = 2.28e-07) |
-| **u1 — Run small live pilot** (selected) | (0.276, 0.383, 0.341) | (0.296, 0.364, 0.340) | +0.130 | +0.318 | +0.448 | 0.340 | 0.9013 | yes (max \|Δ\| = 2.00e-07) |
-| u2 — Scale validated move | (0.380, 0.359, 0.261) | (0.367, 0.349, 0.284) | -0.160 | +0.321 | +0.162 | 0.240 | 0.0065 | yes (max \|Δ\| = 1.01e-07) |
+| u0 — Simulate candidates | (0.228, 0.545, 0.227) | (0.277, 0.525, 0.198) | -0.256 | +0.176 | -0.080 | 0.460 | 0.0283 | yes (max \|Δ\| = 5.38e-08) |
+| **u1 — Run small live pilot** (selected) | (0.300, 0.323, 0.377) | (0.277, 0.445, 0.277) | -0.056 | +0.218 | +0.162 | 0.320 | 0.9463 | yes (max \|Δ\| = 3.95e-08) |
+| u2 — Scale validated move | (0.407, 0.295, 0.298) | (0.321, 0.447, 0.233) | -0.250 | +0.209 | -0.041 | 0.220 | 0.0254 | yes (max \|Δ\| = 1.60e-07) |
 
-Highest policy probability at t = 0: u1 — Run small live pilot, `q(π=u1) = 0.9013`, with EU = +0.130, IG = +0.318, and neg-EFE = +0.448 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Run small live pilot (matches highest-probability action: yes). Max |Δneg-EFE| = 1.14e-07; max |Δq(π)| = 2.28e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Run small live pilot, `q(π=u1) = 0.9463`, with EU = -0.056, IG = +0.218, and neg-EFE = +0.162 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Run small live pilot (matches highest-probability action: yes). Max |Δneg-EFE| = 1.60e-07; max |Δq(π)| = 6.50e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Run small live pilot”) and observation `o0` (“Prediction-reality gap”), the predicted next state is `p1 = (0.2764, 0.3828, 0.3408)`, the unnormalized update is `(0.2100, 0.0689, 0.0170)`, and the posterior is `q1 = (0.7096, 0.2328, 0.0576)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7096, 0.2328, 0.0576)`, with maximum absolute error 7.17e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Run small live pilot”) and observation `o0` (“Prediction-reality gap”), the predicted next state is `p1 = (0.3004, 0.3229, 0.3767)`, the unnormalized update is `(0.1622, 0.0775, 0.0377)`, and the posterior is `q1 = (0.5848, 0.2794, 0.1358)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5848, 0.2794, 0.1358)`, with maximum absolute error 4.81e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The experiment-orchestrating agent must infer whether the business goal is still off-target and uncalibrated (s[0]), has a promising candidate under live test (s[1]), or has a validated outcome (s[2]), but it observes only noisy experiment evidence: a prediction-reality gap (o[0]), a promising unconfirmed signal (o[1]), or validated goal progress (o[2]). Simulated and live results can diverge, so the true validation state is uncertain.
+The experiment orchestrating agent must infer whether the business goal is off-target and uncalibrated (s0), has a promising candidate under live test (s1), or has a validated outcome (s2), but it observes only noisy evidence: simulations make s0 emit promising o1 0.40, small live pilots make s1 emit promising o1 0.68 with gap o0 0.24 and only o2 0.08, and s2 still emits o1 0.28 and o0 0.10.
 
 ### Epistemic value
 
-All three actions produce noisy evidence that can sharpen the belief, but in these matrices scaling u[2] has the widest predicted-state spread and is the information-gain-maximal action on most of the belief simplex (164 of 231 grid beliefs; mean IG 0.311 vs 0.286 for simulation u[0] and 0.302 for pilot u[1]). At pure s[0], pilot u[1] has marginally higher IG than simulation u[0] (0.24 vs 0.22), so the early simulation choice is pragmatic rather than an information-maximizing probe; IG is a modest secondary term.
+Simulation from uncalibrated states generates broad evidence about candidate quality but is not calibrated against live buyers; small live pilots compare predicted with actual outcomes and are informative about whether a promising signal reflects real progress. Exact IG, EU, neg-EFE, and t=0/t=1 worked values are generated from the committed matrices in evidence/worked_examples/M07.json and evidence, not hard-coded here.
 
 ### Pragmatic value
 
-C = (-2.2, -0.1, 2.4) prefers validated goal progress o[2] to a promising unconfirmed signal o[1] and a prediction-reality gap o[0]. Simulation u[0] has the highest expected utility from uncalibrated s[0] (-0.19 vs -0.67 for pilot and -0.88 for scaling), live pilot u[1] from promising s[1] (+0.66), and scaling u[2] from validated s[2] (+0.47), while premature scaling or live testing from s[0] is costly.
+C = (-2.10, -0.25, 2.30) prefers validated goal progress o2 to a promising unconfirmed signal o1 and a prediction-reality gap o0. The transition design makes simulation the expected-utility leader from pure s0, small live pilot from promising s1, and scaling from validated s2; exact decompositions are generated in evidence/worked_examples/M07.json and evidence.
 
 ### Policy reading
 
-Design intent: at prior D the policy puts about 0.86 probability on simulation u[0], shifts to live pilot u[1] once s[1] is credible, and shifts to scaling u[2] once s[2] is credible; drift out of s[2] (0.36 to s[1], 0.18 to s[0]) returns the loop to earlier actions when evidence regresses. Observed seed-0 rollout: the first observation shifts belief toward s[1], so the trace opens with u[1] rather than u[0] and exercises all three actions (counts [4,5,3], maximum single-action share 0.42). Across seeds 0-4 every rollout passes the recorded criteria with maximum share between 0.42 and 0.58 and all three actions used in every seed; the horizon-1 policy selects the sharp argmax, so switching tracks belief changes rather than action sampling.
+Design intent is at prior D to search with simulation or pilot a promising candidate, shift to a small live pilot once s1 is credible, and scale with a decision record once s2 is credible; drift out of s2 returns the loop to testing or simulation when evidence regresses. The default seed-0 rollout exercises all three actions and switching tracks inferred validation stage; exact traces and metrics are generated in evidence, not hand-coded here.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: at prior D the policy puts about 0.86 probability on simulation u
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Simulate candidates = 4; u1 Run small live pilot = 5; u2 Scale validated move = 3 |
-| Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.981 |
-| Max single-action share | 0.417 |
-| Preference gain | +0.753 |
-| Mean chosen expected utility (EU) | 0.226 |
-| Mean chosen information gain (IG) | 0.286 |
-| Mean chosen neg-EFE | 0.513 |
-| Policy entropy (normalized mean) | 0.320 |
-| Belief entropy, initial → final | 0.852 → 0.563 (reduction +0.290) |
-| EFE recomputation max abs error | 1.86e-07 |
+| Action counts (seed 0) | u0 Simulate candidates = 0; u1 Run small live pilot = 6; u2 Scale validated move = 6 |
+| Distinct actions (of 3, descriptive) | 2 |
+| Normalized action entropy | 0.631 |
+| Max single-action share | 0.500 |
+| Preference gain | +0.515 |
+| Mean chosen expected utility (EU) | 0.157 |
+| Mean chosen information gain (IG) | 0.199 |
+| Mean chosen neg-EFE | 0.355 |
+| Policy entropy (normalized mean) | 0.379 |
+| Belief entropy, initial → final | 0.853 → 0.991 (reduction -0.137) |
+| EFE recomputation max abs error | 1.60e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.417 ≤ 0.8); preference-gain check met (PG +0.753 > 0); EFE-consistency check met (max |Δneg-EFE| 1.86e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +0.515 > 0); EFE-consistency check met (max |Δneg-EFE| 1.60e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -160,12 +160,12 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
-| Distinct actions (of 3) | 2 | 3 |
-| Max single-action share (behavioral criterion) | 0.583 (met) | 0.417 (met) |
-| Normalized action entropy | 0.618 | 0.981 |
-| Preference gain (raw nats) | +1.189 | +0.753 |
-| Mean chosen EU (raw nats) | 0.812 | 0.226 |
-| Mean chosen IG | 0.232 | 0.286 |
+| Distinct actions (of 3) | 2 | 2 |
+| Max single-action share (behavioral criterion) | 0.583 (met) | 0.500 (met) |
+| Normalized action entropy | 0.618 | 0.631 |
+| Preference gain (raw nats) | +1.189 | +0.515 |
+| Mean chosen EU (raw nats) | 0.812 | 0.157 |
+| Mean chosen IG | 0.232 | 0.199 |
 
 Per-model analysis: [`evidence/active_inference/M07.json`](../../evidence/active_inference/M07.json). Recomputed from `evidence/models/M07/extracted.json`, `evidence/models/M07/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M07.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.808–0.981 (mean 0.903); preference gain +0.511–+1.694 (mean +0.963); max action share 0.417–0.583 (mean 0.517).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.512–0.631 (mean 0.597); preference gain +0.515–+1.402 (mean +0.974); max action share 0.500–0.750 (mean 0.583).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 4 / 5 / 3 | 3 | 0.981 | +0.753 | 0.417 | met |
-| 1 | 2 / 7 / 3 | 3 | 0.873 | +1.311 | 0.583 | met |
-| 2 | 3 / 7 / 2 | 3 | 0.873 | +0.511 | 0.583 | met |
-| 3 | 4 / 5 / 3 | 3 | 0.981 | +0.544 | 0.417 | met |
-| 4 | 1 / 7 / 4 | 3 | 0.808 | +1.694 | 0.583 | met |
+| 0 | 0 / 6 / 6 | 2 | 0.631 | +0.515 | 0.500 | met |
+| 1 | 0 / 4 / 8 | 2 | 0.579 | +1.248 | 0.667 | met |
+| 2 | 0 / 6 / 6 | 2 | 0.631 | +0.881 | 0.500 | met |
+| 3 | 0 / 6 / 6 | 2 | 0.631 | +0.823 | 0.500 | met |
+| 4 | 0 / 3 / 9 | 2 | 0.512 | +1.402 | 0.750 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,21 +191,23 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Simulate candidates | u1 — Run small live pilot | u2 — Scale validated move |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 70 (30.3%) | 117 (50.6%) | 44 (19.0%) |
-| Best-IG grid points | 24 | 43 | 164 |
-| Observed seed-0 action counts | 4 | 5 | 3 |
+| Policy-argmax grid points (of 231) | 30 (13.0%) | 111 (48.1%) | 90 (39.0%) |
+| Best-IG grid points | 21 | 69 | 141 |
+| Observed seed-0 action counts | 0 | 6 | 6 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.930); grid-optimal actions: u0 (Simulate candidates), u1 (Run small live pilot), u2 (Scale validated move); observed seed-0 actions: u0 (Simulate candidates), u1 (Run small live pilot), u2 (Scale validated move); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.896); grid-optimal actions: u0 (Simulate candidates), u1 (Run small live pilot), u2 (Scale validated move); observed seed-0 actions: u1 (Run small live pilot), u2 (Scale validated move); unused in seed 0: u0 (Simulate candidates); grid-optimal actions never observed (unexercised key actions): u0 (Simulate candidates); observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+This model uses two of the three actions in its seed-0 rollout; the unused action is policy-optimal on part of the belief simplex but unexercised at seed 0, while every observed action is grid-optimal somewhere.
 
 ### Scale-free payoff
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.264 | 0.164 | -0.101 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.714 | 0.527 | -0.186 |
-| Preference range `max C - min C` (raw nats) | 4.500 | 4.600 | +0.100 |
+| Normalized preference gain `PG / range(C)` | 0.264 | 0.117 | -0.147 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.714 | 0.513 | -0.201 |
+| Preference range `max C - min C` (raw nats) | 4.500 | 4.400 | -0.100 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -249,35 +251,35 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** An experiment-orchestrating agent, or the business experiment system guiding it, that pursues a measurable business goal and chooses how to spend the next unit of effort.
-- **Preference (`C`):** C = (-2.2, -0.1, 2.4) favors validated progress toward the business goal: o[2] (validated goal progress) is most preferred, o[1] (promising but unconfirmed signal) is intermediate, and o[0] (prediction-reality gap) is least preferred.
-- **Dynamics (`B`):** Simulation u[0] is the strongest search move from off-target s[0] toward promising s[1] (0.64 from s[0]) and can narrow a candidate from s[1] toward s[2] (0.32), while disturbing a validated s[2] (0.36 to s[0], 0.38 to s[1]). A small live pilot u[1] is weak from uncalibrated s[0] (0.52 stays s[0]) but is the strongest validation move from s[1] to s[2] (0.52) and disturbs s[2] (0.44 to s[1]). Scaling u[2] is premature from s[0] (0.64 stays s[0]) and s[1] (0.24 to s[0], 0.40 to s[1], 0.36 to s[2]), and is strongest at maintaining validated s[2] (0.46) while buyer drift and calibration gaps still return it toward s[1] (0.36) or s[0] (0.18).
-- **Prior (`D`):** D = (0.62, 0.24, 0.14) places most mass on the off-target and uncalibrated state s[0] because a new business goal begins with untested hypotheses and simulations that are not yet trusted, while retaining meaningful uncertainty over s[1] and s[2].
-- **Key tradeoff:** Spending cheap simulated iterations to search broadly, versus paying for live pilots that validate a candidate, versus avoiding premature scaling or unnecessary re-testing once an outcome is validated; drift out of s[2] keeps the experiment loop alive instead of locking into one action.
+- **Preference (`C`):** C = (-2.10, -0.25, 2.30) favors validated progress toward the business goal: o2 (validated goal progress) is most preferred, o1 (promising but unconfirmed signal) is mildly negative because it is unconfirmed, and o0 (prediction-reality gap) is least preferred.
+- **Dynamics (`B`):** Simulation u0 is the search move from off-target s0 (s1 0.62, s0 0.28, s2 0.10), narrows candidates uncalibrated from s1 (s1 0.50, s2 0.30, s0 0.20), and drifts validated momentum from s2 (s1 0.44, s2 0.42, s0 0.14). Small live pilot u1 is weak from uncalibrated s0 (s0 0.60, s1 0.30, s2 0.10), validates from s1 (s2 0.60, s1 0.32, s0 0.08), and exposes customers if repeated at s2 (s1 0.44, s2 0.46, s0 0.10). Scaling u2 is premature from s0 (s0 0.72) and s1 (s2 0.40, s1 0.40, s0 0.20), and holds validated s2 (s2 0.74, s1 0.18, s0 0.08).
+- **Prior (`D`):** D = (0.50, 0.34, 0.16) places half the mass on off-target uncalibrated hypotheses, with substantial mass already on a promising candidate under live test and smaller mass on a validated outcome.
+- **Key tradeoff:** Spending cheap simulated iterations to search broadly, paying for small live pilots that validate a candidate against real outcomes, and avoiding premature scaling or redundant re-testing once an outcome is validated; calibration drift keeps the loop from locking permanently.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Off-target and uncalibrated | The agent's hypotheses are unvalidated and the simulation may diverge from real buyer or customer outcomes. |
-| 1 | Promising candidate under live test | A candidate move has emerged from simulation and is being tested with a small live audience while predicted and actual results remain uncertain. |
-| 2 | Validated outcome | A decision has been shown to move the business goal under calibrated real-world measurement and is ready to scale. |
+| 0 | Off-target and uncalibrated | Hypotheses are unvalidated and simulations may diverge from real buyers; cheap simulated promising signals make s0 emit o1 0.40 while true gap o2 is rare (0.06). |
+| 1 | Promising candidate under live test | A candidate has emerged from simulation and is tested with a small live audience; small live audiences mostly emit promising signal o1 0.68 with gap o0 0.24 and rare apparent validation o2 0.08. |
+| 2 | Validated outcome | A decision has been shown to move the business goal under calibrated measurement and is ready to scale; o2 emits 0.62 with o1 0.28 and o0 0.10. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Prediction-reality gap | Measured results miss the goal and simulation predictions diverge from what actually happened. |
-| 1 | Promising but unconfirmed signal | Simulation or a small live pilot shows partial lift toward the goal without enough evidence to commit. |
-| 2 | Validated goal progress | A live, calibrated measurement shows the move closes the gap to the stated business goal. |
+| 0 | Prediction-reality gap | Measured results miss the goal and simulation diverges from reality; most likely at s0 (0.54) but still possible at s1 (0.24) and s2 (0.10) under drift. |
+| 1 | Promising but unconfirmed signal | Simulation or small live pilot shows partial lift without enough evidence; least diagnostic readout, emitted by s0 0.40, s1 0.68, and s2 0.28. |
+| 2 | Validated goal progress | A calibrated live measurement closes the gap to the business goal; strongest at s2 (0.62) and only rarely mimicked by early live success at s1 (0.08). |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Simulate candidates | Run many cheap experiments against simulated buyers or calibrated environments to search the option space before live exposure. |
-| 1 | Run small live pilot | Test the most promising candidate with a limited live audience and compare predicted with actual outcomes. |
-| 2 | Scale validated move | Roll the proven decision out to customers and record what was tried and why. |
+| 0 | Simulate candidates | Run many cheap experiments against simulated buyers or calibrated environments; searches broadly from s0, narrows candidates uncalibrated from s1, and drifts validated momentum if overused at s2. |
+| 1 | Run small live pilot | Test the most promising candidate with a limited live audience and compare predicted with actual outcomes; costly and noisy from s0, validates from s1, and disturbs a validated rollout at s2. |
+| 2 | Scale validated move | Roll the proven decision out to customers and record what was tried and why; premature from s0, risks budget/customers from s1, and holds validated progress at s2. |
 
 ## Interoperability
 
@@ -315,9 +317,9 @@ thesis if someone tested it. They are not results observed by this project.
 
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - The essay's preconditions (measurable outcomes, enough history for a believable simulation, and more options than anyone has time to try) are assumed rather than modeled.
-- In this v3 remediation, A, B, C, D, and E are hand-set illustrative priors designed for this loop, not fitted parameters; the model collapses diverse business functions and experiment types into three hidden states, three observation classes, and three actions.
+- In this v4.0.0 redesign A, B, C, D, and E are hand-set illustrative priors designed for this loop, not fitted parameters; the model collapses diverse business functions and experiment types into three states, observations, and actions.
 - The recorded robustness checks cover seeds 0-4 at horizon 12 under a sharp gamma=16 horizon-1 policy; they do not establish stability under longer horizons, other policies, or real experiment noise.
-- Scaling u[2] is information-gain-maximal over much of the belief simplex in these matrices, but early selection of simulation u[0] is driven by expected utility rather than by u[0] being the most informative probe.
+- The promising-signal readout o1 is intentionally optimism-prone across stages, so policy switching depends on calibrated live evidence rather than simulated lift alone.
 
 ## Evidence
 

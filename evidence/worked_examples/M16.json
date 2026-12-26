@@ -24,204 +24,204 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Real-world signal",
+    "observation_index": 0,
+    "observation_label": "Blind handoff",
     "prior_D": [
-      0.55,
-      0.29,
-      0.16
+      0.68,
+      0.2,
+      0.12
     ],
     "posterior_q0": [
-      0.1356111466884613,
-      0.7967594861984253,
-      0.06762944906949997
+      0.8717948794364929,
+      0.08295624703168869,
+      0.045248862355947495
     ],
-    "prior_predictive_expected_preference": -0.44538000000000005,
-    "observed_preference_C_o0": 0.35,
+    "prior_predictive_expected_preference": -0.5374000000000001,
+    "observed_preference_C_o0": -1.7,
     "actions": [
       {
         "index": 0,
         "action_label": "Keep siloed handoff",
         "predicted_next_state": [
-          0.5701655994355679,
-          0.3552659668028355,
-          0.07456851571798324
+          0.4876319720596075,
+          0.4196983362734318,
+          0.09266968049108983
         ],
         "predicted_observation": [
-          0.5509126916438342,
-          0.3259672679528594,
-          0.12312012235969305
+          0.44245731107890607,
+          0.4316980345368385,
+          0.1258446432083845
         ],
-        "expected_utility": -0.5794571832993627,
+        "expected_utility": -0.38085499113157395,
         "expected_utility_terms": [
-          -0.9090059412123264,
-          0.11408854378350078,
-          0.21546021412946284
+          -0.7521774288341403,
+          0.15109431208789348,
+          0.2202281256146729
         ],
-        "info_gain": 0.45338218504254363,
+        "info_gain": 0.1849461002724394,
         "info_gain_terms": [
           [
-            0.25186300134912676,
-            -0.06139607092889791,
-            -0.024151583647724666
+            0.14250029677361437,
+            -0.06870782387744219,
+            -0.017672622217940002
           ],
           [
-            -0.060622803285587196,
-            0.2417754080894538,
-            -0.0010943075923427646
+            -0.06451502814726348,
+            0.14825945314061076,
+            -0.017232269742146138
           ],
           [
-            -0.006510679177993493,
-            -0.008942004916536694,
-            0.12246122515304575
+            -0.014716438655902307,
+            -0.014591629792551896,
+            0.0916221627914603
           ]
         ],
         "info_gain_by_observation": [
-          0.18472951888554606,
-          0.1714373322440192,
-          0.09721533391297832
+          0.06326882997044858,
+          0.06495999947061668,
+          0.05671727083137415
         ],
-        "neg_efe": -0.12607499825681906,
-        "policy_probability": 3.845427620038143e-10,
-        "pymdp_neg_efe": -0.12607502937316895,
-        "pymdp_policy_probability": 3.8454292528022904e-10
+        "neg_efe": -0.19590889085913454,
+        "policy_probability": 0.5715407587770223,
+        "pymdp_neg_efe": -0.1959090232849121,
+        "pymdp_policy_probability": 0.5715404152870178
       },
       {
         "index": 1,
         "action_label": "Mine real-world data",
         "predicted_next_state": [
-          0.13357521444559098,
-          0.6542938201129437,
-          0.21213104739785196
+          0.5199698363989591,
+          0.3619607800245285,
+          0.11806937240064144
         ],
         "predicted_observation": [
-          0.1920110064342618,
-          0.5451551703870298,
-          0.26283390513509514
+          0.45682473483681674,
+          0.40303740158528084,
+          0.14013785240203142
         ],
-        "expected_utility": 0.33394548300534493,
+        "expected_utility": -0.3902977169641852,
         "expected_utility_terms": [
-          -0.31681816061653195,
-          0.1908043096354604,
-          0.4599593339864165
+          -0.7766020492225885,
+          0.14106309055484828,
+          0.245241241703555
         ],
-        "info_gain": 0.39769492685132657,
+        "info_gain": 0.19461073856247102,
         "info_gain_terms": [
           [
-            0.18571734943718413,
-            -0.019192122340912672,
-            -0.00869704846450859
+            0.14065144317430317,
+            -0.06469137442144228,
+            -0.023319605704103158
           ],
           [
-            -0.04268498443647689,
-            0.18281904346360908,
-            -0.061558361275090526
+            -0.05818443414554021,
+            0.14551810756628478,
+            -0.017587382896915162
           ],
           [
-            -0.011813717912411925,
-            -0.03852924489820851,
-            0.21163401327814244
+            -0.019504645623035582,
+            -0.01713104566462901,
+            0.10885967627754847
           ]
         ],
         "info_gain_by_observation": [
-          0.1312186470882953,
-          0.1250976762244879,
-          0.1413786035385433
+          0.06296236340572738,
+          0.06369568748021348,
+          0.06795268767653015
         ],
-        "neg_efe": 0.7316404098566716,
-        "policy_probability": 0.0002470988699549805,
-        "pymdp_neg_efe": 0.7316404581069946,
-        "pymdp_policy_probability": 0.00024709926219657063
+        "neg_efe": -0.19568697840171417,
+        "policy_probability": 0.27531536539713436,
+        "pymdp_neg_efe": -0.19568705558776855,
+        "pymdp_policy_probability": 0.27531543374061584
       },
       {
         "index": 2,
         "action_label": "Build Phase ∞ bridge",
         "predicted_next_state": [
-          0.15098979979753496,
-          0.19384291753172875,
-          0.6551673646271229
+          0.5925791880488396,
+          0.25849170170724395,
+          0.14892909906804563
         ],
         "predicted_observation": [
-          0.17493013250976805,
-          0.2403868454158306,
-          0.5846831040307879
+          0.4896078420624137,
+          0.3525553511761129,
+          0.15783679558560254
         ],
-        "expected_utility": 0.8186961093083024,
+        "expected_utility": -0.4327245663196593,
         "expected_utility_terms": [
-          -0.2886347186411173,
-          0.08413539589554071,
-          1.023195432053879
+          -0.8323333315061032,
+          0.12339437291163952,
+          0.27621439227480443
         ],
-        "info_gain": 0.44548094230075075,
+        "info_gain": 0.1953762074712198,
         "info_gain_terms": [
           [
-            0.22259026519708683,
-            -0.013039901393993294,
-            -0.013452614152708951
+            0.13236552365371201,
+            -0.054692979511132396,
+            -0.03221426033673879
           ],
           [
-            -0.010840015118791606,
-            0.17796614779588527,
-            -0.036835851494507486
+            -0.04549324301993909,
+            0.12848089848113825,
+            -0.01471196272616407
           ],
           [
-            -0.034655522015858975,
-            -0.054621911615147956,
-            0.20837034509878688
+            -0.026666868635875744,
+            -0.01802118664017053,
+            0.12633028620639014
           ]
         ],
         "info_gain_by_observation": [
-          0.17709472806243626,
-          0.11030433478674402,
-          0.15808187945157043
+          0.06020541199789718,
+          0.055766732329835325,
+          0.07940406314348727
         ],
-        "neg_efe": 1.2641770516090531,
-        "policy_probability": 0.9997529007455023,
-        "pymdp_neg_efe": 1.2641770839691162,
-        "pymdp_policy_probability": 0.999752938747406
+        "neg_efe": -0.23734835884843947,
+        "policy_probability": 0.15314387582584338,
+        "pymdp_neg_efe": -0.23734834790229797,
+        "pymdp_policy_probability": 0.15314415097236633
       }
     ],
-    "selected_action_index": 2,
-    "selected_action_label": "Build Phase ∞ bridge",
+    "selected_action_index": 0,
+    "selected_action_label": "Keep siloed handoff",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 2,
-    "highest_policy_probability_action_label": "Build Phase ∞ bridge",
-    "max_abs_efe_error": 4.825032307032018e-08,
-    "max_abs_policy_probability_error": 3.8001903734929954e-08,
-    "interpretation": "At t=0 the observation o_1='Real-world signal' (C=+0.3500) updates the prior D=(0.5500, 0.2900, 0.1600) to q_0=(0.1356, 0.7968, 0.0676). Action u_2='Build Phase ∞ bridge' has the highest computed policy probability (0.999753), combining EU=+0.818696 and IG=+0.445481 (neg-EFE=+1.264177). The sampled action was the same, u_2='Build Phase ∞ bridge' (policy probability 0.999753). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Keep siloed handoff",
+    "max_abs_efe_error": 1.3242577756589213e-07,
+    "max_abs_policy_probability_error": 3.434900044396727e-07,
+    "interpretation": "At t=0 the observation o_0='Blind handoff' (C=-1.7000) updates the prior D=(0.6800, 0.2000, 0.1200) to q_0=(0.8718, 0.0830, 0.0452). Action u_0='Keep siloed handoff' has the highest computed policy probability (0.571541), combining EU=-0.380855 and IG=+0.184946 (neg-EFE=-0.195909). The sampled action was the same, u_0='Keep siloed handoff' (policy probability 0.571541). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
-    "action_index": 2,
-    "action_label": "Build Phase ∞ bridge",
+    "action_index": 0,
+    "action_label": "Keep siloed handoff",
     "observation_index": 0,
     "observation_label": "Blind handoff",
     "predicted_next_state": [
-      0.15098979979753496,
-      0.19384291753172875,
-      0.6551673646271229
+      0.4876319720596075,
+      0.4196983362734318,
+      0.09266968049108983
     ],
     "predicted_observation": [
-      0.17493013250976805,
-      0.2403868454158306,
-      0.5846831040307879
+      0.44245731107890607,
+      0.4316980345368385,
+      0.1258446432083845
     ],
     "unnormalized_posterior": [
-      0.13589081981778148,
-      0.019384291753172876,
-      0.019655020938813685
+      0.3315897410005331,
+      0.092333633980155,
+      0.018533936098217966
     ],
     "posterior_q1": [
-      0.776829113818875,
-      0.11081162218916436,
-      0.11235926399196064
+      0.7494276457811739,
+      0.20868371178002432,
+      0.041888642438801735
     ],
     "pymdp_q1": [
-      0.7768291234970093,
-      0.11081163585186005,
-      0.11235924810171127
+      0.7494276762008667,
+      0.20868371427059174,
+      0.04188864678144455
     ],
-    "max_abs_belief_error": 1.5890249366323772e-08,
-    "interpretation": "At t=1, action u_2='Build Phase ∞ bridge' predicts p_1=(0.1510, 0.1938, 0.6552); observation o_0='Blind handoff' gives unnormalized q_1=(0.1359, 0.0194, 0.0197)/ 0.174930 = (0.7768, 0.1108, 0.1124), matching PyMDP beliefs[1] to max |Δ| = 1.589e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 3.0419692764738215e-08,
+    "interpretation": "At t=1, action u_0='Keep siloed handoff' predicts p_1=(0.4876, 0.4197, 0.0927); observation o_0='Blind handoff' gives unnormalized q_1=(0.3316, 0.0923, 0.0185)/ 0.442457 = (0.7494, 0.2087, 0.0419), matching PyMDP beliefs[1] to max |Δ| = 3.042e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

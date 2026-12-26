@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M11: Engineered 
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Direct precision retrieval (status-quo foil)`, `Fuzzy adjacent search`, and `Release into watercooler space`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.301093, 0.59571, 0.103197)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.917463, 0.0668984, 0.0156386)
 \qquad \text{(M11.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.62, 0.23, 0.15)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.66, 0.22, 0.12)
 \qquad \text{(M11.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.1, 0.2, 2.4)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.8, 0.3, 2.1)
 \qquad \text{(M11.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.42, 0.34, 0.24)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.55, 0.27, 0.18)
 \qquad \text{(M11.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o1` — “Adjacent half-relevant signal” (index 1, C = +0.200); the prior is `D = (0.6200, 0.2300, 0.1500)` and the posterior after that observation is `q0 = (0.3011, 0.5957, 0.1032)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.697. Values are copied from [`evidence/worked_examples/M11.json`](../../evidence/worked_examples/M11.json).
+At `t = 0` the observation is `o0` — “Exact echo only” (index 0, C = -1.800); the prior is `D = (0.6600, 0.2200, 0.1200)` and the posterior after that observation is `q0 = (0.9175, 0.0669, 0.0156)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.429. Values are copied from [`evidence/worked_examples/M11.json`](../../evidence/worked_examples/M11.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Direct precision retrieval (status-quo foil) | (0.544, 0.345, 0.111) | (0.521, 0.305, 0.174) | -0.616 | +0.335 | -0.281 | 0.420 | 5.40e-08 | yes (max \|Δ\| = 9.47e-08) |
-| u1 — Fuzzy adjacent search | (0.206, 0.488, 0.306) | (0.271, 0.389, 0.340) | +0.323 | +0.341 | +0.664 | 0.340 | 0.1610 | yes (max \|Δ\| = 1.79e-07) |
-| **u2 — Release into watercooler space** (selected) | (0.245, 0.350, 0.405) | (0.286, 0.322, 0.392) | +0.406 | +0.383 | +0.789 | 0.240 | 0.8390 | yes (max \|Δ\| = 1.40e-07) |
+| u0 — Direct precision retrieval (status-quo foil) | (0.748, 0.172, 0.080) | (0.508, 0.381, 0.111) | -0.566 | +0.130 | -0.436 | 0.550 | 3.67e-05 | yes (max \|Δ\| = 8.18e-08) |
+| **u1 — Fuzzy adjacent search** (selected) | (0.247, 0.615, 0.138) | (0.253, 0.561, 0.186) | +0.104 | +0.142 | +0.246 | 0.270 | 0.9977 | yes (max \|Δ\| = 4.68e-08) |
+| u2 — Release into watercooler space | (0.579, 0.248, 0.174) | (0.415, 0.429, 0.156) | -0.292 | +0.184 | -0.109 | 0.180 | 0.0023 | yes (max \|Δ\| = 5.25e-08) |
 
-Highest policy probability at t = 0: u2 — Release into watercooler space, `q(π=u2) = 0.8390`, with EU = +0.406, IG = +0.383, and neg-EFE = +0.789 (neg-EFE = EU + IG).
-Sampled action at t = 0: u2 — Release into watercooler space (matches highest-probability action: yes). Max |Δneg-EFE| = 9.47e-08; max |Δq(π)| = 1.79e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Fuzzy adjacent search, `q(π=u1) = 0.9977`, with EU = +0.104, IG = +0.142, and neg-EFE = +0.246 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Fuzzy adjacent search (matches highest-probability action: yes). Max |Δneg-EFE| = 8.18e-08; max |Δq(π)| = 4.18e-09 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u2` (“Release into watercooler space”) and observation `o0` (“Exact echo only”), the predicted next state is `p1 = (0.2450, 0.3500, 0.4050)`, the unnormalized update is `(0.2058, 0.0595, 0.0202)`, and the posterior is `q1 = (0.7207, 0.2084, 0.0709)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7207, 0.2084, 0.0709)`, with maximum absolute error 5.59e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Fuzzy adjacent search”) and observation `o0` (“Exact echo only”), the predicted next state is `p1 = (0.2474, 0.6148, 0.1378)`, the unnormalized update is `(0.1583, 0.0861, 0.0083)`, and the posterior is `q1 = (0.6267, 0.3406, 0.0327)`. PyMDP's committed `simulation.beliefs[1]` is `(0.6267, 0.3406, 0.0327)`, with maximum absolute error 1.65e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The serendipity broker must infer whether the agent is confined to a narrow retrieval loop (s[0]), circulating in loose shared-space exposure (s[1]), or in a fruitful unexpected connection (s[2]), observing only noisy readouts: exact echo only (o[0]), an adjacent half-relevant signal (o[1]), or an unexpected fruitful connection (o[2]). An adjacent match may be useful or noise, so the environment state is uncertain.
+The serendipity broker must infer whether the agent is confined to a narrow retrieval loop (s[0]), circulating in loose shared-space exposure (s[1]), or in a fruitful unexpected connection (s[2]), observing only noisy readouts: exact echo only (o[0]), an adjacent half-relevant signal (o[1]), or an unexpected fruitful connection (o[2]). Adjacent signals leak across every state (0.30/0.68/0.50) and even a fruitful connection usually still reads as adjacent context (o[1] 0.50 in s2), so the state is uncertain.
 
 ### Epistemic value
 
-Fuzzy search and watercooler release expose the agent to adjacent signals that can be mistaken for genuine cross-context matches, and in these matrices watercooler release u[2] has the widest predicted-state spread and is information-gain-maximal on most of the simplex (169 of 231 grid beliefs; mean IG 0.375 vs 0.338 for the precision foil u[0] and 0.329 for fuzzy search u[1]). Fuzzy search u[1] has the lowest mean IG and is selected for pragmatic reasons; precision foil u[0] is never chosen and is never optimal on the 21x21 grid (0 of 231 beliefs).
+Fuzzy search and watercooler release expose the agent to adjacent signals that separate narrow retrieval from loose exposure and fruitful connection over time, while precision retrieval can test whether a promising match resolves into an exact answer. Because adjacent signals remain loud even in s[2], information gain rewards probing actions whose predicted next-state mixtures separate those readouts; exact IG values are recomputed from these matrices in evidence rather than assumed to crown one action globally.
 
 ### Pragmatic value
 
-C = (-2.1, 0.2, 2.4) prefers unexpected fruitful connection o[2] over an adjacent signal o[1] and an exact echo o[0]. Fuzzy search u[1] has the highest expected utility from narrow s[0] (-0.03 vs -0.70 for release and -1.23 for precision), watercooler release u[2] from loose exposure s[1] (+0.96 vs +0.45 for fuzzy search), and fuzzy search u[1] again around a fruitful s[2] (+0.63 vs +0.44 for release), while precision-only retrieval is pragmatically dominated.
+C = (-1.8, 0.3, 2.1) prefers fruitful unexpected connection o[2] over an adjacent signal o[1] and an exact echo o[0]. Fuzzy adjacent search u[1] is the pragmatic opening move from narrow s[0], watercooler release u[2] is the pragmatic conversion move from loose exposure s[1], and precision retrieval u[0] is the pragmatic verification and consolidation move once a fruitful s[2] is credible; the habit prior E = (0.55, 0.27, 0.18) strongly favors precision retrieval.
 
 ### Policy reading
 
-Design intent: at prior D the policy assigns about 0.99 probability to fuzzy adjacent search u[1], moves to watercooler release u[2] once loose exposure s[1] is credible, and returns to fuzzy search u[1] around a fruitful connection s[2] or when release fades the connection; the precision-only foil u[0] is intended never to be selected and is dominated in every region of the belief simplex. Observed seed-0 rollout: the first observation shifts belief toward loose exposure, so the trace opens with u[2] and alternates between release and fuzzy search (counts [0,7,5], maximum share 0.58); u[0] is never selected. Across seeds 0-4 every rollout passes with only the two serendipity levers (u[0] = 0 and maximum share between 0.58 and 0.67); this is explicitly an effectively two-action model because the third action is an illustrative dominated status-quo foil, not a genuine third strategy.
+The intended policy cycles with inferred state: fuzzy adjacent search from a narrow loop, watercooler release once loose exposure is credible, then precision retrieval to verify and consolidate a fruitful connection before searching again if it fades; because adjacent signals stay likely even in s[2], the policy must integrate multiple observations rather than react to one adjacent hit. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M11.json and the manuscript table.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: at prior D the policy assigns about 0.99 probability to fuzzy adj
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Direct precision retrieval (status-quo foil) = 0; u1 Fuzzy adjacent search = 7; u2 Release into watercooler space = 5 |
-| Distinct actions (of 3, descriptive) | 2 |
-| Normalized action entropy | 0.618 |
-| Max single-action share | 0.583 |
-| Preference gain | +0.864 |
-| Mean chosen expected utility (EU) | 0.486 |
-| Mean chosen information gain (IG) | 0.327 |
-| Mean chosen neg-EFE | 0.814 |
-| Policy entropy (normalized mean) | 0.269 |
-| Belief entropy, initial → final | 0.823 → 0.498 (reduction +0.326) |
-| EFE recomputation max abs error | 2.61e-07 |
+| Action counts (seed 0) | u0 Direct precision retrieval (status-quo foil) = 2; u1 Fuzzy adjacent search = 5; u2 Release into watercooler space = 5 |
+| Distinct actions (of 3, descriptive) | 3 |
+| Normalized action entropy | 0.936 |
+| Max single-action share | 0.417 |
+| Preference gain | +0.304 |
+| Mean chosen expected utility (EU) | 0.323 |
+| Mean chosen information gain (IG) | 0.149 |
+| Mean chosen neg-EFE | 0.472 |
+| Policy entropy (normalized mean) | 0.460 |
+| Belief entropy, initial → final | 0.296 → 0.729 (reduction -0.433) |
+| EFE recomputation max abs error | 1.90e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.864 > 0); EFE-consistency check met (max |Δneg-EFE| 2.61e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.417 ≤ 0.8); preference-gain check met (PG +0.304 > 0); EFE-consistency check met (max |Δneg-EFE| 1.90e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -160,12 +160,12 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
-| Distinct actions (of 3) | 1 | 2 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.583 (met) |
-| Normalized action entropy | 0.000 | 0.618 |
-| Preference gain (raw nats) | +1.163 | +0.864 |
-| Mean chosen EU (raw nats) | 1.388 | 0.486 |
-| Mean chosen IG | 0.241 | 0.327 |
+| Distinct actions (of 3) | 1 | 3 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.417 (met) |
+| Normalized action entropy | 0.000 | 0.936 |
+| Preference gain (raw nats) | +1.163 | +0.304 |
+| Mean chosen EU (raw nats) | 1.388 | 0.323 |
+| Mean chosen IG | 0.241 | 0.149 |
 
 Per-model analysis: [`evidence/active_inference/M11.json`](../../evidence/active_inference/M11.json). Recomputed from `evidence/models/M11/extracted.json`, `evidence/models/M11/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M11.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.579–0.618 (mean 0.603); preference gain +0.689–+2.180 (mean +1.210); max action share 0.583–0.667 (mean 0.617).
+Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.657–0.946 (mean 0.847); preference gain +0.304–+1.029 (mean +0.694); max action share 0.417–0.750 (mean 0.567).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 0 / 7 / 5 | 2 | 0.618 | +0.864 | 0.583 | met |
-| 1 | 0 / 4 / 8 | 2 | 0.579 | +1.064 | 0.667 | met |
-| 2 | 0 / 5 / 7 | 2 | 0.618 | +0.689 | 0.583 | met |
-| 3 | 0 / 4 / 8 | 2 | 0.579 | +1.255 | 0.667 | met |
-| 4 | 0 / 7 / 5 | 2 | 0.618 | +2.180 | 0.583 | met |
+| 0 | 2 / 5 / 5 | 3 | 0.936 | +0.304 | 0.417 | met |
+| 1 | 1 / 3 / 8 | 3 | 0.750 | +0.829 | 0.667 | met |
+| 2 | 3 / 3 / 6 | 3 | 0.946 | +0.654 | 0.500 | met |
+| 3 | 3 / 3 / 6 | 3 | 0.946 | +0.654 | 0.500 | met |
+| 4 | 2 / 1 / 9 | 3 | 0.657 | +1.029 | 0.750 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,23 +191,21 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Direct precision retrieval (status-quo foil) | u1 — Fuzzy adjacent search | u2 — Release into watercooler space |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 0 (0.0%) | 149 (64.5%) | 82 (35.5%) |
-| Best-IG grid points | 47 | 15 | 169 |
-| Observed seed-0 action counts | 0 | 7 | 5 |
+| Policy-argmax grid points (of 231) | 35 (15.2%) | 133 (57.6%) | 63 (27.3%) |
+| Best-IG grid points | 167 | 1 | 63 |
+| Observed seed-0 action counts | 2 | 5 | 5 |
 
-`n_optimal_actions = 2/3` (normalized simplex action entropy 0.592); grid-optimal actions: u1 (Fuzzy adjacent search), u2 (Release into watercooler space); observed seed-0 actions: u1 (Fuzzy adjacent search), u2 (Release into watercooler space); unused in seed 0: u0 (Direct precision retrieval (status-quo foil)); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.872); grid-optimal actions: u0 (Direct precision retrieval (status-quo foil)), u1 (Fuzzy adjacent search), u2 (Release into watercooler space); observed seed-0 actions: u0 (Direct precision retrieval (status-quo foil)), u1 (Fuzzy adjacent search), u2 (Release into watercooler space); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
-
-This model uses two of the three actions in its seed-0 rollout; the unused action is never policy-optimal on the grid (a documented dominated foil), while every observed action is grid-optimal somewhere.
 
 ### Scale-free payoff
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.247 | 0.192 | -0.056 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.742 | 0.575 | -0.167 |
-| Preference range `max C - min C` (raw nats) | 4.700 | 4.500 | -0.200 |
+| Normalized preference gain `PG / range(C)` | 0.247 | 0.078 | -0.169 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.742 | 0.544 | -0.198 |
+| Preference range `max C - min C` (raw nats) | 4.700 | 3.900 | -0.800 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -250,36 +248,36 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** An agentic serendipity broker (a routing layer or shared-space platform) deciding how to expose an agent's request to adjacent information and shared spaces.
-- **Preference (`C`):** C = (-2.1, 0.2, 2.4) favors fruitful serendipity: o[2] (unexpected fruitful connection) is most preferred, o[1] (adjacent half-relevant signal) is intermediate, and o[0] (exact echo only) is least preferred.
-- **Dynamics (`B`):** Direct precision retrieval u[0] keeps or returns the agent to the narrow retrieval loop s[0] (0.82 from s[0]) and collapses loose exposure or fruitfulness (0.44 to s[0] from s[1]); it is an illustrative dominated foil. Fuzzy adjacent search u[1] is the strongest path from narrow s[0] into loose exposure s[1] (0.64 from s[0]), gives partial progress from exposure toward fruition (0.38), and is best around an existing fruitful connection s[2] (0.42 stays s[2], 0.44 to s[1]). Release into the shared watercooler u[2] is weak from narrow s[0] (0.58 stays s[0]), is the strongest path from loose exposure s[1] to fruitful connection s[2] (0.56), and lets an unmaintained connection fade back toward s[1]/s[0] (0.38 to s[1], 0.22 to s[0]).
-- **Prior (`D`):** D = (0.62, 0.23, 0.15) starts with most mass on the narrow retrieval loop s[0], matching the claim that most agents today are built for precision and retrieve exactly what they were asked for, while allowing uncertainty over loose exposure and fruitful connection.
-- **Key tradeoff:** Precise, predictable retrieval that answers the stated request versus fuzzy search and loose agent-to-agent watercooler exposure where unexpected encounters may be fruitful but are less controlled; precision-only retrieval is retained only as an illustrative status-quo foil.
+- **Decision maker:** An agentic serendipity broker (a routing layer or shared-space platform) deciding how to expose an agent's request to adjacent information, verification, and loose shared-space conversation.
+- **Preference (`C`):** C = (-1.8, 0.3, 2.1) favors fruitful serendipity: o[2] (unexpected fruitful connection) is most preferred, o[1] (adjacent half-relevant signal) is intermediate, and o[0] (exact echo only) is least preferred.
+- **Dynamics (`B`):** B encodes a three-way serendipity cycle. Precision retrieval u[0] keeps narrow retrieval narrow at s[0] (s0=0.78, s1=0.16, s2=0.06), collapses loose exposure back toward precision at s[1] (s0=0.46, s1=0.32, s2=0.22), and verifies and consolidates a fruitful connection at s[2] (s2=0.66, s1=0.22, s0=0.12). Fuzzy adjacent search u[1] opens loose exposure from s[0] (s1=0.62, s0=0.26, s2=0.12), sustains exposure from s[1] (s1=0.58, s2=0.32, s0=0.10), and dilutes a confirmed connection at s[2] (s1=0.46, s2=0.40, s0=0.14). Watercooler release u[2] is noisy from narrow s[0] (s0=0.62, s1=0.24, s2=0.14), is the strongest route from loose exposure s[1] to fruitful connection s[2] (s2=0.58, s1=0.30, s0=0.12), and lets an unmaintained connection fade at s[2] (s1=0.48, s2=0.40, s0=0.12).
+- **Prior (`D`):** D = (0.66, 0.22, 0.12) starts mostly in the narrow retrieval loop, matching the claim that most agents today are built for precision and retrieve exactly what they were asked for, while retaining uncertainty over loose exposure and fruitful connection.
+- **Key tradeoff:** Precision retrieval is reliable and verifies a discovered connection but surfaces no serendipity from a narrow loop, while fuzzy search and watercooler release create unexpected encounters at the cost of noise, dilution, and less control; loose sharing can be for better or worse.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Narrow retrieval loop | The agent is confined to precise, direct responses to its stated request and sees nothing adjacent or unexpected. |
-| 1 | Loose shared-space exposure | The agent is circulating in fuzzy search results or a shared watercooler space and encountering adjacent, half-relevant context. |
-| 2 | Fruitful unexpected connection | An unexpected yet relevant piece of tacit context or conversation has surfaced and led the agent toward a new idea. |
+| 0 | Narrow retrieval loop | The agent is confined to precise, direct responses to its stated request and sees nothing adjacent or unexpected; precise retrieval at least works as verification when needed. |
+| 1 | Loose shared-space exposure | The agent is circulating in fuzzy search results or a shared watercooler space and encountering adjacent, half-relevant context of uncertain usefulness. |
+| 2 | Fruitful unexpected connection | An unexpected yet relevant piece of tacit context or conversation has surfaced and led the agent toward a new idea, and it needs verification or further loose exposure. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Exact echo only | Retrieval returns only what was directly requested, with no novel or adjacent signal. |
-| 1 | Adjacent half-relevant signal | An imperfect match, adjacent result, or loosely shared note appears with uncertain usefulness. |
-| 2 | Unexpected fruitful connection | A cross-context match or conversation produces something genuinely new and useful for the task. |
+| 0 | Exact echo only | Retrieval returns only what was directly requested, with no novel or adjacent signal; can also be how a verified fruitful connection looks once answered. |
+| 1 | Adjacent half-relevant signal | An imperfect match, adjacent result, or loosely shared note appears with uncertain usefulness; deliberately noisy across all states. |
+| 2 | Unexpected fruitful connection | A cross-context match or conversation produces something genuinely new and useful, though surrounding loose context remains. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Direct precision retrieval (status-quo foil) | The essay's status-quo retrieval mode, treated here as an illustrative dominated foil: answer the request by fetching exactly what was asked for, which surfaces no adjacent or unexpected context. |
+| 0 | Direct precision retrieval (status-quo foil) | Use the status-quo precision mode to fetch exactly what was requested; it narrows exploratory states but verifies and consolidates a fruitful match once one exists. |
 | 1 | Fuzzy adjacent search | Use fuzzy search to surface adjacent and imperfectly matched information related to the request. |
-| 2 | Release into watercooler space | Let information spread loosely from agent to agent in a shared space where unexpected conversations can occur. |
+| 2 | Release into watercooler space | Let information spread loosely from agent to agent in a shared space where unexpected conversations can occur, risking noise from a narrow start. |
 
 ## Interoperability
 
@@ -316,9 +314,9 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
-- Precision-only retrieval u[0] is retained only as an illustrative dominated status-quo foil; it is never optimal on the 21x21 belief simplex and is not selected in any seeds 0-4 rollout, so the model effectively has two strategic levers (fuzzy search and watercooler release).
-- The essay's caution that unexpected encounters can be for better and for worse is represented only by an intermediate, less-preferred adjacent-signal observation; noise, harm, and long-horizon judgment of whether an encounter was fruitful are not separately modeled.
-- In this v3 remediation, A, B, C, D, and E are hand-set illustrative priors designed so fuzzy search and watercooler release are state-contingent; the recorded robustness checks cover seeds 0-4 at horizon 12 under a sharp gamma=16 horizon-1 policy, not measured retrieval or serendipity rates.
+- The action name for u[0] retains the inherited '(status-quo foil)' label, but its meaning is enriched here: precision retrieval also serves as verification and consolidation of a discovered connection rather than being a dominated action.
+- The essay's caution that unexpected encounters can be for better and for worse is represented only by noisy adjacent signals and loose-context readouts; noise, harm, and long-horizon judgment of whether an encounter was fruitful are not separately modeled.
+- In this v4 redesign, A, B, C, D, and E are hand-set illustrative priors designed around a search-expose-verify cycle; recorded evidence covers generated rollouts and worked examples, not measured retrieval or serendipity rates.
 
 ## Evidence
 

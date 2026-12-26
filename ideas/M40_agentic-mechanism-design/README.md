@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M40: Agentic Mar
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Treat agents as humans`, `Block or restrict agents`, and `Design agent-native mechanism`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.901491, 0.0769656, 0.021543)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.877461, 0.109281, 0.0132583)
 \qquad \text{(M40.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.72, 0.19, 0.09)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.78, 0.16, 0.06)
 \qquad \text{(M40.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2, 0.35, 2.2)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.1, 0.55, 2.4)
 \qquad \text{(M40.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.42, 0.3, 0.28)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.38, 0.34, 0.28)
 \qquad \text{(M40.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Strained agent interaction” (index 0, C = -2.000); the prior is `D = (0.7200, 0.1900, 0.0900)` and the posterior after that observation is `q0 = (0.9015, 0.0770, 0.0215)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.684. Values are copied from [`evidence/worked_examples/M40.json`](../../evidence/worked_examples/M40.json).
+At `t = 0` the observation is `o0` — “Strained agent interaction” (index 0, C = -2.100); the prior is `D = (0.7800, 0.1600, 0.0600)` and the posterior after that observation is `q0 = (0.8775, 0.1093, 0.0133)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.535. Values are copied from [`evidence/worked_examples/M40.json`](../../evidence/worked_examples/M40.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **u0 — Treat agents as humans** (selected) | (0.292, 0.604, 0.104) | (0.345, 0.454, 0.201) | -0.089 | +0.144 | +0.055 | 0.420 | 0.9997 | yes (max \|Δ\| = 1.32e-07) |
-| u1 — Block or restrict agents | (0.835, 0.121, 0.044) | (0.600, 0.306, 0.094) | -0.887 | +0.095 | -0.792 | 0.300 | 9.27e-07 | yes (max \|Δ\| = 7.59e-08) |
-| u2 — Design agent-native mechanism | (0.637, 0.280, 0.083) | (0.506, 0.354, 0.140) | -0.579 | +0.154 | -0.425 | 0.280 | 3.10e-04 | yes (max \|Δ\| = 2.23e-08) |
+| u0 — Treat agents as humans | (0.494, 0.408, 0.098) | (0.426, 0.406, 0.168) | -0.268 | +0.091 | -0.178 | 0.380 | 0.2457 | yes (max \|Δ\| = 2.54e-08) |
+| **u1 — Block or restrict agents** (selected) | (0.342, 0.575, 0.083) | (0.396, 0.431, 0.173) | -0.180 | +0.075 | -0.105 | 0.340 | 0.7069 | yes (max \|Δ\| = 1.38e-07) |
+| u2 — Design agent-native mechanism | (0.632, 0.263, 0.106) | (0.455, 0.385, 0.160) | -0.359 | +0.097 | -0.261 | 0.280 | 0.0474 | yes (max \|Δ\| = 1.31e-07) |
 
-Highest policy probability at t = 0: u0 — Treat agents as humans, `q(π=u0) = 0.9997`, with EU = -0.089, IG = +0.144, and neg-EFE = +0.055 (neg-EFE = EU + IG).
-Sampled action at t = 0: u0 — Treat agents as humans (matches highest-probability action: yes). Max |Δneg-EFE| = 1.32e-07; max |Δq(π)| = 3.22e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Block or restrict agents, `q(π=u1) = 0.7069`, with EU = -0.180, IG = +0.075, and neg-EFE = -0.105 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Block or restrict agents (matches highest-probability action: yes). Max |Δneg-EFE| = 1.31e-07; max |Δq(π)| = 1.38e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u0` (“Treat agents as humans”) and observation `o0` (“Strained agent interaction”), the predicted next state is `p1 = (0.2920, 0.6045, 0.1035)`, the unnormalized update is `(0.1986, 0.1330, 0.0135)`, and the posterior is `q1 = (0.5755, 0.3855, 0.0390)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5755, 0.3855, 0.0390)`, with maximum absolute error 4.56e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Block or restrict agents”) and observation `o0` (“Strained agent interaction”), the predicted next state is `p1 = (0.3418, 0.5750, 0.0832)`, the unnormalized update is `(0.1914, 0.1955, 0.0092)`, and the posterior is `q1 = (0.4833, 0.4936, 0.0231)`. PyMDP's committed `simulation.beliefs[1]` is `(0.4833, 0.4936, 0.0231)`, with maximum absolute error 4.90e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The platform designer cannot directly observe whether the marketplace sits in a legacy or blocked agent channel s0, a rich interface without shared offers s1, or an agent-native mechanism s2; it must infer mechanism quality from noisy observations of agent interaction o0/o1/o2, where friction and experimental churn blur strained, partial, and well-run states.
+The platform designer cannot directly observe whether the marketplace sits in a legacy or blocked agent channel s0, a rich interface without shared offers s1, or an agent-native mechanism s2; it must infer mechanism quality from noisy observations o0/o1/o2, where routine legacy flows can look partial, no-offer-board hold-ups can look strained, and experimental churn blurs strained, partial, and well-run states.
 
 ### Epistemic value
 
-Designing an agent-native mechanism is IG-maximal across almost the entire simplex (225 of 231 grid beliefs; one-hot IG 0.223 at s2 versus 0.176 for human-style treatment and 0.167 for blocking, and 0.178 at s1 versus 0.114 and 0.154) because offer-board and negotiation outcomes separate native mechanisms from partial interfaces. Human-style treatment is slightly more informative only near pure legacy s0 (IG 0.145 versus 0.125 for native design; 6 of 231 grid beliefs IG-best) and is selected there mainly for its pragmatic move to partial fit s1. Blocking never becomes IG-, EU-, or EFE-optimal and is a deliberately dominated containment foil.
+Information gain comes from testing whether an interface can support agent-to-agent exchange: human-style treatment separates a workable partial interface from a blocked legacy channel, while agent-native experimentation reveals whether shared offer visibility actually produces negotiations or churn. Observations from gated lanes and offer-board experiments are informative even when they fail, though native experimentation also risks pragmatic regressions.
 
 ### Pragmatic value
 
-C ranks well-run agent market o2 above partial agent fit o1 above strained interaction o0. Treating agents as humans opens partial fit s1 from legacy s0 (0.60), designing agent-native adds shared offer visibility from s1 to native s2 (0.54) with experimental churn from s2, and blocking keeps or pushes the platform into legacy strain s0.
+C=(-2.1, 0.55, 2.4) ranks well-run agent market o2 above partial agent fit o1 above strained interaction o0. Human-style treatment and restricted gating can move legacy s0 into partial fit, agent-native design converts partial fit s1 into native s2 (0.44) with churn, and only native design sustains s2 (0.52) against experimental regressions.
 
 ### Policy reading
 
-Design intent: use human-style treatment as the diagnostic opening move from legacy s0 toward partial fit s1, switch to agent-native mechanism design once partial fit is believed, and return to human-style experimentation when churn makes legacy or strained context plausible; blocking is a deliberately dominated incumbent foil. Observed seed-0 rollout: actions [0,0,2,2,2,0,0,0,2,0,0,2,2,2,0], counts u0 treat-as-humans=8, u2 design-native=7, u1 block=0 (max share 0.533; mean chosen IG 0.181; preference gain 0.678). Across seeds 0-4 counts are [8,0,7], [5,0,10], [7,0,8], [7,0,8], [4,0,11], all passing with max share at most 0.733; seed-0 switches follow observed market signals and churn rather than deterministic alternation.
+Design intent: when the platform is stuck in a chaotic legacy or blocked channel, use either human-style treatment or a controlled gated lane to reach partial fit; once partial fit is established, shift to agent-native mechanism design, while returning to safer treatment after experimental churn. Observed seed-0 illustrative rollout: actions [1,0,2,2,2,0,0,0,2,2,0,0,0,2,2] with counts u0/human-style=7, u1/restrict=1, u2/native-design=7 (max single-action share 0.467, preference gain 0.819), exercising all three postures across legacy, partial, and native beliefs.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: use human-style treatment as the diagnostic opening move from leg
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 15 steps |
-| Action counts (seed 0) | u0 Treat agents as humans = 8; u1 Block or restrict agents = 0; u2 Design agent-native mechanism = 7 |
-| Distinct actions (of 3, descriptive) | 2 |
-| Normalized action entropy | 0.629 |
-| Max single-action share | 0.533 |
-| Preference gain | +0.678 |
-| Mean chosen expected utility (EU) | -0.025 |
-| Mean chosen information gain (IG) | 0.181 |
-| Mean chosen neg-EFE | 0.156 |
-| Policy entropy (normalized mean) | 0.243 |
-| Belief entropy, initial → final | 0.340 → 0.965 (reduction -0.625) |
-| EFE recomputation max abs error | 1.66e-07 |
+| Action counts (seed 0) | u0 Treat agents as humans = 7; u1 Block or restrict agents = 1; u2 Design agent-native mechanism = 7 |
+| Distinct actions (of 3, descriptive) | 3 |
+| Normalized action entropy | 0.812 |
+| Max single-action share | 0.467 |
+| Preference gain | +0.819 |
+| Mean chosen expected utility (EU) | 0.102 |
+| Mean chosen information gain (IG) | 0.136 |
+| Mean chosen neg-EFE | 0.238 |
+| Policy entropy (normalized mean) | 0.513 |
+| Belief entropy, initial → final | 0.377 → 0.629 (reduction -0.253) |
+| EFE recomputation max abs error | 1.94e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.533 ≤ 0.8); preference-gain check met (PG +0.678 > 0); EFE-consistency check met (max |Δneg-EFE| 1.66e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.467 ≤ 0.8); preference-gain check met (PG +0.819 > 0); EFE-consistency check met (max |Δneg-EFE| 1.94e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -160,12 +160,12 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
-| Distinct actions (of 3) | 1 | 2 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.533 (met) |
-| Normalized action entropy | 0.000 | 0.629 |
-| Preference gain (raw nats) | +1.091 | +0.678 |
-| Mean chosen EU (raw nats) | 1.011 | -0.025 |
-| Mean chosen IG | 0.186 | 0.181 |
+| Distinct actions (of 3) | 1 | 3 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.467 (met) |
+| Normalized action entropy | 0.000 | 0.812 |
+| Preference gain (raw nats) | +1.091 | +0.819 |
+| Mean chosen EU (raw nats) | 1.011 | 0.102 |
+| Mean chosen IG | 0.186 | 0.136 |
 
 Per-model analysis: [`evidence/active_inference/M40.json`](../../evidence/active_inference/M40.json). Recomputed from `evidence/models/M40/extracted.json`, `evidence/models/M40/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M40.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.528–0.629 (mean 0.599); preference gain +0.341–+1.304 (mean +0.738); max action share 0.533–0.733 (mean 0.600).
+Across seeds 0–4: distinct actions 2–3 (mean 2.600); normalized action entropy 0.613–0.812 (mean 0.687); preference gain +0.272–+1.419 (mean +0.745); max action share 0.467–0.733 (mean 0.613).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 8 / 0 / 7 | 2 | 0.629 | +0.678 | 0.533 | met |
-| 1 | 5 / 0 / 10 | 2 | 0.579 | +0.901 | 0.667 | met |
-| 2 | 7 / 0 / 8 | 2 | 0.629 | +0.341 | 0.533 | met |
-| 3 | 7 / 0 / 8 | 2 | 0.629 | +0.464 | 0.533 | met |
-| 4 | 4 / 0 / 11 | 2 | 0.528 | +1.304 | 0.733 | met |
+| 0 | 7 / 1 / 7 | 3 | 0.812 | +0.819 | 0.467 | met |
+| 1 | 9 / 0 / 6 | 2 | 0.613 | +0.819 | 0.600 | met |
+| 2 | 10 / 1 / 4 | 3 | 0.731 | +0.395 | 0.667 | met |
+| 3 | 11 / 1 / 3 | 3 | 0.664 | +0.272 | 0.733 | met |
+| 4 | 6 / 0 / 9 | 2 | 0.613 | +1.419 | 0.600 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,23 +191,21 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Treat agents as humans | u1 — Block or restrict agents | u2 — Design agent-native mechanism |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 105 (45.5%) | 0 (0.0%) | 126 (54.5%) |
-| Best-IG grid points | 6 | 0 | 225 |
-| Observed seed-0 action counts | 8 | 0 | 7 |
+| Policy-argmax grid points (of 231) | 58 (25.1%) | 15 (6.5%) | 158 (68.4%) |
+| Best-IG grid points | 0 | 0 | 231 |
+| Observed seed-0 action counts | 7 | 1 | 7 |
 
-`n_optimal_actions = 2/3` (normalized simplex action entropy 0.627); grid-optimal actions: u0 (Treat agents as humans), u2 (Design agent-native mechanism); observed seed-0 actions: u0 (Treat agents as humans), u2 (Design agent-native mechanism); unused in seed 0: u1 (Block or restrict agents); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.714); grid-optimal actions: u0 (Treat agents as humans), u1 (Block or restrict agents), u2 (Design agent-native mechanism); observed seed-0 actions: u0 (Treat agents as humans), u1 (Block or restrict agents), u2 (Design agent-native mechanism); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
-
-This model uses two of the three actions in its seed-0 rollout; the unused action is never policy-optimal on the grid (a documented dominated foil), while every observed action is grid-optimal somewhere.
 
 ### Scale-free payoff
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.260 | 0.161 | -0.098 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.765 | 0.470 | -0.294 |
-| Preference range `max C - min C` (raw nats) | 4.200 | 4.200 | 0.000 |
+| Normalized preference gain `PG / range(C)` | 0.260 | 0.182 | -0.078 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.765 | 0.489 | -0.275 |
+| Preference range `max C - min C` (raw nats) | 4.200 | 4.500 | +0.300 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -249,20 +247,20 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** A two-sided marketplace platform designer choosing whether to treat agents like human users, block them, or build an agent-native mechanism for agent-to-agent interaction.
-- **Preference (`C`):** C=(-2.0, 0.35, 2.2) ranks a well-run agent market (o2) above partial agent fit (o1) and both above strained interaction (o0).
-- **Dynamics (`B`):** B is state-contingent with substantial experimental churn. Treating agents as humans (u0) opens a partial human-style interface from legacy s0 toward s1 (0.60), consolidates s1 (0.72 stays s1), and erodes a native mechanism s2 back to partial/legacy states. Blocking or restricting agents (u1) preserves legacy/blocked s0 or pushes richer channels back toward s0. Designing an agent-native mechanism (u2) mostly stalls in legacy strain from s0 (0.68 stays s0, 0.28 partial fit), adds shared offer visibility from partial fit s1 toward native s2 (0.54), and from native s2 sustains the mechanism only partly (0.26 stays s2) amid churn back to legacy strain s0 (0.54) and partial fit s1 (0.20).
-- **Prior (`D`):** D=(0.72, 0.19, 0.09) places most mass on the legacy or blocked state, reflecting the essay's observation that platforms so far treated agents like humans or tried to block them, while leaving meaningful mass on partial-fit and agent-native states so the designer must infer mechanism quality.
-- **Key tradeoff:** Human-style treatment is the EFE-optimal diagnostic opening move from legacy beliefs (97 of 231 grid beliefs), while agent-native design is EFE-optimal over partial/native beliefs (134 of 231) and is IG-maximal in 225 of 231 grid beliefs. Blocking or restricting agents u1 is never EFE-, EU-, or IG-optimal anywhere on the grid and is a deliberately dominated incumbent containment foil; experimental churn makes native mechanism quality hard to sustain and drives returns to human-style experimentation.
+- **Decision maker:** A two-sided marketplace platform designer choosing whether to treat agents like human users, restrict them into a controlled gated lane, or build an agent-native mechanism with richer interfaces and shared offer visibility for agent-to-agent negotiation.
+- **Preference (`C`):** C=(-2.1, 0.55, 2.4) ranks a well-run agent market (o2) above partial agent fit (o1) and both above strained interaction (o0), reflecting the essay's claim that better agent interfaces and shared offer visibility run better markets.
+- **Dynamics (`B`):** B is state-contingent with experimental churn. Treating agents as humans (u0) slowly opens partial fit from legacy s0 (s1 0.38, s0 0.54), consolidates s1 (0.62) with some native spillover (s2 0.22), and erodes s2 toward s1/s0 (0.50/0.18). Blocking or restricting agents (u1) restores an orderly gated partial lane from legacy s0 (s1 0.60) but breaks rich interfaces from s1 (s0 0.50) and destroys native shared visibility from s2 (s0 0.48, s1 0.36, s2 0.16). Designing agent-native mechanisms (u2) mostly stalls from s0 (0.68 stays s0, 0.24 s1, 0.08 s2), converts partial fit s1 toward native s2 (0.44) with experimental churn (s1 0.32, s0 0.24), and sustains s2 (0.52) amid churn to s1 (0.32) and s0 (0.16).
+- **Prior (`D`):** D=(0.78, 0.16, 0.06) places most mass on the legacy or blocked state, reflecting the essay's observation that platforms so far mostly treated agents like humans or tried to block them, while leaving some mass on partial-fit and agent-native states so mechanism quality must be inferred.
+- **Key tradeoff:** Agent-native design is the only route to a well-run market but stalls from a blocked legacy channel and suffers experimental churn; human-style treatment is a slower safe path that erodes native mechanisms, while restricted gating can restore order from legacy strain but destroys shared offer visibility in richer states.
 - **Horizon:** 15 steps
 
 ### Hidden states (`s`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Legacy or blocked agent channel | Agents are treated like human users or blocked, with thin interfaces and no shared visibility of offers between agents. |
-| 1 | Rich interface without shared offers | Agents can use a richer interface and disclose context selectively, but lack shared communication such as a global message board of offers. |
-| 2 | Agent-native mechanism | Buyer and seller agents interact through a richer interface with shared offer visibility and negotiate terms of trade with each other. |
+| 0 | Legacy or blocked agent channel | Agents are forced through human-oriented flows or blocked; interfaces are thin and there is no shared visibility of offers, so interactions are strained though routine manual transactions can resemble partial fit. |
+| 1 | Rich interface without shared offers | Agents can use a richer interface and disclose context selectively, but lack shared communication such as a global message board of offers; hidden-offer hold-ups and races can look strained. |
+| 2 | Agent-native mechanism | Buyer and seller agents interact through a richer interface with shared offer visibility and negotiate terms of trade; experimental churn can still regress toward partial or strained flows. |
 
 ### Observations (`o`)
 
@@ -276,9 +274,9 @@ model card is the structured summary from `section.yaml`.
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Treat agents as humans | Keep the existing human-oriented platform interface and make agents interact the same way people do. |
-| 1 | Block or restrict agents | Prevent or constrain agents from transacting on the platform. |
-| 2 | Design agent-native mechanism | Build a richer interface for agents, support selective disclosure, and add shared communication such as global message boards where agents see offers. |
+| 0 | Treat agents as humans | Keep the existing human-oriented platform interface and make agents interact the way people do; a safe incremental path from legacy to partial fit that erodes native mechanisms. |
+| 1 | Block or restrict agents | Block abusive agents or confine them to a restricted, allowlisted lane; can restore order from a chaotic legacy channel but breaks richer interfaces and destroys shared offer visibility. |
+| 2 | Design agent-native mechanism | Build a richer interface for agents, support selective disclosure, and add shared communication such as global message boards; stalls on a blocked legacy channel and carries experimental churn from partial fit. |
 
 ## Interoperability
 
@@ -315,11 +313,10 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not an empirical forecast or a test of whether agentic mechanism design succeeds in 2027.
-- The model collapses many mechanism design dimensions such as pricing, auctions, reputation, and information disclosure rules into three states and three actions.
-- It does not model strategic misbehavior, collusion, or gaming of selective disclosure by agents, nor competition among platforms; the high experimental churn from native s2 is a stylized stand-in for unresolved mechanism-design experimentation.
+- The model collapses pricing, auctions, reputation, and selective-disclosure rules into three states and three actions, and represents experimental mechanism-design churn stochastically rather than as explicit experiments.
+- It does not model strategic collusion, adversarial gaming of offer boards, or competition among platforms; restricted gating as a legacy-only containment move is an illustrative reading of the essay's blocking posture.
 - Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to marketplace data.
-- Blocking or restricting agents u1 is a deliberately dominated incumbent containment foil kept because the essay names it as an incumbent platform posture; it is never selected on seeds 0-4. The v3 remediation keeps treat-as-humans and design-native both exercised and all entries illustrative.
-- On the seed-0 rollout normalized belief entropy rises from 0.34 to 0.97 because experimental churn and noisy interaction signals leave mechanism quality uncertain and the one-step policy has no future-information term.
+- The v4 redesign gives each posture a distinct causal tradeoff, including a state-contingent niche for restricted gating in a chaotic legacy channel; all entries remain illustrative and seeded rollout diagnostics are not empirical measurements.
 
 ## Evidence
 

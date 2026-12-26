@@ -27,158 +27,158 @@
     "observation_index": 0,
     "observation_label": "Thin or no sign-up",
     "prior_D": [
-      0.68,
-      0.22,
-      0.1
+      0.66,
+      0.2,
+      0.14
     ],
     "posterior_q0": [
-      0.926124632358551,
-      0.06355755776166916,
-      0.010317787528038025
+      0.8804348707199097,
+      0.0988142266869545,
+      0.0207509845495224
     ],
-    "prior_predictive_expected_preference": -0.7215,
-    "observed_preference_C_o0": -2.4,
+    "prior_predictive_expected_preference": -0.3065600000000001,
+    "observed_preference_C_o0": -2.6,
     "actions": [
       {
         "index": 0,
         "action_label": "Build from the whiteboard",
         "predicted_next_state": [
-          0.7590218605846167,
-          0.14666528455913067,
-          0.09431283250451088
+          0.7977075822651385,
+          0.14142293393611907,
+          0.06086956575512886
         ],
         "predicted_observation": [
-          0.526203209449351,
-          0.3231699872650206,
-          0.15062678093388676
+          0.46269885515570636,
+          0.37229410147666925,
+          0.16500712532401082
         ],
-        "expected_utility": -0.8496204665377738,
+        "expected_utility": -0.583623461741209,
         "expected_utility_terms": [
-          -1.2628877026784422,
-          0.09695099617950619,
-          0.3163162399611622
+          -1.2030170234048365,
+          0.22337646088600155,
+          0.396017100777626
         ],
-        "info_gain": 0.1745871994423186,
+        "info_gain": 0.08472465265661226,
         "info_gain_terms": [
           [
-            0.11349241148808956,
-            -0.04292206065680231,
-            -0.0384234167353922
+            0.06654960674326518,
+            -0.02461015375025526,
+            -0.03048808838404099
           ],
           [
-            -0.02718680206678849,
-            0.08196116942679846,
-            -9.173547706325395e-05
+            -0.02372395328734206,
+            0.044721030466377716,
+            0.0022138734913963944
           ],
           [
-            -0.011099038110967175,
-            -0.0073774143071477765,
-            0.10623408588159179
+            -0.007460412074219114,
+            -0.007044583975587676,
+            0.06456733342701806
           ]
         ],
         "info_gain_by_observation": [
-          0.0752065713103339,
-          0.03166169446284837,
-          0.06771893366913634
+          0.03536524138170401,
+          0.01306629274053478,
+          0.03629311853437347
         ],
-        "neg_efe": -0.6750332670954552,
-        "policy_probability": 5.073519827529408e-07,
-        "pymdp_neg_efe": -0.6750332117080688,
-        "pymdp_policy_probability": 5.07352638123848e-07
+        "neg_efe": -0.4988988090845968,
+        "policy_probability": 1.7601942249554504e-07,
+        "pymdp_neg_efe": -0.4988986849784851,
+        "pymdp_policy_probability": 1.760192844812991e-07
       },
       {
         "index": 1,
         "action_label": "Co-build with a design partner",
         "predicted_next_state": [
-          0.32084192588925364,
-          0.46137431874871254,
-          0.21778373301029205
+          0.09521739974617958,
+          0.7545257568359376,
+          0.1502569253742695
         ],
         "predicted_observation": [
-          0.2872372623622418,
-          0.461084925635159,
-          0.2516777896508574
+          0.21133796275258065,
+          0.5332364087343217,
+          0.25542571046948437
         ],
-        "expected_utility": -0.022520593712031967,
+        "expected_utility": 0.3834848472106457,
         "expected_utility_terms": [
-          -0.6893694296693803,
-          0.1383254776905477,
-          0.5285233582668006
+          -0.5494787031567098,
+          0.319941845240593,
+          0.6130217051267625
         ],
-        "info_gain": 0.2690726274460003,
+        "info_gain": 0.11120232686668467,
         "info_gain_terms": [
           [
-            0.17616616282301226,
-            -0.04779073957168441,
-            -0.029417945420368588
+            0.04823520245142006,
+            -0.01456888541767122,
+            -0.008631722332742163
           ],
           [
-            -0.04642037473480763,
-            0.14140879896659553,
-            -0.03581517548666307
+            -0.008321091849437356,
+            0.07052390580171734,
+            -0.04753169405407771
           ],
           [
-            -0.019037407856713165,
-            -0.034837921994816085,
-            0.16481723072144547
+            -0.011351435981969365,
+            -0.02926617409834557,
+            0.11211422234779066
           ]
         ],
         "info_gain_by_observation": [
-          0.11070838023149146,
-          0.05878013740009504,
-          0.09958410981441382
+          0.028562674620013336,
+          0.026688846285700552,
+          0.05595080596097079
         ],
-        "neg_efe": 0.24655203373396833,
-        "policy_probability": 0.9999895568728823,
-        "pymdp_neg_efe": 0.2465519905090332,
-        "pymdp_policy_probability": 0.9999896287918091
+        "neg_efe": 0.49468717407733037,
+        "policy_probability": 0.9998637606719144,
+        "pymdp_neg_efe": 0.4946873188018799,
+        "pymdp_policy_probability": 0.9998637437820435
       },
       {
         "index": 2,
         "action_label": "Test paid pull",
         "predicted_next_state": [
-          0.6678580223768948,
-          0.1979075475782156,
-          0.13423440769314765
+          0.5910672512650491,
+          0.24195654019713403,
+          0.16697629049420357
         ],
         "predicted_observation": [
-          0.4752050718143582,
-          0.3450313583679497,
-          0.17976354746595022
+          0.3775862011522056,
+          0.3877107042610646,
+          0.2347031765431166
         ],
-        "expected_utility": -0.6594793151655793,
+        "expected_utility": -0.18581007673561595,
         "expected_utility_terms": [
-          -1.1404921723544597,
-          0.1035094075103849,
-          0.3775034496784955
+          -0.9817241229957345,
+          0.23262642255663873,
+          0.5632876237034798
         ],
-        "info_gain": 0.2210474468212246,
+        "info_gain": 0.1638556720418833,
         "info_gain_terms": [
           [
-            0.14479538600563707,
-            -0.04913294939302631,
-            -0.04325666869041369
+            0.11419179010074676,
+            -0.02638920482048627,
+            -0.047580669814624076
           ],
           [
-            -0.03386090528316725,
-            0.10139932941764195,
-            -0.005373399739603234
+            -0.030751782156897858,
+            0.07042513237820339,
+            -0.011557214207519637
           ],
           [
-            -0.015112938083148382,
-            -0.012521100904679358,
-            0.13411069349198382
+            -0.018428715611600942,
+            -0.020815100681208634,
+            0.13476143685527056
           ]
         ],
         "info_gain_by_observation": [
-          0.09582154263932144,
-          0.03974527911993628,
-          0.0854806250619669
+          0.06501129233224796,
+          0.023220826876508484,
+          0.07562355283312686
         ],
-        "neg_efe": -0.43843186834435477,
-        "policy_probability": 9.935775134995871e-06,
-        "pymdp_neg_efe": -0.438431978225708,
-        "pymdp_policy_probability": 9.935763046087231e-06
+        "neg_efe": -0.021954404693732638,
+        "policy_probability": 0.00013606330866306713,
+        "pymdp_neg_efe": -0.02195437252521515,
+        "pymdp_policy_probability": 0.0001360630412818864
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Co-build with a design partner",
-    "max_abs_efe_error": 1.0988135323852788e-07,
-    "max_abs_policy_probability_error": 7.191892681390755e-08,
-    "interpretation": "At t=0 the observation o_0='Thin or no sign-up' (C=-2.4000) updates the prior D=(0.6800, 0.2200, 0.1000) to q_0=(0.9261, 0.0636, 0.0103). Action u_1='Co-build with a design partner' has the highest computed policy probability (0.999990), combining EU=-0.022521 and IG=+0.269073 (neg-EFE=+0.246552). The sampled action was the same, u_1='Co-build with a design partner' (policy probability 0.999990). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.4472454951119929e-07,
+    "max_abs_policy_probability_error": 1.6889870946279473e-08,
+    "interpretation": "At t=0 the observation o_0='Thin or no sign-up' (C=-2.6000) updates the prior D=(0.6600, 0.2000, 0.1400) to q_0=(0.8804, 0.0988, 0.0208). Action u_1='Co-build with a design partner' has the highest computed policy probability (0.999864), combining EU=+0.383485 and IG=+0.111202 (neg-EFE=+0.494687). The sampled action was the same, u_1='Co-build with a design partner' (policy probability 0.999864). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Thin or no sign-up",
     "predicted_next_state": [
-      0.32084192588925364,
-      0.46137431874871254,
-      0.21778373301029205
+      0.09521739974617958,
+      0.7545257568359376,
+      0.1502569253742695
     ],
     "predicted_observation": [
-      0.2872372623622418,
-      0.461084925635159,
-      0.2516777896508574
+      0.21133796275258065,
+      0.5332364087343217,
+      0.25542571046948437
     ],
     "unnormalized_posterior": [
-      0.2117556710869074,
-      0.06459240462481976,
-      0.010889186650514603
+      0.051417395862936977,
+      0.15090515136718752,
+      0.00901541552245617
     ],
     "posterior_q1": [
-      0.7372151835225934,
-      0.22487473976604305,
-      0.03791007671136341
+      0.24329465086749597,
+      0.7140465887042569,
+      0.042658760428247205
     ],
     "pymdp_q1": [
-      0.7372152209281921,
-      0.22487476468086243,
-      0.03791007027029991
+      0.24329471588134766,
+      0.7140465974807739,
+      0.042658764868974686
     ],
-    "max_abs_belief_error": 3.740559872955629e-08,
-    "interpretation": "At t=1, action u_1='Co-build with a design partner' predicts p_1=(0.3208, 0.4614, 0.2178); observation o_0='Thin or no sign-up' gives unnormalized q_1=(0.2118, 0.0646, 0.0109)/ 0.287237 = (0.7372, 0.2249, 0.0379), matching PyMDP beliefs[1] to max |Δ| = 3.741e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 6.501385169110918e-08,
+    "interpretation": "At t=1, action u_1='Co-build with a design partner' predicts p_1=(0.0952, 0.7545, 0.1503); observation o_0='Thin or no sign-up' gives unnormalized q_1=(0.0514, 0.1509, 0.0090)/ 0.211338 = (0.2433, 0.7140, 0.0427), matching PyMDP beliefs[1] to max |Δ| = 6.501e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

@@ -24,161 +24,161 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Emerging cost decline",
+    "observation_index": 0,
+    "observation_label": "High cost pressure",
     "prior_D": [
-      0.62,
-      0.26,
-      0.12
+      0.58,
+      0.28,
+      0.14
     ],
     "posterior_q0": [
-      0.30253738164901733,
-      0.6428107023239136,
-      0.054651930928230286
+      0.7845149636268616,
+      0.19589553773403168,
+      0.01958954706788063
     ],
-    "prior_predictive_expected_preference": -0.7559740000000001,
-    "observed_preference_C_o0": 0.14,
+    "prior_predictive_expected_preference": -0.6479799999999997,
+    "observed_preference_C_o0": -2.3,
     "actions": [
       {
         "index": 0,
         "action_label": "Pilot small batch",
         "predicted_next_state": [
-          0.4270527073740959,
-          0.4527781414985657,
-          0.12016916602849961
+          0.36593285433948036,
+          0.4933209206163883,
+          0.14074627347290516
         ],
         "predicted_observation": [
-          0.40078230952024463,
-          0.4249929768890143,
-          0.17422472849190235
+          0.36868210811018937,
+          0.4248567373856902,
+          0.20646120293289424
         ],
-        "expected_utility": -0.45459480026438837,
+        "expected_utility": -0.4574827128089216,
         "expected_utility_terms": [
-          -0.8015646190404893,
-          0.059499016764462,
-          0.2874708020116389
+          -0.8479688486534355,
+          -0.06372851060785352,
+          0.45421464645236737
         ],
-        "info_gain": 0.3798797534071253,
+        "info_gain": 0.13713889657587086,
         "info_gain_terms": [
           [
-            0.23614078180492157,
-            -0.06671229596405885,
-            -0.02665498591650756
+            0.09616500585063274,
+            -0.021821775328964153,
+            -0.02713248566643428
           ],
           [
-            -0.06552206826741395,
-            0.20001329511206592,
-            -0.020258431402085362
+            -0.03050977308915485,
+            0.051838127682997684,
+            -0.012179116571059651
           ],
           [
-            -0.011077380980557041,
-            -0.018681526306216778,
-            0.1526323653269774
+            -0.015332253413906139,
+            -0.01797024521972262,
+            0.11408141233148213
           ]
         ],
         "info_gain_by_observation": [
-          0.15954133255695058,
-          0.11461947284179029,
-          0.1057189480083845
+          0.05032297934757175,
+          0.01204610713431091,
+          0.0747698100939882
         ],
-        "neg_efe": -0.07471504685726305,
-        "policy_probability": 0.00010277553216339258,
-        "pymdp_neg_efe": -0.07471510767936707,
-        "pymdp_policy_probability": 0.00010277544060954824
+        "neg_efe": -0.32034381623305075,
+        "policy_probability": 0.4698375539208654,
+        "pymdp_neg_efe": -0.32034367322921753,
+        "pymdp_policy_probability": 0.4698376953601837
       },
       {
         "index": 1,
         "action_label": "Commit volume",
         "predicted_next_state": [
-          0.2857254207134247,
-          0.37587509453296664,
-          0.3383994996547699
+          0.4797015162557363,
+          0.34235076345503335,
+          0.17794776871800422
         ],
         "predicted_observation": [
-          0.28722132790088656,
-          0.37589981490373614,
-          0.3368788720965385
+          0.39160897458791727,
+          0.3969813627153635,
+          0.21140971112549306
         ],
-        "expected_utility": 0.034033457244038424,
+        "expected_utility": -0.49514648148342943,
         "expected_utility_terms": [
-          -0.5744426558017731,
-          0.052625974086523065,
-          0.5558501389592885
+          -0.9007006415522096,
+          -0.05954720440730452,
+          0.46510136447608474
         ],
-        "info_gain": 0.45607365332873123,
+        "info_gain": 0.1686754520413682,
         "info_gain_terms": [
           [
-            0.23414824081633331,
-            -0.03937385004025825,
-            -0.02725392540260646
+            0.1092775786966758,
+            -0.016886792893269942,
+            -0.03624970370128869
           ],
           [
-            -0.0393659107334099,
-            0.2011070036778763,
-            -0.04655882222142132
+            -0.02736902844311539,
+            0.04805527279146443,
+            -0.009911536825516484
           ],
           [
-            -0.026684474160657726,
-            -0.04679226965417959,
-            0.24684766104705486
+            -0.020028938859871087,
+            -0.01958030529022709,
+            0.14136890656651666
           ]
         ],
         "info_gain_by_observation": [
-          0.1680978559222657,
-          0.11494088398343845,
-          0.17303491342302707
+          0.06187961139368932,
+          0.011588174607967398,
+          0.09520766603971148
         ],
-        "neg_efe": 0.4901071105727697,
-        "policy_probability": 0.8643230078479943,
-        "pymdp_neg_efe": 0.49010708928108215,
-        "pymdp_policy_probability": 0.8643227815628052
+        "neg_efe": -0.32647102944206124,
+        "policy_probability": 0.5261891176238083,
+        "pymdp_neg_efe": -0.32647091150283813,
+        "pymdp_policy_probability": 0.5261889696121216
       },
       {
         "index": 2,
         "action_label": "Verticalize and automate",
         "predicted_next_state": [
-          0.34740401476621624,
-          0.325705933868885,
-          0.3268900662660599
+          0.6675746603310109,
+          0.20347016073763372,
+          0.12895522736012938
         ],
         "predicted_observation": [
-          0.33008352652788164,
-          0.34541172123253344,
-          0.3245047671407461
+          0.45597166485488416,
+          0.3796597204163671,
+          0.1643686631575227
         ],
-        "expected_utility": -0.07637654630097757,
+        "expected_utility": -0.7440727282821387,
         "expected_utility_terms": [
-          -0.6601670530557633,
-          0.04835764097255469,
-          0.535432865782231
+          -1.0487348291662335,
+          -0.05694895806245506,
+          0.36161105894654993
         ],
-        "info_gain": 0.4664141001344584,
+        "info_gain": 0.1471991517081827,
         "info_gain_terms": [
           [
-            0.2460359685124626,
-            -0.043465547433937775,
-            -0.03248709077087184
+            0.09315771532946665,
+            -0.012778503930400495,
+            -0.04036559433215857
           ],
           [
-            -0.03954802186359289,
-            0.19520267079289189,
-            -0.03888180315547411
+            -0.02555472462526265,
+            0.03328116349765431,
+            0.0033271644093268576
           ],
           [
-            -0.027595618471914985,
-            -0.041329775068476016,
-            0.24848331759337147
+            -0.015691938301160197,
+            -0.01269362713915259,
+            0.12451749679986937
           ]
         ],
         "info_gain_by_observation": [
-          0.17889232817695472,
-          0.1104073482904781,
-          0.1771144236670255
+          0.051911052403043806,
+          0.007809032428101225,
+          0.08747906687703766
         ],
-        "neg_efe": 0.3900375538334808,
-        "policy_probability": 0.1355742166198423,
-        "pymdp_neg_efe": 0.3900376856327057,
-        "pymdp_policy_probability": 0.13557448983192444
+        "neg_efe": -0.5968735765739559,
+        "policy_probability": 0.003973328455326273,
+        "pymdp_neg_efe": -0.5968735218048096,
+        "pymdp_policy_probability": 0.003973324317485094
       }
     ],
     "selected_action_index": 1,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 1,
     "highest_policy_probability_action_label": "Commit volume",
-    "max_abs_efe_error": 1.3179922486727946e-07,
-    "max_abs_policy_probability_error": 2.732120821247186e-07,
-    "interpretation": "At t=0 the observation o_1='Emerging cost decline' (C=+0.1400) updates the prior D=(0.6200, 0.2600, 0.1200) to q_0=(0.3025, 0.6428, 0.0547). Action u_1='Commit volume' has the highest computed policy probability (0.864323), combining EU=+0.034033 and IG=+0.456074 (neg-EFE=+0.490107). The sampled action was the same, u_1='Commit volume' (policy probability 0.864323). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.430038332195238e-07,
+    "max_abs_policy_probability_error": 1.4801168668476805e-07,
+    "interpretation": "At t=0 the observation o_0='High cost pressure' (C=-2.3000) updates the prior D=(0.5800, 0.2800, 0.1400) to q_0=(0.7845, 0.1959, 0.0196). Action u_1='Commit volume' has the highest computed policy probability (0.526189), combining EU=-0.495146 and IG=+0.168675 (neg-EFE=-0.326471). The sampled action was the same, u_1='Commit volume' (policy probability 0.526189). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 1,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "High cost pressure",
     "predicted_next_state": [
-      0.2857254207134247,
-      0.37587509453296664,
-      0.3383994996547699
+      0.4797015162557363,
+      0.34235076345503335,
+      0.17794776871800422
     ],
     "predicted_observation": [
-      0.28722132790088656,
-      0.37589981490373614,
-      0.3368788720965385
+      0.39160897458791727,
+      0.3969813627153635,
+      0.21140971112549306
     ],
     "unnormalized_posterior": [
-      0.22858033657073978,
-      0.045105011343955996,
-      0.013535979986190796
+      0.278226879428327,
+      0.10270522903651,
+      0.010676866123080253
     ],
     "posterior_q1": [
-      0.7958334370267154,
-      0.15703921318656633,
-      0.04712734978671831
+      0.710471152304668,
+      0.26226474800426824,
+      0.027264099691063814
     ],
     "pymdp_q1": [
-      0.7958335280418396,
-      0.15703921020030975,
-      0.047127362340688705
+      0.7104711532592773,
+      0.2622647285461426,
+      0.027264103293418884
     ],
-    "max_abs_belief_error": 9.101512421505475e-08,
-    "interpretation": "At t=1, action u_1='Commit volume' predicts p_1=(0.2857, 0.3759, 0.3384); observation o_0='High cost pressure' gives unnormalized q_1=(0.2286, 0.0451, 0.0135)/ 0.287221 = (0.7958, 0.1570, 0.0471), matching PyMDP beliefs[1] to max |Δ| = 9.102e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 1.945812566628291e-08,
+    "interpretation": "At t=1, action u_1='Commit volume' predicts p_1=(0.4797, 0.3424, 0.1779); observation o_0='High cost pressure' gives unnormalized q_1=(0.2782, 0.1027, 0.0107)/ 0.391609 = (0.7105, 0.2623, 0.0273), matching PyMDP beliefs[1] to max |Δ| = 1.946e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

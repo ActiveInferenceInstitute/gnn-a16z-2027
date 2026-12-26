@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M05: Bits-to-Ato
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Deepen the bits operating system`, `Deploy glasses and teleoperation`, and `Deploy autonomous machine fleet`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.895161, 0.094086, 0.0107527)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.891403, 0.100383, 0.00821318)
 \qquad \text{(M05.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.72, 0.2, 0.08)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.66, 0.25, 0.09)
 \qquad \text{(M05.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.05, 0.2, 1.12)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.1, 0.15, 1.25)
 \qquad \text{(M05.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.4, 0.34, 0.26)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.48, 0.3, 0.22)
 \qquad \text{(M05.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Bits-only traction” (index 0, C = -1.050); the prior is `D = (0.7200, 0.2000, 0.0800)` and the posterior after that observation is `q0 = (0.8952, 0.0941, 0.0108)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.419. Values are copied from [`evidence/worked_examples/M05.json`](../../evidence/worked_examples/M05.json).
+At `t = 0` the observation is `o0` — “Bits-only traction” (index 0, C = -1.100); the prior is `D = (0.6600, 0.2500, 0.0900)` and the posterior after that observation is `q0 = (0.8914, 0.1004, 0.0082)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.349. Values are copied from [`evidence/worked_examples/M05.json`](../../evidence/worked_examples/M05.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Deepen the bits operating system | (0.767, 0.167, 0.065) | (0.620, 0.258, 0.122) | -0.462 | +0.146 | -0.316 | 0.400 | 0.0068 | yes (max \|Δ\| = 5.44e-08) |
-| **u1 — Deploy glasses and teleoperation** (selected) | (0.333, 0.590, 0.077) | (0.417, 0.409, 0.173) | -0.163 | +0.167 | +0.005 | 0.340 | 0.9732 | yes (max \|Δ\| = 3.44e-08) |
-| u2 — Deploy autonomous machine fleet | (0.724, 0.176, 0.100) | (0.593, 0.259, 0.148) | -0.405 | +0.184 | -0.221 | 0.260 | 0.0200 | yes (max \|Δ\| = 5.32e-08) |
+| u0 — Deepen the bits operating system | (0.728, 0.209, 0.064) | (0.587, 0.270, 0.143) | -0.427 | +0.162 | -0.265 | 0.480 | 0.0014 | yes (max \|Δ\| = 1.57e-08) |
+| **u1 — Deploy glasses and teleoperation** (selected) | (0.312, 0.566, 0.122) | (0.361, 0.366, 0.272) | -0.002 | +0.175 | +0.173 | 0.300 | 0.9947 | yes (max \|Δ\| = 4.58e-08) |
+| u2 — Deploy autonomous machine fleet | (0.684, 0.195, 0.121) | (0.555, 0.273, 0.172) | -0.355 | +0.201 | -0.154 | 0.220 | 0.0039 | yes (max \|Δ\| = 7.13e-08) |
 
-Highest policy probability at t = 0: u1 — Deploy glasses and teleoperation, `q(π=u1) = 0.9732`, with EU = -0.163, IG = +0.167, and neg-EFE = +0.005 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Deploy glasses and teleoperation (matches highest-probability action: yes). Max |Δneg-EFE| = 5.44e-08; max |Δq(π)| = 3.44e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Deploy glasses and teleoperation, `q(π=u1) = 0.9947`, with EU = -0.002, IG = +0.175, and neg-EFE = +0.173 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Deploy glasses and teleoperation (matches highest-probability action: yes). Max |Δneg-EFE| = 7.13e-08; max |Δq(π)| = 3.35e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Deploy glasses and teleoperation”) and observation `o0` (“Bits-only traction”), the predicted next state is `p1 = (0.3325, 0.5901, 0.0774)`, the unnormalized update is `(0.2461, 0.1652, 0.0062)`, and the posterior is `q1 = (0.5894, 0.3958, 0.0148)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5894, 0.3958, 0.0148)`, with maximum absolute error 3.92e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Deploy glasses and teleoperation”) and observation `o0` (“Bits-only traction”), the predicted next state is `p1 = (0.3116, 0.5663, 0.1221)`, the unnormalized update is `(0.2306, 0.1246, 0.0061)`, and the posterior is `q1 = (0.6382, 0.3449, 0.0169)`. PyMDP's committed `simulation.beliefs[1]` is `(0.6382, 0.3449, 0.0169)`, with maximum absolute error 5.54e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The founder cannot directly see whether the vertical has crossed into atoms: glasses and teleoperation footage still shows humans doing physical work, software traction can look like field deployment, and autonomous machine work is rare, so the belief over the bits-only, assisted, and autonomous stages must be inferred from noisy traction and deployment signals.
+The founder cannot directly see whether the vertical has crossed into atoms: glasses and teleoperation footage still shows humans doing physical work, assisted s1 leaks to bits-only o0 (0.22) and to apparent autonomous o2 (0.32), and owned s2 still emits partial-autonomy o1 (0.33) for edge cases. Belief over bits-only, assisted, and autonomous stages must be inferred from noisy traction and deployment readouts.
 
 ### Epistemic value
 
-In the bits-only corner glasses/teleoperation is the information-maximizing move (pure s0 IG 0.140 vs 0.104 for bits-OS work and 0.115 for the fleet) and also the expected-utility-best crossing action. Over the wider 21x21 grid the autonomous fleet becomes the most frequent IG-maximal action (114 points; bits-OS 89; glasses/teleop 28). At pure s2 teleoperation still yields the highest raw IG (0.237 vs 0.165 fleet and 0.141 bits-OS), but the policy prefers bits-OS orchestration on EU (0.628 vs 0.579 fleet).
+Glasses/teleoperation transitions from bits-only spread outcomes across stages and reveal whether physical deployment is actually starting; the autonomous fleet from assisted deployment tests whether footage has converted into owned operations, and bits-OS work from autonomy tests orchestration dependence. Exact IG, EU, neg-EFE, and t=0/t=1 worked values are generated from the committed matrices in evidence/worked_examples/M05.json and evidence, not hard-coded here.
 
 ### Pragmatic value
 
-C = (-1.05, 0.20, 1.12) ranks autonomous physical work above partial-autonomy atoms above bits-only traction. Pure-state utility favors glasses/teleoperation in s0 (-0.211 vs -0.504 fleet and -0.531 bits-OS), the autonomous fleet in s1 (0.425 vs 0.235 teleoperation and 0.067 bits-OS), and bits-OS orchestration in s2 (0.628 vs 0.579 fleet and 0.377 teleoperation). The seed-0 rollout realizes +0.662 preference gain.
+C = (-1.10, 0.15, 1.25) ranks autonomous physical work above partial-autonomy atoms above bits-only traction. The rotated design makes glasses/teleoperation the expected-utility leader from pure s0, the autonomous fleet from assisted s1, and bits-OS orchestration from owned s2; exact decompositions are generated in evidence/worked_examples/M05.json and evidence.
 
 ### Policy reading
 
-The design is a crossing sequence rather than a bits-OS fallback: glasses and teleoperation are intended to move a bits-only team into assisted deployment with training data, the autonomous fleet converts assisted deployment into owned operations, and deepening the bits OS is reserved as the orchestration layer that sustains autonomous operations. Grid evidence shows all three optimal on some beliefs (EFE-best counts 25/49/157 of 231) and pure-state policy probabilities 0.991 (u1 at s0), 0.932 (u2 at s1), and 0.665 (u0 at s2 vs 0.287 fleet). In the observed seed-0 run of 18 steps the counts were u0=8, u1=4, u2=6 with trace [1,1,2,0,0,2,1,2,0,0,2,1,2,0,0,0,2,0], so the crossing move is actually taken from bits-only beliefs and bits-OS work appears where autonomy is being orchestrated.
+The design is a crossing sequence with a late orchestration role: glasses and teleoperation cross out of bits-only, the autonomous fleet converts assisted deployment into owned operations, and bits-OS work is reserved as the orchestration layer that sustains autonomy (while remaining a lock-in if chosen too early). The default seed-0 rollout exercises all three levers and switches as deployment readouts change belief; exact traces and metrics are generated in evidence, not hand-coded here.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ The design is a crossing sequence rather than a bits-OS fallback: glasses and te
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 18 steps |
-| Action counts (seed 0) | u0 Deepen the bits operating system = 8; u1 Deploy glasses and teleoperation = 4; u2 Deploy autonomous machine fleet = 6 |
+| Action counts (seed 0) | u0 Deepen the bits operating system = 9; u1 Deploy glasses and teleoperation = 5; u2 Deploy autonomous machine fleet = 4 |
 | Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.966 |
-| Max single-action share | 0.444 |
-| Preference gain | +0.662 |
-| Mean chosen expected utility (EU) | 0.358 |
-| Mean chosen information gain (IG) | 0.212 |
-| Mean chosen neg-EFE | 0.570 |
-| Policy entropy (normalized mean) | 0.659 |
-| Belief entropy, initial → final | 0.337 → 0.289 (reduction +0.048) |
-| EFE recomputation max abs error | 1.85e-07 |
+| Normalized action entropy | 0.944 |
+| Max single-action share | 0.500 |
+| Preference gain | +0.763 |
+| Mean chosen expected utility (EU) | 0.404 |
+| Mean chosen information gain (IG) | 0.144 |
+| Mean chosen neg-EFE | 0.549 |
+| Policy entropy (normalized mean) | 0.759 |
+| Belief entropy, initial → final | 0.339 → 0.721 (reduction -0.382) |
+| EFE recomputation max abs error | 1.74e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.444 ≤ 0.8); preference-gain check met (PG +0.662 > 0); EFE-consistency check met (max |Δneg-EFE| 1.85e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +0.763 > 0); EFE-consistency check met (max |Δneg-EFE| 1.74e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,11 +161,11 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 2 | 3 |
-| Max single-action share (behavioral criterion) | 0.944 (not met) | 0.444 (met) |
-| Normalized action entropy | 0.195 | 0.966 |
-| Preference gain (raw nats) | +1.639 | +0.662 |
-| Mean chosen EU (raw nats) | 1.323 | 0.358 |
-| Mean chosen IG | 0.142 | 0.212 |
+| Max single-action share (behavioral criterion) | 0.944 (not met) | 0.500 (met) |
+| Normalized action entropy | 0.195 | 0.944 |
+| Preference gain (raw nats) | +1.639 | +0.763 |
+| Mean chosen EU (raw nats) | 1.323 | 0.404 |
+| Mean chosen IG | 0.142 | 0.144 |
 
 Per-model analysis: [`evidence/active_inference/M05.json`](../../evidence/active_inference/M05.json). Recomputed from `evidence/models/M05/extracted.json`, `evidence/models/M05/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M05.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.579–0.966 (mean 0.813); preference gain +0.662–+1.283 (mean +0.890); max action share 0.444–0.667 (mean 0.533).
+Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.625–0.966 (mean 0.880); preference gain +0.649–+1.171 (mean +0.864); max action share 0.444–0.556 (mean 0.500).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 8 / 4 / 6 | 3 | 0.966 | +0.662 | 0.444 | met |
-| 1 | 10 / 1 / 7 | 3 | 0.778 | +0.954 | 0.556 | met |
-| 2 | 9 / 2 / 7 | 3 | 0.872 | +0.801 | 0.500 | met |
-| 3 | 7 / 2 / 9 | 3 | 0.872 | +0.750 | 0.500 | met |
-| 4 | 12 / 0 / 6 | 2 | 0.579 | +1.283 | 0.667 | met |
+| 0 | 9 / 5 / 4 | 3 | 0.944 | +0.763 | 0.500 | met |
+| 1 | 6 / 3 / 9 | 3 | 0.921 | +0.841 | 0.500 | met |
+| 2 | 9 / 4 / 5 | 3 | 0.944 | +0.894 | 0.500 | met |
+| 3 | 6 / 4 / 8 | 3 | 0.966 | +0.649 | 0.444 | met |
+| 4 | 10 / 0 / 8 | 2 | 0.625 | +1.171 | 0.556 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Deepen the bits operating system | u1 — Deploy glasses and teleoperation | u2 — Deploy autonomous machine fleet |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 43 (18.6%) | 54 (23.4%) | 134 (58.0%) |
-| Best-IG grid points | 89 | 28 | 114 |
-| Observed seed-0 action counts | 8 | 4 | 6 |
+| Policy-argmax grid points (of 231) | 48 (20.8%) | 106 (45.9%) | 77 (33.3%) |
+| Best-IG grid points | 48 | 1 | 182 |
+| Observed seed-0 action counts | 9 | 5 | 4 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.882); grid-optimal actions: u0 (Deepen the bits operating system), u1 (Deploy glasses and teleoperation), u2 (Deploy autonomous machine fleet); observed seed-0 actions: u0 (Deepen the bits operating system), u1 (Deploy glasses and teleoperation), u2 (Deploy autonomous machine fleet); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.956); grid-optimal actions: u0 (Deepen the bits operating system), u1 (Deploy glasses and teleoperation), u2 (Deploy autonomous machine fleet); observed seed-0 actions: u0 (Deepen the bits operating system), u1 (Deploy glasses and teleoperation), u2 (Deploy autonomous machine fleet); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,9 +203,9 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.390 | 0.305 | -0.085 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.744 | 0.649 | -0.095 |
-| Preference range `max C - min C` (raw nats) | 4.200 | 2.170 | -2.030 |
+| Normalized preference gain `PG / range(C)` | 0.390 | 0.325 | -0.065 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.744 | 0.640 | -0.103 |
+| Preference range `max C - min C` (raw nats) | 4.200 | 2.350 | -1.850 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -249,35 +249,35 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Software-native founder in a niche vertical choosing the next step in crossing from bits into physical operations.
-- **Preference (`C`):** C = (-1.05, 0.20, 1.12) favors machines doing physical work: o2 (autonomous physical work) is preferred to o1 (partial-autonomy atoms), which is preferred to o0 (bits-only traction).
-- **Dynamics (`B`):** B separates the wedge from the crossing move. Deepening the bits OS u0 is sticky in a bits-only team (s0 0.84; s1 0.12, s2 0.04) and does not cross into atoms, but once the team owns autonomous operations it acts as the orchestration control plane and holds s2 best (0.82 from s2; s1 0.14, s0 0.04), while from s1 it mostly supports assisted operations (s1 0.62, s2 0.22, s0 0.16). Deploying glasses and teleoperation u1 is the crossing move from s0 (s1 0.60, s0 0.36, s2 0.04), keeps improving assisted deployment (s1 0.52, s2 0.38, s0 0.10), and tapers at autonomy (s2 0.54, s1 0.38, s0 0.08). Deploying an autonomous fleet u2 stalls from bits-only (s0 0.80, s1 0.16, s2 0.04), converts assisted deployment into owned operations (s2 0.60 from s1), and expands mature operations (s2 0.75 from s2, s1 0.22, s0 0.03).
-- **Prior (`D`):** D = (0.72, 0.20, 0.08) starts mostly in the bits-only wedge state because software founding teams begin with software ownership and distribution, with residual uncertainty about field deployment activity so observation still redirects action.
-- **Key tradeoff:** Using the bits operating system as the wedge while crossing into atoms with AI glasses and teleoperation that generate physical training data, converting assisted deployment into owned autonomous machines, and then deepening the bits OS as the orchestration layer at maturity versus over-investing in bits alone or jumping straight to an autonomous fleet before assisted deployment is evidenced.
+- **Preference (`C`):** C = (-1.10, 0.15, 1.25) favors machines doing physical work: o2 (autonomous physical work) is preferred to o1 (partial-autonomy atoms), which is preferred to o0 (bits-only traction).
+- **Dynamics (`B`):** B separates the wedge from the crossing move and rotates which lever acts late. Bits OS u0 is sticky in s0 (s0 0.80, s1 0.16, s2 0.04), supports orchestration from s1 (s1 0.64, s2 0.22), and is the control plane that holds s2 best (s2 0.76, s1 0.20). Glasses/teleoperation u1 is the crossing wedge from s0 (s1 0.58, s0 0.34, s2 0.08), improves assisted deployment from s1 (s2 0.46, s1 0.46), and tapers at s2 (s2 0.56, s1 0.38). Autonomous fleet u2 stalls from s0 (s0 0.76), converts s1 into owned operations (s2 0.62, s1 0.32), and expands with execution risk at s2 (s2 0.68, s1 0.24, s0 0.08).
+- **Prior (`D`):** D = (0.66, 0.25, 0.09) starts mostly in the bits-only wedge because software founding teams begin with software ownership and distribution, with residual uncertainty about field deployment activity so observations still redirect action.
+- **Key tradeoff:** Using the bits operating system as the wedge while crossing into atoms with glasses and teleoperation, converting assisted deployment into owned autonomous machines, and then deepening the bits OS as the orchestration layer at maturity versus over-investing in bits alone or jumping to a fleet before assisted data exists.
 - **Horizon:** 18 steps
 
 ### Hidden states (`s`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Bits-only wedge | Team owns the vertical's software operating system and customer trust but has not yet deployed machines or collected physical operational data. |
-| 1 | Assisted atoms deployment | Team deploys AI wearable glasses or teleoperated machines at partial autonomy, guiding frontline workers and accumulating training data weekly. |
-| 2 | Owned autonomous operations | Team owns and deploys machines that perform physical work using accumulated data, robotic foundation models, catalog hardware, and software orchestration. |
+| 0 | Bits-only wedge | Team owns the vertical's software operating system and customer trust but has not deployed machines or collected physical operational data. |
+| 1 | Assisted atoms deployment | Team deploys AI glasses or teleoperated machines at partial autonomy; humans still do physical work, so readouts leak strongly toward bits-only traction (o0 0.22) and partial demos can look autonomous (o2 0.32). |
+| 2 | Owned autonomous operations | Team owns and deploys machines doing physical work with accumulated data, robotic foundation models, catalog hardware, and software orchestration; edge-case teleoperation still emits partial-autonomy o1 (0.33). |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Bits-only traction | Software adoption and vertical trust are observed, with little or no physical deployment data or machine operations. |
-| 1 | Partial-autonomy atoms | Glasses-guided or teleoperated workflows are shipping and generating footage and training data, with humans still doing the physical work. |
-| 2 | Autonomous physical work | Deployed machines perform the physical work with software orchestration and fleet operations. |
+| 0 | Bits-only traction | Software adoption and vertical trust observed with little physical deployment; dominant at s0 (0.74) but also common at s1 (0.22) while humans still perform physical work. |
+| 1 | Partial-autonomy atoms | Glasses-guided or teleoperated workflows shipping and generating training data with humans still doing physical work; ambiguous across stages (s1 0.46, s2 0.33, s0 0.21). |
+| 2 | Autonomous physical work | Deployed machines perform physical work with software orchestration; most specific to s2 (0.62) though partial-autonomy demos at s1 can mimic it (0.32). |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Deepen the bits operating system | Strengthen ownership of order flow, bill of parts, customer communications, and other software systems of record in the vertical. |
-| 1 | Deploy glasses and teleoperation | Ship AI wearable glasses with real-time voice and vision or teleoperation so frontline work ships at partial autonomy and generates training data. |
-| 2 | Deploy autonomous machine fleet | Commit to owned and operated machines using robotic foundation models and off-the-shelf hardware to perform physical work. |
+| 0 | Deepen the bits operating system | Strengthen ownership of order flow, bill of parts, customer communications, and other software systems of record; sticky in the bits-only wedge (s0 0.80) and becomes the orchestration control plane holding autonomy at s2. |
+| 1 | Deploy glasses and teleoperation | Ship AI glasses with real-time voice/vision or teleoperation so frontline work ships at partial autonomy and generates training data; the crossing wedge from s0, weekly improvement from s1, and edge-case supervision at s2. |
+| 2 | Deploy autonomous machine fleet | Commit to owned and operated machines using robotic foundation models and off-the-shelf hardware; premature from s0, converts assisted data into owned operations from s1, and carries execution risk at s2. |
 
 ## Interoperability
 
@@ -316,10 +316,10 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical startup-outcome model or a forecast for any specific vertical or team.
-- It collapses distinct physical embodiments—wearable glasses, teleoperated arms, quadrupeds, mobile bases, humanoids, and fleets—into a single assisted-to-autonomous progression.
+- It collapses distinct physical embodiments (wearable glasses, teleoperated arms, quadrupeds, mobile bases, humanoids, and fleets) into a single assisted-to-autonomous progression.
 - It assumes robotic foundation models, catalog hardware, and teleoperation keep lowering integration burden; if those enablers stall, the transition probabilities overstate how easily teams cross.
 - Capital intensity, regulation, failure and exit dynamics, and vertical heterogeneity are not modeled; matrix entries and the 18-step horizon are illustrative priors, not fitted to startup data.
-- This v3 remediation fixes the bits-OS/glasses-teleoperation/fleet semantics and narrative-to-matrix inversion, verified across seeds 0-4 (all pass the recorded criteria; seed-0 counts u0=8, u1=4, u2=6); on some other seeds one action is not selected, and belief entropy can rise after noisy crossing readouts.
+- This v4.0.0 redesign makes crossing readouts video-asymmetric and transitions rotated; all seeds 0-4 pass the recorded thresholds, though some individual seeds may not exercise all three actions and belief entropy can rise after noisy readouts.
 
 ## Evidence
 

@@ -24,204 +24,204 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Adjacent half-relevant signal",
+    "observation_index": 0,
+    "observation_label": "Exact echo only",
     "prior_D": [
-      0.62,
-      0.23,
-      0.15
+      0.66,
+      0.22,
+      0.12
     ],
     "posterior_q0": [
-      0.30109265446662903,
-      0.5957102179527283,
-      0.10319709032773972
+      0.9174630641937256,
+      0.06689835339784622,
+      0.015638573095202446
     ],
-    "prior_predictive_expected_preference": -0.6969199999999999,
-    "observed_preference_C_o0": 0.2,
+    "prior_predictive_expected_preference": -0.4292400000000001,
+    "observed_preference_C_o0": -1.8,
     "actions": [
       {
         "index": 0,
         "action_label": "Direct precision retrieval (status-quo foil)",
         "predicted_next_state": [
-          0.5440954832732677,
-          0.3445973189175129,
-          0.11130716055631637
+          0.7482710614055396,
+          0.17164204943925143,
+          0.08008687984198332
         ],
         "predicted_observation": [
-          0.5211871081933379,
-          0.30475595939457417,
-          0.17405689515918493
+          0.5077285790115595,
+          0.3812413519613445,
+          0.11103005971387028
         ],
-        "expected_utility": -0.6158051869450512,
+        "expected_utility": -0.5663759112332762,
         "expected_utility_terms": [
-          -1.0944929272060098,
-          0.06095119187891484,
-          0.4177365483820438
+          -0.9139114422208072,
+          0.11437240558840335,
+          0.2331631253991276
         ],
-        "info_gain": 0.3351577548427939,
+        "info_gain": 0.1300729886756887,
         "info_gain_terms": [
           [
-            0.21814199126835254,
-            -0.06085291728315526,
-            -0.032003756727839415
+            0.1108739761641468,
+            -0.053796986038083736,
+            -0.02763169329926554
           ],
           [
-            -0.06562952922826906,
-            0.163632859104069,
-            0.005738217364996872
+            -0.030957813591694198,
+            0.06753924202442778,
+            0.014927375717945645
           ],
           [
-            -0.013045678420467605,
-            -0.011045142069320823,
-            0.13022171083442768
+            -0.01026202420477534,
+            0.010858798005819513,
+            0.048522113897167776
           ]
         ],
         "info_gain_by_observation": [
-          0.13946678361961587,
-          0.0917347997515929,
-          0.10395617147158515
+          0.06965413836767727,
+          0.024601053992163557,
+          0.03581779631584788
         ],
-        "neg_efe": -0.28064743210225723,
-        "policy_probability": 5.402711272431241e-08,
-        "pymdp_neg_efe": -0.280647337436676,
-        "pymdp_policy_probability": 5.402717206948182e-08
+        "neg_efe": -0.4363029225575875,
+        "policy_probability": 3.6701588151813175e-05,
+        "pymdp_neg_efe": -0.4363028407096863,
+        "pymdp_policy_probability": 3.67016218660865e-05
       },
       {
         "index": 1,
         "action_label": "Fuzzy adjacent search",
         "predicted_next_state": [
-          0.20585187330842017,
-          0.48830431014299397,
-          0.3058437792956829
+          0.24741963226348163,
+          0.6148218883946538,
+          0.13775847002863884
         ],
         "predicted_observation": [
-          0.2712194952681661,
-          0.38921042576879267,
-          0.3395700417101383
+          0.2526891372255981,
+          0.5611840088017286,
+          0.18612684465944768
         ],
-        "expected_utility": 0.3232492451949417,
+        "expected_utility": 0.10438112941928207,
         "expected_utility_terms": [
-          -0.5695609400631488,
-          0.07784208515375854,
-          0.814968100104332
+          -0.4548404470060766,
+          0.16835520264051856,
+          0.3908663737848401
         ],
-        "info_gain": 0.3410426781188269,
+        "info_gain": 0.14193294704708925,
         "info_gain_terms": [
           [
-            0.19547646556693843,
-            -0.029065339112392605,
-            -0.017611045888113352
+            0.147154611624952,
+            -0.04648517912134114,
+            -0.016805986037061495
           ],
           [
-            -0.038777270843601115,
-            0.15542860220401317,
-            -0.05387201225551205
+            -0.05082884078083936,
+            0.08028951822497468,
+            -0.003704227586855285
           ],
           [
-            -0.02585764540701627,
-            -0.04306729669490742,
-            0.1983882205494181
+            -0.011884275513624656,
+            -0.007951470876580017,
+            0.052148797113464526
           ]
         ],
         "info_gain_by_observation": [
-          0.13084154931632105,
-          0.08329596639671313,
-          0.1269051624057927
+          0.08444149533048798,
+          0.025852868227053523,
+          0.03163858348954775
         ],
-        "neg_efe": 0.6642919233137685,
-        "policy_probability": 0.16104696702150245,
-        "pymdp_neg_efe": 0.6642919778823853,
-        "pymdp_policy_probability": 0.16104714572429657
+        "neg_efe": 0.24631407646637132,
+        "policy_probability": 0.9976878124398257,
+        "pymdp_neg_efe": 0.2463141232728958,
+        "pymdp_policy_probability": 0.997687816619873
       },
       {
         "index": 2,
         "action_label": "Release into watercooler space",
         "predicted_next_state": [
-          0.24499391689896582,
-          0.35002022221684453,
-          0.40498582363128666
+          0.5787315309792757,
+          0.24776715651154516,
+          0.17350130319595336
         ],
         "predicted_observation": [
-          0.2855476191535592,
-          0.32225980226397516,
-          0.3921925413295627
+          0.41548565993010994,
+          0.4288517773196101,
+          0.15566255343705415
         ],
-        "expected_utility": 0.40606405942127116,
+        "expected_utility": -0.29232729246050115,
         "expected_utility_terms": [
-          -0.5996500002224744,
-          0.06445196045279504,
-          0.9412620991909505
+          -0.7478741878741979,
+          0.12865553319588302,
+          0.32689136221781373
         ],
-        "info_gain": 0.3831506958883788,
+        "info_gain": 0.18378001502599758,
         "info_gain_terms": [
           [
-            0.22205126334968772,
-            -0.029042548598211506,
-            -0.022371604253116077
+            0.1600151293972688,
+            -0.062039246442032236,
+            -0.03310388282159632
           ],
           [
-            -0.030859099897743443,
-            0.15369754595045482,
-            -0.04819725135801701
+            -0.03773315276448068,
+            0.07766692227456005,
+            0.006478599503578095
           ],
           [
-            -0.035282077453118656,
-            -0.04403213868174424,
-            0.21718660683018717
+            -0.020144579146744848,
+            0.013315942786509754,
+            0.07932428223893495
           ]
         ],
         "info_gain_by_observation": [
-          0.1559100859988256,
-          0.08062285867049906,
-          0.1466177512190541
+          0.10213739748604328,
+          0.028943618619037572,
+          0.05269899892091673
         ],
-        "neg_efe": 0.78921475530965,
-        "policy_probability": 0.8389529789513848,
-        "pymdp_neg_efe": 0.7892147302627563,
-        "pymdp_policy_probability": 0.8389528393745422
+        "neg_efe": -0.10854727743450357,
+        "policy_probability": 0.002275485972022509,
+        "pymdp_neg_efe": -0.10854732990264893,
+        "pymdp_policy_probability": 0.002275482751429081
       }
     ],
-    "selected_action_index": 2,
-    "selected_action_label": "Release into watercooler space",
+    "selected_action_index": 1,
+    "selected_action_label": "Fuzzy adjacent search",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 2,
-    "highest_policy_probability_action_label": "Release into watercooler space",
-    "max_abs_efe_error": 9.466558120729829e-08,
-    "max_abs_policy_probability_error": 1.7870279411802414e-07,
-    "interpretation": "At t=0 the observation o_1='Adjacent half-relevant signal' (C=+0.2000) updates the prior D=(0.6200, 0.2300, 0.1500) to q_0=(0.3011, 0.5957, 0.1032). Action u_2='Release into watercooler space' has the highest computed policy probability (0.838953), combining EU=+0.406064 and IG=+0.383151 (neg-EFE=+0.789215). The sampled action was the same, u_2='Release into watercooler space' (policy probability 0.838953). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Fuzzy adjacent search",
+    "max_abs_efe_error": 8.184790123433316e-08,
+    "max_abs_policy_probability_error": 4.1800473082886924e-09,
+    "interpretation": "At t=0 the observation o_0='Exact echo only' (C=-1.8000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.9175, 0.0669, 0.0156). Action u_1='Fuzzy adjacent search' has the highest computed policy probability (0.997688), combining EU=+0.104381 and IG=+0.141933 (neg-EFE=+0.246314). The sampled action was the same, u_1='Fuzzy adjacent search' (policy probability 0.997688). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
-    "action_index": 2,
-    "action_label": "Release into watercooler space",
+    "action_index": 1,
+    "action_label": "Fuzzy adjacent search",
     "observation_index": 0,
     "observation_label": "Exact echo only",
     "predicted_next_state": [
-      0.24499391689896582,
-      0.35002022221684453,
-      0.40498582363128666
+      0.24741963226348163,
+      0.6148218883946538,
+      0.13775847002863884
     ],
     "predicted_observation": [
-      0.2855476191535592,
-      0.32225980226397516,
-      0.3921925413295627
+      0.2526891372255981,
+      0.5611840088017286,
+      0.18612684465944768
     ],
     "unnormalized_posterior": [
-      0.20579489019513128,
-      0.05950343777686357,
-      0.020249291181564336
+      0.15834856464862823,
+      0.08607506437525154,
+      0.008265508201718329
     ],
     "posterior_q1": [
-      0.7207025252221094,
-      0.20838358923547654,
-      0.07091388554241405
+      0.6266536281979401,
+      0.3406361876901921,
+      0.032710184111867754
     ],
     "pymdp_q1": [
-      0.7207024693489075,
-      0.20838363468647003,
-      0.0709138885140419
+      0.6266536116600037,
+      0.3406361937522888,
+      0.03271019086241722
     ],
-    "max_abs_belief_error": 5.5873201953993146e-08,
-    "interpretation": "At t=1, action u_2='Release into watercooler space' predicts p_1=(0.2450, 0.3500, 0.4050); observation o_0='Exact echo only' gives unnormalized q_1=(0.2058, 0.0595, 0.0202)/ 0.285548 = (0.7207, 0.2084, 0.0709), matching PyMDP beliefs[1] to max |Δ| = 5.587e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 1.6537936464722236e-08,
+    "interpretation": "At t=1, action u_1='Fuzzy adjacent search' predicts p_1=(0.2474, 0.6148, 0.1378); observation o_0='Exact echo only' gives unnormalized q_1=(0.1583, 0.0861, 0.0083)/ 0.252689 = (0.6267, 0.3406, 0.0327), matching PyMDP beliefs[1] to max |Δ| = 1.654e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

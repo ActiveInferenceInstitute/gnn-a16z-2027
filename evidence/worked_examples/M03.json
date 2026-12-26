@@ -24,161 +24,161 @@
     ]
   },
   "t0": {
-    "observation_index": 0,
-    "observation_label": "Human-centric friction",
+    "observation_index": 1,
+    "observation_label": "Partial instrumentation and teaming",
     "prior_D": [
-      0.72,
-      0.2,
-      0.08
+      0.6,
+      0.28,
+      0.12
     ],
     "posterior_q0": [
-      0.9314359426498413,
-      0.05821474641561508,
-      0.010349287651479244
+      0.32608696818351746,
+      0.54347825050354,
+      0.1304347813129425
     ],
-    "prior_predictive_expected_preference": -0.83844,
-    "observed_preference_C_o0": -1.7,
+    "prior_predictive_expected_preference": -0.4077199999999999,
+    "observed_preference_C_o0": 0.25,
     "actions": [
       {
         "index": 0,
         "action_label": "Instrument for data collection",
         "predicted_next_state": [
-          0.3817593703232706,
-          0.5230789011716843,
-          0.09516170522198081
+          0.19913043856620788,
+          0.5078260862827301,
+          0.293043475151062
         ],
         "predicted_observation": [
-          0.4071746348872782,
-          0.4110778688371182,
-          0.18174747299253943
+          0.21458261151313784,
+          0.3638434775829315,
+          0.42157391090393065
         ],
-        "expected_utility": -0.3793336992087366,
+        "expected_utility": 0.32748260127067563,
         "expected_utility_terms": [
-          -0.6921968793083729,
-          0.04932934426045418,
-          0.26353383583918216
+          -0.33260304784536365,
+          0.09096086939573288,
+          0.5691247797203064
         ],
-        "info_gain": 0.2726594503801658,
+        "info_gain": 0.2476687560774908,
         "info_gain_terms": [
           [
-            0.20626292511854574,
-            -0.057637042850302606,
-            -0.02311535821036294
+            0.20963129202110325,
+            -0.026626007418782592,
+            -0.02329408616743216
           ],
           [
-            -0.07685669316314747,
-            0.14819805073548495,
-            -0.0009096578004811204
+            -0.040084466607537915,
+            0.0807149775731618,
+            -0.0007977791448189744
           ],
           [
-            -0.01238788842183997,
-            -0.014367268253147677,
-            0.10347238322541691
+            -0.02134340823420233,
+            -0.021492267460809508,
+            0.09096050151680923
           ]
         ],
         "info_gain_by_observation": [
-          0.1170183435335583,
-          0.07619373963203467,
-          0.07944736721457285
+          0.148203417179363,
+          0.03259670269356971,
+          0.0668686362045581
         ],
-        "neg_efe": -0.1066742488285708,
-        "policy_probability": 0.9997482537197814,
-        "pymdp_neg_efe": -0.1066741943359375,
-        "pymdp_policy_probability": 0.999748170375824
+        "neg_efe": 0.5751513573481665,
+        "policy_probability": 0.5329904436070781,
+        "pymdp_neg_efe": 0.5751513242721558,
+        "pymdp_policy_probability": 0.5329902172088623
       },
       {
         "index": 1,
         "action_label": "Redesign for human-machine teaming",
         "predicted_next_state": [
-          0.7510478483512999,
-          0.16173350188881158,
-          0.0872186264768243
+          0.27826087653636933,
+          0.3230434769392014,
+          0.3986956465244293
         ],
         "predicted_observation": [
-          0.6369277991391721,
-          0.23763207718133927,
-          0.12544010039642453
+          0.26838696171045306,
+          0.31211304221153263,
+          0.41949999607801436
         ],
-        "expected_utility": -0.8723732637000162,
+        "expected_utility": 0.2283534646070003,
         "expected_utility_terms": [
-          -1.0827772585365925,
-          0.028515849261760713,
-          0.18188814557481556
+          -0.41599979065120224,
+          0.07802826055288316,
+          0.5663249947053194
         ],
-        "info_gain": 0.23078968473694522,
+        "info_gain": 0.30387786705134945,
         "info_gain_terms": [
           [
-            0.13696434437403857,
-            -0.0475322883612935,
-            -0.03433637257019825
+            0.24312919461670288,
+            -0.03123234082014976,
+            -0.03246835205102511
           ],
           [
-            -0.036788856819488486,
-            0.10255141920268995,
-            0.010513183672048336
+            -0.03128102843620951,
+            0.07611593391881803,
+            0.00016161922721640048
           ],
           [
-            -0.01447570801651919,
-            -0.005519889196504594,
-            0.11941385245217237
+            -0.03349854418934566,
+            -0.012120839431140534,
+            0.12507222421648273
           ]
         ],
         "info_gain_by_observation": [
-          0.08569977953803089,
-          0.04949924164489186,
-          0.09559066355402246
+          0.1783496219911477,
+          0.03276275366752773,
+          0.09276549139267402
         ],
-        "neg_efe": -0.641583578963071,
-        "policy_probability": 0.00022570490756422022,
-        "pymdp_neg_efe": -0.6415839195251465,
-        "pymdp_policy_probability": 0.00022570358123630285
+        "neg_efe": 0.5322313316583498,
+        "policy_probability": 0.3547339052527581,
+        "pymdp_neg_efe": 0.5322313904762268,
+        "pymdp_policy_probability": 0.3547340929508209
       },
       {
         "index": 2,
         "action_label": "Encode production logic",
         "predicted_next_state": [
-          0.7900129186548293,
-          0.14685640014708043,
-          0.06313065791502595
+          0.3078260958194733,
+          0.3234782576560974,
+          0.3686956465244293
         ],
         "predicted_observation": [
-          0.66349493958354,
-          0.2304910683453083,
-          0.10601396878808737
+          0.2905739195942879,
+          0.3080695632696152,
+          0.40135651713609694
         ],
-        "expected_utility": -0.9465622143478544,
+        "expected_utility": 0.1684591135799884,
         "expected_utility_terms": [
-          -1.127941397292018,
-          0.027658928201436995,
-          0.1537202547427267
+          -0.45038957537114627,
+          0.0770173908174038,
+          0.5418312981337309
         ],
-        "info_gain": 0.19693119901015604,
+        "info_gain": 0.31570700740668034,
         "info_gain_terms": [
           [
-            0.11824313005713744,
-            -0.046141595320960384,
-            -0.030800752297877605
+            0.24940162072351207,
+            -0.03398881739450488,
+            -0.035101512032500434
           ],
           [
-            -0.03448505304352609,
-            0.0959859130528773,
-            0.013993869593393141
+            -0.03337859222733839,
+            0.07832742742119027,
+            0.006168709571848842
           ],
           [
-            -0.010684205233787393,
-            -0.0036872172607266334,
-            0.09450710946362627
+            -0.032442175061601575,
+            -0.009862638976979424,
+            0.12658298538305382
           ]
         ],
         "info_gain_by_observation": [
-          0.07307387177982395,
-          0.04615710047119029,
-          0.0777002267591418
+          0.18358085343457212,
+          0.03447597104970597,
+          0.09765018292240223
         ],
-        "neg_efe": -0.7496310153376984,
-        "policy_probability": 2.6041372654302002e-05,
-        "pymdp_neg_efe": -0.7496309876441956,
-        "pymdp_policy_probability": 2.6041363526019268e-05
+        "neg_efe": 0.4841661209866688,
+        "policy_probability": 0.1122756511401637,
+        "pymdp_neg_efe": 0.48416614532470703,
+        "pymdp_policy_probability": 0.11227569729089737
       }
     ],
     "selected_action_index": 0,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Instrument for data collection",
-    "max_abs_efe_error": 3.4056207542931816e-07,
-    "max_abs_policy_probability_error": 8.334395740217104e-08,
-    "interpretation": "At t=0 the observation o_0='Human-centric friction' (C=-1.7000) updates the prior D=(0.7200, 0.2000, 0.0800) to q_0=(0.9314, 0.0582, 0.0103). Action u_0='Instrument for data collection' has the highest computed policy probability (0.999748), combining EU=-0.379334 and IG=+0.272659 (neg-EFE=-0.106674). The sampled action was the same, u_0='Instrument for data collection' (policy probability 0.999748). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 5.8817877013339626e-08,
+    "max_abs_policy_probability_error": 2.263982158412503e-07,
+    "interpretation": "At t=0 the observation o_1='Partial instrumentation and teaming' (C=+0.2500) updates the prior D=(0.6000, 0.2800, 0.1200) to q_0=(0.3261, 0.5435, 0.1304). Action u_0='Instrument for data collection' has the highest computed policy probability (0.532990), combining EU=+0.327483 and IG=+0.247669 (neg-EFE=+0.575151). The sampled action was the same, u_0='Instrument for data collection' (policy probability 0.532990). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Human-centric friction",
     "predicted_next_state": [
-      0.3817593703232706,
-      0.5230789011716843,
-      0.09516170522198081
+      0.19913043856620788,
+      0.5078260862827301,
+      0.293043475151062
     ],
     "predicted_observation": [
-      0.4071746348872782,
-      0.4110778688371182,
-      0.18174747299253943
+      0.21458261151313784,
+      0.3638434775829315,
+      0.42157391090393065
     ],
     "unnormalized_posterior": [
-      0.3054074962586165,
-      0.09415420221090318,
-      0.007612936417758465
+      0.15930435085296632,
+      0.04062608690261841,
+      0.014652173757553101
     ],
     "posterior_q1": [
-      0.7500651319873234,
-      0.23123788699895007,
-      0.01869698101372651
+      0.7423917051322347,
+      0.18932609038608458,
+      0.06828220448168057
     ],
     "pymdp_q1": [
-      0.7500651478767395,
-      0.23123785853385925,
-      0.01869698241353035
+      0.7423917055130005,
+      0.18932609260082245,
+      0.06828221678733826
     ],
-    "max_abs_belief_error": 2.8465090812224147e-08,
-    "interpretation": "At t=1, action u_0='Instrument for data collection' predicts p_1=(0.3818, 0.5231, 0.0952); observation o_0='Human-centric friction' gives unnormalized q_1=(0.3054, 0.0942, 0.0076)/ 0.407175 = (0.7501, 0.2312, 0.0187), matching PyMDP beliefs[1] to max |Δ| = 2.847e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 1.2305657687283755e-08,
+    "interpretation": "At t=1, action u_0='Instrument for data collection' predicts p_1=(0.1991, 0.5078, 0.2930); observation o_0='Human-centric friction' gives unnormalized q_1=(0.1593, 0.0406, 0.0147)/ 0.214583 = (0.7424, 0.1893, 0.0683), matching PyMDP beliefs[1] to max |Δ| = 1.231e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

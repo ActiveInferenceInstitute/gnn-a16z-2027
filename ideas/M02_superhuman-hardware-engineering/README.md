@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M02: Atoms-in-th
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Improve simulation and world models`, `Build physical test pipeline`, and `Codify process knowledge and supply capacity`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.919609, 0.0751315, 0.00525921)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.84517, 0.140625, 0.0142045)
 \qquad \text{(M02.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.68, 0.25, 0.07)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.7, 0.22, 0.08)
 \qquad \text{(M02.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.45, 0.1, 1.3)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.8, 0.05, 1.7)
 \qquad \text{(M02.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.36, 0.34, 0.3)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.45, 0.33, 0.22)
 \qquad \text{(M02.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Lossy physical feedback” (index 0, C = -1.450); the prior is `D = (0.6800, 0.2500, 0.0700)` and the posterior after that observation is `q0 = (0.9196, 0.0751, 0.0053)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.567. Values are copied from [`evidence/worked_examples/M02.json`](../../evidence/worked_examples/M02.json).
+At `t = 0` the observation is `o0` — “Lossy physical feedback” (index 0, C = -1.800); the prior is `D = (0.7000, 0.2200, 0.0800)` and the posterior after that observation is `q0 = (0.8452, 0.1406, 0.0142)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.789. Values are copied from [`evidence/worked_examples/M02.json`](../../evidence/worked_examples/M02.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Improve simulation and world models | (0.631, 0.265, 0.104) | (0.501, 0.341, 0.158) | -0.487 | +0.259 | -0.227 | 0.360 | 0.0111 | yes (max \|Δ\| = 1.26e-08) |
-| **u1 — Build physical test pipeline** (selected) | (0.324, 0.578, 0.099) | (0.329, 0.491, 0.179) | -0.195 | +0.252 | +0.057 | 0.340 | 0.9887 | yes (max \|Δ\| = 2.32e-08) |
-| u2 — Codify process knowledge and supply capacity | (0.762, 0.174, 0.064) | (0.579, 0.300, 0.121) | -0.652 | +0.190 | -0.462 | 0.300 | 2.16e-04 | yes (max \|Δ\| = 1.16e-07) |
+| u0 — Improve simulation and world models | (0.656, 0.215, 0.130) | (0.536, 0.314, 0.150) | -0.695 | +0.147 | -0.548 | 0.450 | 0.0352 | yes (max \|Δ\| = 7.42e-08) |
+| **u1 — Build physical test pipeline** (selected) | (0.359, 0.486, 0.154) | (0.435, 0.402, 0.163) | -0.485 | +0.163 | -0.322 | 0.330 | 0.9592 | yes (max \|Δ\| = 1.85e-07) |
+| u2 — Codify process knowledge and supply capacity | (0.703, 0.188, 0.110) | (0.556, 0.304, 0.139) | -0.749 | +0.131 | -0.618 | 0.220 | 0.0056 | yes (max \|Δ\| = 4.07e-08) |
 
-Highest policy probability at t = 0: u1 — Build physical test pipeline, `q(π=u1) = 0.9887`, with EU = -0.195, IG = +0.252, and neg-EFE = +0.057 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Build physical test pipeline (matches highest-probability action: yes). Max |Δneg-EFE| = 1.16e-07; max |Δq(π)| = 7.84e-09 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Build physical test pipeline, `q(π=u1) = 0.9592`, with EU = -0.485, IG = +0.163, and neg-EFE = -0.322 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Build physical test pipeline (matches highest-probability action: yes). Max |Δneg-EFE| = 1.85e-07; max |Δq(π)| = 5.97e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Build physical test pipeline”) and observation `o0` (“Lossy physical feedback”), the predicted next state is `p1 = (0.3236, 0.5777, 0.0987)`, the unnormalized update is `(0.2330, 0.0924, 0.0039)`, and the posterior is `q1 = (0.7074, 0.2806, 0.0120)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7074, 0.2806, 0.0120)`, with maximum absolute error 6.59e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Build physical test pipeline”) and observation `o0` (“Lossy physical feedback”), the predicted next state is `p1 = (0.3592, 0.4865, 0.1543)`, the unnormalized update is `(0.2442, 0.1751, 0.0154)`, and the posterior is `q1 = (0.5617, 0.4028, 0.0355)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5617, 0.4028, 0.0355)`, with maximum absolute error 3.34e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-Build outcomes and measurements arrive late and unevenly, and a simulated result can look tight while the loop has drifted away from the atoms; the studio lead must infer whether the studio is decoupled, partially closed, or tight from noisy physical feedback before committing capacity.
+The studio lead cannot directly see how tightly the design-build-test loop is closed: physical feedback arrives late, sparsely, and non-uniformly, and partial closure at s1 emits o1 0.56 while still leaking to o0 (0.36) and o2 (0.08); s0 emits partial closure 0.24 and s2 emits it 0.28 as well. The loop state must be inferred from repeated build/test and supply readouts.
 
 ### Epistemic value
 
-Across the simplex, simulation is the most frequent state-information winner (162 of 231 grid points) because its action slice fans probability across all three loop states; at pure s0 the first physical test pipeline is actually IG-best (0.240 vs 0.211 for simulation) and is chosen as both pragmatic and epistemic move. At pure s1 simulation leads EU (0.569) while the test pipeline retains slightly higher raw IG (0.302 vs 0.273); at pure s2 simulation has the largest raw IG (0.351) but low EU (0.199), so codification wins the policy on expected utility (0.510 vs 0.432 for testing).
+Simulation from partial closure spreads predicted outcomes across all three loop states, making its result informative about whether physical evidence is calibrated; the physical test pipeline from decoupled s0 reveals whether atoms actually enter the loop. Exact IG, EU, neg-EFE, and t=0/t=1 worked values are generated from the committed matrices in evidence/worked_examples/M02.json and evidence, not hard-coded here.
 
 ### Pragmatic value
 
-C = (-1.45, 0.10, 1.30) prefers tight feedback to partial closure to lossy feedback. In pure s0 the physical test pipeline has EU -0.230 (simulation -0.577, codification -0.731); once the loop is partially closed, simulation gives EU 0.569 and codification 0.237; at tight closure codification reaches EU 0.510 while testing gives 0.432. Seed-0 observations exceed the prior-predictive preference by +0.542.
+C = (-1.80, 0.05, 1.70) prefers tight physical feedback to partial closure to lossy feedback. The transition design makes the physical test pipeline the expected-utility leader from pure s0, calibrated simulation from partial s1, and codification/supply capacity from tight s2; exact numeric decompositions are generated in evidence/worked_examples/M02.json and evidence.
 
 ### Policy reading
 
-Intended behavior is a loop-closure ladder held in check by drift: test pipeline out of decoupled design, calibrated simulation from partial closure, codification and supply capacity at tight closure. All three actions own non-empty regions of the belief simplex (EFE-best grid counts 93/96/42; pure-state posterior probabilities 0.997 for u1 at s0, 0.992 for u0 at s1, 0.751 for u2 at s2). The seed-0 rollout of 14 steps actually chose u0=4, u1=5, u2=5 in the order [1,1,2,0,2,1,1,0,2,0,1,0,2,2], so the policy visits test, simulation, and codification and switches on inferred loop state; policy margins on mixed beliefs vary with noisy feedback.
+Intended behavior is a loop-closure ladder with drift: test pipeline when decoupled, calibrated simulation when partially closed, and codify/supply capacity when tight. Because simulation drifts from atoms at s2 and partial closure is observationally ambiguous, the policy should switch as physical readouts change belief. On seed 0 the rollout exercises all three actions; when the true state starts at mature s2, u2 can still remain selected for almost the whole horizon in some seeds, a residual multi-seed limitation left for integration tuning. Exact traces and metrics are generated in evidence; this is illustrative, not a forecast.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Intended behavior is a loop-closure ladder held in check by drift: test pipeline
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 14 steps |
-| Action counts (seed 0) | u0 Improve simulation and world models = 4; u1 Build physical test pipeline = 5; u2 Codify process knowledge and supply capacity = 5 |
+| Action counts (seed 0) | u0 Improve simulation and world models = 3; u1 Build physical test pipeline = 5; u2 Codify process knowledge and supply capacity = 6 |
 | Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.995 |
-| Max single-action share | 0.357 |
-| Preference gain | +0.542 |
-| Mean chosen expected utility (EU) | 0.241 |
-| Mean chosen information gain (IG) | 0.311 |
-| Mean chosen neg-EFE | 0.552 |
-| Policy entropy (normalized mean) | 0.489 |
-| Belief entropy, initial → final | 0.272 → 0.339 (reduction -0.066) |
-| EFE recomputation max abs error | 1.74e-07 |
+| Normalized action entropy | 0.966 |
+| Max single-action share | 0.429 |
+| Preference gain | +0.767 |
+| Mean chosen expected utility (EU) | 0.001 |
+| Mean chosen information gain (IG) | 0.207 |
+| Mean chosen neg-EFE | 0.207 |
+| Policy entropy (normalized mean) | 0.780 |
+| Belief entropy, initial → final | 0.436 → 0.327 (reduction +0.109) |
+| EFE recomputation max abs error | 1.85e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.357 ≤ 0.8); preference-gain check met (PG +0.542 > 0); EFE-consistency check met (max |Δneg-EFE| 1.74e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.429 ≤ 0.8); preference-gain check met (PG +0.767 > 0); EFE-consistency check met (max |Δneg-EFE| 1.85e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,11 +161,11 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 1 | 3 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.357 (met) |
-| Normalized action entropy | 0.000 | 0.995 |
-| Preference gain (raw nats) | +1.589 | +0.542 |
-| Mean chosen EU (raw nats) | 1.108 | 0.241 |
-| Mean chosen IG | 0.175 | 0.311 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.429 (met) |
+| Normalized action entropy | 0.000 | 0.966 |
+| Preference gain (raw nats) | +1.589 | +0.767 |
+| Mean chosen EU (raw nats) | 1.108 | 0.001 |
+| Mean chosen IG | 0.175 | 0.207 |
 
 Per-model analysis: [`evidence/active_inference/M02.json`](../../evidence/active_inference/M02.json). Recomputed from `evidence/models/M02/extracted.json`, `evidence/models/M02/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M02.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.818–0.995 (mean 0.925); preference gain +0.542–+1.353 (mean +0.898); max action share 0.357–0.500 (mean 0.457).
+Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.597–0.966 (mean 0.800); preference gain +0.678–+1.649 (mean +1.029); max action share 0.429–0.786 (mean 0.614).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 4 / 5 / 5 | 3 | 0.995 | +0.542 | 0.357 | met |
-| 1 | 5 / 3 / 6 | 3 | 0.966 | +1.046 | 0.429 | met |
-| 2 | 7 / 3 / 4 | 3 | 0.942 | +0.678 | 0.500 | met |
-| 3 | 7 / 2 / 5 | 3 | 0.903 | +0.874 | 0.500 | met |
-| 4 | 6 / 1 / 7 | 3 | 0.818 | +1.353 | 0.500 | met |
+| 0 | 3 / 5 / 6 | 3 | 0.966 | +0.767 | 0.429 | met |
+| 1 | 2 / 4 / 8 | 3 | 0.870 | +1.031 | 0.571 | met |
+| 2 | 1 / 4 / 9 | 3 | 0.756 | +1.017 | 0.643 | met |
+| 3 | 2 / 3 / 9 | 3 | 0.812 | +0.678 | 0.643 | met |
+| 4 | 1 / 2 / 11 | 3 | 0.597 | +1.649 | 0.786 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Improve simulation and world models | u1 — Build physical test pipeline | u2 — Codify process knowledge and supply capacity |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 97 (42.0%) | 98 (42.4%) | 36 (15.6%) |
-| Best-IG grid points | 162 | 14 | 55 |
-| Observed seed-0 action counts | 4 | 5 | 5 |
+| Policy-argmax grid points (of 231) | 39 (16.9%) | 146 (63.2%) | 46 (19.9%) |
+| Best-IG grid points | 90 | 50 | 91 |
+| Observed seed-0 action counts | 3 | 5 | 6 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.926); grid-optimal actions: u0 (Improve simulation and world models), u1 (Build physical test pipeline), u2 (Codify process knowledge and supply capacity); observed seed-0 actions: u0 (Improve simulation and world models), u1 (Build physical test pipeline), u2 (Codify process knowledge and supply capacity); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.830); grid-optimal actions: u0 (Improve simulation and world models), u1 (Build physical test pipeline), u2 (Codify process knowledge and supply capacity); observed seed-0 actions: u0 (Improve simulation and world models), u1 (Build physical test pipeline), u2 (Codify process knowledge and supply capacity); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,9 +203,9 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.318 | 0.197 | -0.121 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.722 | 0.615 | -0.107 |
-| Preference range `max C - min C` (raw nats) | 5.000 | 2.750 | -2.250 |
+| Normalized preference gain `PG / range(C)` | 0.318 | 0.219 | -0.099 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.722 | 0.514 | -0.207 |
+| Preference range `max C - min C` (raw nats) | 5.000 | 3.500 | -1.500 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -249,10 +249,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** Hardware studio engineering lead choosing where to invest the next iteration to tighten the design-build-test-iterate loop with atoms in the loop.
-- **Preference (`C`):** C = (-1.45, 0.10, 1.30) ranks o2 (tight physical feedback) above o1 (partial loop closure) above o0 (lossy physical feedback), so pragmatic value rewards a genuinely closed loop rather than fast digital iteration alone.
-- **Dynamics (`B`):** B encodes a non-monotone atoms-in-the-loop mechanism. The physical test pipeline u1 is what creates partial closure from s0 (s1 0.58; s0 0.34, s2 0.08); calibrated simulation u0 is what tightens a partial loop to s2 (0.62 from s1; s1 0.32, s0 0.06) but drifts back toward decoupled design when over-used at s2 (s0 0.20, s1 0.42, s2 0.38); codification and supply capacity u2 holds a tight cycle (s2 0.60 from s2, s1 0.50 from s1, stays s0 0.82 when premature). The test pipeline also maintains s2 at 0.50 and simulation alone from s0 mostly leaves the loop decoupled (s0 0.68).
-- **Prior (`D`):** D = (0.68, 0.25, 0.07) starts mostly decoupled from atoms because frontier design tools are already strong while physical feedback remains the lossy bottleneck, and it keeps enough mass off s0 that belief updating can redirect investment.
-- **Key tradeoff:** Paying for physical test pipelines to put atoms in the loop versus investing in cheaper simulation and world models that tighten a partial loop once some data exist, while codifying process knowledge and supply capacity only pays off after physical feedback exists and simulation-only iteration at scale drifts away from atoms.
+- **Preference (`C`):** C = (-1.80, 0.05, 1.70) ranks o2 (tight physical feedback) above o1 (partial loop closure) above o0 (lossy physical feedback), so pragmatic value rewards a genuinely closed atoms-in-the-loop cycle rather than fast digital iteration alone.
+- **Dynamics (`B`):** B encodes a non-monotone atoms-in-the-loop mechanism. Simulation u0 from s0 leaves the studio decoupled (s0 0.76, s1 0.18, s2 0.06), from s1 amplifies physical evidence to tighten the loop (s2 0.52, s1 0.40), and at s2 over-simulation drifts back toward atoms (s2 0.40, s1 0.44, s0 0.16). Physical test pipeline u1 puts atoms in the loop from s0 (s1 0.50, s2 0.10, s0 0.40), adds evidence from s1 (s2 0.44, s1 0.42), and holds s2 0.56 with build variance (s1 0.34). Codification/supply u2 is premature from s0 (s0 0.82), captures knowledge and capacity from s1 (s2 0.48, s1 0.46), and holds the tight cycle at s2 (s2 0.60, s1 0.32).
+- **Prior (`D`):** D = (0.70, 0.22, 0.08) starts mostly decoupled from atoms because frontier design tools are strong while physical feedback is the lossy bottleneck, while retaining enough uncertainty about partial closure for observations to redirect investment.
+- **Key tradeoff:** Paying for a physical test pipeline to put atoms in the loop, using simulation to amplify existing physical evidence from partial closure, and codifying process knowledge and supply capacity only when a loop exists; simulation overuse at maturity drifts away from atoms.
 - **Horizon:** 14 steps
 
 ### Hidden states (`s`)
@@ -260,24 +260,24 @@ model card is the structured summary from `section.yaml`.
 | Index | Name | Meaning |
 | ---: | --- | --- |
 | 0 | Design decoupled from atoms | Digital design is strong but builds, measurements, and physical feedback are slow, sparse, or absent, so the loop barely closes. |
-| 1 | Partially closed loop | Simulation and the first physical builds and tests begin returning evidence into design, but coverage is partial, slow, and not yet repeatable at scale. |
-| 2 | Tight atoms-in-the-loop cycle | Simulation, manufacturing capacity, and process-knowledge pipelines make design-build-test-iterate fast, rich, and repeatable at scale. |
+| 1 | Partially closed loop | Simulation and early physical builds return evidence, but readouts remain asymmetric: partial closure emits partial-loop evidence 0.56 while still leaking lossy feedback 0.36 and early-success tight feedback 0.08. |
+| 2 | Tight atoms-in-the-loop cycle | Simulation, manufacturing capacity, and process-knowledge pipelines make design-build-test-iterate fast, repeatable, and grounded in atoms. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Lossy physical feedback | Sparse, slow, or non-uniform measurements and vendor friction; design changes do not reliably translate into working atoms. |
-| 1 | Partial loop closure | Some test measurements, build outcomes, or supply-chain signals feed back into design iteration, but coverage remains incomplete. |
-| 2 | Tight physical feedback | Fast, rich build-measure-test feedback and reusable process knowledge flow reliably back into design and scale. |
+| 0 | Lossy physical feedback | Sparse, slow, or non-uniform measurements and vendor friction; most likely at s0 (0.68) but also common at s1 (0.36) when tests are late or fail. |
+| 1 | Partial loop closure | Some test measurements or supply signals feed back into design; s1 emits it 0.56 while decoupled s0 emits it 0.24 and tight s2 emits it 0.28. |
+| 2 | Tight physical feedback | Fast, rich build-measure-test feedback and reusable process knowledge; strongest at s2 (0.62) and only rarely mimicked by early first-build successes at s1 (0.08). |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Improve simulation and world models | Invest in better digital simulation of physical behavior so problems are caught before committing to an expensive physical build. |
-| 1 | Build physical test pipeline | Procure parts, build assemblies, and instrument tests to read real-world measurements back into the computer faster. |
-| 2 | Codify process knowledge and supply capacity | Capture master-technician process knowledge in data pipelines and expand manufacturing and supply-chain capacity around the studio. |
+| 0 | Improve simulation and world models | Invest in better digital simulation of physical behavior; cheap but bits-only from s0, a calibrated amplifier of existing physical evidence from s1, and a drift from atoms if overused at s2. |
+| 1 | Build physical test pipeline | Procure parts, build assemblies, and instrument tests to read real-world measurements back into the computer faster; the route that puts atoms in the loop from s0. |
+| 2 | Codify process knowledge and supply capacity | Capture master-technician process knowledge in data pipelines and expand manufacturing and supply-chain capacity; premature without a loop, converts partial closure into repeatable capacity, and holds a tight cycle. |
 
 ## Interoperability
 
@@ -315,10 +315,10 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical model of hardware engineering productivity or a forecast for any specific hardware category.
-- The model treats simulation, physical test pipelines, and process codification as three separable actions even though they overlap and reinforce one another in practice.
-- It collapses heterogeneous bits-to-atoms frictions (vendor navigation, part procurement, non-uniform materials, qualitative customer preferences, and long physical lead times) into three noisy observation classes.
+- The model treats simulation, physical test pipelines, and process codification/supply capacity as three separable actions even though they overlap and reinforce one another in practice.
+- It collapses heterogeneous bits-to-atoms frictions (procurement, non-uniform materials, qualitative customer preferences, long lead times) into three noisy observation classes, with partial closure deliberately confusable.
 - Matrix entries and the 14-step horizon are illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to manufacturing or test data.
-- This v3 remediation makes the investment policy loop-state contingent and verified across seeds 0-4 (all pass the recorded criteria; seed-0 counts u0=4, u1=5, u2=5), but the action distribution and belief entropy vary by seed and are not a forecast.
+- This v4.0.0 redesign makes readouts and transitions idea-specific; seed 0 passes the recorded thresholds using all three actions, but a seed starting at mature s2 can still lock onto codification u2 and exceed the 0.80 single-action share, so multi-seed remediation remains for the integration lane.
 
 ## Evidence
 

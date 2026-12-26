@@ -24,161 +24,161 @@
     ]
   },
   "t0": {
-    "observation_index": 0,
-    "observation_label": "Data and rubric gap",
+    "observation_index": 1,
+    "observation_label": "Specialization gains emerging",
     "prior_D": [
-      0.64,
-      0.22,
+      0.58,
+      0.28,
       0.14
     ],
     "posterior_q0": [
-      0.9115914106369019,
-      0.0792403370141983,
-      0.00916830264031887
+      0.5986238718032837,
+      0.3211009204387665,
+      0.08027522265911102
     ],
-    "prior_predictive_expected_preference": -1.11116,
-    "observed_preference_C_o0": -2.4,
+    "prior_predictive_expected_preference": -0.34456000000000003,
+    "observed_preference_C_o0": -0.2,
     "actions": [
       {
         "index": 0,
         "action_label": "Make data and rubrics AI-ready",
         "predicted_next_state": [
-          0.23542895790189503,
-          0.6463392612710596,
-          0.11823183111846447
+          0.21651376694440844,
+          0.5782568916678429,
+          0.20522935628890993
         ],
         "predicted_observation": [
-          0.3517471040990203,
-          0.4461067684363574,
-          0.2021461777560413
+          0.2419779867053032,
+          0.3502935840249062,
+          0.40772844417095183
         ],
-        "expected_utility": -0.47265963597845273,
+        "expected_utility": 0.36403907911837086,
         "expected_utility_terms": [
-          -0.8441930498376488,
-          -0.1338320305309072,
-          0.5053654443901032
+          -0.5444504700869323,
+          -0.07005871680498124,
+          0.9785482660102843
         ],
-        "info_gain": 0.2910679047308761,
+        "info_gain": 0.14445648152684304,
         "info_gain_terms": [
           [
-            0.18548394077182842,
-            -0.03520576687505375,
-            -0.013474496524885693
+            0.10977793174805156,
+            0.002130424048839976,
+            -0.024893758855400964
           ],
           [
-            -0.06672979861471887,
-            0.14054760222150137,
-            -0.02892585950918817
+            -0.030798068032133852,
+            0.030692241130823188,
+            0.00720184339605564
           ],
           [
-            -0.010281596142680352,
-            -0.01895174700338197,
-            0.13860562640745513
+            -0.017171567278873954,
+            -0.0230043329022824,
+            0.09052176827176385
           ]
         ],
         "info_gain_by_observation": [
-          0.1084725460144292,
-          0.08639008834306565,
-          0.09620527037338128
+          0.061808296437043754,
+          0.009818332277380763,
+          0.07282985281241852
         ],
-        "neg_efe": -0.1815917312475766,
-        "policy_probability": 0.9988378925990219,
-        "pymdp_neg_efe": -0.18159177899360657,
-        "pymdp_policy_probability": 0.9988378882408142
+        "neg_efe": 0.508495560645214,
+        "policy_probability": 0.9713253853718745,
+        "pymdp_neg_efe": 0.5084954500198364,
+        "pymdp_policy_probability": 0.9713253974914551
       },
       {
         "index": 1,
         "action_label": "Train proprietary reward model",
         "predicted_next_state": [
-          0.5220170569792391,
-          0.36213492300361394,
-          0.1158480703085661
+          0.416834873855114,
+          0.3129816544055939,
+          0.27018348664045333
         ],
         "predicted_observation": [
-          0.5384584454450757,
-          0.2954069563303143,
-          0.16613464851602913
+          0.3143119338274002,
+          0.3292899136781693,
+          0.3563981673955917
         ],
-        "expected_utility": -0.9655857346772032,
+        "expected_utility": 0.08229576790213573,
         "expected_utility_terms": [
-          -1.2923002690681817,
-          -0.08862208689909427,
-          0.4153366212900728
+          -0.7072018511116505,
+          -0.06585798273563385,
+          0.85535560174942
         ],
-        "info_gain": 0.3607424842086128,
+        "info_gain": 0.22375285748301818,
         "info_gain_terms": [
           [
-            0.2178957192858178,
-            -0.056544038430244456,
-            -0.026804550846433458
+            0.14811496561357407,
+            0.013380220196471533,
+            -0.04456058150948346
           ],
           [
-            -0.07131096139845412,
-            0.17278924454893427,
-            -0.005549534876988201
+            -0.03140371259203782,
+            0.02435322619188268,
+            0.021585276255812184
           ],
           [
-            -0.012047415587254121,
-            -0.01236174569036606,
-            0.15467576720360118
+            -0.026846101564370322,
+            -0.026943842475718148,
+            0.14607340736688745
           ]
         ],
         "info_gain_by_observation": [
-          0.13453734230010955,
-          0.10388346042832375,
-          0.12232168148017952
+          0.08986515145716592,
+          0.010789603912636064,
+          0.12309810211321617
         ],
-        "neg_efe": -0.6048432504685903,
-        "policy_probability": 0.0011440426666381987,
-        "pymdp_neg_efe": -0.6048433184623718,
-        "pymdp_policy_probability": 0.0011440422385931015
+        "neg_efe": 0.3060486253851539,
+        "policy_probability": 0.027689598028958706,
+        "pymdp_neg_efe": 0.30604851245880127,
+        "pymdp_policy_probability": 0.027689596638083458
       },
       {
         "index": 2,
         "action_label": "Deploy and refine in production",
         "predicted_next_state": [
-          0.6159790794178844,
-          0.2918271254748106,
-          0.09219384539872408
+          0.4911468029022217,
+          0.2915137651562691,
+          0.21733944684267043
         ],
         "predicted_observation": [
-          0.6037915205139668,
-          0.25743419689275326,
-          0.1387743328846991
+          0.35037799022197724,
+          0.33688624447584153,
+          0.3127357802033424
         ],
-        "expected_utility": -1.1793940760895985,
+        "expected_utility": -0.10516185440659535,
         "expected_utility_terms": [
-          -1.4490996492335202,
-          -0.07723025906782598,
-          0.34693583221174773
+          -0.7883504779994488,
+          -0.06737724889516832,
+          0.7505658724880218
         ],
-        "info_gain": 0.3309853643538627,
+        "info_gain": 0.22068100892917633,
         "info_gain_terms": [
           [
-            0.1957457622934756,
-            -0.058246609415698945,
-            -0.028303962637086764
+            0.14357646585326408,
+            0.011733072850916813,
+            -0.04865341836900157
           ],
           [
-            -0.06481839812812232,
-            0.16453857604857677,
-            0.0034050178025570774
+            -0.03494959251168984,
+            0.020023407391090577,
+            0.03610582584729901
           ],
           [
-            -0.0100098527984507,
-            -0.008188644424822523,
-            0.13686347561343457
+            -0.02301191777857399,
+            -0.02266537258927797,
+            0.1385225382351492
           ]
         ],
         "info_gain_by_observation": [
-          0.12091751136690258,
-          0.0981033222080553,
-          0.11196453077890488
+          0.08561495556300025,
+          0.00909110765272942,
+          0.12597494571344664
         ],
-        "neg_efe": -0.8484087117357357,
-        "policy_probability": 1.8064734339903113e-05,
-        "pymdp_neg_efe": -0.8484084606170654,
-        "pymdp_policy_probability": 1.8064816686091945e-05
+        "neg_efe": 0.11551915452258098,
+        "policy_probability": 0.000985016599166732,
+        "pymdp_neg_efe": 0.11551915854215622,
+        "pymdp_policy_probability": 0.000985018559731543
       }
     ],
     "selected_action_index": 0,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 0,
     "highest_policy_probability_action_label": "Make data and rubrics AI-ready",
-    "max_abs_efe_error": 2.511186703024748e-07,
-    "max_abs_policy_probability_error": 4.358207683630155e-09,
-    "interpretation": "At t=0 the observation o_0='Data and rubric gap' (C=-2.4000) updates the prior D=(0.6400, 0.2200, 0.1400) to q_0=(0.9116, 0.0792, 0.0092). Action u_0='Make data and rubrics AI-ready' has the highest computed policy probability (0.998838), combining EU=-0.472660 and IG=+0.291068 (neg-EFE=-0.181592). The sampled action was the same, u_0='Make data and rubrics AI-ready' (policy probability 0.998838). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 1.1292635265780504e-07,
+    "max_abs_policy_probability_error": 1.2119580561353871e-08,
+    "interpretation": "At t=0 the observation o_1='Specialization gains emerging' (C=-0.2000) updates the prior D=(0.5800, 0.2800, 0.1400) to q_0=(0.5986, 0.3211, 0.0803). Action u_0='Make data and rubrics AI-ready' has the highest computed policy probability (0.971325), combining EU=+0.364039 and IG=+0.144456 (neg-EFE=+0.508496). The sampled action was the same, u_0='Make data and rubrics AI-ready' (policy probability 0.971325). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 0,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Data and rubric gap",
     "predicted_next_state": [
-      0.23542895790189503,
-      0.6463392612710596,
-      0.11823183111846447
+      0.21651376694440844,
+      0.5782568916678429,
+      0.20522935628890993
     ],
     "predicted_observation": [
-      0.3517471040990203,
-      0.4461067684363574,
-      0.2021461777560413
+      0.2419779867053032,
+      0.3502935840249062,
+      0.40772844417095183
     ],
     "unnormalized_posterior": [
-      0.20482319337464866,
-      0.1421946374796331,
-      0.004729273244738579
+      0.1255779848277569,
+      0.10408624050021172,
+      0.012313761377334595
     ],
     "posterior_q1": [
-      0.5823024297507475,
-      0.404252475209018,
-      0.01344509504023448
+      0.5189644997778003,
+      0.43014755977358726,
+      0.05088794044861241
     ],
     "pymdp_q1": [
-      0.5823023915290833,
-      0.4042525291442871,
-      0.013445094227790833
+      0.5189645886421204,
+      0.4301474988460541,
+      0.050887931138277054
     ],
-    "max_abs_belief_error": 5.393526908425983e-08,
-    "interpretation": "At t=1, action u_0='Make data and rubrics AI-ready' predicts p_1=(0.2354, 0.6463, 0.1182); observation o_0='Data and rubric gap' gives unnormalized q_1=(0.2048, 0.1422, 0.0047)/ 0.351747 = (0.5823, 0.4043, 0.0134), matching PyMDP beliefs[1] to max |Δ| = 5.394e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 8.886432001364852e-08,
+    "interpretation": "At t=1, action u_0='Make data and rubrics AI-ready' predicts p_1=(0.2165, 0.5783, 0.2052); observation o_0='Data and rubric gap' gives unnormalized q_1=(0.1256, 0.1041, 0.0123)/ 0.241978 = (0.5190, 0.4301, 0.0509), matching PyMDP beliefs[1] to max |Δ| = 8.886e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

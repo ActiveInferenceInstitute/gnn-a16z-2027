@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M28: Deception-D
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Passive controls`, `Deploy decoys and traps`, and `Deploy agent challenges`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.43718, 0.408974, 0.153846)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.93361, 0.0560166, 0.0103734)
 \qquad \text{(M28.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.62, 0.22, 0.16)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.72, 0.18, 0.1)
 \qquad \text{(M28.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.2, 0.6, 2)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.6, 0.5, 2.2)
 \qquad \text{(M28.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.36, 0.34, 0.3)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.5, 0.32, 0.18)
 \qquad \text{(M28.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o1` — “Agent entangled or breaking rules” (index 1, C = +0.600); the prior is `D = (0.6200, 0.2200, 0.1600)` and the posterior after that observation is `q0 = (0.4372, 0.4090, 0.1538)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.554. Values are copied from [`evidence/worked_examples/M28.json`](../../evidence/worked_examples/M28.json).
+At `t = 0` the observation is `o0` — “Intrusion progressing cheaply” (index 0, C = -2.600); the prior is `D = (0.7200, 0.1800, 0.1000)` and the posterior after that observation is `q0 = (0.9336, 0.0560, 0.0104)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.358. Values are copied from [`evidence/worked_examples/M28.json`](../../evidence/worked_examples/M28.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Passive controls | (0.548, 0.299, 0.154) | (0.473, 0.340, 0.187) | -0.464 | +0.186 | -0.278 | 0.360 | 1.57e-04 | yes (max \|Δ\| = 5.05e-08) |
-| u1 — Deploy decoys and traps | (0.267, 0.525, 0.209) | (0.340, 0.426, 0.235) | -0.023 | +0.179 | +0.156 | 0.340 | 0.1527 | yes (max \|Δ\| = 5.70e-08) |
-| **u2 — Deploy agent challenges** (selected) | (0.348, 0.295, 0.357) | (0.349, 0.355, 0.296) | +0.038 | +0.232 | +0.271 | 0.300 | 0.8471 | yes (max \|Δ\| = 4.12e-08) |
+| u0 — Passive controls | (0.860, 0.090, 0.050) | (0.443, 0.398, 0.159) | -0.602 | +0.079 | -0.523 | 0.500 | 3.69e-08 | yes (max \|Δ\| = 1.02e-09) |
+| **u1 — Deploy decoys and traps** (selected) | (0.098, 0.794, 0.108) | (0.149, 0.599, 0.253) | +0.468 | +0.106 | +0.575 | 0.320 | 1.0000 | yes (max \|Δ\| = 4.95e-08) |
+| u2 — Deploy agent challenges | (0.752, 0.146, 0.102) | (0.398, 0.405, 0.197) | -0.398 | +0.135 | -0.263 | 0.180 | 8.47e-07 | yes (max \|Δ\| = 4.40e-08) |
 
-Highest policy probability at t = 0: u2 — Deploy agent challenges, `q(π=u2) = 0.8471`, with EU = +0.038, IG = +0.232, and neg-EFE = +0.271 (neg-EFE = EU + IG).
-Sampled action at t = 0: u2 — Deploy agent challenges (matches highest-probability action: yes). Max |Δneg-EFE| = 5.05e-08; max |Δq(π)| = 5.70e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Deploy decoys and traps, `q(π=u1) = 1.0000`, with EU = +0.468, IG = +0.106, and neg-EFE = +0.575 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Deploy decoys and traps (matches highest-probability action: yes). Max |Δneg-EFE| = 4.40e-08; max |Δq(π)| = 4.95e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u2` (“Deploy agent challenges”) and observation `o0` (“Intrusion progressing cheaply”), the predicted next state is `p1 = (0.3477, 0.2954, 0.3569)`, the unnormalized update is `(0.2434, 0.0768, 0.0285)`, and the posterior is `q1 = (0.6979, 0.2202, 0.0819)`. PyMDP's committed `simulation.beliefs[1]` is `(0.6979, 0.2202, 0.0819)`, with maximum absolute error 2.14e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Deploy decoys and traps”) and observation `o0` (“Intrusion progressing cheaply”), the predicted next state is `p1 = (0.0984, 0.7936, 0.1080)`, the unnormalized update is `(0.0492, 0.0952, 0.0043)`, and the posterior is `q1 = (0.3307, 0.6402, 0.0290)`. PyMDP's committed `simulation.beliefs[1]` is `(0.3307, 0.6402, 0.0290)`, with maximum absolute error 1.48e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The operations lead cannot directly observe whether an agentic intrusion is still advancing cheaply, has become entangled in deception, or faces a restored tenable equilibrium. Cheap-progress readouts can still appear while an agent flails, entanglement leaves residual progress signals, and raised-cost signals are noisy indicators of whether the equilibrium will hold.
+The operations lead cannot directly observe whether an agentic intrusion is still advancing cheaply, has become entangled in deception, or faces a restored tenable equilibrium. Rule-breaking appears strongly even in cheap intrusion because hacking agents are chaotic (o1 from s0 = 0.38), entanglement leaves residual cheap progress (o0 from s1 = 0.12) and costly dead ends that mimic raised cost (o2 from s1 = 0.20), and a restored equilibrium leaves residual trapped agents (o1 from s2 = 0.20) and rare progress (0.04).
 
 ### Epistemic value
 
-Agent challenges (u2) carry the most information: they maximize IG at 175 of 231 grid beliefs (mean IG 0.219), because a challenge can resolve entanglement into raised cost or continued flailing. Decoys and traps (u1) never maximize IG on the grid (0/231; mean IG 0.187) even though they are the pragmatic entangler; in the seed-0 t=0 entangled mixture (q=(0.437, 0.409, 0.154)), u2 reaches IG 0.232 versus 0.179 for decoys and 0.186 for passive controls. Passive controls maximize IG at 56/231 beliefs only by leaving the attacker unprobed, and that information never yields positive neg-EFE value.
+Information gain comes from actions that resolve entanglement and cost into distinct observation signatures. Decoys can split cheap intrusion into progress, entanglement, or a partly raised-cost outcome; challenges can split entanglement into raised cost, continuing flail, or escape; passive controls leave the posture mostly unchanged but reveal whether hardening holds. Because rule-breaking and raised-cost readouts cross-contaminate the states, the lead learns by observing whether decoys entangle the attacker and whether challenges convert that entanglement into sustained cost.
 
 ### Pragmatic value
 
-C = (-2.2, 0.6, 2.0) pays for raised attacker cost and gives positive value to entanglement. At pure cheap intrusion (s0) decoys win (neg-EFE 0.036, p=0.998); at pure entanglement (s1) challenges win (neg-EFE 0.761, p=1.000); at pure restored equilibrium (s2) decoys win (neg-EFE 0.825, p=0.997) by keeping traps in the field. Passive controls are neg-EFE-optimal on 0/231 grid beliefs and lose at every pure posture; the seed-0 t=0 entangled mixture selects challenges (neg-EFE 0.271, p=0.847) over decoys (0.156) and passive controls (-0.278).
+C = (-2.6, 0.5, 2.2) pays for raised attacker cost, gives positive value to entanglement, and strongly penalizes cheap progress. Decoys are the pragmatic entangler against cheap intrusion (s0->s1 = 0.80); challenges convert entanglement into raised cost (s1->s2 = 0.76) but are sharply misaligned before entanglement exists (s0->s0 = 0.80); passive controls lock in a restored equilibrium once active defense has raised cost (s2->s2 = 0.82) but lose against cheap or entangled attackers. All three actions retain a state-contingent niche.
 
 ### Policy reading
 
-Design intent: deploy decoys and traps when cheap automated intrusion is believed, deploy agent challenges when entanglement is believed, and return to decoys to sustain a restored equilibrium; passive controls are an explicitly documented dominated baseline foil, not a recommendation. In the seed-0 trace passive controls are absent (u0=0), while decoys and challenges split the ten steps evenly: counts u0/u1/u2 = [0, 5, 5], sequence [2, 1, 2, 1, 1, 1, 2, 2, 1, 2]. The switches are driven by entanglement and raised-cost observations, not a strict alternation; across seeds 0-4 the maximum share ranges 0.50-0.60 and every gate passes, while decoys never maximize IG on the grid, consistent with the epistemic correction.
+Design intent: deploy decoys and traps when cheap automated intrusion is believed, deploy agent challenges when entanglement is believed, and use passive controls to sustain a restored equilibrium when hardening and monitoring can lock it in. On seed 0 the 10-step rollout uses all three actions with counts u0/u1/u2 = [2, 4, 4], max single-action share 0.400, preference gain +0.128, action sequence [1,2,0,1,0,1,2,1,2,2], and observation sequence [0,0,2,1,2,0,0,1,2,1]. Seeds 0-4 all exercise all three actions and pass the recorded thresholds (max share 0.40-0.50, preference gain +0.128 to +1.878); these are illustrative diagnostics, not a unique optimum.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: deploy decoys and traps when cheap automated intrusion is believe
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 10 steps |
-| Action counts (seed 0) | u0 Passive controls = 0; u1 Deploy decoys and traps = 5; u2 Deploy agent challenges = 5 |
-| Distinct actions (of 3, descriptive) | 2 |
-| Normalized action entropy | 0.631 |
-| Max single-action share | 0.500 |
-| Preference gain | +0.874 |
-| Mean chosen expected utility (EU) | 0.219 |
-| Mean chosen information gain (IG) | 0.208 |
-| Mean chosen neg-EFE | 0.427 |
-| Policy entropy (normalized mean) | 0.320 |
-| Belief entropy, initial → final | 0.924 → 0.867 (reduction +0.057) |
-| EFE recomputation max abs error | 1.91e-07 |
+| Action counts (seed 0) | u0 Passive controls = 2; u1 Deploy decoys and traps = 4; u2 Deploy agent challenges = 4 |
+| Distinct actions (of 3, descriptive) | 3 |
+| Normalized action entropy | 0.960 |
+| Max single-action share | 0.400 |
+| Preference gain | +0.128 |
+| Mean chosen expected utility (EU) | 0.710 |
+| Mean chosen information gain (IG) | 0.202 |
+| Mean chosen neg-EFE | 0.912 |
+| Policy entropy (normalized mean) | 0.294 |
+| Belief entropy, initial → final | 0.248 → 0.875 (reduction -0.627) |
+| EFE recomputation max abs error | 2.42e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +0.874 > 0); EFE-consistency check met (max |Δneg-EFE| 1.91e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.400 ≤ 0.8); preference-gain check met (PG +0.128 > 0); EFE-consistency check met (max |Δneg-EFE| 2.42e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -160,12 +160,12 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
-| Distinct actions (of 3) | 1 | 2 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.500 (met) |
-| Normalized action entropy | 0.000 | 0.631 |
-| Preference gain (raw nats) | +0.804 | +0.874 |
-| Mean chosen EU (raw nats) | 0.793 | 0.219 |
-| Mean chosen IG | 0.166 | 0.208 |
+| Distinct actions (of 3) | 1 | 3 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.400 (met) |
+| Normalized action entropy | 0.000 | 0.960 |
+| Preference gain (raw nats) | +0.804 | +0.128 |
+| Mean chosen EU (raw nats) | 0.793 | 0.710 |
+| Mean chosen IG | 0.166 | 0.202 |
 
 Per-model analysis: [`evidence/active_inference/M28.json`](../../evidence/active_inference/M28.json). Recomputed from `evidence/models/M28/extracted.json`, `evidence/models/M28/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M28.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.613–0.631 (mean 0.620); preference gain +0.594–+1.854 (mean +0.986); max action share 0.500–0.600 (mean 0.560).
+Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.859–0.991 (mean 0.921); preference gain +0.128–+1.878 (mean +1.110); max action share 0.400–0.500 (mean 0.460).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 0 / 5 / 5 | 2 | 0.631 | +0.874 | 0.500 | met |
-| 1 | 0 / 6 / 4 | 2 | 0.613 | +0.874 | 0.600 | met |
-| 2 | 0 / 4 / 6 | 2 | 0.613 | +0.734 | 0.600 | met |
-| 3 | 0 / 4 / 6 | 2 | 0.613 | +0.594 | 0.600 | met |
-| 4 | 0 / 5 / 5 | 2 | 0.631 | +1.854 | 0.500 | met |
+| 0 | 2 / 4 / 4 | 3 | 0.960 | +0.128 | 0.400 | met |
+| 1 | 3 / 3 / 4 | 3 | 0.991 | +1.568 | 0.400 | met |
+| 2 | 3 / 2 / 5 | 3 | 0.937 | +0.748 | 0.500 | met |
+| 3 | 4 / 1 / 5 | 3 | 0.859 | +1.228 | 0.500 | met |
+| 4 | 5 / 1 / 4 | 3 | 0.859 | +1.878 | 0.500 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,23 +191,21 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Passive controls | u1 — Deploy decoys and traps | u2 — Deploy agent challenges |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 0 (0.0%) | 130 (56.3%) | 101 (43.7%) |
-| Best-IG grid points | 56 | 0 | 175 |
-| Observed seed-0 action counts | 0 | 5 | 5 |
+| Policy-argmax grid points (of 231) | 43 (18.6%) | 105 (45.5%) | 83 (35.9%) |
+| Best-IG grid points | 102 | 2 | 127 |
+| Observed seed-0 action counts | 2 | 4 | 4 |
 
-`n_optimal_actions = 2/3` (normalized simplex action entropy 0.624); grid-optimal actions: u1 (Deploy decoys and traps), u2 (Deploy agent challenges); observed seed-0 actions: u1 (Deploy decoys and traps), u2 (Deploy agent challenges); unused in seed 0: u0 (Passive controls); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.946); grid-optimal actions: u0 (Passive controls), u1 (Deploy decoys and traps), u2 (Deploy agent challenges); observed seed-0 actions: u0 (Passive controls), u1 (Deploy decoys and traps), u2 (Deploy agent challenges); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
-
-This model uses two of the three actions in its seed-0 rollout; the unused action is never policy-optimal on the grid (a documented dominated foil), while every observed action is grid-optimal somewhere.
 
 ### Scale-free payoff
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.191 | 0.208 | +0.017 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.760 | 0.576 | -0.184 |
-| Preference range `max C - min C` (raw nats) | 4.200 | 4.200 | 0.000 |
+| Normalized preference gain `PG / range(C)` | 0.191 | 0.027 | -0.165 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.760 | 0.689 | -0.071 |
+| Preference range `max C - min C` (raw nats) | 4.200 | 4.800 | +0.600 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -250,11 +248,11 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** Security operations lead choosing deception-based active-defense countermeasures against automated agentic intrusions.
-- **Preference (`C`):** C = (-2.2, 0.6, 2.0) ranks o2 attack cost raised (2.0) above o1 agent entangled or breaking rules (0.6) above o0 intrusion progressing cheaply (-2.2).
-- **Dynamics (`B`):** Decoys and traps (u1) are the entangler: they convert cheap intrusion into entanglement (s0->s1 = 0.58) and sustain a restored equilibrium (s2->s2 = 0.64) but cannot convert entanglement by themselves (s1->s2 = 0.12). Agent challenges (u2) are the converter: they turn entanglement into raised cost (s1->s2 = 0.58) but mostly fail against un-decoyed cheap intrusion (s0->s0 = 0.58). Passive controls (u0) decay entanglement and equilibrium and form a deliberately dominated baseline foil.
-- **Prior (`D`):** D = (0.62, 0.22, 0.16) starts mostly in cheap automated intrusion, with some entanglement and little restored equilibrium, matching the essay's claim that agentic hacking has driven attacking cost toward zero.
-- **Key tradeoff:** Deploying active deception and challenges that manipulate the attacker's playing field versus relying on passive controls; the defensive edge comes from sequencing decoys to entangle an agent before challenges raise its cost, and from returning to decoys to keep the restored equilibrium.
+- **Decision maker:** Security operations lead choosing deception-based active-defense countermeasures against automated agentic intrusions, including when to lock in gains with passive controls.
+- **Preference (`C`):** C = (-2.6, 0.5, 2.2) ranks o2 attack cost raised (2.2) above o1 agent entangled or breaking rules (0.5) above o0 intrusion progressing cheaply (-2.6), so restoring a tenable cost equilibrium is the target while entanglement is a positive intermediate.
+- **Dynamics (`B`):** Decoys and traps (u1) are the entangler: they convert cheap intrusion into entanglement (s0->s1 = 0.80) but hold an entangled agent without converting it (s1->s1 = 0.76, s1->s2 = 0.18) and erode once equilibrium holds (s2->s2 = 0.44, s2->s1 = 0.40). Agent challenges (u2) are the converter of entanglement into raised cost (s1->s2 = 0.76) but backfire sharply against un-decoyed cheap intrusion (s0->s0 = 0.80, s0->s1 = 0.14). Passive controls (u0) cannot stop cheap or entangled intrusion (s0->s0 = 0.88, s1->s0 = 0.68) but lock in a restored equilibrium (s2->s2 = 0.82).
+- **Prior (`D`):** D = (0.72, 0.18, 0.10) starts overwhelmingly in cheap automated intrusion, with some entanglement and little restored equilibrium, matching the essay's claim that agentic hacking has driven attacking cost toward zero.
+- **Key tradeoff:** Driving attacker cost back up by sequencing decoys to entangle an agent and challenges to convert entanglement, knowing challenges backfire sharply on un-decoyed intrusion and passive hardening cannot entangle yet can lock in a restored equilibrium once active defense has raised cost.
 - **Horizon:** 10 steps
 
 ### Hidden states (`s`)
@@ -262,24 +260,24 @@ model card is the structured summary from `section.yaml`.
 | Index | Name | Meaning |
 | ---: | --- | --- |
 | 0 | Cheap automated intrusion | An agentic attack advances at machine speed while attacker cost stays near zero. |
-| 1 | Attacker entangled in deception | The hacking agent is flailing against decoys, traps, or challenges, burning effort and exposing itself. |
+| 1 | Attacker entangled in deception | The hacking agent is flailing against decoys, traps, or challenges, burning effort and exposing itself, though not yet converted into raised cost. |
 | 2 | Tenable equilibrium restored | Active defense has driven attack cost back up enough to restore a tenable equilibrium. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Intrusion progressing cheaply | Automated steps from reconnaissance toward exfiltration succeed at near-zero attacker cost; still possible as noise while an agent flails. |
-| 1 | Agent entangled or breaking rules | The agent probes decoys, flails, or attempts a shortcut it should not take when obstructed; the main readout of entanglement with residual noise from raised-cost states. |
-| 2 | Attack cost raised | Intrusions fail or stall because deception and challenges make the attack too costly; the cleanest readout of a restored equilibrium. |
+| 0 | Intrusion progressing cheaply | Automated steps from reconnaissance toward exfiltration succeed at near-zero attacker cost; dominant for cheap intrusion (0.50) but still possible while an agent flails (0.12) and rare under restored equilibrium (0.04). |
+| 1 | Agent entangled or breaking rules | The agent probes decoys, flails, or attempts a shortcut it should not take when obstructed; dominant for entanglement (0.68), but chaotic agents break rules even without deception (0.38) and residual trapped agents remain under restored equilibrium (0.20). |
+| 2 | Attack cost raised | Intrusions fail or stall because deception and challenges make the attack too costly; dominant for restored equilibrium (0.76), but an entangled agent can stumble into costly dead ends that mimic raised cost (0.20) and cheap intrusion occasionally does too (0.12). |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Passive controls | Illustrative baseline foil: rely on conventional monitoring and hardening without active deception; leaves cheap intrusion advancing (s0->s0 = 0.78), lets an entangled agent escape (s1->s0 = 0.40), and erodes a restored equilibrium (s2->s0 = 0.28, s2->s1 = 0.32, s2->s2 = 0.40); neg-EFE-optimal on 0/231 grid beliefs and never chosen on seed 0. |
-| 1 | Deploy decoys and traps | Place decoy assets, traps, and honeypots designed to catch agentic hackers; entangles cheap automated intrusion (s0->s1 = 0.58), keeps an entangled agent engaged (s1->s1 = 0.58) without converting it, and sustains a restored equilibrium by keeping traps in the field (s2->s2 = 0.64). |
-| 2 | Deploy agent challenges | Put obstacles and challenges in the agent's path that force costly flailing or rule-breaking; mostly misses cheap intrusion that has not been decoyed (s0->s0 = 0.58), converts entanglement into a restored equilibrium with raised cost (s1->s2 = 0.58), and is less sustaining once equilibrium already holds (s2->s1 = 0.38, s2->s2 = 0.38). |
+| 0 | Passive controls | Passive controls (hardening and monitoring without active deception): cannot keep pace with machine-speed intrusion (s0->s0 = 0.88), lets an entangled agent escape back to cheap progress (s1->s0 = 0.68, s1->s1 = 0.24, s1->s2 = 0.08), but locks in a restored equilibrium once active defense has raised cost (s2->s2 = 0.82, s2->s1 = 0.14, s2->s0 = 0.04). |
+| 1 | Deploy decoys and traps | Deploy decoys and traps designed to catch agentic hackers: strongly entangles cheap intrusion (s0->s1 = 0.80, s0->s0 = 0.10, s0->s2 = 0.10), holds an entangled agent in place without converting it (s1->s1 = 0.76, s1->s2 = 0.18, s1->s0 = 0.06), and over-deployment or signature learning erodes a restored equilibrium (s2->s2 = 0.44, s2->s1 = 0.40, s2->s0 = 0.16). |
+| 2 | Deploy agent challenges | Deploy agent challenges that put obstacles in the agent's path: backfires sharply against un-decoyed cheap intrusion because obstruction provokes destructive shortcuts (s0->s0 = 0.80, s0->s1 = 0.14, s0->s2 = 0.06), converts entanglement into raised cost (s1->s2 = 0.76, s1->s1 = 0.18, s1->s0 = 0.06), and is adapted to or too costly to sustain once equilibrium holds (s2->s2 = 0.34, s2->s1 = 0.46, s2->s0 = 0.20). |
 
 ## Interoperability
 
@@ -315,9 +313,9 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This 3x3x3 deception-defense POMDP is a hand-crafted toy model, not a forecast or empirical test of the 2027 claim; its matrices are chosen priors, not estimates from intrusion or lab data.
-- Passive controls (u0) are included as a deliberately dominated foil for the old posture: no grid belief out of 231 makes them neg-EFE-optimal, and they never appear in the seed-0 action trace; decoys/traps (u1) and agent challenges (u2) are the essay's real levers.
-- A broad deception toolkit collapses into decoys/traps and challenges; attacker adaptation, false-positive costs, and the essay's specific lab experiment are absent.
-- Seeds 0-4 pass with max single-action share 0.50-0.60; this only confirms the illustrative policy is non-degenerate and says nothing about real deception effectiveness.
+- A broad deception toolkit collapses into decoys/traps, challenges, and passive controls; attacker adaptation, false-positive costs, and the essay's specific lab experiment are absent beyond the modeled backfire and erosion entries.
+- The characteristic confusions—spontaneous rule-breaking in cheap intrusion (o1 from s0 = 0.38), costly dead ends mimicking raised cost during entanglement (o2 from s1 = 0.20), and a sharp challenge backfire (s0->s0 = 0.80)—are illustrative priors chosen to make the inference problem nontrivial and distinct.
+- Seeds 0-4 all pass (max single-action share 0.40-0.50, preference gain +0.128 to +1.878), but these thresholds confirm a non-degenerate illustrative policy rather than real deception effectiveness.
 
 ## Evidence
 

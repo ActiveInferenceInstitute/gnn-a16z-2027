@@ -27,158 +27,158 @@
     "observation_index": 1,
     "observation_label": "Partial automation value",
     "prior_D": [
-      0.58,
-      0.29,
-      0.13
+      0.52,
+      0.31,
+      0.17
     ],
     "posterior_q0": [
-      0.226401686668396,
-      0.6997871398925781,
-      0.07381120324134827
+      0.4652748107910156,
+      0.46229228377342224,
+      0.07243289798498154
     ],
-    "prior_predictive_expected_preference": -0.44943999999999995,
-    "observed_preference_C_o0": 0.45,
+    "prior_predictive_expected_preference": 0.17015999999999992,
+    "observed_preference_C_o0": 0.6,
     "actions": [
       {
         "index": 0,
         "action_label": "Keep human-only",
         "predicted_next_state": [
-          0.6538254195451736,
-          0.29523067593574526,
-          0.0509439343214035
+          0.729382182508707,
+          0.1956369835138321,
+          0.07498082652688026
         ],
         "predicted_observation": [
-          0.6115645263314247,
-          0.28082868527770044,
-          0.10760681819319726
+          0.3767289271086455,
+          0.45828257041871545,
+          0.16498849502205848
         ],
-        "expected_utility": -0.6440008574199676,
+        "expected_utility": -0.07316553650021562,
         "expected_utility_terms": [
-          -0.9479250158137082,
-          0.1263729083749652,
-          0.17755125001877547
+          -0.6781120687955619,
+          0.27496954225122927,
+          0.32997699004411696
         ],
-        "info_gain": 0.30378595335782954,
+        "info_gain": 0.09475290028014591,
         "info_gain_terms": [
           [
-            0.1916913150861523,
-            -0.06740880592814712,
-            -0.025053674005427132
+            0.06700270296232637,
+            -0.02672246575565567,
+            -0.02786683415103125
           ],
           [
-            -0.06333745031904547,
-            0.1775389224249789,
-            0.018738399807415092
+            -0.02600845585033664,
+            0.05800950805756991,
+            -0.007474522279440125
           ],
           [
-            -0.005557251713881359,
-            -0.004585532871096201,
-            0.08176003087688054
+            -0.009294618864877634,
+            -0.012434349291162106,
+            0.07954193545275305
           ]
         ],
         "info_gain_by_observation": [
-          0.12279661305322548,
-          0.10554458362573559,
-          0.07544475667886849
+          0.031699628247112095,
+          0.018852693010752132,
+          0.04420057902228168
         ],
-        "neg_efe": -0.34021490406213806,
-        "policy_probability": 2.6606726771137124e-10,
-        "pymdp_neg_efe": -0.34021490812301636,
-        "pymdp_policy_probability": 2.6606705727516555e-10
+        "neg_efe": 0.021587363779930285,
+        "policy_probability": 4.221668380101567e-06,
+        "pymdp_neg_efe": 0.021587401628494263,
+        "pymdp_policy_probability": 4.221670224069385e-06
       },
       {
         "index": 1,
         "action_label": "Deploy partial physical AI",
         "predicted_next_state": [
-          0.08948190182447432,
-          0.6765791589021682,
-          0.23393896907567976
+          0.12646782994270325,
+          0.6452918544411659,
+          0.22824030816555022
         ],
         "predicted_observation": [
-          0.19456465975642204,
-          0.5073470723062754,
-          0.298088297739625
+          0.19258696022629737,
+          0.5504688483178615,
+          0.2569441840052605
         ],
-        "expected_utility": 0.41857665118575094,
+        "expected_utility": 0.49751314859390255,
         "expected_utility_terms": [
-          -0.3015752226224542,
-          0.22830618253782395,
-          0.4918456912703812
+          -0.3466565284073353,
+          0.3302813089907169,
+          0.513888368010521
         ],
-        "info_gain": 0.2661426057042091,
+        "info_gain": 0.17354001206454714,
         "info_gain_terms": [
           [
-            0.11436720732872098,
-            -0.015047155459390067,
-            -0.006164029785451212
+            0.050651908838686845,
+            -0.014368841714657271,
+            -0.0115546139324944
           ],
           [
-            -0.02117321823210775,
-            0.13475445934001687,
-            -0.0673565327320721
+            -0.007850859206375443,
+            0.108549045631904,
+            -0.05895648130618718
           ],
           [
-            -0.014802582729126709,
-            -0.043195296558436666,
-            0.1847597545320558
+            -0.01604111519540261,
+            -0.04621651694622871,
+            0.1693274858953019
           ]
         ],
         "info_gain_by_observation": [
-          0.07839140636748652,
-          0.07651200732219013,
-          0.11123919201453249
+          0.026759934436908793,
+          0.047963686971018014,
+          0.09881639065662032
         ],
-        "neg_efe": 0.68471925688996,
-        "policy_probability": 0.002852286084242587,
-        "pymdp_neg_efe": 0.6847193241119385,
-        "pymdp_policy_probability": 0.0028522885404527187
+        "neg_efe": 0.6710531606584497,
+        "policy_probability": 0.08728614237914151,
+        "pymdp_neg_efe": 0.6710531711578369,
+        "pymdp_policy_probability": 0.08728613704442978
       },
       {
         "index": 2,
         "action_label": "Scale across tasks",
         "predicted_next_state": [
-          0.15427962243556978,
-          0.2283889240026474,
-          0.6173314833641053
+          0.2934725144505501,
+          0.2439113752543926,
+          0.46261610284447674
         ],
         "predicted_observation": [
-          0.19391596246957782,
-          0.2710482641279698,
-          0.5350358032047748
+          0.21591069242060187,
+          0.3865196393162012,
+          0.39756966081261635
         ],
-        "expected_utility": 0.7042110523176193,
+        "expected_utility": 0.63841185885787,
         "expected_utility_terms": [
-          -0.3005697418278456,
-          0.12197171885758641,
-          0.8828090752878784
+          -0.38863924635708336,
+          0.2319117835897207,
+          0.7951393216252327
         ],
-        "info_gain": 0.3683260048108078,
+        "info_gain": 0.22862151697893493,
         "info_gain_terms": [
           [
-            0.1976285640077219,
-            -0.015304510608770068,
-            -0.013335018546467715
+            0.10210682049170511,
+            0.010239330321019714,
+            -0.0421853271465243
           ],
           [
-            -0.007025282286742069,
-            0.1428484127069347,
-            -0.04411231032605646
+            -0.007986497932277894,
+            0.10140087566587229,
+            -0.0350611408333402
           ],
           [
-            -0.03897943162380845,
-            -0.052065548275263926,
-            0.19867112976325982
+            -0.03674423608772729,
+            -0.06096034071928518,
+            0.19781203321949267
           ]
         ],
         "info_gain_by_observation": [
-          0.1516238500971714,
-          0.07547835382290072,
-          0.14122380089073563
+          0.05737608647169992,
+          0.05067986526760682,
+          0.12056556523962816
         ],
-        "neg_efe": 1.072537057128427,
-        "policy_probability": 0.9971477136496901,
-        "pymdp_neg_efe": 1.0725370645523071,
-        "pymdp_policy_probability": 0.9971477389335632
+        "neg_efe": 0.867033375836805,
+        "policy_probability": 0.9127096359524783,
+        "pymdp_neg_efe": 0.8670333623886108,
+        "pymdp_policy_probability": 0.9127095937728882
       }
     ],
     "selected_action_index": 2,
@@ -186,9 +186,9 @@
     "selected_action_is_highest_probability": true,
     "highest_policy_probability_action_index": 2,
     "highest_policy_probability_action_label": "Scale across tasks",
-    "max_abs_efe_error": 6.72219784281225e-08,
-    "max_abs_policy_probability_error": 2.528387310629654e-08,
-    "interpretation": "At t=0 the observation o_1='Partial automation value' (C=+0.4500) updates the prior D=(0.5800, 0.2900, 0.1300) to q_0=(0.2264, 0.6998, 0.0738). Action u_2='Scale across tasks' has the highest computed policy probability (0.997148), combining EU=+0.704211 and IG=+0.368326 (neg-EFE=+1.072537). The sampled action was the same, u_2='Scale across tasks' (policy probability 0.997148). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "max_abs_efe_error": 3.7848563977371796e-08,
+    "max_abs_policy_probability_error": 4.217959015395678e-08,
+    "interpretation": "At t=0 the observation o_1='Partial automation value' (C=+0.6000) updates the prior D=(0.5200, 0.3100, 0.1700) to q_0=(0.4653, 0.4623, 0.0724). Action u_2='Scale across tasks' has the highest computed policy probability (0.912710), combining EU=+0.638412 and IG=+0.228622 (neg-EFE=+0.867033). The sampled action was the same, u_2='Scale across tasks' (policy probability 0.912710). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
     "action_index": 2,
@@ -196,32 +196,32 @@
     "observation_index": 0,
     "observation_label": "Staffing constraint",
     "predicted_next_state": [
-      0.15427962243556978,
-      0.2283889240026474,
-      0.6173314833641053
+      0.2934725144505501,
+      0.2439113752543926,
+      0.46261610284447674
     ],
     "predicted_observation": [
-      0.19391596246957782,
-      0.2710482641279698,
-      0.5350358032047748
+      0.21591069242060187,
+      0.3865196393162012,
+      0.39756966081261635
     ],
     "unnormalized_posterior": [
-      0.13268047529459,
-      0.03654222784042359,
-      0.024693259334564212
+      0.13499735664725307,
+      0.043904047545790664,
+      0.03700928822755814
     ],
     "posterior_q1": [
-      0.6842163667439465,
-      0.18844362978192913,
-      0.12734000347412439
+      0.6252462772166619,
+      0.20334355401104445,
+      0.1714101687722936
     ],
     "pymdp_q1": [
-      0.684216320514679,
-      0.1884436309337616,
-      0.12734000384807587
+      0.6252462863922119,
+      0.20334357023239136,
+      0.17141014337539673
     ],
-    "max_abs_belief_error": 4.622926752517742e-08,
-    "interpretation": "At t=1, action u_2='Scale across tasks' predicts p_1=(0.1543, 0.2284, 0.6173); observation o_0='Staffing constraint' gives unnormalized q_1=(0.1327, 0.0365, 0.0247)/ 0.193916 = (0.6842, 0.1884, 0.1273), matching PyMDP beliefs[1] to max |Δ| = 4.623e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 2.5396896863316698e-08,
+    "interpretation": "At t=1, action u_2='Scale across tasks' predicts p_1=(0.2935, 0.2439, 0.4626); observation o_0='Staffing constraint' gives unnormalized q_1=(0.1350, 0.0439, 0.0370)/ 0.215911 = (0.6252, 0.2033, 0.1714), matching PyMDP beliefs[1] to max |Δ| = 2.540e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M42: Conversatio
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Require formal onboarding`, `Contact on existing channels`, and `Coordinate purchase`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.912137, 0.0707965, 0.017067)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.906307, 0.0918555, 0.00183711)
 \qquad \text{(M42.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.78, 0.16, 0.06)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.74, 0.2, 0.06)
 \qquad \text{(M42.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-1.9, 0.45, 2.2)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2, 0.55, 2.3)
 \qquad \text{(M42.3)}
 $$
 
@@ -94,18 +94,18 @@ $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Unlisted or stalled response” (index 0, C = -1.900); the prior is `D = (0.7800, 0.1600, 0.0600)` and the posterior after that observation is `q0 = (0.9121, 0.0708, 0.0171)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.869. Values are copied from [`evidence/worked_examples/M42.json`](../../evidence/worked_examples/M42.json).
+At `t = 0` the observation is `o0` — “Unlisted or stalled response” (index 0, C = -2.000); the prior is `D = (0.7400, 0.2000, 0.0600)` and the posterior after that observation is `q0 = (0.9063, 0.0919, 0.0018)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.960. Values are copied from [`evidence/worked_examples/M42.json`](../../evidence/worked_examples/M42.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Require formal onboarding | (0.820, 0.129, 0.051) | (0.652, 0.259, 0.089) | -0.927 | +0.098 | -0.830 | 0.440 | 1.21e-05 | yes (max \|Δ\| = 9.37e-08) |
-| **u1 — Contact on existing channels** (selected) | (0.309, 0.595, 0.096) | (0.413, 0.433, 0.155) | -0.249 | +0.143 | -0.106 | 0.340 | 0.9991 | yes (max \|Δ\| = 9.52e-08) |
-| u2 — Coordinate purchase | (0.655, 0.246, 0.099) | (0.571, 0.304, 0.125) | -0.674 | +0.154 | -0.520 | 0.220 | 8.54e-04 | yes (max \|Δ\| = 6.30e-08) |
+| u0 — Require formal onboarding | (0.806, 0.148, 0.046) | (0.690, 0.233, 0.077) | -1.074 | +0.151 | -0.923 | 0.440 | 1.20e-06 | yes (max \|Δ\| = 1.08e-08) |
+| **u1 — Contact on existing channels** (selected) | (0.319, 0.569, 0.112) | (0.428, 0.433, 0.139) | -0.299 | +0.245 | -0.055 | 0.340 | 0.9997 | yes (max \|Δ\| = 2.32e-08) |
+| u2 — Coordinate purchase | (0.666, 0.231, 0.103) | (0.604, 0.277, 0.119) | -0.782 | +0.246 | -0.535 | 0.220 | 2.96e-04 | yes (max \|Δ\| = 8.75e-09) |
 
-Highest policy probability at t = 0: u1 — Contact on existing channels, `q(π=u1) = 0.9991`, with EU = -0.249, IG = +0.143, and neg-EFE = -0.106 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Contact on existing channels (matches highest-probability action: yes). Max |Δneg-EFE| = 9.52e-08; max |Δq(π)| = 6.28e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Contact on existing channels, `q(π=u1) = 0.9997`, with EU = -0.299, IG = +0.245, and neg-EFE = -0.055 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Contact on existing channels (matches highest-probability action: yes). Max |Δneg-EFE| = 2.32e-08; max |Δq(π)| = 3.88e-09 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Contact on existing channels”) and observation `o0` (“Unlisted or stalled response”), the predicted next state is `p1 = (0.3091, 0.5947, 0.0962)`, the unnormalized update is `(0.2287, 0.1665, 0.0173)`, and the posterior is `q1 = (0.5544, 0.4036, 0.0420)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5544, 0.4036, 0.0420)`, with maximum absolute error 4.52e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Contact on existing channels”) and observation `o0` (“Unlisted or stalled response”), the predicted next state is `p1 = (0.3194, 0.5687, 0.1119)`, the unnormalized update is `(0.2555, 0.1706, 0.0022)`, and the posterior is `q1 = (0.5965, 0.3983, 0.0052)`. PyMDP's committed `simulation.beliefs[1]` is `(0.5965, 0.3983, 0.0052)`, with maximum absolute error 4.78e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The procurement agent cannot directly observe whether a local vendor is still offline-unlisted s0, mid-conversation on a quote s1, or ready for a coordinated purchase s2; responses over email, SMS, and phone are noisy observations o0/o1/o2 because a slow vendor can look unwilling, a promising quote can stall, and a completed purchase can look delayed during follow-up, so transaction progress must be inferred.
+The procurement agent cannot directly observe whether a local vendor is still offline-unlisted s0, mid-conversation on a quote s1, or ready for a coordinated purchase s2; responses over email, SMS, and phone are noisy observations o0/o1/o2 because auto-replies or stale web prices can impersonate quotes, slow vendors can look unwilling, and tentative verbal yeses can look like completed purchases.
 
 ### Epistemic value
 
-Coordinating the purchase is the IG-maximal action across most of the belief simplex (225 of 231 grid beliefs; one-hot IG 0.221 at s2 versus 0.170 for contacting, and 0.171 at s1 versus 0.168 for contacting), because completion and stall outcomes separate coordinated purchases from conversational quotes. Contacting on existing channels is only slightly more informative at the pure unlisted corner (IG 0.138 versus 0.129 for coordinating at s0; 2 of 231 grid beliefs IG-best) and is selected from unlisted beliefs mainly for its pragmatic move into conversational quoting. Requiring formal onboarding is never EFE- or EU-optimal and is a deliberately dominated incumbent foil.
+Information gain comes from contacting vendors over existing channels: replies, clarifications, and follow-ups separate unlisted supply from an active quote thread and reveal whether a quote is credible, while premature coordination or onboarding demands mostly produce noisy stalls that reveal little about true availability.
 
 ### Pragmatic value
 
-C ranks purchase completed with an offline vendor o2 above quote and availability gathered o1 above unlisted or stalled response o0. Contacting on existing channels moves unlisted s0 into conversational quoting s1 (0.60) and clarifies quotes, coordinating converts a gathered quote s1 into completed s2 (0.54) with follow-up risk, and requiring onboarding keeps vendors stalled.
+C=(-2.0, 0.55, 2.3) ranks completed offline purchase o2 above gathered quote o1 above stall o0. Contacting on existing channels moves unlisted s0 into conversational quoting s1 (0.58) and clarifies quotes, coordinating converts a gathered quote s1 into completed s2 (0.52), and requiring onboarding keeps vendors stalled.
 
 ### Policy reading
 
-Design intent: contact vendors on their existing channels while supply is unlisted or a quote is incomplete, coordinate the purchase once a quote is credible, and return to contacting after a stall or a new customer request; requiring formal onboarding u0 is a deliberately dominated incumbent foil. Observed seed-0 rollout: actions [1,1,2,2,2,1,1,1,2,1,1,2,2,2], counts u1 contact=7, u2 coordinate=7, u0 onboarding=0 (max share 0.500; mean chosen IG 0.185; preference gain 0.769). Across seeds 0-4 the u1/u2 counts are [7,7], [6,8], [6,8], [6,8], [5,9], all passing with max share at most 0.643; the observed contacts and coordinations follow inferred quote readiness from vendor observations rather than a fixed cycle.
+Design intent: contact vendors on their existing channels while supply is unlisted or a quote is incomplete, coordinate the purchase once a quote is credible, and return to contacting after a stall or a new customer request; requiring formal onboarding u0 is an incumbent barrier that mostly stalls offline vendors. Observed seed-0 illustrative rollout: observations 00122011210122 and actions [1,1,2,1,1,1,2,1,1,2,1,2,1,1] with counts u0/onboarding=0, u1/contact=10, u2/coordinate=4 (max single-action share 0.714, preference gain 1.407); all seeds 0-4 pass thresholds in the revised matrices.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: contact vendors on their existing channels while supply is unlist
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 14 steps |
-| Action counts (seed 0) | u0 Require formal onboarding = 0; u1 Contact on existing channels = 7; u2 Coordinate purchase = 7 |
+| Action counts (seed 0) | u0 Require formal onboarding = 0; u1 Contact on existing channels = 10; u2 Coordinate purchase = 4 |
 | Distinct actions (of 3, descriptive) | 2 |
-| Normalized action entropy | 0.631 |
-| Max single-action share | 0.500 |
-| Preference gain | +0.769 |
-| Mean chosen expected utility (EU) | -0.048 |
-| Mean chosen information gain (IG) | 0.185 |
-| Mean chosen neg-EFE | 0.137 |
-| Policy entropy (normalized mean) | 0.347 |
-| Belief entropy, initial → final | 0.310 → 0.534 (reduction -0.223) |
-| EFE recomputation max abs error | 1.83e-07 |
+| Normalized action entropy | 0.545 |
+| Max single-action share | 0.714 |
+| Preference gain | +1.407 |
+| Mean chosen expected utility (EU) | 0.351 |
+| Mean chosen information gain (IG) | 0.336 |
+| Mean chosen neg-EFE | 0.688 |
+| Policy entropy (normalized mean) | 0.356 |
+| Belief entropy, initial → final | 0.291 → 0.365 (reduction -0.074) |
+| EFE recomputation max abs error | 1.40e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +0.769 > 0); EFE-consistency check met (max |Δneg-EFE| 1.83e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.714 ≤ 0.8); preference-gain check met (PG +1.407 > 0); EFE-consistency check met (max |Δneg-EFE| 1.40e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,11 +161,11 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 2 | 2 |
-| Max single-action share (behavioral criterion) | 0.857 (not met) | 0.500 (met) |
-| Normalized action entropy | 0.373 | 0.631 |
-| Preference gain (raw nats) | +1.215 | +0.769 |
-| Mean chosen EU (raw nats) | 1.103 | -0.048 |
-| Mean chosen IG | 0.230 | 0.185 |
+| Max single-action share (behavioral criterion) | 0.857 (not met) | 0.714 (met) |
+| Normalized action entropy | 0.373 | 0.545 |
+| Preference gain (raw nats) | +1.215 | +1.407 |
+| Mean chosen EU (raw nats) | 1.103 | 0.351 |
+| Mean chosen IG | 0.230 | 0.336 |
 
 Per-model analysis: [`evidence/active_inference/M42.json`](../../evidence/active_inference/M42.json). Recomputed from `evidence/models/M42/extracted.json`, `evidence/models/M42/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M42.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.593–0.631 (mean 0.618); preference gain +0.562–+1.397 (mean +0.854); max action share 0.500–0.643 (mean 0.571).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.545–0.622 (mean 0.579); preference gain +0.975–+2.385 (mean +1.441); max action share 0.571–0.714 (mean 0.657).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 0 / 7 / 7 | 2 | 0.631 | +0.769 | 0.500 | met |
-| 1 | 0 / 6 / 8 | 2 | 0.622 | +0.854 | 0.571 | met |
-| 2 | 0 / 6 / 8 | 2 | 0.622 | +0.562 | 0.571 | met |
-| 3 | 0 / 6 / 8 | 2 | 0.622 | +0.687 | 0.571 | met |
-| 4 | 0 / 5 / 9 | 2 | 0.593 | +1.397 | 0.643 | met |
+| 0 | 0 / 10 / 4 | 2 | 0.545 | +1.407 | 0.714 | met |
+| 1 | 0 / 10 / 4 | 2 | 0.545 | +0.975 | 0.714 | met |
+| 2 | 0 / 9 / 5 | 2 | 0.593 | +1.282 | 0.643 | met |
+| 3 | 0 / 9 / 5 | 2 | 0.593 | +1.157 | 0.643 | met |
+| 4 | 0 / 8 / 6 | 2 | 0.622 | +2.385 | 0.571 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Require formal onboarding | u1 — Contact on existing channels | u2 — Coordinate purchase |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 0 (0.0%) | 118 (51.1%) | 113 (48.9%) |
-| Best-IG grid points | 4 | 2 | 225 |
-| Observed seed-0 action counts | 0 | 7 | 7 |
+| Policy-argmax grid points (of 231) | 0 (0.0%) | 198 (85.7%) | 33 (14.3%) |
+| Best-IG grid points | 0 | 7 | 224 |
+| Observed seed-0 action counts | 0 | 10 | 4 |
 
-`n_optimal_actions = 2/3` (normalized simplex action entropy 0.631); grid-optimal actions: u1 (Contact on existing channels), u2 (Coordinate purchase); observed seed-0 actions: u1 (Contact on existing channels), u2 (Coordinate purchase); unused in seed 0: u0 (Require formal onboarding); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 2/3` (normalized simplex action entropy 0.373); grid-optimal actions: u1 (Contact on existing channels), u2 (Coordinate purchase); observed seed-0 actions: u1 (Contact on existing channels), u2 (Coordinate purchase); unused in seed 0: u0 (Require formal onboarding); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -205,15 +205,19 @@ This model uses two of the three actions in its seed-0 rollout; the unused actio
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.289 | 0.187 | -0.102 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.763 | 0.452 | -0.311 |
-| Preference range `max C - min C` (raw nats) | 4.200 | 4.100 | -0.100 |
+| Normalized preference gain `PG / range(C)` | 0.289 | 0.327 | +0.038 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.763 | 0.547 | -0.216 |
+| Preference range `max C - min C` (raw nats) | 4.200 | 4.300 | +0.100 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
 ### Parameter sensitivity (seed 0)
 
-Met recorded criteria under all seed-0 parameter perturbations (7 one-factor conditions: `a_mix_uniform_0.2`, `b_mix_uniform_0.2`, `c_scale_0.5`, `c_scale_1.5`, `d_mix_uniform_0.3`, `gamma_32`, `gamma_8`). Conditions: C salience scaled, A/B/D mixed toward uniform, and gamma overridden one at a time; this is a selected fragility screen, not a global sensitivity analysis or posterior predictive check. See [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
+Recorded criteria were not met under 1 of 7 seed-0 one-factor perturbations:
+
+- `a_mix_uniform_0.2`: lost `max_action_share` (action counts `0 / 12 / 2`, distinct actions 2, max share 0.857, preference gain +1.101).
+
+The other 6 perturbation(s) preserved the recorded criteria. This is a selected one-factor fragility screen, not a global sensitivity analysis or posterior predictive check; see [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
 ## Idea and request
 
@@ -249,36 +253,36 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** An AI procurement agent acting for a customer, choosing whether to require formal vendor onboarding, contact vendors on their existing channels, or coordinate the purchase using the vendors' existing tools.
-- **Preference (`C`):** C=(-1.9, 0.45, 2.2) ranks a purchase completed with an offline vendor (o2) above a quote and availability gathered (o1) and both above an unlisted or stalled response (o0).
-- **Dynamics (`B`):** B captures conversational quote-gathering and follow-up. Requiring formal onboarding (u0) keeps unlisted vendors stalled in s0 (0.86 from s0), pushes active conversations back toward s0 (0.42 from s1), and degrades a coordinated purchase toward unlisted/quote states. Contacting vendors on existing channels (u1) turns unlisted s0 into conversational quoting s1 (0.60), clarifies and extends s1 (0.54 stays s1, 0.28 toward s2), and reopens conversations with a new request or follow-up from s2 (0.54 to s1, 0.26 to s0, 0.20 retained in s2). Coordinating the purchase (u2) stalls from unlisted s0 (0.70 stays s0), converts a gathered quote s1 into completed s2 (0.54 to s2, 0.32 stays s1, 0.14 to s0), and sustains completion s2 only partly (0.38 stays s2) while resetting part of the pipeline to unlisted s0 (0.38) or quote s1 (0.24) for a new customer request.
-- **Prior (`D`):** D=(0.78, 0.16, 0.06) places most mass on offline unlisted supply, reflecting the essay's claim that a huge part of the economy never made the transition to online onboarding and listings, while leaving meaningful mass on in-progress quotes and coordinated purchases so the agent must infer transaction progress.
-- **Key tradeoff:** Contacting on existing channels is EFE-optimal over unlisted/missing-quote beliefs (105 of 231 grid beliefs) and is slightly more informative only at the pure unlisted corner (IG 0.138 versus 0.129 for coordinating at s0). Coordinating is EFE-optimal over gathered-quote and completed beliefs (126 of 231) and IG-maximal across most of the simplex (225 of 231), but coordinating an uncontacted vendor stalls; requiring formal onboarding u0 is a deliberately dominated incumbent foil.
+- **Decision maker:** An AI procurement agent acting for a customer, choosing whether to require formal vendor onboarding, contact vendors on their existing email/SMS/phone channels, or coordinate the purchase using the vendors' existing tools.
+- **Preference (`C`):** C=(-2.0, 0.55, 2.3) ranks a purchase completed with an offline vendor (o2) above a quote and availability gathered (o1) and both above an unlisted or stalled response (o0).
+- **Dynamics (`B`):** B captures conversational quote-gathering, follow-up, and resets. Requiring formal onboarding (u0) keeps unlisted vendors stalled in s0 (0.84), pushes active conversations back to s0 (0.48), and degrades coordinated purchases to s1/s0 (0.48/0.16, s2 0.36). Contacting vendors on existing channels (u1) turns unlisted s0 into conversational quoting s1 (0.58, s0 0.34, s2 0.08), clarifies and sometimes closes quotes from s1 (s1 0.46, s2 0.42, s0 0.12), and reopens completed s2 for a new request or follow-up (s1 0.42, s2 0.44, s0 0.14). Coordinating the purchase (u2) stalls from unlisted s0 (0.72 stays s0), converts gathered quote s1 into completed s2 (0.52, s1 0.34, s0 0.14), and sustains completion only partly (s2 0.38) while cycling new-request resets to s1 (0.44) or s0 (0.18).
+- **Prior (`D`):** D=(0.74, 0.20, 0.06) places most mass on offline unlisted supply, reflecting the essay's claim that a huge part of the economy never made the transition to online onboarding and listings, while leaving meaningful mass on in-progress quotes and coordinated purchases so transaction progress must be inferred.
+- **Key tradeoff:** Meeting offline vendors on the email/SMS/phone channels they already use versus requiring the formal onboarding that stalled the rest of the economy; contacting gathers quotes, clarifies them, and reopens stalled threads, coordinating closes quotes, but premature coordination stalls, repeated coordination cycles after fulfillment, and onboarding kills momentum.
 - **Horizon:** 14 steps
 
 ### Hidden states (`s`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Offline unlisted supply | A local vendor is discoverable through a website or contact information, but prices and availability live in conversations and no quote or listing exists. |
-| 1 | Conversational quote in progress | Details, prices, and availability are being clarified and compared across vendor email, SMS, or phone conversations. |
-| 2 | Coordinated offline purchase | A vendor is selected and the purchase or booking is coordinated using the tools the vendor already uses. |
+| 0 | Offline unlisted supply | A local vendor is discoverable through a website or contact information, but prices and availability live only in conversations and no quote or listing exists. |
+| 1 | Conversational quote in progress | Details, prices, and availability are being clarified and compared across vendor email, SMS, or phone threads; replies can be slow, stale, or ambiguous. |
+| 2 | Coordinated offline purchase | A vendor is selected and the purchase or booking is coordinated using tools the vendor already uses, subject to follow-up, rescheduling, and new-request resets. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Unlisted or stalled response | Supply cannot be discovered or compared, or vendors give little response, leaving the transaction stuck in legwork and follow-up. |
-| 1 | Quote and availability gathered | A vendor responds over an existing channel with price and availability details that allow comparison. |
-| 2 | Purchase completed with offline vendor | The agent coordinates a purchase or booking with a local vendor that never had to adopt new software. |
+| 0 | Unlisted or stalled response | Supply cannot be discovered or compared, or vendors give little response, leaving the transaction stuck in legwork and follow-up; slow vendors can look like stalls. |
+| 1 | Quote and availability gathered | A vendor responds over an existing channel with price and availability details that allow comparison, though tentative replies can impersonate a completed purchase. |
+| 2 | Purchase completed with offline vendor | The agent coordinates a purchase or booking with a local vendor that never had to adopt new software, though confirmation delays or follow-ups can look like a stall or quote. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Require formal onboarding | Ask the vendor to join a platform, create a listing, and adopt new software before the transaction can proceed. |
-| 1 | Contact on existing channels | Reach vendors over email, SMS, or phone to clarify details and compare quotes and availability. |
-| 2 | Coordinate purchase | Close the transaction and coordinate the purchase with the chosen vendor using the tools they already use. |
+| 0 | Require formal onboarding | Ask the vendor to join a platform, create a listing, and adopt new software before the transaction can proceed; an incumbent barrier that stalls unlisted vendors and disrupts active or completed conversations. |
+| 1 | Contact on existing channels | Reach vendors over email, SMS, or phone to clarify details, compare quotes and availability, and follow up; turns unlisted supply into quotes and reopens completed threads for new requests. |
+| 2 | Coordinate purchase | Close the transaction and coordinate the purchase with the chosen vendor using the tools they already use; converts a gathered quote into completion but stalls on unlisted supply and resets after fulfillment. |
 
 ## Interoperability
 
@@ -315,11 +319,10 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not an empirical forecast or a test of whether AI brings the offline economy online in 2027.
-- The model collapses email, SMS, and phone conversations and vendor behavior into three hidden states and three actions.
-- It abstracts away payments, trust, scheduling conflicts, disputes, regulation, and vendors' willingness to respond to agents.
+- The model collapses email, SMS, and phone conversations and vendor behavior into three hidden states and three actions, abstracting away multiple parallel vendor threads and quote comparison details.
+- It abstracts away payments, trust, scheduling conflicts, disputes, regulation, and vendors' willingness to respond to agents; requiring formal onboarding u0 is an illustrative incumbent barrier in this model.
 - Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not estimates fitted to local-commerce data.
-- Requiring formal onboarding u0 is a deliberately dominated incumbent foil and is never selected on seeds 0-4; the v3 remediation keeps contacting and coordinating exercised and all entries illustrative.
-- On the seed-0 rollout normalized belief entropy rises from 0.31 to 0.53 because slow or stalled vendor responses and new-request resets are noisy and the one-step policy does not plan future information.
+- The v4.1 revision sharpens A's conversational confusions (including a cleaner o2 completion readout from coordinated s2 with rare o0 stall) and softens u2's completion stickiness and repeat-cycle reset, giving all seeds 0-4 passing rollouts and a distinct seed-0 observation/action trace; all entries remain illustrative.
 
 ## Evidence
 

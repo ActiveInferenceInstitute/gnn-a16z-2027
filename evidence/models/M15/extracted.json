@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.86,
-        0.08,
-        0.03
-      ],
-      [
-        0.11,
-        0.8,
+        0.64,
+        0.22,
         0.12
       ],
       [
-        0.03,
-        0.12,
-        0.85
+        0.26,
+        0.74,
+        0.2
+      ],
+      [
+        0.1,
+        0.04,
+        0.68
       ]
     ],
     "B_matrix": [
       [
         [
-          0.14,
-          0.18,
-          0.18
-        ],
-        [
-          0.76,
-          0.68,
-          0.54
-        ],
-        [
-          0.1,
-          0.14,
-          0.28
-        ]
-      ],
-      [
-        [
-          0.74,
-          0.14,
-          0.08
-        ],
-        [
+          0.36,
           0.2,
+          0.16
+        ],
+        [
+          0.56,
           0.64,
-          0.34
-        ],
-        [
-          0.06,
-          0.22,
-          0.58
-        ]
-      ],
-      [
-        [
-          0.68,
-          0.06,
-          0.14
-        ],
-        [
-          0.24,
-          0.22,
-          0.46
+          0.4
         ],
         [
           0.08,
+          0.16,
+          0.44
+        ]
+      ],
+      [
+        [
+          0.58,
+          0.1,
+          0.12
+        ],
+        [
+          0.32,
+          0.4,
+          0.46
+        ],
+        [
+          0.1,
+          0.5,
+          0.42
+        ]
+      ],
+      [
+        [
           0.72,
-          0.4
+          0.08,
+          0.22
+        ],
+        [
+          0.18,
+          0.26,
+          0.46
+        ],
+        [
+          0.1,
+          0.66,
+          0.32
         ]
       ]
     ],
     "C_vector": [
-      -2.1,
-      0.25,
+      -2.2,
+      0.3,
       2.3
     ],
     "D_vector": [
-      0.52,
-      0.31,
-      0.17
+      0.66,
+      0.22,
+      0.12
     ],
     "E_vector": [
-      0.38,
-      0.33,
-      0.29
+      0.46,
+      0.24,
+      0.3
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief: s[0]=fragile demo, s[1]=viable assay, s[2]=commercial architecture"
+        "comment": "Current hidden-state belief over s[0]=fragile tissue demo: neurons grow on chips but cultures are short-lived and microfluidics/bio-manufacturing immature, s[1]=viable large-scale assay: tissue samples exceeding 100M neurons remain viable for drug discovery and testing, s[2]=commercial bio-computing architecture: commercial traction and a credible path to a new computing architecture"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief over s[0]=fragile demo, s[1]=viable assay, s[2]=commercial architecture"
+        "comment": "Next hidden-state belief over s'[0..2] with the same state meanings"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=viability failure, o[1]=validation signal, o[2]=commercial traction"
+        "comment": "Observation: o[0]=viability failure: tissue dies or oxidation and manufacturing limits prevent sustained operation, o[1]=validation signal: viable neuron cultures produce useful assay results and early commercial traction, o[2]=commercial traction: commercial deployment or credible progress toward a transistor-supplanting architecture"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index: u[0]=sustain cultures, u[1]=validate, u[2]=scale"
+        "comment": "Chosen action index: u[0]=sustain and stabilize cultures through microfluidics and bio-manufacturing, u[1]=validate in drug discovery and testing using neuron-on-chip tissue assays, u[2]=scale toward a new bio-computing architecture"
       },
       {
         "name": "π",
@@ -143,7 +143,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy posterior over u[0]=sustain cultures, u[1]=validate, u[2]=scale"
+        "comment": "Policy over the three actions u[0..2]"
       }
     ],
     "state_factors": [
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Current hidden-state belief: s[0]=fragile demo, s[1]=viable assay, s[2]=commercial architecture",
+        "comment": "Current hidden-state belief over s[0]=fragile tissue demo: neurons grow on chips but cultures are short-lived and microfluidics/bio-manufacturing immature, s[1]=viable large-scale assay: tissue samples exceeding 100M neurons remain viable for drug discovery and testing, s[2]=commercial bio-computing architecture: commercial traction and a credible path to a new computing architecture",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Next hidden-state belief over s[0]=fragile demo, s[1]=viable assay, s[2]=commercial architecture",
+        "comment": "Next hidden-state belief over s'[0..2] with the same state meanings",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=viability failure, o[1]=validation signal, o[2]=commercial traction",
+        "comment": "Observation: o[0]=viability failure: tissue dies or oxidation and manufacturing limits prevent sustained operation, o[1]=validation signal: viable neuron cultures produce useful assay results and early commercial traction, o[2]=commercial traction: commercial deployment or credible progress toward a transistor-supplanting architecture",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Chosen action index: u[0]=sustain cultures, u[1]=validate, u[2]=scale",
+        "comment": "Chosen action index: u[0]=sustain and stabilize cultures through microfluidics and bio-manufacturing, u[1]=validate in drug discovery and testing using neuron-on-chip tissue assays, u[2]=scale toward a new bio-computing architecture",
         "index": 0,
         "role": "factor"
       },
@@ -205,7 +205,7 @@
           3
         ],
         "type": "float",
-        "comment": "Policy posterior over u[0]=sustain cultures, u[1]=validate, u[2]=scale",
+        "comment": "Policy over the three actions u[0..2]",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Bio-Computing Validation Gate",
-    "model_annotation": "This is a compact categorical Active Inference model of the bio-computing thesis in \"We’ll see early commercial applications of bio-computing\": the decision maker is a bio-computing platform or venture lead choosing whether to sustain and stabilize cultures, validate in drug discovery, or scale toward a new computing architecture. The hidden state s is the maturity of the neuron-on-chip platform: s[0] a fragile tissue demo whose cultures die and whose microfluidics and bio-manufacturing are immature, s[1] a viable large-scale assay above 100M neurons that can serve drug discovery and testing, and s[2] a commercial bio-computing architecture with traction and a credible path beyond silicon. Observations o are noisy viability and traction readouts: o[0] viability failure, o[1] a validation signal from useful assays, and o[2] commercial traction; actions u are u[0] sustain and stabilize cultures, u[1] validate in drug discovery and testing, and u[2] scale toward a new architecture. C ranks commercial traction above validation signal above viability failure, and D starts mostly in the fragile tissue-demo state because living things die and commercial traction is only now becoming plausible. B is state-contingent: sustaining cultures matures s[0] into s[1] but cannot hold s[2]; validating is premature from s[0], sustains s[1], and keeps s[2] alive through contracts and revenue; scaling converts s[1] to s[2] but fails from s[0] and erodes s[2] when repeated without maintenance. Because maturity is not directly observed, the platform must infer it from failures, validation signals, and traction and switch investment as the belief shifts. The intended adaptive policy sustains cultures while fragile, scales once a viable assay is evident, then validates to hold commercial traction; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
+    "model_annotation": "A categorical Active Inference model of Guy Wuollet's bio-computing commercialization idea, in which the decision maker is a bio-computing platform or venture lead deciding whether to sustain and stabilize living neuron cultures, validate them in drug discovery, or scale toward a new computing architecture. Hidden state s[0] is a fragile tissue demo, s[1] is a viable large-scale assay, and s[2] is a commercial bio-computing architecture; observations o[0] are viability failure, o[1] is a validation signal, and o[2] is commercial traction. Actions u[0] sustain and stabilize cultures, u[1] validate in drug discovery and testing, and u[2] scale toward a new architecture. Living things die, so viability failures still occur at commercial scale (o[0] 0.12 in s[2]) and short-lived demos can still produce a validation signal (o[1] 0.26 in s[0]) or premature traction claim (o[2] 0.10 in s[0]); viable assays mostly yield validation signal (o[1] 0.74 in s[1]) and only rarely commercial traction (o[2] 0.04). The log-preference vector C = (-2.2, 0.3, 2.3) favors commercial traction over validation signal over viability failure, the prior D = (0.66, 0.22, 0.12) starts mostly in the fragile tissue-demo state, and the habit prior E = (0.46, 0.24, 0.30) favors the operational default of sustaining cultures; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -289,93 +289,94 @@
       "num_hidden_states": 3,
       "num_obs": 3,
       "num_actions": 3,
-      "num_timesteps": 12
+      "num_timesteps": 12,
+      "gamma": 16.0
     },
     "matrices": {
       "A": [
         [
-          0.86,
-          0.08,
-          0.03
-        ],
-        [
-          0.11,
-          0.8,
+          0.64,
+          0.22,
           0.12
         ],
         [
-          0.03,
-          0.12,
-          0.85
+          0.26,
+          0.74,
+          0.2
+        ],
+        [
+          0.1,
+          0.04,
+          0.68
         ]
       ],
       "B": [
         [
           [
-            0.14,
-            0.18,
-            0.18
-          ],
-          [
-            0.76,
-            0.68,
-            0.54
-          ],
-          [
-            0.1,
-            0.14,
-            0.28
-          ]
-        ],
-        [
-          [
-            0.74,
-            0.14,
-            0.08
-          ],
-          [
+            0.36,
             0.2,
+            0.16
+          ],
+          [
+            0.56,
             0.64,
-            0.34
-          ],
-          [
-            0.06,
-            0.22,
-            0.58
-          ]
-        ],
-        [
-          [
-            0.68,
-            0.06,
-            0.14
-          ],
-          [
-            0.24,
-            0.22,
-            0.46
+            0.4
           ],
           [
             0.08,
+            0.16,
+            0.44
+          ]
+        ],
+        [
+          [
+            0.58,
+            0.1,
+            0.12
+          ],
+          [
+            0.32,
+            0.4,
+            0.46
+          ],
+          [
+            0.1,
+            0.5,
+            0.42
+          ]
+        ],
+        [
+          [
             0.72,
-            0.4
+            0.08,
+            0.22
+          ],
+          [
+            0.18,
+            0.26,
+            0.46
+          ],
+          [
+            0.1,
+            0.66,
+            0.32
           ]
         ]
       ],
       "C": [
-        -2.1,
-        0.25,
+        -2.2,
+        0.3,
         2.3
       ],
       "D": [
-        0.52,
-        0.31,
-        0.17
+        0.66,
+        0.22,
+        0.12
       ],
       "E": [
-        0.38,
-        0.33,
-        0.29
+        0.46,
+        0.24,
+        0.3
       ]
     },
     "matrix_provenance": {
@@ -442,88 +443,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.86,
-          0.08,
-          0.03
-        ],
-        [
-          0.11,
-          0.8,
+          0.64,
+          0.22,
           0.12
         ],
         [
-          0.03,
-          0.12,
-          0.85
+          0.26,
+          0.74,
+          0.2
+        ],
+        [
+          0.1,
+          0.04,
+          0.68
         ]
       ],
       "B": [
         [
           [
-            0.14,
-            0.18,
-            0.18
-          ],
-          [
-            0.76,
-            0.68,
-            0.54
-          ],
-          [
-            0.1,
-            0.14,
-            0.28
-          ]
-        ],
-        [
-          [
-            0.74,
-            0.14,
-            0.08
-          ],
-          [
+            0.36,
             0.2,
+            0.16
+          ],
+          [
+            0.56,
             0.64,
-            0.34
-          ],
-          [
-            0.06,
-            0.22,
-            0.58
-          ]
-        ],
-        [
-          [
-            0.68,
-            0.06,
-            0.14
-          ],
-          [
-            0.24,
-            0.22,
-            0.46
+            0.4
           ],
           [
             0.08,
+            0.16,
+            0.44
+          ]
+        ],
+        [
+          [
+            0.58,
+            0.1,
+            0.12
+          ],
+          [
+            0.32,
+            0.4,
+            0.46
+          ],
+          [
+            0.1,
+            0.5,
+            0.42
+          ]
+        ],
+        [
+          [
             0.72,
-            0.4
+            0.08,
+            0.22
+          ],
+          [
+            0.18,
+            0.26,
+            0.46
+          ],
+          [
+            0.1,
+            0.66,
+            0.32
           ]
         ]
       ],
       "C": [
-        -2.1,
-        0.25,
+        -2.2,
+        0.3,
         2.3
       ],
       "D": [
-        0.52,
-        0.31,
-        0.17
+        0.66,
+        0.22,
+        0.12
       ],
       "E": [
-        0.38,
-        0.33,
-        0.29
+        0.46,
+        0.24,
+        0.3
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +553,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=12",
-    "equations": "# Generative model for the bio-computing validation gate:\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) maps s[0]=fragile tissue demo, s[1]=viable assay, s[2]=commercial architecture to\n# o[0]=viability failure, o[1]=validation signal, o[2]=commercial traction.\n# B[u, s', s] = P(s' | s, u) for u[0]=sustain cultures, u[1]=validate in drug discovery, u[2]=scale.\n# Prediction: q(s') = B[u] q(s), with q(s'_j) = sum_i B[u, s'_j, s_i] q(s_i);\n# predictive observation q(o | u) = A q(s'), with likelihood A[o, s'] = P(o | s').\n# Bayesian belief update after observing o_t:\n# q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})),\n# i.e. q(s_t = j) ∝ A[o_t, j] sum_i B[u_{t-1}, j, i] q(s_{t-1} = i).\n# Pragmatic term (expected utility): EU(u) = sum_o q(o | u) C[o]\n# = -2.1 q(o0 | u) + 0.25 q(o1 | u) + 2.3 q(o2 | u), with C = (-2.1, 0.25, 2.3).\n# Epistemic term (expected state information gain): IG(u) = I(S'; O)\n# = sum_{s',o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy: neg-EFE(u) = EU(u) + IG(u) (PyMDP 1.0 sign convention).\n# Policy posterior: q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), with E = (0.38, 0.33, 0.29) and gamma = 16.\n# Pragmatic work: sustaining s0 is the pragmatic move from a fragile demo (pure s0 EU 0.187 vs -1.088 for\n# u1 and -0.935 for u2); scaling is optimal at s1 (EU 1.349); validation sustains s2 (EU 1.083 at\n# pure s2). At D, u0 (0.451) and u2 (0.546) are near-tied pragmatically and opening observations resolve it.\n# Epistemic work: scaling u2 is IG-maximal over 160/231 grid points (mean IG 0.512); validation u1 is\n# IG-maximal at 71 points including pure s1 (IG 0.405 vs 0.383 for u0 and 0.330 for u2); sustaining u0\n# is never IG-maximal (0/231) yet remains pragmatically required at fragile s0."
+    "equations": "# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).\n# A[o, s] = P(o | s) with o[0]=viability failure: tissue dies or oxidation and manufacturing limits prevent sustained operation, o[1]=validation signal: viable neuron cultures produce useful assay results and early commercial traction,\n# o[2]=commercial traction: commercial deployment or credible progress toward a transistor-supplanting architecture; s[0]=fragile tissue demo: neurons grow on chips but cultures are short-lived and microfluidics/bio-manufacturing immature,\n# s[1]=viable large-scale assay: tissue samples exceeding 100M neurons remain viable for drug discovery and testing, s[2]=commercial bio-computing architecture: commercial traction and a credible path to a new computing architecture.\n# B[u, s_next, s_prev] = P(s_next | s_prev, u) for u[0]=sustain and stabilize cultures through microfluidics and bio-manufacturing,\n# u[1]=validate in drug discovery and testing using neuron-on-chip tissue assays, u[2]=scale toward a new bio-computing architecture.\n# Prediction: q(s') = B[u] q(s), i.e. q(s') = sum_s B[u, s', s] q(s), and q(o | u) = A q(s') = sum_{s'} A[o, s'] q(s').\n# Bayesian belief update after observation o_t (likelihood row A[o_t, :]):\n#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),\n#   equivalently q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).\n# Expected utility (pragmatic value):\n#   EU(u) = sum_o q(o | u) C[o] = -2.20 q(o0 | u) + 0.30 q(o1 | u) + 2.30 q(o2 | u).\n# Expected state information gain (epistemic value):\n#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).\n# One-step negative expected free energy (PyMDP 1.0 sign convention):\n#   neg-EFE(u) = EU(u) + IG(u), where EU(u) is pragmatic and IG(u) is epistemic.\n# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.46, 0.24, 0.30)} and gamma = 16.\n# (Explicit E weighting: log E[u] is added to gamma * neg-EFE(u) before normalizing.)\n# Mechanism: sustaining cultures u[0] is the survival move from fragile s[0]; scaling u[2] is the\n# pragmatic conversion from viable assay s[1] to commercial s[2] but backfires on fragile tissue;\n# validation u[1] sustains commercial traction at s[2] through contracts and revenue.\n# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M15.json and the manuscript table."
   },
   "error": null,
   "meta": {

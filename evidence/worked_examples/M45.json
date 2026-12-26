@@ -24,204 +24,204 @@
     ]
   },
   "t0": {
-    "observation_index": 0,
-    "observation_label": "Slop signal",
+    "observation_index": 1,
+    "observation_label": "Iteration signal",
     "prior_D": [
-      0.7,
-      0.2,
-      0.1
+      0.62,
+      0.26,
+      0.12
     ],
     "posterior_q0": [
-      0.9432623982429504,
-      0.04964539036154747,
-      0.007092196494340897
+      0.5130023956298828,
+      0.4302600622177124,
+      0.05673757940530777
     ],
-    "prior_predictive_expected_preference": -0.7307999999999999,
-    "observed_preference_C_o0": -1.8,
+    "prior_predictive_expected_preference": -0.23716000000000004,
+    "observed_preference_C_o0": 0.25,
     "actions": [
       {
         "index": 0,
         "action_label": "Accept and ship current draft",
         "predicted_next_state": [
-          0.8086524709314108,
-          0.11957446679472925,
-          0.07177304737269878
+          0.5990071201324463,
+          0.2507328698039055,
+          0.1502600473165512
         ],
         "predicted_observation": [
-          0.6341872251540422,
-          0.23194184065014126,
-          0.13387091929465533
+          0.420575905328989,
+          0.33217400829792026,
+          0.24725012362599375
         ],
-        "expected_utility": -0.910376442682445,
+        "expected_utility": -0.16470801188111295,
         "expected_utility_terms": [
-          -1.141537005277276,
-          -0.023194184065014126,
-          0.25435474665984514
+          -0.841151810657978,
+          0.08304350207448007,
+          0.5934002967023849
         ],
-        "info_gain": 0.17569265910552434,
+        "info_gain": 0.18767039141847686,
         "info_gain_terms": [
           [
-            0.11122238683121659,
-            -0.04271059495099544,
-            -0.03670203179312838
+            0.12769801988723248,
+            -0.028658548003765986,
+            -0.051963297013555815
           ],
           [
-            -0.02528979064474402,
-            0.07767415962581432,
-            0.013067735050297893
+            -0.03574433609137572,
+            0.07333324282797112,
+            -0.006441338285495305
           ],
           [
-            -0.007933691498331612,
-            0.0013452828589918928,
-            0.0850192036264031
+            -0.014140946132894506,
+            -0.017562037018176012,
+            0.1411496312485366
           ]
         ],
         "info_gain_by_observation": [
-          0.07799890468814095,
-          0.03630884753381078,
-          0.061384906883572614
+          0.07781273766296225,
+          0.027112657806029117,
+          0.08274499594948549
         ],
-        "neg_efe": -0.7346837835769207,
-        "policy_probability": 1.6843653703500936e-06,
-        "pymdp_neg_efe": -0.7346835732460022,
-        "pymdp_policy_probability": 1.684371568444476e-06
+        "neg_efe": 0.02296237953736391,
+        "policy_probability": 0.00011616227331961446,
+        "pymdp_neg_efe": 0.022962361574172974,
+        "pymdp_policy_probability": 0.00011616226402111351
       },
       {
         "index": 1,
         "action_label": "Push model out of default",
         "predicted_next_state": [
-          0.29191488943994043,
-          0.5741843887418508,
-          0.1339007069170475
+          0.3389125446975231,
+          0.4919149124622345,
+          0.16917258009314537
         ],
         "predicted_observation": [
-          0.3075971586748958,
-          0.4505787167288363,
-          0.24182410969510676
+          0.31833571076393125,
+          0.39743547630906106,
+          0.2842288501799106
         ],
-        "expected_utility": -0.13926694886699328,
+        "expected_utility": 0.14483668798118826,
         "expected_utility_terms": [
-          -0.5536748856148125,
-          -0.04505787167288364,
-          0.45946580842070284
+          -0.6366714215278625,
+          0.09935886907726527,
+          0.6821492404317855
         ],
-        "info_gain": 0.2524576876056478,
+        "info_gain": 0.18872343177721645,
         "info_gain_terms": [
           [
-            0.2006742194044965,
-            -0.04837171023240434,
-            -0.02533239688322119
+            0.12888636695542677,
+            -0.03323648842037559,
+            -0.035068825683824315
           ],
           [
-            -0.06327557950721956,
-            0.12896103563246883,
-            -0.011947790188453617
+            -0.03998548775184214,
+            0.09446062243259368,
+            -0.027721116747427946
           ],
           [
-            -0.010925823924433191,
-            -0.019719285149975393,
-            0.10239501845438975
+            -0.014036093778435234,
+            -0.024627705225624786,
+            0.14005215999672602
           ]
         ],
         "info_gain_by_observation": [
-          0.12647281597284377,
-          0.0608700402500891,
-          0.06511483138271494
+          0.07486478542514939,
+          0.036596428786593305,
+          0.07726221756547376
         ],
-        "neg_efe": 0.11319073873865451,
-        "policy_probability": 0.9999369436419787,
-        "pymdp_neg_efe": 0.11319072544574738,
-        "pymdp_policy_probability": 0.9999369382858276
+        "neg_efe": 0.3335601197584047,
+        "policy_probability": 0.010451996959768327,
+        "pymdp_neg_efe": 0.33356016874313354,
+        "pymdp_policy_probability": 0.010452006943523884
       },
       {
         "index": 2,
         "action_label": "Carve and finish details",
         "predicted_next_state": [
-          0.7015602738410235,
-          0.1876595713198185,
-          0.11078013993799687
+          0.3798108956217766,
+          0.2851063896715641,
+          0.3350827519595623
         ],
         "predicted_observation": [
-          0.5638893537014723,
-          0.26706240718215707,
-          0.16904822421520949
+          0.30401325317919253,
+          0.31961986930370334,
+          0.3763669147700071
         ],
-        "expected_utility": -0.7205154513719679,
+        "expected_utility": 0.37515905641555775,
         "expected_utility_terms": [
-          -1.0150008366626502,
-          -0.02670624071821571,
-          0.321191626008898
+          -0.6080265063583851,
+          0.07990496732592584,
+          0.903280595448017
         ],
-        "info_gain": 0.2405277807665851,
+        "info_gain": 0.2621818603235899,
         "info_gain_terms": [
           [
-            0.15913484018617904,
-            -0.05387019513269461,
-            -0.043299047661223763
+            0.15493056728560187,
+            -0.014074264139646249,
+            -0.052098178736911846
           ],
           [
-            -0.036603034657808536,
-            0.1049675536244078,
-            0.010876293638811443
+            -0.02028749356685819,
+            0.08953779436228601,
+            -0.03367851469020376
           ],
           [
-            -0.011724875168870372,
-            -0.00182846631183588,
-            0.11287471224962002
+            -0.027184484161143826,
+            -0.03709814088658242,
+            0.2021345748570483
           ]
         ],
         "info_gain_by_observation": [
-          0.11080693035950014,
-          0.04926889217987731,
-          0.0804519582272077
+          0.10745858955759985,
+          0.03836538933605734,
+          0.1163578814299327
         ],
-        "neg_efe": -0.47998767060538283,
-        "policy_probability": 6.137199265084566e-05,
-        "pymdp_neg_efe": -0.4799876809120178,
-        "pymdp_policy_probability": 6.137198943179101e-05
+        "neg_efe": 0.6373409167391477,
+        "policy_probability": 0.9894318407669122,
+        "pymdp_neg_efe": 0.6373409032821655,
+        "pymdp_policy_probability": 0.9894318580627441
       }
     ],
-    "selected_action_index": 1,
-    "selected_action_label": "Push model out of default",
+    "selected_action_index": 2,
+    "selected_action_label": "Carve and finish details",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 1,
-    "highest_policy_probability_action_label": "Push model out of default",
-    "max_abs_efe_error": 2.1033091845978902e-07,
-    "max_abs_policy_probability_error": 5.356151078217408e-09,
-    "interpretation": "At t=0 the observation o_0='Slop signal' (C=-1.8000) updates the prior D=(0.7000, 0.2000, 0.1000) to q_0=(0.9433, 0.0496, 0.0071). Action u_1='Push model out of default' has the highest computed policy probability (0.999937), combining EU=-0.139267 and IG=+0.252458 (neg-EFE=+0.113191). The sampled action was the same, u_1='Push model out of default' (policy probability 0.999937). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Carve and finish details",
+    "max_abs_efe_error": 4.898472882874927e-08,
+    "max_abs_policy_probability_error": 1.729583198883944e-08,
+    "interpretation": "At t=0 the observation o_1='Iteration signal' (C=+0.2500) updates the prior D=(0.6200, 0.2600, 0.1200) to q_0=(0.5130, 0.4303, 0.0567). Action u_2='Carve and finish details' has the highest computed policy probability (0.989432), combining EU=+0.375159 and IG=+0.262182 (neg-EFE=+0.637341). The sampled action was the same, u_2='Carve and finish details' (policy probability 0.989432). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
-    "action_index": 1,
-    "action_label": "Push model out of default",
+    "action_index": 2,
+    "action_label": "Carve and finish details",
     "observation_index": 0,
     "observation_label": "Slop signal",
     "predicted_next_state": [
-      0.29191488943994043,
-      0.5741843887418508,
-      0.1339007069170475
+      0.3798108956217766,
+      0.2851063896715641,
+      0.3350827519595623
     ],
     "predicted_observation": [
-      0.3075971586748958,
-      0.4505787167288363,
-      0.24182410969510676
+      0.30401325317919253,
+      0.31961986930370334,
+      0.3763669147700071
     ],
     "unnormalized_posterior": [
-      0.22185531597435473,
-      0.08038581442385913,
-      0.0053560282766819
+      0.22788653737306597,
+      0.0627234057277441,
+      0.013403310078382491
     ],
     "posterior_q1": [
-      0.7212528130301654,
-      0.2613347105355422,
-      0.017412476434292327
+      0.749594088382536,
+      0.20631799788930075,
+      0.044087913728163244
     ],
     "pymdp_q1": [
-      0.7212527990341187,
-      0.26133468747138977,
-      0.01741247996687889
+      0.7495940923690796,
+      0.2063179910182953,
+      0.04408789426088333
     ],
-    "max_abs_belief_error": 2.3064152421259365e-08,
-    "interpretation": "At t=1, action u_1='Push model out of default' predicts p_1=(0.2919, 0.5742, 0.1339); observation o_0='Slop signal' gives unnormalized q_1=(0.2219, 0.0804, 0.0054)/ 0.307597 = (0.7213, 0.2613, 0.0174), matching PyMDP beliefs[1] to max |Δ| = 2.306e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 1.9467279913087943e-08,
+    "interpretation": "At t=1, action u_2='Carve and finish details' predicts p_1=(0.3798, 0.2851, 0.3351); observation o_0='Slop signal' gives unnormalized q_1=(0.2279, 0.0627, 0.0134)/ 0.304013 = (0.7496, 0.2063, 0.0441), matching PyMDP beliefs[1] to max |Δ| = 1.947e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

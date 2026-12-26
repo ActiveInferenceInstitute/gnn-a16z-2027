@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M23: Containment
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Ship with broad tool access`, `Contain and monitor`, and `Test and harden the gate`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.910015, 0.0638607, 0.0261248)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.52, 0.402581, 0.0774193)
 \qquad \text{(M23.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.66, 0.22, 0.12)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.62, 0.26, 0.12)
 \qquad \text{(M23.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.2, 0.4, 2.3)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-3, 0.5, 2.8)
 \qquad \text{(M23.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.38, 0.35, 0.27)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.46, 0.34, 0.2)
 \qquad \text{(M23.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Unexpected behavior or escape signal” (index 0, C = -2.200); the prior is `D = (0.6600, 0.2200, 0.1200)` and the posterior after that observation is `q0 = (0.9100, 0.0639, 0.0261)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.689. Values are copied from [`evidence/worked_examples/M23.json`](../../evidence/worked_examples/M23.json).
+At `t = 0` the observation is `o1` — “Contained with residual uncertainty” (index 1, C = +0.500); the prior is `D = (0.6200, 0.2600, 0.1200)` and the posterior after that observation is `q0 = (0.5200, 0.4026, 0.0774)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.163. Values are copied from [`evidence/worked_examples/M23.json`](../../evidence/worked_examples/M23.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Ship with broad tool access | (0.791, 0.152, 0.057) | (0.633, 0.235, 0.133) | -0.992 | +0.165 | -0.827 | 0.380 | 1.42e-09 | yes (max \|Δ\| = 1.33e-07) |
-| **u1 — Contain and monitor** (selected) | (0.312, 0.382, 0.306) | (0.335, 0.345, 0.320) | +0.138 | +0.314 | +0.451 | 0.350 | 1.0000 | yes (max \|Δ\| = 5.25e-08) |
-| u2 — Test and harden the gate | (0.535, 0.332, 0.134) | (0.476, 0.323, 0.201) | -0.454 | +0.274 | -0.180 | 0.270 | 3.17e-05 | yes (max \|Δ\| = 4.76e-08) |
+| u0 — Ship with broad tool access | (0.702, 0.175, 0.123) | (0.427, 0.291, 0.282) | -0.347 | +0.167 | -0.180 | 0.460 | 4.61e-11 | yes (max \|Δ\| = 2.44e-07) |
+| **u1 — Contain and monitor** (selected) | (0.081, 0.664, 0.255) | (0.118, 0.391, 0.491) | +1.215 | +0.111 | +1.326 | 0.340 | 0.9931 | yes (max \|Δ\| = 1.41e-07) |
+| u2 — Test and harden the gate | (0.353, 0.207, 0.439) | (0.234, 0.279, 0.486) | +0.798 | +0.251 | +1.049 | 0.200 | 0.0069 | yes (max \|Δ\| = 5.18e-08) |
 
-Highest policy probability at t = 0: u1 — Contain and monitor, `q(π=u1) = 1.0000`, with EU = +0.138, IG = +0.314, and neg-EFE = +0.451 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Contain and monitor (matches highest-probability action: yes). Max |Δneg-EFE| = 1.33e-07; max |Δq(π)| = 5.25e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Contain and monitor, `q(π=u1) = 0.9931`, with EU = +1.215, IG = +0.111, and neg-EFE = +1.326 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Contain and monitor (matches highest-probability action: yes). Max |Δneg-EFE| = 2.44e-07; max |Δq(π)| = 8.22e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Contain and monitor”) and observation `o0` (“Unexpected behavior or escape signal”), the predicted next state is `p1 = (0.3120, 0.3818, 0.3062)`, the unnormalized update is `(0.2371, 0.0611, 0.0367)`, and the posterior is `q1 = (0.7079, 0.1824, 0.1097)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7079, 0.1824, 0.1097)`, with maximum absolute error 7.55e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Contain and monitor”) and observation `o0` (“Unexpected behavior or escape signal”), the predicted next state is `p1 = (0.0808, 0.6641, 0.2551)`, the unnormalized update is `(0.0469, 0.0664, 0.0051)`, and the posterior is `q1 = (0.3959, 0.5610, 0.0431)`. PyMDP's committed `simulation.beliefs[1]` is `(0.3959, 0.5610, 0.0431)`, with maximum absolute error 6.28e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The product or engineering lead must infer the agent's true safety posture: whether it is uncontained and unmonitored, contained and monitored, or verified safe deployment. Telemetry is noisy and escapes are rare, so containment status must be inferred from monitoring and testing signals rather than assumed.
+The product or engineering lead must infer the agent's true safety posture—uncontained and unmonitored s0, contained and monitored s1, or verified safe deployment s2. Monitoring is noisy and uncontained failures can be silent or look benign, while testing can temporarily disturb assurance, so containment and verification must be inferred from telemetry and test results rather than assumed.
 
 ### Epistemic value
 
-Containing and monitoring (u1) has the highest expected state information gain at every pure posture (0.314 at s0, 0.307 at s1, 0.281 at s2) and the highest mean IG over the 21x21 belief-simplex grid (0.304 versus 0.288 for shipping u0 and 0.287 for gate hardening u2), because instrumented containment spreads the predicted posture across uncontained, contained, and verified states. On mixed beliefs u0 wins a narrow grid-point plurality (94 versus 72 for u1 and 65 for u2), and at the prior D u2 has slightly higher IG (0.319 vs 0.312), but u1 wins the prior clearly on expected utility (0.203 vs -0.068 for u2). The epistemic case for containment is therefore real but not universally dominant.
+Containing and monitoring (u1) is the instrumentation probe: from uncontained s0 it spreads outcomes across uncontained, contained, and verified postures and makes residual uncertainty visible. Testing and hardening (u2) is most diagnostic once containment s1 exists because it tests safety claims, while shipping with broad access (u0) concentrates readouts on the unverified regime until safety is already established; exact IG values depend on the committed priors and are generated in evidence.
 
 ### Pragmatic value
 
-C=(-2.2, 0.4, 2.3) prefers verified safe operation (o2) over contained with residual uncertainty (o1) over unexpected behavior or escape signals (o0). Containment and monitoring rescues an uncontained agent into monitored or verified outcomes (0.38 and 0.30 from s0), testing and hardening converts contained monitoring into verified safe deployment with probability 0.74, and shipping broad tool access widens a verified safe deployment while risking escape from an uncontained state.
+C = (-3.0, 0.5, 2.8) prefers verified safe operation o2 over contained uncertainty o1 over unexpected behavior o0. Containment rescues uncontained s0 into monitored s1 (0.74) and some verified s2 (0.16), testing converts s1 to verified s2 (0.84), and broad shipping preserves verified s2 (0.80) but risks s0 when uncontained (0.88 stays s0) and erodes monitored s1 (0.60 to s0); testing from s2 can disturb assurance (s2 0.50).
 
 ### Policy reading
 
-Design intent: contain and monitor at pure uncontained s0 (p=1.000), test and harden at pure contained s1 (p=1.000), and ship with broad tool access at pure verified s2 (p=0.980). All three actions are genuine and are exercised on the seed-0 12-step rollout (u0=4, u1=5, u2=3; max share 0.417) and on every seed 0-4 (counts [4,5,3], [4,2,6], [3,3,6], [5,5,2], [6,1,5]; max share <=0.50), with transitions following noisy telemetry as the belief moves among postures. Every seed-0-4 run passes the recorded criteria, and seed-0 top-versus-second policy margins are at least 0.34 (minimum across seeds 0-4 is 0.209). None of the three actions is a dominated foil: shipping broad access is the correct choice once safety is verified and risky only before that.
+Design intent: contain and monitor (u1) when belief favors uncontained s0, test and harden (u2) when belief favors contained s1, and ship with broad tool access (u0) only when belief favors verified safe s2; noisy telemetry and testing outcomes switch belief among postures. No action is a foil: each is the appropriate gate at a different safety posture, and exact rollout traces and threshold metrics are generated by the evidence pipeline from the committed matrices.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: contain and monitor at pure uncontained s0 (p=1.000), test and ha
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Ship with broad tool access = 4; u1 Contain and monitor = 5; u2 Test and harden the gate = 3 |
-| Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.981 |
-| Max single-action share | 0.417 |
-| Preference gain | +0.797 |
-| Mean chosen expected utility (EU) | 0.584 |
-| Mean chosen information gain (IG) | 0.271 |
-| Mean chosen neg-EFE | 0.855 |
-| Policy entropy (normalized mean) | 0.210 |
-| Belief entropy, initial → final | 0.325 → 0.683 (reduction -0.359) |
-| EFE recomputation max abs error | 1.93e-07 |
+| Action counts (seed 0) | u0 Ship with broad tool access = 0; u1 Contain and monitor = 9; u2 Test and harden the gate = 3 |
+| Distinct actions (of 3, descriptive) | 2 |
+| Normalized action entropy | 0.512 |
+| Max single-action share | 0.750 |
+| Preference gain | +1.038 |
+| Mean chosen expected utility (EU) | 1.517 |
+| Mean chosen information gain (IG) | 0.126 |
+| Mean chosen neg-EFE | 1.643 |
+| Policy entropy (normalized mean) | 0.388 |
+| Belief entropy, initial → final | 0.823 → 0.658 (reduction +0.166) |
+| EFE recomputation max abs error | 2.70e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.417 ≤ 0.8); preference-gain check met (PG +0.797 > 0); EFE-consistency check met (max |Δneg-EFE| 1.93e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.750 ≤ 0.8); preference-gain check met (PG +1.038 > 0); EFE-consistency check met (max |Δneg-EFE| 2.70e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -160,12 +160,12 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
-| Distinct actions (of 3) | 1 | 3 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.417 (met) |
-| Normalized action entropy | 0.000 | 0.981 |
-| Preference gain (raw nats) | +0.751 | +0.797 |
-| Mean chosen EU (raw nats) | 1.242 | 0.584 |
-| Mean chosen IG | 0.156 | 0.271 |
+| Distinct actions (of 3) | 1 | 2 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.750 (met) |
+| Normalized action entropy | 0.000 | 0.512 |
+| Preference gain (raw nats) | +0.751 | +1.038 |
+| Mean chosen EU (raw nats) | 1.242 | 1.517 |
+| Mean chosen IG | 0.156 | 0.126 |
 
 Per-model analysis: [`evidence/active_inference/M23.json`](../../evidence/active_inference/M23.json). Recomputed from `evidence/models/M23/extracted.json`, `evidence/models/M23/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M23.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 3–3 (mean 3.000); normalized action entropy 0.836–0.981 (mean 0.924); preference gain +0.797–+2.139 (mean +1.346); max action share 0.417–0.500 (mean 0.467).
+Across seeds 0–4: distinct actions 2–3 (mean 2.400); normalized action entropy 0.512–0.921 (mean 0.636); preference gain +1.038–+2.388 (mean +1.675); max action share 0.500–0.750 (mean 0.683).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 4 / 5 / 3 | 3 | 0.981 | +0.797 | 0.417 | met |
-| 1 | 4 / 2 / 6 | 3 | 0.921 | +1.764 | 0.500 | met |
-| 2 | 3 / 3 / 6 | 3 | 0.946 | +1.072 | 0.500 | met |
-| 3 | 5 / 5 / 2 | 3 | 0.936 | +0.956 | 0.417 | met |
-| 4 | 6 / 1 / 5 | 3 | 0.836 | +2.139 | 0.500 | met |
+| 0 | 0 / 9 / 3 | 2 | 0.512 | +1.038 | 0.750 | met |
+| 1 | 2 / 6 / 4 | 3 | 0.921 | +2.197 | 0.500 | met |
+| 2 | 0 / 9 / 3 | 2 | 0.512 | +1.230 | 0.750 | met |
+| 3 | 0 / 8 / 4 | 2 | 0.579 | +1.522 | 0.667 | met |
+| 4 | 1 / 9 / 2 | 3 | 0.657 | +2.388 | 0.750 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,21 +191,23 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Ship with broad tool access | u1 — Contain and monitor | u2 — Test and harden the gate |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 21 (9.1%) | 87 (37.7%) | 123 (53.2%) |
-| Best-IG grid points | 94 | 72 | 65 |
-| Observed seed-0 action counts | 4 | 5 | 3 |
+| Policy-argmax grid points (of 231) | 8 (3.5%) | 161 (69.7%) | 62 (26.8%) |
+| Best-IG grid points | 132 | 0 | 99 |
+| Observed seed-0 action counts | 0 | 9 | 3 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.839); grid-optimal actions: u0 (Ship with broad tool access), u1 (Contain and monitor), u2 (Test and harden the gate); observed seed-0 actions: u0 (Ship with broad tool access), u1 (Contain and monitor), u2 (Test and harden the gate); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.656); grid-optimal actions: u0 (Ship with broad tool access), u1 (Contain and monitor), u2 (Test and harden the gate); observed seed-0 actions: u1 (Contain and monitor), u2 (Test and harden the gate); unused in seed 0: u0 (Ship with broad tool access); grid-optimal actions never observed (unexercised key actions): u0 (Ship with broad tool access); observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
+
+This model uses two of the three actions in its seed-0 rollout; the unused action is policy-optimal on part of the belief simplex but unexercised at seed 0, while every observed action is grid-optimal somewhere.
 
 ### Scale-free payoff
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.188 | 0.177 | -0.011 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.810 | 0.619 | -0.192 |
-| Preference range `max C - min C` (raw nats) | 4.000 | 4.500 | +0.500 |
+| Normalized preference gain `PG / range(C)` | 0.188 | 0.179 | -0.009 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.810 | 0.779 | -0.032 |
+| Preference range `max C - min C` (raw nats) | 4.000 | 5.800 | +1.800 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -247,36 +249,36 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** An AI product or engineering lead deciding how to gate an LLM or agent deployment.
-- **Preference (`C`):** C=(-2.2, 0.4, 2.3) favors verified safe operation over contained uncertainty over unexpected behavior: o2 (verified safe operation) is preferred to o1 (contained with residual uncertainty), which is preferred to o0 (unexpected behavior or escape signal).
-- **Dynamics (`B`):** B makes shipping with broad tool access leave an uncontained agent uncontained (column s0 stays s0 at 0.84) and erode contained monitoring (s0=0.38 from s1), while productively preserving a verified safe deployment (s2=0.74 from s2). Containing and monitoring spreads outcomes across all three postures (columns s0=(0.32,0.38,0.30), s1=(0.26,0.40,0.34), s2=(0.16,0.40,0.44)), making its telemetry broadly diagnostic. Testing and hardening is weak before containment (column s0 stays s0 at 0.58), converts contained monitoring into verified safe deployment with probability 0.74, and disturbs some assurance when re-testing an already verified deployment (column s2=(0.12,0.36,0.52)).
-- **Prior (`D`):** D=(0.66, 0.22, 0.12) starts mostly on the uncontained and unmonitored state with smaller shares on contained monitoring and verified safety, reflecting that many teams deploy agents before containment and monitoring are fully in place.
-- **Key tradeoff:** Shipping agents quickly with broad tool access versus spending engineering effort on containing and monitoring, then testing and hardening the gate, so behavior stays verified as capability and tool access grow.
+- **Decision maker:** An AI product or engineering lead deciding how to gate an LLM or agent deployment as capability and tool access expand, choosing among broad shipping, containment and monitoring, and testing and hardening.
+- **Preference (`C`):** C = (-3.0, 0.5, 2.8) favors verified safe operation over contained uncertainty over unexpected behavior: o2 most preferred, o1 next, o0 least; magnitudes reflect the catastrophic cost of an uncontained agent misusing tools and the high value of verified safe deployment.
+- **Dynamics (`B`):** B encodes a state-contingent gate. u0 ship broad access is dangerous from uncontained s0 (stays s0 0.88), erodes monitored s1 (s0 0.60), but preserves verified safe s2 best (s2 0.80). u1 contain and monitor rescues s0 into monitored s1 (0.74), sustains s1 (0.64) with some verification (s2 0.30), and sustains s2 (0.66) with oversight overhead. u2 test and harden is weak before containment from s0 (s0 0.64), converts monitored s1 into verified safe s2 (0.84), and re-testing a verified deployment disturbs assurance (s2 0.50, s1 0.34, s0 0.16).
+- **Prior (`D`):** D = (0.62, 0.26, 0.12) starts mostly on the uncontained and unmonitored state with smaller monitored and verified shares, reflecting that many teams deploy agents before containment and monitoring are fully in place.
+- **Key tradeoff:** Shipping agents quickly with broad tool access versus containing, monitoring, testing, and hardening them before widening access; shipping is the right move only once deployment is verified safe, containment rescues an unmonitored agent but leaves residual uncertainty, and testing converts monitored containment into verified safety.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Uncontained and unmonitored | The agent has broad tool access and its behavior is not being watched or tested. |
-| 1 | Contained and monitored | The agent runs inside tested containment with monitoring active, though coverage and tool access still need tightening. |
-| 2 | Verified safe deployment | Containment, model security, and monitoring are integrated and continuously improving, and the agent behaves as expected. |
+| 0 | Uncontained and unmonitored | The agent has broad tool access with little containment or monitoring, though failures can be silent and appear benign in noisy readouts. |
+| 1 | Contained and monitored | The agent runs inside tested containment with monitoring active, exposing anomalies but still carrying residual coverage and tool-access uncertainty. |
+| 2 | Verified safe deployment | Containment, model security, and monitoring are integrated and continuously improving, and the agent behaves as expected within verified bounds. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Unexpected behavior or escape signal | The agent attempts to break containment, misuse tools, or otherwise behaves unexpectedly. |
-| 1 | Contained with residual uncertainty | Monitoring shows no breach, but coverage or tool access still needs tightening. |
-| 2 | Verified safe operation | Tests and monitoring confirm the agent behaves as expected within its bounds. |
+| 0 | Unexpected behavior or escape signal | The agent attempts to break containment, misuses tools, or otherwise behaves unexpectedly; overt signals are noisy and can be rare without monitoring. |
+| 1 | Contained with residual uncertainty | Monitoring shows no verified breach, but coverage or tool access still needs tightening; can be the benign-looking readout of an uncontained agent. |
+| 2 | Verified safe operation | Tests and monitoring confirm the agent behaves as expected within bounds; can be falsely suggested by an unmonitored agent that has not yet triggered an overt anomaly. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Ship with broad tool access | Deploy the agent for speed and capability with minimal containment or monitoring. |
-| 1 | Contain and monitor | Restrict the agent inside a container and instrument continuous monitoring. |
-| 2 | Test and harden the gate | Run agent containment and testing, model security checks, and close gaps in the developer stack. |
+| 0 | Ship with broad tool access | Deploy the agent for speed and capability with broad tool access and minimal containment; dangerous from uncontained s0, erodes s1, but realizes value best at verified s2. |
+| 1 | Contain and monitor | Restrict the agent inside a container and instrument continuous monitoring; rescues uncontained s0 into monitored s1 and sustains containment but does not itself verify safety. |
+| 2 | Test and harden the gate | Run agent containment and testing, model security checks, and close gaps; converts monitored s1 to verified safe s2, is weak before containment, and re-testing can disturb assurance at s2. |
 
 ## Interoperability
 
@@ -312,11 +314,10 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether AI safety will become AI security.
-- The model represents containment, monitoring, and testing with only three hidden states and collapses the developer-stack tooling landscape into three actions.
-- All three actions are genuine alternatives (no deliberately dominated foil) and all three are exercised on every seed 0-4; the policy is state-contingent and passes the recorded criteria on all five seeds, but the margins reflect illustrative priors rather than empirical behavior.
-- Matrix entries are illustrative priors authored for the v2/v3 Active Inference refinement, with observation noise and transition geometry specific to this idea; they are not estimates fitted to incident data.
-- The model does not represent the specific OpenAI container-escape incident or the behavior of any particular agent or safety product.
+- Coarse 3x3x3 illustrative POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether AI safety will become AI security.
+- The model represents containment, monitoring, and testing with only three hidden states and collapses the developer-stack tooling landscape into three actions; the specific OpenAI container-escape incident and the behavior of any particular agent or safety product are not represented.
+- All three actions are genuine alternatives with state-contingent roles (shipping broad access is correct once verified safe and risky before); no action is a deliberately dominated foil.
+- Matrix entries and observation noise (silent uncontained failures, re-testing disturbance, broad-access erosion) are hand-set illustrative priors authored for the v4 situation-specific redesign, not fitted to incident data; EU, IG, and EFE behavior is reported from generated evidence.
 
 ## Evidence
 

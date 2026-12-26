@@ -6,88 +6,88 @@
     "num_actions": 3,
     "A_matrix": [
       [
-        0.72,
-        0.16,
-        0.04
+        0.68,
+        0.36,
+        0.1
       ],
       [
-        0.22,
-        0.7,
-        0.16
+        0.24,
+        0.56,
+        0.28
       ],
       [
-        0.06,
-        0.14,
-        0.8
+        0.08,
+        0.08,
+        0.62
       ]
     ],
     "B_matrix": [
       [
         [
-          0.68,
-          0.06,
-          0.2
+          0.76,
+          0.08,
+          0.16
         ],
         [
-          0.26,
-          0.32,
-          0.42
+          0.18,
+          0.4,
+          0.44
         ],
         [
           0.06,
-          0.62,
-          0.38
+          0.52,
+          0.4
         ]
       ],
       [
         [
-          0.34,
+          0.4,
           0.14,
-          0.08
+          0.1
         ],
         [
-          0.58,
-          0.56,
-          0.42
+          0.5,
+          0.42,
+          0.34
         ],
         [
-          0.08,
-          0.3,
-          0.5
+          0.1,
+          0.44,
+          0.56
         ]
       ],
       [
         [
           0.82,
-          0.1,
-          0.1
+          0.06,
+          0.08
         ],
         [
           0.14,
-          0.58,
-          0.3
+          0.46,
+          0.32
         ],
         [
           0.04,
-          0.32,
+          0.48,
           0.6
         ]
       ]
     ],
     "C_vector": [
-      -1.45,
-      0.1,
-      1.3
+      -1.8,
+      0.05,
+      1.7
     ],
     "D_vector": [
-      0.68,
-      0.25,
-      0.07
+      0.7,
+      0.22,
+      0.08
     ],
     "E_vector": [
-      0.36,
-      0.34,
-      0.3
+      0.45,
+      0.33,
+      0.22
     ],
     "state_variables": [
       {
@@ -97,7 +97,7 @@
           1
         ],
         "type": "float",
-        "comment": "Belief over s[0]=decoupled, s[1]=partially closed loop, s[2]=tight atoms-in-the-loop"
+        "comment": "Belief: s[0]=design decoupled from atoms, s[1]=partially closed loop, s[2]=tight atoms-in-the-loop cycle"
       },
       {
         "name": "s_prime",
@@ -106,7 +106,7 @@
           1
         ],
         "type": "float",
-        "comment": "Predicted next-state belief over the same three loop states"
+        "comment": "Predicted next-state belief over the same three loop-closure states"
       },
       {
         "name": "t",
@@ -125,7 +125,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=lossy feedback, o[1]=partial closure, o[2]=tight physical feedback"
+        "comment": "Observation: o[0]=lossy physical feedback, o[1]=partial loop closure, o[2]=tight physical feedback"
       }
     ],
     "action_variables": [
@@ -135,7 +135,7 @@
           1
         ],
         "type": "float",
-        "comment": "Action: u[0]=simulation, u[1]=physical test pipeline, u[2]=codify knowledge and supply"
+        "comment": "Action: u[0]=improve simulation and world models, u[1]=build physical test pipeline, u[2]=codify process knowledge and supply capacity"
       },
       {
         "name": "π",
@@ -155,7 +155,7 @@
           1
         ],
         "type": "float",
-        "comment": "Belief over s[0]=decoupled, s[1]=partially closed loop, s[2]=tight atoms-in-the-loop",
+        "comment": "Belief: s[0]=design decoupled from atoms, s[1]=partially closed loop, s[2]=tight atoms-in-the-loop cycle",
         "index": 0,
         "role": "factor"
       },
@@ -167,7 +167,7 @@
           1
         ],
         "type": "float",
-        "comment": "Predicted next-state belief over the same three loop states",
+        "comment": "Predicted next-state belief over the same three loop-closure states",
         "index": 1,
         "role": "bookkeeping"
       }
@@ -181,7 +181,7 @@
           1
         ],
         "type": "float",
-        "comment": "Observation: o[0]=lossy feedback, o[1]=partial closure, o[2]=tight physical feedback",
+        "comment": "Observation: o[0]=lossy physical feedback, o[1]=partial loop closure, o[2]=tight physical feedback",
         "index": 0,
         "role": "factor"
       }
@@ -194,7 +194,7 @@
           1
         ],
         "type": "float",
-        "comment": "Action: u[0]=simulation, u[1]=physical test pipeline, u[2]=codify knowledge and supply",
+        "comment": "Action: u[0]=improve simulation and world models, u[1]=build physical test pipeline, u[2]=codify process knowledge and supply capacity",
         "index": 0,
         "role": "factor"
       },
@@ -268,7 +268,7 @@
       ]
     ],
     "model_name": "Atoms-in-the-Loop Hardware Studio",
-    "model_annotation": "A hardware studio engineering lead decides where the next iteration goes: improving simulation and world models (u0), building a physical test pipeline (u1), or codifying master-technician process knowledge and manufacturing/supply capacity (u2). The hidden state is how tightly the design-build-test-iterate loop is closed: s0 design is decoupled from atoms, s1 the loop is partially closed with sparse physical feedback, and s2 the loop is tight and repeatable with atoms in it. Observations are late and lossy readouts of loop feedback - lossy physical feedback (o0), partial loop closure (o1), or tight physical feedback (o2) - and sparse, non-uniform measurements mean the stage must be inferred rather than read off. C = (-1.45, 0.10, 1.30) favors o2 over o1 over o0; B encodes the essay's mechanism in a different order from a simple ladder: a physical test pipeline (u1) is what creates a partial loop from s0 (0.58), calibrated simulation and world models (u0) are what tighten a partial loop to s2 (0.62) but drift back toward decoupled design if over-used at s2, and codification plus supply capacity (u2) holds the tight cycle (0.60 from s2) after physical evidence exists. D = (0.68, 0.25, 0.07) starts mostly decoupled because frontier design tools are already strong while the atoms interface is the lossy bottleneck, and E = (0.36, 0.34, 0.30) mildly favors simulation and testing over codification. The intended policy is a minimal horizon-1 Active Inference policy that tests when decoupled, simulates when partially closed, and codifies when tight, with switching driven by evidence about loop closure. This is an illustrative 3x3x3 categorical POMDP formalizing the decision structure of the essay, not an empirical model of hardware engineering productivity.",
+    "model_annotation": "A hardware studio engineering lead chooses where the next iteration goes: improve simulation and world models (u0), build a physical test pipeline (u1), or codify master-technician process knowledge and supply capacity (u2). Hidden states are s0 design decoupled from atoms, s1 a partially closed design-build-test loop, and s2 a tight, repeatable atoms-in-the-loop cycle. Observations are late and lossy readouts of physical closure: o0 lossy physical feedback, o1 partial loop closure, and o2 tight physical feedback, with s1 still leaking lossy feedback 0.36 and small early-success o2 leakage 0.08 alongside partial closure 0.56. Preferences C = (-1.80, 0.05, 1.70) rank o2 above o1 above o0; prior D = (0.70, 0.22, 0.08) starts mostly decoupled because design tools are already strong, and habit E = (0.45, 0.33, 0.22) reflects engineers' bias toward simulation over atoms. Transitions make simulation an amplifier of existing physical evidence (strongest from partial closure s1, drifting from atoms if overused at s2), the physical test pipeline the only route putting atoms in the loop from s0, and codification plus supply capacity the repeatable hold on a tight cycle. This is an illustrative 3x3x3 categorical POMDP, not an empirical model of hardware engineering productivity.",
     "ontology_mapping": {
       "A": "LikelihoodMatrix",
       "B": "TransitionMatrix",
@@ -294,88 +294,88 @@
     "matrices": {
       "A": [
         [
-          0.72,
-          0.16,
-          0.04
+          0.68,
+          0.36,
+          0.1
         ],
         [
-          0.22,
-          0.7,
-          0.16
+          0.24,
+          0.56,
+          0.28
         ],
         [
-          0.06,
-          0.14,
-          0.8
+          0.08,
+          0.08,
+          0.62
         ]
       ],
       "B": [
         [
           [
-            0.68,
-            0.06,
-            0.2
+            0.76,
+            0.08,
+            0.16
           ],
           [
-            0.26,
-            0.32,
-            0.42
+            0.18,
+            0.4,
+            0.44
           ],
           [
             0.06,
-            0.62,
-            0.38
+            0.52,
+            0.4
           ]
         ],
         [
           [
-            0.34,
+            0.4,
             0.14,
-            0.08
+            0.1
           ],
           [
-            0.58,
-            0.56,
-            0.42
+            0.5,
+            0.42,
+            0.34
           ],
           [
-            0.08,
-            0.3,
-            0.5
+            0.1,
+            0.44,
+            0.56
           ]
         ],
         [
           [
             0.82,
-            0.1,
-            0.1
+            0.06,
+            0.08
           ],
           [
             0.14,
-            0.58,
-            0.3
+            0.46,
+            0.32
           ],
           [
             0.04,
-            0.32,
+            0.48,
             0.6
           ]
         ]
       ],
       "C": [
-        -1.45,
-        0.1,
-        1.3
+        -1.8,
+        0.05,
+        1.7
       ],
       "D": [
-        0.68,
-        0.25,
-        0.07
+        0.7,
+        0.22,
+        0.08
       ],
       "E": [
-        0.36,
-        0.34,
-        0.3
+        0.45,
+        0.33,
+        0.22
       ]
     },
     "matrix_provenance": {
@@ -442,88 +442,88 @@
     "initial_parameterization": {
       "A": [
         [
-          0.72,
-          0.16,
-          0.04
+          0.68,
+          0.36,
+          0.1
         ],
         [
-          0.22,
-          0.7,
-          0.16
+          0.24,
+          0.56,
+          0.28
         ],
         [
-          0.06,
-          0.14,
-          0.8
+          0.08,
+          0.08,
+          0.62
         ]
       ],
       "B": [
         [
           [
-            0.68,
-            0.06,
-            0.2
+            0.76,
+            0.08,
+            0.16
           ],
           [
-            0.26,
-            0.32,
-            0.42
+            0.18,
+            0.4,
+            0.44
           ],
           [
             0.06,
-            0.62,
-            0.38
+            0.52,
+            0.4
           ]
         ],
         [
           [
-            0.34,
+            0.4,
             0.14,
-            0.08
+            0.1
           ],
           [
-            0.58,
-            0.56,
-            0.42
+            0.5,
+            0.42,
+            0.34
           ],
           [
-            0.08,
-            0.3,
-            0.5
+            0.1,
+            0.44,
+            0.56
           ]
         ],
         [
           [
             0.82,
-            0.1,
-            0.1
+            0.06,
+            0.08
           ],
           [
             0.14,
-            0.58,
-            0.3
+            0.46,
+            0.32
           ],
           [
             0.04,
-            0.32,
+            0.48,
             0.6
           ]
         ]
       ],
       "C": [
-        -1.45,
-        0.1,
-        1.3
+        -1.8,
+        0.05,
+        1.7
       ],
       "D": [
-        0.68,
-        0.25,
-        0.07
+        0.7,
+        0.22,
+        0.08
       ],
       "E": [
-        0.36,
-        0.34,
-        0.3
+        0.45,
+        0.33,
+        0.22
       ]
     },
     "model_kind": "discrete",
@@ -552,7 +552,7 @@
       }
     },
     "time": "Time=t\nDynamic\nDiscrete\nModelTimeHorizon=14",
-    "equations": "# Generative model over the hardware studio loop:\n#   s_t in {s0 decoupled from atoms, s1 partially closed loop, s2 tight cycle}\n#   o_t in {o0 lossy feedback, o1 partial closure, o2 tight physical feedback}\n#   u_t in {u0 simulation, u1 physical test pipeline, u2 codify knowledge/supply}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) (rows o, columns s) and\n# B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s'), with A[o, :] the\n#    likelihood row over hidden states.\n#\n# 2. Bayesian belief update after observing o_t, having taken u_{t-1}:\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )\n#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n#    A fast physical measurement that arrives when simulation predicted drift raises\n#    belief on s2 and shifts investment from testing/simulation toward codification.\n#\n# 3. Pragmatic term, expected utility of closing the loop with atoms in it, with C substituted:\n#    EU(u) = sum_o q(o | u) C[o] = -1.45 q(o0|u) + 0.10 q(o1|u) + 1.30 q(o2|u).\n#\n# 4. Epistemic term, expected state information gain about loop closure:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ),\n#    with 0 log 0 = 0. Simulation is IG-maximal on 162 of 231 simplex points\n#    because its transitions fan out among all three loop states; at pure s0 the\n#    physical test pipeline is IG-best (0.240 vs 0.211 for simulation).\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), and with precision gamma = 16\n#    q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), E = (0.36, 0.34, 0.30), u_t ~ q(pi).\n#\n# Worked t=0 check at the seed-0 first observation o0 and posterior\n# q0 = sigma(log A[o0,:] + log D) = (0.9196, 0.0751, 0.0053):\n#   action   q(s'|u)                q(o|u)                EU      IG     neg-EFE  q(pi=u)\n#   u0       (0.631, 0.265, 0.104)  (0.501, 0.341, 0.158)  -0.487  0.259  -0.227   0.011\n#   u1       (0.324, 0.578, 0.099)  (0.329, 0.491, 0.179)  -0.195  0.252   0.057   0.989\n#   u2       (0.762, 0.174, 0.064)  (0.579, 0.300, 0.121)  -0.652  0.190  -0.462   0.000\n# The policy chooses the physical test pipeline u1 at t=0 because it is both the\n# EU-best and IG-best action from the decoupled loop.\n#\n# Reading: test (u1) while s0 is believed, simulate (u0) while s1 dominates, and\n# codify/supply (u2) while s2 dominates. On a 21x21 simplex grid the EFE-optimal\n# counts are u0=93, u1=96, u2=42 (of 231), with u0 IG-max at 162 points, u1 at 14,\n# and u2 at 55. The pure-state policy is sharp: p(u1|s0)=0.997, p(u0|s1)=0.992,\n# p(u2|s2)=0.751, so switching is evidence-driven rather than a fixed cycle."
+    "equations": "# Generative model over the hardware studio loop:\n#   s_t in {s0 design decoupled from atoms, s1 partially closed loop, s2 tight cycle}\n#   o_t in {o0 lossy physical feedback, o1 partial closure, o2 tight physical feedback}\n#   u_t in {u0 simulation/world models, u1 physical test pipeline, u2 codify knowledge/supply}\n# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),\n# with A[o,s] = P(o | s) (rows o, columns s) and\n# B[u, s_next, s_prev] = P(s_next | s_prev, u).\n#\n# 1. Prediction under action u:\n#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).\n#    The physical test pipeline u1 is the route out of decoupled s0; simulation\n#    u0 amplifies existing physical evidence from s1 to s2 but drifts from atoms\n#    when overused at s2; codification/supply u2 holds a tight repeatable cycle.\n#\n# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):\n#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )\n#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).\n#    Because partial closure still emits lossy feedback 0.36 and tight feedback\n#    0.08, repeated sparse measurements are needed to distinguish s1 from its neighbors.\n#\n# 3. Pragmatic term, expected utility of loop closure with C substituted:\n#    EU(u) = sum_o q(o | u) C[o]\n#          = -1.80 q(o0 | u) + 0.05 q(o1 | u) + 1.70 q(o2 | u).\n#    Closing the loop with atoms in it is valued; fast bits-only iteration is not.\n#\n# 4. Epistemic term, expected state information gain about loop closure:\n#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),\n#    with 0 log 0 = 0. The stochastic spread of simulation and test transitions\n#    makes outcomes from ambiguous beliefs separate decoupled, partial, and tight loops.\n#\n# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):\n#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.\n#    With precision gamma = 16, habit E = (0.45, 0.33, 0.22), and u_t sampled\n#    from the policy posterior:\n#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).\n#\n# The structure is designed so a decoupled belief favors the physical test\n# pipeline u1, a partial-loop belief favors calibrated simulation u0, and a tight\n# belief favors codification and supply capacity u2. Exact t=0/t=1 worked values\n# are generated from these committed parameters in\n# evidence/worked_examples/M02.json and the manuscript table, not hand-copied here."
   },
   "error": null,
   "meta": {

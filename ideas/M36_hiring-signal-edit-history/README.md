@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M36: Revision-Hi
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Judge the finished artifact`, `Run a revision interview`, and `Center revision history in hiring`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.970537, 0.00635471, 0.023108)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.878788, 0.117845, 0.003367)
 \qquad \text{(M36.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.7, 0.22, 0.08)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.72, 0.2, 0.08)
 \qquad \text{(M36.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.2, 0.35, 2.45)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.6, 0.5, 2.9)
 \qquad \text{(M36.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.56, 0.3, 0.14)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.58, 0.3, 0.12)
 \qquad \text{(M36.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o0` — “Finished product only” (index 0, C = -2.200); the prior is `D = (0.7000, 0.2200, 0.0800)` and the posterior after that observation is `q0 = (0.9705, 0.0064, 0.0231)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.165. Values are copied from [`evidence/worked_examples/M36.json`](../../evidence/worked_examples/M36.json).
+At `t = 0` the observation is `o0` — “Finished product only” (index 0, C = -2.600); the prior is `D = (0.7200, 0.2000, 0.0800)` and the posterior after that observation is `q0 = (0.8788, 0.1178, 0.0034)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.603. Values are copied from [`evidence/worked_examples/M36.json`](../../evidence/worked_examples/M36.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Judge the finished artifact | (0.777, 0.148, 0.075) | (0.382, 0.437, 0.181) | -0.243 | +0.157 | -0.087 | 0.560 | 2.30e-08 | yes (max \|Δ\| = 2.22e-07) |
-| **u1 — Run a revision interview** (selected) | (0.031, 0.646, 0.322) | (0.054, 0.696, 0.250) | +0.738 | +0.313 | +1.052 | 0.300 | 1.0000 | yes (max \|Δ\| = 3.50e-08) |
-| u2 — Center revision history in hiring | (0.633, 0.288, 0.079) | (0.315, 0.519, 0.166) | -0.103 | +0.232 | +0.129 | 0.140 | 1.80e-07 | yes (max \|Δ\| = 1.40e-07) |
+| u0 — Judge the finished artifact | (0.763, 0.158, 0.079) | (0.488, 0.361, 0.151) | -0.652 | +0.142 | -0.510 | 0.580 | 2.48e-07 | yes (max \|Δ\| = 3.04e-07) |
+| **u1 — Run a revision interview** (selected) | (0.203, 0.601, 0.196) | (0.290, 0.441, 0.269) | +0.247 | +0.234 | +0.481 | 0.300 | 0.9927 | yes (max \|Δ\| = 1.90e-07) |
+| u2 — Center revision history in hiring | (0.515, 0.272, 0.214) | (0.379, 0.358, 0.263) | -0.043 | +0.275 | +0.232 | 0.120 | 0.0073 | yes (max \|Δ\| = 1.07e-07) |
 
-Highest policy probability at t = 0: u1 — Run a revision interview, `q(π=u1) = 1.0000`, with EU = +0.738, IG = +0.313, and neg-EFE = +1.052 (neg-EFE = EU + IG).
-Sampled action at t = 0: u1 — Run a revision interview (matches highest-probability action: yes). Max |Δneg-EFE| = 2.22e-07; max |Δq(π)| = 3.50e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u1 — Run a revision interview, `q(π=u1) = 0.9927`, with EU = +0.247, IG = +0.234, and neg-EFE = +0.481 (neg-EFE = EU + IG).
+Sampled action at t = 0: u1 — Run a revision interview (matches highest-probability action: yes). Max |Δneg-EFE| = 3.04e-07; max |Δq(π)| = 9.77e-08 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u1` (“Run a revision interview”) and observation `o1` (“Revision moves and rationale”), the predicted next state is `p1 = (0.0313, 0.6463, 0.3224)`, the unnormalized update is `(0.0113, 0.6140, 0.0709)`, and the posterior is `q1 = (0.0162, 0.8819, 0.1019)`. PyMDP's committed `simulation.beliefs[1]` is `(0.0162, 0.8819, 0.1019)`, with maximum absolute error 6.49e-09 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u1` (“Run a revision interview”) and observation `o0` (“Finished product only”), the predicted next state is `p1 = (0.2031, 0.6005, 0.1964)`, the unnormalized update is `(0.1178, 0.1682, 0.0039)`, and the posterior is `q1 = (0.4064, 0.5801, 0.0135)`. PyMDP's committed `simulation.beliefs[1]` is `(0.4064, 0.5801, 0.0135)`, with maximum absolute error 7.69e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-A recruiter or hiring manager cannot directly observe whether a candidate's polished artifact conceals an opaque process, whether revision behavior has actually been surfaced under a flawed-answer exercise, or whether intervention judgment is verified; finished outputs and revision moves are noisy readouts (o0, o1, o2), so process evidence must be inferred before choosing an evaluation action.
+A recruiter or hiring manager cannot directly observe whether a candidate's polished artifact conceals an opaque process (s0), whether revision behavior has actually been surfaced under a flawed-answer exercise (s1), or whether intervention judgment is verified (s2). Polished artifacts can mimic fluent rationale (o1 0.34 from s0), shallow rationale can collapse observed revision behavior to finished product (o0 0.28 from s1), and verified judgment reads sharply as confirmed judgment (o2 0.86 from s2) with some visible process (o1 0.12) and rare artifact-only misreading (o0 0.02), so process evidence must be inferred before choosing an evaluation action.
 
 ### Epistemic value
 
-Running a revision interview (u1) with a plausible AI-generated answer containing a consequential flaw has the highest mean state information gain over the 21x21 belief simplex (mean IG 0.336) and is IG-maximal at the prior D, at pure opaque-process and observed-revision states, and in 152/231 grid beliefs, because its mixed transitions keep predicted state mass across the process states that the sharp revision likelihood distinguishes. Centering revision history (u2) is IG-optimal on 78/231 grid beliefs; judging the finished artifact (u0) is IG-optimal on 1/231 and is never EFE-optimal.
+The revision interview (u1) and centering revision history (u2) spread predicted states across the process readouts. Over the 231-point grid at gamma 16, policy argmax splits u0 0, u1 135, u2 96; mean IG is 0.214 for u0, 0.299 for u1, 0.315 for u2; IG-maximal counts are u0 0, u1 69, u2 162. At the prior D the policy posterior is (0.000, 0.955, 0.045).
 
 ### Pragmatic value
 
-C=(-2.2, 0.35, 2.45) prefers confirmed intervention judgment (o2) over revision moves and rationale (o1) and penalizes the finished product alone (o0). The revision interview shifts evaluation from opaque output into observed revision behavior, centering revision history converts observed behavior into verified intervention judgment, and continuing interviews sustains verification; judging the finished artifact keeps or regresses to opaque process.
+C=(-2.6, 0.5, 2.9) prefers confirmed intervention judgment (o2) over revision moves and rationale (o1) and penalizes the finished product alone (o0). The revision interview shifts evaluation from opaque output into observed revision behavior (0.62 to s1 from s0), centering revision history converts observed behavior into verified intervention judgment (0.76 to s2 from s1), and continuing interviews sustains verification; judging the finished artifact keeps or regresses to opaque process.
 
 ### Policy reading
 
-The intended evaluation runs a revision interview (u1) under early uncertainty or when verification needs renewal, centers revision history in hiring (u2) once observed revision behavior is inferred, and keeps finished-artifact judging (u0) as a dominated foil. On seed 0 the realized path is [1,2,1,2,1,1,1,2,1,2,2,1] (7 interviews, 5 centering steps, max share 0.583, policy entropy 0.12); the switches follow noisy artifact/revision observations rather than fixed cycling, and u0 never appears because it is EFE-dominated on the 231-point grid. Seeds 0-4 keep the worst action share at 0.583.
+Design intent: run a revision interview (u1) under early uncertainty or when verification needs renewal, center revision history in hiring (u2) once observed revision behavior is inferred, and keep finished-artifact judging (u0) as a disfavored legacy habit (never policy-argmax on the 231-point grid; policy argmax: u1 135, u2 96, u0 0). On seed 0 the realized action sequence is [1,2,1,1,1,2,2,1,1,2,2,2], counts u0=0, u1=6, u2=6 (max share 0.500, preference gain +1.069, mean chosen IG 0.325, observation trace 002220122101); switches follow noisy artifact/revision readouts rather than fixed cycling.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ The intended evaluation runs a revision interview (u1) under early uncertainty o
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Judge the finished artifact = 0; u1 Run a revision interview = 7; u2 Center revision history in hiring = 5 |
+| Action counts (seed 0) | u0 Judge the finished artifact = 0; u1 Run a revision interview = 6; u2 Center revision history in hiring = 6 |
 | Distinct actions (of 3, descriptive) | 2 |
-| Normalized action entropy | 0.618 |
-| Max single-action share | 0.583 |
-| Preference gain | +0.577 |
-| Mean chosen expected utility (EU) | 0.909 |
-| Mean chosen information gain (IG) | 0.309 |
-| Mean chosen neg-EFE | 1.218 |
-| Policy entropy (normalized mean) | 0.122 |
-| Belief entropy, initial → final | 0.135 → 0.246 (reduction -0.111) |
-| EFE recomputation max abs error | 2.22e-07 |
+| Normalized action entropy | 0.631 |
+| Max single-action share | 0.500 |
+| Preference gain | +1.069 |
+| Mean chosen expected utility (EU) | 0.974 |
+| Mean chosen information gain (IG) | 0.325 |
+| Mean chosen neg-EFE | 1.299 |
+| Policy entropy (normalized mean) | 0.069 |
+| Belief entropy, initial → final | 0.350 → 0.927 (reduction -0.577) |
+| EFE recomputation max abs error | 3.04e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.577 > 0); EFE-consistency check met (max |Δneg-EFE| 2.22e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +1.069 > 0); EFE-consistency check met (max |Δneg-EFE| 3.04e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,11 +161,11 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 1 | 2 |
-| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.583 (met) |
-| Normalized action entropy | 0.000 | 0.618 |
-| Preference gain (raw nats) | +1.130 | +0.577 |
-| Mean chosen EU (raw nats) | 1.211 | 0.909 |
-| Mean chosen IG | 0.285 | 0.309 |
+| Max single-action share (behavioral criterion) | 1.000 (not met) | 0.500 (met) |
+| Normalized action entropy | 0.000 | 0.631 |
+| Preference gain (raw nats) | +1.130 | +1.069 |
+| Mean chosen EU (raw nats) | 1.211 | 0.974 |
+| Mean chosen IG | 0.285 | 0.325 |
 
 Per-model analysis: [`evidence/active_inference/M36.json`](../../evidence/active_inference/M36.json). Recomputed from `evidence/models/M36/extracted.json`, `evidence/models/M36/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M36.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.618–0.631 (mean 0.621); preference gain +0.577–+1.565 (mean +1.092); max action share 0.500–0.583 (mean 0.567).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.579–0.631 (mean 0.616); preference gain +1.069–+2.503 (mean +1.826); max action share 0.500–0.667 (mean 0.567).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 0 / 7 / 5 | 2 | 0.618 | +0.577 | 0.583 | met |
-| 1 | 0 / 6 / 6 | 2 | 0.631 | +1.565 | 0.500 | met |
-| 2 | 0 / 7 / 5 | 2 | 0.618 | +0.965 | 0.583 | met |
-| 3 | 0 / 5 / 7 | 2 | 0.618 | +1.002 | 0.583 | met |
-| 4 | 0 / 7 / 5 | 2 | 0.618 | +1.352 | 0.583 | met |
+| 0 | 0 / 6 / 6 | 2 | 0.631 | +1.069 | 0.500 | met |
+| 1 | 0 / 7 / 5 | 2 | 0.618 | +2.244 | 0.583 | met |
+| 2 | 0 / 8 / 4 | 2 | 0.579 | +1.469 | 0.667 | met |
+| 3 | 0 / 6 / 6 | 2 | 0.631 | +1.844 | 0.500 | met |
+| 4 | 0 / 7 / 5 | 2 | 0.618 | +2.503 | 0.583 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Judge the finished artifact | u1 — Run a revision interview | u2 — Center revision history in hiring |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 0 (0.0%) | 185 (80.1%) | 46 (19.9%) |
-| Best-IG grid points | 1 | 152 | 78 |
-| Observed seed-0 action counts | 0 | 7 | 5 |
+| Policy-argmax grid points (of 231) | 0 (0.0%) | 135 (58.4%) | 96 (41.6%) |
+| Best-IG grid points | 0 | 69 | 162 |
+| Observed seed-0 action counts | 0 | 6 | 6 |
 
-`n_optimal_actions = 2/3` (normalized simplex action entropy 0.454); grid-optimal actions: u1 (Run a revision interview), u2 (Center revision history in hiring); observed seed-0 actions: u1 (Run a revision interview), u2 (Center revision history in hiring); unused in seed 0: u0 (Judge the finished artifact); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 2/3` (normalized simplex action entropy 0.618); grid-optimal actions: u1 (Run a revision interview), u2 (Center revision history in hiring); observed seed-0 actions: u1 (Run a revision interview), u2 (Center revision history in hiring); unused in seed 0: u0 (Judge the finished artifact); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -205,19 +205,15 @@ This model uses two of the three actions in its seed-0 rollout; the unused actio
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.243 | 0.124 | -0.119 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.734 | 0.669 | -0.065 |
-| Preference range `max C - min C` (raw nats) | 4.650 | 4.650 | 0.000 |
+| Normalized preference gain `PG / range(C)` | 0.243 | 0.194 | -0.049 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.734 | 0.650 | -0.084 |
+| Preference range `max C - min C` (raw nats) | 4.650 | 5.500 | +0.850 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
 ### Parameter sensitivity (seed 0)
 
-Recorded criteria were not met under 1 of 7 seed-0 one-factor perturbations:
-
-- `b_mix_uniform_0.2`: lost `preference_gain` (action counts `0 / 8 / 4`, distinct actions 2, max share 0.667, preference gain -0.023).
-
-The other 6 perturbation(s) preserved the recorded criteria. This is a selected one-factor fragility screen, not a global sensitivity analysis or posterior predictive check; see [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
+Met recorded criteria under all seed-0 parameter perturbations (7 one-factor conditions: `a_mix_uniform_0.2`, `b_mix_uniform_0.2`, `c_scale_0.5`, `c_scale_1.5`, `d_mix_uniform_0.3`, `gamma_32`, `gamma_8`). Conditions: C salience scaled, A/B/D mixed toward uniform, and gamma overridden one at a time; this is a selected fragility screen, not a global sensitivity analysis or posterior predictive check. See [`docs/robustness_analysis.md`](../../docs/robustness_analysis.md).
 
 ## Idea and request
 
@@ -255,10 +251,10 @@ model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
 - **Decision maker:** A recruiter or hiring manager choosing how to evaluate a candidate: score the finished artifact, run a revision-based interview, or make the candidate's revision history central to the hiring decision.
-- **Preference (`C`):** C=(-2.2, 0.35, 2.45) ranks confirmed intervention judgment (o2) above revision moves and rationale (o1) and penalizes the finished product only (o0): o0 < o1 < o2.
-- **Dynamics (`B`):** B encodes the evaluation path. Judging only the finished artifact (u0) keeps opaque process in s0 (0.79); from s1 it regresses to s0 (0.43) or stays in s1 (0.39), and from s2 it regresses to s0 (0.33) or s1 (0.40) with 0.27 left in s2. The revision interview (u1) uses spread, probe-like transitions: from s0 it almost always surfaces revisions (0.65 to s1, only 0.03 left in s0), from s1 it keeps mass across observed revisions and verified judgment (0.47 s1, 0.44 s2), and from s2 it sustains verification while renewing revision behavior (0.54 s1, 0.39 s2). Centering revision history (u2) stalls from opaque process (0.65 back to s0), converts observed revisions into verified judgment (0.78 to s2), and repeated centering without a fresh interview erodes verification back to observed revisions (0.66 to s1).
-- **Prior (`D`):** D=(0.70, 0.22, 0.08) starts with most mass on the opaque-process state and meaningful uncertainty, reflecting the essay's starting point that candidates present finished products that look the same on paper.
-- **Key tradeoff:** Finished artifacts are fast to compare but conceal process and are EFE-dominated in this model; the revision interview is the highest-mean-IG action and surfaces what a candidate investigates, keeps, and changes, while centering revision history converts observed revisions into verified intervention judgment. Repeated centering without fresh revision interviews erodes verification back to observed behavior. Judging the finished artifact (u0) is a deliberate illustrative foil: it is never EFE-optimal on the 21x21 belief simplex (0/231).
+- **Preference (`C`):** C=(-2.6, 0.5, 2.9) ranks confirmed intervention judgment (o2) above revision moves and rationale (o1) and heavily penalizes the finished product alone (o0): o0 < o1 < o2. Revision behavior is worth something on its own, but verified intervention judgment is the essay's core hiring signal.
+- **Dynamics (`B`):** B encodes a surface-verify-refresh evaluation path. Judging only the finished artifact (u0) keeps opaque process in s0 (0.80), regresses observed revisions to artifact-only (0.50 to s0, 0.36 s1, 0.14 s2 from s1), and erodes verified judgment (0.34 s0, 0.44 s1, 0.22 s2 from s2). A revision interview (u1) surfaces revisions from s0 (0.62 to s1, 0.16 s2, 0.22 s0), keeps mass across observed revisions and verified judgment from s1 (0.46 s1, 0.46 s2, 0.08 s0), and refreshes verification from s2 (0.44 s1, 0.46 s2, 0.10 s0). Centering revision history (u2) stalls from opaque process (0.58 s0, 0.28 s1, 0.14 s2), converts observed revisions into verified judgment from s1 (0.76 to s2, 0.20 s1, 0.04 s0), and repeated centering without a fresh interview calcifies/erodes from s2 (0.56 to s1, 0.32 s2, 0.12 s0).
+- **Prior (`D`):** D=(0.72, 0.20, 0.08) starts mostly on the opaque-process state with meaningful uncertainty, reflecting the essay's starting point that candidates present finished products that look the same on paper.
+- **Key tradeoff:** Finished artifacts are fast to compare and habitual (E[u0]=0.58) but conceal process and are never policy-argmax on the 231-point grid; the revision interview is the highest-information move that surfaces what a candidate investigates, keeps, and changes, while centering revision history converts observed revisions into verified intervention judgment. Repeated centering without fresh revision interviews calcifies back to observed behavior. Judging the finished artifact (u0) is a deliberate disfavored legacy habit: it is never policy-argmax on the grid (u1 135, u2 96, u0 0).
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -266,24 +262,24 @@ model card is the structured summary from `section.yaml`.
 | Index | Name | Meaning |
 | ---: | --- | --- |
 | 0 | Polished output, opaque process | The candidate has produced a finished memo or prototype whose process is unobserved, so a strong and a weak candidate look identical on paper. |
-| 1 | Revision behavior observed | The candidate's decisions under revision—what they investigate, keep, change, and the tradeoff they accept—are being surfaced and explained. |
+| 1 | Revision behavior observed | The candidate's decisions under revision—what they investigate, keep, change, and the tradeoff they accept—are being surfaced and explained, though shallow rationale can collapse back into finished-product reading. |
 | 2 | Verified intervention judgment | Revision evidence shows the candidate knows where to intervene and what questions to interrogate, making process and edit history a central hiring signal. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Finished product only | A polished strategy memo or working prototype with no window into the decisions behind it. |
-| 1 | Revision moves and rationale | The candidate investigates, keeps, changes, or defends parts of a flawed AI-generated answer and explains the tradeoff accepted and the evidence that would change their mind. |
-| 2 | Intervention judgment confirmed | The candidate's revision history reliably reveals where to intervene and what to interrogate, distinguishing strong from weak process. |
+| 0 | Finished product only | A polished strategy memo or working prototype with no window into the decisions behind it; shallow rationale can collapse observed revisions back to a finished-product readout (A[o0\|s1]=0.28), though verified judgment rarely reads this way (A[o0\|s2]=0.02). |
+| 1 | Revision moves and rationale | The candidate investigates, keeps, changes, or defends parts of a flawed AI-generated answer and explains the tradeoff accepted and the evidence that would change their mind; polished artifacts can imitate this fluency (A[o1\|s0]=0.34). |
+| 2 | Intervention judgment confirmed | The candidate's revision history reliably reveals where to intervene and what to interrogate, distinguishing strong from weak process; process rationale remains visible (A[o1\|s2]=0.28). |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Judge the finished artifact | Evaluate the candidate on the polished memo or prototype alone, as it appears on paper; an illustrative dominated artifact-only foil. |
-| 1 | Run a revision interview | Give the candidate a plausible AI-generated answer with a consequential flaw, watch what they investigate, keep, and change, and ask them to explain the tradeoff they accepted and the evidence that would make them reconsider. |
-| 2 | Center revision history in hiring | Examine the candidate's edit and revision history directly and weight process evidence in advancing or hiring decisions. |
+| 0 | Judge the finished artifact | Evaluate the candidate on the polished memo or prototype alone, as it appears on paper; the legacy artifact-only habit that conceals process and regresses observed revisions or verified judgment back toward opacity. |
+| 1 | Run a revision interview | Give the candidate a plausible AI-generated answer with a consequential flaw, watch what they investigate, keep, and change, and ask them to explain the accepted tradeoff and the evidence that would make them reconsider. |
+| 2 | Center revision history in hiring | Examine the candidate's edit and revision history directly and weight process evidence in advancing or hiring decisions; converts observed revision behavior into verified intervention judgment, but repeated centering without a fresh interview calcifies. |
 
 ## Interoperability
 
@@ -321,11 +317,10 @@ thesis if someone tested it. They are not results observed by this project.
 ## Assumptions and limits
 
 - This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not an empirical forecast or a validated selection instrument.
-- The model compresses several ways of getting at the process behind products into three actions and three latent states and treats process quality as a single latent dimension.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and were re-authored in v3 with model-specific A/B dynamics and v2 Active Inference terms; they are not estimates fitted to hiring or performance-prediction data.
-- Judging the finished artifact (u0) is a deliberate illustrative foil: it is never EFE-optimal on the 21x21 belief simplex and is not selected on the seed-0 rollout. The sharp o1 likelihood for observed revision behavior is a simplifying modeling choice that makes the revision interview the highest-information action, not an empirical claim about interview validity.
-- The horizon was extended from 9 to 12 steps in v3 to give the revision-interview and centering cycle enough resolution and avoid coarse 1/9 action-share steps; seeds 0-4 were checked at horizon 12 and gamma 16, and the seed-0 trace is one seeded draw rather than a unique optimum. The model does not address the validity, fairness, or legal constraints of using revision history and process data in employment decisions.
-- On seed 0 the posterior belief entropy rises from 0.13 to 0.25 (and varies across seeds 0-4) because artifact/revision readouts are noisy and the horizon-1 policy does not plan to reduce future uncertainty; this is a side effect of exploration and observation noise rather than evidence of accumulating certainty.
+- The model compresses several ways of getting at the process behind products into three actions and three latent states and treats process quality as a single latent dimension; it does not address validity, fairness, or legal constraints of using revision history in employment decisions.
+- Matrix entries are illustrative priors chosen to encode the essay's qualitative mechanism; they are not estimates fitted to hiring or performance-prediction data. Artifact-fluency false positives (A[o1|s0]=0.34), shallow-rationale collapse (A[o0|s1]=0.28), and sharp confirmed-judgment readout (A[o2|s2]=0.86) are simplifying illustrative choices, not empirical accuracy claims.
+- Judging the finished artifact (u0) is a deliberately disfavored legacy habit and is never policy-argmax on the 231-point grid; the revision readout from observed revision behavior (0.58) is a simplifying modeling choice, not an empirical claim about interview validity.
+- Seeds 0-4 are checked at horizon 12 and gamma 16; the seed-0 trace is one seeded draw, not a unique optimum; t=0/t=1 worked values are generated under evidence/worked_examples/M36.json.
 
 ## Evidence
 

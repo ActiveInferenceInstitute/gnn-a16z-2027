@@ -28,200 +28,200 @@
     "observation_label": "Silence or slow pipeline",
     "prior_D": [
       0.74,
-      0.19,
-      0.07
+      0.17,
+      0.09
     ],
     "posterior_q0": [
-      0.9217356443405151,
-      0.07099853456020355,
-      0.007265934720635414
+      0.911470353603363,
+      0.08506543189287186,
+      0.0034642028622329235
     ],
-    "prior_predictive_expected_preference": -0.7355,
-    "observed_preference_C_o0": -2.6,
+    "prior_predictive_expected_preference": -0.7182000000000002,
+    "observed_preference_C_o0": -2.5,
     "actions": [
       {
         "index": 0,
         "action_label": "Work the manual list",
         "predicted_next_state": [
-          0.26869631750509143,
-          0.5221134069934488,
-          0.20919038912281396
+          0.41323325227946045,
+          0.44135488322936,
+          0.14541185284964742
         ],
         "predicted_observation": [
-          0.26565772321801634,
-          0.4616851466579363,
-          0.2726572437454015
+          0.3821297881554812,
+          0.4530712803561241,
+          0.16479891984686257
         ],
-        "expected_utility": 0.09380991453621534,
+        "expected_utility": -0.1973500384713336,
         "expected_utility_terms": [
-          -0.6907100803668426,
-          0.18467405866317455,
-          0.5998459362398834
+          -0.955324470388703,
+          0.3624570242848993,
+          0.3955174076324702
         ],
-        "info_gain": 0.18929786304630147,
+        "info_gain": 0.22490629580949595,
         "info_gain_terms": [
           [
-            0.13134750818439636,
-            -0.037624523046559576,
-            -0.026463053794005775
+            0.1363888887327649,
+            -0.05110872875379738,
+            -0.02505139401970617
           ],
           [
-            -0.03658205202654348,
-            0.10912922662290478,
-            -0.03902617841382841
+            -0.044188652457312294,
+            0.10958208154315188,
+            -0.025517353748374026
           ],
           [
-            -0.01746934003322953,
-            -0.03208050927849133,
-            0.13806678483165843
+            -0.008579380856129292,
+            -0.02099683709133897,
+            0.15437767246023731
           ]
         ],
         "info_gain_by_observation": [
-          0.07729611612462335,
-          0.039424194297853876,
-          0.07257755262382425
+          0.0836208554193233,
+          0.037476515698015536,
+          0.10380892469215712
         ],
-        "neg_efe": 0.2831077775825168,
-        "policy_probability": 0.9524334405650281,
-        "pymdp_neg_efe": 0.2831076979637146,
-        "pymdp_policy_probability": 0.9524334669113159
+        "neg_efe": 0.02755625733816236,
+        "policy_probability": 0.0016718883157283068,
+        "pymdp_neg_efe": 0.027556300163269043,
+        "pymdp_policy_probability": 0.001671885373070836
       },
       {
         "index": 1,
         "action_label": "Invoke the permissioned call",
         "predicted_next_state": [
-          0.3054536408372224,
-          0.540724583696574,
-          0.15382188908755778
+          0.18822940532118082,
+          0.5954888312797993,
+          0.21628175175748765
         ],
         "predicted_observation": [
-          0.28829370402209464,
-          0.47004622527211903,
-          0.24166018432714043
+          0.27961955057345333,
+          0.5057247056979686,
+          0.21465573208704591
         ],
-        "expected_utility": -0.029892734828889544,
+        "expected_utility": 0.22070464513365173,
         "expected_utility_terms": [
-          -0.7495636304574461,
-          0.18801849010884764,
-          0.5316524055197089
+          -0.6990488764336333,
+          0.40457976455837485,
+          0.5151737570089102
         ],
-        "info_gain": 0.1734190174218267,
+        "info_gain": 0.24186004869231065,
         "info_gain_terms": [
           [
-            0.1343293273054453,
-            -0.04430654016486572,
-            -0.025659601315622393
+            0.09975113372991487,
+            -0.029488582574319366,
+            -0.014396059015997163
           ],
           [
-            -0.04584486055482407,
-            0.10680811920082643,
-            -0.028671177263993528
+            -0.011263408078893542,
+            0.10464124267059369,
+            -0.047020220390049744
           ],
           [
-            -0.013474464926464806,
-            -0.024279636283262705,
-            0.11451785142458817
+            -0.011409717400401904,
+            -0.03741259388034499,
+            0.18845825363180882
           ]
         ],
         "info_gain_by_observation": [
-          0.07501000182415643,
-          0.03822194275269801,
-          0.06018707284497225
+          0.07707800825061942,
+          0.03774006621592933,
+          0.1270419742257619
         ],
-        "neg_efe": 0.14352628259293715,
-        "policy_probability": 0.04751807483546242,
-        "pymdp_neg_efe": 0.14352624118328094,
-        "pymdp_policy_probability": 0.047518111765384674
+        "neg_efe": 0.4625646938259624,
+        "policy_probability": 0.6882013403177671,
+        "pymdp_neg_efe": 0.4625648260116577,
+        "pymdp_policy_probability": 0.6882011890411377
       },
       {
         "index": 2,
         "action_label": "List publicly for sale",
         "predicted_next_state": [
-          0.5483496607095003,
-          0.33846381042152646,
-          0.11318664249032737
+          0.34088529216125607,
+          0.36769052693620324,
+          0.2914241692610085
         ],
         "predicted_observation": [
-          0.3955926144260913,
-          0.3984514042910189,
-          0.20595609490424394
+          0.3195946073718369,
+          0.4207116194341332,
+          0.25969376155249774
         ],
-        "expected_utility": -0.41605682700209307,
+        "expected_utility": 0.1608478048437088,
         "expected_utility_terms": [
-          -1.0285407975078373,
-          0.15938056171640758,
-          0.4531034087893367
+          -0.7989865184295923,
+          0.3365692955473066,
+          0.6232650277259946
         ],
-        "info_gain": 0.1658435743474338,
+        "info_gain": 0.3032094055395176,
         "info_gain_terms": [
           [
-            0.13704729515434744,
-            -0.05416754968128293,
-            -0.0355443280312871
+            0.15149811464606874,
+            -0.03458265623722778,
+            -0.02996705970393188
           ],
           [
-            -0.047972863472803155,
-            0.10265095767286736,
-            -0.008206769058574101
+            -0.019729039896002387,
+            0.10927500254619701,
+            -0.03463575526024507
           ],
           [
-            -0.011705547086425013,
-            -0.013189770359932082,
-            0.09693214921052341
+            -0.016152598794944566,
+            -0.03646565987326361,
+            0.21396905811286712
           ]
         ],
         "info_gain_by_observation": [
-          0.07736888459511927,
-          0.03529363763165235,
-          0.053181052120662216
+          0.11561647595512178,
+          0.03822668643570562,
+          0.14936624314869018
         ],
-        "neg_efe": -0.25021325265465927,
-        "policy_probability": 4.848459950944217e-05,
-        "pymdp_neg_efe": -0.2502132058143616,
-        "pymdp_policy_probability": 4.848472599405795e-05
+        "neg_efe": 0.4640572103832264,
+        "policy_probability": 0.31012677136650457,
+        "pymdp_neg_efe": 0.46405738592147827,
+        "pymdp_policy_probability": 0.3101269006729126
       }
     ],
-    "selected_action_index": 0,
-    "selected_action_label": "Work the manual list",
+    "selected_action_index": 1,
+    "selected_action_label": "Invoke the permissioned call",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 0,
-    "highest_policy_probability_action_label": "Work the manual list",
-    "max_abs_efe_error": 7.961880221785123e-08,
-    "max_abs_policy_probability_error": 3.692992225218239e-08,
-    "interpretation": "At t=0 the observation o_0='Silence or slow pipeline' (C=-2.6000) updates the prior D=(0.7400, 0.1900, 0.0700) to q_0=(0.9217, 0.0710, 0.0073). Action u_0='Work the manual list' has the highest computed policy probability (0.952433), combining EU=+0.093810 and IG=+0.189298 (neg-EFE=+0.283108). The sampled action was the same, u_0='Work the manual list' (policy probability 0.952433). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Invoke the permissioned call",
+    "max_abs_efe_error": 1.7553825187865968e-07,
+    "max_abs_policy_probability_error": 1.512766294453627e-07,
+    "interpretation": "At t=0 the observation o_0='Silence or slow pipeline' (C=-2.5000) updates the prior D=(0.7400, 0.1700, 0.0900) to q_0=(0.9115, 0.0851, 0.0035). Action u_1='Invoke the permissioned call' has the highest computed policy probability (0.688201), combining EU=+0.220705 and IG=+0.241860 (neg-EFE=+0.462565). The sampled action was the same, u_1='Invoke the permissioned call' (policy probability 0.688201). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
-    "action_index": 0,
-    "action_label": "Work the manual list",
+    "action_index": 1,
+    "action_label": "Invoke the permissioned call",
     "observation_index": 0,
     "observation_label": "Silence or slow pipeline",
     "predicted_next_state": [
-      0.26869631750509143,
-      0.5221134069934488,
-      0.20919038912281396
+      0.18822940532118082,
+      0.5954888312797993,
+      0.21628175175748765
     ],
     "predicted_observation": [
-      0.26565772321801634,
-      0.4616851466579363,
-      0.2726572437454015
+      0.27961955057345333,
+      0.5057247056979686,
+      0.21465573208704591
     ],
     "unnormalized_posterior": [
-      0.16121779050305485,
-      0.09398041325882077,
-      0.010459519456140699
+      0.12046681940555573,
+      0.15482709613274784,
+      0.004325635035149753
     ],
     "posterior_q1": [
-      0.6068628028207139,
-      0.3537650331426435,
-      0.039372164036642454
+      0.43082402199166064,
+      0.5537062620093021,
+      0.015469715999037239
     ],
     "pymdp_q1": [
-      0.6068628430366516,
-      0.35376498103141785,
-      0.03937216103076935
+      0.43082401156425476,
+      0.5537062287330627,
+      0.015469716861844063
     ],
-    "max_abs_belief_error": 5.211122566795012e-08,
-    "interpretation": "At t=1, action u_0='Work the manual list' predicts p_1=(0.2687, 0.5221, 0.2092); observation o_0='Silence or slow pipeline' gives unnormalized q_1=(0.1612, 0.0940, 0.0105)/ 0.265658 = (0.6069, 0.3538, 0.0394), matching PyMDP beliefs[1] to max |Δ| = 5.211e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 3.327623931959067e-08,
+    "interpretation": "At t=1, action u_1='Invoke the permissioned call' predicts p_1=(0.1882, 0.5955, 0.2163); observation o_0='Silence or slow pipeline' gives unnormalized q_1=(0.1205, 0.1548, 0.0043)/ 0.279620 = (0.4308, 0.5537, 0.0155), matching PyMDP beliefs[1] to max |Δ| = 3.328e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

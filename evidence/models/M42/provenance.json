@@ -1,7 +1,7 @@
 {
   "code": "M42",
   "model_file": "ideas/M42_offline-world-online/model.gnn.md",
-  "model_file_sha256": "89fbc67f447f33a353d3f6cbcb0ebd00c09f0815f619b046484e283a9b4234c3",
+  "model_file_sha256": "7ecd6712d2aafdee2e8f3152923a1e3d9dd9b0ff631ebc68d3e93be1f9cc6e73",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Conversational_Offline_Marketplace_pymdp.py",
-    "artifact_sha256": "5ae1b2a06599e12cf3e2cf6daf5f45194d8ad38196f232773cd3f43a74d66c9b",
+    "artifact_sha256": "5a2a478de2892bda8ef55a4464230070886eea23f0540a597f60cc9ff374d6e2",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.6057,
-    "artifact_sha256": "5ae1b2a06599e12cf3e2cf6daf5f45194d8ad38196f232773cd3f43a74d66c9b",
+    "runtime_seconds": 2.5934,
+    "artifact_sha256": "5a2a478de2892bda8ef55a4464230070886eea23f0540a597f60cc9ff374d6e2",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

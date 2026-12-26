@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M13: Frontier-Ta
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Single agent`, `Small coordinated swarm`, and `Large coordinated swarm`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.0174863, 0.0423497, 0.940164)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.0601779, 0.242805, 0.697017)
 \qquad \text{(M13.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.32, 0.31, 0.37)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.1, 0.16, 0.74)
 \qquad \text{(M13.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (1.9, 0.85, -1.55)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (2.1, 0.75, -1.65)
 \qquad \text{(M13.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.36, 0.34, 0.3)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.28, 0.32, 0.4)
 \qquad \text{(M13.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o2` — “Repeated single-agent failure” (index 2, C = -1.550); the prior is `D = (0.3200, 0.3100, 0.3700)` and the posterior after that observation is `q0 = (0.0175, 0.0423, 0.9402)` (`simulation.beliefs[0]`). Prior-predictive expected preference = 0.311. Values are copied from [`evidence/worked_examples/M13.json`](../../evidence/worked_examples/M13.json).
+At `t = 0` the observation is `o1` — “Partial progress or small-team gain” (index 1, C = +0.750); the prior is `D = (0.1000, 0.1600, 0.7400)` and the posterior after that observation is `q0 = (0.0602, 0.2428, 0.6970)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.140. Values are copied from [`evidence/worked_examples/M13.json`](../../evidence/worked_examples/M13.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Single agent | (0.036, 0.098, 0.866) | (0.056, 0.133, 0.811) | -1.038 | +0.295 | -0.743 | 0.360 | 5.55e-19 | yes (max \|Δ\| = 1.02e-07) |
-| u1 — Small coordinated swarm | (0.071, 0.808, 0.121) | (0.109, 0.736, 0.154) | +0.594 | +0.383 | +0.977 | 0.340 | 4.67e-07 | yes (max \|Δ\| = 1.34e-09) |
-| **u2 — Large coordinated swarm** (selected) | (0.832, 0.131, 0.037) | (0.789, 0.153, 0.057) | +1.541 | +0.355 | +1.896 | 0.300 | 1.0000 | yes (max \|Δ\| = 8.79e-08) |
+| u0 — Single agent | (0.075, 0.307, 0.618) | (0.171, 0.418, 0.411) | -0.006 | +0.157 | +0.151 | 0.280 | 1.68e-07 | yes (max \|Δ\| = 2.52e-08) |
+| u1 — Small coordinated swarm | (0.277, 0.639, 0.084) | (0.371, 0.465, 0.165) | +0.855 | +0.136 | +0.991 | 0.320 | 0.1319 | yes (max \|Δ\| = 1.31e-07) |
+| **u2 — Large coordinated swarm** (selected) | (0.443, 0.387, 0.170) | (0.430, 0.388, 0.183) | +0.891 | +0.204 | +1.095 | 0.400 | 0.8681 | yes (max \|Δ\| = 1.14e-07) |
 
-Highest policy probability at t = 0: u2 — Large coordinated swarm, `q(π=u2) = 1.0000`, with EU = +1.541, IG = +0.355, and neg-EFE = +1.896 (neg-EFE = EU + IG).
-Sampled action at t = 0: u2 — Large coordinated swarm (matches highest-probability action: yes). Max |Δneg-EFE| = 1.02e-07; max |Δq(π)| = 9.88e-09 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u2 — Large coordinated swarm, `q(π=u2) = 0.8681`, with EU = +0.891, IG = +0.204, and neg-EFE = +1.095 (neg-EFE = EU + IG).
+Sampled action at t = 0: u2 — Large coordinated swarm (matches highest-probability action: yes). Max |Δneg-EFE| = 1.31e-07; max |Δq(π)| = 1.14e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u2` (“Large coordinated swarm”) and observation `o0` (“Clean single-agent success”), the predicted next state is `p1 = (0.8321, 0.1311, 0.0368)`, the unnormalized update is `(0.7822, 0.0066, 0.0007)`, and the posterior is `q1 = (0.9908, 0.0083, 0.0009)`. PyMDP's committed `simulation.beliefs[1]` is `(0.9908, 0.0083, 0.0009)`, with maximum absolute error 2.02e-09 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u2` (“Large coordinated swarm”) and observation `o0` (“Clean single-agent success”), the predicted next state is `p1 = (0.4425, 0.3873, 0.1702)`, the unnormalized update is `(0.3186, 0.1007, 0.0102)`, and the posterior is `q1 = (0.7418, 0.2345, 0.0238)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7418, 0.2345, 0.0238)`, with maximum absolute error 3.10e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-An engineering lead assigning agents to a task cannot read the task's frontier position directly off the work order. Progress signals are noisy: clean single-agent success points toward routine work, partial progress toward near-frontier work, and repeated single-agent failure toward the frontier, but one readout never settles the position and the prior mixes all three.
+An engineering lead assigning agents cannot read the task's frontier position directly off the work order. Progress readouts are noisy: clean single-agent success can occur by luck on near-frontier work (0.26) or even frontier work (0.06), partial progress is noisy across all positions, and repeated failure can reflect frontier difficulty or over-provisioned coordination churn.
 
 ### Epistemic value
 
-Information gain is not why the small team is tried first. On the 231-point belief grid the large swarm is IG-maximal at 192 points (grid mean 0.695, vs 0.628 for single agent and 0.612 for small swarm), because large-swarm outcomes scatter across all three progress readouts; at the broad prior D its IG is 0.781. The small swarm's IG edge is confined to corner beliefs (37 grid points; 0.579 at pure routine s0 and 0.322 at pure frontier s2), so its broad-prior selection is pragmatic.
+Trying a team size and observing progress separates routine, near-frontier, and frontier work over time: clean single-agent success is strong routine evidence, partial progress and small-team gains point near the frontier, and repeated failure points at the frontier; exact information-gain values are recomputed from these matrices in evidence rather than assumed to favor one team size globally.
 
 ### Pragmatic value
 
-Clean resolution carries the top preference in C = (1.9, 0.85, -1.55). Before seeing progress, the small swarm gets the highest expected utility (0.844, against 0.466 for a large swarm and 0.293 for a single agent) because it fits near-frontier work without over-provisioning, and it takes 0.98 of the prior policy mass. Once the belief is pure, the single agent owns routine s0 and the large swarm owns frontier s2.
+C = (2.1, 0.75, -1.65) values clean resolution over partial progress and penalizes repeated failure. A single agent u[0] is the pragmatic choice from routine s[0], a small coordinated swarm u[1] from near-frontier s[1], and a large coordinated swarm u[2] from frontier s[2]; the habit prior E = (0.28, 0.32, 0.40) tilts toward the ambitious large swarm.
 
 ### Policy reading
 
-The designed behavior right-sizes the team as progress readouts arrive: small swarm while the position is uncertain, single agent when routine work is indicated, large swarm when failures mark frontier work. On seed 0 the realized allocation sequence is 2-0-1-0-0-0-0-1-2-0-0-1, giving u0=7, u1=3, u2=2 with mean chosen EU 1.344 and IG 0.506; all three team sizes appear. The policy posterior is nearly deterministic (normalized policy entropy 0.008), so the switching reflects readout-driven belief changes rather than action-sampling noise; a fixed team size ignoring progress signals would be the diagnostic failure.
+The intended policy right-sizes the team as progress readouts arrive: single agent when routine work is indicated, small swarm near the frontier, and large swarm when failures mark frontier work; over-provisioning large swarms on routine tasks or leaving frontier tasks with one agent are the diagnostic failure modes. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M13.json and the manuscript table.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ The designed behavior right-sizes the team as progress readouts arrive: small sw
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Single agent = 7; u1 Small coordinated swarm = 3; u2 Large coordinated swarm = 2 |
+| Action counts (seed 0) | u0 Single agent = 6; u1 Small coordinated swarm = 5; u2 Large coordinated swarm = 1 |
 | Distinct actions (of 3, descriptive) | 3 |
-| Normalized action entropy | 0.873 |
-| Max single-action share | 0.583 |
-| Preference gain | +0.751 |
-| Mean chosen expected utility (EU) | 1.344 |
-| Mean chosen information gain (IG) | 0.506 |
-| Mean chosen neg-EFE | 1.850 |
-| Policy entropy (normalized mean) | 0.008 |
-| Belief entropy, initial → final | 0.239 → 0.265 (reduction -0.026) |
-| EFE recomputation max abs error | 1.87e-07 |
+| Normalized action entropy | 0.836 |
+| Max single-action share | 0.500 |
+| Preference gain | +1.165 |
+| Mean chosen expected utility (EU) | 1.072 |
+| Mean chosen information gain (IG) | 0.165 |
+| Mean chosen neg-EFE | 1.237 |
+| Policy entropy (normalized mean) | 0.102 |
+| Belief entropy, initial → final | 0.696 → 0.382 (reduction +0.314) |
+| EFE recomputation max abs error | 2.24e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.751 > 0); EFE-consistency check met (max |Δneg-EFE| 1.87e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.500 ≤ 0.8); preference-gain check met (PG +1.165 > 0); EFE-consistency check met (max |Δneg-EFE| 2.24e-07 ≤ 0.01); distinct-actions descriptive = 3/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -161,11 +161,11 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Metric | v1 baseline (seed 0) | v3 refined (seed 0) |
 | --- | --- | --- |
 | Distinct actions (of 3) | 2 | 3 |
-| Max single-action share (behavioral criterion) | 0.750 (met) | 0.583 (met) |
-| Normalized action entropy | 0.512 | 0.873 |
-| Preference gain (raw nats) | +0.759 | +0.751 |
-| Mean chosen EU (raw nats) | 1.400 | 1.344 |
-| Mean chosen IG | 0.219 | 0.506 |
+| Max single-action share (behavioral criterion) | 0.750 (met) | 0.500 (met) |
+| Normalized action entropy | 0.512 | 0.836 |
+| Preference gain (raw nats) | +0.759 | +1.165 |
+| Mean chosen EU (raw nats) | 1.400 | 1.072 |
+| Mean chosen IG | 0.219 | 0.165 |
 
 Per-model analysis: [`evidence/active_inference/M13.json`](../../evidence/active_inference/M13.json). Recomputed from `evidence/models/M13/extracted.json`, `evidence/models/M13/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M13.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–3 (mean 2.600); normalized action entropy 0.512–0.946 (mean 0.774); preference gain +0.201–+1.326 (mean +0.779); max action share 0.500–0.750 (mean 0.583).
+Across seeds 0–4: distinct actions 2–3 (mean 2.800); normalized action entropy 0.618–0.836 (mean 0.751); preference gain +0.315–+1.478 (mean +1.035); max action share 0.500–0.750 (mean 0.583).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 7 / 3 / 2 | 3 | 0.873 | +0.751 | 0.583 | met |
-| 1 | 6 / 4 / 2 | 3 | 0.921 | +0.664 | 0.500 | met |
-| 2 | 9 / 3 / 0 | 2 | 0.512 | +1.326 | 0.750 | met |
-| 3 | 7 / 5 / 0 | 2 | 0.618 | +0.951 | 0.583 | met |
-| 4 | 3 / 6 / 3 | 3 | 0.946 | +0.201 | 0.500 | met |
+| 0 | 6 / 5 / 1 | 3 | 0.836 | +1.165 | 0.500 | met |
+| 1 | 5 / 6 / 1 | 3 | 0.836 | +1.053 | 0.500 | met |
+| 2 | 7 / 4 / 1 | 3 | 0.808 | +1.478 | 0.583 | met |
+| 3 | 5 / 7 / 0 | 2 | 0.618 | +1.165 | 0.583 | met |
+| 4 | 2 / 9 / 1 | 3 | 0.657 | +0.315 | 0.750 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Single agent | u1 — Small coordinated swarm | u2 — Large coordinated swarm |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 45 (19.5%) | 120 (51.9%) | 66 (28.6%) |
-| Best-IG grid points | 2 | 37 | 192 |
-| Observed seed-0 action counts | 7 | 3 | 2 |
+| Policy-argmax grid points (of 231) | 54 (23.4%) | 134 (58.0%) | 43 (18.6%) |
+| Best-IG grid points | 74 | 6 | 151 |
+| Observed seed-0 action counts | 6 | 5 | 1 |
 
-`n_optimal_actions = 3/3` (normalized simplex action entropy 0.926); grid-optimal actions: u0 (Single agent), u1 (Small coordinated swarm), u2 (Large coordinated swarm); observed seed-0 actions: u0 (Single agent), u1 (Small coordinated swarm), u2 (Large coordinated swarm); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 3/3` (normalized simplex action entropy 0.882); grid-optimal actions: u0 (Single agent), u1 (Small coordinated swarm), u2 (Large coordinated swarm); observed seed-0 actions: u0 (Single agent), u1 (Small coordinated swarm), u2 (Large coordinated swarm); unused in seed 0: none; grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -203,9 +203,9 @@ Grid-optimal means policy-probability argmax at `gamma` with the model's habit p
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.200 | 0.218 | +0.018 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.816 | 0.839 | +0.023 |
-| Preference range `max C - min C` (raw nats) | 3.800 | 3.450 | -0.350 |
+| Normalized preference gain `PG / range(C)` | 0.200 | 0.311 | +0.111 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.816 | 0.726 | -0.090 |
+| Preference range `max C - min C` (raw nats) | 3.800 | 3.750 | -0.050 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -247,11 +247,11 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** An engineering lead or orchestrator deciding how many agents to assign to a task.
-- **Preference (`C`):** C = (1.9, 0.85, -1.55) favors efficient task resolution: o0 (clean single-agent success) is most preferred, o1 (partial progress or small-team gain) next, and o2 (repeated single-agent failure) least preferred.
-- **Dynamics (`B`):** B is right-sized with over-provisioning churn. u0 single agent keeps routine work routine (next s0 0.67 from s0) but stalls near-frontier work (s1 0.86) and frontier work (s2 0.92). u1 small swarm cracks near-frontier s1 to s0 (0.66), makes partial progress from s2 to s1 (0.84), and adds coordination churn from routine s0 (next s1 0.62). u2 large swarm cracks frontier s2 to s0 (0.88) and some s1 (0.11), but over-provisions routine s0 (next s2 0.60) and near-frontier s1 (next s2 0.40).
-- **Prior (`D`):** D = (0.32, 0.31, 0.37) puts the largest single share on frontier work because the allocator is invoked when a swarm deployment is under consideration, while routine and near-frontier mass keep the task position genuinely uncertain.
-- **Key tradeoff:** Paying swarm coordination cost and latency to crack tasks a single agent cannot finish versus defaulting to a single agent and leaving frontier problems unsolved, or over-provisioning swarms on routine work; the right allocation depends on the inferred position, not on a fixed preference for larger teams.
+- **Decision maker:** An engineering lead or orchestrator deciding how many agents to assign to a task, based on noisy evidence of how far the task exceeds current single-agent capability.
+- **Preference (`C`):** C = (2.1, 0.75, -1.65) favors efficient task resolution: o[0] (clean single-agent success) is most preferred, o[1] (partial progress or small-team gain) next, and o[2] (repeated single-agent failure) least preferred.
+- **Dynamics (`B`):** B encodes right-sizing with over-provisioning churn. Single agent u[0] solves routine s[0] (next s0=0.78, s1=0.18, s2=0.04), stalls near-frontier s[1] (s1=0.76, s2=0.18, s0=0.06), and leaves frontier s[2] unresolved (s2=0.82, s1=0.16, s0=0.02). Small swarm u[1] adds coordination churn on routine s[0] (s1=0.62, s0=0.24, s2=0.14), cracks near-frontier s[1] (s0=0.68, s1=0.24, s2=0.08), and makes strong partial progress on frontier s[2] (s1=0.78, s0=0.14, s2=0.08). Large swarm u[2] over-provisions routine s[0] into a coordination quagmire (s2=0.68, s1=0.26, s0=0.06), over-provisions near-frontier s[1] (s2=0.36, s1=0.44, s0=0.20), and cracks frontier s[2] (s0=0.56, s1=0.38, s2=0.06).
+- **Prior (`D`):** D = (0.10, 0.16, 0.74) puts most mass on frontier work because the allocator is invoked when a swarm deployment is under consideration, while routine and near-frontier mass keep the task position genuinely uncertain.
+- **Key tradeoff:** Paying swarm coordination cost and latency to crack tasks a single agent cannot finish versus defaulting to a single agent and leaving frontier problems unsolved, or over-provisioning a large swarm onto routine work and creating coordination churn; the right allocation depends on the inferred task position.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
@@ -260,23 +260,23 @@ model card is the structured summary from `section.yaml`.
 | ---: | --- | --- |
 | 0 | Routine task | Task is within reliable single-agent capability, so a swarm would add coordination overhead without a quality gain. |
 | 1 | Near-frontier task | Task is at the edge of single-agent ability, where a small coordinated team reduces failed attempts. |
-| 2 | Frontier task | Task is beyond single-agent reach, such as a formal proof or open research question, and needs a large coordinated swarm. |
+| 2 | Frontier task | Task is beyond single-agent reach, such as a formal proof or open research question; a routine task can also be pushed into a frontier-like coordination quagmire by over-provisioning. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Clean single-agent success | A single-agent attempt solves the task cleanly and efficiently, indicating a routine task. |
-| 1 | Partial progress or small-team gain | A single agent stalls while partial progress or a small coordinated team makes measurable headway. |
-| 2 | Repeated single-agent failure | Single-agent attempts stall repeatedly, the signature of a frontier task. |
+| 0 | Clean single-agent success | A single-agent attempt solves the task cleanly and efficiently, indicating routine work; near-frontier or frontier work can still be solved cleanly by luck. |
+| 1 | Partial progress or small-team gain | A single agent stalls while partial progress or a small coordinated team makes measurable headway; appears across all task positions. |
+| 2 | Repeated single-agent failure | Single-agent attempts stall repeatedly, the signature of frontier work or of coordination churn from over-provisioning. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Single agent | Assign one agent to the task for the lowest coordination cost and latency. |
-| 1 | Small coordinated swarm | Assign a small team of coordinating agents to a near-frontier task. |
-| 2 | Large coordinated swarm | Assign a large swarm with shared coordination to a frontier task. |
+| 0 | Single agent | Assign one agent for the lowest coordination cost and latency; reliable on routine work, stalls near-frontier work, and cannot finish frontier work. |
+| 1 | Small coordinated swarm | Assign a small team of coordinating agents; right-sizes near-frontier work, makes partial progress on frontier work, and adds mild churn on routine work. |
+| 2 | Large coordinated swarm | Assign a large swarm with shared coordination; cracks frontier work and coordinates parallel efforts, but over-provisions routine and near-frontier work into coordination churn. |
 
 ## Interoperability
 
@@ -312,10 +312,10 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- Coarse 3x3x3 illustrative POMDP of the essay's frontier-allocation logic, not an empirical forecast of agent economics; the v3 matrices pass the recorded behavioral, preference-gain, and EFE-consistency checks on seeds 0-4.
+- Coarse 3x3x3 illustrative POMDP of the essay's frontier-allocation logic, not an empirical forecast of agent economics or a test of the thesis.
 - Swarm size, coordination protocol, model generation, and dollar or latency cost collapse into three actions and fixed transitions; wrong-sized allocations become churn or stalls rather than explicit cost terms.
-- Transition and observation probabilities are hand-set qualitative priors, not fitted to the SQL-library benchmark or agent-count anecdotes; D deliberately weights frontier highest (0.37) to represent an allocator choosing among swarm candidates, an illustrative modeling choice rather than a base rate over all tasks.
-- Epistemic statements describe the 231-point belief grid for these matrices only; large swarm being IG-maximal on most points is a property of this model, not a general theorem about swarms.
+- Transition and observation probabilities are hand-set qualitative priors, not fitted to the SQL-library benchmark or agent-count anecdotes; D deliberately weights frontier highest (0.74) to represent an allocator choosing among swarm candidates, an illustrative modeling choice rather than a base rate over all tasks.
+- In this v4 redesign, A, B, C, D, and E are hand-set illustrative priors: observation noise leaks across difficulty levels, large swarms over-provision routine work into churn, and the habit prior tilts toward large swarms; recorded evidence covers generated rollouts and worked examples, not measured swarm performance.
 
 ## Evidence
 

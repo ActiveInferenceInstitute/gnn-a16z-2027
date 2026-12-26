@@ -24,204 +24,204 @@
     ]
   },
   "t0": {
-    "observation_index": 1,
-    "observation_label": "Validation signal",
+    "observation_index": 0,
+    "observation_label": "Viability failure",
     "prior_D": [
-      0.52,
-      0.31,
-      0.17
+      0.66,
+      0.22,
+      0.12
     ],
     "posterior_q0": [
-      0.17567569017410278,
-      0.761670708656311,
-      0.0626535639166832
+      0.8705688118934631,
+      0.09975267946720123,
+      0.029678480699658394
     ],
-    "prior_predictive_expected_preference": -0.46672000000000013,
-    "observed_preference_C_o0": 0.25,
+    "prior_predictive_expected_preference": -0.6002000000000002,
+    "observed_preference_C_o0": -2.2,
     "actions": [
       {
         "index": 0,
         "action_label": "Sustain and stabilize cultures",
         "predicted_next_state": [
-          0.17297296568751336,
-          0.6852825309336187,
-          0.14174446612596514
+          0.3381038650870323,
+          0.5632316417992116,
+          0.09866446517407894
         ],
         "predicted_observation": [
-          0.20783168694972995,
-          0.5842623869076372,
-          0.20790588888973
+          0.3521371706724167,
+          0.5244313128888608,
+          0.12343148849904537
         ],
-        "expected_utility": 0.18780259857885537,
+        "expected_utility": -0.3334799580648542,
         "expected_utility_terms": [
-          -0.4364465425944329,
-          0.1460655967269093,
-          0.47818354444637895
+          -0.7747017754793167,
+          0.15732939386665823,
+          0.2838924235478043
         ],
-        "info_gain": 0.37870249142889145,
+        "info_gain": 0.20304430567093257,
         "info_gain_terms": [
           [
-            0.21126490745250578,
-            -0.03177265664511795,
-            -0.010045689376090542
+            0.12927953332282255,
+            -0.06167844072255275,
+            -0.007117629596775673
           ],
           [
-            -0.05233924384710649,
-            0.1722863619820602,
-            -0.04519524176064633
+            -0.05828687884877923,
+            0.14351617372218292,
+            -0.025386129736290217
           ],
           [
-            -0.008230524984058726,
-            -0.02692337080412366,
-            0.16965794941146914
+            -0.012745819511908877,
+            -0.019022451569376844,
+            0.1144859486116107
           ]
         ],
         "info_gain_by_observation": [
-          0.15069513862134057,
-          0.11359033453281861,
-          0.11441701827473227
+          0.058246834962134446,
+          0.06281528143025333,
+          0.08198218927854481
         ],
-        "neg_efe": 0.5665050900077468,
-        "policy_probability": 2.767869464387248e-06,
-        "pymdp_neg_efe": 0.5665050745010376,
-        "pymdp_policy_probability": 2.767869091258035e-06
+        "neg_efe": -0.13043565239392163,
+        "policy_probability": 0.8232082455275025,
+        "pymdp_neg_efe": -0.1304357349872589,
+        "pymdp_policy_probability": 0.8232083320617676
       },
       {
         "index": 1,
         "action_label": "Validate in drug discovery and testing",
         "predicted_next_state": [
-          0.24164619505405427,
-          0.543906603306532,
-          0.21444716438651085
+          0.5184665965288877,
+          0.33213519271463154,
+          0.14939818281680345
         ],
         "predicted_observation": [
-          0.25776167094260455,
-          0.48744002382755286,
-          0.25479826797693966
+          0.4228161461137235,
+          0.41046099426969884,
+          0.16672283167690038
         ],
-        "expected_utility": 0.1665965133243799,
+        "expected_utility": -0.4235947103124112,
         "expected_utility_terms": [
-          -0.5412995089794695,
-          0.12186000595688821,
-          0.5860360163469612
+          -0.9301955214501917,
+          0.12313829828090965,
+          0.38346251285687083
         ],
-        "info_gain": 0.4805385217879524,
+        "info_gain": 0.22640128727828937,
         "info_gain_terms": [
           [
-            0.2503965442727835,
-            -0.03957090745972834,
-            -0.015508428065031455
+            0.13754901702291888,
+            -0.06155018251513449,
+            -0.02650207112313807
           ],
           [
-            -0.05091003955626147,
-            0.21558041628153954,
-            -0.04914612031738059
+            -0.04773718576624771,
+            0.14485520721031261,
+            -0.018964298928437866
           ],
           [
-            -0.013837233435224874,
-            -0.03607024067367054,
-            0.2196045307409266
+            -0.02257906785484866,
+            -0.021482369211183426,
+            0.1428122384440481
           ]
         ],
         "info_gain_by_observation": [
-          0.18564927128129716,
-          0.13993926814814067,
-          0.15494998235851454
+          0.06723276340182252,
+          0.061822655483994696,
+          0.09734586839247217
         ],
-        "neg_efe": 0.6471350351123324,
-        "policy_probability": 8.732733191762497e-06,
-        "pymdp_neg_efe": 0.6471350193023682,
-        "pymdp_policy_probability": 8.732728019822389e-06
+        "neg_efe": -0.19719342303412182,
+        "policy_probability": 0.1475987295165902,
+        "pymdp_neg_efe": -0.19719353318214417,
+        "pymdp_policy_probability": 0.14759868383407593
       },
       {
         "index": 2,
         "action_label": "Scale toward new architecture",
         "predicted_next_state": [
-          0.1739312107861042,
-          0.23855036094784737,
-          0.5875183910131454
+          0.6413190246745943,
+          0.19629018392413855,
+          0.16239076346158982
         ],
         "predicted_observation": [
-          0.18629042188227177,
-          0.2804749288663268,
-          0.5332346119984984
+          0.47311490787044164,
+          0.344475835211575,
+          0.18240922897830605
         ],
-        "expected_utility": 0.9053484538603572,
+        "expected_utility": -0.5179688201013953,
         "expected_utility_terms": [
-          -0.39120988595277073,
-          0.0701187322165817,
-          1.2264396075965462
+          -1.0408527973149717,
+          0.10334275056347249,
+          0.4195412266501039
         ],
-        "info_gain": 0.47788860547311607,
+        "info_gain": 0.20554345666318175,
         "info_gain_terms": [
           [
-            0.2288026729109686,
-            -0.017908033514341722,
-            -0.01501598992337933
+            0.12400745088326895,
+            -0.046911846129936055,
+            -0.038548563485111376
           ],
           [
-            -0.016131352303717553,
-            0.20002493316296638,
-            -0.04269487786906318
+            -0.03306633073183899,
+            0.11106558310561249,
+            -0.011913818735177328
           ],
           [
-            -0.03218618714547035,
-            -0.05985585182122429,
-            0.2328532919763775
+            -0.02673302504045876,
+            -0.017658585225080632,
+            0.14530259202190346
           ]
         ],
         "info_gain_by_observation": [
-          0.1804851334617807,
-          0.12226104782740037,
-          0.175142424183935
+          0.0642080951109712,
+          0.0464951517505958,
+          0.09484020980161476
         ],
-        "neg_efe": 1.3832370593334733,
-        "policy_probability": 0.9999884993973439,
-        "pymdp_neg_efe": 1.3832371234893799,
-        "pymdp_policy_probability": 0.9999885559082031
+        "neg_efe": -0.3124253634382136,
+        "policy_probability": 0.029193024955907386,
+        "pymdp_neg_efe": -0.31242555379867554,
+        "pymdp_policy_probability": 0.029192978516221046
       }
     ],
-    "selected_action_index": 2,
-    "selected_action_label": "Scale toward new architecture",
+    "selected_action_index": 0,
+    "selected_action_label": "Sustain and stabilize cultures",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 2,
-    "highest_policy_probability_action_label": "Scale toward new architecture",
-    "max_abs_efe_error": 6.415590658725989e-08,
-    "max_abs_policy_probability_error": 5.651085921432042e-08,
-    "interpretation": "At t=0 the observation o_1='Validation signal' (C=+0.2500) updates the prior D=(0.5200, 0.3100, 0.1700) to q_0=(0.1757, 0.7617, 0.0627). Action u_2='Scale toward new architecture' has the highest computed policy probability (0.999988), combining EU=+0.905348 and IG=+0.477889 (neg-EFE=+1.383237). The sampled action was the same, u_2='Scale toward new architecture' (policy probability 0.999988). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 0,
+    "highest_policy_probability_action_label": "Sustain and stabilize cultures",
+    "max_abs_efe_error": 1.9036046194909062e-07,
+    "max_abs_policy_probability_error": 8.653426508686834e-08,
+    "interpretation": "At t=0 the observation o_0='Viability failure' (C=-2.2000) updates the prior D=(0.6600, 0.2200, 0.1200) to q_0=(0.8706, 0.0998, 0.0297). Action u_0='Sustain and stabilize cultures' has the highest computed policy probability (0.823208), combining EU=-0.333480 and IG=+0.203044 (neg-EFE=-0.130436). The sampled action was the same, u_0='Sustain and stabilize cultures' (policy probability 0.823208). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
-    "action_index": 2,
-    "action_label": "Scale toward new architecture",
+    "action_index": 0,
+    "action_label": "Sustain and stabilize cultures",
     "observation_index": 0,
     "observation_label": "Viability failure",
     "predicted_next_state": [
-      0.1739312107861042,
-      0.23855036094784737,
-      0.5875183910131454
+      0.3381038650870323,
+      0.5632316417992116,
+      0.09866446517407894
     ],
     "predicted_observation": [
-      0.18629042188227177,
-      0.2804749288663268,
-      0.5332346119984984
+      0.3521371706724167,
+      0.5244313128888608,
+      0.12343148849904537
     ],
     "unnormalized_posterior": [
-      0.14958084127604962,
-      0.01908402887582779,
-      0.017625551730394363
+      0.21638647365570066,
+      0.12391096119582655,
+      0.011839735820889472
     ],
     "posterior_q1": [
-      0.8029443476733272,
-      0.10244235148003555,
-      0.0946133008466373
+      0.6144948380271928,
+      0.3518826511816824,
+      0.033622510791124764
     ],
     "pymdp_q1": [
-      0.8029443025588989,
-      0.10244233906269073,
-      0.09461331367492676
+      0.6144948601722717,
+      0.351882666349411,
+      0.03362250700592995
     ],
-    "max_abs_belief_error": 4.5114428304238174e-08,
-    "interpretation": "At t=1, action u_2='Scale toward new architecture' predicts p_1=(0.1739, 0.2386, 0.5875); observation o_0='Viability failure' gives unnormalized q_1=(0.1496, 0.0191, 0.0176)/ 0.186290 = (0.8029, 0.1024, 0.0946), matching PyMDP beliefs[1] to max |Δ| = 4.511e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 2.2145078881763425e-08,
+    "interpretation": "At t=1, action u_0='Sustain and stabilize cultures' predicts p_1=(0.3381, 0.5632, 0.0987); observation o_0='Viability failure' gives unnormalized q_1=(0.2164, 0.1239, 0.0118)/ 0.352137 = (0.6145, 0.3519, 0.0336), matching PyMDP beliefs[1] to max |Δ| = 2.215e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

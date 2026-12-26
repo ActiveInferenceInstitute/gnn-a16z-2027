@@ -24,204 +24,204 @@
     ]
   },
   "t0": {
-    "observation_index": 0,
-    "observation_label": "Stake-free agreement or avoidance",
+    "observation_index": 1,
+    "observation_label": "Trusted objection raised",
     "prior_D": [
-      0.72,
-      0.19,
-      0.09
+      0.63,
+      0.25,
+      0.12
     ],
     "posterior_q0": [
-      0.9031988978385925,
-      0.08739285171031952,
-      0.009408321231603622
+      0.6324523687362671,
+      0.33804550766944885,
+      0.029502153396606445
     ],
-    "prior_predictive_expected_preference": -0.7371800000000001,
-    "observed_preference_C_o0": -2.6,
+    "prior_predictive_expected_preference": -0.2791999999999999,
+    "observed_preference_C_o0": 0.6,
     "actions": [
       {
         "index": 0,
         "action_label": "Ask the agent",
         "predicted_next_state": [
-          0.792651113756001,
-          0.1386640268191695,
-          0.06868493020534515
+          0.6908666414022445,
+          0.24393977701663971,
+          0.06519361138343811
         ],
         "predicted_observation": [
-          0.5095310006640851,
-          0.3409382633060216,
-          0.14953080681040884
+          0.3723597513198852,
+          0.5073481404840946,
+          0.12029213799834251
         ],
-        "expected_utility": -0.8594375214213131,
+        "expected_utility": -0.46267483574151974,
         "expected_utility_terms": [
-          -1.3247806017266213,
-          0.13637530532240866,
-          0.3289677749828995
+          -1.079843278827667,
+          0.30440888429045676,
+          0.31275955879569056
         ],
-        "info_gain": 0.10362834388838232,
+        "info_gain": 0.1478431787421201,
         "info_gain_terms": [
           [
-            0.07773004379430026,
-            -0.030418527129122457,
-            -0.03189091070417859
+            0.07561531944325327,
+            -0.011777964822646673,
+            -0.03042697765695029
           ],
           [
-            -0.025620937390014063,
-            0.0514126275048318,
-            0.0015013737240480213
+            -0.031184996117981367,
+            0.04234989281770715,
+            0.008076066381168971
           ],
           [
-            -0.007972492315318831,
-            -0.005327211720950441,
-            0.07421437812478662
+            -0.003812689532971193,
+            -0.011278800079744628,
+            0.11028332831028488
           ]
         ],
         "info_gain_by_observation": [
-          0.044136614088967366,
-          0.0156668886547589,
-          0.043824841144656054
+          0.040617633792300704,
+          0.01929312791531585,
+          0.08793241703450357
         ],
-        "neg_efe": -0.7558091775329308,
-        "policy_probability": 1.2487250969403024e-07,
-        "pymdp_neg_efe": -0.7558091878890991,
-        "pymdp_policy_probability": 1.248726420044477e-07
+        "neg_efe": -0.31483165699939963,
+        "policy_probability": 4.721467805910007e-08,
+        "pymdp_neg_efe": -0.3148317039012909,
+        "pymdp_policy_probability": 4.721476543068093e-08
       },
       {
         "index": 1,
         "action_label": "Consult an accountable counterpart",
         "predicted_next_state": [
-          0.24181268740445375,
-          0.5179134806990624,
-          0.24027390267699955
+          0.2636939191818237,
+          0.5820282912254334,
+          0.1542778193950653
         ],
         "predicted_observation": [
-          0.27104227333031594,
-          0.4537186399240047,
-          0.27523915752619504
+          0.2376070737361908,
+          0.5318620309352875,
+          0.2305309251308441
         ],
-        "expected_utility": 0.08230369186840955,
+        "expected_utility": 0.22943711006641387,
         "expected_utility_terms": [
-          -0.7047099106588215,
-          0.1814874559696019,
-          0.6055261465576292
+          -0.6890605138349533,
+          0.3191172185611725,
+          0.5993804053401947
         ],
-        "info_gain": 0.19322705438225693,
+        "info_gain": 0.21562230926204945,
         "info_gain_terms": [
           [
-            0.1152945758242135,
-            -0.030010995073672764,
-            -0.024482813936754947
+            0.0845386192224577,
+            -0.010592472633311874,
+            -0.01847445467350853
           ],
           [
-            -0.023773469452968574,
-            0.10026295822351751,
-            -0.044952119762045446
+            -0.024726258095078692,
+            0.08291852953907719,
+            -0.037518974694174076
           ],
           [
-            -0.020306169745772748,
-            -0.03580179375139677,
-            0.15699688205713716
+            -0.007636400569233964,
+            -0.02756436822663109,
+            0.17467808939245277
           ]
         ],
         "info_gain_by_observation": [
-          0.07121493662547218,
-          0.03445016939844797,
-          0.08756194835833676
+          0.052175960558145044,
+          0.04476168867913423,
+          0.11868466002477017
         ],
-        "neg_efe": 0.2755307462506665,
-        "policy_probability": 0.9993306585095713,
-        "pymdp_neg_efe": 0.2755306661128998,
-        "pymdp_policy_probability": 0.9993306398391724
+        "neg_efe": 0.4450594193284633,
+        "policy_probability": 0.004501021192953177,
+        "pymdp_neg_efe": 0.44505929946899414,
+        "pymdp_policy_probability": 0.004501021932810545
       },
       {
         "index": 2,
         "action_label": "Bind a counterpart into the outcome",
         "predicted_next_state": [
-          0.5428873504325746,
-          0.24995820287615061,
-          0.2071545174717903
+          0.38476951718330377,
+          0.2681192457675934,
+          0.3471112668514252
         ],
         "predicted_observation": [
-          0.3910809407658874,
-          0.3696289202809333,
-          0.23929020973369478
+          0.238726555109024,
+          0.4071491176486015,
+          0.35412435704469686
         ],
-        "expected_utility": -0.34252041646480536,
+        "expected_utility": 0.4727057890892032,
         "expected_utility_terms": [
-          -1.0168104459913072,
-          0.14785156811237332,
-          0.5264384614141285
+          -0.6923070098161695,
+          0.2442894705891609,
+          0.9207233283162118
         ],
-        "info_gain": 0.2045770370601283,
+        "info_gain": 0.35993401898881544,
         "info_gain_terms": [
           [
-            0.13941839243806367,
-            -0.03399296358026197,
-            -0.047367295699602956
+            0.12250466641578003,
+            0.034921945433032106,
+            -0.033563732613246806
           ],
           [
-            -0.03163549512599482,
-            0.08015568019355801,
-            -0.016097438912991174
+            -0.011629938725356658,
+            0.08548172983646629,
+            -0.03454768155409847
           ],
           [
-            -0.02130471875166562,
-            -0.020251356560522665,
-            0.1556522330595458
+            -0.017213848242931817,
+            -0.050887390244646565,
+            0.26486826868381735
           ]
         ],
         "info_gain_by_observation": [
-          0.08647817856040324,
-          0.025911360052773374,
-          0.09218749844695168
+          0.09366087944749156,
+          0.06951628502485183,
+          0.19675685451647207
         ],
-        "neg_efe": -0.13794337940467705,
-        "policy_probability": 0.0006692166179190592,
-        "pymdp_neg_efe": -0.13794326782226562,
-        "pymdp_policy_probability": 0.0006692186580039561
+        "neg_efe": 0.8326398080780186,
+        "policy_probability": 0.9954989315923687,
+        "pymdp_neg_efe": 0.8326396942138672,
+        "pymdp_policy_probability": 0.9954989552497864
       }
     ],
-    "selected_action_index": 1,
-    "selected_action_label": "Consult an accountable counterpart",
+    "selected_action_index": 2,
+    "selected_action_label": "Bind a counterpart into the outcome",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 1,
-    "highest_policy_probability_action_label": "Consult an accountable counterpart",
-    "max_abs_efe_error": 1.1158241142172898e-07,
-    "max_abs_policy_probability_error": 1.867039889358324e-08,
-    "interpretation": "At t=0 the observation o_0='Stake-free agreement or avoidance' (C=-2.6000) updates the prior D=(0.7200, 0.1900, 0.0900) to q_0=(0.9032, 0.0874, 0.0094). Action u_1='Consult an accountable counterpart' has the highest computed policy probability (0.999331), combining EU=+0.082304 and IG=+0.193227 (neg-EFE=+0.275531). The sampled action was the same, u_1='Consult an accountable counterpart' (policy probability 0.999331). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 2,
+    "highest_policy_probability_action_label": "Bind a counterpart into the outcome",
+    "max_abs_efe_error": 1.1985946918313672e-07,
+    "max_abs_policy_probability_error": 2.3657417691502758e-08,
+    "interpretation": "At t=0 the observation o_1='Trusted objection raised' (C=+0.6000) updates the prior D=(0.6300, 0.2500, 0.1200) to q_0=(0.6325, 0.3380, 0.0295). Action u_2='Bind a counterpart into the outcome' has the highest computed policy probability (0.995499), combining EU=+0.472706 and IG=+0.359934 (neg-EFE=+0.832640). The sampled action was the same, u_2='Bind a counterpart into the outcome' (policy probability 0.995499). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
-    "action_index": 1,
-    "action_label": "Consult an accountable counterpart",
+    "action_index": 2,
+    "action_label": "Bind a counterpart into the outcome",
     "observation_index": 0,
     "observation_label": "Stake-free agreement or avoidance",
     "predicted_next_state": [
-      0.24181268740445375,
-      0.5179134806990624,
-      0.24027390267699955
+      0.38476951718330377,
+      0.2681192457675934,
+      0.3471112668514252
     ],
     "predicted_observation": [
-      0.27104227333031594,
-      0.4537186399240047,
-      0.27523915752619504
+      0.238726555109024,
+      0.4071491176486015,
+      0.35412435704469686
     ],
     "unnormalized_posterior": [
-      0.14508761244267224,
-      0.11394096575379373,
-      0.012013695133849978
+      0.18084167307615276,
+      0.05094265669584274,
+      0.006942225337028504
     ],
     "posterior_q1": [
-      0.5352951429309173,
-      0.4203807928327669,
-      0.04432406423631576
+      0.7575264217822948,
+      0.2133933389713505,
+      0.029080239246354726
     ],
     "pymdp_q1": [
-      0.5352951288223267,
-      0.4203808009624481,
-      0.04432406276464462
+      0.7575263977050781,
+      0.21339337527751923,
+      0.029080243781208992
     ],
-    "max_abs_belief_error": 1.4108590629113849e-08,
-    "interpretation": "At t=1, action u_1='Consult an accountable counterpart' predicts p_1=(0.2418, 0.5179, 0.2403); observation o_0='Stake-free agreement or avoidance' gives unnormalized q_1=(0.1451, 0.1139, 0.0120)/ 0.271042 = (0.5353, 0.4204, 0.0443), matching PyMDP beliefs[1] to max |Δ| = 1.411e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 3.6306168738065026e-08,
+    "interpretation": "At t=1, action u_2='Bind a counterpart into the outcome' predicts p_1=(0.3848, 0.2681, 0.3471); observation o_0='Stake-free agreement or avoidance' gives unnormalized q_1=(0.1808, 0.0509, 0.0069)/ 0.238727 = (0.7575, 0.2134, 0.0291), matching PyMDP beliefs[1] to max |Δ| = 3.631e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

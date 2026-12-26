@@ -24,204 +24,204 @@
     ]
   },
   "t0": {
-    "observation_index": 0,
-    "observation_label": "Mismatched or uncertain need",
+    "observation_index": 1,
+    "observation_label": "Plausible product suggestion",
     "prior_D": [
-      0.64,
-      0.24,
-      0.12
+      0.58,
+      0.28,
+      0.14
     ],
     "posterior_q0": [
-      0.8860759735107422,
-      0.09493670612573624,
-      0.018987340852618217
+      0.3643631339073181,
+      0.5916619300842285,
+      0.04397488385438919
     ],
-    "prior_predictive_expected_preference": -0.41747999999999996,
-    "observed_preference_C_o0": -1.8,
+    "prior_predictive_expected_preference": -0.36024,
+    "observed_preference_C_o0": 0.6,
     "actions": [
       {
         "index": 0,
         "action_label": "Wait for explicit request",
         "predicted_next_state": [
-          0.3943038074299693,
-          0.49145570525899523,
-          0.11424050780013204
+          0.40670471921563145,
+          0.46284405648708343,
+          0.1304511721432209
         ],
         "predicted_observation": [
-          0.3834430468767881,
-          0.42384178052209315,
-          0.19271519309021531
+          0.37874835144579405,
+          0.44632926896363495,
+          0.17492232743650674
         ],
-        "expected_utility": -0.10244905652215701,
+        "expected_utility": -0.11065076046764855,
         "expected_utility_terms": [
-          -0.6901974843782186,
-          0.10596044513052329,
-          0.4817879827255383
+          -0.833246373180747,
+          0.26779756137818095,
+          0.4547980513349175
         ],
-        "info_gain": 0.21518185776400875,
+        "info_gain": 0.3352102801265341,
         "info_gain_terms": [
           [
-            0.1661290516488075,
-            -0.052038176828432495,
-            -0.026599545782780704
+            0.18810623184775135,
+            -0.06329727301071536,
+            -0.026110381234742092
           ],
           [
-            -0.06397512203825118,
-            0.11589642903134352,
-            -0.006038114061447394
+            -0.0619770073028656,
+            0.17316800974565116,
+            -0.028967202562574686
           ],
           [
-            -0.014322693154997478,
-            -0.017610472170917633,
-            0.1137405011206846
+            -0.0076735025059842645,
+            -0.020097754291694248,
+            0.1820591594417078
           ]
         ],
         "info_gain_by_observation": [
-          0.08783123645555885,
-          0.046247780031993396,
-          0.08110284127645649
+          0.11845572203890149,
+          0.08977298244324156,
+          0.12698157564439103
         ],
-        "neg_efe": 0.11273280124185174,
-        "policy_probability": 0.9711937447626701,
-        "pymdp_neg_efe": 0.11273278295993805,
-        "pymdp_policy_probability": 0.9711938500404358
+        "neg_efe": 0.22455951965888554,
+        "policy_probability": 0.00014158664463621195,
+        "pymdp_neg_efe": 0.2245594561100006,
+        "pymdp_policy_probability": 0.0001415867154719308
       },
       {
         "index": 1,
         "action_label": "Suggest from device signals",
         "predicted_next_state": [
-          0.5901898886449636,
-          0.27531646102666857,
-          0.13449367081746458
+          0.328383737206459,
+          0.3717075791954994,
+          0.29990863144397734
         ],
         "predicted_observation": [
-          0.4789557079222054,
-          0.342452538744919,
-          0.1785917738219723
+          0.30934182767271995,
+          0.380297980248928,
+          0.31036013992428774
         ],
-        "expected_utility": -0.3300277050188092,
+        "expected_utility": 0.354563131072521,
         "expected_utility_terms": [
-          -0.8621202742599697,
-          0.08561313468622975,
-          0.4464794345549308
+          -0.6805520208799839,
+          0.2281787881493568,
+          0.8069363638031481
         ],
-        "info_gain": 0.23305577916198275,
+        "info_gain": 0.4459819086857266,
         "info_gain_terms": [
           [
-            0.1567724628353301,
-            -0.04642908135886586,
-            -0.037567935448452064
+            0.1997423970542014,
+            -0.03954136314686238,
+            -0.03237972940182078
           ],
           [
-            -0.04808626423114862,
-            0.1013229468191272,
-            0.00038923241654402984
+            -0.03622967221661546,
+            0.18310849154572076,
+            -0.040314117342442064
           ],
           [
-            -0.01925499071244993,
-            -0.015570563647589712,
-            0.1414799724894876
+            -0.0164272831339931,
+            -0.04092319891772555,
+            0.2689463842452638
           ]
         ],
         "info_gain_by_observation": [
-          0.08943120789173156,
-          0.03932330181267162,
-          0.10430126945757956
+          0.14708544170359286,
+          0.10264392948113282,
+          0.19625253750100094
         ],
-        "neg_efe": -0.09697192585682643,
-        "policy_probability": 0.02743833854322016,
-        "pymdp_neg_efe": -0.09697198867797852,
-        "pymdp_policy_probability": 0.027438318356871605
+        "neg_efe": 0.8005450397582476,
+        "policy_probability": 0.9903113693644421,
+        "pymdp_neg_efe": 0.8005449771881104,
+        "pymdp_policy_probability": 0.9903113842010498
       },
       {
         "index": 2,
         "action_label": "Buy proactively",
         "predicted_next_state": [
-          0.6755696365237236,
-          0.2102531683817506,
-          0.11417721558362245
+          0.4346544262766838,
+          0.3076184991002083,
+          0.2577270224690437
         ],
         "predicted_observation": [
-          0.5240835564896464,
-          0.3198012723326683,
-          0.1561151916667819
+          0.3734770572066307,
+          0.3516116355866194,
+          0.2749112550526857
         ],
-        "expected_utility": -0.47311210443124185,
+        "expected_utility": 0.10408671863436689,
         "expected_utility_terms": [
-          -0.9433504016813636,
-          0.07995031808316708,
-          0.39028797916695473
+          -0.8216495258545876,
+          0.21096698135197164,
+          0.7147692631369829
         ],
-        "info_gain": 0.21049357627364634,
+        "info_gain": 0.4297649222541652,
         "info_gain_terms": [
           [
-            0.13687070773124174,
-            -0.04158787446538083,
-            -0.038459204474264194
+            0.20541948036482718,
+            -0.04483805378152793,
+            -0.039695348569378466
           ],
           [
-            -0.04050879521846444,
-            0.08629887834822453,
-            0.005387797875309661
+            -0.04041551843870598,
+            0.1693904238387775,
+            -0.030378476098363697
           ],
           [
-            -0.017168823302630264,
-            -0.01181205849574864,
-            0.1314729482753588
+            -0.015087980618343901,
+            -0.032943997419337165,
+            0.2583143929762176
           ]
         ],
         "info_gain_by_observation": [
-          0.07919308921014703,
-          0.03289894538709506,
-          0.09840154167640426
+          0.1499159813077773,
+          0.09160837263791241,
+          0.18824056830847544
         ],
-        "neg_efe": -0.2626185281575955,
-        "policy_probability": 0.0013679166941098018,
-        "pymdp_neg_efe": -0.2626185715198517,
-        "pymdp_policy_probability": 0.0013679162366315722
+        "neg_efe": 0.5338516408885321,
+        "policy_probability": 0.00954704399092163,
+        "pymdp_neg_efe": 0.5338516235351562,
+        "pymdp_policy_probability": 0.009547056630253792
       }
     ],
-    "selected_action_index": 0,
-    "selected_action_label": "Wait for explicit request",
+    "selected_action_index": 1,
+    "selected_action_label": "Suggest from device signals",
     "selected_action_is_highest_probability": true,
-    "highest_policy_probability_action_index": 0,
-    "highest_policy_probability_action_label": "Wait for explicit request",
-    "max_abs_efe_error": 6.282115208589012e-08,
-    "max_abs_policy_probability_error": 1.0527776572732961e-07,
-    "interpretation": "At t=0 the observation o_0='Mismatched or uncertain need' (C=-1.8000) updates the prior D=(0.6400, 0.2400, 0.1200) to q_0=(0.8861, 0.0949, 0.0190). Action u_0='Wait for explicit request' has the highest computed policy probability (0.971194), combining EU=-0.102449 and IG=+0.215182 (neg-EFE=+0.112733). The sampled action was the same, u_0='Wait for explicit request' (policy probability 0.971194). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
+    "highest_policy_probability_action_index": 1,
+    "highest_policy_probability_action_label": "Suggest from device signals",
+    "max_abs_efe_error": 6.354888493209643e-08,
+    "max_abs_policy_probability_error": 1.4836607720170036e-08,
+    "interpretation": "At t=0 the observation o_1='Plausible product suggestion' (C=+0.6000) updates the prior D=(0.5800, 0.2800, 0.1400) to q_0=(0.3644, 0.5917, 0.0440). Action u_1='Suggest from device signals' has the highest computed policy probability (0.990311), combining EU=+0.354563 and IG=+0.445982 (neg-EFE=+0.800545). The sampled action was the same, u_1='Suggest from device signals' (policy probability 0.990311). This is a numerical consequence of the illustrative matrices at timestep 0, not an empirical forecast."
   },
   "t1": {
-    "action_index": 0,
-    "action_label": "Wait for explicit request",
+    "action_index": 1,
+    "action_label": "Suggest from device signals",
     "observation_index": 0,
     "observation_label": "Mismatched or uncertain need",
     "predicted_next_state": [
-      0.3943038074299693,
-      0.49145570525899523,
-      0.11424050780013204
+      0.328383737206459,
+      0.3717075791954994,
+      0.29990863144397734
     ],
     "predicted_observation": [
-      0.3834430468767881,
-      0.42384178052209315,
-      0.19271519309021531
+      0.30934182767271995,
+      0.380297980248928,
+      0.31036013992428774
     ],
     "unnormalized_posterior": [
-      0.2760126652009785,
-      0.09829114105179905,
-      0.009139240624010564
+      0.2364362907886505,
+      0.0669073642551899,
+      0.005998172628879547
     ],
     "posterior_q1": [
-      0.719827018508096,
-      0.256338305916349,
-      0.02383467557555498
+      0.7643204689370277,
+      0.2162894192439346,
+      0.019390111819037752
     ],
     "pymdp_q1": [
-      0.7198270559310913,
-      0.25633829832077026,
-      0.023834671825170517
+      0.7643204927444458,
+      0.21628940105438232,
+      0.019390109926462173
     ],
-    "max_abs_belief_error": 3.742299525821835e-08,
-    "interpretation": "At t=1, action u_0='Wait for explicit request' predicts p_1=(0.3943, 0.4915, 0.1142); observation o_0='Mismatched or uncertain need' gives unnormalized q_1=(0.2760, 0.0983, 0.0091)/ 0.383443 = (0.7198, 0.2563, 0.0238), matching PyMDP beliefs[1] to max |Δ| = 3.742e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
+    "max_abs_belief_error": 2.3807418148003023e-08,
+    "interpretation": "At t=1, action u_1='Suggest from device signals' predicts p_1=(0.3284, 0.3717, 0.2999); observation o_0='Mismatched or uncertain need' gives unnormalized q_1=(0.2364, 0.0669, 0.0060)/ 0.309342 = (0.7643, 0.2163, 0.0194), matching PyMDP beliefs[1] to max |Δ| = 2.381e-08. This is exact categorical filtering on the illustrative matrices, not an empirical forecast."
   },
   "check": {
     "pymdp_efe_within_tolerance": true,

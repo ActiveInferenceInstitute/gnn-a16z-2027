@@ -4,7 +4,7 @@
     "file": "ideas/M46_fourth-age-of-orality/model.gnn.md",
     "framework": "pymdp",
     "output": "render",
-    "render_dir": "gnn-render-syz02w9_",
+    "render_dir": "gnn-render-66ujwwcf",
     "artifact": "Voice-to-Writing_Thought_Loop_pymdp.py"
   },
   "error": null,

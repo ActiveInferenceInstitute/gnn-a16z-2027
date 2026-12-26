@@ -1,7 +1,7 @@
 {
   "code": "M08",
   "model_file": "ideas/M08_enterprise-owns-intelligence/model.gnn.md",
-  "model_file_sha256": "a6254da7ee722ce3796a2d3776117cadd43ae962835303f1fda0c1f172826083",
+  "model_file_sha256": "46402cb2031cdafdc38697653d98169c83e65301d98275f630433d0ec24b4a6d",
   "gnn_validation": {
     "ok": true,
     "valid": true,
@@ -41,14 +41,14 @@
   "render": {
     "ok": true,
     "artifact_filename": "Sovereign_Enterprise_Reward_Model_pymdp.py",
-    "artifact_sha256": "59e9c38090ec759b41e96061d9fedcc43211323067ed3aa96d4db1bd938c51e3",
+    "artifact_sha256": "468236959657b5ba7394e3609e40c8942341713de6b5435189f379575f94a5c8",
     "evidence_copy": "rendered_pymdp.py"
   },
   "execution": {
     "ok": true,
     "returncode": 0,
-    "runtime_seconds": 2.6162,
-    "artifact_sha256": "59e9c38090ec759b41e96061d9fedcc43211323067ed3aa96d4db1bd938c51e3",
+    "runtime_seconds": 2.3589,
+    "artifact_sha256": "468236959657b5ba7394e3609e40c8942341713de6b5435189f379575f94a5c8",
     "simulation_found": true,
     "summary": {
       "simulation_success": true,

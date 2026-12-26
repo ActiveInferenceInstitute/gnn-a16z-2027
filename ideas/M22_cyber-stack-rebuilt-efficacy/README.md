@@ -52,7 +52,7 @@ These equations instantiate the shared family definitions for **M22: Continuous-
 At the evaluation belief $q_0$, action $u$ first predicts the next hidden state and then the observation. The three actions are `Buy another tool`, `Deploy defensive swarm to test`, and `Subtract and narrow`.
 
 $$
-q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.361011, 0.563177, 0.0758123)
+q_{u}(s') = \sum_{s=0}^{2} B[u,s',s]\,q_0(s), \qquad q_{u}(o) = \sum_{s'=0}^{2} A[o,s']\,q_{u}(s'), \qquad q_0 = (0.832035, 0.162338, 0.00562771)
 \qquad \text{(M22.1)}
 $$
 
@@ -61,7 +61,7 @@ $$
 The first observation updates the prior $D$; later observations update the prediction propagated through the previously chosen action.
 
 $$
-q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.6, 0.26, 0.14)
+q_0(s) = \frac{A[o_0,s]\,D(s)}{\sum_{s'=0}^{2} A[o_0,s']\,D(s')}, \qquad q_t(s) = \frac{A[o_t,s]\sum_{s_{t-1}=0}^{2} B[u_{t-1},s,s_{t-1}]\,q_{t-1}(s_{t-1})}{\sum_{s'=0}^{2} A[o_t,s']\sum_{s_{t-1}=0}^{2} B[u_{t-1},s',s_{t-1}]\,q_{t-1}(s_{t-1})}, \qquad D = (0.62, 0.25, 0.13)
 \qquad \text{(M22.2)}
 $$
 
@@ -70,7 +70,7 @@ $$
 The log-preference vector $C$ ranks the three observations; only differences of $C$ matter.
 
 $$
-EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.5, 0, 2.5)
+EU(u) = \sum_{o=0}^{2} q_u(o)\,C[o], \qquad C = (-2.7, 0.1, 2.9)
 \qquad \text{(M22.3)}
 $$
 
@@ -88,24 +88,24 @@ $$
 The policy posterior uses the PyMDP 1.0 sign convention and the model's habit prior $E$; it is the softmax of $\gamma\,\mathrm{negEFE} + \ln E$.
 
 $$
-\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.4, 0.34, 0.26)
+\mathrm{negEFE}(u) = EU(u) + IG(u), \qquad q(\pi=u) = \frac{E[u]\exp\!\big(\gamma\,\mathrm{negEFE}(u)\big)}{\sum_{v=0}^{2} E[v]\exp\!\big(\gamma\,\mathrm{negEFE}(v)\big)}, \qquad \gamma = 16, \ E = (0.48, 0.31, 0.21)
 \qquad \text{(M22.5)}
 $$
 
 ## Worked two-step example (t = 0 policy, t = 1 belief update)
 
-At `t = 0` the observation is `o1` — “Gaps exposed by testing” (index 1, C = 0.000); the prior is `D = (0.6000, 0.2600, 0.1400)` and the posterior after that observation is `q0 = (0.3610, 0.5632, 0.0758)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.613. Values are copied from [`evidence/worked_examples/M22.json`](../../evidence/worked_examples/M22.json).
+At `t = 0` the observation is `o0` — “Unproven coverage or expanding exposure” (index 0, C = -2.700); the prior is `D = (0.6200, 0.2500, 0.1300)` and the posterior after that observation is `q0 = (0.8320, 0.1623, 0.0056)` (`simulation.beliefs[0]`). Prior-predictive expected preference = -0.401. Values are copied from [`evidence/worked_examples/M22.json`](../../evidence/worked_examples/M22.json).
 
 | Action (u index — label) | q(s'\|u) | q(o\|u) | EU | IG | neg-EFE | E[u] | q(π=u) | PyMDP agreement |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| u0 — Buy another tool | (0.618, 0.301, 0.082) | (0.465, 0.355, 0.180) | -0.711 | +0.287 | -0.424 | 0.400 | 1.42e-09 | yes (max \|Δ\| = 1.58e-07) |
-| u1 — Deploy defensive swarm to test | (0.245, 0.416, 0.339) | (0.227, 0.409, 0.364) | +0.343 | +0.326 | +0.669 | 0.340 | 0.0473 | yes (max \|Δ\| = 9.42e-08) |
-| **u2 — Subtract and narrow** (selected) | (0.220, 0.275, 0.505) | (0.220, 0.333, 0.447) | +0.568 | +0.306 | +0.873 | 0.260 | 0.9527 | yes (max \|Δ\| = 1.08e-07) |
+| u0 — Buy another tool | (0.845, 0.101, 0.054) | (0.555, 0.199, 0.246) | -0.766 | +0.084 | -0.682 | 0.480 | 1.29e-07 | yes (max \|Δ\| = 7.83e-08) |
+| u1 — Deploy defensive swarm to test | (0.157, 0.671, 0.173) | (0.302, 0.415, 0.283) | +0.048 | +0.185 | +0.233 | 0.310 | 0.1916 | yes (max \|Δ\| = 5.93e-07) |
+| **u2 — Subtract and narrow** (selected) | (0.437, 0.295, 0.268) | (0.365, 0.272, 0.363) | +0.095 | +0.252 | +0.347 | 0.210 | 0.8084 | yes (max \|Δ\| = 6.18e-07) |
 
-Highest policy probability at t = 0: u2 — Subtract and narrow, `q(π=u2) = 0.9527`, with EU = +0.568, IG = +0.306, and neg-EFE = +0.873 (neg-EFE = EU + IG).
-Sampled action at t = 0: u2 — Subtract and narrow (matches highest-probability action: yes). Max |Δneg-EFE| = 1.58e-07; max |Δq(π)| = 1.03e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
+Highest policy probability at t = 0: u2 — Subtract and narrow, `q(π=u2) = 0.8084`, with EU = +0.095, IG = +0.252, and neg-EFE = +0.347 (neg-EFE = EU + IG).
+Sampled action at t = 0: u2 — Subtract and narrow (matches highest-probability action: yes). Max |Δneg-EFE| = 1.71e-07; max |Δq(π)| = 6.18e-07 (tolerance = 1.00e-05; all checks passed: yes). These are numeric consequences of the illustrative matrices at timestep 0, not a new simulation or an empirical forecast; formulas are in [`docs/formalisms.md`](../../docs/formalisms.md).
 
-At `t = 1`, under the recorded action `u2` (“Subtract and narrow”) and observation `o0` (“Unproven coverage or expanding exposure”), the predicted next state is `p1 = (0.2203, 0.2746, 0.5051)`, the unnormalized update is `(0.1586, 0.0110, 0.0505)`, and the posterior is `q1 = (0.7206, 0.0499, 0.2295)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7206, 0.0499, 0.2295)`, with maximum absolute error 4.09e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
+At `t = 1`, under the recorded action `u2` (“Subtract and narrow”) and observation `o0` (“Unproven coverage or expanding exposure”), the predicted next state is `p1 = (0.4373, 0.2947, 0.2680)`, the unnormalized update is `(0.2711, 0.0884, 0.0054)`, and the posterior is `q1 = (0.7430, 0.2423, 0.0147)`. PyMDP's committed `simulation.beliefs[1]` is `(0.7430, 0.2423, 0.0147)`, with maximum absolute error 2.34e-08 (within tolerance: yes). The JSON also stores the per-observation EU terms and the 3×3 IG contribution terms; both decompositions sum to the reported EU and IG.
 
 ## Active inference reading
 
@@ -115,19 +115,19 @@ claim. Observed diagnostics follow in the evidence section.
 
 ### Inference problem
 
-The security lead must infer the true efficacy and exposure posture of the cyber stack: whether it is bloated and unproven, continuously tested, or lean and efficacy-proven. Procurement claims and coverage reports are noisy, so whether products actually stop attacks and contain damage has to be inferred from testing evidence.
+The security lead must infer the stack's true posture: bloated unproven s0, continuously tested s1, or lean efficacy-proven s2. Procurement claims and coverage dashboards can make a bloated stack look like demonstrated efficacy, testing exposes gaps without fixing them, and subtraction can over-cut a lean stack, so true efficacy and exposure must be inferred from noisy telemetry.
 
 ### Epistemic value
 
-Deploying the defensive swarm (u1) has the highest mean expected state information gain over the 21x21 belief-simplex grid (0.328 versus 0.324 for subtraction u2 and 0.276 for buying-tool u0), because continuous probing spreads the predicted posture across bloated, tested, and lean states. At individual pure states IG differences are small (within 0.01: u2 slightly edges u1 at s0 and s2, u0 at s1), and u2 wins more grid points on narrow margins (160 versus 63 for u1, 8 for u0). At the prior D, u2 has slightly higher IG (0.345 vs 0.331) but much lower expected utility, so u1 is chosen on the combined objective rather than being the unique IG maximum.
+Deploying the defensive swarm (u1) is the broad diagnostic probe: from bloated s0 and tested s1 its probing spreads predicted postures across bloated, tested, and lean outcomes and exposes whether products actually stop attacks. Subtraction (u2) is more informative once testing has produced s1, whereas buying another tool (u0) bloats the stack and concentrates readouts on the least-preferred unproven state; exact IG values depend on the committed priors and are generated in evidence.
 
 ### Pragmatic value
 
-C=(-2.5, 0.0, 2.5) prefers demonstrated efficacy with contained exposure (o2) over gaps exposed by testing (o1) over unproven coverage or expanding exposure (o0). Continuous testing moves the stack out of bloat with probability 0.40 to tested and 0.32 to lean from s0, subtraction converts a tested stack into a lean proven one with probability 0.76, and buying another tool drives mass toward the least-preferred o0 state.
+C = (-2.7, 0.1, 2.9) prefers demonstrated efficacy with contained exposure o2 over exposed gaps o1 over unproven coverage o0. Swarm testing moves bloated s0 to tested s1 (0.66) and sustains proven s2 (0.66), subtraction converts tested s1 to lean proven s2 (0.82), and buying another tool drives s0 toward bloat (s0 to s0 0.90; s1 and s2 degrade to s0 0.58 and 0.38); subtraction from bloat is weak (s0 0.52) and from lean can re-expose gaps (s1 0.44, s0 0.24).
 
 ### Policy reading
 
-Design intent: deploy the defensive swarm at pure bloated s0 (p=0.999) and at pure lean s2 (p=1.000), and subtract and narrow at pure tested s1 (p=1.000); buying another tool (u0) is a deliberately dominated illustrative legacy-procurement foil that is never optimal on the 21x21 grid (best-EFE count 0/231) and is not selected on any seed 0-4 rollout. On the seed-0 12-step rollout u1=7 and u2=5 (max share 0.583), switching as telemetry moves the belief between bloated/bloated-gap and lean postures; across seeds 0-4 counts are [0,7,5], [0,8,4], [0,7,5], [0,7,5], [0,9,3], all runs pass the recorded criteria with max share <=0.75, and seed-0 top-versus-second policy margins are at least 0.86.
+Design intent: deploy the defensive swarm (u1) while the stack is bloated or already lean, subtract and narrow (u2) once continuous testing has exposed gaps and identified unnecessary products, and return to testing to sustain efficacy; buying another tool (u0) is modeled as legacy-procurement bias misaligned with the preference ordering. Noisy telemetry switches belief between bloated, tested, and lean postures; exact rollout traces and threshold metrics are generated by the evidence pipeline.
 
 ## Active inference evidence (v3)
 
@@ -136,19 +136,19 @@ Design intent: deploy the defensive swarm at pure bloated s0 (p=0.999) and at pu
 | Diagnostic | Value |
 | --- | --- |
 | Standalone pipeline and horizon | GNN valid yes / rendered yes / executed yes / simulated yes; 12 variables, 11 connections; horizon 12 steps |
-| Action counts (seed 0) | u0 Buy another tool = 0; u1 Deploy defensive swarm to test = 7; u2 Subtract and narrow = 5 |
+| Action counts (seed 0) | u0 Buy another tool = 0; u1 Deploy defensive swarm to test = 5; u2 Subtract and narrow = 7 |
 | Distinct actions (of 3, descriptive) | 2 |
 | Normalized action entropy | 0.618 |
 | Max single-action share | 0.583 |
-| Preference gain | +0.405 |
-| Mean chosen expected utility (EU) | 0.472 |
-| Mean chosen information gain (IG) | 0.306 |
-| Mean chosen neg-EFE | 0.777 |
+| Preference gain | +0.735 |
+| Mean chosen expected utility (EU) | 0.974 |
+| Mean chosen information gain (IG) | 0.268 |
+| Mean chosen neg-EFE | 1.242 |
 | Policy entropy (normalized mean) | 0.047 |
-| Belief entropy, initial → final | 0.807 → 0.694 (reduction +0.113) |
-| EFE recomputation max abs error | 1.58e-07 |
+| Belief entropy, initial → final | 0.434 → 0.563 (reduction -0.129) |
+| EFE recomputation max abs error | 2.41e-07 |
 
-Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.405 > 0); EFE-consistency check met (max |Δneg-EFE| 1.58e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
+Recorded design criteria (seed 0): behavioral criterion met (max single-action share 0.583 ≤ 0.8); preference-gain check met (PG +0.735 > 0); EFE-consistency check met (max |Δneg-EFE| 2.41e-07 ≤ 0.01); distinct-actions descriptive = 2/3 (recorded minimum threshold 2). These are post-hoc design targets, not independent quality gates: distinct actions is implied by the max-share bound at corpus horizons (T >= 5), and the EFE check verifies numerical bookkeeping.
 
 Diagnostics are consequences of the illustrative matrices under the seeded PyMDP
 rollout: model mechanics, not an empirical forecast. Definitions and sign conventions
@@ -163,9 +163,9 @@ per-model nats, so compare directions and scale-free values rather than raw magn
 | Distinct actions (of 3) | 1 | 2 |
 | Max single-action share (behavioral criterion) | 1.000 (not met) | 0.583 (met) |
 | Normalized action entropy | 0.000 | 0.618 |
-| Preference gain (raw nats) | +1.093 | +0.405 |
-| Mean chosen EU (raw nats) | 1.441 | 0.472 |
-| Mean chosen IG | 0.173 | 0.306 |
+| Preference gain (raw nats) | +1.093 | +0.735 |
+| Mean chosen EU (raw nats) | 1.441 | 0.974 |
+| Mean chosen IG | 0.173 | 0.268 |
 
 Per-model analysis: [`evidence/active_inference/M22.json`](../../evidence/active_inference/M22.json). Recomputed from `evidence/models/M22/extracted.json`, `evidence/models/M22/simulation.json`.
 
@@ -173,15 +173,15 @@ Per-model analysis: [`evidence/active_inference/M22.json`](../../evidence/active
 
 Meets recorded criteria on 5/5 seeds (seeds 0–4; passes_all_seeds = yes). Failing criteria across seeds: none.
 
-Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.512–0.618 (mean 0.589); preference gain +0.405–+1.863 (mean +1.196); max action share 0.583–0.750 (mean 0.633).
+Across seeds 0–4: distinct actions 2–2 (mean 2.000); normalized action entropy 0.579–0.618 (mean 0.603); preference gain +0.735–+2.368 (mean +1.575); max action share 0.583–0.667 (mean 0.617).
 
 | Seed | Action counts (u0 / u1 / u2) | Distinct | Normalized action entropy | Preference gain | Max action share | Recorded criteria |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 0 / 7 / 5 | 2 | 0.618 | +0.405 | 0.583 | met |
-| 1 | 0 / 8 / 4 | 2 | 0.579 | +1.863 | 0.667 | met |
-| 2 | 0 / 7 / 5 | 2 | 0.618 | +1.238 | 0.583 | met |
-| 3 | 0 / 7 / 5 | 2 | 0.618 | +0.821 | 0.583 | met |
-| 4 | 0 / 9 / 3 | 2 | 0.512 | +1.655 | 0.750 | met |
+| 0 | 0 / 5 / 7 | 2 | 0.618 | +0.735 | 0.583 | met |
+| 1 | 0 / 8 / 4 | 2 | 0.579 | +2.368 | 0.667 | met |
+| 2 | 0 / 7 / 5 | 2 | 0.618 | +1.435 | 0.583 | met |
+| 3 | 0 / 4 / 8 | 2 | 0.579 | +1.201 | 0.667 | met |
+| 4 | 0 / 7 / 5 | 2 | 0.618 | +2.135 | 0.583 | met |
 
 Seed variation comes from PyMDP/JAX observation and state sampling over the same hand-authored priors; seeds 0–4 are a small fixed evaluation set, not a population sample. Seed 0 is the design snapshot and should be read alongside this sweep.
 
@@ -191,11 +191,11 @@ Grid diagnostic over the uniform belief simplex (231 points; `gamma = 16`), not 
 
 | Grid diagnostic | u0 — Buy another tool | u1 — Deploy defensive swarm to test | u2 — Subtract and narrow |
 | --- | ---: | ---: | ---: |
-| Policy-argmax grid points (of 231) | 0 (0.0%) | 147 (63.6%) | 84 (36.4%) |
-| Best-IG grid points | 8 | 63 | 160 |
-| Observed seed-0 action counts | 0 | 7 | 5 |
+| Policy-argmax grid points (of 231) | 0 (0.0%) | 109 (47.2%) | 122 (52.8%) |
+| Best-IG grid points | 0 | 36 | 195 |
+| Observed seed-0 action counts | 0 | 5 | 7 |
 
-`n_optimal_actions = 2/3` (normalized simplex action entropy 0.597); grid-optimal actions: u1 (Deploy defensive swarm to test), u2 (Subtract and narrow); observed seed-0 actions: u1 (Deploy defensive swarm to test), u2 (Subtract and narrow); unused in seed 0: u0 (Buy another tool); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
+`n_optimal_actions = 2/3` (normalized simplex action entropy 0.629); grid-optimal actions: u1 (Deploy defensive swarm to test), u2 (Subtract and narrow); observed seed-0 actions: u1 (Deploy defensive swarm to test), u2 (Subtract and narrow); unused in seed 0: u0 (Buy another tool); grid-optimal actions never observed (unexercised key actions): none; observed actions never optimal on grid: none.
 
 Grid-optimal means policy-probability argmax at `gamma` with the model's habit prior `E`; best-IG means expected state information gain argmax. Ties use the deterministic lowest-index rule. This is a post-hoc diagnostic over model primitives, not a reachability claim or a quality gate; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -205,9 +205,9 @@ This model uses two of the three actions in its seed-0 rollout; the unused actio
 
 | Scale-free metric | v1 baseline | v3 refined | Change (v3 − v1) |
 | --- | ---: | ---: | ---: |
-| Normalized preference gain `PG / range(C)` | 0.219 | 0.081 | -0.138 |
-| Chosen EU quantile `(EU - min C) / range(C)` | 0.788 | 0.594 | -0.194 |
-| Preference range `max C - min C` (raw nats) | 5.000 | 5.000 | 0.000 |
+| Normalized preference gain `PG / range(C)` | 0.219 | 0.131 | -0.087 |
+| Chosen EU quantile `(EU - min C) / range(C)` | 0.788 | 0.656 | -0.132 |
+| Preference range `max C - min C` (raw nats) | 5.000 | 5.600 | +0.600 |
 
 Raw preference gain and chosen EU are in arbitrary per-model nats, and `C` ranges changed between versions (compare this model's raw and normalized values in [`evidence/normalized_metrics_summary.json`](../../evidence/normalized_metrics_summary.json)). Normalized values divide by each model's own `range(C)` so units are comparable across the corpus; see [`docs/state_contingency_analysis.md`](../../docs/state_contingency_analysis.md).
 
@@ -249,36 +249,36 @@ concrete numeric parameters (`A`, `B`, `C`, `D`, `E`) live in that file; this
 model card is the structured summary from `section.yaml`.
 
 - **Model class:** `categorical_pomdp_3x3x3`
-- **Decision maker:** A CISO or security engineering lead deciding how to evolve an enterprise cyber stack against agentic offense.
-- **Preference (`C`):** C=(-2.5, 0.0, 2.5) favors demonstrated efficacy with contained exposure over exposed gaps over unproven coverage: o2 is preferred to o1, which is preferred to o0.
-- **Dynamics (`B`):** B makes buying another tool bloat the stack and degrade tested or lean postures toward unproven coverage (columns s1 and s2 put 0.48 and 0.58 on s0). Deploying a defensive swarm spreads continuously probed outcomes across all three postures (columns s0=(0.28,0.40,0.32), s1=(0.22,0.42,0.36), s2=(0.26,0.46,0.28)), providing broad diagnostic feedback while occasionally re-exposing gaps in a lean stack. Subtracting and narrowing modestly improves a bloated stack (column s0=(0.42,0.40,0.18)), converts a continuously tested stack into a lean efficacy-proven one with probability 0.76, and over-subtracts a lean stack (column s2=(0.46,0.38,0.16)).
-- **Prior (`D`):** D=(0.60, 0.26, 0.14) starts mostly on the bloated unproven stack with smaller shares on continuous testing and lean proven efficacy, reflecting the legacy stack of overlapping tools the essay describes.
-- **Key tradeoff:** Adding tools to claim coverage versus continuously testing the stack with defensive swarms and subtracting products and connections to prove efficacy and narrow exposure; buying another tool is a deliberately dominated procurement foil.
+- **Decision maker:** A CISO or security engineering lead deciding how to evolve an enterprise cyber stack against machine-speed agentic offense by buying tools, deploying defensive swarms, or subtracting products and connections.
+- **Preference (`C`):** C = (-2.7, 0.1, 2.9) favors demonstrated efficacy with contained exposure over exposed gaps over unproven coverage: o2 most preferred, o1 next, o0 least; magnitudes reflect how dangerous unproven exposure is and how valuable demonstrated, contained efficacy is.
+- **Dynamics (`B`):** B encodes procurement bloat, swarm testing, and subtraction. u0 buy another tool bloats s0 (stays s0 0.90) and degrades tested s1 and lean s2 toward unproven coverage (s0 0.58 and 0.38). u1 deploy defensive swarm moves bloated s0 to tested s1 (0.66) and sustains tested s1 (0.74) and lean proven s2 (0.66) with continuous validation, exposing gaps without retiring tools. u2 subtract and narrow is blind from bloat (s0 0.52, s1 0.32, s2 0.16), converts tested s1 into lean proven s2 (0.82), and can over-subtract a lean s2 (s2 0.32, s1 0.44, s0 0.24).
+- **Prior (`D`):** D = (0.62, 0.25, 0.13) starts mostly on the bloated unproven stack with smaller shares on continuous testing and lean proven efficacy, reflecting the legacy stack of overlapping tools the essay describes.
+- **Key tradeoff:** Adding tools to demonstrate coverage versus measuring efficacy continuously with defensive swarms and subtracting unnecessary products and connections; subtraction is only effective once testing reveals what fails and what is redundant, while buying another tool expands attack surface and continuous testing alone does not make the stack lean.
 - **Horizon:** 12 steps
 
 ### Hidden states (`s`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Bloated unproven stack | Many overlapping tools with unmeasured efficacy and an expanded attack surface. |
-| 1 | Continuously tested stack | Defensive agents are probing and operating the stack, exposing gaps and making efficacy measurable. |
-| 2 | Lean efficacy-proven stack | Unnecessary products and connections are removed and every remaining product is justified by protection and bounded exposure. |
+| 0 | Bloated unproven stack | Many overlapping products with unmeasured efficacy, procurement-driven coverage claims, and expanded permissions and connections that increase attack surface. |
+| 1 | Continuously tested stack | Defensive agents continuously probe and operate the stack, exposing gaps, testing whether products stop attacks and contain damage, and making efficacy measurable; products are not yet retired. |
+| 2 | Lean efficacy-proven stack | Unnecessary products and connections are removed and remaining products are justified by measured protection and bounded exposure, with continuous testing sustaining efficacy. |
 
 ### Observations (`o`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Unproven coverage or expanding exposure | Coverage is claimed but system efficacy is unknown or attack surface is growing. |
-| 1 | Gaps exposed by testing | Continuous testing reveals products or paths that fail to stop attacks or over-expose the enterprise. |
-| 2 | Efficacy demonstrated and exposure contained | Products stop attacks, contain damage, close paths, and keep reach narrow. |
+| 0 | Unproven coverage or expanding exposure | Coverage is claimed but systemic efficacy is unknown or attack surface is growing; the default readout of a bloated legacy stack. |
+| 1 | Gaps exposed by testing | Continuous testing reveals products or paths that fail to stop attacks or over-expose the enterprise; exposes gaps rather than fixing them. |
+| 2 | Efficacy demonstrated and exposure contained | Products stop attacks, contain damage, close paths, and keep reach narrow; procurement dashboards can falsely suggest this from a bloated stack. |
 
 ### Actions (`u`)
 
 | Index | Name | Meaning |
 | ---: | --- | --- |
-| 0 | Buy another tool | Add another product to demonstrate coverage under the legacy procurement pattern. |
-| 1 | Deploy defensive swarm to test | Continuously probe and operate the stack with defensive agents to expose whether it works. |
-| 2 | Subtract and narrow | Retire unnecessary products, remove nonessential connections, and narrow what a compromised application can reach. |
+| 0 | Buy another tool | Add another product to demonstrate coverage under legacy procurement; bloats the stack and expands permissions and connections, degrading tested or proven postures. |
+| 1 | Deploy defensive swarm to test | Continuously probe and operate the stack with defensive agents to expose whether it works; moves a bloated stack to testing and sustains testing or proven efficacy but does not itself retire tools. |
+| 2 | Subtract and narrow | Retire unnecessary products, remove nonessential connections, and narrow what a compromised application can reach; converts tested stacks to lean proven ones but is weak from bloat and over-subtracts from lean stacks. |
 
 ## Interoperability
 
@@ -315,11 +315,10 @@ thesis if someone tested it. They are not results observed by this project.
 
 ## Assumptions and limits
 
-- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether the cyber stack will be rebuilt in 2027.
-- The model collapses procurement, continuous testing, and subtraction into three actions and represents stack efficacy with only three hidden states.
-- Buy another tool (u0) is a deliberately dominated illustrative legacy-procurement foil: it concentrates probability on unproven coverage/expanded exposure, is never optimal on the 21x21 belief simplex (grid best-EFE count 0/231), and is included to represent the procurement failure mode rather than a recommended strategy.
-- Matrix entries are illustrative priors authored for the v2/v3 Active Inference refinement, with observation noise and transition geometry specific to this idea; seeds 0-4 were checked and all pass, but the numbers are not estimates fitted to security incident data.
-- The model does not represent the adversarial arms race between offensive and defensive swarms beyond the observation and transition probabilities.
+- Coarse 3x3x3 illustrative POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether the cyber stack will be rebuilt in 2027.
+- The model collapses procurement, continuous testing, and subtraction into three actions and represents stack efficacy with only three hidden states; the adversarial arms race between offensive and defensive swarms is only represented through transition and observation probabilities.
+- Buying another tool (u0) is modeled as legacy-procurement bias misaligned with the stated preference ordering; this is an illustrative choice to represent the procurement failure mode, not a claim that additional tools never help.
+- Observation confusions (coverage dashboards suggesting efficacy from bloat, subtraction over-cutting a lean stack) and transition numbers are hand-set illustrative priors authored for the v4 situation-specific redesign, not fitted to security incident data; EU, IG, and EFE behavior is reported from generated evidence.
 
 ## Evidence
 
