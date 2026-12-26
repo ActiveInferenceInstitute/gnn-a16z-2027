@@ -14,171 +14,151 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--16
   published: '2026-12-16'
   heading: Revenue is the new pre-seed
-  excerpt: "In 2027 the first screen is traction only: the founder’s agent assembles the pitch from verified numbers, the investors’ agents rank thousands of them against their theses, and the name appears when an investor commits to a meeting."
+  excerpt: 'In 2027 the first screen is traction only: the founder’s agent assembles the pitch from verified
+    numbers, the investors’ agents rank thousands of them against their theses, and the name appears when
+    an investor commits to a meeting.'
 idea_kind: prediction
 call_to_builders: false
-thesis: >-
-  The pre-revenue seed round is disappearing: the median AI company now has paying customers
-  before it raises, and seed rounds become pricing events on revenue. Once revenue, cash,
-  ownership, and usage are verifiably readable from company systems, legacy proxies such as
-  name, school, last employer, and warm introduction lose force and the first screen becomes
-  traction only.
-request_or_prediction: >-
-  Young predicts that in 2027 the seed round becomes a pricing event on revenue, with the
-  first screen run by agents on verified numbers and the founder's name appearing only when
-  an investor commits to a meeting; pre-revenue companies move to angels, Speedrun, and
-  compute credits, with a team track verified from the repository rather than the resume.
+thesis: 'The pre-revenue seed round is disappearing: the median AI company now has paying customers before
+  it raises, and seed rounds become pricing events on revenue. Once revenue, cash, ownership, and usage
+  are verifiably readable from company systems, legacy proxies such as name, school, last employer, and
+  warm introduction lose force and the first screen becomes traction only.'
+request_or_prediction: Young predicts that in 2027 the seed round becomes a pricing event on revenue,
+  with the first screen run by agents on verified numbers and the founder's name appearing only when an
+  investor commits to a meeting; pre-revenue companies move to angels, Speedrun, and compute credits,
+  with a team track verified from the repository rather than the resume.
 mechanism:
-  - AI companies increasingly have paying customers before raising, while capital before revenue shifts to angels, Speedrun, and compute credits, shrinking the pre-revenue seed round.
-  - Revenue reads from the billing system, cash from the bank, ownership from the cap table, and usage from the product, so a company's core traction becomes machine-verifiable.
-  - Once the number is verifiable, proxy signals such as name, school, last employer, and who sent the introduction—the cheapest guess at a company nobody could yet measure—are worth less.
-  - Founder agents assemble pitches from verified numbers and investor agents rank thousands of companies against their theses, revealing the founder's name only when an investor commits to a meeting.
-  - 'Traction-only cuts both ways: founders choose investors by what those investors have verifiably done for companies like theirs, so the record matters more than the brand while investors still back people when the numbers earn the meeting.'
-bottleneck: >-
-  Making traction genuinely verifiable—reading revenue from billing, cash from the bank,
-  ownership from the cap table, and usage from the product—and building the agent-driven
-  ranking and meeting-commitment layer so that proxy signals are no longer needed for the
-  first screen, including a repository-verified team track for pre-revenue companies.
+- AI companies increasingly have paying customers before raising, while capital before revenue shifts
+  to angels, Speedrun, and compute credits, shrinking the pre-revenue seed round.
+- Revenue reads from the billing system, cash from the bank, ownership from the cap table, and usage from
+  the product, so a company's core traction becomes machine-verifiable.
+- Once the number is verifiable, proxy signals such as name, school, last employer, and who sent the introduction—the
+  cheapest guess at a company nobody could yet measure—are worth less.
+- Founder agents assemble pitches from verified numbers and investor agents rank thousands of companies
+  against their theses, revealing the founder's name only when an investor commits to a meeting.
+- 'Traction-only cuts both ways: founders choose investors by what those investors have verifiably done
+  for companies like theirs, so the record matters more than the brand while investors still back people
+  when the numbers earn the meeting.'
+bottleneck: Making traction genuinely verifiable—reading revenue from billing, cash from the bank, ownership
+  from the cap table, and usage from the product—and building the agent-driven ranking and meeting-commitment
+  layer so that proxy signals are no longer needed for the first screen, including a repository-verified
+  team track for pre-revenue companies.
 gnn_model:
   name: Traction-First Seed Screen
   model_class: categorical_pomdp_3x3x3
-  decision_maker: >-
-    A seed investor's screening agent choosing how to evaluate a company at the first screen:
-    screen on legacy proxies, verify traction numbers, or commit to a meeting or early check.
+  decision_maker: 'A seed investor''s screening agent choosing how to evaluate a company at the first
+    screen: screen on legacy proxies, verify traction numbers, or commit to a meeting or early check.'
   hidden_states:
   - index: 0
     name: Unverified proxy match
-    meaning: >-
-      The company is being evaluated through name, school, last employer, or warm introduction
-      with no verifiable traction numbers yet.
+    meaning: The company is evaluated through name, school, last employer, or warm introduction with no
+      machine-verifiable traction yet; unverified charts or pitches can make it look as if traction exists.
   - index: 1
     name: Verified traction
-    meaning: >-
-      Revenue, cash, ownership, and usage are measured from billing, bank, cap table, and
-      product systems, and the company can be ranked against theses on numbers.
+    meaning: Revenue from billing, cash from the bank, ownership from the cap table, and usage from the
+      product are measured and ranked against the investor's thesis.
   - index: 2
     name: Traction-backed commitment
-    meaning: >-
-      An investor commits to a meeting or earlier first check on the strength of verified
-      numbers, or a repository-verified team track for pre-revenue companies, and the
-      founder's name is revealed.
+    meaning: An investor commits to a meeting or earlier first check on the strength of verified numbers
+      (or a repository-verified pre-revenue team track), and the founder's name is revealed.
   observations:
   - index: 0
     name: Proxy signals only
-    meaning: >-
-      A name, school, last employer, warm introduction, or unverified pitch with no
-      machine-verifiable traction.
+    meaning: A name, school, last employer, warm introduction, or unverified pitch with no machine-verifiable
+      traction; lingering proxy chatter can also surface around a commitment (A[o0|s2]=0.18).
   - index: 1
     name: Verified traction numbers
-    meaning: >-
-      Revenue from billing, cash from the bank, ownership from the cap table, and usage from
-      the product—the hard number an introduction cannot fake.
+    meaning: Revenue, cash, ownership, and usage read directly from company systems—the hard number an
+      introduction cannot fake—though proxy matches can emit pseudo-traction noise (A[o1|s0]=0.35).
   - index: 2
     name: Traction-backed meeting or check
-    meaning: >-
-      An investor commits to a meeting or first check, the founder's name appears, and
-      verified numbers or repository-verified team evidence earned the meeting.
+    meaning: An investor commits to a meeting or first check, the founder's name appears, and verified
+      numbers earned the meeting.
   actions:
   - index: 0
     name: Screen on proxies
-    meaning: >-
-      Rank or filter companies on name, school, last employer, and who sent the introduction;
-      an illustrative dominated legacy foil.
+    meaning: Rank or filter companies on name, school, last employer, and who sent the introduction; the
+      legacy habit that keeps screening opaque and regresses verified or committed relationships, never
+      policy-argmax on the 231-point grid in this illustrative model.
   - index: 1
     name: Verify traction numbers
-    meaning: >-
-      Read revenue, cash, ownership, and usage from company systems, have the founder's agent
-      assemble the pitch from verified numbers, and rank against the thesis.
+    meaning: Read revenue, cash, ownership, and usage from company systems, have the founder's agent assemble
+      the pitch from verified numbers, and rank against the thesis; moves proxy matches into verified
+      traction and re-verifies commitments.
   - index: 2
     name: Commit to a meeting or early check
-    meaning: >-
-      Reveal the founder's name and advance the company to a meeting or earlier first check
-      where price pays for risk.
-  preference: >-
-    C=(-2.5, 0.6, 2.4) ranks a traction-backed meeting or check (o2) above verified traction
-    numbers (o1) and penalizes proxy signals only (o0): o0 < o1 < o2.
-  dynamics: >-
-    B makes proxy screening (u0) keep unverified matches in s0 (0.82); from s1 it regresses to
-    s0 (0.53) or stays in s1 (0.33), and from s2 it regresses to s0 (0.35) or s1 (0.45).
-    Verifying traction (u1) uses spread, probe-like transitions: from s0 it moves 0.50 to
-    verified traction with nonzero mass on every state, from s1 it keeps 0.43 in s1 and 0.42
-    in s2, and from s2 it re-verifies toward verified traction (0.62 in s1) while sustaining
-    commitment (0.30 in s2). Committing to a meeting or early check (u2) stalls from s0 (0.62
-    back to s0), converts verified traction into commitment (0.80 to s2), and repeated
-    commitment without fresh verification erodes commitment back toward verified traction
-    (0.67 to s1).
-  prior: >-
-    D=(0.76, 0.17, 0.07) starts with most mass on the unverified proxy state and meaningful
-    uncertainty, reflecting the essay's account of today's seed screen as name-, school-,
-    employer-, and intro-driven.
-  key_tradeoff: >-
-    Legacy proxy screening is cheap but unmeasured and pragmatically dominated in this model;
-    verifying traction is the most informative action and earns the meeting, while committing
-    before verification stalls and repeated commitment without fresh verification erodes
-    commitment back toward verified traction. u0 is a deliberate illustrative foil: it is
-    never EFE-optimal on the 21x21 belief simplex (0/231).
+    meaning: Reveal the founder's name and advance the company to a meeting or earlier first check; converts
+      verified traction into commitment, but is premature from proxies and erodes back toward verified
+      traction under repeated meeting commitments.
+  preference: 'C=(-2.2, 0.2, 2.8) ranks a traction-backed meeting or check (o2) far above verified traction
+    numbers (o1) and penalizes proxy signals only (o0): o0 < o1 < o2. Verified numbers are valued modestly
+    on their own because the essay''s endpoint is earning the meeting or check, not merely measuring the
+    company.'
+  dynamics: B separates verification, commitment, and legacy proxy regression. Proxy screening (u0) keeps
+    unverified proxy matches in s0 (0.86) and regresses verified traction (0.54 to s0, 0.34 s1) or commitments
+    (0.38 to s0, 0.42 to s1, 0.20 s2). Verifying traction (u1) converts proxy matches to verified traction
+    (0.63 to s1, 0.17 to s2), sustains verified traction (0.58 s1, 0.36 s2), and re-verifies commitments
+    with diligence churn (0.48 s2, 0.44 s1, 0.08 s0 from s2). Committing to a meeting or early check (u2)
+    stalls from s0 (0.68 stays proxy), converts verified traction into commitment (0.73 to s2, 0.22 s1),
+    and repeated commitments without fresh verification erode commitment back toward verified traction
+    (0.44 to s1, 0.50 s2, 0.06 s0 from s2).
+  prior: D=(0.79, 0.14, 0.07) starts mostly on the unverified proxy state with meaningful uncertainty,
+    reflecting the essay's account of today's seed screen as name-, school-, employer-, and introduction-driven.
+  key_tradeoff: 'Legacy proxy screening is cheap and habitually familiar (E[u0]=0.67) but unverifiable:
+    it regresses verified and committed relationships and is never policy-argmax on the 231-point grid.
+    Verifying traction is the entry move from proxy matches (policy-argmax on 144 of 231 grid beliefs)
+    and the refresh move after commitment, while committing to a meeting or early check is the conversion
+    move from verified traction (87 of 231) that stalls from proxies and erodes back toward verified traction
+    under repetition. The investor''s agent must infer whether the relationship rests on proxies, verified
+    numbers, or a commitment before choosing.'
   horizon: 14
 active_inference:
-  inference_problem: >-
-    A seed investor's screening agent cannot directly observe whether a company is only a proxy
-    match built on name, school, employer, or introduction, has verified traction measurable
-    from billing, bank, cap table, and product usage, or has earned a traction-backed meeting or
-    check; proxy signals and traction readouts are noisy (o0, o1, o2), so the basis of the
-    screen must be inferred.
-  epistemic_value: >-
-    Verifying traction numbers (u1) has the highest mean state information gain over the 21x21
-    belief simplex (mean IG 0.397) and is IG-maximal at the prior D, at pure proxy and
-    verified-traction states, and in 186/231 grid beliefs, because its mixed transitions keep
-    predicted state mass across the proxy, verified-traction, and commitment states that the
-    sharp traction likelihood distinguishes. Committing (u2) is IG-optimal on 41/231 grid
-    beliefs; proxy screening (u0) is IG-optimal on 4/231 (including pure commitment) but is
-    never EFE-optimal.
-  pragmatic_value: >-
-    C=(-2.5, 0.6, 2.4) prefers a traction-backed meeting or check (o2) over verified traction
-    numbers (o1) and penalizes proxy signals only (o0). Verification moves proxy matches into
-    verified traction, committing converts verified traction into a traction-backed meeting,
-    and re-verification sustains commitment, whereas repeated commitment without fresh
-    verification erodes back toward verified traction and proxy screening stays opaque.
-  policy_reading: >-
-    The intended screen verifies traction (u1) whenever belief is proxy-based or commitment
-    needs refreshing, commits to a meeting or early check (u2) when verified traction is
-    inferred, and leaves proxy screening (u0) as a dominated legacy foil. The seed-0 run
-    produced [1,1,1,2,1,1,1,2,1,2,2,1,2,1] (9 verification steps, 5 commitments, max share
-    0.643, policy entropy 0.06); switches are belief-driven responses to noisy proxy/traction
-    observations, not mechanical alternation, and u0 never appears because it is EFE-dominated
-    on the 231-point grid. Worst single-action share across seeds 0-4 is 0.643.
+  inference_problem: A seed investor's screening agent cannot directly observe whether a company is an
+    unverified proxy match (s0), has verified traction measurable from billing, bank, cap table, and product
+    usage (s1), or has earned a traction-backed meeting or check (s2). Proxy matches frequently emit pseudo-traction
+    readouts (o1 0.35 from s0) that can be mistaken for real numbers, verified traction reads sharply
+    (o1 0.84 from s1) with some hidden-system proxy noise (o0 0.08), and commitments report ongoing metrics
+    with proxy chatter (o1 0.19, o0 0.18 from s2), so the screening basis must be inferred.
+  epistemic_value: Verifying traction (u1) and committing (u2) both spread predicted state mass across
+    states that the likelihood distinguishes. Over the 231-point grid at gamma 16, policy argmax splits
+    u0 0, u1 144, u2 87; mean IG is 0.202 for u0, 0.259 for u1, 0.257 for u2; IG-maximal counts are u0
+    0, u1 101, u2 130. At the prior D the policy posterior is (0.000, 1.000, 0.000).
+  pragmatic_value: C=(-2.2, 0.2, 2.8) prefers a traction-backed meeting or check (o2) over verified traction
+    numbers (o1) and penalizes proxy signals only (o0). Verification moves proxy matches into verified
+    traction (0.63 from s0) and sustains verified traction (0.58 s1), committing converts verified traction
+    into a meeting or check (0.73 to s2), and re-verification sustains commitments; proxy screening keeps
+    or regresses the screen toward opaque proxies, and premature or repeated commitment stalls or erodes.
+  policy_reading: 'Design intent: verify traction (u1) while the screen is proxy-based or a commitment
+    needs diligence refresh, commit to a meeting or early check (u2) once verified traction is inferred,
+    and treat proxy screening (u0) as a legacy habit (never policy-argmax on the 231-point grid; policy
+    argmax: u1 144, u2 87, u0 0). On seed 0 the realized action sequence is [1,1,2,1,2,1,1,1,2,2,1,2,1,2],
+    counts u0=0, u1=8, u2=6 (max share 0.571, preference gain +0.730, mean chosen IG 0.253, observation
+    trace 00122000210122); switches follow noisy proxy, traction, and commitment readouts.'
 interoperability:
   consumes:
   - port: verified_traction_metrics
     semantic_type: evidence
-    description: >-
-      Machine-verifiable revenue from billing, cash from the bank, ownership from the cap
-      table, and usage from the product.
+    description: Machine-verifiable revenue from billing, cash from the bank, ownership from the cap table,
+      and usage from the product.
   - port: proxy_and_intro_signal
     semantic_type: information
-    description: >-
-      Legacy proxy signals such as name, school, last employer, and who sent the
-      introduction.
+    description: Legacy proxy signals such as name, school, last employer, and who sent the introduction.
   exposes:
   - port: first_screen_decision
     semantic_type: option
-    description: >-
-      The chosen screen action (proxies, verify numbers, or commit to a meeting or check) for
+    description: The chosen screen action (proxies, verify numbers, or commit to a meeting or check) for
       downstream diligence and pricing models.
   - port: traction_rank_outcome
     semantic_type: outcome
-    description: >-
-      Whether a company reached verified traction or a traction-backed meeting or check, as
+    description: Whether a company reached verified traction or a traction-backed meeting or check, as
       an observation for portfolio and fund models.
 evaluation:
-  success_signal: >-
-    If tested, seed investors who screen first on verified traction would select
-    better-performing companies than proxy-based screens, and founders would increasingly
-    raise with paying customers and verifiable metrics attached.
-  failure_signal: >-
-    Proxy signals and warm introductions would continue to predict seed outcomes as well as
-    or better than verified traction, or founders with paying customers would still raise
-    primarily through introductions.
+  success_signal: If tested, seed investors who screen first on verified traction would select better-performing
+    companies than proxy-based screens, and founders would increasingly raise with paying customers and
+    verifiable metrics attached.
+  failure_signal: Proxy signals and warm introductions would continue to predict seed outcomes as well
+    as or better than verified traction, or founders with paying customers would still raise primarily
+    through introductions.
   observable_metrics:
   - share of seed rounds raised by companies with paying customers or verified revenue
   - share of first screens based on verified numbers versus name, school, employer, or introduction
@@ -186,23 +166,18 @@ evaluation:
   - predictive power of verified traction versus proxy signals for subsequent company outcomes
   - time and cost for a founder agent to assemble a verified pitch
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay;
-    it is not an empirical forecasting model or an investment model.
-  - >-
-    The model collapses the essay's multiple data sources and both sides of the market
-    (founder agents and investor agents) into three screening actions and three latent states.
-  - >-
-    Matrix entries are illustrative priors chosen to encode the essay's qualitative claims and
-    were re-authored in v3 with model-specific A/B dynamics and v2 Active Inference terms;
-    they are not estimates fitted to venture return or fundraising data.
-  - >-
-    Proxy screening (u0) is a deliberate illustrative foil: it is never EFE-optimal on the
-    21x21 belief simplex and is not selected on the seed-0 rollout. The model's sharp o1
-    likelihood for verified traction is a simplifying modeling choice that makes verification
-    the highest-information action, not an empirical claim about verification accuracy.
-  - >-
-    Seeds 0-4 were checked at horizon 14 and gamma 16, and the seed-0 rollout is one seeded
-    draw rather than a unique optimum. The essay's anecdotal observations—unnamed growth
-    charts drawing DMs and traction blurbs moving intro rates at Speedrun—are cited as
-    motivation, not treated as fitted parameters.
+- This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not
+  an empirical forecasting model or an investment model.
+- The model collapses the essay's multiple data sources and both sides of the market (founder agents and
+  investor agents) into three screening actions and three latent states.
+- Matrix entries are illustrative priors chosen to encode the essay's qualitative mechanism; they are
+  not estimates fitted to venture return or fundraising data. Pseudo-traction noise from proxy matches
+  (A[o1|s0]=0.35), sharp verified-traction readout (A[o1|s1]=0.84), and lingering proxy chatter around
+  commitments (A[o0|s2]=0.18) are simplifying illustrative choices, not empirical accuracy claims.
+- Proxy screening (u0) is a deliberately disfavored legacy habit in this illustrative model and is never
+  policy-argmax on the 231-point grid; commitment from s2 can sustain or erode back to verified traction
+  (0.50 vs 0.44) to reflect repeated meetings without fresh diligence.
+- Seeds 0-4 are checked at horizon 14 and gamma 16; the seed-0 rollout is one seeded draw, not a unique
+  optimum. The essay's anecdotal observations—unnamed growth charts drawing DMs and traction blurbs moving
+  intro rates at Speedrun—are cited as motivation, not fitted parameters; t=0/t=1 worked values are generated
+  under evidence/worked_examples/M34.json.

@@ -14,117 +14,61 @@ source:
   anchor: https://www.a16z.news/i/229501557/tom-hollands-new-media-cracks-in-the-scientific-paradigm-begin-to-show
   published: '2026-12-16'
   heading: 'Tom Hollands, New Media: Cracks in the scientific paradigm begin to show'
-  excerpt: 'I think 2027 will be the year cracks in the current scientific paradigm begin to show.'
+  excerpt: I think 2027 will be the year cracks in the current scientific paradigm begin to show.
 idea_kind: prediction
 call_to_builders: false
-thesis: >-
-  The current scientific paradigm of the Standard Model, general relativity, and a
-  reductionist outlook has passed exacting tests but does not fit into one complete
-  account of nature, and in 2027 unusual claims will become firm experimental
-  results through independent replication and force new theories.
-request_or_prediction: >-
-  Hollands predicts that in 2027 some observations now dismissed as fringe will be
-  independently replicated, draw serious scientific and media attention, and resist
-  existing explanations, beginning a paradigm shift like the one special relativity
-  brought about.
+thesis: The current scientific paradigm of the Standard Model, general relativity, and a reductionist outlook has passed exacting tests but does not fit into one complete account of nature, and in 2027 unusual claims will become firm experimental results through independent replication and force new theories.
+request_or_prediction: Hollands predicts that in 2027 some observations now dismissed as fringe will be independently replicated, draw serious scientific and media attention, and resist existing explanations, beginning a paradigm shift like the one special relativity brought about.
 mechanism:
-  - The current paradigm combines the Standard Model and general relativity with a reductionist outlook yet leaves empirical data unreconciled with theory.
-  - Clues come from observations now dismissed as fringe, such as candidate flashes in pre-Sputnik sky photographs, the Baltic Sea anomaly, and reported telepathy involving nonspeaking autistic people.
-  - Independent replication turns some unusual claims into firm experimental results.
-  - Replicated results that resist existing explanations draw serious attention and force new theories to account for them, starting a paradigm shift.
-bottleneck: >-
-  The binding constraint is independent replication: unusual claims remain fringe
-  until multiple independent experiments confirm them as firm results, and only then
-  can they resist existing explanations and force theoretical revision.
+- The current paradigm combines the Standard Model and general relativity with a reductionist outlook yet leaves empirical data unreconciled with theory.
+- Clues come from observations now dismissed as fringe, such as candidate flashes in pre-Sputnik sky photographs, the Baltic Sea anomaly, and reported telepathy involving nonspeaking autistic people.
+- Independent replication turns some unusual claims into firm experimental results.
+- Replicated results that resist existing explanations draw serious attention and force new theories to account for them, starting a paradigm shift.
+bottleneck: 'The binding constraint is independent replication: unusual claims remain fringe until multiple independent experiments confirm them as firm results, and only then can they resist existing explanations and force theoretical revision.'
 gnn_model:
   name: Anomaly-Replication Paradigm Probe
   model_class: categorical_pomdp_3x3x3
-  decision_maker: A scientific community lead or research program director deciding how to treat an anomalous observation.
+  decision_maker: A scientific community lead or research program director deciding how to treat an anomalous observation that current scientific theory cannot explain.
   hidden_states:
   - index: 0
     name: Dismissed fringe anomaly
-    meaning: The observation is treated as noise or artifact outside the current scientific paradigm.
+    meaning: The observation is treated as noise or artifact outside the current paradigm; occasional positive reports can look like early replication.
   - index: 1
     name: Independently replicated result
-    meaning: The unusual claim has survived independent replication but still resists existing explanation.
+    meaning: The unusual claim has survived independent replication and resists existing explanation, but replication remains contested and has not yet forced a paradigm crack.
   - index: 2
     name: Paradigm-crack anomaly
-    meaning: The replicated result forces theory revision and draws serious scientific and media attention.
+    meaning: Replicated results resist existing explanations, draw serious scientific and media attention, and force theory revision; the crack remains contested and is read as ongoing replication.
   observations:
   - index: 0
     name: Dismissible anomaly
-    meaning: A single-lab, low-credibility, or artifact-consistent report that the paradigm can dismiss.
+    meaning: A single-lab, low-credibility, or artifact-consistent report that the paradigm can dismiss; can also arise from failed replications in s1.
   - index: 1
     name: Replication in progress
-    meaning: Independent groups are attempting replication with partial or mixed signal.
+    meaning: Independent groups are attempting replication with partial or mixed signal; persists at s2 because replication remains contested and theory work reopens questions.
   - index: 2
     name: Firm replicated result
-    meaning: Independent replication confirms a result that existing theory cannot explain.
+    meaning: Independent replication confirms a result existing theory cannot explain; can be noisily suggested by fringe reports.
   actions:
   - index: 0
     name: Dismiss as fringe
-    meaning: Treat the claim as noise and allocate no replication or theory resources to it.
+    meaning: Treat the claim as noise and allocate no replication or theory resources; collapses all states toward dismissed fringe and represents paradigm-protective bias.
   - index: 1
     name: Attempt independent replication
-    meaning: Run independent experiments to test whether the unusual claim is real.
+    meaning: Run independent experiments to test whether the unusual claim is real; central probe that turns fringe into replicated results and reopens contestation at an established crack.
   - index: 2
     name: Seek theoretical reconciliation
-    meaning: Try to explain the anomaly within existing theory or build a new theory that accounts for it.
-  preference: >-
-    C=(-2.2, 0.4, 2.2) favors firm replicated anomalies over replication in progress
-    over dismissible anomalies: o2 (firm replicated result) is preferred to o1
-    (replication in progress), which is preferred to o0 (dismissible anomaly).
-  dynamics: >-
-    B makes dismissal collapse every state toward dismissed fringe (columns s0, s1,
-    s2 reach s0 at 0.88, 0.60, and 0.50). Independent replication spreads outcomes
-    across all three statuses (columns s0=(0.34,0.36,0.30), s1=(0.24,0.40,0.36),
-    s2=(0.14,0.56,0.30)), and on an established crack it often reopens the
-    replicated-result state s1. Theoretical reconciliation is weak on dismissed
-    fringe (s0=0.42), converts a replicated result into a paradigm crack with
-    probability 0.76, and on an established crack mostly falls back to fringe or
-    replicated states (column s2=(0.36,0.48,0.16)).
-  prior: >-
-    D=(0.64, 0.24, 0.12) starts mostly on the dismissed-fringe state with smaller
-    mass on independently replicated results and paradigm cracks, reflecting that
-    the essay's candidate clues are currently dismissed as fringe.
-  key_tradeoff: >-
-    Dismissing unusual claims to protect normal science versus spending resources on
-    independent replication and theory work that could expose a paradigm crack;
-    dismissal is retained as an illustrative dominated status-quo foil.
+    meaning: Try to explain the anomaly within existing theory or build a new theory; crystallizes a paradigm crack from replicated results but is speculative from fringe and can normalize or backslide an established crack.
+  preference: 'C = (-2.8, 0.35, 2.6) favors firm replicated results over replication in progress over dismissible anomalies: o2 most preferred, o1 next, o0 least; asymmetric magnitudes reflect the high cost of dismissing a real anomaly and the value of firm replicated results.'
+  dynamics: B encodes dismissal, replication, and theory mechanisms. u0 dismissal collapses every state toward dismissed fringe (s0 to s0 0.86; s1 to s0 0.58; s2 to s0 0.46). u1 independent replication moves fringe s0 toward ongoing replication (0.50), firm results (0.16), and failed replication (0.34); strengthens replicated s1 into a crack (0.46) while staying contested (0.44); and at crack s2 reopens contestation (s1 0.54, s2 0.30, s0 0.16). u2 theoretical reconciliation is speculative from s0 (s0 0.48, s1 0.34, s2 0.18), crystallizes a crack from replicated s1 (s2 0.68), and from crack s2 backslides or domesticates the anomaly (s1 0.46, s2 0.32, s0 0.22).
+  prior: D = (0.70, 0.21, 0.09) starts mostly on the dismissed-fringe state with smaller replicated and crack mass, reflecting that the essay's candidate clues are currently dismissed as fringe.
+  key_tradeoff: Protecting normal science by dismissing unusual claims versus spending resources on independent replication and theory work; replication is the binding constraint that turns fringe claims into firm results, and theory work only converts a replicated result into a paradigm crack when evidence already exists, while trying to reconcile an established crack can backslide.
   horizon: 20
 active_inference:
-  inference_problem: >-
-    The research lead must infer the epistemic status of an anomalous claim:
-    whether it is a dismissible fringe anomaly, an independently replicated result,
-    or a paradigm-crack anomaly that resists existing theory. Evidence is noisy and
-    mixed, so the status must be inferred from partial replication signals rather
-    than observed directly.
-  epistemic_value: >-
-    Independent replication (u1) is IG-maximal at pure fringe s0 (0.349) and pure
-    replicated-result s1 (0.333), wins IG on 86 of 231 belief-simplex grid points,
-    and has mean IG 0.322, essentially tied with theoretical reconciliation u2
-    (0.324) while clearly above dominated dismissal u0 (0.248). On mixed beliefs u2
-    is slightly more informative on average because attempting reconciliation can
-    reveal whether a claim resists existing theory; at pure crack s2 the IG maximum
-    is actually u0 (0.315), but u0 is pragmatically dominated and u1 is chosen on
-    expected utility (0.430 versus -0.153 for u2) plus strong IG (0.268).
-  pragmatic_value: >-
-    C=(-2.2, 0.4, 2.2) prefers firm replicated results (o2) over replication in
-    progress (o1) over dismissible anomalies (o0). Replication moves a fringe claim
-    into replicated or crack outcomes (s2=0.30 from s0), theoretical reconciliation
-    converts a replicated result into a paradigm crack with probability 0.76, and
-    dismissal drives almost all mass to o0 (s0=0.88 from s0), making u0 dominated.
-  policy_reading: >-
-    Design intent: replicate at pure fringe s0 (p=0.998), seek theoretical
-    reconciliation at pure replicated-result s1 (p=1.000), and continue confirming a
-    paradigm crack with replication at pure s2 (p=1.000); dismiss as fringe (u0) is
-    a deliberately dominated illustrative status-quo foil that is never optimal on
-    the 21x21 grid and is not selected in any seed-0-4 rollout. On the seed-0
-    20-step rollout u1=12 and u2=8 (linear max share 0.60), switching as noisy
-    observations move the belief between replicated-results and crack states; across
-    seeds 0-4 counts are [0,12,8], [0,13,7], [0,11,9], [0,12,8], [0,11,9], all runs
-    pass the recorded criteria with max share <=0.65, and seed-0 top-versus-second
-    policy margins are at least 0.60.
+  inference_problem: The research lead must infer whether an anomalous claim is a dismissed fringe anomaly s0, an independently replicated result s1, or a paradigm-crack anomaly s2. Status is hidden because fringe reports can look positive, failed replications look dismissible, and even an established crack remains contested and reads as replication in progress.
+  epistemic_value: 'Independent replication (u1) is the central probe: from fringe s0 it spreads outcomes across failed, ongoing, and firm results, reducing uncertainty about whether a claim is real; theory work (u2) is more diagnostic once a replicated result s1 exists because it tests whether the finding resists existing explanation. Dismissing (u0) collapses to the least-preferred observation and provides little resolving evidence; exact IG values depend on the committed priors and are generated in evidence.'
+  pragmatic_value: C = (-2.8, 0.35, 2.6) prefers firm replicated results o2 over replication in progress o1 over dismissible anomalies o0. Replication moves fringe s0 toward ongoing and firm results (s1 0.50, s2 0.16), theory work converts replicated s1 into a crack s2 0.68, and dismissal drives mass to o0 (s0 0.86 from s0, 0.58 from s1); further replication at s2 reopens contestation (s1 0.54).
+  policy_reading: 'Design intent: independently replicate (u1) when belief favors dismissed fringe s0, seek theoretical reconciliation (u2) when a replicated result s1 appears, and return to replication (u1) to sustain a contested paradigm crack s2 rather than letting theory work domesticate it; dismissing as fringe (u0) is modeled as paradigm-protective bias misaligned with the preference ordering. Noisy replication signals switch belief between s1 and s2; exact rollout traces and threshold metrics are generated by the evidence pipeline.'
 interoperability:
   consumes:
   - port: anomaly_claim_signal
@@ -141,36 +85,15 @@ interoperability:
     semantic_type: state
     description: A signal that a replicated anomaly resists existing explanations and demands theoretical revision.
 evaluation:
-  success_signal: >-
-    In 2027 several previously fringe claims are independently replicated, attract
-    serious scientific and media attention, and resist existing explanations enough
-    that new theoretical work is forced to account for them.
-  failure_signal: >-
-    Unusual claims fail independent replication or remain dismissed without rigorous
-    tests, and no replicated anomaly resists the existing paradigm.
+  success_signal: In 2027 several previously fringe claims are independently replicated, attract serious scientific and media attention, and resist existing explanations enough that new theoretical work is forced to account for them.
+  failure_signal: Unusual claims fail independent replication or remain dismissed without rigorous tests, and no replicated anomaly resists the existing paradigm.
   observable_metrics:
   - number of fringe claims that pass independent replication
   - number of independent groups attempting replication
   - scientific and media attention devoted to replicated anomalies
   - number of new theoretical proposals that account for anomalies
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
-    the essay; it is not an empirical forecast or a test of whether a paradigm shift
-    will occur in 2027.
-  - >-
-    The model treats the specific fringe examples named in the essay only as generic
-    anomalies and does not evaluate their scientific merit.
-  - >-
-    Dismiss as fringe (u0) is a deliberately dominated illustrative status-quo foil:
-    it concentrates probability on the least-preferred observation and is never
-    optimal on the 21x21 belief simplex (grid best-EFE count 0/231). It is included
-    to represent paradigm-protective dismissal bias, not as a recommended strategy.
-  - >-
-    Matrix entries are illustrative priors authored for the v2/v3 Active Inference
-    refinement, with observation noise and transition geometry specific to this
-    idea; seeds 0-4 were checked and all pass, but the numbers are not fitted to
-    scientific replication data.
-  - >-
-    The model collapses a complex social process of scientific attention and theory
-    change into three hidden states and three actions.
+- Coarse 3x3x3 illustrative POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether a paradigm shift will occur in 2027.
+- The specific fringe examples named in the essay only appear as generic anomalies and their scientific merit is not evaluated; the model collapses a complex social process of scientific attention and theory change into three hidden states and three actions.
+- Dismissing as fringe (u0) is modeled as paradigm-protective bias misaligned with the stated preference ordering; this is an illustrative choice to represent dismissal inertia, not a claim that dismissal has no role in normal science.
+- Observation confusions (contested replication persisting at a crack, noisy positive fringe reports) and transition numbers are hand-set illustrative priors authored for the v4 situation-specific redesign, not fitted to scientific replication data; EU, IG, and EFE behavior is reported from generated evidence.

@@ -14,88 +14,159 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--21
   published: '2026-12-16'
   heading: From your imagination to real products almost instantly with AI
-  excerpt: The AI can turn it into the actual patterns, supplies needed, and route your idea to the right factory to get it made and shipped to you quickly.
+  excerpt: The AI can turn it into the actual patterns, supplies needed, and route your idea to the right
+    factory to get it made and shipped to you quickly.
 idea_kind: prediction
 call_to_builders: false
-thesis: AI is moving product creation beyond fast fashion and just-in-time bulk inventory toward on-demand, one-of-a-kind physical goods that consumers imagine, customize, and order directly.
-request_or_prediction: The contributor predicts that in 2027 AI will extend from visual and audio ideation into physical products such as clothing, home goods, and accessories, turning a consumer's imagined design into patterns, supplies, factory routing, and quick shipment.
+thesis: AI is moving product creation beyond fast fashion and just-in-time bulk inventory toward on-demand,
+  one-of-a-kind physical goods that consumers imagine, customize, and order directly.
+request_or_prediction: The contributor predicts that in 2027 AI will extend from visual and audio ideation
+  into physical products such as clothing, home goods, and accessories, turning a consumer's imagined
+  design into patterns, supplies, factory routing, and quick shipment.
 mechanism:
-- A consumer imagines a new product and uses AI to visualize, customize, and adjust it until the design is just right.
-- Once ordered, AI translates the design into actual patterns and supplies needed for production rather than relying on a pre-designed catalog.
+- A consumer imagines a new product and uses AI to visualize, customize, and adjust it until the design
+  is just right.
+- Once ordered, AI translates the design into actual patterns and supplies needed for production rather
+  than relying on a pre-designed catalog.
 - The AI routes the idea to the right factory to have it made and shipped quickly.
-- Because every order can be generated from the customer's own design, the resulting market offers infinite options where each item is one-of-a-kind.
-bottleneck: 'Bridging the gap from AI-generated visualization to physical production: turning a customized idea into correct patterns, supplies, and factory routing while still getting the one-of-a-kind product made and shipped quickly.'
+- Because every order can be generated from the customer's own design, the resulting market offers infinite
+  options where each item is one-of-a-kind.
+bottleneck: 'Bridging the gap from AI-generated visualization to physical production: turning a customized
+  idea into correct patterns, supplies, and factory routing while still getting the one-of-a-kind product
+  made and shipped quickly.'
 gnn_model:
   name: Imagine-to-Make Custom Product
   model_class: categorical_pomdp_3x3x3
-  decision_maker: A shopper-creator deciding whether to fall back on an in-stock mass-produced item, iterate on a custom design with AI, or order a one-of-a-kind product to be made and shipped.
+  decision_maker: A shopper-creator deciding whether to fall back on an in-stock mass-produced item, iterate
+    on a custom design with AI, or order a one-of-a-kind product to be made and shipped.
   hidden_states:
   - index: 0
     name: Vague or generic product
-    meaning: The idea is still unformed or defaults to a mass-produced product designed by someone else, made in bulk, and held in inventory.
+    meaning: The idea is still unformed or defaults to a mass-produced product designed by someone else,
+      made in bulk, and held in inventory; slick AI visuals can make it look closer to buildable than
+      it is.
   - index: 1
     name: Refined custom design
-    meaning: AI visualization and customization have converged on a specific design that is close to a buildable production specification.
+    meaning: AI visualization and customization have converged on a specific design close to a buildable
+      production specification, though factory routing and supply feasibility are not yet proven.
   - index: 2
     name: Realized one-of-a-kind product
-    meaning: Patterns, supplies, and factory routing are matched and the custom physical product is made and shipped to the customer.
+    meaning: Patterns, supplies, and factory routing are matched and the custom physical product is made
+      and shipped to the customer.
   observations:
   - index: 0
     name: Generic or stalled outcome
-    meaning: The item looks generic or misrouted, the design does not translate into production, or making and shipping stall.
+    meaning: The item looks generic or misrouted, the design does not translate into production, or making
+      and shipping stall; a delivery glitch can also look stalled (A[o0|s2]=0.14).
   - index: 1
     name: Fitting design preview
-    meaning: The AI-generated visualization or adjustment looks right to the consumer but no physical one-of-a-kind product has yet been delivered.
+    meaning: The AI-generated visualization or adjustment looks right to the consumer but no physical
+      one-of-a-kind product has yet been delivered; a slick render of a vague idea can imitate this (A[o1|s0]=0.26)
+      and delivery tracking can look preview-like (A[o1|s2]=0.22).
   - index: 2
     name: Custom product delivered
     meaning: A one-of-a-kind physical product matching the imagined design arrives quickly after ordering.
   actions:
   - index: 0
     name: Pick in-stock mass-produced item
-    meaning: Choose an existing product designed by someone else that is made in bulk and already held in inventory.
+    meaning: Choose an existing product designed by someone else that is made in bulk and already held
+      in inventory; the incumbent habit that keeps or pulls products back to generic bulk supply.
   - index: 1
     name: Visualize and customize with AI
-    meaning: Generate, adjust, and refine the imagined product design with AI until it looks right.
+    meaning: Generate, adjust, and refine the imagined product design with AI until it looks right; turns
+      vague ideas into refined designs, iterates on designs, and begins a fresh iteration after delivery.
   - index: 2
     name: Order custom make
-    meaning: Send the refined design for pattern and supply generation, factory routing, making, and quick shipment.
-  preference: C=(-2.3, 0.40, 2.4) puts a delivered custom product (o2) first, a fitting design preview (o1) second, and a generic or stalled outcome (o0) last.
-  dynamics: B models a design-iteration loop with remakes. Picking in stock (u0) keeps vague supply generic and pulls refined or realized states back toward bulk generic outcomes. Customizing with AI (u1) moves vague s0 into refined design s1 (0.56), iterates on s1 (0.84 stays refined), and begins a fresh iteration from a realized product s2 (0.58 back to s1, 0.26 to vague s0). Ordering a custom make (u2) mostly stalls from vague s0 (0.66 stays vague), converts refined s1 to realized s2 with remake risk (0.55 to s2, 0.25 stays refined, 0.20 to vague s0), and from realized s2 sustains delivery only partially (0.42) while resetting much of the pipeline to vague s0 (0.52) or refined s1 (0.06) for another item.
-  prior: D=(0.70, 0.21, 0.09) starts mostly vague or generic, reflecting the essay's point that most goods are still bulk in-stock items designed by someone else, while leaving meaningful mass on refined and realized states so design readiness must be inferred from previews and deliveries.
-  key_tradeoff: Customization is the EFE-optimal entry move from vague design beliefs (63 of 231 grid beliefs; IG 0.167 versus 0.162 for ordering at pure s0), while ordering is EFE-optimal over refined/realized beliefs (168 of 231) and is the IG-maximal action across almost the whole simplex (230 of 231; IG 0.283 at s2). Ordering from a realized state is intentionally soft (policy 0.647 versus 0.353 for customization at one-hot s2 because a new order or variant can re-enter the design pipeline), while picking in stock u0 is a deliberately dominated incumbent foil.
+    meaning: Send the refined design for pattern and supply generation, factory routing, making, and quick
+      shipment; converts refined designs into realized products, mostly stalls from vague ideas, and remake-resets
+      when repeated after delivery.
+  preference: 'C=(-1.9, 0.6, 2.7) puts a delivered custom product (o2) first, a fitting design preview
+    (o1) second, and a generic or stalled outcome (o0) last: o0 < o1 < o2. A fitting preview is worth
+    something because design progress is real, but only delivery realizes the one-of-a-kind product.'
+  dynamics: B models a design-iteration and remake loop. Picking in stock (u0) keeps vague supply generic
+    (0.88 from s0), pulls refined designs back toward bulk generic (0.54 s0, 0.34 s1), and replaces realized
+    products with bulk supply (0.38 s0, 0.44 s1, 0.18 s2 from s2). Customizing with AI (u1) moves vague
+    s0 into refined design (0.60 to s1, 0.12 s2), iterates on s1 (0.68 s1, 0.22 s2), and begins a fresh
+    iteration after delivery from s2 (0.58 s1, 0.22 s2, 0.20 s0). Ordering a custom make (u2) mostly stalls
+    from vague s0 (0.76 s0, 0.16 s1, 0.08 s2), converts refined s1 to realized s2 with remake risk (0.58
+    s2, 0.26 s1, 0.16 s0), and remake-resets from s2 under repeated ordering without a new design (0.60
+    s1, 0.26 s0, 0.14 s2).
+  prior: D=(0.73, 0.20, 0.07) starts mostly vague or generic, reflecting the essay's point that most goods
+    are still bulk in-stock items designed by someone else, while leaving meaningful mass on refined and
+    realized states so design readiness must be inferred from previews and deliveries.
+  key_tradeoff: 'Picking in stock is habitual (E[u0]=0.62) and safe but keeps or pulls products back to
+    bulk generic supply; customizing with AI is the design-iteration move from vague ideas and the way
+    to start the next item after delivery; ordering is the conversion move from a refined design to a
+    realized product, but mostly stalls from vague ideas and remake-resets after delivery. Because renders
+    can look buildable before production is feasible (A[o1|s0]=0.26) and delivery glitches can look stalled
+    or preview-like, production readiness must be inferred; u0 is a deliberately disfavored incumbent
+    habit (never policy-argmax on the 231-point grid; policy argmax: u1 154, u2 77, u0 0).'
   horizon: 10
 active_inference:
-  inference_problem: The shopper-creator cannot directly observe whether the product is still a vague or generic idea s0, a refined custom design s1, or a realized one-of-a-kind product s2; design previews, delivery notices, and stalls are noisy observations o0/o1/o2, and a delivered product can briefly look delayed, so production progress must be inferred before choosing whether to customize or order.
-  epistemic_value: Ordering custom make is the IG-maximal action across almost the entire belief simplex (230 of 231 grid beliefs; one-hot IG 0.256 at s1 and 0.283 at s2) because routing and delivery outcomes distinguish realized from refined or stalled states. Customization is only marginally more informative at the pure vague corner (IG 0.167 versus 0.162 at s0) and one grid belief is IG-optimal for customization; in-stock purchasing is never IG-optimal and is a deliberately dominated foil.
-  pragmatic_value: C ranks delivered custom product o2 above fitting design preview o1 above generic or stalled outcome o0. Customization moves vague s0 to refined s1 (0.56) and iterates on s1, ordering converts refined s1 into realized s2 (0.55) with remake or backtrack risk, and picking in stock u0 keeps the product generic; the policy refines while design readiness is vague and orders once a fitting preview makes refined s1 plausible.
-  policy_reading: 'Design intent: customize while the design is vague or a new iteration starts, order once a refined preview is credible, and return to customization after a stall, remake, or reset following delivery; picking in stock u0 is a deliberately dominated foil. Observed seed-0 rollout: actions [1,2,2,2,2,1,2,2,2,1], counts u1 customize=3, u2 order=7, u0 in-stock=0 (max share 0.700; mean chosen IG 0.247; preference gain 0.764). Across seeds 0-4 the u1/u2 counts are [3,7], [3,7], [4,6], [4,6], [3,7], all passing; observed switches follow belief updates after previews and delivery or stall observations rather than fixed alternation.'
+  inference_problem: The shopper-creator cannot directly observe whether the product is still a vague
+    or generic idea (s0), a refined custom design close to a buildable specification (s1), or a realized
+    one-of-a-kind product made and shipped (s2). Slick renders make vague ideas emit fitting-preview readouts
+    (o1 0.26 from s0), production feasibility stalls make refined designs look generic (o0 0.28 from s1),
+    and shipping glitches make delivered products look stalled or preview-like (o0 0.14, o1 0.22 from
+    s2), so production readiness must be inferred before customizing or ordering.
+  epistemic_value: Ordering custom make (u2) spreads predicted outcomes most across the states the likelihood
+    distinguishes. Over the 231-point grid at gamma 16, policy argmax splits u0 0, u1 154, u2 77; mean
+    IG is 0.157 for u0, 0.170 for u1, 0.208 for u2; IG-maximal counts are u0 16, u1 20, u2 195. At the
+    prior D the policy posterior is (0.000, 0.997, 0.003).
+  pragmatic_value: C=(-1.9, 0.6, 2.7) ranks delivered custom product o2 above fitting design preview o1
+    above generic or stalled outcome o0. Customizing (u1) moves vague s0 to refined s1 (0.60) and begins
+    a fresh iteration from s2 (0.58 s1); ordering (u2) converts refined s1 into realized s2 (0.58 to s2
+    from s1) with remake risk, but mostly stalls from vague s0 (0.76 s0) and remake-resets from s2 when
+    no new design is ready (0.26 s0, 0.60 s1, 0.14 s2); in-stock purchasing keeps or pulls products generic.
+  policy_reading: 'Design intent: customize with AI (u1) while the idea is vague and after a delivery
+    to start the next item, order a custom make (u2) once a refined design is credible, and treat in-stock
+    purchasing (u0) as the incumbent habit (never policy-argmax on the 231-point grid; policy argmax:
+    u1 154, u2 77, u0 0). On seed 0 the realized action sequence is [1,1,1,2,1,2,1,1,1,2], counts u0=0,
+    u1=7, u2=3 (max share 0.700, preference gain +0.557, mean chosen IG 0.189, observation trace 0021200021),
+    with switches driven by preview, stall, and delivery readouts.'
 interoperability:
   consumes:
   - port: design_preview_signal
     semantic_type: information
-    description: Observation of the AI-generated visualization and customization preview showing whether the design matches the shopper's intent.
+    description: Observation of the AI-generated visualization and customization preview showing whether
+      the design matches the shopper's intent.
   - port: production_feasibility_signal
     semantic_type: capability
-    description: Observation of whether patterns, supplies, and the right factory are available to make and ship the custom design quickly.
+    description: Observation of whether patterns, supplies, and the right factory are available to make
+      and ship the custom design quickly.
   exposes:
   - port: custom_order_request
     semantic_type: option
-    description: Three-level shopper choice (in-stock item, customize with AI, order custom make) that factory and production models can treat as an observation.
+    description: Three-level shopper choice (in-stock item, customize with AI, order custom make) that
+      factory and production models can treat as an observation.
   - port: design_specification_signal
     semantic_type: information
-    description: Refined design preferences and specifications passed downstream to manufacturing, materials, and fulfillment models.
+    description: Refined design preferences and specifications passed downstream to manufacturing, materials,
+      and fulfillment models.
 evaluation:
-  success_signal: Consumers routinely turn imagined ideas into delivered one-of-a-kind physical products quickly, with custom orders matching previews and repeat custom purchases replacing some bulk inventory buying.
-  failure_signal: AI customization remains stuck at visual previews, physical custom orders are slow, error-prone, or expensive, and shoppers revert to in-stock mass-produced goods.
+  success_signal: Consumers routinely turn imagined ideas into delivered one-of-a-kind physical products
+    quickly, with custom orders matching previews and repeat custom purchases replacing some bulk inventory
+    buying.
+  failure_signal: AI customization remains stuck at visual previews, physical custom orders are slow,
+    error-prone, or expensive, and shoppers revert to in-stock mass-produced goods.
   observable_metrics:
   - time from imagined design to delivered custom product
   - share of purchases that are one-of-a-kind or made-to-order
   - preview-to-delivery fidelity or remake rate for custom orders
   - number of customization iterations before an order
 assumptions_and_limits:
-- This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not an empirical forecast or a test of whether custom physical products become common in 2027.
-- The model compresses visualization, customization, pattern generation, supply selection, and factory routing into three hidden states and three actions.
-- It does not represent factory capacity, materials costs, returns, shipping logistics, or design intellectual property.
-- Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative mechanism, not estimates fitted to manufacturing or retail data.
-- Picking an in-stock mass-produced item u0 is a deliberately dominated incumbent foil and is never selected on seeds 0-4; ordering from a realized state is intentionally soft because another order or variant can re-enter the design pipeline, and all entries remain illustrative.
-- On the seed-0 rollout normalized belief entropy rises from 0.37 to 0.52 because previews, remakes, and delivery resets are noisy and the one-step policy does not plan future information; the final entropy is reported candidly.
+- This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not
+  an empirical forecast or a test of whether custom physical products become common in 2027.
+- The model compresses visualization, customization, pattern generation, supply selection, factory routing,
+  and shipment into three hidden states and three actions, and does not represent factory capacity, materials
+  costs, returns, shipping logistics, design intellectual property, or platform trust.
+- Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative mechanism;
+  they are not estimates fitted to manufacturing or retail data. Render-versus-feasibility confusion (A[o1|s0]=0.26,
+  A[o0|s1]=0.28) and delivery glitches (A[o0|s2]=0.14, A[o1|s2]=0.22) are simplifying illustrative confusions.
+- Picking an in-stock mass-produced item (u0) is a deliberately disfavored incumbent habit and is never
+  policy-argmax on the 231-point grid; ordering from a realized state remake-resets unless a new design
+  is ready, and ordering a vague idea mostly stalls (0.76), reflecting an illustrative reading of the
+  essay's infinite-options loop.
+- Seeds 0-4 are checked at horizon 10 and gamma 16; the seed-0 rollout is one illustrative draw, not a
+  unique optimum; t=0/t=1 worked values are generated from the committed matrices under evidence/worked_examples/M38.json
+  and the manuscript table.

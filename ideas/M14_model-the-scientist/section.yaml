@@ -17,23 +17,14 @@ source:
   excerpt: 'There’s a complementary path: model the scientist, not just the science. Breakthroughs come out of long, iterative R&D programs, from advanced manufacturing to drug development.'
 idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: >-
-  AI for science should complement modeling nature with models trained on traces of how
-  expert scientists actually run iterative R&D, because those traces capture expert
-  judgment and experimental outcomes provide direct feedback, making frontier models
-  substantially better at running R&D.
-request_or_prediction: >-
-  Predicts that in 2027 frontier models will get substantially better at running R&D,
-  with gains showing up in higher semiconductor fab yields and shorter drug discovery
-  cycles, and argues for collecting and training on long sequences of expert R&D traces.
+thesis: AI for science should complement modeling nature with models trained on traces of how expert scientists actually run iterative R&D, because those traces capture expert judgment and experimental outcomes provide direct feedback, making frontier models substantially better at running R&D.
+request_or_prediction: Predicts that in 2027 frontier models will get substantially better at running R&D, with gains showing up in higher semiconductor fab yields and shorter drug discovery cycles, and argues for collecting and training on long sequences of expert R&D traces.
 mechanism:
-  - Modeling nature alone is bottlenecked by slow, expensive physical experiments that limit data collection and verification speed.
-  - Expert R&D work leaves traces in electronic lab notebooks, process and instrument logs, and simulation records that capture how scientists interpret results and change course.
-  - Training models on long sequences of expert work and feedback, as in coding, teaches expert judgment, while experimental outcomes provide direct feedback and expert grading expands usable data.
-  - Better R&D-performing models shorten drug discovery cycles and raise fab yields, and the resulting productive R&D generates more data that deepens physical-world models in a reinforcing loop.
-bottleneck: >-
-  Collecting expert R&D traces is costlier than collecting code, and the physical world
-  still limits how fast experiments and verification can run.
+- Modeling nature alone is bottlenecked by slow, expensive physical experiments that limit data collection and verification speed.
+- Expert R&D work leaves traces in electronic lab notebooks, process and instrument logs, and simulation records that capture how scientists interpret results and change course.
+- Training models on long sequences of expert work and feedback, as in coding, teaches expert judgment, while experimental outcomes provide direct feedback and expert grading expands usable data.
+- Better R&D-performing models shorten drug discovery cycles and raise fab yields, and the resulting productive R&D generates more data that deepens physical-world models in a reinforcing loop.
+bottleneck: Collecting expert R&D traces is costlier than collecting code, and the physical world still limits how fast experiments and verification can run.
 gnn_model:
   name: Scientist-Trace R&D Learner
   model_class: categorical_pomdp_3x3x3
@@ -41,83 +32,43 @@ gnn_model:
   hidden_states:
   - index: 0
     name: Nature-only modeling
-    meaning: Model predicts natural objects such as proteins, materials, or cells but lacks expert R&D process knowledge, leaving experiments as the bottleneck.
+    meaning: Model predicts natural objects such as proteins, materials, or cells but lacks expert R&D process knowledge, leaving slow physical experiments as the bottleneck.
   - index: 1
     name: Trace-trained R&D apprentice
-    meaning: Model has learned from long sequences of expert work and feedback and can interpret results and propose next steps.
+    meaning: Model has learned from long sequences of expert work and feedback and can interpret results and propose useful next steps, though the loop is not yet self-sustaining.
   - index: 2
     name: Closed-loop R&D runner
-    meaning: Model runs iterative R&D programs with experimental outcomes and expert grading feeding back, accelerating discovery and physical-world understanding.
+    meaning: Model runs iterative R&D programs with experimental outcomes and expert grading feeding back, generating outcome gains and new mechanistic data.
   observations:
   - index: 0
     name: Physical bottleneck
     meaning: Experiments are slow and expensive and model predictions do not yet translate into faster R&D outcomes.
   - index: 1
     name: Trace-trained progress
-    meaning: Model shows better judgment on expert R&D sequences and uses experimental feedback effectively.
+    meaning: Model shows better judgment on expert R&D sequences and uses experimental feedback effectively, though benchmarks can overstate loop capability.
   - index: 2
     name: R&D outcome gains
-    meaning: Measurable improvements such as higher semiconductor fab yields or shorter drug discovery cycles, plus new mechanistic data.
+    meaning: Measurable outcome gains such as higher semiconductor fab yields or shorter drug discovery cycles, plus new mechanistic data; can be confounded by unrelated process work.
   actions:
   - index: 0
     name: Model nature only
-    meaning: Train foundation models on natural-world data such as proteins, materials, and cells.
+    meaning: Train foundation models on natural-world data such as proteins, materials, and cells; traps nature-only modeling and erodes trace-trained skills, but consolidates mechanism understanding once a closed loop exists.
   - index: 1
     name: Collect and train on expert traces
-    meaning: Gather R&D traces from notebooks, instrument logs, and simulation records with expert grading and train on them.
+    meaning: Gather R&D traces from electronic lab notebooks, instrument logs, and simulation records with expert grading, and train on them; costly entry move that builds the apprentice.
   - index: 2
     name: Run closed-loop R&D
-    meaning: Deploy the model in iterative R&D programs and feed experimental outcomes back into training.
-  preference: >-
-    C = (-2.0, 0.15, 2.25) favors R&D outcome gains: o2 (R&D outcome gains) is most
-    preferred, o1 (trace-trained progress) next, and o0 (physical bottleneck) least preferred.
-  dynamics: >-
-    B has one deliberate reversal. u0 model nature only traps s0 (stays s0 0.86) and lets
-    trace-trained s1 decay toward s0 (0.28), but consolidates s2 (stays s2 0.81) by turning
-    fresh loop outcomes into better physical-world models. u1 collect traces moves s0 into
-    s1 (0.62) and sustains s1 (0.72), with weaker support at s2 (0.42 to s1). u2 closed-loop
-    R&D stalls from s0 (stays s0 0.76), converts s1 strongly to s2 (0.78), and erodes s2 when
-    repeated without new modeling (s1 0.48, s2 0.34).
-  prior: >-
-    D = (0.50, 0.32, 0.18) starts mostly in nature-only modeling with a substantial
-    trace-trained tail, reflecting the essay's observation that modeling nature is the default
-    and expert R&D-trace collection has begun but remains a minority stage.
-  key_tradeoff: >-
-    Paying the higher cost of collecting expert R&D traces and running feedback-rich
-    programs versus staying with cheaper nature-modeling data that remains bottlenecked
-    by slow physical experiments; modeling nature is only a consolidating move once the
-    loop is running, so the sequence of investments matters as much as their cost.
+    meaning: Deploy the model in iterative R&D programs and feed experimental outcomes back into training; converts a trace-trained apprentice into a closed-loop runner but stalls without process knowledge and erodes if repeated without new modeling.
+  preference: 'C = (-2.3, 0.25, 2.4) favors R&D outcome gains: o[2] (R&D outcome gains) is most preferred, o[1] (trace-trained progress) next, and o[0] (physical bottleneck) least preferred.'
+  dynamics: B encodes a sequence with a consolidation reversal. Modeling nature only u[0] traps nature-only s[0] (next s0=0.84, s1=0.10, s2=0.06), erodes trace training from s[1] (s0=0.36, s1=0.44, s2=0.20), but consolidates closed-loop s[2] by converting fresh loop outcomes into physical mechanism understanding (s2=0.66, s1=0.24, s0=0.10). Collecting expert traces u[1] opens s[0] toward s[1] (s1=0.64, s0=0.22, s2=0.14), sustains s[1] (s1=0.64, s2=0.28, s0=0.08), and harvests traces from s[2] while cooling the loop (s2=0.42, s1=0.48, s0=0.10). Closed-loop R&D u[2] stalls from s[0] (s0=0.72, s1=0.20, s2=0.08), converts s[1] strongly to s[2] (s2=0.78, s1=0.16, s0=0.06), and erodes s[2] when repeated without new hypotheses or modeling (s2=0.36, s1=0.50, s0=0.14).
+  prior: D = (0.56, 0.26, 0.18) starts mostly in nature-only modeling with a substantial trace-trained tail, reflecting the essay's observation that modeling nature is the default and expert R&D-trace collection has begun but remains a smaller stage.
+  key_tradeoff: Expert R&D traces are costlier to collect than natural-world data, and closed-loop R&D stalls without process knowledge or erodes without fresh mechanisms; modeling nature is a trap from the start but a consolidation move once loop outcomes generate new physical-world understanding.
   horizon: 12
 active_inference:
-  inference_problem: >-
-    An R&D platform lead sees only noisy signs of how far the platform has climbed from
-    modeling nature to a trace-trained apprentice to a closed-loop R&D runner. A
-    physical-experiment bottleneck, trace-trained progress, and concrete outcome gains such
-    as fab yields or shorter drug cycles are imperfect clues to capability stage, and the
-    prior starts in nature-only modeling.
-  epistemic_value: >-
-    Trace collection is the informative probe at a pure nature-only belief, where its IG
-    is 0.376 against 0.300 for closed-loop R&D and 0.199 for nature modeling, but that
-    advantage is local: it wins on only 6 of 231 grid points, all near s0. Elsewhere the
-    epistemic term favors closed-loop R&D (115 points, grid mean IG 0.469) and nature
-    modeling (110 points, mean 0.455) because their predicted-outcome spreads separate
-    more capability stages; at prior D closed-loop R&D actually has the higher IG (0.536)
-    even though trace collection wins pragmatically.
-  pragmatic_value: >-
-    R&D outcome gains dominate C = (-2.0, 0.15, 2.25). Trace collection is the pragmatic
-    entry move at D, with EU 0.094 (against -0.140 for closed-loop R&D and -0.548 for
-    nature modeling) and 0.831 policy mass, because it opens the route from s0 to s1.
-    Closed-loop R&D pays off at pure s1 (EU 1.309) and nature modeling consolidates pure
-    s2 (EU 1.377), giving each investment a region of EFE optimality.
-  policy_reading: >-
-    The intended investment path is traces first, then closed-loop runs, then
-    nature-modeling consolidation at s2, with a fallback to trace collection if capability
-    decays. Seed 0 does not simply follow the prior mode: its first action is u2 after the
-    opening observation shifts the belief, and its 12-step trace
-    2-1-0-2-0-1-1-2-0-0-1-2 splits evenly as u0=4, u1=4, u2=4 with mean chosen EU 0.770 and
-    IG 0.336. All three investments are exercised; a platform frozen in nature-only
-    modeling, or running closed-loop R&D before any trace capability exists, would be the
-    diagnostic failure.
+  inference_problem: 'An R&D platform lead sees only noisy signs of how far the platform has climbed from modeling nature (s[0]) to a trace-trained apprentice (s[1]) to a closed-loop R&D runner (s[2]). Physical-experiment bottlenecks, trace-trained progress, and outcome gains such as fab yields or shorter drug cycles are imperfect clues: outcome gains can be confounded in s[0] (0.28), trace progress is noisy in every state (0.18/0.54/0.40), and even a closed-loop runner still hits physical bottlenecks (0.16) with only 0.44 outcome gains.'
+  epistemic_value: Trace collection, closed-loop experiments, and nature modeling produce different predicted outcome mixtures; expert traces and experimental feedback can separate process capability from benchmark progress, while confounded outcome gains and persistent physical bottlenecks keep all states uncertain. Exact information-gain rankings are recomputed from these matrices in evidence rather than assumed here.
+  pragmatic_value: C = (-2.3, 0.25, 2.4) prefers R&D outcome gains o[2] over trace-trained progress o[1] over the physical bottleneck o[0]. Collecting and training on expert traces u[1] is the pragmatic entry move from nature-only s[0], closed-loop R&D u[2] is the pragmatic conversion move from s[1] to s[2], and nature-only modeling u[0] is the pragmatic consolidation move from s[2]; the habit prior E = (0.55, 0.26, 0.19) strongly favors the familiar nature-modeling default.
+  policy_reading: The intended investment path is traces first, then closed-loop runs, then nature-modeling consolidation at s[2], falling back to trace collection if capability decays; premature closed-loop R&D from s0 or repeated closed-loop runs without mechanism consolidation are the diagnostic failure modes. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M14.json and the manuscript table.
 interoperability:
   consumes:
   - port: expert_rnd_trace_stream
@@ -134,35 +85,15 @@ interoperability:
     semantic_type: option
     description: The chosen investment action (model nature, collect traces, or run closed-loop R&D) that downstream data and experiment planners can treat as an observation.
 evaluation:
-  success_signal: >-
-    Frontier models trained on expert R&D traces show measurable gains in running R&D
-    programs, such as higher semiconductor fab yields or shorter drug discovery cycles,
-    and those gains compound as experimental feedback accumulates.
-  failure_signal: >-
-    Models trained on R&D traces fail to outperform nature-only models on real R&D
-    outcomes, or trace collection stays too costly and sparse to improve expert
-    judgment.
+  success_signal: Frontier models trained on expert R&D traces show measurable gains in running R&D programs, such as higher semiconductor fab yields or shorter drug discovery cycles, and those gains compound as experimental feedback accumulates.
+  failure_signal: Models trained on R&D traces fail to outperform nature-only models on real R&D outcomes, or trace collection stays too costly and sparse to improve expert judgment.
   observable_metrics:
   - semiconductor fab yield
   - drug discovery cycle time
   - volume and coverage of expert R&D traces collected
   - model performance on expert-graded R&D tasks
 assumptions_and_limits:
-  - >-
-    Platform stages, readouts, and investments here are illustrative 3x3x3 POMDP
-    parameters designed from the essay's R&D-trace argument, not empirical estimates of
-    lab productivity or a forecast of fab yields and drug timelines; all seeds 0-4 pass the
-    recorded checks.
-  - >-
-    Scaling laws, data-collection costs, and experiment design are omitted; the
-    scientist-science feedback loop appears only as the s2-consolidating u0 slice, not as
-    a separate physical-world model.
-  - >-
-    Priors and likelihoods encode qualitative claims about trace collection, closed-loop
-    feedback, and bottlenecked nature modeling; they are not fitted to semiconductor,
-    clinical, or laboratory data.
-  - >-
-    Trace collection is not claimed as a global IG leader: it is IG-maximal only at pure
-    s0 and 6 grid points near s0, while closed-loop runs and nature modeling lead across
-    most of the simplex; a seed starting at high capability can skip trace collection
-    entirely, which is a state-contingent outcome rather than a defect.
+- Platform stages, readouts, and investments here are illustrative 3x3x3 POMDP parameters designed from the essay's R&D-trace argument, not empirical estimates of lab productivity or a forecast of fab yields and drug timelines.
+- Scaling laws, data-collection costs, and experiment design are omitted; the scientist-science feedback loop appears only as the s2-consolidating u0 slice and the trace/loop transitions, not as a separate physical-world model.
+- Priors and likelihoods encode qualitative claims about trace collection, closed-loop feedback, confounded outcome gains, and bottlenecked nature modeling; they are not fitted to semiconductor, clinical, or laboratory data.
+- 'In this v4 redesign, A, B, C, D, and E are hand-set illustrative priors: outcome gains can be confounded in s0, physical bottlenecks persist in s2, and nature modeling has a specific consolidation role at s2 rather than being globally good or bad; recorded evidence covers generated rollouts and worked examples.'

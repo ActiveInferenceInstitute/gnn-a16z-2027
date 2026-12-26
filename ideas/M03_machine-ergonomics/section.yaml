@@ -14,168 +14,139 @@ source:
   anchor: https://www.a16z.news/i/229501557/will-bitsky-american-dynamism-machine-ergonomics
   published: '2026-12-16'
   heading: 'Will Bitsky, American Dynamism: Machine ergonomics'
-  excerpt: >-
-    Just as computational logic is etched into silicon, production logic needs to be
-    encoded into the factory itself. Process knowledge needs to be embodied.
+  excerpt: Just as computational logic is etched into silicon, production logic needs to be encoded into
+    the factory itself. Process knowledge needs to be embodied.
 idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: >-
-  Just as software was overhauled for agentic use in 2026, physical manufacturing
-  infrastructure will be retrofitted in 2027 for intelligent machines—encoding
-  production logic and process knowledge into the factory itself.
-request_or_prediction: >-
-  Bitsky predicts 2027 will bring the rise of machine ergonomics: an overhaul of
-  factories, tools, and hardware for data collection, model training, and fleet
-  management, designed for human-machine teaming and cellular, composable
-  production in anticipation of robotic automation.
+thesis: Just as software was overhauled for agentic use in 2026, physical manufacturing infrastructure
+  will be retrofitted in 2027 for intelligent machines—encoding production logic and process knowledge
+  into the factory itself.
+request_or_prediction: 'Bitsky predicts 2027 will bring the rise of machine ergonomics: an overhaul of
+  factories, tools, and hardware for data collection, model training, and fleet management, designed for
+  human-machine teaming and cellular, composable production in anticipation of robotic automation.'
 mechanism:
-  - The digital world relaxed human-centric ergonomic constraints in 2026 to retrofit developer tools, data infrastructure, and applications for agents.
-  - The same shift now reaches manufacturing and supply chains, where infrastructure built around human ergonomics is ill-suited to intelligent machines.
-  - Factories are overhauled for data collection, model training, and fleet management, with sensor and camera placement optimized for RL and simulation.
-  - Production logic is encoded into the factory and process knowledge is embodied in cellular, composable production cells and human-machine teams.
-  - Technicians gain productivity and safety alongside machines, preparing the ground for robotic automation that arrives later rather than overnight.
-bottleneck: >-
-  Automation comes last: robot models and deployment motions take time to improve,
-  so the binding constraint is retrofitting factories, tools, and hardware for data
-  collection, model training, and fleet management before robots can be deployed.
+- The digital world relaxed human-centric ergonomic constraints in 2026 to retrofit developer tools, data
+  infrastructure, and applications for agents.
+- The same shift now reaches manufacturing and supply chains, where infrastructure built around human
+  ergonomics is ill-suited to intelligent machines.
+- Factories are overhauled for data collection, model training, and fleet management, with sensor and
+  camera placement optimized for RL and simulation.
+- Production logic is encoded into the factory and process knowledge is embodied in cellular, composable
+  production cells and human-machine teams.
+- Technicians gain productivity and safety alongside machines, preparing the ground for robotic automation
+  that arrives later rather than overnight.
+bottleneck: 'Automation comes last: robot models and deployment motions take time to improve, so the binding
+  constraint is retrofitting factories, tools, and hardware for data collection, model training, and fleet
+  management before robots can be deployed.'
 gnn_model:
   name: Machine-Ergonomic Factory Retrofitter
   model_class: categorical_pomdp_3x3x3
-  decision_maker: >-
-    Factory operations lead choosing which retrofitting lever to apply next to make a
-    plant ready for intelligent machines and eventual robotic automation.
+  decision_maker: Factory operations lead choosing which retrofitting lever to apply next to make a plant
+    ready for intelligent machines and eventual robotic automation.
   hidden_states:
   - index: 0
     name: Human-ergonomic legacy plant
-    meaning: >-
-      Layout, tools, and sensor coverage are designed around human operators, process
-      knowledge is tacit, and little production data is machine-readable.
+    meaning: Layouts, tools, and sensor coverage are built around human operators, process knowledge is
+      tacit, and little production data is machine-readable.
   - index: 1
     name: Instrumented human-machine teaming plant
-    meaning: >-
-      Sensors, cameras, and cellular modules make production data machine-readable,
-      and layouts and technician workflows are being rebuilt into human-machine teams.
+    meaning: Sensors, cameras, and cellular modules make some production data machine-readable and renewed
+      workflows mix technicians with machines; local readiness leaks toward o2 (0.42).
   - index: 2
     name: Machine-ergonomic cellular plant
-    meaning: >-
-      Production logic is embodied in composable, extensible cells with data pipelines
-      ready for RL, model training, and fleet management.
+    meaning: Production logic is embodied in composable, extensible cells with data pipelines ready for
+      RL, model training, and fleet management; readiness is uneven so o1 still appears (0.28).
   observations:
   - index: 0
     name: Human-centric friction
-    meaning: >-
-      Process knowledge remains tacit with technicians, sensor coverage is poor, and
-      layouts and tools still assume purely human ergonomics.
+    meaning: Process knowledge stays tacit, sensor coverage is poor, and layouts assume human ergonomics;
+      strongly specific to legacy s0 (0.80).
   - index: 1
     name: Partial instrumentation and teaming
-    meaning: >-
-      Data collection and human-machine teaming are improving technician productivity
-      and safety, and some process knowledge is becoming machine-readable.
+    meaning: Data collection and teaming are improving productivity and safety; s1 emits it 0.50 and s2
+      still emits it 0.28 where cells are only partly composable.
   - index: 2
     name: Machine-ergonomic readiness
-    meaning: >-
-      Cellular, composable production cells, RL-ready sensor placement, and fleet
-      management pipelines make the plant ready for intelligent machines.
+    meaning: Cellular, composable cells and RL-ready sensor placement; most specific to s2 (0.67) but
+      s1 already emits o2 0.42 when instrumented cells look ready locally.
   actions:
   - index: 0
     name: Instrument for data collection
-    meaning: >-
-      Overhaul sensor and camera placement for RL and simulation, protecting IP while
-      capturing machine-readable production data.
+    meaning: Overhaul sensor and camera placement for RL and simulation while protecting IP; entry lever
+      from legacy s0, supports teaming from s1, and reworks sensors at s2 with disturbance risk.
   - index: 1
     name: Redesign for human-machine teaming
-    meaning: >-
-      Reconfigure layouts and tools into cellular, composable cells that empower
-      technicians to raise productivity and safety alongside machines.
+    meaning: Reconfigure layouts and tools into cellular, composable cells empowering technicians; premature
+      from legacy s0, converts instrumented s1 into cellular readiness, and disrupts working cells at
+      s2.
   - index: 2
     name: Encode production logic
-    meaning: >-
-      Embody process knowledge into the factory itself and build model-training and
-      fleet-management infrastructure for future robotic automation.
-  preference: >-
-    C = (-1.70, 0.12, 1.45) ranks o2 (machine-ergonomic readiness) above o1 (partial
-    instrumentation and teaming) above o0 (human-centric friction), so pragmatic value
-    rewards a plant that machines can actually work in, not merely one that is wired.
-  dynamics: >-
-    B makes instrumentation the first lever out of the legacy plant: from s0 it moves
-    to s1 with 0.52 (stays s0 0.40, s2 0.08), while teaming redesign (stays s0 0.80) or
-    encoding (stays s0 0.84) before data exists mostly leaves the plant unchanged. From
-    s1 teaming redesign converts instrumentation into a cellular plant with 0.62 to s2
-    (s1 0.30, s0 0.08), ahead of encoding (s2 0.32, s1 0.56, s0 0.12), while additional
-    instrumentation without redesign mostly stays partial (s1 0.58, s2 0.28). At s2
-    encoded production logic holds readiness with 0.70 (s1 0.24, s0 0.06), whereas
-    teaming redesign risks disturbing working cells (s2 0.44, s1 0.44, s0 0.12).
-  prior: >-
-    D = (0.72, 0.20, 0.08) starts mostly in the human-ergonomic legacy state because
-    existing factories, tools, and hardware were built around human use rather than
-    modern production logic.
-  key_tradeoff: >-
-    Instrumenting for data now versus redesigning cells into human-machine teams and
-    encoding production logic once instrumentation exists, with redesign at maturity
-    carrying risk of disturbing working cells and automation arriving after the retrofit.
+    meaning: Embody process knowledge into the factory and build training/fleet infrastructure; premature
+      without captured knowledge at s0, embeds captured knowledge from s1, and holds readiness at s2.
+  preference: C = (-1.55, 0.25, 1.35) ranks o2 (machine-ergonomic readiness) above o1 (partial instrumentation
+    and teaming) above o0 (human-centric friction), so pragmatic value rewards a plant that machines can
+    actually work in, not merely one that is wired.
+  dynamics: B makes instrumentation u0 the first lever out of legacy s0 (s1 0.48, s0 0.42, s2 0.10), adds
+    sensor coverage from s1 (s1 0.56, s2 0.34), and disturbs cells at s2 (s2 0.58, s1 0.36, s0 0.06).
+    Teaming redesign u1 is premature from s0 (s0 0.68), converts s1 into cellular teaming (s2 0.58, s1
+    0.34), and disrupts s2 (s1 0.46, s2 0.44). Encoding production logic u2 is premature from s0 (s0 0.82),
+    embeds captured knowledge from s1 (s2 0.52, s1 0.42), and holds readiness at s2 with more slippage to
+    partial teaming (s2 0.56, s1 0.38, s0 0.06).
+  prior: D = (0.60, 0.28, 0.12) starts mostly human-ergonomic legacy because plants and tools were designed
+    around operators, while leaving meaningful mass on instrumentation/teaming already underway.
+  key_tradeoff: Instrumenting for data now versus redesigning cells into human-machine teams and encoding
+    production logic once instrumentation exists; redesign and re-instrumentation at maturity risk disturbing
+    working cells, and automation comes last.
   horizon: 16
 active_inference:
-  inference_problem: >-
-    Machine-ergonomic readiness is a latent condition, not a dashboard reading: sensor
-    coverage can be high while process knowledge remains tacit, technician-productivity
-    readouts are noisy, and retrofit stages overlap, so the operations lead must update
-    s0/s1/s2 from observations before choosing a lever.
-  epistemic_value: >-
-    At pure s0 instrumentation is the information and utility leader (IG 0.265 vs 0.182
-    for redesign and 0.153 for encoding), since it reveals what is already
-    machine-readable. Teaming redesign owns the broadest information region on the 21x21
-    grid (142 of 231 points versus 16 for instrumentation and 73 for encoding); at pure s2
-    it still produces the highest raw IG (0.281), yet encoding is selected there with EU
-    0.620 against 0.294 for redesign.
-  pragmatic_value: >-
-    C = (-1.70, 0.12, 1.45) strongly rewards machine-ergonomic readiness over partial
-    instrumentation and human-centric friction. In pure states the EU leaders are
-    instrumentation in s0 (-0.418 vs -0.972 for redesign and -1.034 for encoding), teaming
-    redesign in s1 (0.518 vs 0.179 encoding and 0.115 instrumentation), and encoded
-    production logic in s2 (0.620 vs 0.301 instrumentation and 0.294 redesign). The seed-0
-    rollout earns a preference gain of +1.055.
-  policy_reading: >-
-    The design intends instrumentation to make a legacy plant legible, teaming redesign to
-    convert instrumentation into cellular readiness, and encoded production logic to hold
-    that readiness once cells exist; redesign at maturity is treated as disruptive. On the
-    simplex each lever is optimal somewhere (EFE-optimal counts 82/83/66 out of 231;
-    pure-state posterior probabilities 1.000 for u0, 0.994 for u1, 0.956 for u2). The
-    default seed-0 trajectory over 16 steps used u0 four times, u1 five times, and u2 seven
-    times, following [0,0,1,2,2,1,0,1,2,1,0,1,2,2,2,2]; belief readouts on some seeds
-    remain diffuse, so policy choice is driven by relative state beliefs rather than
-    certainty.
+  inference_problem: 'Machine-ergonomic readiness is a latent condition, not a clean dashboard reading:
+    s1 (instrumented teaming) emits readiness o2 0.42 while s2 still emits partial-teaming o1 0.28, so
+    local readiness pockets look like full cellular capability and sensor coverage can be high while process
+    knowledge stays tacit. The operations lead must update s0/s1/s2 from noisy plant readouts and action
+    effects.'
+  epistemic_value: Instrumentation, teaming redesign, and process encoding produce different spreads across
+    legacy, partial, and cellular states, so their outcomes carry state information about where the plant
+    actually stands. Teaming redesign is most informative when partial instrumentation makes the next
+    step uncertain. Exact IG, EU, neg-EFE, and t=0/t=1 worked values are generated from the committed
+    matrices in evidence/worked_examples/M03.json and evidence, not hard-coded here.
+  pragmatic_value: C = (-1.55, 0.25, 1.35) strongly rewards machine-ergonomic readiness over partial instrumentation
+    and human-centric friction. The transition design makes instrumentation the expected-utility leader
+    from pure s0, teaming redesign from s1, and encoded production logic from s2, while disruption risk
+    keeps redesign from being blindly repeated at maturity; exact decompositions are in evidence/worked_examples/M03.json
+    and evidence.
+  policy_reading: The design intends instrumentation to make a legacy plant legible, teaming redesign
+    to convert instrumentation into cellular readiness, and encoded production logic to hold readiness
+    once cells exist; redesign at maturity is treated as disruptive. The default seed-0 rollout exercises
+    all three levers, but because s1 and s2 are confusable and encoding holds readiness strongly, some
+    seeds starting at mature s2 can lock onto u2 above the 0.80 single-action share, a residual multi-seed
+    limitation left for integration tuning. Exact traces and metrics are generated in evidence, not hand-coded
+    here.
 interoperability:
   consumes:
   - port: factory_data_readiness
     semantic_type: information
-    description: >-
-      Observed availability of machine-readable sensor, camera, and process data from
-      the plant, treated as evidence of instrumentation progress.
+    description: Observed availability of machine-readable sensor, camera, and process data from the plant,
+      treated as evidence of instrumentation progress.
   - port: robot_deployment_maturity
     semantic_type: capability
-    description: >-
-      Observed maturity of robot models and deployment motions, indicating how much
-      factory retrofitting must lead eventual automation.
+    description: Observed maturity of robot models and deployment motions, indicating how much factory
+      retrofitting must lead eventual automation.
   exposes:
   - port: retrofit_action_signal
     semantic_type: option
-    description: >-
-      Chosen plant retrofit lever (instrumentation, human-machine teaming, or encoded
-      production logic) that robotics and workforce models can treat as an observation.
+    description: Chosen plant retrofit lever (instrumentation, human-machine teaming, or encoded production
+      logic) that robotics and workforce models can treat as an observation.
   - port: factory_readiness_state
     semantic_type: state
-    description: >-
-      Inferred machine-ergonomic readiness stage passed to robotics, supply-chain, and
-      workforce-planning models.
+    description: Inferred machine-ergonomic readiness stage passed to robotics, supply-chain, and workforce-planning
+      models.
 evaluation:
-  success_signal: >-
-    Factories show more machine-readable process data, cellular and composable layouts,
-    and human-machine teaming that raises technician productivity and safety while
-    preparing data and fleet infrastructure for later robot deployment.
-  failure_signal: >-
-    Retrofits leave process knowledge tacit and layouts human-centric, collected data
-    is unusable for RL or training, or automation is forced before data, model, and
-    fleet infrastructure are ready.
+  success_signal: Factories show more machine-readable process data, cellular and composable layouts,
+    and human-machine teaming that raises technician productivity and safety while preparing data and
+    fleet infrastructure for later robot deployment.
+  failure_signal: Retrofits leave process knowledge tacit and layouts human-centric, collected data is
+    unusable for RL or training, or automation is forced before data, model, and fleet infrastructure
+    are ready.
   observable_metrics:
   - share of production steps instrumented for machine-readable data
   - share of process knowledge documented and encoded into factory systems
@@ -183,23 +154,14 @@ evaluation:
   - time and cost to onboard a robot policy in the plant
   - modularity and reusability of production cells
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
-    the essay; it is not an empirical factory model or a forecast for any manufacturing
-    sector.
-  - >-
-    It collapses overlapping retrofit levers—sensor placement, cellular layout,
-    human-machine teaming, process encoding, and fleet management—into three actions
-    and three hidden states.
-  - >-
-    The readiness ladder is coarse, whereas the essay stresses that automation comes
-    last and that v1 factories mix craftsmanship and brute force; state s2 represents
-    machine-ergonomic readiness, not full autonomy.
-  - >-
-    Matrix entries and the 16-step horizon are illustrative priors chosen to encode the
-    essay's qualitative claims, not estimates fitted to factory or labor data.
-  - >-
-    This v3 remediation makes the retrofit policy readiness-contingent and verified
-    across seeds 0-4 (all pass the recorded criteria; seed-0 action counts u0=4, u1=5,
-    u2=7), but noisy readiness readouts can leave posterior entropy high or slightly
-    rising on individual seeds rather than guaranteeing learning.
+- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is
+  not an empirical factory model or a forecast for any manufacturing sector.
+- It collapses overlapping retrofit levers (sensor placement, cellular layout, human-machine teaming,
+  process encoding, and fleet management) into three actions and three hidden states.
+- The readiness ladder is coarse, whereas the essay stresses that automation comes last and that v1 factories
+  mix craftsmanship and brute force; s2 represents machine-ergonomic readiness, not full autonomy.
+- Matrix entries and the 16-step horizon are illustrative priors chosen to encode the essay's qualitative
+  claims, not estimates fitted to factory or labor data.
+- This v4.0.0 redesign makes readiness observations confusable and transitions idea-specific; seed 0 passes
+  the recorded thresholds using all three actions, but some seeds starting at mature s2 lock onto encoding
+  u2 above the 0.80 share, so multi-seed remediation remains for integration.

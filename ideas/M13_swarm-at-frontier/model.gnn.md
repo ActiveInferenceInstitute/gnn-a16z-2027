@@ -14,20 +14,20 @@ Frontier-Task Swarm Allocator
 
 ## ModelAnnotation
 
-This is a compact categorical Active Inference model of the frontier-swarm thesis in "A swarm will be useful only at the frontier". The decision maker is an engineering lead or orchestrator choosing how many agents to assign to a task in hand, and the hidden state s is the task's residual position on the capability frontier: s[0] routine work a single agent can resolve cleanly, s[1] near-frontier work where a small coordinated team helps, and s[2] frontier work (formal proofs, open research problems) that needs a large coordinated swarm. Observations o are noisy progress readouts: o[0] clean single-agent success, o[1] partial progress or small-team gain, and o[2] repeated single-agent failure. Actions u are u[0] assign a single agent, u[1] assign a small coordinated swarm, and u[2] assign a large coordinated swarm; C prefers clean resolution over partial progress over repeated failure, and the prior D places largest weight on the frontier because the allocator is called when a swarm deployment is being considered while still leaving routine and near-frontier work uncertain. B encodes right-sizing with over-provisioning churn: a single agent sustains routine work but stalls near-frontier and frontier work, a small swarm cracks near-frontier work and makes partial progress on the frontier, and a large swarm cracks frontier work but churns routine and near-frontier work. Because the task's position is never observed directly, the orchestrator must infer it from progress signals and resize the allocation as belief changes. The intended adaptive policy uses a small swarm at broad prior uncertainty, a single agent when clean routine progress is inferred, and a large swarm when repeated failure marks frontier work; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A categorical Active Inference model of Andrew Tretyakov's frontier-swarm thesis, in which the decision maker is an engineering lead or orchestrator deciding how many agents to assign to a task. Hidden state s[0] is a routine task within reliable single-agent capability, s[1] is a near-frontier task at the edge of a single agent, and s[2] is a frontier task beyond single-agent reach; observations o[0] are clean single-agent success, o[1] are partial progress or small-team gain, and o[2] are repeated single-agent failure. Actions u[0] assign a single agent, u[1] a small coordinated swarm, and u[2] a large coordinated swarm. Progress signals are noisy: a capable single agent sometimes solves near-frontier or even frontier work cleanly, while partial progress appears across all difficulty levels and over-provisioning a large swarm on routine work creates coordination churn that makes the task look harder. The log-preference vector C = (2.1, 0.75, -1.65) favors clean resolution over partial progress and penalizes repeated failure, the prior D = (0.10, 0.16, 0.74) weights frontier work heavily because the allocator is invoked when a swarm deployment is under consideration, and the habit prior E = (0.28, 0.32, 0.40) tilts toward the ambitious large swarm; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]       # P(o | s); rows o[0]=clean single-agent success, o[1]=partial progress/small-team gain, o[2]=repeated single-agent failure; columns s[0]=routine, s[1]=near-frontier, s[2]=frontier
-B[3,3,3,type=float]     # Transition tensor: action, next state, previous state; slices u[0]=single agent, u[1]=small coordinated swarm, u[2]=large coordinated swarm
-C[3,type=float]         # Log-preference over o: o[0]=clean success best, o[1]=partial progress next, o[2]=repeated failure worst
-D[3,1,type=float]       # Prior over s[0]=routine, s[1]=near-frontier, s[2]=frontier
-E[3,type=float]         # Habit prior over u[0]=single agent, u[1]=small swarm, u[2]=large swarm
-s[3,1,type=float]       # Current hidden-state belief: s[0]=routine, s[1]=near-frontier, s[2]=frontier
-s_prime[3,1,type=float] # Next hidden-state belief over s[0]=routine, s[1]=near-frontier, s[2]=frontier
-o[3,1,type=int]         # Observation: o[0]=clean single-agent success, o[1]=partial progress, o[2]=repeated failure
-u[1,type=int]           # Chosen action index: u[0]=single agent, u[1]=small swarm, u[2]=large swarm
-π[3,type=float]         # Policy posterior over u[0]=single agent, u[1]=small swarm, u[2]=large swarm
+A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2], columns s[0..2]
+B[3,3,3,type=float]     # Transition tensor: [action u[0..2], next state s'[0..2], previous state s[0..2]]
+C[3,type=float]         # Log-preference over observations: o[0]=clean single-agent success (can also occur by luck on near-frontier work), o[1]=partial progress or small-team gain (noisy across all task positions), o[2]=repeated single-agent failure (signature of frontier work, but also coordination churn)
+D[3,1,type=float]       # Prior over initial hidden states: s[0]=routine/solved task within reliable single-agent capability, s[1]=near-frontier task at the edge of single-agent ability, s[2]=frontier task beyond single-agent reach, or over-provisioned coordination quagmire
+E[3,type=float]         # Habit prior over actions: u[0]=assign one agent for lowest coordination cost and latency, u[1]=assign a small coordinated team to near-frontier work, u[2]=assign a large coordinated swarm with shared coordination to frontier work
+s[3,1,type=float]       # Current hidden-state belief over s[0]=routine/solved task within reliable single-agent capability, s[1]=near-frontier task at the edge of single-agent ability, s[2]=frontier task beyond single-agent reach, or over-provisioned coordination quagmire
+s_prime[3,1,type=float] # Next hidden-state belief over s'[0..2] with the same state meanings
+o[3,1,type=int]         # Observation: o[0]=clean single-agent success (can also occur by luck on near-frontier work), o[1]=partial progress or small-team gain (noisy across all task positions), o[2]=repeated single-agent failure (signature of frontier work, but also coordination churn)
+u[1,type=int]           # Chosen action index: u[0]=assign one agent for lowest coordination cost and latency, u[1]=assign a small coordinated team to near-frontier work, u[2]=assign a large coordinated swarm with shared coordination to frontier work
+π[3,type=float]         # Policy over the three actions u[0..2]
 G[π,type=float]         # Expected free energy per policy
 t[1,type=int]           # Discrete time step
 
@@ -47,70 +47,75 @@ u>s_prime
 
 ## InitialParameterization
 
-# A: noisy progress readout P(o | s); rows are o[0]=clean success, o[1]=partial progress, o[2]=repeated failure;
-# columns are s[0]=routine, s[1]=near-frontier, s[2]=frontier; every column sums to 1.
+# A: P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
+# o[0]=clean single-agent success, o[1]=partial progress or small-team gain, o[2]=repeated single-agent failure.
+# A single agent sometimes solves near-frontier work cleanly (o[0] 0.26 in s1) and rarely cracks
+# frontier work by luck (o[0] 0.06 in s2). Partial progress is noisy everywhere (0.23/0.58/0.36),
+# while repeated failure is rare on routine work (0.05) but common at the frontier (0.58) and
+# still possible on near-frontier tasks (0.16).
 A={
-  (0.94, 0.05, 0.02),
-  (0.04, 0.90, 0.05),
-  (0.02, 0.05, 0.93)
+  (0.72, 0.26, 0.06),
+  (0.23, 0.58, 0.36),
+  (0.05, 0.16, 0.58)
 }
 
-# B: stored as (action, next_state, previous_state). Within each slice, rows are next
-# states s'[0..2] and columns are previous states s[0..2]; every column sums to 1.
-# Slice u[0]=single agent: from s0 clears routine work and keeps it routine (next s0=0.67, s1=0.32, s2=0.01);
-# from s1 stalls mostly at s1 (0.86); from s2 leaves frontier work at s2 (0.92).
-# Slice u[1]=small coordinated swarm: from s0 adds coordination churn (next s1=0.62); from s1 cracks
-# near-frontier work toward s0 (0.66); from s2 makes partial progress to s1 (0.84).
-# Slice u[2]=large coordinated swarm: from s0/s1 over-provisions and churns (mostly s1/s2); from s2
-# cracks frontier work toward s0 (0.88) with some partial progress to s1 (0.11).
+# B: stored as (action, next_state, previous_state). Within each action slice,
+# rows are next states s'[0..2] and columns are previous states s[0..2]; every column sums to 1.
+# s[0]=routine, s[1]=near-frontier, s[2]=frontier (or coordination quagmire if over-provisioned).
+# u[0] single agent: solves routine s0 (s0 0.78, s1 0.18, s2 0.04), stalls near-frontier s1
+#   (s1 0.76, s2 0.18), and leaves frontier s2 unresolved (s2 0.82, s1 0.16).
+# u[1] small coordinated swarm: adds mild churn from routine s0 (s1 0.62, s0 0.24, s2 0.14),
+#   cracks near-frontier s1 (s0 0.68, s1 0.24, s2 0.08), and makes strong partial progress from
+#   frontier s2 (s1 0.78, s0 0.14, s2 0.08).
+# u[2] large coordinated swarm: over-provisions routine s0 into a coordination quagmire (s2 0.68,
+#   s1 0.26, s0 0.06), over-provisions near-frontier s1 (s2 0.36, s1 0.44, s0 0.20),
+#   and cracks frontier s2 into manageable work (s0 0.56, s1 0.38, s2 0.06).
 B={
-  ( (0.67, 0.12, 0.02),
-    (0.32, 0.86, 0.06),
-    (0.01, 0.02, 0.92) ),
-  ( (0.30, 0.66, 0.04),
-    (0.62, 0.18, 0.84),
-    (0.08, 0.16, 0.12) ),
-  ( (0.03, 0.10, 0.88),
-    (0.37, 0.50, 0.11),
-    (0.60, 0.40, 0.01) )
+  ( (0.78, 0.06, 0.02),
+    (0.18, 0.76, 0.16),
+    (0.04, 0.18, 0.82) ),
+  ( (0.24, 0.68, 0.14),
+    (0.62, 0.24, 0.78),
+    (0.14, 0.08, 0.08) ),
+  ( (0.06, 0.20, 0.56),
+    (0.26, 0.44, 0.38),
+    (0.68, 0.36, 0.06) )
 }
 
-# C: log-preferences over o; clean success is best, partial progress is middling, repeated failure is worst.
-C={(1.9, 0.85, -1.55)}
+# C: log preferences over observations; o[0] < o[1] < o[2].
+C={(2.10, 0.75, -1.65)}
 
-# D: prior over the task's frontier position; frontier holds the largest single share (0.37) because
-# the allocator is invoked when a swarm deployment is under consideration, while routine (0.32) and
-# near-frontier (0.31) mass keep the position genuinely uncertain.
-D={(0.32, 0.31, 0.37)}
+# D: prior over initial hidden states; sums to 1 and matches the situation's starting point.
+D={(0.10, 0.16, 0.74)}
 
-# E: near-uniform habit prior over all three swarm sizes, with a slight tilt toward single/small allocations.
-E={(0.36, 0.34, 0.30)}
+# E: habit prior over actions; sums to 1 and encodes real actor bias.
+E={(0.28, 0.32, 0.40)}
 
 ## Equations
 
-# Generative model for the frontier-task swarm allocator:
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s) maps s[0]=routine, s[1]=near-frontier, s[2]=frontier to
-# o[0]=clean single-agent success, o[1]=partial progress, o[2]=repeated single-agent failure.
-# B[u, s', s] = P(s' | s, u) encodes allocation outcomes for u[0]=single agent, u[1]=small swarm,
-# u[2]=large swarm, with columns as previous states and rows as next states.
-# Prediction: q(s') = B[u] q(s), with q(s'_j) = sum_i B[u, s'_j, s_i] q(s_i);
-# predictive observation q(o | u) = A q(s'), with likelihood A[o, s'] = P(o | s').
-# Bayesian belief update after observing o_t:
-# q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})),
-# i.e. q(s_t = j) ∝ A[o_t, j] sum_i B[u_{t-1}, j, i] q(s_{t-1} = i).
-# Pragmatic term (expected utility): EU(u) = sum_o q(o | u) C[o]
-# = 1.9 q(o0 | u) + 0.85 q(o1 | u) - 1.55 q(o2 | u), with C = (1.9, 0.85, -1.55).
-# Epistemic term (expected state information gain): IG(u) = I(S'; O)
-# = sum_{s',o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).
-# One-step negative expected free energy: neg-EFE(u) = EU(u) + IG(u) (PyMDP 1.0 sign convention).
-# Policy posterior: q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), with E = (0.36, 0.34, 0.30) and gamma = 16.
-# Pragmatic work: expected utility matches allocation size to the inferred task position; at the broad
-# prior D it is u1 (EU 0.844 vs u2 0.466 and u0 0.293) that carries policy mass 0.98.
-# Epistemic work: on the 21x21 belief grid the large swarm u2 is IG-maximal at 192/231 points
-# (mean IG 0.695 vs 0.628 for u0 and 0.612 for u1), because its outcomes spread across all three
-# progress readouts; u1 is IG-maximal only near pure corners (37 grid points; 0.579 at pure s0),
-# so u1's broad-prior selection is pragmatic, not informational.
+# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
+# A[o, s] = P(o | s) with o[0]=clean single-agent success (can also occur by luck on near-frontier work), o[1]=partial progress or small-team gain (noisy across all task positions),
+# o[2]=repeated single-agent failure (signature of frontier work, but also coordination churn); s[0]=routine/solved task within reliable single-agent capability,
+# s[1]=near-frontier task at the edge of single-agent ability, s[2]=frontier task beyond single-agent reach, or over-provisioned coordination quagmire.
+# B[u, s_next, s_prev] = P(s_next | s_prev, u) for u[0]=assign one agent for lowest coordination cost and latency,
+# u[1]=assign a small coordinated team to near-frontier work, u[2]=assign a large coordinated swarm with shared coordination to frontier work.
+# Prediction: q(s') = B[u] q(s), i.e. q(s') = sum_s B[u, s', s] q(s), and q(o | u) = A q(s') = sum_{s'} A[o, s'] q(s').
+# Bayesian belief update after observation o_t (likelihood row A[o_t, :]):
+#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),
+#   equivalently q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).
+# Expected utility (pragmatic value):
+#   EU(u) = sum_o q(o | u) C[o] = 2.10 q(o0 | u) + 0.75 q(o1 | u) + -1.65 q(o2 | u).
+# Expected state information gain (epistemic value):
+#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).
+# One-step negative expected free energy (PyMDP 1.0 sign convention):
+#   neg-EFE(u) = EU(u) + IG(u), where EU(u) is pragmatic and IG(u) is epistemic.
+# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.28, 0.32, 0.40)} and gamma = 16.
+# (Explicit E weighting: log E[u] is added to gamma * neg-EFE(u) before normalizing.)
+# Mechanism: single agent u[0] owns routine s[0]; small swarm u[1] right-sizes near-frontier s[1]
+# and makes partial progress on frontier s[2]; large swarm u[2] owns frontier s[2] but
+# over-provisions routine and near-frontier tasks into coordination churn.
+# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M13.json and the manuscript table.
+
 
 ## Time
 
@@ -143,10 +148,11 @@ num_hidden_states: 3
 num_obs: 3
 num_actions: 3
 num_timesteps: 12
+gamma: 16.0
 
 ## Footer
 
-Frontier-Task Swarm Allocator v3 - remediated Active Inference model of a16z Big Ideas 2027 idea M13 (Andrew Tretyakov: "A swarm will be useful only at the frontier").
+Frontier-Task Swarm Allocator v4 (redesigned Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M13 (Andrew Tretyakov, Frontier: "A swarm will be useful only at the frontier").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

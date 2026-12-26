@@ -29,47 +29,47 @@ bottleneck: Current agent designs optimize for precise retrieval and direct requ
 gnn_model:
   name: Engineered Serendipity Broker
   model_class: categorical_pomdp_3x3x3
-  decision_maker: An agentic serendipity broker (a routing layer or shared-space platform) deciding how to expose an agent's request to adjacent information and shared spaces.
+  decision_maker: An agentic serendipity broker (a routing layer or shared-space platform) deciding how to expose an agent's request to adjacent information, verification, and loose shared-space conversation.
   hidden_states:
   - index: 0
     name: Narrow retrieval loop
-    meaning: The agent is confined to precise, direct responses to its stated request and sees nothing adjacent or unexpected.
+    meaning: The agent is confined to precise, direct responses to its stated request and sees nothing adjacent or unexpected; precise retrieval at least works as verification when needed.
   - index: 1
     name: Loose shared-space exposure
-    meaning: The agent is circulating in fuzzy search results or a shared watercooler space and encountering adjacent, half-relevant context.
+    meaning: The agent is circulating in fuzzy search results or a shared watercooler space and encountering adjacent, half-relevant context of uncertain usefulness.
   - index: 2
     name: Fruitful unexpected connection
-    meaning: An unexpected yet relevant piece of tacit context or conversation has surfaced and led the agent toward a new idea.
+    meaning: An unexpected yet relevant piece of tacit context or conversation has surfaced and led the agent toward a new idea, and it needs verification or further loose exposure.
   observations:
   - index: 0
     name: Exact echo only
-    meaning: Retrieval returns only what was directly requested, with no novel or adjacent signal.
+    meaning: Retrieval returns only what was directly requested, with no novel or adjacent signal; can also be how a verified fruitful connection looks once answered.
   - index: 1
     name: Adjacent half-relevant signal
-    meaning: An imperfect match, adjacent result, or loosely shared note appears with uncertain usefulness.
+    meaning: An imperfect match, adjacent result, or loosely shared note appears with uncertain usefulness; deliberately noisy across all states.
   - index: 2
     name: Unexpected fruitful connection
-    meaning: A cross-context match or conversation produces something genuinely new and useful for the task.
+    meaning: A cross-context match or conversation produces something genuinely new and useful, though surrounding loose context remains.
   actions:
   - index: 0
     name: Direct precision retrieval (status-quo foil)
-    meaning: 'The essay''s status-quo retrieval mode, treated here as an illustrative dominated foil: answer the request by fetching exactly what was asked for, which surfaces no adjacent or unexpected context.'
+    meaning: Use the status-quo precision mode to fetch exactly what was requested; it narrows exploratory states but verifies and consolidates a fruitful match once one exists.
   - index: 1
     name: Fuzzy adjacent search
     meaning: Use fuzzy search to surface adjacent and imperfectly matched information related to the request.
   - index: 2
     name: Release into watercooler space
-    meaning: Let information spread loosely from agent to agent in a shared space where unexpected conversations can occur.
-  preference: 'C = (-2.1, 0.2, 2.4) favors fruitful serendipity: o[2] (unexpected fruitful connection) is most preferred, o[1] (adjacent half-relevant signal) is intermediate, and o[0] (exact echo only) is least preferred.'
-  dynamics: Direct precision retrieval u[0] keeps or returns the agent to the narrow retrieval loop s[0] (0.82 from s[0]) and collapses loose exposure or fruitfulness (0.44 to s[0] from s[1]); it is an illustrative dominated foil. Fuzzy adjacent search u[1] is the strongest path from narrow s[0] into loose exposure s[1] (0.64 from s[0]), gives partial progress from exposure toward fruition (0.38), and is best around an existing fruitful connection s[2] (0.42 stays s[2], 0.44 to s[1]). Release into the shared watercooler u[2] is weak from narrow s[0] (0.58 stays s[0]), is the strongest path from loose exposure s[1] to fruitful connection s[2] (0.56), and lets an unmaintained connection fade back toward s[1]/s[0] (0.38 to s[1], 0.22 to s[0]).
-  prior: D = (0.62, 0.23, 0.15) starts with most mass on the narrow retrieval loop s[0], matching the claim that most agents today are built for precision and retrieve exactly what they were asked for, while allowing uncertainty over loose exposure and fruitful connection.
-  key_tradeoff: Precise, predictable retrieval that answers the stated request versus fuzzy search and loose agent-to-agent watercooler exposure where unexpected encounters may be fruitful but are less controlled; precision-only retrieval is retained only as an illustrative status-quo foil.
+    meaning: Let information spread loosely from agent to agent in a shared space where unexpected conversations can occur, risking noise from a narrow start.
+  preference: 'C = (-1.8, 0.3, 2.1) favors fruitful serendipity: o[2] (unexpected fruitful connection) is most preferred, o[1] (adjacent half-relevant signal) is intermediate, and o[0] (exact echo only) is least preferred.'
+  dynamics: B encodes a three-way serendipity cycle. Precision retrieval u[0] keeps narrow retrieval narrow at s[0] (s0=0.78, s1=0.16, s2=0.06), collapses loose exposure back toward precision at s[1] (s0=0.46, s1=0.32, s2=0.22), and verifies and consolidates a fruitful connection at s[2] (s2=0.66, s1=0.22, s0=0.12). Fuzzy adjacent search u[1] opens loose exposure from s[0] (s1=0.62, s0=0.26, s2=0.12), sustains exposure from s[1] (s1=0.58, s2=0.32, s0=0.10), and dilutes a confirmed connection at s[2] (s1=0.46, s2=0.40, s0=0.14). Watercooler release u[2] is noisy from narrow s[0] (s0=0.62, s1=0.24, s2=0.14), is the strongest route from loose exposure s[1] to fruitful connection s[2] (s2=0.58, s1=0.30, s0=0.12), and lets an unmaintained connection fade at s[2] (s1=0.48, s2=0.40, s0=0.12).
+  prior: D = (0.66, 0.22, 0.12) starts mostly in the narrow retrieval loop, matching the claim that most agents today are built for precision and retrieve exactly what they were asked for, while retaining uncertainty over loose exposure and fruitful connection.
+  key_tradeoff: Precision retrieval is reliable and verifies a discovered connection but surfaces no serendipity from a narrow loop, while fuzzy search and watercooler release create unexpected encounters at the cost of noise, dilution, and less control; loose sharing can be for better or worse.
   horizon: 12
 active_inference:
-  inference_problem: 'The serendipity broker must infer whether the agent is confined to a narrow retrieval loop (s[0]), circulating in loose shared-space exposure (s[1]), or in a fruitful unexpected connection (s[2]), observing only noisy readouts: exact echo only (o[0]), an adjacent half-relevant signal (o[1]), or an unexpected fruitful connection (o[2]). An adjacent match may be useful or noise, so the environment state is uncertain.'
-  epistemic_value: Fuzzy search and watercooler release expose the agent to adjacent signals that can be mistaken for genuine cross-context matches, and in these matrices watercooler release u[2] has the widest predicted-state spread and is information-gain-maximal on most of the simplex (169 of 231 grid beliefs; mean IG 0.375 vs 0.338 for the precision foil u[0] and 0.329 for fuzzy search u[1]). Fuzzy search u[1] has the lowest mean IG and is selected for pragmatic reasons; precision foil u[0] is never chosen and is never optimal on the 21x21 grid (0 of 231 beliefs).
-  pragmatic_value: C = (-2.1, 0.2, 2.4) prefers unexpected fruitful connection o[2] over an adjacent signal o[1] and an exact echo o[0]. Fuzzy search u[1] has the highest expected utility from narrow s[0] (-0.03 vs -0.70 for release and -1.23 for precision), watercooler release u[2] from loose exposure s[1] (+0.96 vs +0.45 for fuzzy search), and fuzzy search u[1] again around a fruitful s[2] (+0.63 vs +0.44 for release), while precision-only retrieval is pragmatically dominated.
-  policy_reading: 'Design intent: at prior D the policy assigns about 0.99 probability to fuzzy adjacent search u[1], moves to watercooler release u[2] once loose exposure s[1] is credible, and returns to fuzzy search u[1] around a fruitful connection s[2] or when release fades the connection; the precision-only foil u[0] is intended never to be selected and is dominated in every region of the belief simplex. Observed seed-0 rollout: the first observation shifts belief toward loose exposure, so the trace opens with u[2] and alternates between release and fuzzy search (counts [0,7,5], maximum share 0.58); u[0] is never selected. Across seeds 0-4 every rollout passes with only the two serendipity levers (u[0] = 0 and maximum share between 0.58 and 0.67); this is explicitly an effectively two-action model because the third action is an illustrative dominated status-quo foil, not a genuine third strategy.'
+  inference_problem: 'The serendipity broker must infer whether the agent is confined to a narrow retrieval loop (s[0]), circulating in loose shared-space exposure (s[1]), or in a fruitful unexpected connection (s[2]), observing only noisy readouts: exact echo only (o[0]), an adjacent half-relevant signal (o[1]), or an unexpected fruitful connection (o[2]). Adjacent signals leak across every state (0.30/0.68/0.50) and even a fruitful connection usually still reads as adjacent context (o[1] 0.50 in s2), so the state is uncertain.'
+  epistemic_value: Fuzzy search and watercooler release expose the agent to adjacent signals that separate narrow retrieval from loose exposure and fruitful connection over time, while precision retrieval can test whether a promising match resolves into an exact answer. Because adjacent signals remain loud even in s[2], information gain rewards probing actions whose predicted next-state mixtures separate those readouts; exact IG values are recomputed from these matrices in evidence rather than assumed to crown one action globally.
+  pragmatic_value: C = (-1.8, 0.3, 2.1) prefers fruitful unexpected connection o[2] over an adjacent signal o[1] and an exact echo o[0]. Fuzzy adjacent search u[1] is the pragmatic opening move from narrow s[0], watercooler release u[2] is the pragmatic conversion move from loose exposure s[1], and precision retrieval u[0] is the pragmatic verification and consolidation move once a fruitful s[2] is credible; the habit prior E = (0.55, 0.27, 0.18) strongly favors precision retrieval.
+  policy_reading: 'The intended policy cycles with inferred state: fuzzy adjacent search from a narrow loop, watercooler release once loose exposure is credible, then precision retrieval to verify and consolidate a fruitful connection before searching again if it fades; because adjacent signals stay likely even in s[2], the policy must integrate multiple observations rather than react to one adjacent hit. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M11.json and the manuscript table.'
 interoperability:
   consumes:
   - port: agent_context_profile
@@ -95,6 +95,6 @@ evaluation:
   - downstream idea or conversation yield from serendipitous matches
 assumptions_and_limits:
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
-- Precision-only retrieval u[0] is retained only as an illustrative dominated status-quo foil; it is never optimal on the 21x21 belief simplex and is not selected in any seeds 0-4 rollout, so the model effectively has two strategic levers (fuzzy search and watercooler release).
-- The essay's caution that unexpected encounters can be for better and for worse is represented only by an intermediate, less-preferred adjacent-signal observation; noise, harm, and long-horizon judgment of whether an encounter was fruitful are not separately modeled.
-- In this v3 remediation, A, B, C, D, and E are hand-set illustrative priors designed so fuzzy search and watercooler release are state-contingent; the recorded robustness checks cover seeds 0-4 at horizon 12 under a sharp gamma=16 horizon-1 policy, not measured retrieval or serendipity rates.
+- 'The action name for u[0] retains the inherited ''(status-quo foil)'' label, but its meaning is enriched here: precision retrieval also serves as verification and consolidation of a discovered connection rather than being a dominated action.'
+- The essay's caution that unexpected encounters can be for better and for worse is represented only by noisy adjacent signals and loose-context readouts; noise, harm, and long-horizon judgment of whether an encounter was fruitful are not separately modeled.
+- In this v4 redesign, A, B, C, D, and E are hand-set illustrative priors designed around a search-expose-verify cycle; recorded evidence covers generated rollouts and worked examples, not measured retrieval or serendipity rates.

@@ -17,113 +17,58 @@ source:
   excerpt: 'That means we can begin to treat them as world models: systems that can tell us how things will turn out without our having to try them — the opposite of simulation.'
 idea_kind: prediction
 call_to_builders: false
-thesis: >-
-  AI models now absorb enough structure about the world to act as world models that
-  answer inverse questions — "What would make this happen?" — and see straight to
-  solutions without running a simulation, provided their answers can be checked
-  against the physical world.
-request_or_prediction: >-
-  Kominers predicts that in 2027 AI world models will move from economics-style
-  high-throughput simulation into the natural sciences, first guiding which
-  experiments to run and then answering directly where to dig, what a compound will
-  do in the body, or eventually what dark matter is.
+thesis: AI models now absorb enough structure about the world to act as world models that answer inverse questions — "What would make this happen?" — and see straight to solutions without running a simulation, provided their answers can be checked against the physical world.
+request_or_prediction: Kominers predicts that in 2027 AI world models will move from economics-style high-throughput simulation into the natural sciences, first guiding which experiments to run and then answering directly where to dig, what a compound will do in the body, or eventually what dark matter is.
 mechanism:
-  - AI models embed enough of the world's structure in their weights to form an intuitive world model.
-  - The world model can answer inverse questions ("What would make this happen?") instead of only forward "What happens if...?" simulations.
-  - Cheap candidate answers can be searched over and checked quickly where verification is fast, as self-driving labs already do.
-  - Verified answers build trust and let the model answer more directly in domains where the physical world can confirm or refute it.
-bottleneck: >-
-  A world model is only as trustworthy as what it has absorbed, so progress depends
-  on machines reading and verifying more of the physical world and on fast checks
-  that catch wrong answers before they are trusted.
+- AI models embed enough of the world's structure in their weights to form an intuitive world model.
+- The world model can answer inverse questions ("What would make this happen?") instead of only forward "What happens if...?" simulations.
+- Cheap candidate answers can be searched over and checked quickly where verification is fast, as self-driving labs already do.
+- Verified answers build trust and let the model answer more directly in domains where the physical world can confirm or refute it.
+bottleneck: A world model is only as trustworthy as what it has absorbed, so progress depends on machines reading and verifying more of the physical world and on fast checks that catch wrong answers before they are trusted.
 gnn_model:
   name: Inverse-Question World Model
   model_class: categorical_pomdp_3x3x3
-  decision_maker: A scientific research lead using an AI world model to turn a question into a verified discovery.
+  decision_maker: A scientific research lead using an AI world model to turn a question into a verified discovery by choosing among forward simulation, inverse questioning, and fast physical checking.
   hidden_states:
   - index: 0
     name: Unverified guess
-    meaning: The world model's answer is plausible but has not been grounded or checked against the physical world.
+    meaning: The world model's answer is fluent and plausible, but it has not been grounded or checked against the physical world; confident output can masquerade as a verified answer.
   - index: 1
     name: Checkable candidate
-    meaning: The answer points to a concrete prediction or experiment that can be tested quickly.
+    meaning: The answer points to a concrete prediction, experiment, or location that can be tested quickly in the physical world or a self-driving lab.
   - index: 2
     name: Verified insight
-    meaning: The answer survived physical-world verification and can be trusted and searched over.
+    meaning: The answer survived physical-world verification and can be trusted, searched over, and extended to direct answers; verification remains provisional as new predictions arise.
   observations:
   - index: 0
     name: Ungrounded answer
-    meaning: The model output conflicts with data, cannot be checked, or looks like an artifact of absorbed noise.
+    meaning: The answer conflicts with data, cannot be checked, or looks like absorbed noise or a vague guess.
   - index: 1
     name: Testable lead
-    meaning: The answer is coherent and points to a concrete experiment or check that has not yet been run.
+    meaning: A coherent answer pointing to a concrete experiment or check that has not yet been run; can arise from an ungrounded guess when the world model sounds fluent.
   - index: 2
     name: Verified answer
-    meaning: An experiment or fast physical check confirms the world model's prediction.
+    meaning: An experiment or fast physical check confirms the world model's prediction; can be falsely suggested by confident but unchecked model output.
   actions:
   - index: 0
     name: Run forward simulation
-    meaning: Ask "What happens if...?" and work through a conventional forward simulation or trial.
+    meaning: Ask 'What happens if...?' and work through a conventional forward simulation; slow and assumption-locked but good at stress-testing and preserving verified insights.
   - index: 1
     name: Ask inverse question
-    meaning: Ask "What would make this happen?" to query the world model for candidate causes or solutions.
+    meaning: Ask 'What would make this happen?' to query the world model for candidate causes or solutions; cheap and broad, but can confabulate plausible leads and disturb verified insights.
   - index: 2
     name: Run fast physical check
-    meaning: Test the candidate quickly in the physical world, for example through a self-driving lab.
-  preference: >-
-    C=(-2.2, 0.4, 2.4) favors verified answers over testable leads over ungrounded
-    answers: o2 (verified answer) is preferred to o1 (testable lead), which is
-    preferred to o0 (ungrounded answer).
-  dynamics: >-
-    B makes forward simulation preserve the current grounding state, with column s2
-    keeping s2 at 0.76. Inverse questioning spreads its answer across all three
-    statuses from every starting belief (columns s0=(0.30,0.36,0.34),
-    s1=(0.24,0.40,0.36), s2=(0.18,0.38,0.44)) and can disturb a verified insight, so
-    it is a broad information probe as well as a candidate generator. Fast physical
-    checks cannot ground an unverified guess on their own (column s0 keeps s0 at
-    0.70), convert a checkable candidate into a verified insight (column s1 has
-    s2=0.71), and reconfirm a verified insight less strongly than simulation (column
-    s2 has s2=0.66 with 0.22 leak to s1).
-  prior: >-
-    D=(0.62, 0.24, 0.14) starts mostly on the unverified-guess state with a smaller
-    share on checkable candidates and verified insights, reflecting that a world
-    model's intuition must still be grounded before it can be trusted.
-  key_tradeoff: >-
-    Using cheap inverse questions to generate and search over candidates when
-    grounding is uncertain versus paying for fast physical checks to turn testable
-    candidates into verified insights, then maintaining verified insights through
-    grounded forward simulation.
+    meaning: Test a candidate quickly in the physical world, for example with a self-driving lab; decisive when a candidate is checkable but uninformative on a vague unverified guess.
+  preference: 'C = (-2.6, 0.3, 2.8) favors verified answers over testable leads over ungrounded answers: o2 (verified answer) most preferred, o1 (testable lead) next, and o0 (ungrounded answer) least preferred; asymmetric magnitudes reflect the high value of grounded insight and the cost of acting on an ungrounded guess.'
+  dynamics: B gives each tool a distinct causal signature. u0 forward simulation is assumption-locked from s0 (stays unverified 0.68), often too coarse to confirm s1 (s1 0.62, s2 0.24), and preserves verified s2 best (0.80). u1 inverse questioning is a candidate generator from s0 (checkable s1 0.66, noise s0 0.24, false-verified 0.10), refines s1 without physical confirmation (s1 0.54, s2 0.28, s0 0.18), and disturbs verified s2 (s2 0.32, s1 0.44, s0 0.24). u2 fast physical check is weak on vague s0 (0.74 stays s0), converts checkable s1 to verified s2 (0.78), and reconfirms s2 less strongly than simulation (0.56).
+  prior: D = (0.60, 0.26, 0.14) starts mostly on the unverified-guess state with substantial checkable-candidate mass and a smaller verified share, reflecting that a world model's intuition must be grounded before it can be trusted.
+  key_tradeoff: Using cheap inverse questions to search broadly over candidate answers when grounding is uncertain versus paying for fast physical checks to verify a checkable candidate and preserving verified insight with forward simulation; questioning too much churns candidates and disturbs grounded knowledge, while simulating early locks in unverified assumptions.
   horizon: 12
 active_inference:
-  inference_problem: >-
-    The research lead must infer how far an AI world model's answer is actually
-    grounded against the physical world: whether it is an unverified guess, a
-    checkable candidate, or a verified insight. The true grounding status is hidden
-    because observations are noisy readouts of the answer and cannot directly
-    distinguish a plausible artifact from a real lead.
-  epistemic_value: >-
-    Inverse questioning (u1) has the highest mean expected state information gain
-    over a 21x21 belief-simplex grid (0.298 versus 0.274 for u0 and 0.278 for u2),
-    is IG-maximal at every pure grounding state, and wins IG on 126 of 231 grid
-    beliefs because its answer can land across all three statuses. At the prior D it
-    is essentially tied with u2 on IG (0.303 versus 0.305), and on some mixed beliefs
-    a fast check is slightly more diagnostic; the epistemic term therefore supports
-    u1 near the ungrounded corner rather than being the sole reason for choosing it.
-  pragmatic_value: >-
-    C=(-2.2, 0.4, 2.4) prefers verified answers (o2) over testable leads (o1) over
-    ungrounded answers (o0). Inverse questions spread an unverified guess across all
-    three statuses (s2=0.34 from s0), fast physical checks convert a checkable
-    candidate to a verified insight with probability 0.71, and forward simulation
-    preserves a verified insight with probability 0.76.
-  policy_reading: >-
-    Design intent: choose u1 at pure s0 (p=1.000), u2 at pure s1 (p=1.000), and u0
-    at pure s2 (p=0.924). On the seed-0 12-step rollout all three actions are
-    exercised (u0=6, u1=4, u2=2; max share 0.50), with switches following the noisy
-    observations as the belief moves among grounding states; the top-versus-second
-    policy margin is at least 0.20 at every step. Across seeds 0-4 every run uses all
-    three actions (maximum share <=0.583) and passes the recorded criteria. None of
-    the three tools is a foil: forward simulation is the conservative choice when
-    the belief favors verified insight.
+  inference_problem: The research lead must infer whether the world model's current answer is an unverified guess s0, a checkable candidate s1, or a verified insight s2. Grounding is hidden because fluent model outputs can look like testable or verified answers, checks can be ambiguous, and verified insights continue to generate testable leads, so trust must be updated from noisy model and experiment readouts.
+  epistemic_value: Inverse questioning (u1) is the broad candidate generator from s0, spreading predictions across ungrounded and checkable statuses so observations reveal whether a lead is noise or testable. Fast physical checks (u2) are highly diagnostic once a candidate is checkable s1, while forward simulation (u0) provides little new state information when the insight is already verified s2. Exact IG values depend on the committed priors and are generated in evidence.
+  pragmatic_value: C = (-2.6, 0.3, 2.8) prefers verified answers o2 over testable leads o1 over ungrounded answers o0. Inverse questioning moves s0 toward s1 (0.66), a fast physical check converts s1 into s2 (0.78), and forward simulation preserves s2 (0.80); questioning from s2 risks disturbing verified insight (only 0.32 remains s2), and checking from s0 wastes effort on a vague guess (0.74 stays s0).
+  policy_reading: 'Design intent: ask inverse questions (u1) when belief concentrates on unverified s0, run a fast physical check (u2) once belief favors a checkable candidate s1, and preserve verified insight with forward simulation (u0) at s2; noisy observations switch the belief among grounding states and thus among tools. Exact rollout traces and threshold metrics are generated by the evidence pipeline from the committed matrices.'
 interoperability:
   consumes:
   - port: physical_world_verification_signal
@@ -140,38 +85,15 @@ interoperability:
     semantic_type: attention
     description: A signal ranking which candidate answers should be checked first because fast verification is available.
 evaluation:
-  success_signal: >-
-    AI world models propose inverse answers that survive fast physical checks at a
-    materially higher rate than forward simulation or expert guesswork, and verified
-    answers accumulate into trusted direct answers in natural-science domains.
-  failure_signal: >-
-    Model answers fail physical checks, cannot be verified at useful speed, or remain
-    confined to domains where no cheap check exists, so researchers cannot trust them
-    without running the full simulation or experiment anyway.
+  success_signal: AI world models propose inverse answers that survive fast physical checks at a materially higher rate than forward simulation or expert guesswork, and verified answers accumulate into trusted direct answers in natural-science domains.
+  failure_signal: Model answers fail physical checks, cannot be verified at useful speed, or remain confined to domains where no cheap check exists, so researchers cannot trust them without running the full simulation or experiment anyway.
   observable_metrics:
   - fraction of inverse-question answers confirmed by subsequent experiments
   - time and cost from question to verified answer
   - number of candidate answers searched per verified discovery
   - share of natural-science experiments initiated from world-model suggestions
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
-    the essay; it is not an empirical forecast or a test of whether AI will develop
-    trustworthy world-model intuition.
-  - >-
-    The model collapses forward simulation, inverse questioning, and physical
-    verification into three actions and represents trust in a world model with only
-    three hidden states.
-  - >-
-    Matrix entries are illustrative priors authored for the v2/v3 Active Inference
-    refinement, with observation noise and transition geometry specific to this
-    idea; they are not estimates fitted to scientific discovery data.
-  - >-
-    All three actions are retained as genuine alternatives (none is an intentionally
-    dominated foil); seeds 0-4 were checked for robustness and all pass, but the
-    policy margins are consequences of the illustrative priors rather than empirical
-    behavior.
-  - >-
-    The model does not represent the specific domains Kominers names (preference
-    simulation, self-driving labs, drug discovery, dark matter); it stays at the
-    level of a generic research question.
+- Coarse 3x3x3 illustrative POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether AI will develop trustworthy world-model intuition.
+- The model collapses forward simulation, inverse questioning, and physical verification or self-driving labs into three actions and represents grounding with only three hidden states; the specific domains Kominers names (preference simulation, drug discovery, dark matter) are not represented.
+- Observation noise captures fluent false positives and ambiguous checks, and all matrix entries are hand-set illustrative priors authored for the v4 situation-specific redesign, not fitted to scientific-discovery data.
+- All three tools are retained as genuine alternatives with state-contingent roles; EU, IG, and EFE behavior and realized action use depend on the committed priors and are reported from generated evidence rather than asserted as empirical behavior.

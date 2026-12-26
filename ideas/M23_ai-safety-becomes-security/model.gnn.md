@@ -14,15 +14,15 @@ Containment-and-Monitor Gate
 
 ## ModelAnnotation
 
-A compact categorical Active Inference model of the AI-safety-as-security thesis in "AI Safety becomes AI Security". The decision maker is an AI product or engineering lead deciding how to gate an LLM or agent deployment: ship it with broad tool access (u0), contain and monitor it (u1), or test and harden the gate (u2). Hidden state s[0..2] tracks the agent's safety posture: uncontained and unmonitored (s0), contained and monitored (s1), or verified safe deployment (s2), while noisy observations o[0..2] read out unexpected behavior or an escape signal (o0), contained operation with residual uncertainty (o1), or verified safe operation (o2). The vector C=(-2.2, 0.4, 2.3) ranks verified safe operation above contained uncertainty above unexpected behavior, and D=(0.66, 0.22, 0.12) starts mostly on the uncontained state because many teams deploy agents before containment and monitoring are in place. Because the true safety posture is only indirectly visible through telemetry and test results, the agent must infer containment status and trade broad shipping's pragmatic value on a verified deployment against containment's broad diagnostic instrumentation and testing's pragmatic verification. The design produces a state-contingent gate in which all three actions are genuine alternatives exercised on every seed 0-4 and on the seed-0 rollout (u0=4, u1=5, u2=3). This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI safety practice.
+This is a compact categorical Active Inference model of the AI-safety-as-security thesis in "AI Safety becomes AI Security": the decision maker is an AI product or engineering lead deciding how to gate an LLM or agent deployment as tool access expands. Hidden states track safety posture: s[0] uncontained and unmonitored, s[1] contained and monitored with residual uncertainty, and s[2] verified safe deployment with containment, model security, and monitoring integrated. Observations are noisy telemetry readouts: o[0] unexpected behavior or an escape signal, o[1] contained operation with residual uncertainty, and o[2] verified safe operation, where an uncontained unmonitored agent often looks benign (o1 0.26 and o2 0.16) because failures can be silent without instrumentation. Actions differ in mechanism: u[0] shipping with broad tool access is dangerous from an uncontained s0 and erodes monitored containment from s1, but realizes the value of a verified safe deployment s2; u[1] containing and monitoring restricts and instruments the agent, rescuing s0 into monitored containment and sustaining s1/s2; u[2] testing and hardening is weak before containment, converts monitored s1 into verified safe s2, and re-testing a verified deployment can disturb assurance. C=(-3.0, 0.5, 2.8) ranks verified safe operation above contained uncertainty above unexpected behavior, D=(0.62, 0.26, 0.12) starts mostly uncontained and unmonitored, E=(0.46, 0.34, 0.20) reflects shipping-velocity bias, and the intended gate contains and monitors while uncontained, tests and hardens once monitored, and ships with broad access only after safety is verified; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI safety practice.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]       # Likelihood P(o | s): rows observations o0/o1/o2, columns hidden states s0/s1/s2
-B[3,3,3,type=float]     # Transition tensor: action, next state, previous state
-C[3,type=float]         # Log-preference vector over observations: o0=unexpected behavior, o1=contained uncertainty, o2=verified safe
-D[3,1,type=float]       # Prior over initial hidden states: s0=uncontained/unmonitored, s1=contained/monitored, s2=verified safe deployment
-E[3,type=float]         # Habit prior over actions: u0=ship broad access, u1=contain and monitor, u2=test and harden
+A[3,3,type=float]       # P(o | s); rows o[0]=unexpected behavior/escape signal, o[1]=contained with residual uncertainty, o[2]=verified safe operation; columns s[0]=uncontained/unmonitored, s[1]=contained/monitored, s[2]=verified safe deployment
+B[3,3,3,type=float]     # Transition tensor: action, next state, previous state; slices u[0]=ship broad access, u[1]=contain and monitor, u[2]=test and harden
+C[3,type=float]         # Log-preference over o: o[2]=verified safe best, o[1]=contained uncertainty next, o[0]=unexpected behavior worst
+D[3,1,type=float]       # Prior over s[0]=uncontained/unmonitored, s[1]=contained/monitored, s[2]=verified safe deployment
+E[3,type=float]         # Habit prior over u[0]=ship broad access, u[1]=contain and monitor, u[2]=test and harden
 s[3,1,type=float]       # Current hidden-state belief: s[0]=uncontained and unmonitored, s[1]=contained and monitored, s[2]=verified safe deployment
 s_prime[3,1,type=float] # Next hidden-state belief: s'[0]=uncontained, s'[1]=contained and monitored, s'[2]=verified safe
 o[3,1,type=int]         # Observation: o[0]=unexpected behavior or escape signal, o[1]=contained with residual uncertainty, o[2]=verified safe operation
@@ -47,82 +47,88 @@ u>s_prime
 
 ## InitialParameterization
 
-# A: noisy readout of containment and safety status. Rows are observations o0/o1/o2
-# and columns are hidden states s0/s1/s2; every column sums to 1. s0 emits o0 with
-# 0.76, s1 emits o1 with 0.66, and s2 emits o2 with 0.74; false escape signals from a
-# verified deployment are rare (0.12) while contained uncertainty can read as either
-# o0 (0.16) or o2 (0.18).
+# A: noisy readout of containment and safety status. Rows are o[0]=unexpected
+# behavior/escape signal, o[1]=contained with residual uncertainty, o[2]=verified
+# safe operation; columns are s[0]=uncontained/unmonitored, s[1]=contained/monitored,
+# s[2]=verified safe deployment; every column sums to 1. Asymmetric confusions: an
+# uncontained unmonitored agent can look benign (o1 0.26, o2 0.16) because failures
+# can be silent without instrumentation, though overt anomaly/escape o0 remains
+# 0.58; monitored s1 surfaces anomalies o0 0.10 and reads mostly o1 0.48 with
+# verification o2 0.42; verified s2 reads o2 0.78 with residual uncertainty o1 0.20
+# and rare overt escape o0 0.02.
 A={
-  (0.76, 0.16, 0.12),
-  (0.16, 0.66, 0.14),
-  (0.08, 0.18, 0.74)
+  (0.58, 0.10, 0.02),
+  (0.26, 0.48, 0.20),
+  (0.16, 0.42, 0.78)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s0/s1/s2 and columns are previous states s0/s1/s2; every
+# rows are next states s'[0..2] and columns are previous states s[0..2]; every
 # column sums to 1.
-# u0 (ship with broad tool access) leaves an uncontained agent uncontained (0.84),
-#    erodes contained monitoring (s0=0.38 from s1), but productively widens and
-#    preserves a verified safe deployment best (s2=0.74 from s2).
-# u1 (contain and monitor) instruments the agent and spreads outcomes across all
-#    three postures (columns s0=(0.32,0.38,0.30), s1=(0.26,0.40,0.34),
-#    s2=(0.16,0.40,0.44)), so containment telemetry is broadly diagnostic and the
-#    action has the highest mean information gain.
-# u2 (test and harden the gate) is weak before containment (column s0 stays s0 0.58),
-#    converts monitored containment into verified safe deployment with probability
-#    0.74, and re-testing a verified deployment disturbs some of its assurance
-#    (column s2=(0.12,0.36,0.52)).
+# Slice u[0]=ship with broad tool access: dangerous from uncontained s0 (s0 0.88,
+#   s1 0.08, s2 0.04); broad access erodes contained monitoring s1 (s0 0.60,
+#   s1 0.30, s2 0.10); from verified safe s2 widens scope while preserving safety
+#   best (s2 0.80, s1 0.16, s0 0.04).
+# Slice u[1]=contain and monitor: rescues uncontained s0 into contained/monitored
+#   s1 0.74 (s0 0.10, s2 0.16); sustains contained s1 0.64 with some verification
+#   s2 0.30 and residual leak s0 0.06; from verified s2 adds oversight overhead but
+#   sustains safety s2 0.66 (s1 0.28, s0 0.06).
+# Slice u[2]=test and harden the gate: weak/risky before containment from s0
+#   (s0 0.64, s1 0.24, s2 0.12); converts monitored s1 into verified safe s2 0.84
+#   (s1 0.14, s0 0.02); re-testing/hardening a verified deployment can disturb
+#   assurance (s2 0.50, s1 0.34, s0 0.16).
 B={
-  ( (0.84, 0.38, 0.10),
-    (0.13, 0.46, 0.16),
-    (0.03, 0.16, 0.74) ),
-  ( (0.32, 0.26, 0.16),
-    (0.38, 0.40, 0.40),
-    (0.30, 0.34, 0.44) ),
-  ( (0.58, 0.06, 0.12),
-    (0.34, 0.20, 0.36),
-    (0.08, 0.74, 0.52) )
+  ( (0.88, 0.60, 0.04),
+    (0.08, 0.30, 0.16),
+    (0.04, 0.10, 0.80) ),
+  ( (0.10, 0.06, 0.06),
+    (0.74, 0.64, 0.28),
+    (0.16, 0.30, 0.66) ),
+  ( (0.64, 0.02, 0.16),
+    (0.24, 0.14, 0.34),
+    (0.12, 0.84, 0.50) )
 }
 
 # C: log-preferences over observations o0 < o1 < o2 (unexpected behavior < contained uncertainty < verified safe).
-C={(-2.2, 0.4, 2.3)}
+C={(-3.0, 0.5, 2.8)}
 
-# D: prior over initial hidden states s0/s1/s2; starts mostly uncontained and
-# unmonitored with smaller shares on contained monitoring and verified safety.
-D={(0.66, 0.22, 0.12)}
+# D: prior over initial hidden states; starts mostly uncontained and unmonitored
+# with smaller shares on contained monitoring and verified safety.
+D={(0.62, 0.26, 0.12)}
 
-# E: habit prior over actions; mildly favors containing and monitoring over broad
-# shipping and gate hardening.
-E={(0.38, 0.35, 0.27)}
+# E: habit prior over actions; reflects shipping-velocity bias toward broad access
+# over containment and gate hardening.
+E={(0.46, 0.34, 0.20)}
 
 ## Equations
 
-# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).
-# Prediction under action u: q(s') = B[u] q(s), and predicted observation
-# q(o | u) = sum_{s'} A[o, s'] q(s').
+# Generative model for the containment-and-monitor gate:
+# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
+# A[o, s] = P(o | s) maps s[0]=uncontained/unmonitored, s[1]=contained/monitored,
+# s[2]=verified safe deployment to o[0]=unexpected behavior/escape signal,
+# o[1]=contained with residual uncertainty, o[2]=verified safe operation.
+# B[u, s', s] = P(s' | s, u) for u[0]=ship with broad access, u[1]=contain and
+# monitor, u[2]=test and harden the gate.
+# Prediction under action u: q(s') = B[u] q(s), with
+# q(s'_j) = sum_i B[u, s'_j, s_i] q(s_i); predicted observation q(o | u) = A q(s').
 # Bayesian belief update after observing o_t:
-#   q_t(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q_{t-1}(s_{t-1}),
-#   equivalently q_t(s_t) ∝ A[o_t, s_t] * q_pred(s_t); q_0 is initialized from D.
-# Pragmatic value (explicit C substitution):
-#   EU(u) = sum_o q(o | u) C[o] = -2.2 q(o0 | u) + 0.4 q(o1 | u) + 2.3 q(o2 | u).
-# Epistemic value (expected state information gain):
-#   IG(u) = I(S'; O) = sum_{s', o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ).
-# One-step negative expected free energy (PyMDP 1.0 convention):
-#   neg-EFE(u) = EU(u) + IG(u).
-# Policy posterior: q(pi = u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0 and
-#   E = (0.38, 0.35, 0.27); action u_t ~ q(pi).
-# Worked one-step check at the prior D = (0.66, 0.22, 0.12):
-#   u0: EU = -0.644, IG = 0.254, neg-EFE = -0.389, q(pi = u0) = 0.000
-#   u1: EU = +0.203, IG = 0.312, neg-EFE = +0.515, q(pi = u1) = 0.989
-#   u2: EU = -0.068, IG = 0.319, neg-EFE = +0.252, q(pi = u2) = 0.011
-# Pure-state policy: s0 -> u1 (p = 1.000); s1 -> u2 (p = 1.000); s2 -> u0 (p = 0.980).
-# Epistemic reading: u1 is IG-maximal at every pure state (0.314 at s0, 0.307 at
-# s1, 0.281 at s2) and has the highest mean IG over the 21x21 simplex grid (0.304
-# versus 0.288 for u0 and 0.287 for u2). On mixed beliefs u0's state-preserving
-# shipping action wins a narrow plurality of grid points (94 u0, 72 u1, 65 u2), and
-# at the prior D u2 has slightly higher IG (0.319 vs 0.312), but u1 wins the prior
-# clearly on expected utility (0.203 vs -0.068 for u2).
+# q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})),
+# i.e. q(s_t = j) ∝ A[o_t, j] sum_i B[u_{t-1}, j, i] q(s_{t-1} = i).
+# Pragmatic term (expected utility): EU(u) = sum_o q(o | u) C[o]
+# = -3.0 q(o0 | u) + 0.5 q(o1 | u) + 2.8 q(o2 | u), with C = (-3.0, 0.5, 2.8).
+# Epistemic term (expected state information gain): IG(u) = I(S'; O)
+# = sum_{s',o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).
+# One-step negative expected free energy: neg-EFE(u) = EU(u) + IG(u) (PyMDP 1.0 sign convention).
+# Policy posterior: q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), with
+# E = (0.46, 0.34, 0.20) and gamma = 16.
+# Mechanism reading: pragmatic value rewards verified safe operation while allowing
+# broad tool access; epistemic value rewards containment telemetry from uncontained
+# s0 and safety testing from monitored s1. Shipping broad access is risky on s0/s1
+# but realizes value on verified s2; testing is weak before containment and can
+# disturb assurance if repeated on s2; containment is the rescue and instrumentation move.
+# Exact t=0 and t=1 worked values for this parameterization are generated in
+# evidence/worked_examples/M23.json and the manuscript table; no hand-copied
+# numerics are asserted here.
 
 ## Time
 
@@ -159,8 +165,8 @@ gamma: 16.0
 
 ## Footer
 
-Containment-and-Monitor Gate v3 - GNN representation of a16z Big Ideas 2027 idea M23 (Owen Colby: "AI Safety becomes AI Security").
-v2/v3 Active Inference refinement: distinct idea-specific observation noise and transitions, explicit EU/IG decomposition, and belief-contingent policy.
+Containment-and-Monitor Gate v4 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M23 (Owen Colby: "AI Safety becomes AI Security").
+Redesigned A/B/C/D/E with silent-failure observation confusions and containment/testing/shipping transition mechanisms.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

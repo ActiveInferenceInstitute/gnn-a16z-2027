@@ -14,22 +14,22 @@ Pre-Intent Proactive Commerce
 
 ## ModelAnnotation
 
-A proactive shopping agent acting for a person chooses whether to wait for an explicit request (u[0]), suggest a product from device signals (u[1]), or buy proactively from an inferred need (u[2]), while the sufficiency of its context is hidden. State s[0] is under-informed context, s[1] is signal-rich but ambiguous need, and s[2] is an inferred need confirmed by converging device evidence. Observations o[0] (mismatched or uncertain need), o[1] (plausible product suggestion), and o[2] (well-matched proactive purchase) are noisy because device signals can be sparse, stale, or consistent with several products, and an explicit request itself is a strong context signal. Log-preference C=(-1.8, 0.25, 2.5) ranks a matched proactive purchase above a plausible suggestion and both above a mismatch, D=(0.64, 0.24, 0.12) starts mostly under-informed while allowing some context, and E=(0.42, 0.34, 0.24) mildly favors waiting and suggesting. B gives each action a genuine niche: waiting from s[0] lets an explicit request arrive and establish signal-rich context s[1] (while waiting elsewhere mostly preserves context without buying), suggesting converts ambiguous s[1] toward confirmed s[2] but can stall from sparse s[0], and buying converts confirmed s[2] into matched purchase while mismatching on thin or merely plausible context. The designed policy waits in under-informed beliefs, suggests in the ambiguous middle, and buys once context is confirmed; all three actions are EFE-optimal somewhere on the belief simplex and all three appear on the seed-0 rollout. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of proactive-commerce adoption.
+A proactive shopping agent acting for a person chooses whether to wait for an explicit request (u[0]), suggest a product from device signals (u[1]), or buy proactively from an inferred need (u[2]) while the sufficiency of its context is hidden. Hidden states are under-informed context s[0], signal-rich but ambiguous need s[1] (conflicting wearable sleep/skin cues, fridge inventory, room or wardrobe signals), and need confirmed by converging device evidence s[2]; observations o[0] mismatched/uncertain need, o[1] plausible suggestion, and o[2] well-matched proactive purchase are asymmetrically confused because sparse context can fake a plausible suggestion, conflicting modalities often read as plausible while occasionally misfiring, and confirmed need emits a clean matched-purchase signal with rare delivery ambiguity. C=(-2.2, 0.6, 2.6) ranks matched proactive purchase over plausible suggestion over mismatch, D=(0.58, 0.28, 0.14) starts mostly under-informed as the essay says agents are only as good as their context, and E=(0.46, 0.32, 0.22) carries the chat-window habit of waiting. B is not a monotone ladder: waiting lets an explicit request clarify sparse s[0] but makes s[1]/s[2] go stale; suggesting converts ambiguous s[1] through user feedback yet backfires into notification fatigue from s[2]; proactive buying executes from confirmed s[2] but causes mismatch and trust retreat from s[0]/s[1]. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of proactive-commerce adoption.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]      # A[o,s]=P(o|s); o[0]=mismatched/uncertain, o[1]=plausible suggestion, o[2]=matched purchase; s[0]=under-informed, s[1]=signal-rich ambiguous, s[2]=need confirmed
-B[3,3,3,type=float]    # B[u,next,prev]; u[0]=wait for request, u[1]=suggest from signals, u[2]=buy proactively
-C[3,type=float]        # Log preferences C[o]: o[0] < o[1] < o[2], well-matched proactive purchase most preferred
-D[3,1,type=float]      # Prior D[s]: s[0]=under-informed, s[1]=signal-rich ambiguous, s[2]=need confirmed
-E[3,type=float]        # Habit prior E[u] over u[0]=wait, u[1]=suggest, u[2]=buy
-s[3,1,type=float]      # Current belief q(s); s[0]=under-informed, s[1]=ambiguous, s[2]=confirmed need
+A[3,3,type=float]       # Likelihood P(o | s): rows observations, columns hidden states; o[0]=mismatched or uncertain need, o[1]=plausible product suggestion, o[2]=well-matched proactive purchase; s[0]=under-informed context, s[1]=signal-rich ambiguous need, s[2]=need confirmed by converging device evidence before an explicit request
+B[3,3,3,type=float]     # Transition tensor B[u,next,prev]; u[0]=wait for explicit request, u[1]=suggest from device signals, u[2]=buy proactively
+C[3,type=float]         # Log-preference over observations o[0..2]: C=(-2.2, 0.6, 2.6)
+D[3,1,type=float]       # Prior over initial hidden states s[0..2]: D=(0.58, 0.28, 0.14)
+E[3,type=float]         # Habit prior over actions u[0..2]: E=(0.46, 0.32, 0.22)
+s[3,1,type=float]       # Current belief q(s): s[0]=under-informed context (sparse, stale, or absent device telemetry); s[1]=signal-rich ambiguous need (conflicting sleep, skin, fridge, room, or wardrobe cues); s[2]=need confirmed by converging device evidence before an explicit request
 s_prime[3,1,type=float] # Predicted next-state belief q(s')
-o[3,1,type=int]        # Observation o[0]=mismatched/uncertain, o[1]=plausible suggestion, o[2]=matched purchase
-u[1,type=int]          # Chosen action u[0]=wait, u[1]=suggest, u[2]=buy proactively
-π[3,type=float]        # Policy posterior over u[0], u[1], u[2]
-G[π,type=float]        # Expected free energy per policy
-t[1,type=int]          # Discrete time step
+o[3,1,type=int]         # Observation: o[0]=mismatched or uncertain need (thin context produces an unhelpful readout); o[1]=plausible product suggestion (candidate product or reorder that may fit); o[2]=well-matched proactive purchase (purchase starts from inferred need and fits)
+u[1,type=int]           # Chosen action: u[0]=wait for explicit request (safe from sparse context, but lets signal-rich context go stale); u[1]=suggest from device signals (elicits feedback; redundant or nagging once need is confirmed); u[2]=buy proactively (executes matched purchase from confirmed need; backlash risk on thin context)
+π[3,type=float]         # Policy posterior over actions u[0], u[1], u[2]
+G[π,type=float]         # Expected free energy per policy
+t[1,type=int]           # Discrete time step
 
 ## Connections
 
@@ -47,85 +47,66 @@ u>s_prime
 
 ## InitialParameterization
 
-# A: P(o | s); rows are observations o[0]=mismatched/uncertain, o[1]=plausible suggestion, o[2]=matched purchase;
-# columns are hidden states s[0]=under-informed, s[1]=signal-rich ambiguous, s[2]=need confirmed. Every column sums to 1.
+# A[o,s]=P(o|s); rows o0..o2, columns s0..s2; every column sums to 1. Domain-specific asymmetries:
+#   s0 sparse context mostly emits o0 0.72, but stale/sparse telemetry can fake a plausible suggestion o1 0.22;
+#   s1 conflicting modalities mostly read o1 0.74 with misfires o0 0.18 and rare premature confirmation o2 0.08;
+#   s2 confirmed need emits a clean matched purchase o2 0.87, with delivery ambiguity o1 0.11 and rare o0 0.02.
 A={
-  (0.70, 0.20, 0.08),
-  (0.25, 0.62, 0.18),
-  (0.05, 0.18, 0.74)
+  (0.72, 0.18, 0.02),
+  (0.22, 0.74, 0.11),
+  (0.06, 0.08, 0.87)
 }
 
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s[0]=under-informed, s[1]=ambiguous, s[2]=confirmed need,
-# and columns are previous states; every column sums to 1.
-# Action u[0] = wait for explicit request: from s[0] an explicit request arrives and
-#   establishes signal-rich context s[1]; from s[1]/s[2] it mostly preserves context
-#   without executing a purchase.
-# Action u[1] = suggest from device signals: weak from sparse s[0], but from ambiguous
-#   s[1] it elicits feedback and confirms the need s[2], with some redundancy from s[2].
-# Action u[2] = buy proactively: mismatches or stalls from s[0] and s[1], but from
-#   confirmed s[2] it executes and sustains a well-matched proactive purchase.
+# B[u,next,prev] stored as (action, next_state, previous_state). Within each action slice rows are next
+# states s0..s2 and columns are previous states; every column sums to 1.
+# u0 wait for request: from s0 an explicit request clarifies context into s1 0.54 (s0 0.38, s2 0.08);
+#   from s1/s2 waiting lets context and the proactive timing window go stale (s1->s0 0.44; s2->s1 0.40, s2 0.42).
+# u1 suggest from signals: from s0 sparse suggestion mostly stays uncertain s0 0.58 (s1 0.35, s2 0.07);
+#   from s1 user approval confirms need s2 0.44 (s1 0.38, s0 0.18); from s2 redundant suggestions erode
+#   to s1 0.44 and s0 0.24 while holding s2 only 0.32.
+# u2 buy proactively: from s0/s1 thin or ambiguous context risks mismatch, returns, and privacy backlash
+#   (s0->s0 0.74; s1->s1 0.37, s2 0.36, s0 0.27); from confirmed s2 it executes with new-cycle drift to
+#   s1 0.36/s0 0.12 (s2 0.52).
 B={
-  ( (0.43, 0.12, 0.10),
-    (0.47, 0.72, 0.35),
-    (0.10, 0.16, 0.55) ),
-  ( (0.65, 0.12, 0.15),
-    (0.27, 0.30, 0.40),
-    (0.08, 0.58, 0.45) ),
-  ( (0.72, 0.38, 0.08),
-    (0.20, 0.32, 0.14),
-    (0.08, 0.30, 0.78) )
+  ( (0.38, 0.44, 0.18),
+    (0.54, 0.42, 0.40),
+    (0.08, 0.14, 0.42) ),
+  ( (0.58, 0.18, 0.24),
+    (0.35, 0.38, 0.44),
+    (0.07, 0.44, 0.32) ),
+  ( (0.74, 0.27, 0.12),
+    (0.20, 0.37, 0.36),
+    (0.06, 0.36, 0.52) )
 }
 
-# C: log preferences that favor a well-matched proactive purchase: o0 < o1 < o2.
-C={(-1.8, 0.25, 2.5)}
+# C: log-preferences over o[0..2] with ordering explained in ModelAnnotation.
+C={-2.20, 0.60, 2.60}
 
-# D: start under-informed, since agents are only as good as the context they have,
-# but allow that some device context may already be present.
-D={(0.64, 0.24, 0.12)}
+# D: prior over initial hidden states s[0..2]; sums to 1.
+D={0.58, 0.28, 0.14}
 
-# E: habit prior mildly favors waiting for explicit requests in a chat window.
-E={(0.42, 0.34, 0.24)}
+# E: habit prior over actions u[0..2]; sums to 1.
+E={0.46, 0.32, 0.22}
 
 ## Equations
 
-# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).
-#
-# 1. Prediction from current belief q(s):
-#    q(s') = B[u] q(s)          for u in {wait u0, suggest u1, buy u2}
-#    q(o)  = A q(s')
-#
-# 2. Bayesian belief update after observing o_t following action u_{t-1}:
-#    q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1})
-#    equivalently q(s_t) = sigma(log A[o_t, :] + log(B[u_{t-1}] q(s_{t-1}))).
-#
-# 3. Pragmatic value with C = (-1.80, 0.25, 2.50):
-#    EU(u) = sum_o q(o | u) C[o]
-#          = -1.80 q(o0 | u) + 0.25 q(o1 | u) + 2.50 q(o2 | u).
-#
-# 4. Epistemic value, expected state information gain:
-#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).
-#
-# 5. One-step negative expected free energy (PyMDP 1.0 convention) and policy posterior:
-#    neg-EFE(u) = EU(u) + IG(u),
-#    q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)),  with E = (0.42, 0.34, 0.24),  u_t ~ q(pi).
-#
-# Worked one-step calculation at the initial prior D = (0.64, 0.24, 0.12), gamma = 16
-# (deterministic from the committed matrices, before the first observation):
-#   action    | q(s')                 | q(o)                   | EU     | IG    | neg-EFE | q(pi=u)
-#   u0 wait   | (0.316, 0.516, 0.168) | (0.338, 0.429, 0.233) |  0.082 | 0.232 |  0.314  | 0.638
-#   u1 sug.   | (0.463, 0.293, 0.244) | (0.402, 0.341, 0.257) |  0.003 | 0.286 |  0.290  | 0.348
-#   u2 buy    | (0.562, 0.222, 0.217) | (0.455, 0.317, 0.228) | -0.168 | 0.276 |  0.108  | 0.013
-# Prior-predictive expected preference sum_o (A D)_o C[o] = -0.417.
-#
-# Interpretation: all three levers are active in the 21x21 belief grid: waiting is
-# EFE-optimal in the under-informed corner (53 of 231 cells; at s0 EU=-0.171, IG=0.210),
-# suggesting is EFE-optimal across the ambiguous middle (105 of 231 cells; at s1
-# EU=0.960, IG=0.237), and buying is EFE-optimal over confirmed beliefs (73 of 231
-# cells; at s2 EU=1.314, IG=0.168). Buying has higher one-step IG than suggesting at
-# pure s1 (0.296 vs 0.237) but risks mismatch and has far lower EU there; suggesting
-# is IG-maximal on 69/231 grid beliefs and buying on 160/231.
+# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
+# where A[o,s] = P(o | s) maps hidden states s[0..2] to observations o[0..2] and B[u,s',s] =
+# P(s_next | s_prev, u) for action slices u[0..2] in action_next_state_previous_state order.
+# Prediction after action u: q(s') = B[u] q(s), and q(o | u) = A q(s') = A B[u] q(s).
+# Bayesian belief update after observing o_t following previous action u_{t-1}:
+#   q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})), normalized to sum to 1,
+# where A[o_t, :] is the likelihood row for o_t and ⊙ is elementwise multiplication.
+# Pragmatic value with C=(-2.20, 0.60, 2.60), D=(0.58, 0.28, 0.14), E=(0.46, 0.32, 0.22):
+#   EU(u) = sum_o q(o | u) C[o] = -2.2 q(o0|u) + 0.6 q(o1|u) + 2.6 q(o2|u).
+# Epistemic value, expected state information gain:
+#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o,s'] log( A[o,s'] / q(o | u) ).
+# One-step negative expected free energy (PyMDP 1.0 sign convention) and policy posterior:
+#   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic,
+#   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)), u_t ~ q(pi).
+# Mechanism: The three action slices are distinct state-contingent mechanisms; see the B comments above.
+# Exact t=0 and t=1 worked numeric values are generated in evidence/worked_examples/M39.json
+# and the manuscript table; they are not hand-copied into this model file.
 
 ## Time
 
@@ -162,8 +143,8 @@ gamma: 16.0
 
 ## Footer
 
-Pre-Intent Proactive Commerce v3 - GNN representation of a16z Big Ideas 2027 idea M39 (Noah Levine, Frontier: "Agents and devices unlock 'proactive commerce': buy before you ask").
-v2 Active Inference refinement, v3 remediation: three genuinely competitive levers, exact C substitution and worked t=0 EFE table, narrative aligned to computed IG/EFE regions, robust across seeds 0-4.
+Pre-Intent Proactive Commerce v4.1 - GNN representation of a16z Big Ideas 2027 idea M39 (Noah Levine: "Agents and devices unlock ‘proactive commerce’: buy before you ask").
+v4.1 trace-separation revision: sharper asymmetric A, state-contingent B mechanisms, exact C substitution, unique seed-0 trace.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

@@ -14,120 +14,61 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--3
   published: '2026-12-16'
   heading: The cyber stack (finally) gets rebuilt for efficacy
-  excerpt: 'Efficacy will finally become continuously measurable, forcing a turnover in which products earn a place in the stack.'
+  excerpt: Efficacy will finally become continuously measurable, forcing a turnover in which products earn a place in the stack.
 idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: >-
-  In 2027 the enterprise cyber stack will be rebuilt around machine-speed defensive
-  agent swarms that continuously test and operate it, making efficacy measurable and
-  forcing turnover toward fewer, proven products with narrower exposure.
-request_or_prediction: >-
-  Zhang predicts that tools built for human analysts, alert queues, and periodic
-  assessments will give way to agentic defenses that continuously probe and operate
-  the stack, and argues that rebuilding will require subtraction — retiring
-  unnecessary products and narrowing connections — so every product justifies both
-  its protection and the exposure it introduces.
+thesis: In 2027 the enterprise cyber stack will be rebuilt around machine-speed defensive agent swarms that continuously test and operate it, making efficacy measurable and forcing turnover toward fewer, proven products with narrower exposure.
+request_or_prediction: Zhang predicts that tools built for human analysts, alert queues, and periodic assessments will give way to agentic defenses that continuously probe and operate the stack, and argues that rebuilding will require subtraction — retiring unnecessary products and narrowing connections — so every product justifies both its protection and the exposure it introduces.
 mechanism:
-  - Offensive agents make tailored attacks cheap enough that previously uneconomical targets are now worth attacking.
-  - Defensive swarms of agents face offensive swarms, continuously probing, learning, and adapting while operating the stack.
-  - Continuous testing exposes whether products actually stop attacks, contain damage, and close paths, making efficacy measurable.
-  - Measurable efficacy forces turnover in which products earn their place, and subtraction retires unnecessary tools and connections that expand attack surface.
-bottleneck: >-
-  Proving the whole system works is hard: procurement and coverage claims can add
-  tools even when efficacy is unproven, and more tools with expanded permissions and
-  connections can increase risk rather than reduce it.
+- Offensive agents make tailored attacks cheap enough that previously uneconomical targets are now worth attacking.
+- Defensive swarms of agents face offensive swarms, continuously probing, learning, and adapting while operating the stack.
+- Continuous testing exposes whether products actually stop attacks, contain damage, and close paths, making efficacy measurable.
+- Measurable efficacy forces turnover in which products earn their place, and subtraction retires unnecessary tools and connections that expand attack surface.
+bottleneck: 'Proving the whole system works is hard: procurement and coverage claims can add tools even when efficacy is unproven, and more tools with expanded permissions and connections can increase risk rather than reduce it.'
 gnn_model:
   name: Continuous-Efficacy Defense Stack
   model_class: categorical_pomdp_3x3x3
-  decision_maker: A CISO or security engineering lead deciding how to evolve an enterprise cyber stack against agentic offense.
+  decision_maker: A CISO or security engineering lead deciding how to evolve an enterprise cyber stack against machine-speed agentic offense by buying tools, deploying defensive swarms, or subtracting products and connections.
   hidden_states:
   - index: 0
     name: Bloated unproven stack
-    meaning: Many overlapping tools with unmeasured efficacy and an expanded attack surface.
+    meaning: Many overlapping products with unmeasured efficacy, procurement-driven coverage claims, and expanded permissions and connections that increase attack surface.
   - index: 1
     name: Continuously tested stack
-    meaning: Defensive agents are probing and operating the stack, exposing gaps and making efficacy measurable.
+    meaning: Defensive agents continuously probe and operate the stack, exposing gaps, testing whether products stop attacks and contain damage, and making efficacy measurable; products are not yet retired.
   - index: 2
     name: Lean efficacy-proven stack
-    meaning: Unnecessary products and connections are removed and every remaining product is justified by protection and bounded exposure.
+    meaning: Unnecessary products and connections are removed and remaining products are justified by measured protection and bounded exposure, with continuous testing sustaining efficacy.
   observations:
   - index: 0
     name: Unproven coverage or expanding exposure
-    meaning: Coverage is claimed but system efficacy is unknown or attack surface is growing.
+    meaning: Coverage is claimed but systemic efficacy is unknown or attack surface is growing; the default readout of a bloated legacy stack.
   - index: 1
     name: Gaps exposed by testing
-    meaning: Continuous testing reveals products or paths that fail to stop attacks or over-expose the enterprise.
+    meaning: Continuous testing reveals products or paths that fail to stop attacks or over-expose the enterprise; exposes gaps rather than fixing them.
   - index: 2
     name: Efficacy demonstrated and exposure contained
-    meaning: Products stop attacks, contain damage, close paths, and keep reach narrow.
+    meaning: Products stop attacks, contain damage, close paths, and keep reach narrow; procurement dashboards can falsely suggest this from a bloated stack.
   actions:
   - index: 0
     name: Buy another tool
-    meaning: Add another product to demonstrate coverage under the legacy procurement pattern.
+    meaning: Add another product to demonstrate coverage under legacy procurement; bloats the stack and expands permissions and connections, degrading tested or proven postures.
   - index: 1
     name: Deploy defensive swarm to test
-    meaning: Continuously probe and operate the stack with defensive agents to expose whether it works.
+    meaning: Continuously probe and operate the stack with defensive agents to expose whether it works; moves a bloated stack to testing and sustains testing or proven efficacy but does not itself retire tools.
   - index: 2
     name: Subtract and narrow
-    meaning: Retire unnecessary products, remove nonessential connections, and narrow what a compromised application can reach.
-  preference: >-
-    C=(-2.5, 0.0, 2.5) favors demonstrated efficacy with contained exposure over
-    exposed gaps over unproven coverage: o2 is preferred to o1, which is preferred
-    to o0.
-  dynamics: >-
-    B makes buying another tool bloat the stack and degrade tested or lean postures
-    toward unproven coverage (columns s1 and s2 put 0.48 and 0.58 on s0).
-    Deploying a defensive swarm spreads continuously probed outcomes across all three
-    postures (columns s0=(0.28,0.40,0.32), s1=(0.22,0.42,0.36),
-    s2=(0.26,0.46,0.28)), providing broad diagnostic feedback while occasionally
-    re-exposing gaps in a lean stack. Subtracting and narrowing modestly improves a
-    bloated stack (column s0=(0.42,0.40,0.18)), converts a continuously tested stack
-    into a lean efficacy-proven one with probability 0.76, and over-subtracts a lean
-    stack (column s2=(0.46,0.38,0.16)).
-  prior: >-
-    D=(0.60, 0.26, 0.14) starts mostly on the bloated unproven stack with smaller
-    shares on continuous testing and lean proven efficacy, reflecting the legacy
-    stack of overlapping tools the essay describes.
-  key_tradeoff: >-
-    Adding tools to claim coverage versus continuously testing the stack with
-    defensive swarms and subtracting products and connections to prove efficacy and
-    narrow exposure; buying another tool is a deliberately dominated procurement
-    foil.
+    meaning: Retire unnecessary products, remove nonessential connections, and narrow what a compromised application can reach; converts tested stacks to lean proven ones but is weak from bloat and over-subtracts from lean stacks.
+  preference: 'C = (-2.7, 0.1, 2.9) favors demonstrated efficacy with contained exposure over exposed gaps over unproven coverage: o2 most preferred, o1 next, o0 least; magnitudes reflect how dangerous unproven exposure is and how valuable demonstrated, contained efficacy is.'
+  dynamics: B encodes procurement bloat, swarm testing, and subtraction. u0 buy another tool bloats s0 (stays s0 0.90) and degrades tested s1 and lean s2 toward unproven coverage (s0 0.58 and 0.38). u1 deploy defensive swarm moves bloated s0 to tested s1 (0.66) and sustains tested s1 (0.74) and lean proven s2 (0.66) with continuous validation, exposing gaps without retiring tools. u2 subtract and narrow is blind from bloat (s0 0.52, s1 0.32, s2 0.16), converts tested s1 into lean proven s2 (0.82), and can over-subtract a lean s2 (s2 0.32, s1 0.44, s0 0.24).
+  prior: D = (0.62, 0.25, 0.13) starts mostly on the bloated unproven stack with smaller shares on continuous testing and lean proven efficacy, reflecting the legacy stack of overlapping tools the essay describes.
+  key_tradeoff: Adding tools to demonstrate coverage versus measuring efficacy continuously with defensive swarms and subtracting unnecessary products and connections; subtraction is only effective once testing reveals what fails and what is redundant, while buying another tool expands attack surface and continuous testing alone does not make the stack lean.
   horizon: 12
 active_inference:
-  inference_problem: >-
-    The security lead must infer the true efficacy and exposure posture of the cyber
-    stack: whether it is bloated and unproven, continuously tested, or lean and
-    efficacy-proven. Procurement claims and coverage reports are noisy, so whether
-    products actually stop attacks and contain damage has to be inferred from
-    testing evidence.
-  epistemic_value: >-
-    Deploying the defensive swarm (u1) has the highest mean expected state
-    information gain over the 21x21 belief-simplex grid (0.328 versus 0.324 for
-    subtraction u2 and 0.276 for buying-tool u0), because continuous probing spreads
-    the predicted posture across bloated, tested, and lean states. At individual pure
-    states IG differences are small (within 0.01: u2 slightly edges u1 at s0 and s2,
-    u0 at s1), and u2 wins more grid points on narrow margins (160 versus 63 for u1,
-    8 for u0). At the prior D, u2 has slightly higher IG (0.345 vs 0.331) but much
-    lower expected utility, so u1 is chosen on the combined objective rather than
-    being the unique IG maximum.
-  pragmatic_value: >-
-    C=(-2.5, 0.0, 2.5) prefers demonstrated efficacy with contained exposure (o2)
-    over gaps exposed by testing (o1) over unproven coverage or expanding exposure
-    (o0). Continuous testing moves the stack out of bloat with probability 0.40 to
-    tested and 0.32 to lean from s0, subtraction converts a tested stack into a lean
-    proven one with probability 0.76, and buying another tool drives mass toward the
-    least-preferred o0 state.
-  policy_reading: >-
-    Design intent: deploy the defensive swarm at pure bloated s0 (p=0.999) and at
-    pure lean s2 (p=1.000), and subtract and narrow at pure tested s1 (p=1.000);
-    buying another tool (u0) is a deliberately dominated illustrative
-    legacy-procurement foil that is never optimal on the 21x21 grid (best-EFE count
-    0/231) and is not selected on any seed 0-4 rollout. On the seed-0 12-step rollout
-    u1=7 and u2=5 (max share 0.583), switching as telemetry moves the belief between
-    bloated/bloated-gap and lean postures; across seeds 0-4 counts are [0,7,5],
-    [0,8,4], [0,7,5], [0,7,5], [0,9,3], all runs pass the recorded criteria with max
-    share <=0.75, and seed-0 top-versus-second policy margins are at least 0.86.
+  inference_problem: 'The security lead must infer the stack''s true posture: bloated unproven s0, continuously tested s1, or lean efficacy-proven s2. Procurement claims and coverage dashboards can make a bloated stack look like demonstrated efficacy, testing exposes gaps without fixing them, and subtraction can over-cut a lean stack, so true efficacy and exposure must be inferred from noisy telemetry.'
+  epistemic_value: 'Deploying the defensive swarm (u1) is the broad diagnostic probe: from bloated s0 and tested s1 its probing spreads predicted postures across bloated, tested, and lean outcomes and exposes whether products actually stop attacks. Subtraction (u2) is more informative once testing has produced s1, whereas buying another tool (u0) bloats the stack and concentrates readouts on the least-preferred unproven state; exact IG values depend on the committed priors and are generated in evidence.'
+  pragmatic_value: C = (-2.7, 0.1, 2.9) prefers demonstrated efficacy with contained exposure o2 over exposed gaps o1 over unproven coverage o0. Swarm testing moves bloated s0 to tested s1 (0.66) and sustains proven s2 (0.66), subtraction converts tested s1 to lean proven s2 (0.82), and buying another tool drives s0 toward bloat (s0 to s0 0.90; s1 and s2 degrade to s0 0.58 and 0.38); subtraction from bloat is weak (s0 0.52) and from lean can re-expose gaps (s1 0.44, s0 0.24).
+  policy_reading: 'Design intent: deploy the defensive swarm (u1) while the stack is bloated or already lean, subtract and narrow (u2) once continuous testing has exposed gaps and identified unnecessary products, and return to testing to sustain efficacy; buying another tool (u0) is modeled as legacy-procurement bias misaligned with the preference ordering. Noisy telemetry switches belief between bloated, tested, and lean postures; exact rollout traces and threshold metrics are generated by the evidence pipeline.'
 interoperability:
   consumes:
   - port: offensive_activity_signal
@@ -147,37 +88,15 @@ interoperability:
     semantic_type: attention
     description: A signal directing defensive agents to probe specific products or paths in the stack.
 evaluation:
-  success_signal: >-
-    Enterprises can continuously measure whether products stop attacks and contain
-    damage, retire unnecessary tools and connections, and show a smaller justified
-    stack with lower exposure and better attack outcomes.
-  failure_signal: >-
-    Stacks keep growing through procurement while efficacy remains unproven, or
-    continuous testing does not change which products remain or reduce exposure.
+  success_signal: Enterprises can continuously measure whether products stop attacks and contain damage, retire unnecessary tools and connections, and show a smaller justified stack with lower exposure and better attack outcomes.
+  failure_signal: Stacks keep growing through procurement while efficacy remains unproven, or continuous testing does not change which products remain or reduce exposure.
   observable_metrics:
   - number of products and connections in the stack
   - measured attack-stop and damage-containment rates per product
   - time from gap discovery to product retirement or remediation
   - attack surface reachable from a compromised application
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
-    the essay; it is not an empirical forecast or a test of whether the cyber stack
-    will be rebuilt in 2027.
-  - >-
-    The model collapses procurement, continuous testing, and subtraction into three
-    actions and represents stack efficacy with only three hidden states.
-  - >-
-    Buy another tool (u0) is a deliberately dominated illustrative legacy-procurement
-    foil: it concentrates probability on unproven coverage/expanded exposure, is
-    never optimal on the 21x21 belief simplex (grid best-EFE count 0/231), and is
-    included to represent the procurement failure mode rather than a recommended
-    strategy.
-  - >-
-    Matrix entries are illustrative priors authored for the v2/v3 Active Inference
-    refinement, with observation noise and transition geometry specific to this
-    idea; seeds 0-4 were checked and all pass, but the numbers are not estimates
-    fitted to security incident data.
-  - >-
-    The model does not represent the adversarial arms race between offensive and
-    defensive swarms beyond the observation and transition probabilities.
+- Coarse 3x3x3 illustrative POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether the cyber stack will be rebuilt in 2027.
+- The model collapses procurement, continuous testing, and subtraction into three actions and represents stack efficacy with only three hidden states; the adversarial arms race between offensive and defensive swarms is only represented through transition and observation probabilities.
+- Buying another tool (u0) is modeled as legacy-procurement bias misaligned with the stated preference ordering; this is an illustrative choice to represent the procurement failure mode, not a claim that additional tools never help.
+- Observation confusions (coverage dashboards suggesting efficacy from bloat, subtraction over-cutting a lean stack) and transition numbers are hand-set illustrative priors authored for the v4 situation-specific redesign, not fitted to security incident data; EU, IG, and EFE behavior is reported from generated evidence.

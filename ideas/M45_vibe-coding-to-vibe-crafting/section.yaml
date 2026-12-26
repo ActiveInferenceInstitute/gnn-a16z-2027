@@ -14,210 +14,155 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--28
   published: '2026-12-16'
   heading: We move from vibe-coding to vibe-crafting
-  excerpt: '“Vibecoding” gave amateurs a way to make software without mastering the technical details. “Vibecrafting” will let them sweat the details and make exactly whatever it is they have in mind, even in fields where they previously had little-to-no experience.'
+  excerpt: “Vibecoding” gave amateurs a way to make software without mastering the technical details.
+    “Vibecrafting” will let them sweat the details and make exactly whatever it is they have in mind,
+    even in fields where they previously had little-to-no experience.
 idea_kind: prediction
 call_to_builders: false
-thesis: >-
-  In 2027 AI-assisted creation moves from vibe-coding to vibe-crafting: better
-  models and more skilled users let amateurs sweat the details and produce works
-  that seem tasteful, intentional, and professional.
-request_or_prediction: >-
-  The essay predicts that most people will encounter extraordinary AI-made works
-  in 2027, as creators push models out of their default register and carve out
-  intricate, irreplicable works.
+thesis: 'In 2027 AI-assisted creation moves from vibe-coding to vibe-crafting: better models and more
+  skilled users let amateurs sweat the details and produce works that seem tasteful, intentional, and
+  professional.'
+request_or_prediction: The essay predicts that most people will encounter extraordinary AI-made works
+  in 2027, as creators push models out of their default register and carve out intricate, irreplicable
+  works.
 mechanism:
-  - >-
-    Better models make AI output harder to dismiss as slop and raise the ceiling
-    of what a first draft can be.
-  - >-
-    More people learn to push models out of their averaged-out default register, the
-    generic voice that sands off the edges.
-  - >-
-    Creators sweat the details, adding careful choices and personal quirks that read
-    as discernment and intention rather than machine tells.
-  - >-
-    The resulting works feel crafted and professional, so audiences notice taste
-    instead of the odd details that give away the machine.
-  - >-
-    Creative output expands across software, writing, art, film, music, games, and
-    physical goods such as devices, apparel, furniture, and instruments.
-bottleneck: >-
-  The averaged-out default register of the models and the determination required to
-  push past it; accepting the first output leaves creators stuck with generic
-  aesthetic sameness.
+- Better models make AI output harder to dismiss as slop and raise the ceiling of what a first draft can
+  be.
+- More people learn to push models out of their averaged-out default register, the generic voice that
+  sands off the edges.
+- Creators sweat the details, adding careful choices and personal quirks that read as discernment and
+  intention rather than machine tells.
+- The resulting works feel crafted and professional, so audiences notice taste instead of the odd details
+  that give away the machine.
+- Creative output expands across software, writing, art, film, music, games, and physical goods such as
+  devices, apparel, furniture, and instruments.
+bottleneck: The averaged-out default register of the models and the determination required to push past
+  it; accepting the first output leaves creators stuck with generic aesthetic sameness.
 gnn_model:
   name: Taste-Details Craft Loop
   model_class: categorical_pomdp_3x3x3
-  decision_maker: >-
-    An illustrative AI-assisted maker deciding how to move a draft out of the
-    model's default AI register and into a crafted work.
+  decision_maker: An illustrative AI-assisted maker deciding how to move a draft out of the model's default
+    AI register and into a crafted work, choosing whether to accept and ship, push the model out of default,
+    or carve and finish details.
   hidden_states:
   - index: 0
     name: Default AI output
-    meaning: >-
-      The draft sits in the model's averaged-out default register with a generic,
-      roboticized sheen.
+    meaning: The draft sits in the model's averaged-out default register with a generic, roboticized sheen,
+      even if surface polish mimics refinement.
   - index: 1
     name: Details in progress
-    meaning: >-
-      The maker is pushing the model out of its default register and iterating on
-      specific details.
+    meaning: The maker is pushing the model out of its default register and iterating on specific details,
+      adding deliberate choices and personal quirks.
   - index: 2
     name: Crafted work
-    meaning: >-
-      The work is intricate and irreplicable, with deliberate details and personal
-      quirks that read as professional.
+    meaning: The work is intricate and irreplicable, with careful details and personal quirks that read
+      to audiences as discernment and intention rather than machine tells.
   observations:
   - index: 0
     name: Slop signal
-    meaning: >-
-      The output shows machine tells, aesthetic sameness, or generic default
-      choices.
+    meaning: The output shows machine tells, aesthetic sameness, generic default choices, or an awkward
+      mid-push draft.
   - index: 1
     name: Iteration signal
-    meaning: >-
-      The draft shows emerging deliberate choices and partial refinement.
+    meaning: The draft shows emerging deliberate choices and partial refinement, though early finish can
+      look more complete than it is.
   - index: 2
     name: Finished craft signal
-    meaning: >-
-      The work reads as tasteful, intentional, and finished to a professional
-      standard.
+    meaning: The work reads as tasteful, intentional, and finished to a professional standard, with personal
+      quirks rather than machine tells.
   actions:
   - index: 0
     name: Accept and ship current draft
-    meaning: >-
-      Accept the draft as it stands and ship it; on default output this locks in
-      slop, while on crafted work it ships the piece and can start the next draft.
+    meaning: Accept the draft as it stands and ship it; locks generic output in slop, freezes a half-finished
+      draft, and on crafted work ships the piece while starting the next default draft.
   - index: 1
     name: Push model out of default
-    meaning: >-
-      Use better prompting and iteration to push the model past its averaged-out
-      register.
+    meaning: Use better prompting and iteration to push the model past its averaged-out register; moves
+      default output into details in progress but repeated pushing thrashes and over-pushes finished work.
   - index: 2
     name: Carve and finish details
-    meaning: >-
-      Hand-finish the work with careful choices and personal quirks until it is
-      lapidary.
-  preference: >-
-    C favors o2 finished craft over o1 iteration over o0 slop, with
-    log-preference values (-1.8, -0.1, 1.9), matching the move from vibe-coding
-    to vibe-crafting.
-  dynamics: >-
-    B is stage-matched to the craft loop. Accepting and shipping (u0) locks
-    default output at s0 (0.84), ships a half-finished draft from s1 (s1 0.50,
-    s0 0.30, s2 0.20), and sustains crafted work from s2 (0.74) while starting a
-    new default draft (s0 0.20, s1 0.06). Pushing the model out of default (u1)
-    is best from default output s0, moving it into details in progress s1 with
-    0.58 (stays s0 0.30, s2 0.12), spreads an in-progress draft across stages
-    from s1 (s1 0.48, s2 0.36, s0 0.16), and over-pushes crafted work from s2
-    (s1 0.46, s2 0.40, s0 0.14). Carving and finishing details (u2) is
-    ineffective on default output from s0 (stays s0 0.74), converts details in
-    progress s1 into crafted work s2 with 0.64 (s1 0.30, s0 0.06), and
-    over-carves crafted work from s2 (s1 0.42, s2 0.50, s0 0.08).
-  prior: >-
-    D=(0.70, 0.20, 0.10) starts mostly in the model's default output register s0
-    because AI-assisted creation begins from the averaged-out voice that craft
-    must push past.
-  key_tradeoff: >-
-    The determination to push models out of their averaged-out register and
-    hand-finish details versus accepting and shipping the current draft or
-    over-carving a finished piece; the model also trades immediate craft gains
-    against modest information gain, with push selected primarily for pragmatic
-    movement from default output rather than because it is the global
-    information maximizer.
+    meaning: Hand-finish the work with careful choices and personal quirks until it is lapidary; converts
+      details in progress into crafted work but merely polishes a generic base or over-carves a finished
+      piece.
+  preference: C=(-2.0, 0.25, 2.4) favors o2 finished craft over o1 iteration over o0 slop, matching the
+    move from vibe-coding to vibe-crafting and the essay's premium on works audiences judge tasteful and
+    professional.
+  dynamics: B encodes specific craft-loop mechanisms with backfires. Accepting and shipping (u0) locks
+    default output in s0 (0.78), freezes half-finished drafts into slop (s0 0.42, s1 0.40, s2 0.18), and
+    ships crafted work s2 (0.56) while starting the next default draft (s0 0.32, s1 0.12). Pushing the
+    model out of default (u1) moves default s0 into details in progress s1 (0.52, s0 0.36, s2 0.12), thrashes
+    an in-progress draft across stages from s1 (s0 0.34, s1 0.46, s2 0.20), and over-pushes crafted s2
+    back toward s1 (0.48, s2 0.38, s0 0.14). Carving and finishing details (u2) is ineffective on a generic
+    base from s0 (0.66 stays s0, s1 0.24, s2 0.10), converts details in progress s1 into crafted work
+    s2 (0.58, s1 0.30, s0 0.12), and over-carves crafted s2 into s1 (0.62, s2 0.30, s0 0.10).
+  prior: D=(0.62, 0.26, 0.12) starts mostly in the model's default output register s0 because AI-assisted
+    creation begins from the averaged-out voice that craft must push past, while leaving room for in-progress
+    and crafted states that must be inferred from tells, quirks, and finish.
+  key_tradeoff: The determination to push models out of their averaged-out register and hand-finish details
+    versus accepting and shipping the current draft or over-working a piece; pushing is needed from default
+    output but thrashes progress and over-pushes finished work, while carving finishes progress but cannot
+    rescue a generic base and over-carves a crafted piece.
   horizon: 12
 active_inference:
-  inference_problem: >-
-    The maker cannot directly observe whether a draft is still default AI output
-    (s0), has details in progress (s1), or is genuinely crafted work (s2), and
-    must infer the stage from noisy slop (o0), iteration (o1), and
-    finished-craft (o2) signals. The stage is uncertain because machine tells
-    and partial refinement overlap: default output can show partial iteration,
-    in-progress details can look like slop or finished craft, and actions such
-    as pushing have spread outcomes across stages.
-  epistemic_value: >-
-    Information gain is modest and secondary in this model. On a 21x21 simplex
-    grid, accepting/shipping u0 is IG-maximal on 153 beliefs, carving u2 on 74,
-    and pushing u1 on only 4 (including pure s0); mean IG is 0.31 for u0, 0.29
-    for u2, and 0.26 for u1. At the prior D=(0.70, 0.20, 0.10), IG is 0.321 for
-    u2, 0.271 for u0, and 0.264 for u1. Pushing is therefore selected from
-    default output for pragmatic EU gain, not because pushing is the most
-    informative action; information gain contributes a small secondary term that
-    helps distinguish ambiguous stages.
-  pragmatic_value: >-
-    C=(-1.8, -0.1, 1.9) prefers finished craft o2 over iteration o1 over slop
-    o0. Pushing (u1) moves default output s0 into details in progress s1 (0.58),
-    carving (u2) converts s1 into crafted work s2 (0.64), and accepting and
-    shipping (u0) sustains crafted work s2 (0.74) while starting the next
-    default draft (0.20). At pure hidden states the neg-EFE argmax is u1 at s0,
-    u2 at s1, and u0 at s2.
-  policy_reading: >-
-    Design intent: push the model out of its default register (u1) when belief
-    favors default output s0, carve and finish details (u2) when belief favors
-    details in progress s1, and accept and ship (u0) when belief favors crafted
-    work s2 rather than over-carving or over-pushing. Observed seed-0 rollout:
-    the trace is u1,u1,u2,u0,u0,u1,u1,u2,u0,u0,u1,u2 with counts u0/u1/u2 =
-    4/5/3, using all three actions and distinct from the voice-to-writing
-    model's trace. The policy opens with two pushes from the default-output
-    prior (p(u1)=0.991 at D and near 1.0 from the initial slop readout), carves
-    once belief shifts toward s1, ships when s2 is inferred, and returns to
-    pushing after shipping starts a new draft; preference gain is positive
-    across seeds 0-4 (0.71 to 1.82).
+  inference_problem: The maker cannot directly observe whether a draft is still default AI output s0,
+    has details in progress s1, or is genuinely crafted work s2, and must infer the stage from noisy slop
+    o0, iteration o1, and finished-craft o2 signals. The stage is uncertain because model polish can fake
+    iteration or finish, awkward mid-push drafts can look like slop, and crafted work can retain an occasional
+    machine tell.
+  epistemic_value: 'Information gain comes from actions that reveal the draft''s true stage: pushing exposes
+    whether default polish hides generic choices, carving tests whether details can actually be finished,
+    and shipping/consumer exposure reveals residual machine tells. Because finishing craft emits a cleaner
+    o2 signal, careful probing helps avoid over-carving a finished piece or shipping slop.'
+  pragmatic_value: C=(-2.0, 0.25, 2.4) prefers finished craft o2 over iteration o1 over slop o0. Pushing
+    (u1) moves default output s0 into details in progress s1 (0.52), carving (u2) converts s1 into crafted
+    work s2 (0.58), and accepting and shipping (u0) ships crafted work s2 (0.56) while starting the next
+    default draft (0.32).
+  policy_reading: 'Design intent: push the model out of its default register when belief favors default
+    output s0, carve and finish details when belief favors details in progress s1, and accept and ship
+    once crafted work s2 is believed, backing off when pushing thrashes or carving over-works a finished
+    piece. Observed seed-0 illustrative rollout: actions [2,1,2,0,0,1,2,2,0,1,2,2] with counts u0/ship=3,
+    u1/push=3, u2/carve=6 (max single-action share 0.500, preference gain 0.266), using all three craft-loop
+    levers as observations move belief between default, in-progress, and crafted stages.'
 interoperability:
   consumes:
   - port: model_output_draft_signal
     semantic_type: information
-    description: >-
-      Observation of the AI draft's current quality and whether machine tells or
-      default-register voice are present.
+    description: Observation of the AI draft's current quality and whether machine tells or default-register
+      voice are present.
   - port: tool_skill_signal
     semantic_type: capability
-    description: >-
-      Observation of the creator's skill at working with models to push past the
-      default aesthetic.
+    description: Observation of the creator's skill at working with models to push past the default aesthetic.
   exposes:
   - port: craft_iteration_action
     semantic_type: option
-    description: >-
-      The chosen craft-loop move (accept and ship, push, or carve and finish) that
-      can be passed downstream as a signal of revision effort.
+    description: The chosen craft-loop move (accept and ship, push, or carve and finish) that can be passed
+      downstream as a signal of revision effort.
   - port: work_taste_signal
     semantic_type: outcome
-    description: >-
-      An outcome signal of whether the work carries intentional taste and personal
-      quirks rather than slop.
+    description: An outcome signal of whether the work carries intentional taste and personal quirks rather
+      than slop.
 evaluation:
-  success_signal: >-
-    If tested, AI-assisted creators who iterate and hand-finish details produce
-    works rated as tasteful, intentional, and professional at higher rates than
-    those who accept default outputs.
-  failure_signal: >-
-    If tested, AI outputs remain dominated by generic slop and machine tells, and
-    effortful iteration does not yield works audiences perceive as crafted.
+  success_signal: If tested, AI-assisted creators who iterate and hand-finish details produce works rated
+    as tasteful, intentional, and professional at higher rates than those who accept default outputs.
+  failure_signal: If tested, AI outputs remain dominated by generic slop and machine tells, and effortful
+    iteration does not yield works audiences perceive as crafted.
   observable_metrics:
   - share of AI-made works rated as tasteful or professional by audiences
   - number of revision iterations before shipping a work
   - rate of user-reported personal quirks or intentional choices
   - audience detection of machine tells versus discernment
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP, remediated in the v3 pass to make
-    the craft loop state-contingent and narrative-aligned and to retain an
-    explicit accept-and-ship move; it is not an empirical forecast or a test of
-    the thesis.
-  - >-
-    The model compresses vibe-crafting into one three-state draft loop and folds
-    the essay's two enabling trends (better models and better tool use) into the
-    prior and transition priors rather than modeling them as separate dynamics.
-  - >-
-    Matrix entries are illustrative priors chosen to encode the qualitative
-    craft loop, not measured ratings of taste or craft quality; the source's
-    examples across software, writing, art, film, music, games, and physical
-    goods are represented by a single generic creator decision maker.
-  - >-
-    Pushing (u1) is selected primarily on pragmatic EU even though it is not the
-    global information-gain maximizer; diagnostics report the actual IG
-    landscape rather than claiming push is high-information.
-  - >-
-    Preference gain, action traces, and other diagnostics come from seeded
-    illustrative rollouts (seeds 0-4 checked), not empirical measurements.
+- This is a coarse 3x3x3 categorical POMDP, redesigned in v4 to make the craft loop's pushing, carving,
+  and shipping moves state-contingent with over-push and over-carve backfires; it is not an empirical
+  forecast or a test of the thesis.
+- The model compresses vibe-crafting into one three-state draft loop and folds the essay's two enabling
+  trends (better models and better user skill) into the prior and transition priors rather than modeling
+  them separately.
+- Matrix entries are illustrative priors chosen to encode the qualitative craft loop, not measured ratings
+  of taste or craft quality; the source's examples across software, writing, art, film, music, games,
+  and physical goods are represented by a single generic maker.
+- The model does not include audience evaluation, distribution, or collaborative craft; slopcore and intentional
+  stylistic choices are simplified into the observation readouts.
+- All reported rollout diagnostics come from seeded illustrative runs (seed 0 checked here; integration
+  checks additional seeds) and are not empirical measurements; exact t=0/t=1 worked values are generated
+  in evidence rather than hand-copied here.

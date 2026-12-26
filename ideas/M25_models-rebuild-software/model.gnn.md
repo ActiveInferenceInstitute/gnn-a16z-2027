@@ -14,7 +14,7 @@ Specification-First Software Rebuild
 
 ## ModelAnnotation
 
-This decision model formalizes the software-rebuild thesis in "The models that broke our software will rebuild it". A security engineering lead chooses how to remediate a component whose true posture is hidden: vulnerable legacy code (s[0]), a formal-specification rebuild with machine-checked proofs (s[1]), or isolated un-patchable critical infrastructure (s[2]). Observations name the defensive signal: vulnerability or attack exposure (o[0]), a containment boundary holding (o[1]), or a passing security proof (o[2]), with C = (-2.0, 0.2, 1.8) ranking proof above containment above exposure. The actions are patch vulnerabilities (u[0]), rebuild from a formal specification with proofs (u[1]), and design an isolation mechanism (u[2]); patching sustains a proven component but erodes isolation over un-patchable legacy, rebuilding turns legacy code into a proof at the risk of churning proven code or failing on un-upgradable infrastructure, and isolation is the route into and sustainer of the isolated posture. The prior D = (0.66, 0.14, 0.20) starts mostly in vulnerable legacy code with a minority already spec-proven or isolated, and the lead must infer posture because exposure, containment, and proof readouts are noisy and cross-contaminated. The designed policy rebuilds from specification when legacy vulnerability is believed, patches to sustain a proof, and designs or maintains isolation when containment is believed; the entire construction is a coarse 3x3x3 illustration rather than a forecast.
+This illustrative decision model formalizes the rebuild thesis in "The models that broke our software will rebuild it". A security engineering lead chooses how to remediate a component whose hidden posture is vulnerable legacy code (s[0]), a formal-specification rebuild with machine-checked proofs (s[1]), or isolated un-patchable critical infrastructure (s[2]). The observations are vulnerability or attack exposure (o[0]), a containment boundary holding (o[1]), and a passing security proof (o[2]); the likelihood encodes realistic cross-talk: legacy systems behind firewalls can emit a false containment readout, isolated infrastructure can present proofs of its wrapper rather than its legacy core, and rebuilt code can still show residual exposure. With C = (-2.5, 0.4, 2.3), proof above containment above exposure, the actions are patch vulnerabilities (u[0]), rebuild from a formal specification with proofs (u[1]), and design an isolation mechanism (u[2]); each action has a distinct state-contingent side effect rather than forming a single ladder. The prior D = (0.64, 0.12, 0.24) starts mostly in vulnerable legacy code with an aging un-patchable minority, and the habit prior E = (0.46, 0.30, 0.24) reflects a security team's patch-first reflex; the model is a coarse 3x3x3 illustration, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -47,53 +47,60 @@ u>s_prime
 
 ## InitialParameterization
 
-# A: noisy likelihood P(o|s); rows are observations and columns are hidden states,
+# A: asymmetric P(o|s); rows are observations and columns are hidden states,
 # every column sums to 1.
 # Hidden states: s[0]=vulnerable legacy code, s[1]=spec-proven rebuild,
 # s[2]=isolated legacy infrastructure.
 # Observations: o[0]=vulnerability/attack exposure, o[1]=containment boundary
 # holding, o[2]=security proof passes.
+# Confusions: legacy behind segmentation can look contained (o[1]|s0 = 0.23)
+# and shallow checks can look proven (o[2]|s0 = 0.07); an isolation wrapper can
+# pass proofs without proving the legacy core (o[2]|s2 = 0.19), while exposed
+# legacy still leaks some containment and proof noise (o[0]|s2 = 0.17).
 A={
-  (0.72, 0.12, 0.10),
-  (0.20, 0.10, 0.74),
-  (0.08, 0.78, 0.16)
+  (0.70, 0.08, 0.17),
+  (0.23, 0.16, 0.64),
+  (0.07, 0.76, 0.19)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
 # rows are next states s'[0..2] and columns are previous states s[0..2]; every
 # column sums to 1.
-# Action u[0]=patch vulnerabilities: stalls on vulnerable legacy (s0->s0 = 0.74),
-# sustains a spec-proven rebuild with some drift (s1->s1 = 0.68), and erodes an
-# isolation boundary when patching un-patchable infrastructure (s2->s0 = 0.46).
-# Action u[1]=rebuild from formal specification: converts vulnerable legacy into
-# a proof (s0->s1 = 0.50) while over-rebuilding churns proven code
-# (s1->s0 = 0.36) and attempting to rewrite un-upgradable isolated infrastructure
-# risks collapse back to legacy (s2->s0 = 0.46).
-# Action u[2]=design isolation mechanism: contains vulnerable legacy
-# (s0->s2 = 0.46), is wasteful on proven code (s1->s1 = 0.48), and sustains an
-# isolation boundary (s2->s2 = 0.64).
+# Action u[0]=patch vulnerabilities: high inertia on legacy (s0->s0 = 0.70),
+# sustains a proof best at s1 (s1->s1 = 0.78, s1->s0 = 0.14) but attempting to
+# patch un-patchable isolated infrastructure erodes the boundary back to
+# legacy (s2->s0 = 0.54, s2->s2 = 0.36).
+# Action u[1]=rebuild from formal specification: converts legacy into a proof
+# (s0->s1 = 0.60, s0->s2 = 0.12), churns proven code when repeated
+# (s1->s0 = 0.32, s1->s1 = 0.56), and risks collapsing un-upgradable isolated
+# infrastructure back to legacy (s2->s0 = 0.52, s2->s1 = 0.14).
+# Action u[2]=design isolation mechanism: wraps legacy into isolation
+# (s0->s2 = 0.54, s0->s0 = 0.36), is mostly a redundant distraction on proven
+# code (s1->s1 = 0.66, s1->s0 = 0.16, s1->s2 = 0.18), and sustains isolated
+# infrastructure (s2->s2 = 0.74, s2->s0 = 0.14).
 B={
-  ( (0.74, 0.22, 0.46),
-    (0.12, 0.68, 0.18),
-    (0.14, 0.10, 0.36) ),
-  ( (0.34, 0.36, 0.46),
-    (0.50, 0.46, 0.18),
-    (0.16, 0.18, 0.36) ),
-  ( (0.42, 0.28, 0.16),
-    (0.12, 0.48, 0.20),
-    (0.46, 0.24, 0.64) )
+  ( (0.70, 0.14, 0.54),
+    (0.12, 0.78, 0.10),
+    (0.18, 0.08, 0.36) ),
+  ( (0.28, 0.32, 0.52),
+    (0.60, 0.56, 0.14),
+    (0.12, 0.12, 0.34) ),
+  ( (0.36, 0.16, 0.14),
+    (0.10, 0.66, 0.12),
+    (0.54, 0.18, 0.74) )
 }
 
 # C: log preferences favor a proof-verified posture: o[0] exposure < o[1]
 # containment < o[2] proof.
-C={(-2.0, 0.2, 1.8)}
+C={(-2.5, 0.4, 2.3)}
 
-# D: start mostly in vulnerable legacy code (0.66), with 0.14 already
-# spec-proven and 0.20 already isolated.
-D={(0.66, 0.14, 0.20)}
+# D: start mostly in vulnerable legacy code (0.64), with 0.12 already
+# spec-proven and 0.24 aging isolated infrastructure.
+D={(0.64, 0.12, 0.24)}
 
-# E: mild habit prior, nearly symmetric across remediation modes.
-E={(0.34, 0.34, 0.32)}
+# E: habit prior leans toward patching first, with secondary rebuilding and
+# isolation habits.
+E={(0.46, 0.30, 0.24)}
 
 ## Equations
 
@@ -107,22 +114,20 @@ E={(0.34, 0.34, 0.32)}
 # Bayesian belief update after observing o_t:
 #   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),
 #   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).
-# Pragmatic value with C = (-2.0, 0.2, 1.8) substituted:
-#   EU(u) = -2.0 q(o0|u) + 0.2 q(o1|u) + 1.8 q(o2|u).
+# Pragmatic value with C = (-2.5, 0.4, 2.3) substituted:
+#   EU(u) = -2.5 q(o0|u) + 0.4 q(o1|u) + 2.3 q(o2|u).
 # Epistemic value (expected state information gain):
 #   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).
 # One-step negative expected free energy (PyMDP 1.0 sign convention):
 #   neg-EFE(u) = EU(u) + IG(u).
-# Policy posterior with gamma = 16 and E = (0.34, 0.34, 0.32):
+# Policy posterior with gamma = 16 and E = (0.46, 0.30, 0.24):
 #   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).
-# Worked seed-0 t=0 step after observing o[0]=exposure and
-# q(s)=(0.928, 0.033, 0.039):
-#   u0 patch:   EU=-0.693, IG=0.252, neg-EFE=-0.441, q(pi)=~0.000
-#   u1 rebuild: EU= 0.182, IG=0.353, neg-EFE= 0.534, q(pi)=0.999
-#   u2 isolate: EU=-0.241, IG=0.315, neg-EFE= 0.075, q(pi)=~0.001
-# Across a 21x21 belief-simplex grid, u1 rebuild is neg-EFE-optimal on 96/231
-# points (highest IG on 160/231, mean IG 0.362), u2 isolation on 105/231
-# (IG-maximal on 49/231), and u0 patch on 30/231 (IG-maximal on 22/231).
+# Mechanism: patching is the sustaining move on a proven component but cannot
+# escape legacy and erodes isolation on un-patchable systems; rebuilding is the
+# route from legacy to proof but churns proven code and risks collapsing
+# isolated infrastructure; isolation is the alternative terminal posture for
+# un-upgradable systems. Exact t=0/t=1 worked values are generated in
+# evidence/worked_examples/M25.json and the manuscript table.
 
 ## Time
 
@@ -159,7 +164,7 @@ gamma: 16.0
 
 ## Footer
 
-Specification-First Software Rebuild v1.2 (v3 Active Inference remediation) - GNN representation of a16z Big Ideas 2027 idea M25 (Dan Boneh, Ittai Abraham: "The models that broke our software will rebuild it").
+Specification-First Software Rebuild v1.3 (v4 model redesign) - GNN representation of a16z Big Ideas 2027 idea M25 (Dan Boneh, Ittai Abraham: "The models that broke our software will rebuild it").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

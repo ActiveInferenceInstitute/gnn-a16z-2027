@@ -14,7 +14,7 @@ Spec-Led Verification Workflow
 
 ## ModelAnnotation
 
-This workflow model formalizes the verification thesis in "AI-native programming changes how we design and verify software (but leave more room for human programmers)". A software team lead chooses how a component is specified, implemented, and verified in an AI-native workflow whose posture is hidden: unverified AI-generated code (s[0]), a machine-checked implementation (s[1]), or a reviewed reusable specification serving as ground truth (s[2]). Observations are a bug or spec gap (o[0]), a proof check succeeding (o[1]), or a spec adopted and reviewed (o[2]), with C = (-2.6, 0.3, 2.2) ranking a reviewed spec above a passing proof above a bug or gap. The actions are reuse and prove open-source fragments (u[0]), generate an implementation and machine-checkable proof (u[1]), and author and gatekeep a reusable specification (u[2]); u[0] is the essay's reuse-and-prove-fragments lever, retained alongside fresh code-plus-proof generation and human spec review. The prior D = (0.64, 0.22, 0.14) starts mostly in unverified AI slop under code-volume pressure, and the lead must infer posture because bug reports, proof checks, and spec-adoption signals are noisy and can bleed across postures. The designed policy generates implementation-plus-proof when unverified code is believed, reuses and proves fragments to retain a checked implementation, and authors or gatekeeps a reusable spec when that ground truth is credible; all three actions are genuine levers and appear in the seed-0 rollout. The model is hand-authored and illustrative, not a forecast.
+This workflow model formalizes the verification thesis in "AI-native programming changes how we design and verify software (but leave more room for human programmers)". A software team lead chooses how a component is specified, implemented, and verified in an AI-native workflow whose hidden posture is unverified AI-generated code (s[0]), a machine-checked implementation (s[1]), or a reviewed reusable specification serving as ground truth (s[2]). Observations are a bug or spec gap (o[0]), a proof check succeeding (o[1]), and a spec adopted and reviewed (o[2]); a weak AI-generated proof harness can falsely pass on unverified code, a checked implementation can still harbor spec or integration bugs, and a reviewed spec naturally produces many passing proof checks downstream. With C = (-2.9, 0.4, 2.5), a reviewed reusable spec above a passing proof above a bug or gap, the actions are reuse and prove open-source fragments (u[0]), generate an implementation and machine-checkable proof (u[1]), and author and gatekeep a reusable specification (u[2]). The prior D = (0.62, 0.23, 0.15) starts mostly in unverified AI-slop territory, and the habit prior E = (0.24, 0.52, 0.24) reflects a team's reflex to ask AI for another implementation-plus-proof; the model is hand-authored and illustrative, not a forecast.
 
 ## StateSpaceBlock
 
@@ -47,55 +47,66 @@ u>s_prime
 
 ## InitialParameterization
 
-# A: noisy likelihood P(o|s); rows are observations and columns are hidden states,
+# A: asymmetric P(o|s); rows are observations and columns are hidden states,
 # every column sums to 1.
 # Hidden states: s[0]=unverified AI-generated code, s[1]=machine-checked
 # implementation, s[2]=reviewed reusable specification.
 # Observations: o[0]=bug or spec gap, o[1]=proof check succeeds,
 # o[2]=spec adopted and reviewed.
+# Confusions: unverified AI code can pass a shallow or auto-generated proof
+# check (o[1]|s0 = 0.16) and carry plausible docs (o[2]|s0 = 0.04); a checked
+# implementation still exposes spec or integration gaps (o[0]|s1 = 0.20); a
+# reviewed reusable spec discharges many downstream proofs (o[1]|s2 = 0.34)
+# while human review can still uncover gaps (o[0]|s2 = 0.14).
 A={
-  (0.76, 0.14, 0.06),
-  (0.17, 0.62, 0.24),
-  (0.07, 0.24, 0.70)
+  (0.80, 0.20, 0.14),
+  (0.16, 0.72, 0.34),
+  (0.04, 0.08, 0.52)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
 # rows are next states s'[0..2] and columns are previous states s[0..2]; every
 # column sums to 1.
-# Action u[0]=reuse and prove open-source fragments: mostly stalls on unverified
-# code (s0->s0 = 0.58, s0->s1 = 0.32), sustains a machine-checked implementation
-# through proven fragments (s1->s1 = 0.62, s1->s2 = 0.22), and loses ground if
-# applied to a reviewed-spec posture (s2->s0 = 0.32, s2->s1 = 0.42, s2->s2 = 0.26).
-# Action u[1]=generate implementation and machine-checkable proof: turns
-# unverified code into a checked implementation (s0->s1 = 0.74), churns an
-# already checked implementation somewhat (s1->s0 = 0.24, s1->s1 = 0.56) and
-# extracts checked code from a reviewed spec (s2->s1 = 0.48, s2->s2 = 0.22).
-# Action u[2]=author and gatekeep reusable spec: mostly stalls on unverified code
-# (s0->s0 = 0.62), carries spec-bug regression risk from a checked implementation
-# (s1->s0 = 0.36, s1->s2 = 0.38, s1->s1 = 0.26), and partially sustains a
-# reviewed reusable specification (s2->s2 = 0.40, s2->s1 = 0.32).
+# Action u[0]=reuse and prove open-source fragments: partially converts
+# unverified code through reuse (s0->s1 = 0.40, s0->s0 = 0.48), consolidates a
+# checked implementation and extracts reusable interfaces
+# (s1->s1 = 0.58, s1->s2 = 0.30, s1->s0 = 0.12), and over-reuse without spec
+# gatekeeping erodes a reviewed spec (s2->s0 = 0.18, s2->s1 = 0.34,
+# s2->s2 = 0.48).
+# Action u[1]=generate implementation and machine-checkable proof: the fast
+# route out of unverified code (s0->s1 = 0.68, s0->s0 = 0.22); over-generating
+# churns a checked implementation (s1->s0 = 0.34, s1->s1 = 0.46,
+# s1->s2 = 0.20); from a reviewed spec it produces checked code while leaving
+# the spec in place (s2->s1 = 0.44, s2->s2 = 0.46, s2->s0 = 0.10).
+# Action u[2]=author and gatekeep reusable spec: spec-writing without an
+# implementation risks spec drift from intent (s0->s0 = 0.54, s0->s2 = 0.28,
+# s0->s1 = 0.18); reviewing checked code yields a spec but with spec-bug
+# regression risk (s1->s2 = 0.34, s1->s0 = 0.36, s1->s1 = 0.30); maintaining and
+# gatekeeping sustains a reviewed reusable spec (s2->s2 = 0.64, s2->s1 = 0.24,
+# s2->s0 = 0.12).
 B={
-  ( (0.58, 0.16, 0.32),
-    (0.32, 0.62, 0.42),
-    (0.10, 0.22, 0.26) ),
-  ( (0.14, 0.24, 0.30),
-    (0.74, 0.56, 0.48),
-    (0.12, 0.20, 0.22) ),
-  ( (0.62, 0.36, 0.28),
-    (0.18, 0.26, 0.32),
-    (0.20, 0.38, 0.40) )
+  ( (0.48, 0.12, 0.18),
+    (0.40, 0.58, 0.34),
+    (0.12, 0.30, 0.48) ),
+  ( (0.22, 0.34, 0.10),
+    (0.68, 0.46, 0.44),
+    (0.10, 0.20, 0.46) ),
+  ( (0.54, 0.36, 0.12),
+    (0.18, 0.30, 0.24),
+    (0.28, 0.34, 0.64) )
 }
 
 # C: log preferences favor a reviewed reusable specification: o[0] bug/spec gap
 # < o[1] proof check succeeds < o[2] spec adopted and reviewed.
-C={(-2.6, 0.3, 2.2)}
+C={(-2.9, 0.4, 2.5)}
 
-# D: start mostly in unverified AI-generated code (0.64), with 0.22 checked and
-# 0.14 reviewed specs.
-D={(0.64, 0.22, 0.14)}
+# D: start mostly in unverified AI-generated code (0.62), with 0.23 checked and
+# 0.15 reviewed specs.
+D={(0.62, 0.23, 0.15)}
 
-# E: habit prior leans slightly toward generating implementation-plus-proof.
-E={(0.34, 0.36, 0.30)}
+# E: habit prior reflects AI-generation enthusiasm: teams ask for another
+# implementation-plus-proof before investing in spec review.
+E={(0.24, 0.52, 0.24)}
 
 ## Equations
 
@@ -110,23 +121,21 @@ E={(0.34, 0.36, 0.30)}
 # Bayesian belief update after observing o_t:
 #   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),
 #   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).
-# Pragmatic value with C = (-2.6, 0.3, 2.2) substituted:
-#   EU(u) = -2.6 q(o0|u) + 0.3 q(o1|u) + 2.2 q(o2|u).
+# Pragmatic value with C = (-2.9, 0.4, 2.5) substituted:
+#   EU(u) = -2.9 q(o0|u) + 0.4 q(o1|u) + 2.5 q(o2|u).
 # Epistemic value (expected state information gain):
 #   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).
 # One-step negative expected free energy (PyMDP 1.0 sign convention):
 #   neg-EFE(u) = EU(u) + IG(u).
-# Policy posterior with gamma = 16 and E = (0.34, 0.36, 0.30):
+# Policy posterior with gamma = 16 and E = (0.24, 0.52, 0.24):
 #   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).
-# Worked seed-0 t=0 step after observing o[0]=bug/spec gap and
-# q(s)=(0.925, 0.059, 0.016):
-#   u0 reuse+prove:  EU=-0.698, IG=0.263, neg-EFE=-0.435, q(pi)=~0.000
-#   u1 generate+proof: EU=0.175, IG=0.171, neg-EFE=0.346, q(pi)=1.000
-#   u2 author spec:  EU=-0.685, IG=0.292, neg-EFE=-0.393, q(pi)=~0.000
-# Across a 21x21 belief-simplex grid, u0 reuse+prove is neg-EFE-optimal on
-# 26/231 points, u1 generate+proof on 149/231, and u2 author/gatekeep spec on
-# 56/231; u2 is IG-maximal on all 231 grid beliefs (mean IG 0.316 vs 0.272 for
-# u0 and 0.231 for u1) because spec review is the decisive probe.
+# Mechanism: generate-plus-proof is the fast route out of unverified code but
+# churns checked implementations; reuse-and-prove fragments consolidates a
+# checked implementation and extracts reusable interfaces while over-reuse can
+# erode a reviewed spec; authoring and gatekeeping is the sustaining move on a
+# reviewed spec and is risky from unverified code because spec gaps creep in.
+# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M27.json
+# and the manuscript table.
 
 ## Time
 
@@ -163,7 +172,7 @@ gamma: 16.0
 
 ## Footer
 
-Spec-Led Verification Workflow v1.2 (v3 Active Inference remediation) - GNN representation of a16z Big Ideas 2027 idea M27 (Joachim Neu: "AI-native programming changes how we design and verify software (but leave more room for human programmers)").
+Spec-Led Verification Workflow v1.3 (v4 model redesign) - GNN representation of a16z Big Ideas 2027 idea M27 (Joachim Neu: "AI-native programming changes how we design and verify software (but leave more room for human programmers)").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

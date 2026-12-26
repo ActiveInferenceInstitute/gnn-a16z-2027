@@ -14,180 +14,130 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--27
   published: '2026-12-16'
   heading: New media gets old (and that’s a good thing)
-  excerpt: 'The takeaway is that media, like finance, real estate, politics, and fashion, is subject to cycles. 2027 will mark the apex of the current new media cycle.'
+  excerpt: The takeaway is that media, like finance, real estate, politics, and fashion, is subject to
+    cycles. 2027 will mark the apex of the current new media cycle.
 idea_kind: prediction
 call_to_builders: false
-thesis: >-
-  Media moves through cycles like finance or fashion: new media gets old when its
-  mythologies die and its tools are democratized, and 2027 will mark the apex of the
-  current new media cycle.
-request_or_prediction: >-
-  The essay predicts that 2027 will mark the apex of the current new media cycle,
-  after which the cycle turns, the old becomes new again, and everyone figures out
-  what comes next.
+thesis: 'Media moves through cycles like finance or fashion: new media gets old when its mythologies die
+  and its tools are democratized, and 2027 will mark the apex of the current new media cycle.'
+request_or_prediction: The essay predicts that 2027 will mark the apex of the current new media cycle,
+  after which the cycle turns, the old becomes new again, and everyone figures out what comes next.
 mechanism:
-  - >-
-    New media formats spread across timelines and become familiar as explainers and
-    how-to guides teach people how to make them.
-  - >-
-    Familiarity kills the mythologies around a format, making it feel old and
-    democratized rather than sacred or ivory-tower.
-  - >-
-    Getting old is good because it means the format is more accessible and less
-    exclusive, even though it also means saturation.
-  - >-
-    Media history cycles through saturation and revival, as with repeated pivots to
-    video and older forms such as New Journalism.
-  - >-
-    The current new media cycle reaches its apex in 2027, and the next turn is left
-    for people to discover.
-bottleneck: >-
-  Reading the cycle position correctly and deciding how to act as the current new
-  media format reaches its apex and saturates; the essay deliberately leaves what
-  comes next open.
+- New media formats spread across timelines and become familiar as explainers and how-to guides teach
+  people how to make them.
+- Familiarity kills the mythologies around a format, making it feel old and democratized rather than sacred
+  or ivory-tower.
+- Getting old is good because it means the format is more accessible and less exclusive, even though it
+  also means saturation.
+- Media history cycles through saturation and revival, as with repeated pivots to video and older forms
+  such as New Journalism.
+- The current new media cycle reaches its apex in 2027, and the next turn is left for people to discover.
+bottleneck: Reading the cycle position correctly and deciding how to act as the current new media format
+  reaches its apex and saturates; the essay deliberately leaves what comes next open.
 gnn_model:
   name: Media-Cycle Position Tracker
   model_class: categorical_pomdp_3x3x3
-  decision_maker: >-
-    An illustrative media creator or programming lead choosing how to position a
-    format in the cycle described by the essay: ride the current format, explain
-    and democratize it, or recycle and pioneer. The source essay is a prediction
-    about media cycles with no named individual actor; this decision maker is an
-    illustrative stand-in for the creators the essay discusses.
+  decision_maker: 'An illustrative media creator or programming lead choosing how to position a format
+    in the cycle described by the essay: ride the current format, explain and democratize it, or recycle
+    and pioneer. The source essay is a prediction about media cycles with no named individual actor; this
+    decision maker is an illustrative stand-in for the creators the essay discusses.'
   hidden_states:
   - index: 0
     name: Emerging format
-    meaning: >-
-      A format is still new and scarce, surrounded by myth and not yet mainstream.
+    meaning: A format is still new and scarce, surrounded by myth and not yet explained, imitated, or
+      democratized.
   - index: 1
     name: Cycle apex
-    meaning: >-
-      The format is at the top of the current new media cycle, saturated and widely
-      imitated.
+    meaning: The format is at the top of the current new-media cycle, saturated, widely imitated, and
+      surrounded by explainers and how-to guides.
   - index: 2
     name: Democratized and renewed
-    meaning: >-
-      The format's mythologies are dead and it is accessible; old formats are
-      recycled or a new cycle forms.
+    meaning: The format's mythologies are dead and it is accessible and familiar; old forms are being
+      recycled or a new cycle is beginning to emerge.
   observations:
   - index: 0
     name: Novelty signal
-    meaning: >-
-      The format appears scarce, sacred, or ivory-tower, with little imitation.
+    meaning: The format appears scarce, sacred, or ivory-tower, with little imitation, or a revived old
+      form looks new again.
   - index: 1
     name: Apex saturation signal
-    meaning: >-
-      The format is everywhere on the timeline and appears in explainers and
-      how-to guides.
+    meaning: The format is everywhere on the timeline and appears in explainers and how-to guides, feeling
+      hackneyed or overexposed.
   - index: 2
     name: Democratization and renewal signal
-    meaning: >-
-      The format feels familiar and accessible, and old or recycled forms are
-      becoming new again.
+    meaning: The format feels familiar and accessible, and old or recycled forms are becoming new again.
   actions:
   - index: 0
     name: Ride the current format
-    meaning: >-
-      Keep exploiting the current new-media format and its familiar playbook.
+    meaning: Keep exploiting the current new-media playbook; grows an emerging format toward the apex,
+      locks in apex saturation, and re-saturates a renewed format.
   - index: 1
     name: Explain and democratize
-    meaning: >-
-      Publish explainers and how-to guides that make the format more accessible and
-      familiar to more people.
+    meaning: Publish explainers and how-to guides that make the format more accessible and familiar; converts
+      apex saturation into renewal but over-explains a renewed format back toward saturation.
   - index: 2
     name: Recycle and pioneer
-    meaning: >-
-      Revive an old form or build a next-cycle format, as everything old becomes
-      new again.
-  preference: >-
-    C favors o2 democratization and renewal over o1 apex saturation over o0
-    novelty, with log-preference values (-1.6, -1.2, 2.8), encoding the essay's
-    claim that getting old is good.
-  dynamics: >-
-    B is stage-matched to the media cycle. Riding (u0) grows an emerging format
-    s0 toward the apex s1 (0.72, stays s0 0.20), holds apex saturation from s1
-    (0.82, s2 0.12), and regresses a renewed format toward saturation from s2
-    (s1 0.40, stays s2 0.54). Explaining and democratizing (u1) mostly leaves s0
-    at s0 (0.68, s1 0.24), converts apex saturation s1 to renewed accessibility
-    s2 (0.70, s1 0.25), and pushes an already renewed format back toward
-    saturation from s2 (s1 0.54, s2 0.40). Recycling and pioneering (u2)
-    sustains renewal from s2 (0.66) while often starting a new emerging cycle s0
-    (0.22), and from s1 holds saturation (0.48) while reviving renewal s2 (0.30)
-    or seeding s0 (0.22); from s0 it stays emerging (0.78, s1 0.16).
-  prior: >-
-    D=(0.16, 0.74, 0.10) places most mass on the apex state s1 because the essay
-    predicts 2027 marks the apex of the current new-media cycle.
-  key_tradeoff: >-
-    Exploiting or explaining the current format at its apex versus recycling and
-    pioneering the next cycle, and judging when saturation has already turned
-    into democratized renewal; preference strongly favors renewal, while
-    information gain is modest and secondary, and the action mix depends on
-    cycle-turn drift rather than a fixed script.
+    meaning: Revive an old form or build a next-cycle format, as everything old becomes new again; sustains
+      renewal and seeds a new cycle but is early from emerging or apex states.
+  preference: C=(-1.4, -1.9, 2.6) favors o2 democratization and renewal over o0 novelty over o1 apex saturation,
+    encoding the essay's claim that getting old and democratized is good while apex saturation is the
+    tiresome, hackneyed state.
+  dynamics: B encodes cycle-specific mechanisms with backfires. Riding (u0) grows emerging s0 toward apex
+    s1 (0.64, s0 0.24, s2 0.12), locks in apex saturation from s1 (0.78, s0 0.12, s2 0.10), and re-saturates
+    renewed work from s2 (s1 0.56, s2 0.34, s0 0.10). Explaining and democratizing (u1) is premature from
+    emerging s0 (s0 0.20, s1 0.46, s2 0.34), converts apex saturation s1 into renewal s2 (0.64, s1 0.28,
+    s0 0.08), and over-explains renewed s2 back toward saturation (s1 0.48, s2 0.42, s0 0.10). Recycling
+    and pioneering (u2) is early from emerging s0 (s0 0.56, s1 0.18, s2 0.26) and apex s1 (s1 0.44, s0
+    0.30, s2 0.26), while sustaining renewal from s2 (0.58) and seeding the next emerging cycle (s0 0.28,
+    s1 0.14).
+  prior: D=(0.14, 0.70, 0.16) places most mass on apex s1 because the essay predicts 2027 marks the apex
+    of the current new-media cycle, while leaving mass on emerging formats and democratized renewal so
+    the operator must infer whether the turn has already happened.
+  key_tradeoff: 'At the apex, exploiting or explaining the current format versus recycling and pioneering
+    the next cycle, and judging when saturation has already turned into democratized renewal; each move
+    has a backfire when applied off-stage: riding re-saturates renewal, explaining over-explains renewal,
+    and recycling is premature while the format is still emerging or at its apex.'
   horizon: 12
 active_inference:
-  inference_problem: >-
-    The cycle position of a format is hidden — emerging (s0), at its apex (s1),
-    or democratized and renewed (s2) — and the creator only sees noisy novelty
-    (o0), saturation (o1), and renewal (o2) signals. The position is uncertain
-    because explainers, timeline ubiquity, and familiarity arrive after the
-    cycle has already turned; likelihoods overlap (especially novelty versus
-    renewal), so the observation is a lagging noisy readout.
-  epistemic_value: >-
-    Expected state information gain I(S';O) is secondary to the strong pragmatic
-    preference. On a 21x21 simplex grid, explaining and democratizing u1 is
-    IG-maximal on 136 beliefs and recycling/pioneering u2 on 95, while riding u0
-    is never IG-maximal; mean IG is 0.43 for u1, 0.43 for u2, and 0.35 for u0.
-    At the prior D=(0.16, 0.74, 0.10), IG is 0.467 for u2, 0.413 for u1, and
-    0.289 for u0, yet u1 dominates neg-EFE because its EU (0.674) is much higher
-    than u2's (-0.166). Information gain reinforces the explanatory probe on
-    mixed beliefs but does not create a separate exploration detour.
-  pragmatic_value: >-
-    C=(-1.6, -1.2, 2.8) strongly prefers democratization and renewal o2 over
-    apex saturation o1 and novelty o0. Riding (u0) moves an emerging format
-    toward the apex (0.72), explaining and democratizing (u1) converts apex
-    saturation into renewal (0.70), and recycling and pioneering (u2) sustains
-    renewal (0.66) and starts a new emerging cycle (0.22). At pure hidden states
-    the neg-EFE argmax is u0 at s0, u1 at s1, and u2 at s2.
-  policy_reading: >-
-    Design intent: ride the current format (u0) when belief favors an emerging
-    cycle s0, explain and democratize (u1) when belief favors apex saturation
-    s1, and recycle and pioneer (u2) when belief favors democratized renewal s2,
-    returning to riding if a new cycle emerges. Observed seed-0 rollout: the
-    trace is u1,u1,u1,u2,u2,u0,u1,u1,u2,u1,u1,u1 with counts u0/u1/u2 = 1/8/3,
-    using all three actions. It begins with explain-and-democratize from the
-    apex prior (p(u1) above 0.99), switches to recycle-and-pioneer when renewal
-    signals dominate (p(u2) about 0.99), briefly selects ride at the cycle turn
-    when a novelty signal shifts belief toward s0 (p(u0)=0.50 at t=5), and
-    returns to explaining. Across seeds 0-4 the policy uses all three actions
-    and preference gain remains comfortably positive (0.36 to 2.16 in the seeded
-    runs); belief entropy is not always reduced because observations are noisy.
+  inference_problem: The cycle position of a format is hidden — emerging s0, at its apex s1, or democratized
+    and renewed s2 — and the creator only sees noisy novelty o0, saturation o1, and renewal o2 signals.
+    The position is uncertain because revived old forms look novel, timeline ubiquity can be misread as
+    renewal, familiarity reads as saturation, and observations lag the actual cycle turn.
+  epistemic_value: 'Information gain comes from watching how the format''s audience and imitator signals
+    respond to positioning moves: explainers reveal whether saturation is really apex and ready to turn,
+    while recycling/pioneering probes whether a next cycle exists; observations are lagged and noisy,
+    so moves that surface saturation versus renewal signals help locate the cycle position before committing.'
+  pragmatic_value: C=(-1.4, -1.9, 2.6) strongly prefers democratization and renewal o2 over novelty o0
+    and apex saturation o1. Riding (u0) moves emerging formats toward the apex and keeps saturation locked
+    in, explaining and democratizing (u1) converts apex saturation into renewal (0.64), and recycling
+    and pioneering (u2) sustains renewal (0.58) and seeds a new emerging cycle (0.28).
+  policy_reading: 'Design intent: ride the current format only when a cycle is still emerging s0, explain
+    and democratize when belief favors apex saturation s1, and recycle and pioneer once democratized renewal
+    s2 is believed, backing off when over-explaining or over-riding pulls the format back toward saturation.
+    Observed seed-0 illustrative rollout: actions [1,2,2,2,2,2,2,2,2,1,2,1] with counts u0/ride=0, u1/explain=3,
+    u2/recycle=9 (max single-action share 0.750, preference gain 0.763), beginning with explain-and-democratize
+    from the apex prior, shifting to recycling/pioneering once renewal signals dominate, and returning
+    to explaining around saturation readouts.'
 interoperability:
   consumes:
   - port: media_format_saturation_signal
     semantic_type: attention
-    description: >-
-      Observation of how ubiquitous a media format is on timelines and in
-      explainers, indicating cycle saturation.
+    description: Observation of how ubiquitous a media format is on timelines and in explainers, indicating
+      cycle saturation.
   - port: format_renewal_signal
     semantic_type: information
-    description: >-
-      Observation of format familiarity, democratization, and old-format revival
-      that marks a cycle turn.
+    description: Observation of format familiarity, democratization, and old-format revival that marks
+      a cycle turn.
   exposes:
   - port: media_cycle_action
     semantic_type: option
-    description: >-
-      A signal of whether the media operator rides the current format, explains and
-      democratizes it, or recycles and pioneers a next-cycle format.
+    description: A signal of whether the media operator rides the current format, explains and democratizes
+      it, or recycles and pioneers a next-cycle format.
 evaluation:
-  success_signal: >-
-    If tested, the current new media format shows apex saturation by 2027, followed
-    by measurable democratization and evidence that old or recycled formats re-enter
-    the cycle.
-  failure_signal: >-
-    If tested, the current new media format keeps growing without saturation or
-    cycle turn after 2027, or its maturation does not coincide with greater
-    accessibility.
+  success_signal: If tested, the current new media format shows apex saturation by 2027, followed by measurable
+    democratization and evidence that old or recycled formats re-enter the cycle.
+  failure_signal: If tested, the current new media format keeps growing without saturation or cycle turn
+    after 2027, or its maturation does not coincide with greater accessibility.
   observable_metrics:
   - share of new-media creators using a given format
   - volume of explainers and how-to guides for the format
@@ -195,25 +145,17 @@ evaluation:
   - rate of revival of prior media formats
   - audience familiarity or access with the format
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP, remediated in the v3 pass to make
-    cycle moves state-contingent and narrative-aligned; it is not an empirical
-    forecast or a test of the thesis.
-  - >-
-    The source essay is a prediction about media cycles and names no decision
-    maker; the creator or programming lead is an illustrative stand-in used to
-    operationalize cycle positioning, not a claim about a specific actor or
-    firm.
-  - >-
-    The media cycle is compressed to three states and three actions; historical
-    examples such as New Journalism and repeated pivots to video are not modeled
-    separately.
-  - >-
-    The preference ordering treats democratization and renewal as strongly
-    preferred to apex saturation and novelty, following the essay's claim that
-    getting old is good; matrix entries are illustrative priors chosen to encode
-    qualitative claims, not estimates fitted to media-audience data.
-  - >-
-    All reported rollout diagnostics, including preference gain, come from
-    seeded illustrative runs (seeds 0-4 checked) and are not empirical
-    measurements.
+- This is a coarse 3x3x3 categorical POMDP, redesigned in v4 to give riding, explaining, and recycling
+  distinct backfire-prone cycle mechanisms; it is not an empirical forecast or a test of the thesis.
+- The source essay is a prediction about media cycles and names no decision maker; the creator or programming
+  lead is an illustrative stand-in used to operationalize cycle positioning, not a claim about a specific
+  actor or firm.
+- The media cycle is compressed to three states and three actions; historical examples such as New Journalism
+  and repeated pivots to video are not modeled separately, and the essay's open question about what comes
+  next is represented by pioneering transitions.
+- Preference ordering treats democratization/renewal as strongly preferred to novelty and apex saturation,
+  following the essay's claim that getting old is good; matrix entries are illustrative priors, not fitted
+  to media-audience data.
+- All reported rollout diagnostics, including preference gain, come from seeded illustrative runs and
+  are not empirical measurements; exact t=0/t=1 worked values are generated in evidence rather than hand-copied
+  here.

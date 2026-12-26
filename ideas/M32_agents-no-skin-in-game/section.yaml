@@ -14,169 +14,150 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--14
   published: '2026-12-16'
   heading: Your agents don’t have skin in the game
-  excerpt: "An agent can challenge your thinking, but it has no stake in whether you listen."
+  excerpt: An agent can challenge your thinking, but it has no stake in whether you listen.
 idea_kind: prediction_and_prescription
 call_to_builders: true
-thesis: >-
-  As AI agents let a solo founder cover coding, outbound, and financial modeling, the value
-  of a cofounder shifts from complementary skills to independent judgment, accountability,
-  and someone who shares the consequences of the founder's decisions. Because agents have no
-  stake in whether a founder listens, solo founders must deliberately cultivate people whose
-  judgment they trust and whose objections they take seriously.
-request_or_prediction: >-
-  Bennett predicts that AI will not diminish the value of a cofounder but will shift what
-  founders need from one toward independent judgment and shared accountability, and she asks
-  founders building with someone they trust—and who is not afraid to tell them they are
-  wrong—to get in touch.
+thesis: As AI agents let a solo founder cover coding, outbound, and financial modeling, the value of a
+  cofounder shifts from complementary skills to independent judgment, accountability, and someone who
+  shares the consequences of the founder's decisions. Because agents have no stake in whether a founder
+  listens, solo founders must deliberately cultivate people whose judgment they trust and whose objections
+  they take seriously.
+request_or_prediction: Bennett predicts that AI will not diminish the value of a cofounder but will shift
+  what founders need from one toward independent judgment and shared accountability, and she asks founders
+  building with someone they trust—and who is not afraid to tell them they are wrong—to get in touch.
 mechanism:
-  - Agents take over execution work such as writing code, running outbound, and building financial models, so one person can cover tasks that once required a team and more solo founders apply.
-  - As agents close complementary skill gaps, independent judgment and accountability become the scarcer contribution a cofounder or trusted counterpart provides.
-  - An agent can challenge a founder's thinking but has no stake in whether it is heard, so its objections are easy to ignore when the founder is polishing the product to avoid customer calls or rationalizing a pivot.
-  - A counterpart who shares the consequences notices avoidance, questions the pivot the founder has already talked themselves into, and has to live with the outcome alongside the founder.
-  - Solo founders therefore cultivate an involved investor, close founder peers, or an early hire with meaningful equity and room to disagree, turning solo execution into shared-consequence judgment.
-bottleneck: >-
-  Finding and keeping people who combine the judgment to challenge a founder with real skin
-  in the game—an involved investor, close founder peers, or an early hire with meaningful
-  equity and room to disagree—when agents can already supply cheap, stake-free agreement.
+- Agents take over execution work such as writing code, running outbound, and building financial models,
+  so one person can cover tasks that once required a team and more solo founders apply.
+- As agents close complementary skill gaps, independent judgment and accountability become the scarcer
+  contribution a cofounder or trusted counterpart provides.
+- An agent can challenge a founder's thinking but has no stake in whether it is heard, so its objections
+  are easy to ignore when the founder is polishing the product to avoid customer calls or rationalizing
+  a pivot.
+- A counterpart who shares the consequences notices avoidance, questions the pivot the founder has already
+  talked themselves into, and has to live with the outcome alongside the founder.
+- Solo founders therefore cultivate an involved investor, close founder peers, or an early hire with meaningful
+  equity and room to disagree, turning solo execution into shared-consequence judgment.
+bottleneck: Finding and keeping people who combine the judgment to challenge a founder with real skin
+  in the game—an involved investor, close founder peers, or an early hire with meaningful equity and room
+  to disagree—when agents can already supply cheap, stake-free agreement.
 gnn_model:
   name: Accountable-Cofounder Escalation
   model_class: categorical_pomdp_3x3x3
-  decision_maker: >-
-    A solo founder deciding how to pressure-test a consequential assumption or avoidant
-    decision: rely on an AI agent, consult an accountable counterpart, or bind a counterpart
-    into shared consequences.
+  decision_maker: 'A solo founder deciding how to pressure-test a consequential assumption or avoidant
+    decision: rely on an AI agent, consult an accountable counterpart, or bind a counterpart into shared
+    consequences.'
   hidden_states:
   - index: 0
     name: Unchecked assumption
-    meaning: >-
-      An untested belief or avoidance pattern, such as polishing the product to dodge customer
-      calls or a self-justified pivot, is going unchallenged while agents supply execution
-      and feedback but no stake.
+    meaning: An untested belief, avoidance pattern, or self-justified pivot—such as polishing the product
+      to dodge customer calls—is going unchallenged while agents supply execution and stake-free feedback.
   - index: 1
     name: Accountable challenge engaged
-    meaning: >-
-      A trusted human counterpart—an involved investor, close founder peer, or early hire with
-      meaningful equity—has examined the assumption and is willing to object.
+    meaning: A trusted human counterpart (an involved investor, close founder peer, or early hire with
+      meaningful equity) has examined the assumption and is actively willing to object, though the founder
+      may still ignore or rationalize the challenge.
   - index: 2
     name: Shared-consequence commitment
-    meaning: >-
-      Founder and counterpart jointly own the checked decision and its outcome, with real
-      stakes and room to disagree locked in.
+    meaning: Founder and counterpart jointly own the checked decision and its outcome, with meaningful
+      equity, shared commitments, and room to disagree locked in so both live with the consequences.
   observations:
   - index: 0
     name: Stake-free agreement or avoidance
-    meaning: >-
-      Agents validate or challenge without consequence while the founder keeps avoiding the
-      uncomfortable evidence or decision.
+    meaning: Agents validate or challenge without consequence, or the founder avoids the uncomfortable
+      evidence; stake-free agreement and avoidance look productive but carry no shared stake.
   - index: 1
     name: Trusted objection raised
-    meaning: >-
-      A person who shares the consequences questions the assumption, spots avoidance, or
-      demands evidence for the pivot.
+    meaning: A person who shares the consequences questions the assumption or calls out avoidance; agents
+      can imitate the sound of this objection (A[o1|s0]=0.49), so an o1 readout is not proof of accountability.
   - index: 2
     name: Shared decision with stakes
-    meaning: >-
-      The counterpart shares ownership of the decision and its outcome, and the checked
-      assumption is acted on or revised with real accountability.
+    meaning: The counterpart shares ownership of the decision and its outcome, and the checked assumption
+      is acted on or revised with real stakes; disagreement can still surface inside this state (A[o1|s2]=0.12).
   actions:
   - index: 0
     name: Ask the agent
-    meaning: >-
-      Delegate the judgment to an AI agent that can write code, run outbound, model finances,
-      or challenge the founder, but has no stake in whether it is heard; an illustrative
-      dominated foil.
+    meaning: Delegate technical stress-testing, drafting, or verification to an AI agent; cheap and fast,
+      but it carries no stake. In this model it is the pragmatic execution move inside an already shared
+      commitment (s2), while rationalizing avoidance (s0) and eroding human challenge (s1).
   - index: 1
     name: Consult an accountable counterpart
-    meaning: >-
-      Bring the assumption to someone whose judgment the founder trusts and who will question
-      the answer, such as an involved investor, founder peer, or early hire with equity.
+    meaning: Bring the assumption to someone whose judgment the founder trusts and who will question the
+      answer; surfaces objections from unchecked assumptions, deepens live challenges, and renews candor
+      after commitment.
   - index: 2
     name: Bind a counterpart into the outcome
-    meaning: >-
-      Give a trusted counterpart real stakes and room to disagree, through meaningful equity
-      or shared commitments, so they live with the consequences alongside the founder.
-  preference: >-
-    C=(-2.6, 0.4, 2.2) ranks a shared decision with stakes (o2) above a trusted objection (o1)
-    and penalizes stake-free agreement or avoidance (o0): o0 < o1 < o2.
-  dynamics: >-
-    B makes asking the agent (u0) keep unchecked assumptions at s0 (0.83) and erode challenge
-    or commitment back toward s0 (0.45 and 0.39). Consulting an accountable counterpart (u1)
-    uses spread, probe-like transitions: from s0 it moves 0.53 to challenge with nonzero mass
-    on every state, from s1 it deepens or sustains challenge/commitment (0.41 each), and from
-    s2 it sustains shared commitment (0.61) while renewing challenge (0.36). Binding a
-    counterpart into the outcome (u2) stalls from s0 (0.60 back to s0), converts challenge to
-    shared commitment (0.79 to s2), and repeated binding erodes commitment back to challenge
-    (0.71 to s1).
-  prior: >-
-    D=(0.72, 0.19, 0.09) places most initial mass on the unchecked-assumption state with
-    meaningful uncertainty, reflecting that execution agents are the default and no accountable
-    counterpart has yet been engaged.
-  key_tradeoff: >-
-    Agent-only execution is fast and frictionless but supplies stake-free agreement and never
-    builds accountability; consulting a counterpart yields the highest mean information gain
-    and surfaces objections, while binding converts a real challenge into shared consequences.
-    Repeated binding without renewed consultation erodes commitment back into mere challenge,
-    and asking the agent (u0) is a deliberate EFE-dominated foil (0/231 grid beliefs).
+    meaning: Give a trusted counterpart real stakes and room to disagree through meaningful equity or
+      shared commitments; converts an engaged challenge into shared-consequence commitment, but premature
+      binding without candor stalls and repeated binding erodes commitment.
+  preference: 'C=(-2.9, 0.6, 2.6) ranks a shared decision with stakes (o2) far above a trusted objection
+    (o1) and heavily penalizes stake-free agreement or avoidance (o0): o0 < o1 < o2. The large negative
+    o0 term reflects the essay''s warning that an untested assumption can become a working product in
+    a weekend.'
+  dynamics: B is not a single escalation ladder. Asking the agent (u0) preserves shared commitment from
+    s2 (0.65 staying s2, 0.27 to s1, 0.08 to s0), stays unchecked from s0 (0.80), and erodes an accountable
+    challenge from s1 (0.54 back to s0, 0.38 s1, 0.08 s2). Consulting an accountable counterpart (u1)
+    moves s0 to challenge (0.56 to s1, 0.09 to s2), deepens s1 (0.64 s1, 0.24 s2), and renews candor from
+    s2 (0.39 to s1, 0.55 staying s2, 0.06 s0). Binding a counterpart (u2) stalls from s0 (0.58 s0), converts
+    an engaged challenge into shared commitment from s1 (0.72 to s2, 0.24 s1), and erodes shared commitment
+    under repeated binding from s2 (0.55 to s1, 0.30 s2, 0.15 s0).
+  prior: D=(0.63, 0.25, 0.12) starts mostly on the unchecked-assumption state with meaningful uncertainty,
+    reflecting a solo founder whose default is agent execution but who may already have advisory relationships
+    or a rare shared-consequence commitment.
+  key_tradeoff: 'Agent-only execution is fast and frictionless but carries no stake: asking the agent
+    (u0) rationalizes unchecked assumptions (s0) and erodes live challenges (s1), yet it is the cheapest
+    way to execute inside an existing shared commitment (s2). Consulting a counterpart (u1) is the main
+    way to surface and renew accountable challenge, while binding (u2) converts a live challenge into
+    shared stakes at the risk of stalling from s0 and eroding shared commitment if repeated from s2. Because
+    agent-style challenges can mimic trusted objections and shared commitments still show disagreement,
+    the founder must infer accountability status rather than rely on the surface tone of advice.'
   horizon: 10
 active_inference:
-  inference_problem: >-
-    The solo founder cannot directly observe whether an assumption remains unchecked and
-    avoidant, has been examined by an accountable counterpart willing to object, or has become
-    a shared-consequence commitment; agent agreement and counterpart responses are noisy
-    signals (o0, o1, o2), so accountability status must be inferred before deciding how to
-    pressure-test the decision.
-  epistemic_value: >-
-    Consulting an accountable counterpart (u1) has the highest mean state information gain
-    over the 21x21 belief simplex (mean IG 0.207) and is IG-maximal at pure unchecked and
-    accountable-challenge states and in 103/231 grid beliefs, because its spread transitions
-    keep predicted state mass across states A distinguishes. Binding (u2) is slightly more
-    informative at the skeptical prior D (IG 0.231 vs 0.205) and on 98/231 grid beliefs because
-    it separates stalled, converted, and eroded outcomes, but u1 wins at D on pragmatic EU.
-    Asking the agent (u0) is IG-optimal on 30/231 grid beliefs but never EFE-optimal.
-  pragmatic_value: >-
-    C=(-2.6, 0.4, 2.2) prefers a shared decision with stakes (o2) over a trusted objection (o1)
-    and penalizes stake-free agreement or avoidance (o0). Consulting moves unchecked assumptions
-    into accountable challenge, binding converts challenge into shared-consequence commitment,
-    and consultation sustains commitment when repeated binding would erode it; asking the agent
-    keeps or regresses the founder toward unchecked assumptions.
-  policy_reading: >-
-    When accountability status is uncertain or already jointly owned, the intended move is
-    consulting a counterpart (u1); once a trusted challenge is inferred, the intended move is
-    binding that counterpart into shared consequences (u2), with agent-only prompting (u0) kept
-    as a dominated foil. On seed 0 the realized sequence was [1,2,1,1,1,2,1,2,1,2] (six u1 and
-    four u2, max share 0.600, policy entropy 0.17), and the switches follow noisy observations
-    rather than a preset alternation; u0 was never chosen and is EFE-dominated on the 231-point
-    grid. Seeds 0-4 all keep the largest action share at or below 0.600.
+  inference_problem: The solo founder cannot directly observe whether an assumption remains unchecked
+    and avoidant (s0), whether a trusted counterpart has engaged a live objection (s1), or whether a shared-consequence
+    commitment is in place (s2). Agent challenges can sound like trusted objections (o1 is emitted 0.49
+    of the time from s0), shared commitments mostly read as shared decisions but still surface disagreement
+    (o1 0.12, o0 0.02 from s2), and lenient readouts are noisy, so accountability status must be inferred
+    before deciding whether to ask the agent, consult, or bind.
+  epistemic_value: Actions have genuinely different information profiles. Over the 231-point grid at gamma
+    16, policy argmax splits u0 24, u1 80, u2 127; mean IG is 0.282 for u0, 0.275 for u1, 0.324 for u2;
+    IG-maximal counts are u0 97, u1 1, u2 133. At the prior D the policy posterior is (0.000, 0.082, 0.918).
+  pragmatic_value: C=(-2.9, 0.6, 2.6) prefers shared decisions with stakes (o2) over trusted objections
+    (o1) and punishes stake-free agreement or avoidance (o0). Consulting (u1) converts unchecked assumptions
+    into challenge (0.56 to s1 from s0) and renews candor from commitment (0.55 s2), binding (u2) converts
+    an engaged challenge into shared commitment (0.72 to s2 from s1), and asking the agent (u0) is pragmatic
+    mainly inside an already shared commitment where it preserves s2 (0.65), while outside s2 it leaves
+    the founder in avoidance or erodes challenge.
+  policy_reading: 'Design intent: consult an accountable counterpart (u1) while the assumption is unchecked
+    or accountability is uncertain, bind the counterpart (u2) once a live challenge is inferred, use the
+    agent (u0) for cheap execution while shared commitment holds, and return to consultation (u1) when
+    commitment needs renewal. All three actions are policy-optimal on regions of the 231-point grid (u1
+    80, u2 127, u0 24). On seed 0 the realized action sequence is [2,2,0,0,0,2,2,0,0,2], counts u0=5,
+    u1=0, u2=5 (max share 0.500, preference gain +1.179, mean chosen IG 0.342, observation trace 1022201221);
+    switches respond to noisy agreement, objection, and shared-decision readouts rather than a fixed ladder.'
 interoperability:
   consumes:
   - port: agent_challenge_signal
     semantic_type: information
-    description: >-
-      Challenges, code, financial models, or outbound drafts produced by AI agents that the
+    description: Challenges, code, financial models, or outbound drafts produced by AI agents that the
       founder can weigh but that carry no stake in the outcome.
   - port: counterpart_objection_signal
     semantic_type: trust
-    description: >-
-      Objections, questions, and evidence from a trusted human counterpart who shares the
-      consequences of the founder's decision.
+    description: Objections, questions, and evidence from a trusted human counterpart who shares the consequences
+      of the founder's decision.
   exposes:
   - port: escalation_level
     semantic_type: option
-    description: >-
-      Which accountability level the founder chose (agent only, consult a counterpart, or
-      bind shared consequences) as a three-level signal for downstream governance models.
+    description: Which accountability level the founder chose (agent only, consult a counterpart, or bind
+      shared consequences) as a three-level signal for downstream governance models.
   - port: shared_commitment_signal
     semantic_type: coordination
-    description: >-
-      Indicator that a counterpart holds meaningful equity or shared stakes and room to
-      disagree, usable by team, cap-table, or cofounder-matching models.
+    description: Indicator that a counterpart holds meaningful equity or shared stakes and room to disagree,
+      usable by team, cap-table, or cofounder-matching models.
 evaluation:
-  success_signal: >-
-    If tested, solo founders who routinely escalate consequential assumptions to accountable
-    counterparts would catch avoidant behavior and revise bad pivots earlier, producing
-    better decisions and retention than agent-only founders.
-  failure_signal: >-
-    Agent-only founders would catch avoidance and bad assumptions just as well, or accountable
+  success_signal: If tested, solo founders who routinely escalate consequential assumptions to accountable
+    counterparts would catch avoidant behavior and revise bad pivots earlier, producing better decisions
+    and retention than agent-only founders.
+  failure_signal: Agent-only founders would catch avoidance and bad assumptions just as well, or accountable
     counterparts would add little independent judgment beyond what agents already supply.
   observable_metrics:
   - rate at which founders act on agent-only challenges versus counterpart objections
@@ -185,26 +166,18 @@ evaluation:
   - equity granted to early hires with room to disagree
   - founder-reported trust and candor in accountability relationships
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay;
-    it is not an empirical forecast or evidence that cofounders outperform solo founders.
-  - >-
-    The model compresses the varied accountability relationships (cofounder, involved
-    investor, founder peer, early equity-holding hire) into one escalation action and three
-    latent states.
-  - >-
-    Matrix entries are illustrative priors that encode the essay's qualitative reasoning and
-    were re-authored in v3 with model-specific A/B dynamics and v2 Active Inference terms; they
-    are not estimates fitted to founder or startup outcome data.
-  - >-
-    Asking the agent (u0) is a deliberate illustrative foil: it is never EFE-optimal on the
-    21x21 belief simplex and is not selected on the seed-0 rollout. The model treats skin in the
-    game as a single escalation dimension and does not represent the quality of a counterpart's
-    judgment or the content of the decision being checked.
-  - >-
-    Results are checked on seeds 0-4 at horizon 10 and gamma 16; the seed-0 trajectory shown
-    here is one illustrative draw, not a unique optimum, and shared-consequence commitment is
-    modeled as decaying under repeated binding pressure to reflect the fragility of candid
-    accountability relationships.
-  - >-
-    On seed 0 the posterior belief entropy rises from 0.32 to 0.73 (and varies across seeds 0-4) because observations are noisy and the horizon-1 policy maximizes immediate EU+IG without planning to reduce future uncertainty; this is a side effect of the epistemic term and observation noise, not evidence of accumulating learning.
+- This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not
+  an empirical forecast or evidence that cofounders outperform solo founders.
+- The model compresses varied accountability relationships (cofounder, involved investor, founder peer,
+  early equity-holding hire) into one consult action and one bind action over three latent states, and
+  does not represent the quality of a counterpart's judgment or the content of the decision.
+- Matrix entries are illustrative priors encoding the essay's qualitative reasoning; they are not estimates
+  fitted to founder or startup outcome data. The asymmetric likelihood (A[o1|s0]=0.49 false objection
+  noise; A[o1|s2]=0.12 residual disagreement) is an illustrative modeling choice.
+- 'Asking the agent (u0) is not a universal dummy foil: it preserves shared commitment in s2 and is used
+  on the seed-0 rollout and in 24 of 231 grid beliefs, but its domain role is cheap execution inside existing
+  accountability rather than a substitute for skin in the game; shared-consequence commitment is modeled
+  as fragile under repeated binding.'
+- Results are checked on seeds 0-4 at horizon 10 and gamma 16; the seed-0 trajectory is one illustrative
+  draw, not a unique optimum. Exact t=0 policy and t=1 belief-update values are generated from the committed
+  matrices in evidence/worked_examples/M32.json and the manuscript table.

@@ -29,47 +29,47 @@ bottleneck: 'Permission and mutual consent to make the connection under scarce a
 gnn_model:
   name: Mutual-Consent Introduction Agent
   model_class: categorical_pomdp_3x3x3
-  decision_maker: A personal introduction agent, for one side of a potential match or the brokering layer coordinating both, deciding how to advance a potential introduction.
+  decision_maker: A personal introduction agent, for one side of a potential match or the brokering layer coordinating both, deciding how to discover overlaps, privately check mutual interest, and extend introductions under scarce attention.
   hidden_states:
   - index: 0
     name: Overlap unsurfaced
-    meaning: Two people who may benefit from knowing each other have not been matched, or their goals do not actually overlap.
+    meaning: Two people who may benefit from knowing each other have not been matched, or their goals do not actually overlap; scanning is needed to surface a candidate.
   - index: 1
     name: Overlap identified, consent unconfirmed
-    meaning: A promising overlap in goals, work, or interests has been spotted, but whether both sides would say yes is not yet known.
+    meaning: A promising overlap in goals, work, or interests has been spotted, but whether both sides would welcome an introduction is not yet known.
   - index: 2
     name: Mutual consent confirmed
-    meaning: Both people's agents have confirmed that each side would welcome the introduction, so the intro can be made.
+    meaning: Both people's agents have privately confirmed that each side would welcome the introduction, so an introduction can be made and learned from.
   observations:
   - index: 0
     name: No overlap or decline
-    meaning: Goals and context do not overlap meaningfully, or one side declines the connection.
+    meaning: Goals and context do not overlap meaningfully, or one side declines or goes silent; silence is hard to distinguish from a true no.
   - index: 1
     name: One-sided or uncertain signal
-    meaning: A promising overlap appears but only one side's interest is known or consent is still unclear.
+    meaning: A promising overlap appears with only one side's interest known or consent unclear; noisy across all states and easy to over-read.
   - index: 2
     name: Mutual yes
     meaning: Both agents privately confirm that their people want to know each other and would welcome the intro.
   actions:
   - index: 0
     name: Scan for overlaps
-    meaning: Run the standing background job that looks across work context and networks for people and opportunities worth knowing.
+    meaning: Run the standing background job that scans work context and networks for people and opportunities worth knowing; can dilute attention once consent is confirmed.
   - index: 1
     name: Compare privately agent-to-agent
-    meaning: Have my agent talk to yours first and privately compare what each person wants and cares about.
+    meaning: Have my agent talk to yours first and privately compare what each person wants and cares about before either person is contacted.
   - index: 2
     name: Make the introduction
-    meaning: Bring the intro to both people once both sides would say yes, and learn from the outcome.
-  preference: 'C = (-2.3, 0.1, 2.4) favors mutual consent: o[2] (mutual yes) is most preferred, o[1] (one-sided or uncertain signal) is intermediate, and o[0] (no overlap or decline) is least preferred.'
-  dynamics: Scanning u[0] is the strongest route from unsurfaced overlap s[0] to identified match s[1] (0.68 from s[0]) and keeps identified overlap under review (0.44), but a standing background scan can dilute confirmed consent s[2] (0.36 to s[1], 0.26 to s[0]). Private agent-to-agent comparison u[1] is weak from unsurfaced s[0] (0.54 stays s[0]) but is the strongest route from identified overlap s[1] to confirmed mutual consent s[2] (0.52), while extra comparison disturbs confirmed consent (0.42 to s[1]). Making the introduction u[2] early from s[0] or s[1] risks decline and regress (0.68 stays s[0]; 0.32 to s[0] from s[1]), but is strongest at maintaining mutual consent s[2] (0.46) while consent drift returns it to s[1] (0.38) or s[0] (0.16).
-  prior: D = (0.68, 0.20, 0.12) starts with most mass on the unsurfaced-overlap state s[0], reflecting the claim that most people who should know each other have not met and that discovery usually depends on luck, while retaining uncertainty over identified overlap and consent.
-  key_tradeoff: Scanning broadly to find overlaps and then comparing privately agent-to-agent to confirm mutual consent before introducing, versus the attention cost and trust damage of premature introductions when consent is only one-sided or still unconfirmed.
+    meaning: Bring the intro to both people once both sides would say yes, and learn from the outcome; premature introductions under scarce attention risk decline and trust damage.
+  preference: 'C = (-2.4, 0.05, 2.5) favors mutual consent: o[2] (mutual yes) is most preferred, o[1] (one-sided or uncertain signal) is intermediate, and o[0] (no overlap or decline) is least preferred.'
+  dynamics: B encodes a consent-gated introduction pipeline with state-specific risks. Scanning u[0] is the strongest route from unsurfaced overlap s[0] to identified match s[1] (s1=0.58, s0=0.34, s2=0.08), keeps identified overlap under review without confirming consent at s[1] (s1=0.58, s2=0.12, s0=0.30), and dilutes confirmed consent at s[2] (s2=0.44, s1=0.40, s0=0.16). Private agent-to-agent comparison u[1] is noisy from unsurfaced s[0] (s0=0.52, s1=0.36, s2=0.12), is the strongest route from identified s[1] to confirmed mutual consent s[2] (s2=0.58, s1=0.30, s0=0.12), and over-checks confirmed s[2] (s2=0.44, s1=0.38, s0=0.18). Making the introduction u[2] is premature from s[0] (s0=0.72, s1=0.22, s2=0.06) and s[1] (s0=0.34, s1=0.40, s2=0.26), but realizes confirmed consent at s[2] (s2=0.62, s1=0.26, s0=0.12).
+  prior: D = (0.66, 0.22, 0.12) starts mostly in the unsurfaced-overlap state, reflecting the claim that most people who should know each other have not met and discovery usually depends on luck, while retaining uncertainty over identified overlap and consent.
+  key_tradeoff: 'Scanning finds overlaps and private agent-to-agent comparison confirms mutual consent, but attention is scarce: introducing before both sides have privately said yes burns trust like noisy cold outreach, while over-scanning or over-comparing dilutes confirmed consent.'
   horizon: 12
 active_inference:
-  inference_problem: 'The introduction agent must infer whether an overlap is still unsurfaced (s[0]), has been identified while consent remains unconfirmed (s[1]), or has confirmed mutual consent (s[2]), observing only noisy signals: no overlap or decline (o[0]), a one-sided or uncertain signal (o[1]), or a mutual yes (o[2]). A promising overlap in context does not show whether the other person would actually welcome an introduction.'
-  epistemic_value: Scanning and private comparison produce observations that can separate genuine mutual interest from a one-sided signal, but in these matrices making the introduction u[2] has the widest predicted-state spread and is information-gain-maximal on most of the belief simplex (137 of 231 grid beliefs; mean IG 0.386 vs 0.352 for scanning u[0] and 0.384 for private comparison u[1]). Premature introduction is therefore withheld for pragmatic reasons—its EU is negative from s[0] (-1.07) and s[1] (-0.09)—not because it produces little information.
-  pragmatic_value: C = (-2.3, 0.1, 2.4) prefers a mutual yes o[2] over a one-sided signal o[1] and no overlap or decline o[0]. Scanning u[0] has the highest expected utility from unsurfaced s[0] (-0.12 vs -0.77 for comparison and -1.07 for introduction), private comparison u[1] from identified s[1] (+0.76 vs +0.34 for scanning and -0.09 for introduction), and making the introduction u[2] from confirmed mutual consent s[2] (+0.58 vs +0.23), while early introductions regress.
-  policy_reading: 'Design intent: at prior D the policy puts about 0.99 probability on scanning u[0], shifts to private agent-to-agent comparison u[1] once identified overlap s[1] is credible, and makes the introduction u[2] once mutual consent s[2] is credible; drift out of s[2] (0.38 to s[1], 0.16 to s[0]) returns confirmed consent to comparison or scanning. Observed seed-0 rollout: the trace opens with scanning, exercises all three actions (counts [5,4,3], maximum share 0.42) and cycles as consent and overlap are upgraded or lost. Across seeds 0-4 every rollout passes with maximum share between 0.42 and 0.58; actions follow the sharp policy argmax. Because observations are noisy and transitions drift, posterior belief entropy can rise during a rollout (seed 0 goes 0.23 to 0.43; some seeds end near 0.74), which is a side effect of horizon-1 noisy inference rather than deliberate option-keeping.'
+  inference_problem: 'The introduction agent must infer whether an overlap is unsurfaced (s[0]), identified while consent remains unconfirmed (s[1]), or has confirmed mutual consent (s[2]), observing only noisy signals: no overlap or decline (o[0]), a one-sided or uncertain signal (o[1]), or a mutual yes (o[2]). One-sided signals are noisy everywhere and a mutual yes is rare before confirmation, so a promising overlap does not show whether the other person would welcome an introduction.'
+  epistemic_value: Scanning and private comparison produce observations that separate genuine mutual interest from a one-sided signal over time, while an introduction attempt produces the clearest mutual-yes or decline feedback once consent is already credible; exact information-gain values are recomputed from these matrices in evidence rather than assumed, and premature introduction is withheld mainly for pragmatic trust reasons.
+  pragmatic_value: C = (-2.4, 0.05, 2.5) prefers a mutual yes o[2] over a one-sided signal o[1] and no overlap or decline o[0]. Scanning u[0] is the pragmatic discovery move from unsurfaced s[0], private agent-to-agent comparison u[1] is the pragmatic consent move from identified s[1], and making the introduction u[2] is the pragmatic realization move from confirmed s[2]; the habit prior E = (0.40, 0.25, 0.35) tilts toward familiar scanning and direct outreach over private agent-to-agent comparison.
+  policy_reading: 'The intended policy is belief-contingent: scan broadly for overlaps, compare privately agent-to-agent once an overlap is identified, and make the introduction once mutual consent is credible, returning to comparison or scanning if consent drifts; premature introductions or endless scanning without consent confirmation are the diagnostic failure modes. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M12.json and the manuscript table.'
 interoperability:
   consumes:
   - port: personal_context_profile
@@ -96,5 +96,5 @@ evaluation:
 assumptions_and_limits:
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
 - The model assumes both people have agents that know enough context and can speak privately; adoption, privacy, and data-sharing constraints are not modeled.
-- Trust and community values such as invite-only launches and strong community norms are folded into observation probabilities rather than modeled as separate hidden states.
-- In this v3 remediation, A, B, C, D, and E are hand-set illustrative priors designed so scanning, private comparison, and introduction-making have state-contingent suitability; the recorded robustness checks cover seeds 0-4 at horizon 12 under a sharp gamma=16 horizon-1 policy, and belief entropy can rise under noisy observations and drifting consent, not measured introduction or consent rates.
+- Trust and community values such as invite-only launches and strong norms are folded into observation probabilities rather than modeled as separate hidden states; silence and no-overlap are conflated in o[0].
+- 'In this v4 redesign, A, B, C, D, and E are hand-set illustrative priors: one-sided signals are noisy everywhere, decline can occur after consent, and private comparison is the only reliable consent-confirmation route; recorded evidence covers generated rollouts and worked examples, not measured introduction or consent rates.'

@@ -14,192 +14,140 @@ source:
   anchor: https://a16z.com/newsletter/big-ideas-2027-part-2/#newsletter-section--29
   published: '2026-12-16'
   heading: We’re entering the fourth age of orality
-  excerpt: 'Where the third era of orality was writing that behaved like speech, in this fourth era, speech becomes writing, by way of the machine.'
+  excerpt: Where the third era of orality was writing that behaved like speech, in this fourth era, speech
+    becomes writing, by way of the machine.
 idea_kind: prediction
 call_to_builders: false
-thesis: >-
-  In 2027 we enter the fourth age of orality: speech becomes writing through the
-  machine, more thinking happens out loud, and the old worry about losing
-  writing's analytical distance returns.
-request_or_prediction: >-
-  The essay predicts that people will increasingly prompt and write by voice,
-  think out loud, and listen more, while the machine composes from the written
-  record and produces fresh performances.
+thesis: 'In 2027 we enter the fourth age of orality: speech becomes writing through the machine, more
+  thinking happens out loud, and the old worry about losing writing''s analytical distance returns.'
+request_or_prediction: The essay predicts that people will increasingly prompt and write by voice, think
+  out loud, and listen more, while the machine composes from the written record and produces fresh performances.
 mechanism:
-  - >-
-    Voice interfaces and AI models make speaking a normal way to prompt and write,
-    reducing the need to discipline thought into literate shape first.
-  - >-
-    Dictation is additive, redundant, and looping, like the oral traits Ong
-    described, and the models handle that speech without minding.
-  - >-
-    The machine absorbs the written record and composes from formulas, making each
-    answer a fresh performance like the bards of primary orality.
-  - >-
-    Listening grows too, as research papers become podcasts and audiobooks are
-    "read," moving writing and reading inside the machine.
-  - >-
-    More thinking happens out loud, reviving the worry that written discipline's
-    analytical distance will fade, though literate minds can stay literate when
-    they talk.
-bottleneck: >-
-  Preserving the analytical distance that writing demands while thinking out loud
-  through machine-mediated speech; the essay frames this as an old worry returning
-  rather than a settled loss.
+- Voice interfaces and AI models make speaking a normal way to prompt and write, reducing the need to
+  discipline thought into literate shape first.
+- Dictation is additive, redundant, and looping, like the oral traits Ong described, and the models handle
+  that speech without minding.
+- The machine absorbs the written record and composes from formulas, making each answer a fresh performance
+  like the bards of primary orality.
+- Listening grows too, as research papers become podcasts and audiobooks are "read," moving writing and
+  reading inside the machine.
+- More thinking happens out loud, reviving the worry that written discipline's analytical distance will
+  fade, though literate minds can stay literate when they talk.
+bottleneck: Preserving the analytical distance that writing demands while thinking out loud through machine-mediated
+  speech; the essay frames this as an old worry returning rather than a settled loss.
 gnn_model:
   name: Voice-to-Writing Thought Loop
   model_class: categorical_pomdp_3x3x3
-  decision_maker: >-
-    An illustrative voice-first writer or thinker choosing how to dictate, let
-    the machine compose, or step back and edit while working in the fourth age
-    of orality. The essay is a cultural prediction about 'we' and names no
-    individual decision maker; this actor is an illustrative stand-in for the
-    people it describes.
+  decision_maker: An illustrative voice-first writer or thinker choosing how to dictate, let the machine
+    compose, or step back and edit while working in the fourth age of orality. The essay is a cultural
+    prediction about 'we' and names no individual decision maker; this actor is an illustrative stand-in
+    for the people it describes.
   hidden_states:
   - index: 0
     name: Spoken thought
-    meaning: >-
-      Thought is spoken aloud in additive, redundant, looping speech without
-      literate shaping.
+    meaning: Thought is spoken aloud in additive, redundant, looping speech without literate shaping,
+      echoing Ong's description of oral cultures.
   - index: 1
     name: Machine-mediated writing
-    meaning: >-
-      Speech is routed through the machine, which composes and transforms it into
-      writing or audio.
+    meaning: Speech is routed through the machine, which absorbs the written record and composes or transforms
+      it into writing, audio, or a fresh formulaic performance.
   - index: 2
     name: Analytically distanced writing
-    meaning: >-
-      Thought is stepped back from and shaped into sharper, more crystalline
-      writing.
+    meaning: Thought is stepped back from and shaped into sharper, more crystalline writing through literate
+      discipline, as in the essay's Milton example.
   observations:
   - index: 0
     name: Oral signal
-    meaning: >-
-      The output is raw, looping speech or dictation with little structure.
+    meaning: The output is raw, looping speech or dictation with little structure, though a transcript
+      can partly read as composed.
   - index: 1
     name: Machine-mediated signal
-    meaning: >-
-      The output bears the machine's composition from the written record, mixing
-      speech and writing.
+    meaning: The output bears the machine's composition from the written record, sounding spontaneous
+      like speech while remaining formulaic mediation.
   - index: 2
     name: Analytical signal
-    meaning: >-
-      The output shows step-back distance, structure, and literate precision.
+    meaning: The output shows step-back distance, structure, and literate precision, though it can retain
+      conversational cadence.
   actions:
   - index: 0
     name: Dictate freely
-    meaning: >-
-      Speak or prompt out loud; from raw spoken thought this loops orally, but once
-      analytical distance is established a literate mind can keep its structure
-      while dictating, as the essay notes Milton did.
+    meaning: Speak or prompt out loud; from raw spoken thought this loops orally, from machine-mediated
+      writing it re-oralizes, but once analytical distance is established a literate mind can keep its
+      structure while dictating, as the essay notes Milton did.
   - index: 1
     name: Let the machine compose
-    meaning: >-
-      Use the model to transcribe, compose, or turn text into audio, producing a
-      fresh performance each time.
+    meaning: Use the model to transcribe, compose, or turn text into audio, producing a fresh performance
+      each time; turns speech into machine-mediated writing but flattens an analytically distanced voice
+      back toward formula.
   - index: 2
     name: Step back and edit
-    meaning: >-
-      Apply writing's discipline and analytical distance to shape speech into
-      crystalline writing.
-  preference: >-
-    C=(-1.9, 0.1, 1.9) favors o2 analytical signal over o1 machine-mediated
-    signal over o0 raw oral signal, reflecting the essay's attention to
-    writing's analytical distance.
-  dynamics: >-
-    B is stage-matched to the thought loop. Dictating freely (u0) loops raw
-    spoken thought at s0 (0.78), regresses from machine-mediated writing s1
-    toward speech (s0 0.30, s1 0.58, s2 0.12), and sustains analytical distance
-    from s2 (0.80, with small slips to s1 0.15 and s0 0.05), as the essay notes
-    Milton dictated Paradise Lost. Letting the machine compose (u1) converts
-    spoken thought s0 into machine-mediated writing s1 with 0.62 (stays s0 0.30,
-    s2 0.08), mostly holds mediation from s1 (0.66) while producing structure s2
-    (0.26), and pulls an analytical draft from s2 back toward machine mediation
-    (s1 0.42, s2 0.48, s0 0.10). Stepping back and editing (u2) rarely creates
-    analytical distance from raw speech s0 (stays s0 0.68), converts
-    machine-mediated writing s1 to analytical distance s2 with 0.58 (s1 0.36, s0
-    0.06), and over-edits analytical work from s2 toward mediation (s1 0.32, s2
-    0.62, s0 0.06).
-  prior: >-
-    D=(0.66, 0.22, 0.12) starts mostly in spoken thought s0 because the essay
-    observes that more prompting and writing happen by voice as speech becomes
-    writing.
-  key_tradeoff: >-
-    The ease of thinking out loud and letting the machine compose versus the
-    discipline of stepping back to edit and preserve writing's analytical
-    distance; the model also trades immediate analytical gains against modest
-    information gain, while the essay's Milton point is encoded as free
-    dictation sustaining s2 for a literate mind.
+    meaning: Apply writing's discipline and analytical distance to shape speech into crystalline writing;
+      converts machine-mediated writing into analytical distance but over-editing re-flattens finished
+      work.
+  preference: C=(-1.8, 0.4, 2.3) favors o2 analytical signal over o1 machine-mediated signal over o0 raw
+    oral signal, reflecting the essay's attention to writing's analytical distance while valuing machine-mediated
+    speech above unshaped oral looping.
+  dynamics: B is stage-matched to the thought loop with over-action backfires. Dictating freely (u0) loops
+    raw spoken thought at s0 (0.72, s1 0.20, s2 0.08), re-oralizes machine-mediated writing from s1 (s0
+    0.34, s1 0.50, s2 0.16), and sustains analytical distance from s2 (0.76, s1 0.16, s0 0.08) as a literate
+    mind stays literate when it talks (Milton). Letting the machine compose (u1) converts spoken thought
+    s0 into machine-mediated writing s1 (0.60, s0 0.24, s2 0.16), sustains mediation from s1 (0.58, s2
+    0.26, s0 0.16), and flattens analytical s2 back toward mediation (s1 0.48, s2 0.42, s0 0.10). Stepping
+    back and editing (u2) rarely creates distance from raw speech s0 (0.56 stays s0, s1 0.32, s2 0.12),
+    converts machine-mediated writing s1 to analytical distance s2 (0.58, s1 0.34, s0 0.08), and over-edits
+    analytical s2 toward mediation (s1 0.42, s2 0.50, s0 0.08).
+  prior: D=(0.68, 0.20, 0.12) starts mostly in spoken thought s0 because the essay observes that more
+    prompting and writing happen by voice as speech becomes writing, while allowing machine-mediated and
+    analytically distanced states that must be inferred.
+  key_tradeoff: The ease of thinking out loud and letting the machine compose fresh performances versus
+    the discipline of stepping back to edit and preserve writing's analytical distance; dictation loops
+    raw speech and can re-oralize mediation, machine composition flattens analytical voice, and over-editing
+    re-flattens finished work, while a literate mind can sustain distance even while dictating.
   horizon: 12
 active_inference:
-  inference_problem: >-
-    The thinker cannot directly observe whether thought is still raw spoken
-    thought (s0), machine-mediated writing (s1), or analytically distanced
-    writing (s2), and must infer it from noisy oral (o0), machine-mediated (o1),
-    and analytical (o2) signals. The form is uncertain because oral and
-    machine-mediated signals are easily confused (spoken thought leaks into o1
-    and machine composition leaks into o0), while analytical signals arrive only
-    after editing or sustained literate dictation.
-  epistemic_value: >-
-    Information gain is modest and secondary here. On a 21x21 simplex grid, free
-    dictation u0 is IG-maximal on 126 beliefs and step-back editing u2 on 97,
-    while letting the machine compose u1 is IG-maximal on only 8 (mean IG 0.29
-    for u0, 0.30 for u2, and 0.23 for u1). At the prior D=(0.66, 0.22, 0.12), IG
-    is 0.320 for u2, 0.272 for u0, and 0.214 for u1. Composing from spoken
-    thought is selected for pragmatic EU gain (moving o0 toward o1), not because
-    composing is the highest-information action; information gain is a secondary
-    term that keeps editing in play under ambiguity.
-  pragmatic_value: >-
-    C=(-1.9, 0.1, 1.9) prefers analytical signal o2 over machine-mediated o1
-    over oral o0. Letting the machine compose (u1) moves spoken thought s0 into
-    machine-mediated writing s1 (0.62), stepping back and editing (u2) converts
-    s1 into analytical distance s2 (0.58), and dictating freely (u0) sustains
-    analytical distance from s2 (0.80), while free dictation from s0 loops
-    orally (0.78). At pure hidden states the neg-EFE argmax is u1 at s0, u2 at
-    s1, and u0 at s2.
-  policy_reading: >-
-    Design intent: let the machine compose (u1) when belief favors spoken
-    thought s0, step back and edit (u2) when belief favors machine-mediated
-    writing s1, and dictate freely (u0) once belief favors analytically
-    distanced writing s2, switching back when dictation or over-editing slips
-    toward s1 or s0. Observed seed-0 rollout: the trace is
-    u1,u2,u0,u2,u0,u2,u1,u2,u0,u0,u2,u1 with counts u0/u1/u2 = 4/3/5, using all
-    three actions and distinct from the craft-loop model. The policy starts with
-    compose from the spoken-thought prior (p(u1)=0.847 at D), edits when
-    machine-mediated signals appear, dictates freely when analytical signals
-    establish s2, and returns to compose or edit after slips; preference gain is
-    positive across seeds 0-4 (0.32 to 1.92).
+  inference_problem: The thinker cannot directly observe whether thought is still raw spoken thought s0,
+    machine-mediated writing s1, or analytically distanced writing s2, and must infer it from noisy oral
+    o0, machine-mediated o1, and analytical o2 signals. The form is uncertain because spoken thought can
+    transcribe as composed, machine composition sounds spontaneous like speech, and analytical writing
+    can retain conversational cadence.
+  epistemic_value: 'Information gain comes from actions that expose the thought''s form: letting the machine
+    compose or stepping back to edit produces outputs whose oral, mediated, or analytical signals reveal
+    whether thought is still looping speech, formulaic mediation, or genuinely distanced, while free dictation
+    tests whether analytical distance survives talking. The overlapping likelihoods mean probes are informative
+    but never perfectly clean.'
+  pragmatic_value: C=(-1.8, 0.4, 2.3) prefers analytical signal o2 over machine-mediated o1 over oral
+    o0. Letting the machine compose (u1) moves spoken thought s0 into machine-mediated writing s1 (0.60),
+    stepping back and editing (u2) converts s1 into analytical distance s2 (0.58), and dictating freely
+    (u0) sustains analytical distance from s2 (0.76) while looping raw speech from s0 (0.72).
+  policy_reading: 'Design intent: let the machine compose when belief favors spoken thought s0, step back
+    and edit when belief favors machine-mediated writing s1, and dictate freely once analytical distance
+    s2 is established, returning to composition or editing when dictation, over-editing, or machine rewriting
+    pulls the thought back toward mediation or speech. Observed seed-0 illustrative rollout: observations
+    001220112201 and actions [1,2,2,0,0,2,2,2,0,0,2,2] with counts u0/dictate=4, u1/compose=1, u2/edit=7
+    (max single-action share 0.583, preference gain 0.447); all seeds 0-4 pass thresholds in the revised
+    matrices.'
 interoperability:
   consumes:
   - port: voice_input_signal
     semantic_type: information
-    description: >-
-      Upstream observation of spoken prompts, dictation, or voice-first thought
-      entering the machine.
+    description: Upstream observation of spoken prompts, dictation, or voice-first thought entering the
+      machine.
   - port: listening_mode_signal
     semantic_type: attention
-    description: >-
-      Observation of whether material is being converted to audio and consumed by
-      listening.
+    description: Observation of whether material is being converted to audio and consumed by listening.
   exposes:
   - port: thought_mode_action
     semantic_type: option
-    description: >-
-      The chosen thought-loop action (dictate, let the machine compose, or step
-      back and edit) that downstream models can treat as an observation.
+    description: The chosen thought-loop action (dictate, let the machine compose, or step back and edit)
+      that downstream models can treat as an observation.
   - port: analytical_distance_signal
     semantic_type: outcome
-    description: >-
-      A signal of whether the output retains analytical distance and literate
-      structure.
+    description: A signal of whether the output retains analytical distance and literate structure.
 evaluation:
-  success_signal: >-
-    If tested, voice-first AI use grows alongside sustained or improved analytical
-    quality in written output, with people listening and speaking more without
-    losing step-back discipline.
-  failure_signal: >-
-    If tested, voice-first and machine-mediated writing produces looping, additive
-    output without analytical distance, or written reflection declines.
+  success_signal: If tested, voice-first AI use grows alongside sustained or improved analytical quality
+    in written output, with people listening and speaking more without losing step-back discipline.
+  failure_signal: If tested, voice-first and machine-mediated writing produces looping, additive output
+    without analytical distance, or written reflection declines.
   observable_metrics:
   - share of writing done by voice or dictation
   - reported or measured analytical distance in outputs
@@ -207,27 +155,18 @@ evaluation:
   - frequency of step-back editing or revision
   - volume of voice prompts
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP, remediated in the v3 pass to make
-    the thought loop state-contingent and narrative-aligned, including free
-    dictation sustaining analytical distance for a literate mind; it is not an
-    empirical forecast or a test of the thesis.
-  - >-
-    The source essay is a cultural prediction about 'we' and society and names
-    no individual decision maker; the writer or thinker is an illustrative
-    stand-in used to operationalize the choice between speech, machine
-    composition, and editing, not a claim about a specific person or product.
-  - >-
-    The model compresses the essay's four oralities, Ong's history, and the
-    listening shift into three states and three actions; it does not model a
-    long historical transition.
-  - >-
-    Preference ordering favors analytical distance, but the essay also notes
-    that the worry is old and that Milton dictated Paradise Lost; free dictation
-    sustains s2 from s2 while looping at s0, and the model does not settle that
-    debate.
-  - >-
-    Composing (u1) is selected primarily on pragmatic EU even though it is not
-    the global information-gain maximizer; matrix entries are illustrative
-    priors, not measured estimates of writing quality, and diagnostics come from
-    seeded illustrative rollouts (seeds 0-4 checked), not empirical estimates.
+- This is a coarse 3x3x3 categorical POMDP, revised in v4/v4.1 to encode the fourth-age oral/literate
+  loop with over-compose and over-edit backfires and a distinct seed-0 trace; it is not an empirical forecast
+  or a test of the thesis.
+- The source essay is a cultural prediction about 'we' and society and names no individual decision maker;
+  the writer or thinker is an illustrative stand-in used to operationalize the choice between speech,
+  machine composition, and editing, not a claim about a specific person or product.
+- The model compresses Ong's primary, secondary, and tertiary oralities, listening shifts such as podcasts
+  and audiobooks, and the essay's historical examples into three states and three actions; it does not
+  model a long historical transition.
+- Preference ordering favors analytical distance, but the essay notes the worry is old and that Milton
+  dictated Paradise Lost; free dictation sustains s2 from s2 while looping at s0, and the model does not
+  settle that debate.
+- Matrix entries are illustrative priors, not measured estimates of writing quality; all reported rollout
+  diagnostics come from seeded illustrative runs and exact t=0/t=1 worked values are generated in evidence
+  rather than hand-copied here.

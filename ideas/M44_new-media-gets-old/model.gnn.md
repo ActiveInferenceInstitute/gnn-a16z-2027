@@ -14,20 +14,20 @@ Media-Cycle Position Tracker
 
 ## ModelAnnotation
 
-A compact categorical Active Inference model of the media-cycle thesis in "New media gets old (and that's a good thing)". The essay is a prediction about media cycles and names no individual actor, so the decision maker is an illustrative media creator or programming lead standing in for the creators the essay describes, choosing how to position a format: ride the current format (u0), explain and democratize it (u1), or recycle and pioneer (u2). Hidden states track the unobserved cycle position — emerging format (s0), cycle apex (s1), and democratized and renewed (s2) — inferred from noisy novelty (o0), apex-saturation (o1), and democratization-and-renewal (o2) signals. C = (-1.6, -1.2, 2.8) strongly prefers democratized renewal over apex saturation and scarcity, while D = (0.16, 0.74, 0.10) concentrates on the apex because the essay predicts 2027 is the apex of the current new-media cycle. The stage-matched transition tensor makes riding grow an emerging format toward the apex, explaining and democratizing convert apex saturation into renewed accessibility, and recycling and pioneering sustain renewal while sometimes seeding a new emerging cycle; observations lag the cycle and are noisy, so the operator must infer whether the turn has already happened. On the seed-0 rollout the policy uses all three actions (counts u0/u1/u2 = 1/8/3), opening with explain-and-democratize from the apex prior, switching to recycle-and-pioneer when renewal signals dominate, briefly riding after a cycle turn, and returning to explaining; preference gain stays comfortably positive across seeds 0-4. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A media creator or programming lead standing in for the actors in the essay's media-cycle prediction chooses how to position a format: ride the current format (u[0]), explain and democratize it (u[1]), or recycle an old form and pioneer the next cycle (u[2]) while the cycle position is hidden. Hidden states are an emerging format s[0], the cycle apex s[1] of saturation and explainers, and democratized-and-renewed media s[2] where dead mythologies make the format accessible and old forms become new again; observations o[0] novelty, o[1] apex saturation, and o[2] democratization-and-renewal are noisy because a renewed format looks novel again, familiarity can read as saturation, and a recycled form emits mixed novelty/renewal cues. C=(-1.4, -1.9, 2.6) ranks democratized renewal highest, scarce novelty second, and tiresome apex saturation worst, reflecting the essay's claim that getting old (democratized) is good; D=(0.14, 0.70, 0.16) puts most mass on the apex because the essay predicts 2027 marks the apex of the current cycle, and E=(0.46, 0.28, 0.26) reflects the herd habit of riding the current format. B gives each move a cycle-specific side effect: riding grows emerging formats to apex, locks in saturation, and re-saturates renewal; explaining converts apex saturation into renewal but over-explains renewed formats back to saturation; recycling/pioneering sustains renewal and seeds a new emerging cycle but is early from emerging or apex states. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2]=(novelty, apex saturation, renewal), columns s[0..2]=(emerging, apex, renewed)
-B[3,3,3,type=float]     # Transition tensor B[u,next,prev]: u[0]=ride, u[1]=explain/democratize, u[2]=recycle/pioneer
-C[3,type=float]         # Log-preference over observations o[0..2]: (-1.6, -1.2, 2.8)
-D[3,1,type=float]       # Prior over initial hidden states s[0..2]: (0.16, 0.74, 0.10)
-E[3,type=float]         # Habit prior over actions u[0..2]: (0.36, 0.34, 0.30)
-s[3,1,type=float]       # Current belief: s[0]=emerging format, s[1]=cycle apex, s[2]=democratized and renewed
-s_prime[3,1,type=float] # Next hidden-state belief
-o[3,1,type=int]         # Observation: o[0]=novelty signal, o[1]=apex saturation, o[2]=democratization and renewal
-u[1,type=int]           # Action: u[0]=ride current format, u[1]=explain and democratize, u[2]=recycle and pioneer
-π[3,type=float]         # Policy over the three actions
+A[3,3,type=float]       # Likelihood P(o | s): rows observations, columns hidden states; o[0]=novelty signal, o[1]=apex saturation signal, o[2]=democratization and renewal signal; s[0]=emerging format, s[1]=cycle apex, s[2]=democratized and renewed
+B[3,3,3,type=float]     # Transition tensor B[u,next,prev]; u[0]=ride current format, u[1]=explain and democratize, u[2]=recycle and pioneer
+C[3,type=float]         # Log-preference over observations o[0..2]: C=(-1.4, -1.9, 2.6)
+D[3,1,type=float]       # Prior over initial hidden states s[0..2]: D=(0.14, 0.7, 0.16)
+E[3,type=float]         # Habit prior over actions u[0..2]: E=(0.46, 0.28, 0.26)
+s[3,1,type=float]       # Current belief q(s): s[0]=emerging format (new, scarce, mythologized, not yet explained or imitated); s[1]=cycle apex (saturated, timeline-ever-present, explainers and how-to guides everywhere); s[2]=democratized and renewed (mythologies dead, accessible; old forms recycled or next cycle)
+s_prime[3,1,type=float] # Predicted next-state belief q(s')
+o[3,1,type=int]         # Observation: o[0]=novelty signal (format feels scarce, sacred, ivory-tower, or newly revived); o[1]=apex saturation signal (format everywhere on timeline, hackneyed, explained to death); o[2]=democratization and renewal signal (familiar accessible format; old forms feel new again)
+u[1,type=int]           # Chosen action: u[0]=ride current format (grows emerging to apex; lock-in at apex; re-saturates renewed); u[1]=explain and democratize (converts apex to renewal; premature from emerging; over-explains renewed); u[2]=recycle and pioneer (sustains renewal and seeds next cycle; too early from emerging or apex)
+π[3,type=float]         # Policy posterior over actions u[0], u[1], u[2]
 G[π,type=float]         # Expected free energy per policy
 t[1,type=int]           # Discrete time step
 
@@ -47,83 +47,65 @@ u>s_prime
 
 ## InitialParameterization
 
-# State semantics: s[0]=emerging format, s[1]=cycle apex, s[2]=democratized and renewed.
-# Observation semantics (rows of A and entries of C): o[0]=novelty signal, o[1]=apex saturation, o[2]=democratization and renewal.
-# Action semantics (slices of B and entries of E): u[0]=ride current format, u[1]=explain and democratize, u[2]=recycle and pioneer.
-
-# A[o, s] = P(o | s); rows are observations o[0..2], columns are hidden states s[0..2],
-# and every column sums to 1. Apex saturation is the easiest cycle position to recognize
-# (o1 emitted from s1 with 0.86), novelty and renewal are noisier neighbors, and a renewed
-# format emits the preferred renewal signal o2 with 0.80.
+# A[o,s]=P(o|s); rows o0..o2, columns s0..s2; every column sums to 1. Cycle-specific asymmetries:
+#   emerging s0 emits novelty o0 0.72 but early curiosity can sound like renewal o2 0.16 and imitation like saturation o1 0.12;
+#   apex s1 is easy to recognize via saturation o1 0.82, yet ubiquity can feel successful/renewed o2 0.10;
+#   renewed s2 emits renewal o2 0.60, but revived old forms look novel o0 0.24 and familiarity reads as saturation o1 0.16.
 A={
-  (0.74, 0.08, 0.06),
-  (0.18, 0.86, 0.14),
-  (0.08, 0.06, 0.80)
+  (0.72, 0.08, 0.24),
+  (0.12, 0.82, 0.16),
+  (0.16, 0.10, 0.60)
 }
 
-# B[u, s_next, s_prev] = P(s_next | s_prev, u), stored as (action, next_state, previous_state).
-# Within each action slice, rows are next states s[0..2] and columns are previous states s[0..2];
-# every column sums to 1. Action slices encode the cycle's levers:
-#   u0 ride current format: from s0 grows toward apex s1 with 0.72 (stays s0 0.20); from s1
-#      holds apex saturation (s1 0.82, s2 0.12); from s2 regresses toward saturation (s1 0.40,
-#      stays s2 0.54).
-#   u1 explain and democratize: from s0 stays emerging 0.68 (s1 0.24); from s1 converts to
-#      renewed accessibility s2 with 0.70 (s1 0.25); from s2 pushes back toward saturation
-#      (s1 0.54, s2 0.40) as further explainers make the format feel old.
-#   u2 recycle and pioneer: from s0 stays emerging 0.78 (s1 0.16); from s1 holds saturation
-#      0.48 while reviving/seeding renewal s2 0.30 and new s0 0.22; from s2 sustains renewal
-#      0.66 and often starts a new emerging cycle s0 0.22 (s1 0.12).
+# B[u,next,prev] stored as (action, next_state, previous_state). Within each action slice rows are next
+# states s0..s2 and columns are previous states; every column sums to 1.
+# u0 ride current format: grows emerging s0 toward apex s1 0.64 (s0 0.24, s2 0.12); locks in apex saturation
+#   from s1 (s1 0.78, s0 0.12, s2 0.10); re-saturates renewed work from s2 -> s1 0.56 (s2 0.34, s0 0.10).
+# u1 explain and democratize: premature from emerging s0 (s0 0.20, s1 0.46, s2 0.34); converts apex saturation
+#   s1 into democratized renewal s2 0.64 (s1 0.28, s0 0.08); over-explains renewed s2 back toward saturation
+#   s1 0.48 (s2 0.42, s0 0.10).
+# u2 recycle and pioneer: risky/early from emerging s0 (s0 0.56, s1 0.18, s2 0.26) and from apex s1 (stays s1 0.44,
+#   seeds new cycle s0 0.30, renewal s2 0.26); sustains renewal s2 0.58 and seeds next emerging cycle s0 0.28 (s1 0.14).
 B={
-  ( (0.20, 0.06, 0.06),
-    (0.72, 0.82, 0.40),
-    (0.08, 0.12, 0.54) ),
-  ( (0.68, 0.05, 0.06),
-    (0.24, 0.25, 0.54),
-    (0.08, 0.70, 0.40) ),
-  ( (0.78, 0.22, 0.22),
-    (0.16, 0.48, 0.12),
-    (0.06, 0.30, 0.66) )
+  ( (0.24, 0.12, 0.10),
+    (0.64, 0.78, 0.56),
+    (0.12, 0.10, 0.34) ),
+  ( (0.20, 0.08, 0.10),
+    (0.46, 0.28, 0.48),
+    (0.34, 0.64, 0.42) ),
+  ( (0.56, 0.30, 0.28),
+    (0.18, 0.44, 0.14),
+    (0.26, 0.26, 0.58) )
 }
 
-# C: log-preferences over observations o[0..2]; ordering is novelty < apex saturation < democratization and renewal.
-C={(-1.6, -1.2, 2.8)}
+# C: log-preferences over o[0..2] with ordering explained in ModelAnnotation.
+C={-1.40, -1.90, 2.60}
 
-# D: prior over initial hidden states s[0..2]; strongly on the apex because 2027 is the predicted cycle apex.
-D={(0.16, 0.74, 0.10)}
+# D: prior over initial hidden states s[0..2]; sums to 1.
+D={0.14, 0.70, 0.16}
 
-# E: habit prior over actions u[0..2]; slightly favors riding before explaining or recycling.
-E={(0.36, 0.34, 0.30)}
+# E: habit prior over actions u[0..2]; sums to 1.
+E={0.46, 0.28, 0.26}
 
 ## Equations
 
 # Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# where A[o,s] = P(o | s) maps s[0]=emerging, s[1]=apex, s[2]=democratized/renewed to
-# o[0]=novelty, o[1]=apex saturation, o[2]=democratization and renewal, and B[u,s',s] =
-# P(s_next | s_prev, u) for u[0]=ride, u[1]=explain/democratize, u[2]=recycle/pioneer.
+# where A[o,s] = P(o | s) maps hidden states s[0..2] to observations o[0..2] and B[u,s',s] =
+# P(s_next | s_prev, u) for action slices u[0..2] in action_next_state_previous_state order.
 # Prediction after action u: q(s') = B[u] q(s), and q(o | u) = A q(s') = A B[u] q(s).
-# Bayesian belief update after observing o_t at time t (with u_{t-1} the previous action):
-#   q(s_t) = [ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})) ] / Z,
-# where A[o_t, :] = (A[o_t, s_0], A[o_t, s_1], A[o_t, s_2]) is the likelihood row for observation o_t
-# and ⊙ is elementwise multiplication with the predicted next-state belief.
-# Pragmatic value (expected utility over cycle signals), substituting C=(-1.6, -1.2, 2.8):
-#   EU(u) = sum_o q(o | u) C[o] = -1.6 q(o0|u) - 1.2 q(o1|u) + 2.8 q(o2|u).
-# Epistemic value (expected state information gain):
-#   IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log( A[o,s'] / q(o | u) ).
-# One-step negative expected free energy (PyMDP 1.0 sign convention):
-#   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.
-# Policy posterior with policy precision gamma = 16 and E=(0.36, 0.34, 0.30):
-#   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)).
-# Worked evaluation at the prior D=(0.16, 0.74, 0.10) (before the first sampled observation):
-#   u0 ride:       EU=-0.545, IG=0.289, neg-EFE=-0.256, q(pi=u0)<0.001
-#   u1 explain:    EU=0.674,  IG=0.413, neg-EFE=1.087,  q(pi=u1)>0.999
-#   u2 recycle:    EU=-0.166, IG=0.467, neg-EFE=0.301,  q(pi=u2)<0.001
-# At pure hidden states the neg-EFE argmax matches the cycle stage: u0 at s0 (-0.49 vs -0.58/-0.72),
-# u1 at s1 (1.39 vs -0.41/0.31), and u2 at s2 (1.29 vs 0.98/0.57).
-# Reading: EU dominates the policy because renewal is strongly preferred; IG reinforces u1 on most
-# mixed beliefs (IG-maximal on 136 of 231 simplex-grid points, u2 on 95, and u0 on none; mean IG
-# 0.43 for u1 and u2 versus 0.35 for u0). The ride action u0 is still EU-optimal near pure s0 and
-# is exercised during the seed-0 cycle turn; explaining is not an exploration detour but the
-# pragmatic move at the apex, while information gain keeps renewal-side beliefs distinguishable.
+# Bayesian belief update after observing o_t following previous action u_{t-1}:
+#   q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})), normalized to sum to 1,
+# where A[o_t, :] is the likelihood row for o_t and ⊙ is elementwise multiplication.
+# Pragmatic value with C=(-1.40, -1.90, 2.60), D=(0.14, 0.70, 0.16), E=(0.46, 0.28, 0.26):
+#   EU(u) = sum_o q(o | u) C[o] = -1.4 q(o0|u) - 1.9 q(o1|u) + 2.6 q(o2|u).
+# Epistemic value, expected state information gain:
+#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o,s'] log( A[o,s'] / q(o | u) ).
+# One-step negative expected free energy (PyMDP 1.0 sign convention) and policy posterior:
+#   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic,
+#   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)), u_t ~ q(pi).
+# Mechanism: Riding the current format turns emerging novelty into saturation and re-saturates renewed work; explaining and democratizing is the cycle-turn move that converts apex saturation into accessible renewal but over-explains renewal back into saturation; recycling and pioneering sustains renewal and seeds the next emerging cycle but is too early while a format is still emerging or at its apex.
+# Exact t=0 and t=1 worked numeric values are generated in evidence/worked_examples/M44.json
+# and the manuscript table; they are not hand-copied into this model file.
 
 ## Time
 
@@ -160,7 +142,8 @@ gamma: 16.0
 
 ## Footer
 
-Media-Cycle Position Tracker v3 - remediated Active Inference GNN representation of a16z Big Ideas 2027 idea M44 (Elena Burger: "New media gets old (and that’s a good thing)").
+Media-Cycle Position Tracker v4 - GNN representation of a16z Big Ideas 2027 idea M44 (Elena Burger: "New media gets old (and that’s a good thing)").
+v4 redesign: situation-specific asymmetric A, distinct state-contingent B mechanisms, exact C substitution, and evidence-generated worked values.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

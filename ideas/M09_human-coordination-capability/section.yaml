@@ -29,47 +29,47 @@ bottleneck: 'Coordination and change management: an agent cannot unilaterally ch
 gnn_model:
   name: Coordination-Aware Change Agent
   model_class: categorical_pomdp_3x3x3
-  decision_maker: An enterprise change agent (a model pursuing a long-horizon reorganization or diffusion objective) choosing how to enlist humans and parallelize coordination across an enterprise.
+  decision_maker: An enterprise change agent (a model pursuing a long-horizon reorganization or diffusion objective) choosing how to enlist humans with authority, build coalitions, or parallelize outreach across an enterprise.
   hidden_states:
   - index: 0
     name: Coordination blocked
-    meaning: Stakeholders are misaligned or an incentive or authority conflict blocks progress and the agent cannot resolve it through its own tools.
+    meaning: Stakeholders are misaligned or an incentive, credit, or authority conflict blocks progress that the agent cannot resolve with its own tools.
   - index: 1
     name: Human coordination in progress
-    meaning: The agent has engaged a person with authority or a set of stakeholders; meetings, access requests, or persuasion are under way.
+    meaning: 'A person with authority or a set of stakeholders is engaged: calls, access requests, meetings, or persuasion are under way without confirmed alignment.'
   - index: 2
     name: Coordination unlocked and diffusing
-    meaning: A decision has been made, incentives or processes are aligned, and the change is spreading across the organization.
+    meaning: A decision has been made, incentives or processes are aligned, and the change is spreading across teams, though attention fade and credit disputes can still reopen conflict.
   observations:
   - index: 0
     name: Stalled and misaligned
-    meaning: Conflicting metrics or credit disputes block progress, or requests for access and action are refused.
+    meaning: Conflicting metrics, credit disputes, or refused access/action requests indicate that progress is stalled or misaligned.
   - index: 1
     name: Responsive engagement
-    meaning: A human with authority responds, a meeting is scheduled, or stakeholders are negotiating the change.
+    meaning: 'A human with authority replies, agrees to meet, or negotiates: deliberately weak evidence that can occur while blocked, while negotiating, or during diffusion.'
   - index: 2
     name: Aligned adoption
-    meaning: The change is agreed and enacted, stakeholders are aligned, and adoption is spreading.
+    meaning: The change is agreed and visibly enacted, with aligned adoption spreading across teams.
   actions:
   - index: 0
     name: Phone the human with authority
-    meaning: Phone or escalate to the specific person who can change the policy, comp plan, or authority the agent lacks.
+    meaning: Phone or escalate to the specific person who can change the policy, comp plan, or authority the agent lacks; can unlock blocked work but may interrupt diffusion.
   - index: 1
     name: Request access and set up meetings
-    meaning: Request access to documents and systems, set up meetings, and persuade stakeholders to align on the change.
+    meaning: Request access to documents and systems, set up meetings, and persuade stakeholders; slow from blocked work but the strongest alignment route once coordination is under way.
   - index: 2
     name: Parallelize outreach as a swarm
-    meaning: Run parallel outreach across many stakeholders and teams at once, like a tireless motivated swarm diffusing the reorganization.
-  preference: 'C = (-2.1, 0.1, 2.4) favors aligned adoption: o[2] (aligned adoption) is most preferred, o[1] (responsive engagement) is intermediate, and o[0] (stalled and misaligned) is least preferred.'
-  dynamics: Phoning the human with authority u[0] is the strongest route from blocked s[0] to engagement s[1] (0.68 from s[0]) and gives partial progress from s[1] to adoption s[2] (0.32), while interrupting diffusion from s[2] (0.38 to s[1]). Requesting access and setting up meetings u[1] is weaker from blocked s[0] (0.54 stays s[0]) but is the strongest route from engagement s[1] to aligned adoption s[2] (0.60). Parallelizing outreach as a swarm u[2] stalls from blocked s[0] (0.60 stays s[0]), gives substantial progress from s[1] (0.48 to s[2]), and is strongest at sustaining diffusing s[2] (0.46) while attention fade and credit disputes drift it back (0.32 to s[1], 0.22 to s[0]).
-  prior: D = (0.58, 0.27, 0.15) starts with most mass on the coordination-blocked state s[0], matching the premise that enterprises face coordination-bound work that existing model intelligence alone does not unlock, while keeping uncertainty over engagement and diffusion.
-  key_tradeoff: Spending model capability on phoning and persuading the specific humans who hold authority, then negotiating access and meetings, then parallelizing outreach as a swarm once coordination is unlocked, while blocked work cannot be resolved by tools alone.
+    meaning: Run parallel outreach across many stakeholders and teams at once; amplifies diffusion once coordination is unlocked but triggers organizational antibodies from a blocked start.
+  preference: 'C = (-2.2, 0.15, 2.35) favors aligned adoption: o[2] is most preferred, o[1] (responsive engagement) is intermediate, and o[0] (stalled and misaligned) is least preferred.'
+  dynamics: B encodes three distinct coordination mechanisms. Phoning the human with authority u[0] unlocks blocked s[0] (next s1=0.50, s2=0.34, s0=0.16), accelerates s[1] toward adoption (s2=0.46), but interrupts diffusing s[2] (s0=0.20, s1=0.38, s2=0.42). Requesting access and meetings u[1] stalls from blocked s[0] (s0=0.56, s1=0.34, s2=0.10), is the strongest s[1]->s[2] route (s2=0.58), and has meeting overhead at s[2] (s0=0.24, s1=0.36, s2=0.40). Parallel swarm outreach u[2] backfires from blocked s[0] (s0=0.64, s1=0.22, s2=0.14), amplifies s[1] (s2=0.46), and best sustains diffusion at s[2] (s2=0.46) while attention fade and credit disputes drift it back (s1=0.36, s0=0.18).
+  prior: D = (0.54, 0.30, 0.16) starts with most mass on coordination-blocked work, matching the premise that enterprise work is coordination bound, while keeping uncertainty over engagement and diffusion.
+  key_tradeoff: The agent must spend model capability on the specific humans who hold authority and on coalition-building before parallel swarm diffusion can pay off, while escalation can interrupt an already diffusing change and swarm outreach from a blocked state triggers backlash.
   horizon: 12
 active_inference:
-  inference_problem: The change agent must infer whether the organization is coordination blocked (s[0]), in human coordination in progress (s[1]), or coordination unlocked and diffusing (s[2]), observing only noisy signals of stalled and misaligned stakeholders (o[0]), responsive engagement (o[1]), or aligned adoption (o[2]). A single meeting or reply does not prove that authority and incentives have shifted, so the coordination state remains uncertain.
-  epistemic_value: Human outreach produces noisy evidence that can separate refusal from engagement and adoption, but in these matrices parallel swarm outreach u[2] has the widest predicted-state spread and is information-gain-maximal on most of the belief simplex (164 of 231 grid beliefs; mean IG 0.304 vs 0.270 for phoning a human u[0] and 0.295 for access requests u[1]). Phoning the right human u[0] has the lowest mean IG and is selected from blocked s[0] for pragmatic reasons; access requests u[1] are pragmatic from s[1] (EU +0.85) despite lower IG there (0.23 vs 0.27 for u[2]).
-  pragmatic_value: C = (-2.1, 0.1, 2.4) prefers aligned adoption o[2] over responsive engagement o[1] and stalled misalignment o[0]. Phoning the right human u[0] has the highest expected utility from blocked s[0] (-0.11 vs -0.63 for access requests and -0.75 for swarm outreach), access requests and meetings u[1] from engagement s[1] (+0.85 vs +0.57 for swarm outreach), and parallel swarm outreach u[2] from diffusing s[2] (+0.45), while coordination-bound work resists autonomous tool-only action.
-  policy_reading: 'Design intent: at prior D the policy splits mainly between phoning the right human u[0] (0.66) and requesting access u[1] (0.31), shifts to access requests and meetings once engagement s[1] is credible, and shifts to parallel swarm outreach u[2] once diffusion s[2] is credible; drift out of s[2] (0.32 to s[1], 0.22 to s[0]) returns diffusing organizations to renewed coordination. Observed seed-0 rollout: the trace opens with u[1] and exercises all three actions (counts [3,6,3], maximum share 0.50) as observations shift belief among blocked, engaged, and diffusing states. Across seeds 0-4 every rollout passes with maximum share between 0.42 and 0.58; actions are the sharp policy argmax, so switching is belief-driven.'
+  inference_problem: The change agent must infer whether the organization is coordination blocked (s[0]), in human coordination in progress (s[1]), or coordination unlocked and diffusing (s[2]), observing only noisy signals of stalled misalignment (o[0]), responsive engagement (o[1]), or aligned adoption (o[2]). Because responsive meetings appear across all three states (0.24/0.52/0.26) and negotiation friction can look stalled, a reply or meeting never proves that authority and incentives have shifted, so the state must be inferred from sequences of signals.
+  epistemic_value: Observations and actions separate refusal from genuine engagement and adoption only over time. Phoning u[0] can turn a blocked state into a mixture of engagement and adoption, coalition meetings u[1] can close ambiguity from s[1], and parallel swarm outreach u[2] has the widest predicted-state spread; exact information-gain ranking is recomputed from these matrices in the evidence artifacts rather than assumed here.
+  pragmatic_value: C = (-2.2, 0.15, 2.35) prefers aligned adoption o[2] over responsive engagement o[1] and stalled misalignment o[0]. Escalating to the right human u[0] is the pragmatic exit from blocked s[0], requesting access and meetings u[1] is the pragmatic alignment move from s[1], and parallel swarm outreach u[2] is the pragmatic diffusion move from s[2]; the habit prior E = (0.36, 0.42, 0.22) tilts toward familiar meetings and access requests.
+  policy_reading: 'The intended policy is belief-contingent: escalate to the human with authority when coordination looks blocked, build alignment through access requests and meetings when engagement is credible but adoption uncertain, and parallelize swarm outreach once diffusion is credible; interrupting diffusion with calls or unaligned swarm outreach from blocked work are the diagnostic failure modes. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M09.json and the manuscript table.'
 interoperability:
   consumes:
   - port: organizational_alignment_signal
@@ -95,6 +95,6 @@ evaluation:
   - adoption rate across teams or business units
 assumptions_and_limits:
 - This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
-- The model treats persuasiveness, conscientiousness, openness, and risk appetite only implicitly through transition probabilities; it does not model the model mind directly, and all three actions are source-faithful coordination levers rather than a strawman autonomous-push action.
-- Human responses are compressed into three stochastic state transitions, ignoring organizational politics, legal constraints, and multi-company diffusion.
-- In this v3 remediation, A, B, C, D, and E are hand-set illustrative priors designed around phoning the right human, negotiating access and meetings, and parallel swarm diffusion; the recorded robustness checks cover seeds 0-4 at horizon 12 under a sharp gamma=16 horizon-1 policy, not longer horizons or real change programs.
+- Persuasiveness, conscientiousness, openness, and risk appetite are represented only implicitly through transition probabilities; the model mind is not modeled directly.
+- Human responses are compressed into three stochastic state transitions, ignoring organizational politics, legal constraints, and multi-company diffusion; responsive engagement is deliberately weak evidence rather than a reliable progress signal.
+- 'In this v4 redesign, A, B, C, D, and E are hand-set illustrative priors: responsive engagement is weakly diagnostic across states, escalation can interrupt diffusion, meetings stall from blocked work, and swarm outreach backfires on unaligned stakeholders; recorded evidence covers the generated rollout and worked examples, not real change programs.'

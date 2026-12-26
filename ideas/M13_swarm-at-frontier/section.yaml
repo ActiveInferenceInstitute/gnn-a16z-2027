@@ -14,32 +14,21 @@ source:
   anchor: https://www.a16z.news/i/229501557/andrew-tretyakov-frontier-a-swarm-will-be-useful-only-at-the-frontier
   published: '2026-12-16'
   heading: 'Andrew Tretyakov, Frontier: A swarm will be useful only at the frontier'
-  excerpt: 'They’ll move to the problems the current model finds hardest, like formal proofs and open research questions. A swarm will always be most useful at the frontier.'
+  excerpt: They’ll move to the problems the current model finds hardest, like formal proofs and open research questions. A swarm will always be most useful at the frontier.
 idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: >-
-  Teams of coordinating agents are worth their coordination cost only on tasks at the
-  frontier of current model capability; as models improve, the just-right number of
-  agents for any task falls, eventually to one, so swarms migrate to the hardest open
-  problems.
-request_or_prediction: >-
-  Predicts that in 2027 the just-right number of agents for a given task will fall with
-  each model generation and that swarms will move to problems current models find
-  hardest, such as formal proofs and open research questions, while advising a single
-  agent for most tasks today.
+thesis: Teams of coordinating agents are worth their coordination cost only on tasks at the frontier of current model capability; as models improve, the just-right number of agents for any task falls, eventually to one, so swarms migrate to the hardest open problems.
+request_or_prediction: Predicts that in 2027 the just-right number of agents for a given task will fall with each model generation and that swarms will move to problems current models find hardest, such as formal proofs and open research questions, while advising a single agent for most tasks today.
 mechanism:
-  - A single capable agent often beats a multi-agent swarm on quality, cost, and latency per task because coordination adds overhead.
-  - Better models waste fewer attempts, so work that previously needed many agents fits into fewer hands, lowering the just-right swarm size each generation.
-  - More capable models can also coordinate larger swarms, letting swarms attack harder problems such as formal proofs and open research questions.
-  - As routine tasks fall within single-agent reach, swarms are pushed to the frontier where the current model struggles most.
-bottleneck: >-
-  Coordination overhead and per-task cost and latency of multi-agent teams versus the
-  capability ceiling of a single agent; swarms only pay off when a task is hard enough
-  that one agent cannot do it.
+- A single capable agent often beats a multi-agent swarm on quality, cost, and latency per task because coordination adds overhead.
+- Better models waste fewer attempts, so work that previously needed many agents fits into fewer hands, lowering the just-right swarm size each generation.
+- More capable models can also coordinate larger swarms, letting swarms attack harder problems such as formal proofs and open research questions.
+- As routine tasks fall within single-agent reach, swarms are pushed to the frontier where the current model struggles most.
+bottleneck: Coordination overhead and per-task cost and latency of multi-agent teams versus the capability ceiling of a single agent; swarms only pay off when a task is hard enough that one agent cannot do it.
 gnn_model:
   name: Frontier-Task Swarm Allocator
   model_class: categorical_pomdp_3x3x3
-  decision_maker: An engineering lead or orchestrator deciding how many agents to assign to a task.
+  decision_maker: An engineering lead or orchestrator deciding how many agents to assign to a task, based on noisy evidence of how far the task exceeds current single-agent capability.
   hidden_states:
   - index: 0
     name: Routine task
@@ -49,77 +38,37 @@ gnn_model:
     meaning: Task is at the edge of single-agent ability, where a small coordinated team reduces failed attempts.
   - index: 2
     name: Frontier task
-    meaning: Task is beyond single-agent reach, such as a formal proof or open research question, and needs a large coordinated swarm.
+    meaning: Task is beyond single-agent reach, such as a formal proof or open research question; a routine task can also be pushed into a frontier-like coordination quagmire by over-provisioning.
   observations:
   - index: 0
     name: Clean single-agent success
-    meaning: A single-agent attempt solves the task cleanly and efficiently, indicating a routine task.
+    meaning: A single-agent attempt solves the task cleanly and efficiently, indicating routine work; near-frontier or frontier work can still be solved cleanly by luck.
   - index: 1
     name: Partial progress or small-team gain
-    meaning: A single agent stalls while partial progress or a small coordinated team makes measurable headway.
+    meaning: A single agent stalls while partial progress or a small coordinated team makes measurable headway; appears across all task positions.
   - index: 2
     name: Repeated single-agent failure
-    meaning: Single-agent attempts stall repeatedly, the signature of a frontier task.
+    meaning: Single-agent attempts stall repeatedly, the signature of frontier work or of coordination churn from over-provisioning.
   actions:
   - index: 0
     name: Single agent
-    meaning: Assign one agent to the task for the lowest coordination cost and latency.
+    meaning: Assign one agent for the lowest coordination cost and latency; reliable on routine work, stalls near-frontier work, and cannot finish frontier work.
   - index: 1
     name: Small coordinated swarm
-    meaning: Assign a small team of coordinating agents to a near-frontier task.
+    meaning: Assign a small team of coordinating agents; right-sizes near-frontier work, makes partial progress on frontier work, and adds mild churn on routine work.
   - index: 2
     name: Large coordinated swarm
-    meaning: Assign a large swarm with shared coordination to a frontier task.
-  preference: >-
-    C = (1.9, 0.85, -1.55) favors efficient task resolution: o0 (clean
-    single-agent success) is most preferred, o1 (partial progress or small-team gain)
-    next, and o2 (repeated single-agent failure) least preferred.
-  dynamics: >-
-    B is right-sized with over-provisioning churn. u0 single agent keeps routine work
-    routine (next s0 0.67 from s0) but stalls near-frontier work (s1 0.86) and frontier
-    work (s2 0.92). u1 small swarm cracks near-frontier s1 to s0 (0.66), makes partial
-    progress from s2 to s1 (0.84), and adds coordination churn from routine s0 (next s1
-    0.62). u2 large swarm cracks frontier s2 to s0 (0.88) and some s1 (0.11), but
-    over-provisions routine s0 (next s2 0.60) and near-frontier s1 (next s2 0.40).
-  prior: >-
-    D = (0.32, 0.31, 0.37) puts the largest single share on frontier work because the
-    allocator is invoked when a swarm deployment is under consideration, while routine
-    and near-frontier mass keep the task position genuinely uncertain.
-  key_tradeoff: >-
-    Paying swarm coordination cost and latency to crack tasks a single agent cannot
-    finish versus defaulting to a single agent and leaving frontier problems unsolved, or
-    over-provisioning swarms on routine work; the right allocation depends on the inferred
-    position, not on a fixed preference for larger teams.
+    meaning: Assign a large swarm with shared coordination; cracks frontier work and coordinates parallel efforts, but over-provisions routine and near-frontier work into coordination churn.
+  preference: 'C = (2.1, 0.75, -1.65) favors efficient task resolution: o[0] (clean single-agent success) is most preferred, o[1] (partial progress or small-team gain) next, and o[2] (repeated single-agent failure) least preferred.'
+  dynamics: B encodes right-sizing with over-provisioning churn. Single agent u[0] solves routine s[0] (next s0=0.78, s1=0.18, s2=0.04), stalls near-frontier s[1] (s1=0.76, s2=0.18, s0=0.06), and leaves frontier s[2] unresolved (s2=0.82, s1=0.16, s0=0.02). Small swarm u[1] adds coordination churn on routine s[0] (s1=0.62, s0=0.24, s2=0.14), cracks near-frontier s[1] (s0=0.68, s1=0.24, s2=0.08), and makes strong partial progress on frontier s[2] (s1=0.78, s0=0.14, s2=0.08). Large swarm u[2] over-provisions routine s[0] into a coordination quagmire (s2=0.68, s1=0.26, s0=0.06), over-provisions near-frontier s[1] (s2=0.36, s1=0.44, s0=0.20), and cracks frontier s[2] (s0=0.56, s1=0.38, s2=0.06).
+  prior: D = (0.10, 0.16, 0.74) puts most mass on frontier work because the allocator is invoked when a swarm deployment is under consideration, while routine and near-frontier mass keep the task position genuinely uncertain.
+  key_tradeoff: Paying swarm coordination cost and latency to crack tasks a single agent cannot finish versus defaulting to a single agent and leaving frontier problems unsolved, or over-provisioning a large swarm onto routine work and creating coordination churn; the right allocation depends on the inferred task position.
   horizon: 12
 active_inference:
-  inference_problem: >-
-    An engineering lead assigning agents to a task cannot read the task's frontier
-    position directly off the work order. Progress signals are noisy: clean single-agent
-    success points toward routine work, partial progress toward near-frontier work, and
-    repeated single-agent failure toward the frontier, but one readout never settles the
-    position and the prior mixes all three.
-  epistemic_value: >-
-    Information gain is not why the small team is tried first. On the 231-point belief
-    grid the large swarm is IG-maximal at 192 points (grid mean 0.695, vs 0.628 for single
-    agent and 0.612 for small swarm), because large-swarm outcomes scatter across all three
-    progress readouts; at the broad prior D its IG is 0.781. The small swarm's IG edge is
-    confined to corner beliefs (37 grid points; 0.579 at pure routine s0 and 0.322 at pure
-    frontier s2), so its broad-prior selection is pragmatic.
-  pragmatic_value: >-
-    Clean resolution carries the top preference in C = (1.9, 0.85, -1.55). Before seeing
-    progress, the small swarm gets the highest expected utility (0.844, against 0.466 for
-    a large swarm and 0.293 for a single agent) because it fits near-frontier work without
-    over-provisioning, and it takes 0.98 of the prior policy mass. Once the belief is pure,
-    the single agent owns routine s0 and the large swarm owns frontier s2.
-  policy_reading: >-
-    The designed behavior right-sizes the team as progress readouts arrive: small swarm
-    while the position is uncertain, single agent when routine work is indicated, large
-    swarm when failures mark frontier work. On seed 0 the realized allocation sequence is
-    2-0-1-0-0-0-0-1-2-0-0-1, giving u0=7, u1=3, u2=2 with mean chosen EU 1.344 and IG
-    0.506; all three team sizes appear. The policy posterior is nearly deterministic
-    (normalized policy entropy 0.008), so the switching reflects readout-driven belief
-    changes rather than action-sampling noise; a fixed team size ignoring progress signals
-    would be the diagnostic failure.
+  inference_problem: 'An engineering lead assigning agents cannot read the task''s frontier position directly off the work order. Progress readouts are noisy: clean single-agent success can occur by luck on near-frontier work (0.26) or even frontier work (0.06), partial progress is noisy across all positions, and repeated failure can reflect frontier difficulty or over-provisioned coordination churn.'
+  epistemic_value: 'Trying a team size and observing progress separates routine, near-frontier, and frontier work over time: clean single-agent success is strong routine evidence, partial progress and small-team gains point near the frontier, and repeated failure points at the frontier; exact information-gain values are recomputed from these matrices in evidence rather than assumed to favor one team size globally.'
+  pragmatic_value: C = (2.1, 0.75, -1.65) values clean resolution over partial progress and penalizes repeated failure. A single agent u[0] is the pragmatic choice from routine s[0], a small coordinated swarm u[1] from near-frontier s[1], and a large coordinated swarm u[2] from frontier s[2]; the habit prior E = (0.28, 0.32, 0.40) tilts toward the ambitious large swarm.
+  policy_reading: 'The intended policy right-sizes the team as progress readouts arrive: single agent when routine work is indicated, small swarm near the frontier, and large swarm when failures mark frontier work; over-provisioning large swarms on routine tasks or leaving frontier tasks with one agent are the diagnostic failure modes. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M13.json and the manuscript table.'
 interoperability:
   consumes:
   - port: task_difficulty_signal
@@ -136,34 +85,15 @@ interoperability:
     semantic_type: option
     description: Signal that a task has been classified as frontier work warranting coordinated multi-agent effort.
 evaluation:
-  success_signal: >-
-    Across successive model generations, the chosen agent count per task falls while
-    task completion quality and cost or latency hold or improve, and multi-agent
-    allocations concentrate on tasks single agents fail.
-  failure_signal: >-
-    Swarms are routinely assigned to tasks a single agent solves faster and cheaper, or
-    single-agent allocations persist on frontier tasks that coordinated teams could
-    complete.
+  success_signal: Across successive model generations, the chosen agent count per task falls while task completion quality and cost or latency hold or improve, and multi-agent allocations concentrate on tasks single agents fail.
+  failure_signal: Swarms are routinely assigned to tasks a single agent solves faster and cheaper, or single-agent allocations persist on frontier tasks that coordinated teams could complete.
   observable_metrics:
   - agents assigned per task over successive model generations
   - task completion quality by allocation size
   - cost and latency per completed task
   - share of swarm deployments on tasks where single-agent attempts fail
 assumptions_and_limits:
-  - >-
-    Coarse 3x3x3 illustrative POMDP of the essay's frontier-allocation logic, not an
-    empirical forecast of agent economics; the v3 matrices pass the recorded behavioral,
-    preference-gain, and EFE-consistency checks on seeds 0-4.
-  - >-
-    Swarm size, coordination protocol, model generation, and dollar or latency cost
-    collapse into three actions and fixed transitions; wrong-sized allocations become
-    churn or stalls rather than explicit cost terms.
-  - >-
-    Transition and observation probabilities are hand-set qualitative priors, not fitted
-    to the SQL-library benchmark or agent-count anecdotes; D deliberately weights frontier
-    highest (0.37) to represent an allocator choosing among swarm candidates, an
-    illustrative modeling choice rather than a base rate over all tasks.
-  - >-
-    Epistemic statements describe the 231-point belief grid for these matrices only;
-    large swarm being IG-maximal on most points is a property of this model, not a general
-    theorem about swarms.
+- Coarse 3x3x3 illustrative POMDP of the essay's frontier-allocation logic, not an empirical forecast of agent economics or a test of the thesis.
+- Swarm size, coordination protocol, model generation, and dollar or latency cost collapse into three actions and fixed transitions; wrong-sized allocations become churn or stalls rather than explicit cost terms.
+- Transition and observation probabilities are hand-set qualitative priors, not fitted to the SQL-library benchmark or agent-count anecdotes; D deliberately weights frontier highest (0.74) to represent an allocator choosing among swarm candidates, an illustrative modeling choice rather than a base rate over all tasks.
+- 'In this v4 redesign, A, B, C, D, and E are hand-set illustrative priors: observation noise leaks across difficulty levels, large swarms over-provision routine work into churn, and the habit prior tilts toward large swarms; recorded evidence covers generated rollouts and worked examples, not measured swarm performance.'

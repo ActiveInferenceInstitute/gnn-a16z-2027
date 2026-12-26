@@ -14,112 +14,61 @@ source:
   anchor: https://www.a16z.news/i/229501557/zak-doric-bio-health-the-brains-breakout-year
   published: '2026-12-16'
   heading: 'Zak Doric, Bio + Health: The brain’s breakout year'
-  excerpt: 'In 2027, we expect a wave of new companies and products built around an expanding ability to understand, treat, and interact with the brain.'
+  excerpt: In 2027, we expect a wave of new companies and products built around an expanding ability to understand, treat, and interact with the brain.
 idea_kind: prediction
 call_to_builders: false
-thesis: >-
-  In 2027 advances in AI, neural interfaces, and drug delivery will open the brain's
-  fortress, producing a wave of companies and products that expand the ability to
-  understand, treat, and interact with the brain across genetic medicines, brain
-  shuttles, invasive and noninvasive BCIs.
-request_or_prediction: >-
-  Predicts a 2027 wave of new companies and products built around an expanding ability
-  to understand, treat, and interact with the brain, including shuttled medicines
-  entering or advancing through clinical trials, chronic BCI implants reaching more
-  people, and progress toward consumer noninvasive interfaces.
+thesis: In 2027 advances in AI, neural interfaces, and drug delivery will open the brain's fortress, producing a wave of companies and products that expand the ability to understand, treat, and interact with the brain across genetic medicines, brain shuttles, invasive and noninvasive BCIs.
+request_or_prediction: Predicts a 2027 wave of new companies and products built around an expanding ability to understand, treat, and interact with the brain, including shuttled medicines entering or advancing through clinical trials, chronic BCI implants reaching more people, and progress toward consumer noninvasive interfaces.
 mechanism:
-  - Advances in AI, neural interfaces, and drug delivery lower the barriers that have made the brain a fortress.
-  - Brain shuttles could replace risky spinal taps or neurosurgery with simple injections, moving shuttled genetic medicines into clinical trials for Alzheimer's and other neurodegenerative diseases.
-  - Chronic BCI implants in human studies help people with paralysis and generate high-resolution brain data that can resolve fundamental neuroscience questions and reveal new therapeutic targets.
-  - Better AI models and scaling laws improve noninvasive EEG and MEG decoding, opening consumer applications such as telepathy and silent-speech interfaces.
-bottleneck: >-
-  Access to the brain remains risky and technically hard: bypassing the blood-brain
-  barrier has required spinal taps or neurosurgery, implants must reach more people to
-  generate data, and noninvasive decoding has long faced skepticism about how much
-  neural information can be read outside the skull.
+- Advances in AI, neural interfaces, and drug delivery lower the barriers that have made the brain a fortress.
+- Brain shuttles could replace risky spinal taps or neurosurgery with simple injections, moving shuttled genetic medicines into clinical trials for Alzheimer's and other neurodegenerative diseases.
+- Chronic BCI implants in human studies help people with paralysis and generate high-resolution brain data that can resolve fundamental neuroscience questions and reveal new therapeutic targets.
+- Better AI models and scaling laws improve noninvasive EEG and MEG decoding, opening consumer applications such as telepathy and silent-speech interfaces.
+bottleneck: 'Access to the brain remains risky and technically hard: bypassing the blood-brain barrier has required spinal taps or neurosurgery, implants must reach more people to generate data, and noninvasive decoding has long faced skepticism about how much neural information can be read outside the skull.'
 gnn_model:
   name: Brain-Interface Translation Cycle
   model_class: categorical_pomdp_3x3x3
-  decision_maker: A neurotechnology company or brain-interface developer deciding which modality of the brain translation cycle to advance.
+  decision_maker: A neurotechnology company or brain-interface developer deciding which modality of the brain translation cycle to advance as access, evidence, and scale change.
   hidden_states:
   - index: 0
     name: Fortress closed
-    meaning: Brain access is limited, delivery requires risky procedures, implants are early, and noninvasive decoding is doubted.
+    meaning: Brain access is limited, delivery requires risky procedures, implants are early, and noninvasive decoding faces skepticism; access barriers dominate the readout.
   - index: 1
     name: Early human evidence
-    meaning: A modality shows human evidence of target engagement, chronic implants are in human studies, or better AI improves decoding.
+    meaning: A modality shows first human target engagement, chronic implants are in human studies, or better AI improves decoding; access barriers can persist for other diseases and modalities.
   - index: 2
     name: Scaled translation
-    meaning: A growing wave of products and high-volume human brain data unlocks fundamental discoveries and restored function.
+    meaning: A growing wave of shuttled medicines, implants, or consumer interfaces and high-volume brain data unlock fundamental discoveries and restored function.
   observations:
   - index: 0
     name: Access barrier
-    meaning: Brain remains a fortress with risky delivery, early implants, or skeptical noninvasive decoding.
+    meaning: Reported barriers to brain access; persists in s1 because opening one modality does not open the brain for all diseases, and can be mimicked by early-stage hype.
   - index: 1
     name: Early human evidence
-    meaning: First human target engagement, chronic implants in human studies, or improved AI decoding.
+    meaning: Human evidence of target engagement, implant safety, or improved decoding; over-readable from small studies in s0 and continuously generated at s2.
   - index: 2
     name: Scaled translation
-    meaning: Growing clinical or consumer adoption and high-volume brain data unlocking discoveries and restored function.
+    meaning: Scaled clinical or consumer adoption; can be over-read from trial publicity or consumer demos in s1.
   actions:
   - index: 0
     name: Advance brain-delivery medicine
-    meaning: Develop brain shuttles, chemogenetics, and genetic medicines that reach the brain less invasively.
+    meaning: Develop brain shuttles, chemogenetics, and genetic medicines that cross the blood-brain barrier less invasively; best at opening a closed fortress but disease-specific and requires repeat dosing.
   - index: 1
     name: Advance invasive BCI implants
-    meaning: Bring chronic implants into more human studies to restore function and collect high-resolution brain data.
+    meaning: Bring chronic implants into more human studies to restore function and collect high-resolution data; converts early evidence to scale but carries surgical and reliability risk from a closed start.
   - index: 2
     name: Advance noninvasive interfaces
-    meaning: Improve EEG and MEG decoding, silent-speech, and consumer telepathy systems with better AI models.
-  preference: >-
-    C = (-2.0, 0.50, 2.2) favors scaled translation: o2 (scaled translation) most
-    preferred, o1 (early human evidence) next, and o0 (access barrier) least preferred.
-  dynamics: >-
-    B encodes action-conditioned progress along the translation cycle. u0 delivery
-    medicine opens the fortress s0 toward s1 (next s1 0.74), advances some early evidence
-    s1 toward s2 (next s2 0.56, s1 0.48), but cannot hold scaled s2 (next s0 0.22, s1 0.56,
-    s2 0.22). u1 invasive implants is risky from s0 (stays s0 0.68), converts s1 strongly
-    to s2 (0.78), and only partly sustains s2 (next s2 0.48, s1 0.40). u2 noninvasive
-    interfaces is slower from s0 (next s1 0.46), competitive from s1 (next s2 0.48, s1
-    0.42), and sustains scaled s2 through adoption and better AI decoding (next s2 0.64,
-    s1 0.30).
-  prior: >-
-    D = (0.64, 0.22, 0.14) starts mostly in the fortress-closed state, reflecting the
-    essay's premise that the brain has been hard to access and treat.
-  key_tradeoff: >-
-    Concentrating investment in one modality (delivery medicine, invasive implants, or
-    noninvasive interfaces) versus the long, risky path from early human evidence to
-    scaled translation and discovery; each stage of that path favors a different modality,
-    so sequencing matters more than picking a single winner in advance.
+    meaning: Improve EEG/MEG decoding, silent-speech, and consumer interfaces with better AI models; slow from a closed fortress, competitive at early evidence, and strongest at sustaining scaled adoption.
+  preference: 'C = (-2.4, 0.4, 2.6) favors scaled translation: o2 (scaled translation) most preferred, o1 (early human evidence) next, and o0 (access barrier) least preferred; asymmetric magnitudes reflect how costly persistent access barriers are relative to the large payoff of scaled translation.'
+  dynamics: B gives each modality a distinct mechanism and risk. u0 delivery medicine opens s0 toward s1 (0.72), advances a subset of s1 to s2 (0.52), but cannot hold broad scale from s2 (s2 0.34, s1 0.54) because delivery is disease-specific. u1 invasive implants is risky from s0 (s0 0.64), converts s1 strongly to s2 (0.76) via chronic implants and high-resolution data, and only partly sustains s2 (0.46). u2 noninvasive interfaces is slow from s0 (s0 0.48, s1 0.42), lifts from s1 to s2 (0.54) with AI decoding, and sustains scaled adoption with s2 0.52 and s1 0.40.
+  prior: D = (0.58, 0.27, 0.15) starts mostly in the fortress-closed state with smaller early-evidence and scaled shares, reflecting the essay's premise that the brain has been hard to access and treat.
+  key_tradeoff: 'Choosing which modality to advance as the translation cycle matures: delivery medicine opens a closed fortress but cannot sustain broad scale alone, invasive implants convert early human evidence to scaled translation but are risky before human safety data exist, and noninvasive interfaces scale through AI decoding and consumer adoption only after early evidence reduces skepticism.'
   horizon: 12
 active_inference:
-  inference_problem: >-
-    A neurotechnology developer must judge how far the brain's fortress has opened from
-    indirect signals only. Access barriers, early human evidence, and scaled translation
-    readouts are noisy, and the starting belief is mostly closed fortress, so stage and
-    modality fit must be inferred together.
-  epistemic_value: >-
-    Invasive implants are the information leader over most of the simplex (167/231 grid
-    points; grid-mean IG 0.422, vs 0.394 for noninvasive interfaces and 0.330 for delivery
-    medicine) because their outcome spread crosses separable early-evidence and scaled
-    readouts. The corners have their own IG leaders—noninvasive decoding at pure s0 (0.406
-    vs 0.354 for implants and 0.269 for delivery) and delivery medicine at pure s2 (0.381
-    vs 0.346 for implants and 0.260 for noninvasive)—so the policy sometimes accepts
-    slightly lower immediate IG for much higher EU.
-  pragmatic_value: >-
-    C = (-2.0, 0.50, 2.2) prefers scaled translation over early human evidence over access
-    barriers. At pure s0 delivery medicine is the pragmatic winner (EU 0.404, policy 1.0
-    vs -0.311 for noninvasive and -0.842 for implants) because it opens the fortress; at
-    pure s1 invasive implants convert human evidence into scale (EU 1.464); at pure s2
-    noninvasive interfaces sustain adoption and AI decoding (EU 1.257).
-  policy_reading: >-
-    Designed behavior sequences modalities with the translation cycle: delivery medicine
-    opens the closed fortress, invasive implants convert early human evidence into scale,
-    noninvasive interfaces sustain adoption, and earlier modalities return when the cycle
-    decays. The seed-0 rollout trace 0-0-1-2-2-0-1-1-2-1-0-1 produces counts u0=4, u1=5,
-    u2=3 (mean chosen EU 1.006, IG 0.283), so all three modalities are exercised and no
-    action is a foil. Fixating on one modality or scaling before human evidence appears
-    would indicate the model is not tracking translation maturity.
+  inference_problem: A neurotechnology developer must infer how far the brain's fortress has opened—whether the situation is fortress closed s0, early human evidence s1, or scaled translation s2—from noisy access, evidence, and adoption signals. Access barriers persist for other diseases even after one modality succeeds, early evidence is over-readable from small studies, and scaled readouts can reflect publicity or demos, so maturity and modality fit must be inferred jointly.
+  epistemic_value: Delivery medicine (u0), invasive implants (u1), and noninvasive interfaces (u2) spread outcomes differently across the three maturity states, so each modality's readouts can reduce uncertainty about whether the fortress is open, whether early evidence is real, or whether scale has arrived. Invasive implants are broadly diagnostic because their outcome distribution straddles early-evidence and scaled states, while delivery and noninvasive probes are most informative near the closed and scaled corners; exact IG values should be read from generated evidence.
+  pragmatic_value: C = (-2.4, 0.4, 2.6) prefers scaled translation o2 over early human evidence o1 over access barriers o0. Delivery medicine opens s0 toward s1 (0.72), invasive implants convert s1 to s2 (0.76), and noninvasive interfaces sustain s2 (0.52) while being slow from s0 (0.48 stays s0); premature invasive implants from s0 are risky (0.64 stays s0).
+  policy_reading: 'Design intent: advance brain-delivery medicine (u0) when belief favors the closed fortress s0, switch to invasive implants (u1) when early human evidence s1 appears, and sustain scaled translation with noninvasive interfaces (u2) at s2, returning to earlier modalities as noisy observations pull the belief back. No single modality is intended to dominate all stages; exact rollout traces and threshold metrics are generated by the evidence pipeline from the committed matrices.'
 interoperability:
   consumes:
   - port: brain_access_evidence
@@ -136,32 +85,15 @@ interoperability:
     semantic_type: state
     description: The inferred stage of the brain translation cycle (fortress closed, early human evidence, or scaled translation).
 evaluation:
-  success_signal: >-
-    In 2027 a growing wave of shuttled medicines enters or advances through trials,
-    chronic implants reach more people, noninvasive decoding improves, and new brain data
-    yields discoveries or restored function.
-  failure_signal: >-
-    Brain access remains risky and early, shuttled medicines stall in trials, implants
-    do not scale, or noninvasive decoding fails to deliver consumer applications.
+  success_signal: In 2027 a growing wave of shuttled medicines enters or advances through trials, chronic implants reach more people, noninvasive decoding improves, and new brain data yields discoveries or restored function.
+  failure_signal: Brain access remains risky and early, shuttled medicines stall in trials, implants do not scale, or noninvasive decoding fails to deliver consumer applications.
   observable_metrics:
   - number of shuttled medicines entering or advancing through clinical trials
   - number of people with chronic BCI implants
   - noninvasive decoding accuracy for EEG, MEG, and silent speech
   - volume of high-resolution human brain data collected
 assumptions_and_limits:
-  - >-
-    Coarse 3x3x3 illustrative POMDP of the brain translation cycle, not an empirical
-    forecast of neurotech adoption or a test of the thesis; seeds 0-4 pass the recorded
-    behavioral, preference-gain, and EFE-consistency checks.
-  - >-
-    Delivery medicine, invasive implants, noninvasive decoding, chemogenetics, and
-    neuroscience discovery collapse into three states and actions; all three are
-    EFE-optimal on nonempty belief regions (u0 66, u1 72, u2 93 of 231 grid points), so
-    none is a dominated foil.
-  - >-
-    Probabilities and preferences are hand-set qualitative priors, not fitted to
-    clinical, neural, or market data; the epistemic prose reports the computed grid
-    ranking rather than assuming one modality is universally informative.
-  - >-
-    Company names, the 2026 Nobel Prize, and specific trial expectations from the essay
-    are not represented numerically in the model.
+- Coarse 3x3x3 illustrative POMDP of the brain translation cycle, not an empirical forecast of neurotech adoption or a test of the thesis; all probabilities and preferences are hand-set illustrative priors.
+- Delivery medicine, invasive implants, noninvasive decoding, chemogenetics, and neuroscience discovery collapse into three states and three actions; company names, the 2026 Nobel Prize, and specific trial expectations from the essay are not represented numerically.
+- Each modality is modeled as carrying its own stage-specific risk (delivery disease-specificity, implant surgical and reliability risk, noninvasive skepticism); the matrices are illustrative decision geometry, not clinical evidence about any named company or trial.
+- Observation confusions (persistent access barriers, continuous early evidence, hype-driven scale readouts) and transition numbers were authored for the v4 situation-specific redesign; EU, IG, and EFE behavior depends on these priors and is reported only from generated evidence.

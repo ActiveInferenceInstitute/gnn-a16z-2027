@@ -14,7 +14,7 @@ Atoms-in-the-Loop Hardware Studio
 
 ## ModelAnnotation
 
-A hardware studio engineering lead decides where the next iteration goes: improving simulation and world models (u0), building a physical test pipeline (u1), or codifying master-technician process knowledge and manufacturing/supply capacity (u2). The hidden state is how tightly the design-build-test-iterate loop is closed: s0 design is decoupled from atoms, s1 the loop is partially closed with sparse physical feedback, and s2 the loop is tight and repeatable with atoms in it. Observations are late and lossy readouts of loop feedback - lossy physical feedback (o0), partial loop closure (o1), or tight physical feedback (o2) - and sparse, non-uniform measurements mean the stage must be inferred rather than read off. C = (-1.45, 0.10, 1.30) favors o2 over o1 over o0; B encodes the essay's mechanism in a different order from a simple ladder: a physical test pipeline (u1) is what creates a partial loop from s0 (0.58), calibrated simulation and world models (u0) are what tighten a partial loop to s2 (0.62) but drift back toward decoupled design if over-used at s2, and codification plus supply capacity (u2) holds the tight cycle (0.60 from s2) after physical evidence exists. D = (0.68, 0.25, 0.07) starts mostly decoupled because frontier design tools are already strong while the atoms interface is the lossy bottleneck, and E = (0.36, 0.34, 0.30) mildly favors simulation and testing over codification. The intended policy is a minimal horizon-1 Active Inference policy that tests when decoupled, simulates when partially closed, and codifies when tight, with switching driven by evidence about loop closure. This is an illustrative 3x3x3 categorical POMDP formalizing the decision structure of the essay, not an empirical model of hardware engineering productivity.
+A hardware studio engineering lead chooses where the next iteration goes: improve simulation and world models (u0), build a physical test pipeline (u1), or codify master-technician process knowledge and supply capacity (u2). Hidden states are s0 design decoupled from atoms, s1 a partially closed design-build-test loop, and s2 a tight, repeatable atoms-in-the-loop cycle. Observations are late and lossy readouts of physical closure: o0 lossy physical feedback, o1 partial loop closure, and o2 tight physical feedback, with s1 still leaking lossy feedback 0.36 and small early-success o2 leakage 0.08 alongside partial closure 0.56. Preferences C = (-1.80, 0.05, 1.70) rank o2 above o1 above o0; prior D = (0.70, 0.22, 0.08) starts mostly decoupled because design tools are already strong, and habit E = (0.45, 0.33, 0.22) reflects engineers' bias toward simulation over atoms. Transitions make simulation an amplifier of existing physical evidence (strongest from partial closure s1, drifting from atoms if overused at s2), the physical test pipeline the only route putting atoms in the loop from s0, and codification plus supply capacity the repeatable hold on a tight cycle. This is an illustrative 3x3x3 categorical POMDP, not an empirical model of hardware engineering productivity.
 
 ## StateSpaceBlock
 
@@ -23,10 +23,10 @@ B[3,3,3,type=float]     # Transition tensor: u[action], next state, previous sta
 C[3,type=float]         # Log-preference over observations o[0..2]
 D[3,1,type=float]       # Prior over initial hidden states s[0..2]
 E[3,type=float]         # Habit prior over actions u[0..2]
-s[3,1,type=float]       # Belief over s[0]=decoupled, s[1]=partially closed loop, s[2]=tight atoms-in-the-loop
-s_prime[3,1,type=float] # Predicted next-state belief over the same three loop states
-o[3,1,type=int]         # Observation: o[0]=lossy feedback, o[1]=partial closure, o[2]=tight physical feedback
-u[1,type=int]           # Action: u[0]=simulation, u[1]=physical test pipeline, u[2]=codify knowledge and supply
+s[3,1,type=float]       # Belief: s[0]=design decoupled from atoms, s[1]=partially closed loop, s[2]=tight atoms-in-the-loop cycle
+s_prime[3,1,type=float] # Predicted next-state belief over the same three loop-closure states
+o[3,1,type=int]         # Observation: o[0]=lossy physical feedback, o[1]=partial loop closure, o[2]=tight physical feedback
+u[1,type=int]           # Action: u[0]=improve simulation and world models, u[1]=build physical test pipeline, u[2]=codify process knowledge and supply capacity
 π[3,type=float]         # Policy over u[0..2]
 G[π,type=float]         # Expected free energy per policy
 t[1,type=int]           # Discrete time step
@@ -47,102 +47,106 @@ u>s_prime
 
 ## InitialParameterization
 
-# A[o,s] = P(o | s); rows are observations o[0..2], columns are hidden states
-# s[0..2], and every column sums to 1. Physical feedback is asymmetric: s0 is
-# mostly lossy o0 but leaks to o1 when a first build returns partial evidence;
-# s1 reads o1 at 0.70 with tails to o0 (late/failed tests) and o2 (early
-# successes); s2 reads o2 strongly at 0.80 with a 0.16 leak to o1.
+# A[o,s] = P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
+# Physical readouts are sparse and asymmetric at partial closure: s1 emits o1
+# 0.56 but leaks heavily to o0 (0.36, slow or failed tests) and to o2 (0.08,
+# early first-build successes). s0 still emits o0 0.68 but leaks o1 0.24 when a
+# first build returns partial evidence; s2 emits o2 0.62 with 0.28 leak to o1
+# and 0.10 leak to o0, so tight-loop readouts remain imperfect.
 # Rows: o[0]=lossy physical feedback, o[1]=partial loop closure, o[2]=tight physical feedback.
 # Columns: s[0]=design decoupled from atoms, s[1]=partially closed loop, s[2]=tight cycle.
 A={
-  (0.72, 0.16, 0.04),
-  (0.22, 0.70, 0.16),
-  (0.06, 0.14, 0.80)
+  (0.68, 0.36, 0.10),
+  (0.24, 0.56, 0.28),
+  (0.08, 0.08, 0.62)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states and columns are previous states; every column sums to 1.
-# Action u[0] = improve simulation and world models: from s0 mostly leaves the
-#   studio decoupled (0.68 s0, 0.26 s1, 0.06 s2); from s1, calibrated simulation
-#   tightens the loop to s2 with 0.62 (s0 0.06, s1 0.32); at s2 simulation-only
-#   iteration drifts away from atoms (s1 0.42, s0 0.20, s2 0.38).
-# Action u[1] = build physical test pipeline: the first lever that puts atoms in
-#   the loop, moving s0 to s1 (0.58; s0 0.34, s2 0.08); from s1 it adds evidence
-#   but stays partial (0.56) with some tightening to s2 (0.30); at s2 it holds
-#   s2 with 0.50 (s1 0.42, s0 0.08).
+# rows are next states s[0..2] and columns are previous states s[0..2]; every
+# column sums to 1.
+# Action u[0] = improve simulation and world models: from s0 it refines bits only
+#   and leaves the studio decoupled (s0 0.76, s1 0.18, s2 0.06); from s1
+#   calibrated simulation amplifies physical evidence and tightens the loop
+#   (s2 0.52, s1 0.40, s0 0.08); at s2 over-simulation without new atoms drifts
+#   back toward partial closure (s2 0.40, s1 0.44, s0 0.16).
+# Action u[1] = build physical test pipeline: puts atoms in the loop from s0
+#   (s1 0.50, s0 0.40, s2 0.10); from s1 tests add evidence (s1 0.42, s2 0.44,
+#   s0 0.14); at s2 testing keeps the cycle grounded but build variance causes
+#   partial slips (s2 0.56, s1 0.34, s0 0.10).
 # Action u[2] = codify process knowledge and supply capacity: premature from s0
-#   (stays s0 0.82); from s1 it converts partial closure toward tight capacity
-#   (s2 0.32, s1 0.58, s0 0.10); at s2 it holds the tight cycle with 0.60 (s1 0.30, s0 0.10).
+#   because there is no loop evidence to codify (s0 0.82, s1 0.14, s2 0.04);
+#   from s1 it captures technician knowledge and capacity (s1 0.46, s2 0.48,
+#   s0 0.06); at s2 repeatable capacity holds the tight cycle (s2 0.60, s1 0.32,
+#   s0 0.08).
 # Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
 B={
-  ( (0.68, 0.06, 0.20),
-    (0.26, 0.32, 0.42),
-    (0.06, 0.62, 0.38) ),
-  ( (0.34, 0.14, 0.08),
-    (0.58, 0.56, 0.42),
-    (0.08, 0.30, 0.50) ),
-  ( (0.82, 0.10, 0.10),
-    (0.14, 0.58, 0.30),
-    (0.04, 0.32, 0.60) )
+  ( (0.76, 0.08, 0.16),
+    (0.18, 0.40, 0.44),
+    (0.06, 0.52, 0.40) ),
+  ( (0.40, 0.14, 0.10),
+    (0.50, 0.42, 0.34),
+    (0.10, 0.44, 0.56) ),
+  ( (0.82, 0.06, 0.08),
+    (0.14, 0.46, 0.32),
+    (0.04, 0.48, 0.60) )
 }
 
-# C: log preferences over observations, ordered o[0] < o[1] < o[2]:
-# lossy physical feedback is least preferred, a tight atoms-in-the-loop cycle most.
-C={(-1.45, 0.10, 1.30)}
+# C: log preferences ordered o[0] < o[1] < o[2]; lossy physical feedback is
+# penalized, partial closure slightly positive, and tight atoms-in-the-loop
+# feedback strongly preferred.
+C={(-1.80, 0.05, 1.70)}
 
-# D: frontier design tools are already strong, so the studio starts mostly
-# decoupled from atoms with meaningful chance the loop is already partly closed.
-D={(0.68, 0.25, 0.07)}
+# D: frontier design tools are already strong, so the studio starts decoupled
+# from atoms with meaningful uncertainty about partial closures already underway.
+D={(0.70, 0.22, 0.08)}
 
-# E: habit prior tilted slightly toward simulation and physical testing.
-E={(0.36, 0.34, 0.30)}
+# E: engineers' habit tilts toward simulation, which is cheap and familiar but
+# does not itself put atoms in the loop.
+E={(0.45, 0.33, 0.22)}
 
 ## Equations
 
 # Generative model over the hardware studio loop:
-#   s_t in {s0 decoupled from atoms, s1 partially closed loop, s2 tight cycle}
-#   o_t in {o0 lossy feedback, o1 partial closure, o2 tight physical feedback}
-#   u_t in {u0 simulation, u1 physical test pipeline, u2 codify knowledge/supply}
+#   s_t in {s0 design decoupled from atoms, s1 partially closed loop, s2 tight cycle}
+#   o_t in {o0 lossy physical feedback, o1 partial closure, o2 tight physical feedback}
+#   u_t in {u0 simulation/world models, u1 physical test pipeline, u2 codify knowledge/supply}
 # P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
 # with A[o,s] = P(o | s) (rows o, columns s) and
 # B[u, s_next, s_prev] = P(s_next | s_prev, u).
 #
-# 1. Prediction: q(s') = B[u] q(s) and q(o | u) = A q(s'), with A[o, :] the
-#    likelihood row over hidden states.
+# 1. Prediction under action u:
+#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
+#    The physical test pipeline u1 is the route out of decoupled s0; simulation
+#    u0 amplifies existing physical evidence from s1 to s2 but drifts from atoms
+#    when overused at s2; codification/supply u2 holds a tight repeatable cycle.
 #
-# 2. Bayesian belief update after observing o_t, having taken u_{t-1}:
+# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
 #    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
 #    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-#    A fast physical measurement that arrives when simulation predicted drift raises
-#    belief on s2 and shifts investment from testing/simulation toward codification.
+#    Because partial closure still emits lossy feedback 0.36 and tight feedback
+#    0.08, repeated sparse measurements are needed to distinguish s1 from its neighbors.
 #
-# 3. Pragmatic term, expected utility of closing the loop with atoms in it, with C substituted:
-#    EU(u) = sum_o q(o | u) C[o] = -1.45 q(o0|u) + 0.10 q(o1|u) + 1.30 q(o2|u).
+# 3. Pragmatic term, expected utility of loop closure with C substituted:
+#    EU(u) = sum_o q(o | u) C[o]
+#          = -1.80 q(o0 | u) + 0.05 q(o1 | u) + 1.70 q(o2 | u).
+#    Closing the loop with atoms in it is valued; fast bits-only iteration is not.
 #
 # 4. Epistemic term, expected state information gain about loop closure:
-#    IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ),
-#    with 0 log 0 = 0. Simulation is IG-maximal on 162 of 231 simplex points
-#    because its transitions fan out among all three loop states; at pure s0 the
-#    physical test pipeline is IG-best (0.240 vs 0.211 for simulation).
+#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),
+#    with 0 log 0 = 0. The stochastic spread of simulation and test transitions
+#    makes outcomes from ambiguous beliefs separate decoupled, partial, and tight loops.
 #
 # 5. One-step negative expected free energy (PyMDP 1.0 sign convention):
-#    neg-EFE(u) = EU(u) + IG(u), and with precision gamma = 16
-#    q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), E = (0.36, 0.34, 0.30), u_t ~ q(pi).
+#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.
+#    With precision gamma = 16, habit E = (0.45, 0.33, 0.22), and u_t sampled
+#    from the policy posterior:
+#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).
 #
-# Worked t=0 check at the seed-0 first observation o0 and posterior
-# q0 = sigma(log A[o0,:] + log D) = (0.9196, 0.0751, 0.0053):
-#   action   q(s'|u)                q(o|u)                EU      IG     neg-EFE  q(pi=u)
-#   u0       (0.631, 0.265, 0.104)  (0.501, 0.341, 0.158)  -0.487  0.259  -0.227   0.011
-#   u1       (0.324, 0.578, 0.099)  (0.329, 0.491, 0.179)  -0.195  0.252   0.057   0.989
-#   u2       (0.762, 0.174, 0.064)  (0.579, 0.300, 0.121)  -0.652  0.190  -0.462   0.000
-# The policy chooses the physical test pipeline u1 at t=0 because it is both the
-# EU-best and IG-best action from the decoupled loop.
-#
-# Reading: test (u1) while s0 is believed, simulate (u0) while s1 dominates, and
-# codify/supply (u2) while s2 dominates. On a 21x21 simplex grid the EFE-optimal
-# counts are u0=93, u1=96, u2=42 (of 231), with u0 IG-max at 162 points, u1 at 14,
-# and u2 at 55. The pure-state policy is sharp: p(u1|s0)=0.997, p(u0|s1)=0.992,
-# p(u2|s2)=0.751, so switching is evidence-driven rather than a fixed cycle.
+# The structure is designed so a decoupled belief favors the physical test
+# pipeline u1, a partial-loop belief favors calibrated simulation u0, and a tight
+# belief favors codification and supply capacity u2. Exact t=0/t=1 worked values
+# are generated from these committed parameters in
+# evidence/worked_examples/M02.json and the manuscript table, not hand-copied here.
 
 ## Time
 
@@ -178,8 +182,8 @@ num_timesteps: 14
 
 ## Footer
 
-Atoms-in-the-Loop Hardware Studio v3 - GNN representation of a16z Big Ideas 2027 idea M02 (Christian Keil, American Dynamism: "Superhuman hardware engineering").
-v3 remediation: idea-specific non-monotone test/simulate/codify transition geometry, distinct physical-feedback observation noise, seeds 0-4 robust state-contingent policy, and verified narrative-math alignment (gamma = 16).
+Atoms-in-the-Loop Hardware Studio v4 - GNN representation of a16z Big Ideas 2027 idea M02 (Christian Keil, American Dynamism: "Superhuman hardware engineering").
+v4.0.0 redesign: ambiguous partial-closure readout, simulation-amplifier/test-pipeline/codification transition mechanisms, re-scaled preferences and simulation habit, and regenerated worked-example pointers.
 Illustrative 3x3x3 categorical POMDP; not an empirical model of hardware engineering productivity.
 
 ## Signature

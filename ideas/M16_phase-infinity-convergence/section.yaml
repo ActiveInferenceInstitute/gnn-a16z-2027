@@ -14,113 +14,61 @@ source:
   anchor: https://www.a16z.news/i/229501557/julie-yoo-bio-health-phase-the-science-services-convergence
   published: '2026-12-16'
   heading: 'Julie Yoo, Bio + Health: Phase ∞: The science + services convergence'
-  excerpt: 'The defining healthcare companies of the next decade won’t choose between science and services - they’ll productize the bridge between the two.'
+  excerpt: The defining healthcare companies of the next decade won’t choose between science and services - they’ll productize the bridge between the two.
 idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: >-
-  In 2027 healthcare companies will cross the boundary between science and services,
-  plugging scientific inquiry into continuous real-world health data so that care
-  delivery becomes a perpetual evidence-generation machine for validating products and
-  discovering new breakthroughs.
-request_or_prediction: >-
-  Predicts that in 2027 companies will collapse the distance between medical product
-  development and real-world care delivery, turning the care delivery system into
-  perpetual evidence-generation infrastructure, and argues the defining companies will
-  productize the bridge between science and services.
+thesis: In 2027 healthcare companies will cross the boundary between science and services, plugging scientific inquiry into continuous real-world health data so that care delivery becomes a perpetual evidence-generation machine for validating products and discovering new breakthroughs.
+request_or_prediction: Predicts that in 2027 companies will collapse the distance between medical product development and real-world care delivery, turning the care delivery system into perpetual evidence-generation infrastructure, and argues the defining companies will productize the bridge between science and services.
 mechanism:
-  - Today product companies hand approved interventions to a care delivery system they cannot see into, losing visibility into real-world performance while rich real-world data goes unexploited.
-  - Infinite Healthcare expands research capacity, consumers generate continuous high-resolution health signal, and direct-to-patient channels connect historically siloed manufacturers, patients, and clinicians.
-  - Plugging scientific inquiry into those data streams creates a feedback loop that tests product hypotheses in the real world beyond narrow trial conditions, with appropriate consent, security, and privacy.
-  - With validated measures, clear endpoints, and sound study design, research participation becomes built into everyday care (Phase ∞), making the services layer durable infrastructure for discovery and validation.
-bottleneck: >-
-  Turning continuous real-world health data into valid evidence requires validated
-  measures, clear endpoints, sound study design, and appropriate consent, security, and
-  privacy protections; clinical trial throughput is also a major bottleneck.
+- Today product companies hand approved interventions to a care delivery system they cannot see into, losing visibility into real-world performance while rich real-world data goes unexploited.
+- Infinite Healthcare expands research capacity, consumers generate continuous high-resolution health signal, and direct-to-patient channels connect historically siloed manufacturers, patients, and clinicians.
+- Plugging scientific inquiry into those data streams creates a feedback loop that tests product hypotheses in the real world beyond narrow trial conditions, with appropriate consent, security, and privacy.
+- With validated measures, clear endpoints, and sound study design, research participation becomes built into everyday care (Phase ∞), making the services layer durable infrastructure for discovery and validation.
+bottleneck: Turning continuous real-world health data into valid evidence requires validated measures, clear endpoints, sound study design, and appropriate consent, security, and privacy protections; clinical trial throughput is also a major bottleneck.
 gnn_model:
   name: Phase-Infinity Evidence Loop
   model_class: categorical_pomdp_3x3x3
-  decision_maker: A healthcare product or services company leader deciding whether to stay siloed, mine real-world data, or productize the Phase ∞ bridge between science and services.
+  decision_maker: A healthcare product or services company leader deciding whether to keep a siloed product handoff, mine real-world health data, or productize the Phase ∞ bridge between science and services.
   hidden_states:
   - index: 0
     name: Siloed handoff
-    meaning: Product is developed and handed to care delivery with no visibility into real-world performance and unexploited real-world data.
+    meaning: Product is developed and handed to care delivery with no visibility into real-world performance and unexploited real-world data, though approved direct-to-patient channels may still exist.
   - index: 1
     name: Real-world signal captured
-    meaning: Continuous health data and direct-to-patient channels are being mined for product hypotheses and real-world performance.
+    meaning: Continuous health data and direct-to-patient channels are being mined for product hypotheses and real-world performance, but validated endpoints and embedded research are not yet in place.
   - index: 2
     name: Perpetual evidence-generation machine
-    meaning: Research participation is built into everyday care with validated measures and endpoints, making care delivery discovery and validation infrastructure.
+    meaning: Research participation is built into everyday care with validated measures and endpoints, making care delivery a perpetual engine for discovery and validation.
   observations:
   - index: 0
     name: Blind handoff
-    meaning: Real-world product performance is invisible and real-world data points remain unexploited.
+    meaning: Real-world product performance is invisible and real-world data points remain unexploited; can still occur when consent or endpoints fail in a loop.
   - index: 1
     name: Real-world signal
-    meaning: Continuous health data or direct-to-patient channels surface novel insights or product hypotheses.
+    meaning: Continuous health data or direct-to-patient channels surface novel insights or product hypotheses, and can appear weakly even in a siloed handoff.
   - index: 2
     name: Validated real-world evidence
-    meaning: Validated measures and clear endpoints produce durable evidence that validates products and identifies new breakthroughs.
+    meaning: Validated measures and clear endpoints produce durable evidence that validates products and identifies new breakthroughs, though early validation claims can be confounded.
   actions:
   - index: 0
     name: Keep siloed handoff
-    meaning: Develop the intervention and hand it off without visibility into real-world care; an illustrative dominated status-quo foil.
+    meaning: Keep the siloed product-to-care handoff and rely on existing direct-to-patient channels; low-cost baseline that surfaces some signal from a fully siloed state but lets captured signal and evidence loops decay.
   - index: 1
     name: Mine real-world data
-    meaning: Plug scientific inquiry into continuous health data streams with appropriate consent, security, and privacy.
+    meaning: Plug scientific inquiry into continuous health data streams with appropriate consent, security, and privacy; slow to set up from a siloed state, feeds a running evidence loop with fresh data and new hypotheses.
   - index: 2
     name: Build Phase ∞ bridge
-    meaning: Productize the bridge between science and services by embedding research participation in everyday care.
-  preference: >-
-    C = (-1.65, 0.35, 1.75) favors validated real-world evidence: o2 (validated)
-    most preferred, o1 (real-world signal) next, and o0 (blind handoff) least preferred.
-  dynamics: >-
-    B encodes action-conditioned movement around the evidence loop. u0 keep siloed
-    handoff is a deliberately dominated status-quo foil that preserves s0 (next s0 0.86)
-    and erodes s1/s2 toward blind handoffs (next s0 0.52 from s1 and 0.58 from s2). u1
-    mine real-world data moves s0 toward s1 (next s1 0.66), sustains s1 (0.68), and keeps
-    s2 fed with fresh signal (next s2 0.62). u2 build the Phase ∞ bridge is weak from s0
-    (next s0 0.68), converts s1 strongly to s2 (0.79), and decays s2 without new data
-    (next s1 0.50, s2 0.22).
-  prior: >-
-    D = (0.55, 0.29, 0.16) starts mostly in the siloed-handoff state, reflecting the
-    essay's description of today's product companies losing sight of real-world
-    performance.
-  key_tradeoff: >-
-    Investing in the data, validated measures, endpoints, and partnerships needed to build
-    the Phase ∞ bridge versus keeping the familiar siloed product handoff and leaving
-    real-world evidence unexploited; the siloed handoff is modeled as a dominated foil
-    because the essay treats it as the problem to be replaced rather than a viable
-    equilibrium.
+    meaning: Productize the bridge between science and services by embedding research participation in everyday care; premature from a fully siloed state, converts captured signal into a perpetual evidence machine, and sustains its infrastructure.
+  preference: 'C = (-1.7, 0.35, 1.75) favors validated real-world evidence: o[2] (validated real-world evidence) most preferred, o[1] (real-world signal) next, and o[0] (blind handoff) least preferred.'
+  dynamics: B encodes action-conditioned movement around the evidence loop. Keeping the siloed handoff u[0] relies on existing direct-to-patient channels from siloed s[0] (next s0=0.50, s1=0.42, s2=0.08), loses momentum from captured signal s[1] (s0=0.46, s1=0.34, s2=0.20), and lets a perpetual loop decay from s[2] (s0=0.30, s1=0.56, s2=0.14). Mining real-world data u[1] is slow from siloed s[0] because consent and endpoints take time (s0=0.58, s1=0.36, s2=0.06), supports captured signal s[1] partially (s1=0.34, s2=0.52, s0=0.14), and keeps a perpetual loop fed from s[2] with fresh data and new hypotheses (s2=0.50, s1=0.44, s0=0.06). Building the Phase ∞ bridge u[2] is premature from s[0] (s0=0.66, s1=0.26, s2=0.08), converts captured signal s[1] strongly into s[2] (s2=0.66, s1=0.22, s0=0.12), and sustains the bridge infrastructure from s[2] (s2=0.54, s1=0.30, s0=0.16).
+  prior: D = (0.68, 0.20, 0.12) starts mostly in the siloed-handoff state, reflecting the essay's description of today's product companies losing sight of real-world performance while retaining some chance that signal or a loop already exists.
+  key_tradeoff: Investing in the consent, validated measures, endpoints, and partnerships needed to mine data and build the Phase ∞ bridge versus relying on the low-cost siloed product handoff and existing direct-to-patient channels that leave real-world performance mostly invisible; the bridge is only useful once signal is captured, and a running loop must keep mining fresh data.
   horizon: 12
 active_inference:
-  inference_problem: >-
-    A healthcare product or services leader cannot see directly whether the organization
-    is stuck in a siloed handoff, has captured real-world signal, or runs a perpetual
-    evidence loop. Observations are noisy evidence readouts—blind handoffs, real-world
-    signals, validated evidence—and the company starts mostly siloed, so the loop stage
-    must be inferred from the data stream.
-  epistemic_value: >-
-    The epistemic story is inverted from a naive reading of "mining": building the
-    Phase ∞ bridge is the information-maximizing action on these matrices, taking 210 of
-    231 grid points with grid mean IG 0.531 (mining 0.427, siloed handoff 0.415), because
-    bridge outcomes spread across blind, signal, and validated readouts. Mining never tops
-    IG on the grid (0/231) even though it is the pragmatic entry move; the siloed foil u0
-    has high IG in 21 mid-loop points but is EFE-dominated everywhere.
-  pragmatic_value: >-
-    C = (-1.65, 0.35, 1.75) loudly prefers validated real-world evidence over real-world
-    signal over blind handoffs. Mining leads at the prior D with EU 0.234 and 0.943 policy
-    mass (bridge -0.072, siloed foil -0.857), bridge-building wins at pure signal-captured
-    s1 (EU 1.150), and mining keeps a perpetual-evidence s2 loop fed (EU 0.969 at pure s2).
-    The siloed handoff is a foil with zero EFE-optimal grid points (0/231), included only
-    to represent today's default, and never a recommended third strategy.
-  policy_reading: >-
-    Intended behavior alternates mining and bridge-building: pull real-world signal from a
-    siloed start, build the bridge once signal exists, then keep feeding the loop with
-    fresh data; the siloed foil is never chosen. The seed-0 action string
-    2-1-1-2-1-1-2-2-1-2-1-2 exercises mining (u1) and bridge-building (u2) six times each,
-    with mean chosen EU 0.726 and IG 0.402 and no u0 occurrences. That u0 absence is a
-    dominance result (0/231 EFE-optimal), not a random tie; staying siloed despite
-    available signals would be the failure mode.
+  inference_problem: A healthcare product or services leader cannot see directly whether the organization is stuck in a siloed handoff (s[0]), has captured real-world signal (s[1]), or runs a perpetual evidence loop (s[2]). Observations are noisy evidence readouts—blind handoffs, real-world signals, validated evidence—and existing direct-to-patient channels can surface signal even from a siloed state (0.24) while validated evidence is rare even after signal capture (0.07 in s1) and blind handoffs can still occur in a loop (0.20 in s2).
+  epistemic_value: Mining, bridge-building, and siloed handoff produce different evidence readouts; mining tests real-world data hypotheses, bridge-building tests whether validated endpoints convert signal into durable evidence, and a siloed baseline reveals how much existing channels surface. Exact information-gain rankings are recomputed from these matrices in evidence rather than assumed.
+  pragmatic_value: C = (-1.7, 0.35, 1.75) prefers validated real-world evidence o[2] over real-world signal o[1] over blind handoff o[0]. Keeping the siloed handoff u[0] is the low-cost move when belief is strongly siloed and existing direct-to-patient channels are the only active link; building the Phase ∞ bridge u[2] converts captured signal s[1] into a perpetual loop s[2]; mining real-world data u[1] keeps a running loop fed from s[2]; the habit prior E = (0.50, 0.24, 0.26) tilts toward the familiar siloed handoff.
+  policy_reading: 'The intended behavior is a science-services loop: avoid premature bridge-building from a fully siloed state, capture real-world signal, build the Phase ∞ bridge once signal exists, then keep mining fresh real-world data to feed the loop; treating the siloed handoff as a comfortable permanent equilibrium or building the bridge before any signal is captured are the diagnostic failure modes. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M16.json and the manuscript table.'
 interoperability:
   consumes:
   - port: real_world_health_signal
@@ -137,33 +85,15 @@ interoperability:
     semantic_type: option
     description: The chosen bridge action (stay siloed, mine data, or build the Phase ∞ bridge) that downstream care and product models can treat as an observation.
 evaluation:
-  success_signal: >-
-    Companies cross the science-services boundary and generate validated real-world
-    evidence that both confirms product performance and surfaces new product
-    hypotheses, with research participation embedded in everyday care.
-  failure_signal: >-
-    Product companies remain blind to real-world performance, real-world data stays
-    unexploited, or evidence fails to meet validated measures, clear endpoints, and
-    sound study design.
+  success_signal: Companies cross the science-services boundary and generate validated real-world evidence that both confirms product performance and surfaces new product hypotheses, with research participation embedded in everyday care.
+  failure_signal: Product companies remain blind to real-world performance, real-world data stays unexploited, or evidence fails to meet validated measures, clear endpoints, and sound study design.
   observable_metrics:
   - share of products with real-world performance visibility after approval
   - number of validated real-world evidence studies embedded in care
   - real-world data volume and consent coverage
   - new product hypotheses generated from care data
 assumptions_and_limits:
-  - >-
-    Tight 3x3x3 illustrative POMDP of the Phase ∞ evidence loop; it is not a forecast of
-    healthcare market structure or a test of the thesis, and seeds 0-4 pass the recorded
-    behavioral, preference-gain, and EFE-consistency checks.
-  - >-
-    Action u0 (keep siloed handoff) is a deliberately dominated status-quo foil: it is
-    EFE-optimal on 0/231 grid points and absent from seeds 0-4. It stands in for today's
-    default criticized in the essay, not a recommended third strategy.
-  - >-
-    Clinical trial throughput, consumer data streams, direct-to-patient channels, and
-    evidence governance collapse into three states and actions; parameters are hand-set
-    priors, not fitted to clinical or market data.
-  - >-
-    Consent, security, and privacy stay background requirements rather than explicit
-    states or actions; bridge-building u2, not mining u1, is the computed IG leader on
-    these matrices, and the prose reports that ranking.
+- Tight 3x3x3 illustrative POMDP of the Phase ∞ evidence loop; it is not a forecast of healthcare market structure or a test of the thesis.
+- 'Action u[0] (keep siloed handoff) is no longer a globally dominated foil: it has a low-cost baseline role when belief is strongly siloed and existing direct-to-patient channels can surface limited signal, but it decays captured signal and perpetual loops.'
+- Clinical trial throughput, consumer data streams, direct-to-patient channels, and evidence governance collapse into three states and actions; parameters are hand-set priors, not fitted to clinical or market data.
+- Consent, security, and privacy stay background requirements folded into transition probabilities rather than explicit states or actions; recorded evidence covers generated rollouts and worked examples, not measured care or market outcomes.

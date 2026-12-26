@@ -14,20 +14,20 @@ Voice-to-Writing Thought Loop
 
 ## ModelAnnotation
 
-A compact categorical Active Inference model of the fourth age of orality in "We're entering the fourth age of orality". The essay is a cultural prediction about "we" rather than a named individual, so the decision maker is an illustrative voice-first writer or thinker standing in for the people who think out loud through the machine, choosing to dictate freely (u0), let the machine compose (u1), or step back and edit (u2). Hidden states track whether thought is raw spoken thought (s0), machine-mediated writing (s1), or analytically distanced writing (s2), inferred from noisy oral (o0), machine-mediated (o1), and analytical (o2) signals. C = (-1.9, 0.1, 1.9) prefers analytical distance over machine mediation over raw oral looping, and D = (0.66, 0.22, 0.12) starts mostly in spoken thought as voice-first writing spreads. The transition tensor is stage-matched: letting the machine compose turns spoken thought into machine-mediated writing, stepping back and editing converts machine-mediated writing into analytical distance (while over-editing slips back toward mediation), and dictating freely sustains analytical distance once a literate mind has it, as the essay notes Milton did, while looping orally when thought is still raw. On the seed-0 rollout the policy uses all three actions (counts u0/u1/u2 = 4/3/5, trace u1,u2,u0,u2,u0,u2,u1,u2,u0,u0,u2,u1), opening by composing from spoken thought and switching between editing, free dictation, and composition as oral, machine-mediated, and analytical signals arrive; the rollout is distinct from the craft-loop model's trace. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+An illustrative voice-first writer or thinker, standing in for the 'we' in the essay's fourth-age-of-orality prediction, chooses whether to dictate freely (u[0]), let the machine compose (u[1]), or step back and edit (u[2]) while the thought's literate form is hidden. Hidden states are spoken thought s[0] with additive, redundant, looping dictation reminiscent of Ong's oral cultures, machine-mediated writing s[1] in which the model absorbs the written record and composes a fresh formulaic performance, and analytically distanced writing s[2] where step-back literate discipline makes thought sharper and more crystalline; observations o[0] oral signal, o[1] machine-mediated signal, and o[2] analytical signal are noisy because spoken thought can transcribe as composed, machine composition sounds spontaneous like speech, and analytical writing can retain conversational cadence. C=(-1.8, 0.4, 2.3) ranks analytical signal over machine-mediated signal over raw oral signal, D=(0.68, 0.20, 0.12) starts mostly in spoken thought as people prompt and write by voice, and E=(0.42, 0.36, 0.22) carries the voice-first habit of dictating before editing. B gives each move specific oral/literate side effects: dictating loops raw speech, re-oralizes mediated writing, and sustains analytical distance for a literate mind (the essay's Milton point); machine composition turns speech into mediation but flattens analytical voice; editing converts mediated writing into analytical distance but over-editing re-flattens finished work toward mediation. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2]=(oral, machine-mediated, analytical), columns s[0..2]=(spoken, machine-mediated, analytical)
-B[3,3,3,type=float]     # Transition tensor B[u,next,prev]: u[0]=dictate freely, u[1]=let machine compose, u[2]=step back and edit
-C[3,type=float]         # Log-preference over observations o[0..2]: (-1.9, 0.1, 1.9)
-D[3,1,type=float]       # Prior over initial hidden states s[0..2]: (0.66, 0.22, 0.12)
-E[3,type=float]         # Habit prior over actions u[0..2]: (0.40, 0.36, 0.24)
-s[3,1,type=float]       # Current belief: s[0]=spoken thought, s[1]=machine-mediated writing, s[2]=analytically distanced writing
-s_prime[3,1,type=float] # Next hidden-state belief
-o[3,1,type=int]         # Observation: o[0]=oral signal, o[1]=machine-mediated signal, o[2]=analytical signal
-u[1,type=int]           # Action: u[0]=dictate freely, u[1]=let the machine compose, u[2]=step back and edit
-π[3,type=float]         # Policy over the three actions
+A[3,3,type=float]       # Likelihood P(o | s): rows observations, columns hidden states; o[0]=oral signal, o[1]=machine-mediated signal, o[2]=analytical signal; s[0]=spoken thought, s[1]=machine-mediated writing, s[2]=analytically distanced writing
+B[3,3,3,type=float]     # Transition tensor B[u,next,prev]; u[0]=dictate freely, u[1]=let the machine compose, u[2]=step back and edit
+C[3,type=float]         # Log-preference over observations o[0..2]: C=(-1.8, 0.4, 2.3)
+D[3,1,type=float]       # Prior over initial hidden states s[0..2]: D=(0.68, 0.2, 0.12)
+E[3,type=float]         # Habit prior over actions u[0..2]: E=(0.42, 0.36, 0.22)
+s[3,1,type=float]       # Current belief q(s): s[0]=spoken thought (additive, redundant, looping dictation; primary-orality-like oral stream); s[1]=machine-mediated writing (machine absorbs spoken loop and composes from written record/formulas; fresh performance); s[2]=analytically distanced writing (step-back distance; sharper, more crystalline literate thought)
+s_prime[3,1,type=float] # Predicted next-state belief q(s')
+o[3,1,type=int]         # Observation: o[0]=oral signal (raw looping speech, additive repetition, formulaic oral performance); o[1]=machine-mediated signal (machine-composed performance from formulas, mixing speech and writing); o[2]=analytical signal (step-back distance, structure, literate precision)
+u[1,type=int]           # Chosen action: u[0]=dictate freely (loops oral s0; re-oralizes mediated writing; sustains analytical distance for a literate mind, Milton case); u[1]=let the machine compose (turns speech into machine-mediated writing; flattens analytical voice back toward formulaic mediation); u[2]=step back and edit (converts machine-mediated writing into analytical distance; over-editing re-flattens finished work)
+π[3,type=float]         # Policy posterior over actions u[0], u[1], u[2]
 G[π,type=float]         # Expected free energy per policy
 t[1,type=int]           # Discrete time step
 
@@ -47,85 +47,67 @@ u>s_prime
 
 ## InitialParameterization
 
-# State semantics: s[0]=spoken thought, s[1]=machine-mediated writing, s[2]=analytically distanced writing.
-# Observation semantics (rows of A and entries of C): o[0]=oral signal, o[1]=machine-mediated signal, o[2]=analytical signal.
-# Action semantics (slices of B and entries of E): u[0]=dictate freely, u[1]=let the machine compose, u[2]=step back and edit.
-
-# A[o, s] = P(o | s); rows are observations o[0..2], columns are hidden states s[0..2],
-# and every column sums to 1. Oral and machine-mediated signals are easily confused: spoken
-# thought leaks into o1 with 0.26 and machine-mediated writing leaks into o0 with 0.22, while
-# analytically distanced writing emits the preferred analytical signal o2 with 0.80.
+# A[o,s]=P(o|s); rows o0..o2, columns s0..s2; every column sums to 1. Oral/literate asymmetries:
+#   spoken thought s0 emits oral o0 0.52, but a transcript can read as composed o1 0.36 or even structured o2 0.12;
+#   machine-mediated s1 sounds spontaneous/oral o0 0.30 and formulaic mediated o1 0.62, while absorbed print rarely reads as analytic o2 0.08;
+#   analytical s2 emits analytical o2 0.80, with conversational cadence reading as oral o0 0.02 and mediation o1 0.18.
 A={
-  (0.70, 0.22, 0.04),
-  (0.26, 0.56, 0.16),
-  (0.04, 0.22, 0.80)
+  (0.52, 0.30, 0.02),
+  (0.36, 0.62, 0.18),
+  (0.12, 0.08, 0.80)
 }
 
-# B[u, s_next, s_prev] = P(s_next | s_prev, u), stored as (action, next_state, previous_state).
-# Within each action slice, rows are next states s[0..2] and columns are previous states s[0..2];
-# every column sums to 1. Action slices encode the thought loop's levers:
-#   u0 dictate freely: from s0 loops orally (stays s0 0.78, s1 0.16, s2 0.06); from s1 regresses
-#      toward speech/s1 mix (s0 0.30, s1 0.58, s2 0.12); from s2 sustains analytical distance
-#      0.80 with small slips to s1 0.15 and s0 0.05 (the literate Milton case).
-#   u1 let the machine compose: from s0 converts speech to machine-mediated writing s1 0.62
-#      (stays s0 0.30, s2 0.08); from s1 holds mediation s1 0.66 while producing structure s2 0.26;
-#      from s2 turns writing into a fresh performance and pulls back toward mediation s1 0.42
-#      (stays s2 0.48, s0 0.10).
-#   u2 step back and edit: from s0 rarely creates analytical distance without mediation
-#      (stays s0 0.68, s1 0.24, s2 0.08); from s1 converts to analytical distance s2 0.58
-#      (s1 0.36, s0 0.06); from s2 over-edits and slips toward mediation s1 0.32 (s2 0.62, s0 0.06).
+# B[u,next,prev] stored as (action, next_state, previous_state). Within each action slice rows are next
+# states s0..s2 and columns are previous states; every column sums to 1.
+# u0 dictate freely: from spoken thought s0 loops orally (s0 0.72, s1 0.20, s2 0.08); from machine-mediated s1
+#   re-oralizes toward s0 0.34/s1 0.50 (s2 0.16); from analytical s2 sustains literate distance while talking
+#   (s2 0.76, s1 0.16, s0 0.08; Milton's dictated Paradise Lost).
+# u1 let the machine compose: from s0 converts speech to machine-mediated s1 0.60 (s0 0.24, s2 0.16); from s1
+#   sustains formulaic mediation s1 0.58 with some structure s2 0.26 (s0 0.16); from analytical s2 flattens
+#   crystalline voice back toward mediation s1 0.48 (s2 0.42, s0 0.10).
+# u2 step back and edit: from raw spoken s0 rarely creates distance without mediation (stays s0 0.56, s1 0.32,
+#   s2 0.12); from machine-mediated s1 converts to analytical distance s2 0.58 (s1 0.34, s0 0.08); from s2
+#   over-editing re-flattens finished writing toward mediation s1 0.42 (s2 0.50, s0 0.08).
 B={
-  ( (0.78, 0.30, 0.05),
-    (0.16, 0.58, 0.15),
-    (0.06, 0.12, 0.80) ),
-  ( (0.30, 0.08, 0.10),
-    (0.62, 0.66, 0.42),
-    (0.08, 0.26, 0.48) ),
-  ( (0.68, 0.06, 0.06),
-    (0.24, 0.36, 0.32),
-    (0.08, 0.58, 0.62) )
+  ( (0.72, 0.34, 0.08),
+    (0.20, 0.50, 0.16),
+    (0.08, 0.16, 0.76) ),
+  ( (0.24, 0.16, 0.10),
+    (0.60, 0.58, 0.48),
+    (0.16, 0.26, 0.42) ),
+  ( (0.56, 0.08, 0.08),
+    (0.32, 0.34, 0.42),
+    (0.12, 0.58, 0.50) )
 }
 
-# C: log-preferences over observations o[0..2]; ordering is oral < machine-mediated < analytical.
-C={(-1.9, 0.1, 1.9)}
+# C: log-preferences over o[0..2] with ordering explained in ModelAnnotation.
+C={-1.80, 0.40, 2.30}
 
-# D: prior over initial hidden states s[0..2]; starts mostly in spoken thought as voice-first writing spreads.
-D={(0.66, 0.22, 0.12)}
+# D: prior over initial hidden states s[0..2]; sums to 1.
+D={0.68, 0.20, 0.12}
 
-# E: habit prior over actions u[0..2]; leans toward voice-first dictation before composing or editing.
-E={(0.40, 0.36, 0.24)}
+# E: habit prior over actions u[0..2]; sums to 1.
+E={0.42, 0.36, 0.22}
 
 ## Equations
 
 # Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# where A[o,s] = P(o | s) maps s[0]=spoken thought, s[1]=machine-mediated writing, s[2]=analytically
-# distanced writing to o[0]=oral, o[1]=machine-mediated, o[2]=analytical signals, and B[u,s',s] =
-# P(s_next | s_prev, u) for u[0]=dictate freely, u[1]=let the machine compose, u[2]=step back and edit.
+# where A[o,s] = P(o | s) maps hidden states s[0..2] to observations o[0..2] and B[u,s',s] =
+# P(s_next | s_prev, u) for action slices u[0..2] in action_next_state_previous_state order.
 # Prediction after action u: q(s') = B[u] q(s), and q(o | u) = A q(s') = A B[u] q(s).
-# Bayesian belief update after observing o_t at time t (with u_{t-1} the previous action):
-#   q(s_t) = [ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})) ] / Z,
-# where A[o_t, :] = (A[o_t, s_0], A[o_t, s_1], A[o_t, s_2]) is the likelihood row for observation o_t
-# and ⊙ is elementwise multiplication with the predicted next-state belief.
-# Pragmatic value (expected utility over thought-form signals), substituting C=(-1.9, 0.1, 1.9):
-#   EU(u) = sum_o q(o | u) C[o] = -1.9 q(o0|u) + 0.1 q(o1|u) + 1.9 q(o2|u).
-# Epistemic value (expected state information gain):
-#   IG(u) = I(S'; O) = sum_{s',o} q(s') A[o,s'] log( A[o,s'] / q(o | u) ).
-# One-step negative expected free energy (PyMDP 1.0 sign convention):
-#   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.
-# Policy posterior with policy precision gamma = 16 and E=(0.40, 0.36, 0.24):
-#   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)).
-# Worked evaluation at the prior D=(0.66, 0.22, 0.12) (before the first sampled observation):
-#   u0 dictate:   EU=-0.470, IG=0.272, neg-EFE=-0.198, q(pi=u0)=0.001
-#   u1 compose:   EU=-0.001, IG=0.214, neg-EFE=0.213,  q(pi=u1)=0.847
-#   u2 edit:      EU=-0.189, IG=0.320, neg-EFE=0.131,  q(pi=u2)=0.151
-# At pure hidden states the neg-EFE argmax is stage-matched: u1 at s0 (-0.04 vs -0.51/-0.70),
-# u2 at s1 (1.02 vs 0.05/0.51), and u0 at s2 (1.28 vs 1.07/0.85).
-# Reading: composing is selected from spoken thought for pragmatic EU gain, not because it is the
-# global information maximizer. On the 21x21 simplex grid u0 is IG-maximal at 126 points, u2 at
-# 97, and u1 at only 8 (mean IG 0.23 for u1 versus 0.29 for u0 and 0.30 for u2); at the prior D
-# u2 has higher IG (0.320) than u0 (0.272) and u1 (0.214), yet composing has the best neg-EFE
-# because its EU is near zero rather than negative. Information gain is a modest secondary term
-# that keeps editing attractive (q(pi=u2)=0.151 at D) while EU drives compose-to-edit-to-dictate.
+# Bayesian belief update after observing o_t following previous action u_{t-1}:
+#   q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})), normalized to sum to 1,
+# where A[o_t, :] is the likelihood row for o_t and ⊙ is elementwise multiplication.
+# Pragmatic value with C=(-1.80, 0.40, 2.30), D=(0.68, 0.20, 0.12), E=(0.42, 0.36, 0.22):
+#   EU(u) = sum_o q(o | u) C[o] = -1.8 q(o0|u) + 0.4 q(o1|u) + 2.3 q(o2|u).
+# Epistemic value, expected state information gain:
+#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o,s'] log( A[o,s'] / q(o | u) ).
+# One-step negative expected free energy (PyMDP 1.0 sign convention) and policy posterior:
+#   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic,
+#   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)), u_t ~ q(pi).
+# Mechanism: The three action slices are distinct state-contingent mechanisms; see the B comments above.
+# Exact t=0 and t=1 worked numeric values are generated in evidence/worked_examples/M46.json
+# and the manuscript table; they are not hand-copied into this model file.
 
 ## Time
 
@@ -162,7 +144,8 @@ gamma: 16.0
 
 ## Footer
 
-Voice-to-Writing Thought Loop v3 - remediated Active Inference GNN representation of a16z Big Ideas 2027 idea M46 (Tim Sullivan: "We’re entering the fourth age of orality").
+Voice-to-Writing Thought Loop v4.1 - GNN representation of a16z Big Ideas 2027 idea M46 (Tim Sullivan: "We’re entering the fourth age of orality").
+v4.1 trace-separation revision: sharper asymmetric A, state-contingent B mechanisms, exact C substitution, unique seed-0 trace.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

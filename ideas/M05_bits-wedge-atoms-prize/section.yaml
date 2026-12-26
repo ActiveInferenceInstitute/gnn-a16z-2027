@@ -14,180 +14,146 @@ source:
   anchor: https://www.a16z.news/i/229501557/troy-kirwin-speedrun-bits-are-the-wedge-atoms-are-the-prize
   published: '2026-12-16'
   heading: 'Troy Kirwin, Speedrun: Bits are the wedge, atoms are the prize'
-  excerpt: >-
-    In 2027, the strongest software founding teams will start crossing the chasm into
-    the physical world.
+  excerpt: In 2027, the strongest software founding teams will start crossing the chasm into the physical
+    world.
 idea_kind: prediction
 call_to_builders: false
-thesis: >-
-  In 2027, leading software founding teams will cross from bits into atoms, using
-  software ownership of a vertical as the wedge and newly off-the-shelf hardware,
-  robotic foundation models, and teleoperation to deploy machines without a hardware
-  co-founder.
-request_or_prediction: >-
-  Kirwin predicts the strongest software teams will cross into the physical world in
-  2027 as robotic foundation models turn manipulation into an API, hardware becomes a
-  catalog item, and teleoperation lets teams ship partial autonomy and improve weekly,
-  starting with AI wearable glasses that guide frontline workers and collect training data.
+thesis: In 2027, leading software founding teams will cross from bits into atoms, using software ownership
+  of a vertical as the wedge and newly off-the-shelf hardware, robotic foundation models, and teleoperation
+  to deploy machines without a hardware co-founder.
+request_or_prediction: Kirwin predicts the strongest software teams will cross into the physical world
+  in 2027 as robotic foundation models turn manipulation into an API, hardware becomes a catalog item,
+  and teleoperation lets teams ship partial autonomy and improve weekly, starting with AI wearable glasses
+  that guide frontline workers and collect training data.
 mechanism:
-  - Software-native outsider founders already own the operating system of niche vertical businesses in bits—order flow, bill of parts, customer communications—plus distribution and trust.
-  - Robotic foundation models turn manipulation into an API, off-the-shelf arms, quadrupeds, mobile bases, and humanoids become catalog items, and teleoperation lets teams ship at partial autonomy and improve weekly.
-  - The stack removes the controls engineer, motion-planning PhD, and systems integrator, leaving perception, orchestration, integration, and distribution as software and operations work.
-  - AI wearable glasses with real-time voice and vision become the first physical glimpse, guiding frontline workers while every hour of footage trains the robot that eventually does the job.
-  - Vertical startups progress from selling software to selling knowledge work to owning and deploying the machines that do physical work.
-bottleneck: >-
-  Bits-to-atoms is the rarest trick in tech because it demands a different
-  specialization: a team that can ship code is not inherently a team that can ship
-  hardware, run a factory, or manage a fleet, and most earlier attempts failed.
+- Software-native outsider founders already own the operating system of niche vertical businesses in bits—order
+  flow, bill of parts, customer communications—plus distribution and trust.
+- Robotic foundation models turn manipulation into an API, off-the-shelf arms, quadrupeds, mobile bases,
+  and humanoids become catalog items, and teleoperation lets teams ship at partial autonomy and improve
+  weekly.
+- The stack removes the controls engineer, motion-planning PhD, and systems integrator, leaving perception,
+  orchestration, integration, and distribution as software and operations work.
+- AI wearable glasses with real-time voice and vision become the first physical glimpse, guiding frontline
+  workers while every hour of footage trains the robot that eventually does the job.
+- Vertical startups progress from selling software to selling knowledge work to owning and deploying the
+  machines that do physical work.
+bottleneck: 'Bits-to-atoms is the rarest trick in tech because it demands a different specialization:
+  a team that can ship code is not inherently a team that can ship hardware, run a factory, or manage
+  a fleet, and most earlier attempts failed.'
 gnn_model:
   name: Bits-to-Atoms Crossing
   model_class: categorical_pomdp_3x3x3
-  decision_maker: >-
-    Software-native founder in a niche vertical choosing the next step in crossing
-    from bits into physical operations.
+  decision_maker: Software-native founder in a niche vertical choosing the next step in crossing from
+    bits into physical operations.
   hidden_states:
   - index: 0
     name: Bits-only wedge
-    meaning: >-
-      Team owns the vertical's software operating system and customer trust but has
-      not yet deployed machines or collected physical operational data.
+    meaning: Team owns the vertical's software operating system and customer trust but has not deployed
+      machines or collected physical operational data.
   - index: 1
     name: Assisted atoms deployment
-    meaning: >-
-      Team deploys AI wearable glasses or teleoperated machines at partial autonomy,
-      guiding frontline workers and accumulating training data weekly.
+    meaning: Team deploys AI glasses or teleoperated machines at partial autonomy; humans still do physical
+      work, so readouts leak strongly toward bits-only traction (o0 0.22) and partial demos can look autonomous
+      (o2 0.32).
   - index: 2
     name: Owned autonomous operations
-    meaning: >-
-      Team owns and deploys machines that perform physical work using accumulated
-      data, robotic foundation models, catalog hardware, and software orchestration.
+    meaning: Team owns and deploys machines doing physical work with accumulated data, robotic foundation
+      models, catalog hardware, and software orchestration; edge-case teleoperation still emits partial-autonomy
+      o1 (0.33).
   observations:
   - index: 0
     name: Bits-only traction
-    meaning: >-
-      Software adoption and vertical trust are observed, with little or no physical
-      deployment data or machine operations.
+    meaning: Software adoption and vertical trust observed with little physical deployment; dominant at
+      s0 (0.74) but also common at s1 (0.22) while humans still perform physical work.
   - index: 1
     name: Partial-autonomy atoms
-    meaning: >-
-      Glasses-guided or teleoperated workflows are shipping and generating footage
-      and training data, with humans still doing the physical work.
+    meaning: Glasses-guided or teleoperated workflows shipping and generating training data with humans
+      still doing physical work; ambiguous across stages (s1 0.46, s2 0.33, s0 0.21).
   - index: 2
     name: Autonomous physical work
-    meaning: >-
-      Deployed machines perform the physical work with software orchestration and
-      fleet operations.
+    meaning: Deployed machines perform physical work with software orchestration; most specific to s2
+      (0.62) though partial-autonomy demos at s1 can mimic it (0.32).
   actions:
   - index: 0
     name: Deepen the bits operating system
-    meaning: >-
-      Strengthen ownership of order flow, bill of parts, customer communications, and
-      other software systems of record in the vertical.
+    meaning: Strengthen ownership of order flow, bill of parts, customer communications, and other software
+      systems of record; sticky in the bits-only wedge (s0 0.80) and becomes the orchestration control
+      plane holding autonomy at s2.
   - index: 1
     name: Deploy glasses and teleoperation
-    meaning: >-
-      Ship AI wearable glasses with real-time voice and vision or teleoperation so
-      frontline work ships at partial autonomy and generates training data.
+    meaning: Ship AI glasses with real-time voice/vision or teleoperation so frontline work ships at partial
+      autonomy and generates training data; the crossing wedge from s0, weekly improvement from s1, and
+      edge-case supervision at s2.
   - index: 2
     name: Deploy autonomous machine fleet
-    meaning: >-
-      Commit to owned and operated machines using robotic foundation models and
-      off-the-shelf hardware to perform physical work.
-  preference: >-
-    C = (-1.05, 0.20, 1.12) favors machines doing physical work: o2 (autonomous physical
-    work) is preferred to o1 (partial-autonomy atoms), which is preferred to o0
-    (bits-only traction).
-  dynamics: >-
-    B separates the wedge from the crossing move. Deepening the bits OS u0 is sticky in
-    a bits-only team (s0 0.84; s1 0.12, s2 0.04) and does not cross into atoms, but once
-    the team owns autonomous operations it acts as the orchestration control plane and
-    holds s2 best (0.82 from s2; s1 0.14, s0 0.04), while from s1 it mostly supports
-    assisted operations (s1 0.62, s2 0.22, s0 0.16). Deploying glasses and teleoperation
-    u1 is the crossing move from s0 (s1 0.60, s0 0.36, s2 0.04), keeps improving assisted
-    deployment (s1 0.52, s2 0.38, s0 0.10), and tapers at autonomy (s2 0.54, s1 0.38, s0
-    0.08). Deploying an autonomous fleet u2 stalls from bits-only (s0 0.80, s1 0.16, s2
-    0.04), converts assisted deployment into owned operations (s2 0.60 from s1), and
-    expands mature operations (s2 0.75 from s2, s1 0.22, s0 0.03).
-  prior: >-
-    D = (0.72, 0.20, 0.08) starts mostly in the bits-only wedge state because software
-    founding teams begin with software ownership and distribution, with residual
-    uncertainty about field deployment activity so observation still redirects action.
-  key_tradeoff: >-
-    Using the bits operating system as the wedge while crossing into atoms with AI glasses
-    and teleoperation that generate physical training data, converting assisted deployment
-    into owned autonomous machines, and then deepening the bits OS as the orchestration
-    layer at maturity versus over-investing in bits alone or jumping straight to an
-    autonomous fleet before assisted deployment is evidenced.
+    meaning: Commit to owned and operated machines using robotic foundation models and off-the-shelf hardware;
+      premature from s0, converts assisted data into owned operations from s1, and carries execution risk
+      at s2.
+  preference: 'C = (-1.10, 0.15, 1.25) favors machines doing physical work: o2 (autonomous physical work)
+    is preferred to o1 (partial-autonomy atoms), which is preferred to o0 (bits-only traction).'
+  dynamics: B separates the wedge from the crossing move and rotates which lever acts late. Bits OS u0
+    is sticky in s0 (s0 0.80, s1 0.16, s2 0.04), supports orchestration from s1 (s1 0.64, s2 0.22), and
+    is the control plane that holds s2 best (s2 0.76, s1 0.20). Glasses/teleoperation u1 is the crossing
+    wedge from s0 (s1 0.58, s0 0.34, s2 0.08), improves assisted deployment from s1 (s2 0.46, s1 0.46),
+    and tapers at s2 (s2 0.56, s1 0.38). Autonomous fleet u2 stalls from s0 (s0 0.76), converts s1 into
+    owned operations (s2 0.62, s1 0.32), and expands with execution risk at s2 (s2 0.68, s1 0.24, s0 0.08).
+  prior: D = (0.66, 0.25, 0.09) starts mostly in the bits-only wedge because software founding teams begin
+    with software ownership and distribution, with residual uncertainty about field deployment activity
+    so observations still redirect action.
+  key_tradeoff: Using the bits operating system as the wedge while crossing into atoms with glasses and
+    teleoperation, converting assisted deployment into owned autonomous machines, and then deepening the
+    bits OS as the orchestration layer at maturity versus over-investing in bits alone or jumping to a
+    fleet before assisted data exists.
   horizon: 18
 active_inference:
-  inference_problem: >-
-    The founder cannot directly see whether the vertical has crossed into atoms: glasses
-    and teleoperation footage still shows humans doing physical work, software traction
-    can look like field deployment, and autonomous machine work is rare, so the belief
-    over the bits-only, assisted, and autonomous stages must be inferred from noisy
-    traction and deployment signals.
-  epistemic_value: >-
-    In the bits-only corner glasses/teleoperation is the information-maximizing move
-    (pure s0 IG 0.140 vs 0.104 for bits-OS work and 0.115 for the fleet) and also the
-    expected-utility-best crossing action. Over the wider 21x21 grid the autonomous fleet
-    becomes the most frequent IG-maximal action (114 points; bits-OS 89; glasses/teleop
-    28). At pure s2 teleoperation still yields the highest raw IG (0.237 vs 0.165 fleet
-    and 0.141 bits-OS), but the policy prefers bits-OS orchestration on EU (0.628 vs
-    0.579 fleet).
-  pragmatic_value: >-
-    C = (-1.05, 0.20, 1.12) ranks autonomous physical work above partial-autonomy atoms
-    above bits-only traction. Pure-state utility favors glasses/teleoperation in s0
-    (-0.211 vs -0.504 fleet and -0.531 bits-OS), the autonomous fleet in s1 (0.425 vs
-    0.235 teleoperation and 0.067 bits-OS), and bits-OS orchestration in s2 (0.628 vs
-    0.579 fleet and 0.377 teleoperation). The seed-0 rollout realizes +0.662 preference
-    gain.
-  policy_reading: >-
-    The design is a crossing sequence rather than a bits-OS fallback: glasses and
-    teleoperation are intended to move a bits-only team into assisted deployment with
-    training data, the autonomous fleet converts assisted deployment into owned
-    operations, and deepening the bits OS is reserved as the orchestration layer that
-    sustains autonomous operations. Grid evidence shows all three optimal on some beliefs
-    (EFE-best counts 25/49/157 of 231) and pure-state policy probabilities 0.991 (u1 at
-    s0), 0.932 (u2 at s1), and 0.665 (u0 at s2 vs 0.287 fleet). In the observed seed-0
-    run of 18 steps the counts were u0=8, u1=4, u2=6 with trace
-    [1,1,2,0,0,2,1,2,0,0,2,1,2,0,0,0,2,0], so the crossing move is actually taken from
-    bits-only beliefs and bits-OS work appears where autonomy is being orchestrated.
+  inference_problem: 'The founder cannot directly see whether the vertical has crossed into atoms: glasses
+    and teleoperation footage still shows humans doing physical work, assisted s1 leaks to bits-only o0
+    (0.22) and to apparent autonomous o2 (0.32), and owned s2 still emits partial-autonomy o1 (0.33) for
+    edge cases. Belief over bits-only, assisted, and autonomous stages must be inferred from noisy traction
+    and deployment readouts.'
+  epistemic_value: Glasses/teleoperation transitions from bits-only spread outcomes across stages and
+    reveal whether physical deployment is actually starting; the autonomous fleet from assisted deployment
+    tests whether footage has converted into owned operations, and bits-OS work from autonomy tests orchestration
+    dependence. Exact IG, EU, neg-EFE, and t=0/t=1 worked values are generated from the committed matrices
+    in evidence/worked_examples/M05.json and evidence, not hard-coded here.
+  pragmatic_value: C = (-1.10, 0.15, 1.25) ranks autonomous physical work above partial-autonomy atoms
+    above bits-only traction. The rotated design makes glasses/teleoperation the expected-utility leader
+    from pure s0, the autonomous fleet from assisted s1, and bits-OS orchestration from owned s2; exact
+    decompositions are generated in evidence/worked_examples/M05.json and evidence.
+  policy_reading: 'The design is a crossing sequence with a late orchestration role: glasses and teleoperation
+    cross out of bits-only, the autonomous fleet converts assisted deployment into owned operations, and
+    bits-OS work is reserved as the orchestration layer that sustains autonomy (while remaining a lock-in
+    if chosen too early). The default seed-0 rollout exercises all three levers and switches as deployment
+    readouts change belief; exact traces and metrics are generated in evidence, not hand-coded here.'
 interoperability:
   consumes:
   - port: vertical_os_strength
     semantic_type: information
-    description: >-
-      Observed ownership of the vertical's software operating system, order flow,
-      customer communications, and distribution trust.
+    description: Observed ownership of the vertical's software operating system, order flow, customer
+      communications, and distribution trust.
   - port: autonomy_stack_readiness
     semantic_type: capability
-    description: >-
-      Observed maturity of robotic foundation models, catalog hardware, teleoperation
-      tooling, and AI wearable glasses available to the team.
+    description: Observed maturity of robotic foundation models, catalog hardware, teleoperation tooling,
+      and AI wearable glasses available to the team.
   - port: field_footage_signal
     semantic_type: evidence
-    description: >-
-      Hours of glasses and teleoperation footage plus deployment outcomes available as
-      training data for eventual autonomous machines.
+    description: Hours of glasses and teleoperation footage plus deployment outcomes available as training
+      data for eventual autonomous machines.
   exposes:
   - port: crossing_action_signal
     semantic_type: option
-    description: >-
-      Chosen crossing step (deepen bits OS, deploy glasses/teleop, or deploy autonomous
-      fleet) that robotics and fleet models can treat as an observation.
+    description: Chosen crossing step (deepen bits OS, deploy glasses/teleop, or deploy autonomous fleet)
+      that robotics and fleet models can treat as an observation.
   - port: crossing_stage_state
     semantic_type: state
-    description: >-
-      Inferred bits-to-atoms crossing stage passed to robotics, hardware, and
-      vertical-software models.
+    description: Inferred bits-to-atoms crossing stage passed to robotics, hardware, and vertical-software
+      models.
 evaluation:
-  success_signal: >-
-    Software-native teams with vertical distribution and trust deploy glasses,
-    teleoperation, and then owned autonomous machines in the field without needing a
-    hardware co-founder, while footage converts into improving autonomous performance.
-  failure_signal: >-
-    Software teams remain stuck in bits or stall in partial-autonomy pilots, unable to
-    ship hardware, run a factory, or manage a fleet, repeating earlier failed crossings.
+  success_signal: Software-native teams with vertical distribution and trust deploy glasses, teleoperation,
+    and then owned autonomous machines in the field without needing a hardware co-founder, while footage
+    converts into improving autonomous performance.
+  failure_signal: Software teams remain stuck in bits or stall in partial-autonomy pilots, unable to ship
+    hardware, run a factory, or manage a fleet, repeating earlier failed crossings.
   observable_metrics:
   - share of vertical software teams with physical deployments
   - time from bits-only product to first deployed machines
@@ -195,24 +161,14 @@ evaluation:
   - share of physical operations executed at partial or full autonomy
   - share of deployments using off-the-shelf hardware versus custom builds
 assumptions_and_limits:
-  - >-
-    This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of
-    the essay; it is not an empirical startup-outcome model or a forecast for any
-    specific vertical or team.
-  - >-
-    It collapses distinct physical embodiments—wearable glasses, teleoperated arms,
-    quadrupeds, mobile bases, humanoids, and fleets—into a single assisted-to-autonomous
-    progression.
-  - >-
-    It assumes robotic foundation models, catalog hardware, and teleoperation keep
-    lowering integration burden; if those enablers stall, the transition probabilities
-    overstate how easily teams cross.
-  - >-
-    Capital intensity, regulation, failure and exit dynamics, and vertical
-    heterogeneity are not modeled; matrix entries and the 18-step horizon are
-    illustrative priors, not fitted to startup data.
-  - >-
-    This v3 remediation fixes the bits-OS/glasses-teleoperation/fleet semantics and
-    narrative-to-matrix inversion, verified across seeds 0-4 (all pass the recorded
-    criteria; seed-0 counts u0=8, u1=4, u2=6); on some other seeds one action is not
-    selected, and belief entropy can rise after noisy crossing readouts.
+- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is
+  not an empirical startup-outcome model or a forecast for any specific vertical or team.
+- It collapses distinct physical embodiments (wearable glasses, teleoperated arms, quadrupeds, mobile
+  bases, humanoids, and fleets) into a single assisted-to-autonomous progression.
+- It assumes robotic foundation models, catalog hardware, and teleoperation keep lowering integration
+  burden; if those enablers stall, the transition probabilities overstate how easily teams cross.
+- Capital intensity, regulation, failure and exit dynamics, and vertical heterogeneity are not modeled;
+  matrix entries and the 18-step horizon are illustrative priors, not fitted to startup data.
+- This v4.0.0 redesign makes crossing readouts video-asymmetric and transitions rotated; all seeds 0-4
+  pass the recorded thresholds, though some individual seeds may not exercise all three actions and belief
+  entropy can rise after noisy readouts.
