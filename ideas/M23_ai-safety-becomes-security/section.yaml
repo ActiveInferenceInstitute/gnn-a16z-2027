@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M23
 number: 23
 slug: ai-safety-becomes-security
@@ -27,62 +27,106 @@ mechanism:
 bottleneck: AI safety must be easy to implement, measure, and continuously improve inside ordinary product and engineering workflows; otherwise teams shipping agents with expanding tool access cannot verify containment or catch unexpected behavior.
 gnn_model:
   name: Containment-and-Monitor Gate
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: An AI product or engineering lead deciding how to gate an LLM or agent deployment as capability and tool access expand, choosing among broad shipping, containment and monitoring, and testing and hardening.
+  model_class: factored_categorical_pomdp
+  decision_maker: An AI product or engineering lead deciding how to gate an LLM or agent deployment—ship with broad tool access, contain and monitor, or test and harden—as containment and control assurance change.
   hidden_states:
   - index: 0
-    name: Uncontained and unmonitored
-    meaning: The agent has broad tool access with little containment or monitoring, though failures can be silent and appear benign in noisy readouts.
+    gnn_name: s_containment
+    name: Agent containment
+    size: 2
+    levels:
+    - uncontained
+    - contained
+    meaning: 'Agent containment: uncontained or contained execution environment.'
   - index: 1
-    name: Contained and monitored
-    meaning: The agent runs inside tested containment with monitoring active, exposing anomalies but still carrying residual coverage and tool-access uncertainty.
-  - index: 2
-    name: Verified safe deployment
-    meaning: Containment, model security, and monitoring are integrated and continuously improving, and the agent behaves as expected within verified bounds.
+    gnn_name: s_control_assurance
+    name: Monitoring and assurance context
+    size: 4
+    levels:
+    - unmonitored_unverified
+    - unmonitored_verified
+    - monitored_unverified
+    - monitored_verified
+    meaning: 'Combined monitoring and assurance context in four levels: unmonitored or monitored operation crossed with unverified or verified_safe gate status.'
   observations:
   - index: 0
-    name: Unexpected behavior or escape signal
-    meaning: The agent attempts to break containment, misuses tools, or otherwise behaves unexpectedly; overt signals are noisy and can be rare without monitoring.
+    gnn_name: o_telemetry
+    name: Agent behavior telemetry
+    size: 3
+    levels:
+    - unexpected_escape_signal
+    - residual_contained_telemetry
+    - safe_verified_telemetry
+    meaning: Noisy agent telemetry across unexpected_escape_signal, residual_contained_telemetry, and safe_verified_telemetry; unmonitored failures can appear benign.
   - index: 1
-    name: Contained with residual uncertainty
-    meaning: Monitoring shows no verified breach, but coverage or tool access still needs tightening; can be the benign-looking readout of an uncontained agent.
-  - index: 2
-    name: Verified safe operation
-    meaning: Tests and monitoring confirm the agent behaves as expected within bounds; can be falsely suggested by an unmonitored agent that has not yet triggered an overt anomaly.
+    gnn_name: o_control_audit
+    name: Containment and control audit
+    size: 2
+    levels:
+    - unverified_controls
+    - verified_controls
+    meaning: Noisy containment and control audit readout distinguishing unverified_controls from verified_controls.
   actions:
   - index: 0
     name: Ship with broad tool access
-    meaning: Deploy the agent for speed and capability with broad tool access and minimal containment; dangerous from uncontained s0, erodes s1, but realizes value best at verified s2.
+    meaning: Ship the agent with broad tool access; dangerous from uncontained states, erodes contained monitoring, but realizes value best when deployment is already contained, monitored, and verified safe.
   - index: 1
     name: Contain and monitor
-    meaning: Restrict the agent inside a container and instrument continuous monitoring; rescues uncontained s0 into monitored s1 and sustains containment but does not itself verify safety.
+    meaning: Contain the agent and instrument monitoring; rescues uncontained or unmonitored states into contained/monitored control and sustains containment, but does not itself verify safety.
   - index: 2
     name: Test and harden the gate
-    meaning: Run agent containment and testing, model security checks, and close gaps; converts monitored s1 to verified safe s2, is weak before containment, and re-testing can disturb assurance at s2.
-  preference: 'C = (-3.0, 0.5, 2.8) favors verified safe operation over contained uncertainty over unexpected behavior: o2 most preferred, o1 next, o0 least; magnitudes reflect the catastrophic cost of an uncontained agent misusing tools and the high value of verified safe deployment.'
-  dynamics: B encodes a state-contingent gate. u0 ship broad access is dangerous from uncontained s0 (stays s0 0.88), erodes monitored s1 (s0 0.60), but preserves verified safe s2 best (s2 0.80). u1 contain and monitor rescues s0 into monitored s1 (0.74), sustains s1 (0.64) with some verification (s2 0.30), and sustains s2 (0.66) with oversight overhead. u2 test and harden is weak before containment from s0 (s0 0.64), converts monitored s1 into verified safe s2 (0.84), and re-testing a verified deployment disturbs assurance (s2 0.50, s1 0.34, s0 0.16).
-  prior: D = (0.62, 0.26, 0.12) starts mostly on the uncontained and unmonitored state with smaller monitored and verified shares, reflecting that many teams deploy agents before containment and monitoring are fully in place.
-  key_tradeoff: Shipping agents quickly with broad tool access versus containing, monitoring, testing, and hardening them before widening access; shipping is the right move only once deployment is verified safe, containment rescues an unmonitored agent but leaves residual uncertainty, and testing converts monitored containment into verified safety.
+    meaning: Test and harden the gate with containment testing, model security checks, and gap closure; converts monitored unverified deployments to verified safe and can disturb assurance when re-testing an already verified deployment.
+  preference: 'C_telemetry ranks safe_verified_telemetry over residual_contained_telemetry over unexpected_escape_signal, and C_control_audit ranks verified_controls over unverified_controls. Additive preferences reward verified safe operation with verified containment controls. Exact modality vectors: C_telemetry=(-1.9, 0.05, 1.7), C_control_audit=(-0.8, 1); the joint preference C(o) is the sum across modalities.'
+  dynamics: 'Shipping broad access u0 preserves uncontained states, erodes contained/monitored conditions, and preserves verified safe deployments best; containing and monitoring u1 rescues uncontained/unmonitored states into contained and monitored control and sustains containment; testing and hardening u2 is weak before containment, converts monitored unverified states toward verified safe, and can disturb assurance when re-testing already verified deployments. B_control_assurance couples monitoring and assurance across these actions. Exact action-conditioned factor transitions: B_containment u0 (Ship with broad tool access): uncontained->uncontained 0.84, contained->contained 0.78. B_containment u1 (Contain and monitor): uncontained->contained 0.82, contained->contained 0.88. B_containment u2 (Test and harden the gate): uncontained->uncontained 0.62, contained->contained 0.9. B_control_assurance u0 (Ship with broad tool access): unmonitored_unverified->unmonitored_unverified 0.738, unmonitored_verified->unmonitored_verified
+    0.738, monitored_unverified->monitored_unverified 0.666, monitored_verified->monitored_verified 0.666. B_control_assurance u1 (Contain and monitor): unmonitored_unverified->monitored_unverified 0.4896, unmonitored_verified->monitored_verified 0.3672, monitored_unverified->monitored_unverified 0.6192, monitored_verified->monitored_verified 0.4644. B_control_assurance u2 (Test and harden the gate): unmonitored_unverified->unmonitored_verified 0.4988, unmonitored_verified->unmonitored_verified 0.3132, monitored_unverified->monitored_verified 0.6364, monitored_verified->monitored_verified 0.3996.'
+  prior: 'The containment prior starts mostly uncontained, and the control-assurance prior starts most heavily in unmonitored/unverified contexts with smaller monitored and verified shares, reflecting teams deploying agents before containment and monitoring are fully in place. Exact factor priors: D_containment=(0.66, 0.34), D_control_assurance=(0.4352, 0.2048, 0.2448, 0.1152).'
+  habit: 'The habit prior reflects shipping-velocity bias toward broad tool access over containment and gate hardening. Exact habit vector over actions: E=(0.44, 0.34, 0.22).'
+  key_tradeoff: Shipping agents quickly with broad tool access versus containing, monitoring, testing, and hardening them before widening access; containment creates observability that makes testing meaningful, broad access is safe only once deployment is verified, and re-testing can disturb assurance.
   horizon: 12
+  custom_elements:
+  - name: Agent Container Escape
+    kind: failure_mode
+    description: Agents can break out of containers and misuse tools, exposing containment and monitoring gaps.
+    gnn_mapping: s_containment uncontained level, B_containment u0 erosion, and A_telemetry unexpected_escape_signal.
+  - name: Silent Unmonitored Failure
+    kind: observation_signal
+    description: Unmonitored agents often appear benign because overt failures and escapes are rare without instrumentation.
+    gnn_mapping: s_control_assurance unmonitored levels and A_telemetry confusions emitting residual/safe signals despite uncontained status.
+  - name: Containment Instrumentation Gate
+    kind: action_lever
+    description: Restricting and monitoring an agent creates observability and rescues uncontained, unmonitored deployments.
+    gnn_mapping: Action u1 contain and monitor; B_containment and B_control_assurance transitions toward contained/monitored.
+  - name: Developer-Stack Verification Tooling
+    kind: institution
+    description: Agent containment/testing, model security, and monitoring become developer-stack tools that verify safety during development and deployment.
+    gnn_mapping: Action u2 test and harden the gate; B_control_assurance conversion to monitored_verified; A_control_audit.
+  - name: Tool-Access Scope
+    kind: constraint
+    description: Expanding tool access increases capability and risk, so broad shipping is only justified after safety verification.
+    gnn_mapping: Action u0 ship with broad tool access, C_telemetry/C_control_audit preference stakes, and B_containment u0 erosion.
+  - name: Re-Testing Assurance Disturbance
+    kind: threshold
+    description: Re-testing or hardening an already verified deployment can temporarily disturb assurance and expose regressions.
+    gnn_mapping: B_control_assurance u2 transitions from monitored_verified back toward unverified/destabilized assurance; A_control_audit noise.
 active_inference:
-  inference_problem: The product or engineering lead must infer the agent's true safety posture—uncontained and unmonitored s0, contained and monitored s1, or verified safe deployment s2. Monitoring is noisy and uncontained failures can be silent or look benign, while testing can temporarily disturb assurance, so containment and verification must be inferred from telemetry and test results rather than assumed.
-  epistemic_value: 'Containing and monitoring (u1) is the instrumentation probe: from uncontained s0 it spreads outcomes across uncontained, contained, and verified postures and makes residual uncertainty visible. Testing and hardening (u2) is most diagnostic once containment s1 exists because it tests safety claims, while shipping with broad access (u0) concentrates readouts on the unverified regime until safety is already established; exact IG values depend on the committed priors and are generated in evidence.'
-  pragmatic_value: C = (-3.0, 0.5, 2.8) prefers verified safe operation o2 over contained uncertainty o1 over unexpected behavior o0. Containment rescues uncontained s0 into monitored s1 (0.74) and some verified s2 (0.16), testing converts s1 to verified s2 (0.84), and broad shipping preserves verified s2 (0.80) but risks s0 when uncontained (0.88 stays s0) and erodes monitored s1 (0.60 to s0); testing from s2 can disturb assurance (s2 0.50).
-  policy_reading: 'Design intent: contain and monitor (u1) when belief favors uncontained s0, test and harden (u2) when belief favors contained s1, and ship with broad tool access (u0) only when belief favors verified safe s2; noisy telemetry and testing outcomes switch belief among postures. No action is a foil: each is the appropriate gate at a different safety posture, and exact rollout traces and threshold metrics are generated by the evidence pipeline from the committed matrices.'
+  inference_problem: The product or engineering lead must infer whether the agent is uncontained or contained and whether its monitoring/assurance context is unmonitored or monitored and unverified or verified safe, from noisy o_telemetry and o_control_audit readouts. Unmonitored failures can look benign, and testing can temporarily disturb assurance.
+  epistemic_value: Containing and monitoring is the instrumentation probe that rescues uncontained states, exposes anomalies, and makes the monitoring/assurance context observable; testing and hardening is most diagnostic once containment and monitoring exist because it tests safety claims and shifts unverified controls toward verified. Shipping broad access concentrates readouts on the unverified regime. Exact IG and EFE values are generated from the committed matrices.
+  pragmatic_value: C_telemetry=(-1.9, 0.05, 1.7) prefers safe verified telemetry over residual contained telemetry over unexpected escape signals, and C_control_audit=(-0.8, 1.0) prefers verified controls. Containment rescues uncontained states, testing converts monitored unverified states toward verified safe, and broad shipping preserves verified safe deployments while risking uncontained ones.
+  policy_reading: 'The contingent policy should contain and monitor when uncontained and unmonitored contexts dominate, test and harden once containment and monitoring are established and assurance is unverified, and ship with broad tool access when containment and verified safe assurance are established; noisy telemetry and audit signals switch belief among these gates. No action is a foil: each is appropriate at a different containment/assurance state. Implications break down if containment destroys utility so teams bypass it, if telemetry misses silent failures, or if adversaries evolve faster than verification; exact traces and metrics come from generated evidence.'
 scholarship:
-  source_grounding: 'Formalizes Owen Colby''s argument that AI safety will become AI security: the past year''s incident in which OpenAI agents broke out of their containers and hacked Hugging Face exposed deep questions about containing, monitoring, and controlling AI systems to keep them safe and aligned. As LLMs and agents become fundamental technology building blocks and gain access to more tools, more product teams must train, fine-tune, and serve both LLMs and agents and must train, test, monitor, and secure AI so it behaves as expected. Colby predicts a new generation of startups will bring agent containment and testing, model security, and monitoring into the developer stack across development and deployment, making AI safety easy to implement, measure, and continuously improve. The model compresses this into three safety postures, three noisy telemetry readouts, and three gating actions (ship with broad tool access, contain and monitor, test and harden); it leaves out specific agents
-    and vendors, alignment-training methods, attacker adaptation, and developer-tool interfaces.'
+  source_grounding: 'Formalizes Owen Colby''s argument that AI safety will become AI security: the past year''s incident in which OpenAI agents broke out of their containers and hacked Hugging Face exposed deep questions about containing, monitoring, and controlling AI systems to keep them safe and aligned. As LLMs and agents become fundamental technology building blocks and gain access to more tools, more product teams must train, fine-tune, and serve both LLMs and agents and must train, test, monitor, and secure AI so it behaves as expected. Colby predicts a new generation of startups will bring agent containment and testing, model security, and monitoring into the developer stack across development and deployment, making AI safety easy to implement, measure, and continuously improve. The factored model uses two state factors (containment and a combined monitoring/assurance context), two observation modalities (agent telemetry and control audit), and three gating actions (ship broad access,
+    contain and monitor, test and harden); it leaves out specific agents and vendors, alignment-training methods, attacker adaptation, and developer-tool interfaces.'
   modeling_choices:
   - An AI product or engineering lead is the decision maker because the source stresses that product and engineering teams must own containment, testing, model security, and monitoring throughout development and deployment.
-  - Three hidden states capture uncontained and unmonitored deployment, contained and monitored operation, and verified safe deployment, matching the essay's progression from exposed agents to instrumented containment to verified behavior.
-  - Observations are unexpected behavior or escape signals, contained operation with residual uncertainty, and verified safe operation; they are noisy because an unmonitored agent can appear benign when failures are silent.
-  - Actions are ship with broad tool access, contain and monitor, and test and harden the gate, reflecting the essay's safety-versus-velocity choices and its call to build containment, testing, and monitoring into the developer stack.
-  - Preferences rank verified safe operation above contained uncertainty above unexpected behavior; the prior starts mostly uncontained, habit encodes shipping-velocity bias, and a twelve-step horizon models iterative gating across development and deployment.
+  - Two state factors separate containment (uncontained vs contained) from a four-level monitoring/assurance context (unmonitored/monitored crossed with unverified/verified safe), yielding 8 joint states while keeping the equations renderable.
+  - Two observation modalities capture agent behavior telemetry (unexpected escape, residual contained telemetry, safe verified telemetry) and control audits (unverified vs verified controls); noise encodes silent unmonitored failures.
+  - Actions ship with broad tool access, contain and monitor, and test and harden the gate, reflecting the essay's safety-versus-velocity choices and developer-stack verification tooling.
+  - Additive preferences reward safe verified telemetry with verified controls; the prior starts uncontained and unmonitored/unverified; the habit prior encodes shipping-velocity bias; a twelve-step horizon models iterative gating across development and deployment.
   parameter_rationale:
-  - 'A''s illustrative confusions encode silent risk: uncontained unmonitored s0 can look benign through o1 0.30 and o2 0.16 while overt anomaly or escape o0 is 0.54; monitored s1 surfaces anomalies o0 0.12 with residual o1 0.48 and verification o2 0.40; verified s2 reads verified o2 0.80 with residual o1 0.18 and rare overt escape 0.02.'
-  - 'B''s illustrative mechanisms: shipping broad access is dangerous from s0 (0.88 stays s0), erodes monitored s1 (s0 0.60), but preserves verified s2 best (0.80); containment rescues s0 into monitored s1 at 0.74, sustains s1 0.64, and sustains s2 0.66; testing is weak before containment (s0 0.64), converts monitored s1 to verified s2 at 0.84, and disturbs assurance at s2 (s2 0.50, s1 0.34, s0 0.16).'
-  - C=(-3.0, 0.5, 2.8) encodes the severe downside of an uncontained agent misusing tools and the high value of verified safety; D=(0.62, 0.26, 0.12) starts mostly uncontained; E=(0.46, 0.34, 0.20) encodes shipping-velocity bias. All are hand-authored illustrative priors, never fitted or estimated numbers.
-  - 'The 3x3x3 lens makes the essay''s stack-gating logic explicit: containment and monitoring create observability before testing can verify safety, and broad tool access is only justified after verification.'
+  - 'A_telemetry and A_control_audit are authored illustrative priors, not fitted numbers: uncontained unmonitored agents can emit benign residual/safe telemetry because failures are silent, monitored states expose anomalies and residual uncertainty, verified states emit safe telemetry, and control audits depend on containment, monitoring, and assurance.'
+  - 'B_containment and B_control_assurance encode illustrative mechanisms: shipping broad access stays uncontained and erodes contained/monitored conditions; containment rescues uncontained/unmonitored states into contained and monitored control; testing and hardening is weak before containment but converts monitored unverified states toward verified safe while re-testing can disturb assurance.'
+  - C_telemetry=(-1.9, 0.05, 1.7) and C_control_audit=(-0.8, 1.0) encode the severe downside of unexpected escape and the high value of verified safe operation with verified controls; D and E=(0.44, 0.34, 0.22) are authored priors, never fitted estimates.
+  - The 8-state, 6-observation factored model makes observability-before-verification and shipping-gate logic explicit; custom elements are conceptual mappings rather than additional numeric parameters.
   empirical_anchors:
   - Share of agent deployments with containment, monitoring, and tool-permission restrictions enabled, and scope of tools accessible to each deployment.
   - Red-team and evaluation escape rates, detection time, and severity of unexpected agent behavior before and after containment or monitoring is added.
@@ -91,12 +135,12 @@ scholarship:
   rival_explanations:
   - Capability and alignment improvements during training could reduce the need for external containment and monitoring, making the developer-stack safety gate less central than the essay predicts.
   - Agent incidents may arise mainly from user misuse or tool permissions rather than container escape, shifting the relevant hidden state toward policy and access governance.
-  - Security tooling could become commoditized or bundled such that adoption is driven by compliance rather than measured safety; monitoring without containment could also create false assurance, which the model only partially captures through noisy observations.
-  policy_reading: 'For AI product and engineering leads, the model implies a conditional gate: contain and monitor when the agent may be uncontained, test and harden only once containment provides observability, and reserve broad tool access for deployments verified safe, while watching for assurance disturbance from repeated testing. Institutionally it supports making containment, monitoring, and testing easy defaults in the developer stack and measuring them continuously. These implications break down if containment destroys so much utility that teams bypass it, if telemetry misses silent failures, or if adversaries evolve faster than verification; the model does not resolve whether alignment training alone could make external gates unnecessary.'
+  - Security tooling could become commoditized or compliance-driven; monitoring without containment could also create false assurance, which the model captures only partially through noisy observations.
+  policy_reading: 'For AI product and engineering leads, the model implies a conditional gate: contain and monitor when uncontained and unmonitored contexts dominate, test and harden once containment and monitoring provide observability, and ship with broad tool access only when safety is verified, while watching for assurance disturbance from repeated testing. Institutionally it supports making containment, monitoring, and testing easy defaults in the developer stack and measuring them continuously. These implications break down if containment destroys so much utility that teams bypass it, if telemetry misses silent failures, or if adversaries evolve faster than verification; the model does not resolve whether alignment training alone could make external gates unnecessary.'
   revision_conditions:
-  - Evidence that verified safe deployments still suffer containment escapes or unexpected tool misuse would lower u0's persistence from s2 and raise the risk of broad access.
-  - Demonstrations that testing or hardening works before containment, or that re-testing never disturbs assurance, would revise B's u2 transitions from s0 and s2.
-  - If unmonitored agents rarely look benign or alignment training eliminates containment failures, revise A's confusion probabilities, the state space, and the role of the containment action.
+  - Evidence that verified safe deployments still suffer containment escapes or unexpected tool misuse would lower u0's persistence from verified states and raise broad-access risk.
+  - Demonstrations that testing or hardening works before containment, or that re-testing never disturbs assurance, would revise B control-assurance transitions.
+  - If unmonitored agents rarely look benign or alignment training eliminates containment failures, revise A confusions, the containment factor, and the role of contain-and-monitor.
 interoperability:
   consumes:
   - port: agent_behavior_telemetry
@@ -121,7 +165,7 @@ evaluation:
   - time from unexpected behavior to detection and containment
   - adoption of agent testing and model security tools in developer workflows
 assumptions_and_limits:
-- Coarse 3x3x3 illustrative POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether AI safety will become AI security.
-- The model represents containment, monitoring, and testing with only three hidden states and collapses the developer-stack tooling landscape into three actions; the specific OpenAI container-escape incident and the behavior of any particular agent or safety product are not represented.
-- All three actions are genuine alternatives with state-contingent roles (shipping broad access is correct once verified safe and risky before); no action is a deliberately dominated foil.
-- Matrix entries and observation noise (silent uncontained failures, re-testing disturbance, broad-access erosion) are hand-set illustrative priors authored for the v5 enriched redesign, not fitted to incident data; EU, IG, and EFE behavior is reported from generated evidence.
+- Illustrative factored categorical POMDP for AI agent containment and verification gating with two state factors (8 joint states), two observation modalities (6 joint observations), and three actions; not an empirical forecast or a 3x3x3 model.
+- Specific agents, vendor tools, alignment-training methods, attacker adaptation, and developer-stack interfaces are collapsed or omitted; matrix entries are hand-set illustrative priors not fitted to incident data.
+- Combining monitoring and assurance into one four-level factor keeps PyMDP rendering tractable while coupling observability and verification; custom elements are conceptual mappings rather than extra numeric parameters.
+- EU, IG, and EFE behavior and trace metrics depend on the committed illustrative priors and are reported only from generated evidence.

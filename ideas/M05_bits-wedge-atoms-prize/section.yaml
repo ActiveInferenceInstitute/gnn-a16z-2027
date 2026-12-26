@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M05
 number: 5
 slug: bits-wedge-atoms-prize
@@ -14,150 +14,211 @@ source:
   anchor: https://www.a16z.news/i/229501557/troy-kirwin-speedrun-bits-are-the-wedge-atoms-are-the-prize
   published: '2026-12-16'
   heading: 'Troy Kirwin, Speedrun: Bits are the wedge, atoms are the prize'
-  excerpt: In 2027, the strongest software founding teams will start crossing the chasm into the physical
-    world.
+  excerpt: In 2027, the strongest software founding teams will start crossing the chasm into the physical world.
 idea_kind: prediction
 call_to_builders: false
-thesis: In 2027, leading software founding teams will cross from bits into atoms, using software ownership
-  of a vertical as the wedge and newly off-the-shelf hardware, robotic foundation models, and teleoperation
-  to deploy machines without a hardware co-founder.
-request_or_prediction: Kirwin predicts the strongest software teams will cross into the physical world
-  in 2027 as robotic foundation models turn manipulation into an API, hardware becomes a catalog item,
-  and teleoperation lets teams ship partial autonomy and improve weekly, starting with AI wearable glasses
-  that guide frontline workers and collect training data.
+thesis: In 2027, leading software founding teams will cross from bits into atoms, using software ownership of a
+  vertical as the wedge and newly off-the-shelf hardware, robotic foundation models, and teleoperation to deploy
+  machines without a hardware co-founder.
+request_or_prediction: Kirwin predicts the strongest software teams will cross into the physical world in 2027 as
+  robotic foundation models turn manipulation into an API, hardware becomes a catalog item, and teleoperation lets
+  teams ship partial autonomy and improve weekly, starting with AI wearable glasses that guide frontline workers
+  and collect training data.
 mechanism:
 - Software-native outsider founders already own the operating system of niche vertical businesses in bits—order
   flow, bill of parts, customer communications—plus distribution and trust.
-- Robotic foundation models turn manipulation into an API, off-the-shelf arms, quadrupeds, mobile bases,
-  and humanoids become catalog items, and teleoperation lets teams ship at partial autonomy and improve
-  weekly.
-- The stack removes the controls engineer, motion-planning PhD, and systems integrator, leaving perception,
-  orchestration, integration, and distribution as software and operations work.
-- AI wearable glasses with real-time voice and vision become the first physical glimpse, guiding frontline
-  workers while every hour of footage trains the robot that eventually does the job.
-- Vertical startups progress from selling software to selling knowledge work to owning and deploying the
-  machines that do physical work.
-bottleneck: 'Bits-to-atoms is the rarest trick in tech because it demands a different specialization:
-  a team that can ship code is not inherently a team that can ship hardware, run a factory, or manage
-  a fleet, and most earlier attempts failed.'
+- Robotic foundation models turn manipulation into an API, off-the-shelf arms, quadrupeds, mobile bases, and humanoids
+  become catalog items, and teleoperation lets teams ship at partial autonomy and improve weekly.
+- The stack removes the controls engineer, motion-planning PhD, and systems integrator, leaving perception, orchestration,
+  integration, and distribution as software and operations work.
+- AI wearable glasses with real-time voice and vision become the first physical glimpse, guiding frontline workers
+  while every hour of footage trains the robot that eventually does the job.
+- Vertical startups progress from selling software to selling knowledge work to owning and deploying the machines
+  that do physical work.
+bottleneck: 'Bits-to-atoms is the rarest trick in tech because it demands a different specialization: a team that
+  can ship code is not inherently a team that can ship hardware, run a factory, or manage a fleet, and most earlier
+  attempts failed.'
 gnn_model:
   name: Bits-to-Atoms Crossing
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: Software-native founder in a niche vertical choosing the next step in crossing from
-    bits into physical operations.
+  model_class: factored_categorical_pomdp
+  decision_maker: Software-native founder in a niche vertical choosing the next step in crossing from bits into
+    physical operations.
   hidden_states:
   - index: 0
-    name: Bits-only wedge
-    meaning: Team owns the vertical's software operating system and customer trust but has not deployed
-      machines or collected physical operational data.
+    gnn_name: s_crossing_stage
+    name: Crossing stage
+    size: 3
+    levels:
+    - bits_only_wedge
+    - assisted_atoms_deployment
+    - owned_autonomous_operations
+    meaning: How far the vertical team has crossed from bits-only software into owned physical operations.
   - index: 1
-    name: Assisted atoms deployment
-    meaning: Team deploys AI glasses or teleoperated machines at partial autonomy and accumulates footage;
-      humans still do physical work, so readouts leak toward bits-only traction (o0 0.22) and partial
-      demos can look autonomous (o2 0.32).
-  - index: 2
-    name: Owned autonomous operations
-    meaning: Team owns and deploys machines doing physical work with accumulated data, robotic foundation
-      models, catalog hardware, and software orchestration; edge-case teleoperation still emits partial-autonomy
-      o1 (0.33).
+    gnn_name: s_vertical_os_and_stack
+    name: Vertical OS and hardware stack
+    size: 4
+    levels:
+    - thin_os_fragile_stack
+    - thin_os_catalog_stack
+    - owned_os_fragile_stack
+    - owned_os_catalog_stack
+    meaning: Combined vertical operating-system strength and external catalog robotics-stack maturity (the vertical
+      OS is action-conditioned; stack maturity persists as an exogenous component).
   observations:
   - index: 0
-    name: Bits-only traction
-    meaning: Software adoption and vertical trust observed with little physical deployment; dominant at
-      s0 (0.74) but also common at s1 (0.22) while humans still perform physical work.
+    gnn_name: o_field_readout
+    name: Field crossing readout
+    size: 3
+    levels:
+    - bits_only_traction
+    - partial_autonomy_footage
+    - autonomous_physical_work
+    meaning: Noisy field readout where glasses footage still shows humans working and autonomy keeps edge-case teleop.
   - index: 1
-    name: Partial-autonomy atoms
-    meaning: Glasses-guided or teleoperated workflows shipping and generating training data with humans
-      still doing physical work; ambiguous across stages (s1 0.46, s2 0.33, s0 0.21).
+    gnn_name: o_customer_trust
+    name: Customer and vertical trust
+    size: 2
+    levels:
+    - low_vertical_trust
+    - embedded_distribution_trust
+    meaning: Whether the team has embedded distribution and trust in the vertical.
   - index: 2
-    name: Autonomous physical work
-    meaning: Deployed machines perform physical work with software orchestration; most specific to s2
-      (0.62) though partial-autonomy demos at s1 can mimic it (0.32).
+    gnn_name: o_stack_integration
+    name: Stack integration signal
+    size: 2
+    levels:
+    - integration_burden_high
+    - catalog_stack_ready
+    meaning: Whether off-the-shelf hardware and robot foundation models make deployment ready.
   actions:
   - index: 0
-    name: Deepen the bits operating system
-    meaning: Strengthen ownership of order flow, bill of parts, customer communications, and other software
-      systems of record; sticky in the bits-only wedge (s0 0.80) and becomes the orchestration control
-      plane holding autonomy at s2 (s2 0.76).
+    name: Deepen vertical OS
+    meaning: Strengthen ownership of order flow, parts, customer communication, and distribution.
   - index: 1
     name: Deploy glasses and teleoperation
-    meaning: Ship AI glasses with real-time voice/vision or teleoperation so frontline work ships at partial
-      autonomy and generates training data; the crossing wedge from s0 (s1 0.58), stronger weekly-footage
-      conversion from assisted s1 to owned autonomy (s2 0.50), and edge-case supervision at s2 (s2 0.56).
+    meaning: Ship AI glasses and teleoperated machines at partial autonomy to guide frontline workers.
   - index: 2
-    name: Deploy autonomous machine fleet
-    meaning: Commit to owned and operated machines using robotic foundation models and off-the-shelf hardware;
-      premature from s0 (s0 0.76), converts assisted data into owned operations from s1 (s2 0.62), and
-      carries execution risk at s2 (s2 0.68, s1 0.24).
-  preference: 'C = (-1.10, 0.15, 1.25) favors machines doing physical work: o2 (autonomous physical work)
-    is preferred to o1 (partial-autonomy atoms), which is preferred to o0 (bits-only traction).'
-  dynamics: B separates the wedge from the crossing move and rotates which lever acts late. Bits OS u0
-    is sticky in s0 (s0 0.80, s1 0.16, s2 0.04), supports orchestration from s1 (s1 0.64, s2 0.22), and
-    is the control plane that holds s2 best (s2 0.76, s1 0.20). Glasses/teleoperation u1 is the crossing
-    wedge from s0 (s1 0.58, s0 0.34, s2 0.08); after the v5 refinement, weekly footage and teleoperation
-    data improve conversion from s1 toward owned autonomy (s2 0.50, s1 0.42, s0 0.08); at s2 teleoperation
-    tapers to edge cases (s2 0.56, s1 0.38). Autonomous fleet u2 stalls from s0 (s0 0.76), converts s1
-    into owned operations (s2 0.62, s1 0.32), and expands with execution risk at s2 (s2 0.68, s1 0.24,
-    s0 0.08).
-  prior: D = (0.66, 0.25, 0.09) starts mostly in the bits-only wedge because software founding teams begin
-    with software ownership and distribution, with residual uncertainty about field deployment activity
-    so observations still redirect action.
-  key_tradeoff: Using the bits operating system as the wedge while crossing into atoms with glasses and
-    teleoperation that generate physical training data, converting assisted deployment into owned autonomous
-    machines, and then deepening the bits OS as the orchestration layer at maturity versus over-investing
-    in bits alone or jumping to a fleet before assisted deployment is evidenced.
+    name: Build footage training pipeline
+    meaning: Turn every hour of glasses and teleoperation footage into robot training data.
+  - index: 3
+    name: Deploy owned autonomous fleet
+    meaning: Commit to owned machines that perform physical work with software orchestration.
+  preference: 'Joint preference sums modality log-preferences so a joint outcome is preferred according to the sum
+    of its modality outcomes: C_field_readout=(-1.25, 0.15, 1.45) ranks 0:bits_only_traction < 1:partial_autonomy_footage
+    < 2:autonomous_physical_work; C_customer_trust=(-0.15, 0.35) ranks 0:low_vertical_trust < 1:embedded_distribution_trust;
+    C_stack_integration=(-0.2, 0.3) ranks 0:integration_burden_high < 1:catalog_stack_ready. Contrasts across modalities
+    encode the stakes of the situation.'
+  dynamics: 'Deepening the vertical operating system strengthens distribution and control but stays sticky in a
+    bits-only wedge; glasses and teleoperation create assisted deployment and frontline footage; a footage training
+    pipeline and owned autonomous fleet convert assisted data into autonomous operations, while the external hardware
+    stack is an uncontrolled maturity factor. B_crossing_stage over [''bits_only_wedge'', ''assisted_atoms_deployment'',
+    ''owned_autonomous_operations'']: u0 Deepen vertical OS: bits_only_wedge->(0.80, 0.16, 0.04), assisted_atoms_deployment->(0.16,
+    0.62, 0.22), owned_autonomous_operations->(0.04, 0.20, 0.76); u1 Deploy glasses and teleoperation: bits_only_wedge->(0.34,
+    0.58, 0.08), assisted_atoms_deployment->(0.08, 0.44, 0.48), owned_autonomous_operations->(0.06, 0.36, 0.58);
+    u2 Build footage training pipeline: bits_only_wedge->(0.42, 0.48, 0.10), assisted_atoms_deployment->(0.06, 0.30,
+    0.64), owned_autonomous_operations->(0.04, 0.20, 0.76); u3 Deploy owned autonomous fleet: bits_only_wedge->(0.76,
+    0.18, 0.06), assisted_atoms_deployment->(0.06, 0.32, 0.62), owned_autonomous_operations->(0.08, 0.24, 0.68)
+    B_vertical_os_and_stack over [''thin_os_fragile_stack'', ''thin_os_catalog_stack'', ''owned_os_fragile_stack'',
+    ''owned_os_catalog_stack'']: u0 Deepen vertical OS: thin_os_fragile_stack->(0.29, 0.05, 0.57, 0.09), thin_os_catalog_stack->(0.09,
+    0.25, 0.17, 0.49), owned_os_fragile_stack->(0.07, 0.01, 0.79, 0.13), owned_os_catalog_stack->(0.02, 0.06, 0.24,
+    0.68); u1 Deploy glasses and teleoperation: thin_os_fragile_stack->(0.72, 0.12, 0.14, 0.02), thin_os_catalog_stack->(0.22,
+    0.62, 0.04, 0.12), owned_os_fragile_stack->(0.12, 0.02, 0.74, 0.12), owned_os_catalog_stack->(0.04, 0.10, 0.22,
+    0.64); u2 Build footage training pipeline: thin_os_fragile_stack->(0.71, 0.11, 0.15, 0.03), thin_os_catalog_stack->(0.21,
+    0.61, 0.05, 0.13), owned_os_fragile_stack->(0.09, 0.01, 0.77, 0.13), owned_os_catalog_stack->(0.03, 0.07, 0.23,
+    0.67); u3 Deploy owned autonomous fleet: thin_os_fragile_stack->(0.76, 0.12, 0.10, 0.02), thin_os_catalog_stack->(0.23,
+    0.65, 0.03, 0.09), owned_os_fragile_stack->(0.14, 0.02, 0.72, 0.12), owned_os_catalog_stack->(0.04, 0.12, 0.22,
+    0.62)'
+  prior: 'The joint prior is the product of independent factor priors (renormalized if needed): D_crossing_stage=(0.64,
+    0.26, 0.1) over 0=bits_only_wedge, 1=assisted_atoms_deployment, 2=owned_autonomous_operations; D_vertical_os_and_stack=(0.4464,
+    0.1736, 0.2736, 0.1064) over 0=thin_os_fragile_stack, 1=thin_os_catalog_stack, 2=owned_os_fragile_stack, 3=owned_os_catalog_stack,
+    representing the situation''s starting point before any observations.'
+  key_tradeoff: Using vertical software ownership as a wedge while crossing into physical operations with glasses,
+    teleoperation, footage pipelines, and owned fleets; premature fleets stall in bits-only teams and teleoperation
+    persists at maturity.
   horizon: 18
+  habit: E=(0.34, 0.26, 0.14, 0.26) is a non-uniform habit prior over actions u0=Deepen vertical OS, u1=Deploy glasses
+    and teleoperation, u2=Build footage training pipeline, u3=Deploy owned autonomous fleet. Habit leans toward
+    deepening the vertical OS and deploying owned fleets, reflecting a software-native founder's instinct to ship
+    software and own orchestration.
+  custom_elements:
+  - name: Vertical OS wedge
+    kind: resource
+    description: Ownership of order flow, bill of parts, customer communications, and distribution trust is the
+      software-side wedge.
+    gnn_mapping: State factor s_vertical_os_and_stack and action u0 Deepen vertical OS.
+  - name: Glasses footage data engine
+    kind: feedback
+    description: Every hour of glasses and teleoperation footage trains the robot that eventually does the work.
+    gnn_mapping: Actions u1 Deploy glasses and teleoperation and u2 Build footage training pipeline, with B_crossing_stage
+      conversion.
+  - name: Catalog robotics stack
+    kind: state_mechanism
+    description: Off-the-shelf arms, quadrupeds, mobile bases, humanoids, and robotic foundation models lower integration
+      burden externally.
+    gnn_mapping: Uncontrolled factor s_vertical_os_and_stack with fixed B_vertical_os_and_stack and A_stack_integration_signal.
+  - name: Teleoperation partial autonomy
+    kind: action_lever
+    description: Teams ship at partial autonomy with teleoperation and improve weekly while collecting data.
+    gnn_mapping: Action u1 Deploy glasses and teleoperation and B_crossing_stage transitions from bits_only_wedge.
+  - name: Forward-deployed vertical trust
+    kind: institution
+    description: Applied AI teams in food distribution, truck repair, med spas, and dealerships already own distribution
+      and trust.
+    gnn_mapping: A_customer_trust signal and prior D on s_vertical_os_and_stack.
+  - name: Crossing failure mode
+    kind: failure_mode
+    description: Earlier software teams that crossed into kitchens or logistics failed and paid for it when they
+      lacked hardware/operations specialization.
+    gnn_mapping: B_crossing_stage stall risk under premature fleet action and low integration.
+  - name: Owned autonomous fleet
+    kind: threshold
+    description: The prize is owning and deploying machines that perform physical work rather than only selling
+      software or partial pilots.
+    gnn_mapping: s_crossing_stage owned_autonomous_operations and action u3 Deploy owned autonomous fleet.
 active_inference:
-  inference_problem: 'The founder cannot directly see whether the vertical has crossed into atoms: glasses
-    and teleoperation footage still shows humans doing physical work, assisted s1 leaks to bits-only o0
-    (0.22) and to apparent autonomous o2 (0.32), and owned s2 still emits partial-autonomy o1 (0.33) for
-    edge cases. Belief over bits-only, assisted, and autonomous stages must be inferred from noisy traction
-    and deployment readouts.'
-  epistemic_value: Glasses/teleoperation transitions from bits-only spread outcomes across stages and
-    reveal whether physical deployment is actually starting; accumulated footage makes the same action
-    a stronger converter from assisted deployment to owned operations, while bits-OS work from autonomy
-    tests orchestration dependence. Exact IG, EU, neg-EFE, and t=0/t=1 worked values are generated from
-    the committed matrices in evidence/worked_examples/M05.json and evidence, not hard-coded here.
-  pragmatic_value: C = (-1.10, 0.15, 1.25) ranks autonomous physical work above partial-autonomy atoms
-    above bits-only traction. The rotated design makes glasses/teleoperation the expected-utility leader
-    from pure s0, the autonomous fleet from assisted s1, and bits-OS orchestration from owned s2, with
-    footage making teleoperation a stronger bridge from s1 after the v5 refinement; exact decompositions
-    are generated in evidence/worked_examples/M05.json and evidence.
-  policy_reading: 'The design is a crossing sequence with a late orchestration role: glasses and teleoperation
-    cross out of bits-only, their accumulated weekly footage strengthens conversion from assisted deployment
-    to owned operations, the autonomous fleet converts assisted deployment into owned operations, and
-    bits-OS work is reserved as the orchestration layer that sustains autonomy while remaining a lock-in
-    if chosen too early. The default seed-0 rollout exercises all three levers, and all five seeds 0-4
-    pass the recorded criteria; exact traces and metrics are generated in evidence, not hand-coded here.'
+  inference_problem: 'The founder cannot directly observe crossing stage, vertical OS strength, or external stack
+    maturity: assisted glasses footage still shows humans working and emits bits-only traction 0.22 in o_field_readout,
+    partial demos look autonomous 0.24, mature operations still emit partial-autonomy footage 0.28, and stack readiness
+    depends on an uncontrolled hardware factor. Joint belief spans 12 combinations of s_crossing_stage and s_vertical_os_and_stack.'
+  epistemic_value: Glasses/teleoperation, footage pipeline, and fleet deployment change different factors, so joint
+    observations reveal whether the team is actually crossing into atoms or merely accumulating bits traction; customer
+    trust and stack-integration modalities test whether distribution and external hardware readiness support crossing.
+    Exact IG/EU values are generated in evidence, not hard-coded here.
+  pragmatic_value: C_field_readout=(-1.25,0.15,1.45), C_customer_trust=(-0.15,0.35), and C_stack_integration=(-0.20,0.30)
+    sum across modalities; owned autonomous physical work with embedded trust and a ready stack is most preferred.
+    Exact decompositions are generated in evidence.
+  policy_reading: Contingent policy should deepen the vertical OS selectively, deploy glasses and teleoperation
+    from a bits-only wedge, build the footage training pipeline once assistance is generating field data, and deploy
+    an owned autonomous fleet when crossing and stack readiness justify it; jumping straight to fleets stalls and
+    over-deepening bits risks lock-in. Exact seed traces and metrics belong to generated evidence.
 interoperability:
   consumes:
   - port: vertical_os_strength
     semantic_type: information
-    description: Observed ownership of the vertical's software operating system, order flow, customer
-      communications, and distribution trust.
+    description: Observed ownership of the vertical's software operating system, order flow, customer communications,
+      and distribution trust.
   - port: autonomy_stack_readiness
     semantic_type: capability
-    description: Observed maturity of robotic foundation models, catalog hardware, teleoperation tooling,
-      and AI wearable glasses available to the team.
+    description: Observed maturity of robotic foundation models, catalog hardware, teleoperation tooling, and AI
+      wearable glasses available to the team.
   - port: field_footage_signal
     semantic_type: evidence
-    description: Hours of glasses and teleoperation footage plus deployment outcomes available as training
-      data for eventual autonomous machines.
+    description: Hours of glasses and teleoperation footage plus deployment outcomes available as training data
+      for eventual autonomous machines.
   exposes:
   - port: crossing_action_signal
     semantic_type: option
-    description: Chosen crossing step (deepen bits OS, deploy glasses/teleop, or deploy autonomous fleet)
-      that robotics and fleet models can treat as an observation.
+    description: Chosen crossing step (deepen bits OS, deploy glasses/teleop, or deploy autonomous fleet) that robotics
+      and fleet models can treat as an observation.
   - port: crossing_stage_state
     semantic_type: state
-    description: Inferred bits-to-atoms crossing stage passed to robotics, hardware, and vertical-software
-      models.
+    description: Inferred bits-to-atoms crossing stage passed to robotics, hardware, and vertical-software models.
 evaluation:
-  success_signal: Software-native teams with vertical distribution and trust deploy glasses, teleoperation,
-    and then owned autonomous machines in the field without needing a hardware co-founder, while footage
-    converts into improving autonomous performance.
-  failure_signal: Software teams remain stuck in bits or stall in partial-autonomy pilots, unable to ship
-    hardware, run a factory, or manage a fleet, repeating earlier failed crossings.
+  success_signal: Software-native teams with vertical distribution and trust deploy glasses, teleoperation, and
+    then owned autonomous machines in the field without needing a hardware co-founder, while footage converts into
+    improving autonomous performance.
+  failure_signal: Software teams remain stuck in bits or stall in partial-autonomy pilots, unable to ship hardware,
+    run a factory, or manage a fleet, repeating earlier failed crossings.
   observable_metrics:
   - share of vertical software teams with physical deployments
   - time from bits-only product to first deployed machines
@@ -165,74 +226,87 @@ evaluation:
   - share of physical operations executed at partial or full autonomy
   - share of deployments using off-the-shelf hardware versus custom builds
 assumptions_and_limits:
-- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is
-  not an empirical startup-outcome model or a forecast for any specific vertical or team.
-- It collapses distinct physical embodiments (wearable glasses, teleoperated arms, quadrupeds, mobile
-  bases, humanoids, and fleets) into a single assisted-to-autonomous progression.
-- It assumes robotic foundation models, catalog hardware, and teleoperation keep lowering integration
-  burden; if those enablers stall, the transition probabilities overstate how easily teams cross.
-- Capital intensity, regulation, failure and exit dynamics, and vertical heterogeneity are not modeled;
-  matrix entries and the 18-step horizon are illustrative priors, not fitted to startup data.
-- This v5.0.0 scholarship-enrichment pass strengthens footage-driven conversion from assisted deployment
-  to owned autonomy; all five seeds 0-4 pass the recorded criteria, though some seeds may use fewer than
-  three actions and belief entropy can rise after noisy readouts.
+- This is a coarse illustrative factored categorical POMDP (schema 2.0, 12 joint states, 12 joint observations,
+  4 actions), not a 3x3x3 model, an empirical forecast, or a test of the thesis.
+- All observation likelihoods, transition probabilities, preferences, priors, habits, and horizon values are hand-set
+  illustrative priors chosen to encode the essay's qualitative mechanisms; they are not fitted or estimated from
+  field data.
+- State factors and observation modalities are conditionally independent given the action and joint state by construction
+  (product A and B), which simplifies real-world correlations and omits detailed institutional, financial, and technical
+  constraints.
+- Simulation behavior (distinct actions, preference gain, and seed traces) diagnoses the authored matrices under
+  a horizon-1 PyMDP policy with gamma=16 and is not evidence of real-world efficacy; exact traces and metrics belong
+  to generated evidence.
+- Custom elements describe domain mechanisms narratively and map them to factors, modalities, actions, or parameters;
+  they are not extra latent variables in the numerical model.
 scholarship:
-  source_grounding: 'Formalizes Troy Kirwin''s bits-to-atoms crossing thesis: software-native teams already
-    own vertical operating systems, distribution, and trust, while robotic foundation models, off-the-shelf
-    arms/quadrupeds/mobile bases/humanoids, and teleoperation lower the hardware barrier; AI wearable
-    glasses guiding frontline workers create footage that trains machines, and successful teams progress
-    from software to knowledge work to owning/deploying machines that do physical work. It models a founder
-    choosing bits-OS deepening, glasses/teleoperation, or autonomous fleet; it abstracts away capital
-    intensity, vertical heterogeneity, regulation, and specific hardware embodiments.'
+  source_grounding: 'Formalizes Troy Kirwin''s bits-to-atoms crossing thesis: software-native teams already own
+    vertical operating systems, distribution, and trust, while robotic foundation models, off-the-shelf arms/quadrupeds/mobile
+    bases/humanoids, and teleoperation lower the hardware barrier; AI wearable glasses guiding frontline workers
+    create footage that trains machines, and successful teams progress from software to knowledge work to owning/deploying
+    machines that do physical work. It models a founder choosing bits-OS deepening, glasses/teleoperation, or autonomous
+    fleet; it abstracts away capital intensity, vertical heterogeneity, regulation, and specific hardware embodiments.
+    In v6 the model is a factored categorical POMDP with state factors s_crossing_stage (3 levels: bits_only_wedge,
+    assisted_atoms_deployment, owned_autonomous_operations), s_vertical_os_and_stack (4 levels: thin_os_fragile_stack,
+    thin_os_catalog_stack, owned_os_fragile_stack, owned_os_catalog_stack), observation modalities o_field_readout
+    (3 levels), o_customer_trust (2 levels), o_stack_integration (2 levels), and actions u0=Deepen vertical OS,
+    u1=Deploy glasses and teleoperation, u2=Build footage training pipeline, u3=Deploy owned autonomous fleet.'
   modeling_choices:
-  - The decision maker is a software-native founder in a niche vertical choosing the next crossing step,
-    following the essay's claim that strongest software teams will cross into physical operations.
-  - States are bits-only wedge, assisted atoms deployment, and owned autonomous operations, compressing
-    the progression from software ownership through glasses/teleoperation to owned machines.
-  - Observations are bits-only traction, partial-autonomy atoms, and autonomous physical work, with video-driven
-    confusions because humans still work in footage and edge-case teleoperation persists at autonomy.
-  - Actions are deepen bits OS, deploy glasses/teleoperation, and deploy autonomous fleet, matching the
-    essay's wedge, data-engine, and prize-deployment steps while rotating which lever acts late.
-  - C values autonomous physical work above partial-autonomy atoms above bits-only traction; D starts
-    mostly in the bits wedge; E reflects a software team's habit of shipping software.
+  - The decision maker is a software-native vertical founder choosing the next crossing step into physical operations,
+    matching the essay's bits-to-atoms prediction.
+  - 'Two state factors separate crossing stage (3) and a combined vertical-OS/hardware-stack base (4: thin/owned
+    OS crossed with fragile/catalog stack), giving 12 joint states while keeping external hardware maturity explicit.'
+  - Three modalities separate field crossing readout (3), customer trust (2), and stack integration signal (2) for
+    12 joint observations so footage with humans can be distinguished from genuine autonomy.
+  - Four actions distinguish deepening the vertical OS, deploying glasses/teleoperation, building a footage training
+    pipeline, and deploying an owned autonomous fleet because the essay describes distinct wedge, data-engine, and
+    prize steps.
+  - C values autonomous physical work over partial autonomy and bits-only traction, D starts mostly bits-only, and
+    E reflects software/fleet shipping habits; the factored lens separates the software wedge from physical deployment
+    while omitting capital and regulation.
   parameter_rationale:
-  - A lets s1 emit bits-only-looking o0 0.22 and autonomous-looking o2 0.32 while s2 still emits partial-autonomy
-    o1 0.33 and s0 emits bits-only o0 0.74; these asymmetric video/field confusions are illustrative priors,
-    not estimated deployment rates.
-  - B makes glasses/teleoperation from s1 convert strongly to owned operations with weekly footage learning
-    (s2 0.50, s1 0.42) after our v5 refinement, while bits OS stays sticky in s0 (0.80) and is the orchestration
-    hold at s2 (0.76); fleet u2 is premature from s0 (0.76); all are hand-set priors.
-  - C=(-1.10,0.15,1.25), D=(0.66,0.25,0.09), E=(0.48,0.30,0.22), and horizon 18 are hand-set illustrative
-    priors reflecting a software-wedge start, mild preference for physical deployment, and software habit;
-    none are fitted numbers.
-  - The 3x3x3 lens captures how software distribution can be a wedge but not a substitute for field deployment;
-    it is not an empirical startup-survival or fleet-economics model.
+  - 'Observation confusions are authored illustrative priors: o_field_readout maps state (0, 0) to (0.74, 0.22,
+    0.04) and state (2, 3) to (0.05, 0.23, 0.72); o_customer_trust maps state (0, 0) to (0.80, 0.20) and state (2,
+    3) to (0.20, 0.80); o_stack_integration maps state (0, 0) to (0.90, 0.10) and state (2, 3) to (0.14, 0.86).
+    These A matrices define 3 conditionally independent modalities across 2 factors and are hand-set, never fitted
+    or estimated numbers.'
+  - 'Transition mechanisms are hand-authored: B_crossing_stage action 0 sends level0->(0.80, 0.16, 0.04) and level2->(0.04,
+    0.20, 0.76), action 1 sends level0->(0.34, 0.58, 0.08) and level2->(0.06, 0.36, 0.58); B_vertical_os_and_stack
+    action 0 sends level0->(0.29, 0.05, 0.57, 0.09) and level3->(0.02, 0.06, 0.24, 0.68), action 1 sends level0->(0.72,
+    0.12, 0.14, 0.02) and level3->(0.04, 0.10, 0.22, 0.64). Each controlled B tensor uses action slices with rows
+    next state and columns previous state and is an illustrative prior, not estimated data.'
+  - Preference stakes use C_field_readout=(-1.25, 0.15, 1.45) C_customer_trust=(-0.15, 0.35) C_stack_integration=(-0.2,
+    0.3); D_crossing_stage=(0.64, 0.26, 0.1) D_vertical_os_and_stack=(0.4464, 0.1736, 0.2736, 0.1064); E=(0.34,
+    0.26, 0.14, 0.26). These are authored illustrative log-preferences, priors, and habits, not fitted numbers.
+  - The factored model has 2 state factors (12 joint states), 3 observation modalities (12 joint observations),
+    4 actions, and horizon 18; the 3x3x3 flat lens is intentionally replaced to expose cross-factor mechanisms,
+    while still being an illustrative coarse model, not an empirical forecast.
   empirical_anchors:
-  - Share of vertical software teams with any physical deployment and time from bits-only product to first
-    deployed machines, calibrating u1 transition and D.
-  - Hours of glasses and teleoperation footage collected per week and conversion into autonomous task
-    success, anchoring the footage-as-training-data mechanism in B.
-  - Share of physical operations executed under partial versus full autonomy and frequency of edge-case
-    teleoperation, testing the A confusion structure.
-  - Use of off-the-shelf hardware versus custom builds and controls-engineering headcount, measuring the
-    claimed integration-burden reduction.
+  - Share of vertical software teams with any physical deployment and time from bits-only product to first deployed
+    machines, calibrating u1 transition and D.
+  - Hours of glasses and teleoperation footage collected per week and conversion into autonomous task success, anchoring
+    the footage-as-training-data mechanism in B.
+  - Share of physical operations executed under partial versus full autonomy and frequency of edge-case teleoperation,
+    testing the A confusion structure.
+  - Use of off-the-shelf hardware versus custom builds and controls-engineering headcount, measuring the claimed
+    integration-burden reduction.
   rival_explanations:
-  - Hardware specialists and systems integrators may retain a durable advantage because physical deployment,
-    liability, and fleet maintenance remain harder than software orchestration.
-  - Software teams may license or partner rather than own autonomous fleets, making bits-OS ownership
-    a durable complement rather than a late-stage hold lever.
-  - Vertical distribution and trust may be less transferable to physical operations than the essay assumes,
-    especially where frontline labor relations matter.
-  policy_reading: The model recommends using glasses and teleoperation to cross out of the bits-only wedge
-    and generate physical training data, converting assisted deployment into an owned autonomous fleet
-    once field data justify it, and reserving bits-OS work as the orchestration layer that holds autonomy
-    at maturity. It warns that deepening bits alone locks in the wedge and premature fleets stall. This
-    breaks down when capex is prohibitive, when third-party fleets capture the physical layer, or when
-    vertical trust does not extend to operating machines.
+  - Hardware specialists and systems integrators may retain a durable advantage because physical deployment, liability,
+    and fleet maintenance remain harder than software orchestration.
+  - Software teams may license or partner rather than own autonomous fleets, making bits-OS ownership a durable
+    complement rather than a late-stage hold lever.
+  - Vertical distribution and trust may be less transferable to physical operations than the essay assumes, especially
+    where frontline labor relations matter.
+  policy_reading: 'The model implies crossing through assisted deployment: use glasses and teleoperation to create
+    frontline footage, build the training pipeline to convert footage into autonomy, and deploy owned fleets once
+    evidence and external stack readiness support it, while keeping the vertical OS as the wedge and orchestration
+    layer. It warns that premature fleet deployment stalls and that software-only deepening locks in the wedge.
+    These implications break down if third-party fleets capture physical operations, if footage does not transfer
+    to control, or if capital and regulation block owned deployments.'
   revision_conditions:
-  - If software-native teams routinely buy autonomous fleets from hardware vendors rather than owning
-    operations, revise the u2 ownership mechanism and states.
-  - If glasses footage proves non-transferable to autonomous control, weaken the u1 s1->s2 conversion
-    and epistemic value.
-  - If bits-OS ownership creates only minor orchestration advantage at s2, lower the u0 s2 hold probability
-    and revise the late-stage rotation.
+  - If software-native teams routinely buy autonomous fleets from hardware vendors rather than owning operations,
+    revise the u2 ownership mechanism and states.
+  - If glasses footage proves non-transferable to autonomous control, weaken the u1 s1->s2 conversion and epistemic
+    value.
+  - If bits-OS ownership creates only minor orchestration advantage at s2, lower the u0 s2 hold probability and
+    revise the late-stage rotation.

@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M33
 number: 33
 slug: fundraise-function-call
@@ -43,99 +43,150 @@ bottleneck: Building the private, verified, and permissioned call that joins fou
   being visibly for sale is a bad signal and the missing layer is the call itself.
 gnn_model:
   name: Permissioned Seed-Round Matching
-  model_class: categorical_pomdp_3x3x3
+  model_class: factored_categorical_pomdp
   decision_maker: 'Founder of a seed-stage company choosing how to bring her round to market: work the
     manual list and close follow-through, invoke the private verified permissioned matching call, or list
     publicly for sale (an illustrative dominated foil).'
   hidden_states:
   - index: 0
-    name: Unmatched round
-    meaning: 'The round is not in front of matching capital: the founder is manually building lists, sending
-      emails, and waiting, and no verified permissioned match exists yet.'
+    gnn_name: s_round
+    name: Round matching stage
+    size: 3
+    levels:
+    - Unmatched/invisible
+    - Permissioned match staging
+    - Cleared terms/bidders
+    meaning: Whether the seed round is invisible to matching capital, being staged privately through the
+      verified permissioned call, or answered with terms and bidders at a milestone.
   - index: 1
-    name: Permissioned match in progress
-    meaning: Verified company facts from billing, bank, cap table, repositories, hiring pages, and reviews
-      reach relevant investors through the private permissioned call; discovery, verification, and staging
-      proceed without public exposure, so the match can look silent from outside.
-  - index: 2
-    name: Capital answers at the milestone
-    meaning: Matching investors—first believer, seed lead, multistage fund—answer at the milestone with
-      bidders or standard terms and a person signs, clearing the round.
+    gnn_name: s_verification
+    name: Verification depth
+    size: 2
+    levels:
+    - Unverified profile
+    - System-verified data
+    meaning: Whether the company is still represented by unverified profile claims or has connected billing,
+      bank, cap-table, repository, and usage data once.
   observations:
   - index: 0
-    name: Silence or slow pipeline
-    meaning: Few or no responses arrive and the manual process drags on, or a private permissioned match
-      is still staging quietly without a public signal (A[o0|s1]=0.26).
+    gnn_name: o_market
+    name: Market response
+    size: 3
+    levels:
+    - Silence/slow pipeline
+    - Qualified investor engagement
+    - Terms and bidders
+    meaning: 'Delayed market readout: silence or slow manual pipeline, qualified investor engagement,
+      or terms and bidders at a milestone; private staging often looks silent.'
   - index: 1
-    name: Qualified investor engagement
-    meaning: Relevant investors examine the same verified company, request diligence, or stage into first-believer
-      or lead conversations; signing delays inside a cleared round can also read this way (A[o1|s2]=0.26).
-  - index: 2
-    name: Terms and bidders
-    meaning: Bidders respond, a standard term sheet or self-signing SAFE appears, and the round clears
-      at the milestone.
+    gnn_name: o_evidence
+    name: Evidence provenance
+    size: 2
+    levels:
+    - Proxy/résumé claims
+    - Connected-system verification
+    meaning: Whether the observed company evidence looks like proxy or résumé claims or like connected-system
+      verified numbers.
   actions:
   - index: 0
-    name: Work the manual list
-    meaning: Build an investor list, send warm emails, assemble verified company data, and handle close
-      follow-through and signing by hand; slow for discovery from unmatched s0, but important for converting
-      engagement to terms and sustaining cleared terms at s2.
+    name: Work manual list & close
+    meaning: Build an investor list, send warm emails, and handle diligence and close follow-through and
+      signing by hand; slow for discovery from unmatched rounds but important for closing and sustaining
+      cleared terms.
   - index: 1
-    name: Invoke the permissioned call
+    name: Invoke permissioned call
     meaning: State what the company has and needs through a private, verified, permissioned matching call
-      that only relevant investors see, staging first believers, leads, and multistage funds and renewing
-      the next milestone after close.
+      that stages matching investors and renews at the next milestone.
   - index: 2
     name: List publicly for sale
-    meaning: Expose the raise to an open market or public listing where anyone can see the company is
-      visibly for sale; leakage erodes matched and cleared rounds, with only a narrow high-uncertainty
-      unmatched corner where its noisy broadcast information makes it EFE-competitive.
-  preference: 'C=(-2.5, 0.8, 2.4) ranks terms and bidders (o2) above qualified investor engagement (o1)
-    and penalizes silence or a slow pipeline (o0): o0 < o1 < o2. Qualified engagement is valued positively
-    because staging first believers and leads is progress, while silence and slow manual waiting are costly.'
-  dynamics: 'B encodes a discover-verify-stage-close cycle with a milestone refresh. Manual list work
-    and close follow-through (u0) is slow from s0 (0.44 s0, 0.44 s1, 0.12 s2), converts engagement to
-    terms from s1 (0.38 to s2, 0.48 s1), and sustains cleared terms from s2 (0.64 s2, 0.30 s1, 0.06 s0).
-    The permissioned call (u1) verifies and stages from s0 (0.62 s1, 0.18 s2, 0.20 s0), stages same-day
-    from s1 (0.60 s2, 0.34 s1), and renews the next milestone from s2 (0.24 s0, 0.42 s1, 0.34 s2). Public
-    listing (u2) leaks the for-sale signal: from s1 it pushes back to s0 (0.46 s0, 0.34 s1, 0.20 s2) and
-    from s2 it invites renegotiation (0.28 s0, 0.44 s1, 0.28 s2); from s0 it broadcasts noise across all
-    states (0.33/0.37/0.30), high in information gain but low in quality.'
-  prior: D=(0.74, 0.17, 0.09) starts mostly on the unmatched manual round with meaningful uncertainty,
-    matching the essay's picture of founders building lists and waiting on emails before any permissioned
+    meaning: Expose the raise to an open listing where the company is visibly for sale; noisy broadcast
+      can generate activity but leaks a bad signal and erodes matched and cleared rounds.
+  preference: C_market=(-2.2, 0.7, 2.1) ranks terms and bidders above qualified engagement above silence;
+    C_evidence=(-0.9, 0.9) favors connected-system verification over proxy claims. Jointly, terms with
+    verified data is best (+3.0), silence with proxy claims worst (-3.1), and qualified engagement with
+    verified data (+1.6) beats qualified engagement with unverified claims (-0.2).
+  dynamics: 'B_round[u, next, prev] rows next state: u0 manual ((0.48,0.08,0.06),(0.40,0.40,0.30),(0.12,0.52,0.64));
+    u1 permissioned ((0.24,0.08,0.22),(0.60,0.40,0.40),(0.16,0.52,0.38)); u2 public ((0.38,0.48,0.30),(0.36,0.34,0.46),(0.26,0.18,0.24)).
+    B_verification[u] (rows next unverified/verified, cols previous): u0 ((0.80,0.26),(0.20,0.74)); u1
+    ((0.28,0.12),(0.72,0.88)); u2 ((0.86,0.42),(0.14,0.58)). The permissioned call moves unmatched→staging
+    0.60 and verifies unverified data 0.72 but from cleared terms renews the next milestone by returning
+    to staging 0.40; manual close and permissioned staging both clear terms at 0.52 from staging while
+    manual sustains cleared terms at 0.64; public listing leaks staging→unmatched 0.48 and cleared→unmatched
+    0.30 and degrades verified data 0.42.'
+  prior: D_round=(0.72, 0.19, 0.09) and D_verification=(0.78, 0.22) start mostly unmatched with unverified
+    data, matching a founder who begins with a manual list and emails before any connected data or permissioned
     call exists.
-  key_tradeoff: Manual list-building is slow and habitually familiar (E[u0]=0.64) but needed for close
-    follow-through and sustaining terms; the permissioned call is the discovery, verification, and staging
-    engine that converts an unmatched or matched round and renews at the next milestone; public listing
-    is mostly a leakage trap because being visibly for sale is a bad signal, though noisy broadcast information
-    can make it briefly EFE-competitive in a narrow unmatched corner (7 of 231 grid beliefs at gamma 16).
-    Because private staging often looks like silence (A[o0|s1]=0.26), the founder must infer the round's
-    true stage rather than react to visible noise.
+  habit: E=(0.60, 0.28, 0.12) reflects the entrenched habit of manual list-building and email outreach,
+    with permissioned calls second and public listing least habitual.
+  key_tradeoff: Manual list work is slow for discovery from unmatched rounds (0.48 stays unmatched) but
+    provides close follow-through and signing that sustains cleared terms (0.64) and clears staging at
+    0.52. The permissioned call is the discovery and verification engine (unmatched→staging 0.60; unverified→verified
+    0.72) and renews the next milestone, but private staging often looks silent (A_market silence 0.22
+    at staging+verified) and repeated calls at cleared terms can churn stage. Public listing broadcasts
+    noisily but leaks for-sale weakness, pushing staging back to unmatched 0.48 and degrading verification.
+    The founder must infer both round stage and verification depth from separate modalities.
   horizon: 12
+  custom_elements:
+  - name: Private permissioned call
+    kind: action_lever
+    description: A private, verified, permissioned matching call that joins a verified company to relevant
+      investors while remaining invisible to outsiders.
+    gnn_mapping: Action u1; B_round moves unmatched to staging 0.60 and B_verification moves unverified
+      to verified 0.72.
+  - name: Privacy-induced false silence
+    kind: observation_signal
+    description: Because the call is private and permissioned, an actively staging match often produces
+      no visible market noise.
+    gnn_mapping: A_market emits silence o0 with 0.42 at staging+unverified and 0.22 at staging+verified,
+      while A_evidence still reads connected-system verification 0.92.
+  - name: Connect-once data layer
+    kind: instrument
+    description: Founder connects billing, bank, cap table, repositories, hiring pages, and usage once
+      so nobody asks whether the number is true.
+    gnn_mapping: State factor s_verification; B_verification under u1 retains verified data at 0.88 and
+      converts unverified to verified at 0.72.
+  - name: Public for-sale leakage
+    kind: failure_mode
+    description: Open listing makes the company visibly for sale, attracting noisy bids while eroding
+      matched and cleared rounds.
+    gnn_mapping: Action u2; B_round sends staging to unmatched 0.48 and cleared to unmatched 0.30 with
+      only 0.24 staying cleared; B_verification degrades verified to unverified at 0.42.
+  - name: Person who signs
+    kind: constraint
+    description: Standard terms, a self-signing SAFE, and close follow-through still require a person
+      to sign, maintaining manual close work as essential.
+    gnn_mapping: Action u0; B_round from staging clears at 0.52 and from cleared sustains cleared at 0.64;
+      u1 clearing from staging is also 0.52.
+  - name: Milestone Wednesday refresh
+    kind: feedback
+    description: A company that hits its milestone on Tuesday can get bidders on Wednesday; after close,
+      the next milestone triggers a renewed call.
+    gnn_mapping: B_round under u1 from cleared returns to staging 0.40 and unmatched 0.22 while keeping
+      cleared 0.38; A_market rewards cleared+verified with terms 0.78.
 active_inference:
-  inference_problem: The founder cannot directly observe whether the round is unmatched and invisible
-    to matching capital (s0), in a private verified permissioned match (s1), or answered by capital with
-    terms and bidders (s2). Silence can mean either an unmatched pipeline or a quiet permissioned match
-    (o0 is emitted 0.26 of the time from s1), slow manual emails can look like qualified engagement (o1
-    0.30 from s0), and signing delays can read as mere engagement (o1 from s2 is 0.26), so round stage
-    must be inferred before choosing a route to market.
-  epistemic_value: All three actions spread predicted states across the noisy readouts. Over the 231-point
-    grid at gamma 16, policy argmax splits u0 109, u1 115, u2 7; mean IG is 0.294 for u0, 0.289 for u1,
-    0.290 for u2; IG-maximal counts are u0 125, u1 60, u2 46. At the prior D the policy posterior is (0.013,
-    0.951, 0.036).
-  pragmatic_value: C=(-2.5, 0.8, 2.4) prefers terms and bidders (o2) over qualified engagement (o1) and
-    penalizes silence (o0). The permissioned call (u1) moves an unmatched round into a verified match
-    and same-day staging (0.62 s1 from s0; 0.60 s2 from s1) and renews the next milestone after close;
-    manual follow-through (u0) converts engagement into terms (0.38 to s2 from s1) and sustains cleared
-    terms (0.64 s2 from s2); public listing (u2) erodes matched and cleared states through for-sale leakage
-    and is pragmatically dominated outside the narrow unmatched corner.
-  policy_reading: 'Design intent: invoke the private permissioned call (u1) while the round is unmatched
-    or a match is believed, switch to manual close follow-through (u0) once terms and bidders need a person
-    to sign, and treat public listing (u2) as a leakage-heavy gamble that wins policy argmax only in a
-    narrow unmatched corner. On seed 0 the realized action sequence is [1,1,1,0,0,1,1,1,0,0,1,1], counts
-    u0=4, u1=8, u2=0 (max share 0.667, preference gain +0.818, mean chosen IG 0.286, observation trace
-    001220112101); switches follow noisy silence, engagement, and term readouts across discover-verify-stage-close.
-    Across the 231-point grid policy argmax splits 109 manual, 115 permissioned call, and 7 public listing.'
+  inference_problem: 'The founder observes two modalities: o_market (silence/slow pipeline, qualified
+    engagement, terms and bidders) and o_evidence (proxy/résumé claims vs connected-system verification),
+    while the hidden factors are s_round (Unmatched/invisible, Permissioned match staging, Cleared terms/bidders)
+    and s_verification (Unverified profile, System-verified data). Privacy makes staging+verified emit
+    silence 0.22, slow manual emails emit engagement 0.26 from unmatched+unverified, and cleared terms
+    with signing delays emit engagement 0.18, so both stage and verification must be inferred.'
+  epistemic_value: 'Splitting evidence provenance from market response makes verification depth directly
+    informative: A_evidence separates connected verification (0.90–0.96) from proxy claims (0.70–0.88)
+    across all round stages. The permissioned call raises verification (0.72 unverified→verified) and
+    spreads round predictions across staging and cleared states, while public listing spreads stage widely
+    but degrades verification. At the prior D the one-step policy posterior is u1 permissioned call ≈1.00,
+    u0/u2 ≈0.00.'
+  pragmatic_value: Joint preference sums C_market=(-2.2, 0.7, 2.1) and C_evidence=(-0.9, 0.9), so terms
+    with verified data is best (+3.0), qualified engagement with verified data (+1.6) beats proxy-only
+    engagement (-0.2), and silence with proxy claims is worst (-3.1). u1 verifies and stages; u0 converts
+    staging to cleared and sustains cleared terms; u2 leaks stage and degrades verification.
+  policy_reading: 'Design intent: invoke the permissioned call (u1) while unmatched or staging and evidence
+    is unverified, use manual close work (u0) when terms and bidders need a signer or cleared terms need
+    sustaining, and treat public listing (u2) as leakage-heavy except possibly in a narrow unmatched corner.
+    On seed 0 the policy realizes action trace 110101110011 with observation trace 105451135313, counts
+    u0=4, u1=8, u2=0 (max share 0.667, preference gain +1.627, mean chosen IG 0.470). All seeds 0–4 pass
+    thresholds; implications break down if verification or private calls are not trusted or if public
+    listing does not carry adverse signal.'
 interoperability:
   consumes:
   - port: verified_company_state
@@ -168,98 +219,85 @@ evaluation:
   - number of bidders or term sheets responding within days of a milestone
   - leakage rate of confidential raise information
 assumptions_and_limits:
-- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is
-  not an empirical forecast of fundraising outcomes.
-- The model collapses discover, verify, stage, and close into three actions and three latent states and
-  does not model individual investor agents, verification technology failures, or reputation dynamics
-  beyond listing leakage.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative mechanism; they are
-  not estimates fitted to fundraising or venture data. Privacy-induced false silence (A[o0|s1]=0.26) and
-  signing-delay engagement noise (A[o1|s2]=0.26) are simplifying illustrative confusions.
-- 'Public listing (u2) is not a universal dummy foil: its noisy broadcast wins policy argmax only in a
-  narrow unmatched corner (7 of 231 grid beliefs), while its leakage erodes matched and cleared states
-  elsewhere; manual list work (u0) is kept genuinely competitive for close follow-through and sustaining
-  terms as an illustrative simplification, not a claim that manual outreach matches the permissioned call.'
-- Seeds 0-4 are checked at horizon 12 and gamma 16; the seed-0 trace is one seeded draw, not a unique
-  optimum. The Demo Day prototype figures cited in the essay (roughly 2K investors, 9K+ introductions,
-  80 companies) describe the author's event and are not encoded as model parameters; t=0/t=1 worked values
-  are generated under evidence/worked_examples/M33.json.
+- This is an illustrative factored categorical POMDP (2 state factors, 2 observation modalities, 3 actions,
+  6 joint states and 6 joint observations), not an empirical forecast or fundraising outcome study.
+- The model collapses discover, verify, stage, and close into three actions and does not represent individual
+  investor agents, protocol APIs, verification failures, or term bargaining.
+- All matrix entries are authored illustrative priors encoding the essay’s qualitative mechanisms; they
+  are not fitted to fundraising or venture data.
+- 'Public listing (u2) is not a universal dummy foil: it has noisy broadcast information but its leakage
+  erodes stage and verification; manual work (u0) remains competitive for close and sustain.'
+- Seeds 0–4 are checked at horizon 12 and gamma 16; seed-0 traces are one illustrative draw; worked t=0/t=1
+  values are generated from the committed factorized matrices in evidence.
 scholarship:
-  source_grounding: Formalizes Andrew Lee's argument that seed fundraising shifts from a manual months-long
+  source_grounding: Formalizes Andrew Lee’s argument that seed fundraising shifts from a manual months-long
     list-and-email process toward a private, verified, permissioned call where founders state what they
-    have and need and capital answers. The source's workflow includes discover (agents find companies
-    in repositories, hiring pages, and customer reviews), verify (connect billing, bank, and cap table
-    once), stage (first believer, seed lead, and multistage fund see the same company the same day), and
-    close (standard terms, a self-signing SAFE, and a person who signs). It describes the prototype at
-    a16z speedrun's Demo Day (roughly 2K investors requesting 9K+ introductions to 80 companies) and states
-    that the call is not a public listing because being visibly for sale is a bad signal, while a milestone
-    on Tuesday can produce bidders on Wednesday. The model compresses this into a founder choosing manual
-    list/close, permissioned call, or public listing over three round-matching states; it abstracts away
-    investor-side ranking, protocol/API mechanics, term negotiation, and multi-investor cap-table assembly.
+    have and need and capital answers. The source describes discover, verify (connect billing, bank, and
+    cap table once), stage (first believer, seed lead, and multistage fund see the same verified company
+    the same day), and close (standard terms, a self-signing SAFE, and a person who signs), notes that
+    the call is private and permissioned rather than a public listing because being visibly for sale is
+    a bad signal, and mentions a milestone on Tuesday producing bidders on Wednesday. The factored model
+    represents founder route choice over round stage and verification depth with separate market-response
+    and evidence-provenance modalities; it abstracts away investor-side ranking, protocol/API mechanics,
+    term bargaining, and individual investor agents.
   modeling_choices:
-  - The founder is the decision maker because the essay's prescription addresses founders choosing how
-    to raise, while investor agents appear only as noisy market responses.
-  - The three hidden states are round-stage states (unmatched, permissioned match in progress, capital
-    answers at the milestone) because the essay's mechanism is staging a verified company in front of
-    matching capital until terms clear.
-  - The observations separate silence/slow pipeline, qualified investor engagement, and terms/bidders,
-    including privacy-induced false silence; this reflects the essay's claim that the permissioned call
-    is invisible to outsiders and that market responses are delayed.
-  - The actions contrast the manual list plus close follow-through, the private verified permissioned
-    call, and public listing for sale, matching the essay's central contrast between the old process,
-    the new call, and the listing it explicitly rejects.
-  - C ranks terms and bidders above qualified engagement above silence; D starts mostly unmatched to reflect
-    the manual starting point; E tilts toward manual list-building as the entrenched habit; horizon 12
-    covers a discover-verify-stage-close cycle plus milestone refresh.
+  - The founder is the decision maker because the essay addresses how founders choose to raise, while
+    investors appear as noisy market responses realized through the observation modalities.
+  - Two state factors separate round matching stage (Unmatched, Permissioned staging, Cleared terms) from
+    verification depth (Unverified profile vs System-verified data), because the essay treats connected
+    data as a reusable foundation distinct from staging.
+  - Two observation modalities separate market response (silence, qualified engagement, terms) from evidence
+    provenance (proxy claims vs connected verification), capturing privacy-induced false silence and making
+    verification inferable.
+  - Three actions—manual list and close, permissioned call, and public listing—match the old workflow,
+    the new call, and the listing the essay explicitly rejects; C_market/C_evidence reward terms plus
+    verified data; D and E encode the manual, unverified starting habit.
+  - Joint state and observation spaces each have six combinations, keeping the model small enough to inspect
+    while representing round stage and verification separately; horizon 12 covers discover-verify-stage-close
+    plus milestone refresh.
   parameter_rationale:
-  - 'The likelihood confusions are authored illustrative priors: a permissioned match often reads as silence
-    (0.26) because the call is private, unmatched rounds emit slow-email engagement noise (0.30), and
-    cleared rounds with signing delays read as qualified engagement (0.26). These values encode the essay''s
-    qualitative noise story and are not estimated from fundraising data.'
-  - 'The transition entries are authored illustrative priors: manual work is slow from s0 (0.44 stays
-    unmatched, 0.44 to match) but sustains cleared terms at s2 (0.64 s2, 0.30 s1) through a person who
-    signs; the permissioned call stages from s0 (0.62 to s1) and s1 (0.60 to s2) and refreshes the next
-    milestone from s2; public listing leaks back to unmatched from matched and cleared states (0.46 and
-    0.28 to s0). They are hand-set to encode mechanisms and side effects, not fitted numbers.'
-  - C=(-2.5, 0.8, 2.4), D=(0.74, 0.17, 0.09), and E=(0.64, 0.25, 0.11) are authored priors capturing the
-    stakes of silence versus terms, the manual-round starting point, and the habit of building lists and
-    sending emails; they are illustrative, not observed distributions.
-  - The horizon of 12 and gamma of 16 are simulation conventions for the 3x3x3 POMDP interface; the Demo
-    Day figures in the essay are context for the idea, not parameters of this model.
+  - All parameters are authored illustrative priors, not fitted estimates. A_market keeps staging private
+    (silence 0.22 at staging+verified, 0.42 at staging+unverified) and makes terms+verified decisive (0.78);
+    A_evidence makes connected verification readable at 0.90–0.96 versus proxy claims at 0.70–0.88.
+  - B_round encodes slow manual discovery (0.48 stay unmatched from unmatched) and strong close/sustain
+    (0.52 staging→cleared, 0.64 cleared retention), permissioned staging (0.60 unmatched→staging, 0.52
+    staging→cleared) with milestone renewal from cleared (0.40 staging, 0.22 unmatched), and public-listing
+    leakage (0.48 staging→unmatched, 0.30 cleared→unmatched). B_verification encodes connect-once verification
+    under u1 (0.72 unverified→verified, 0.88 retention) and degradation under public listing (0.42 verified→unverified).
+  - C_market=(-2.2, 0.7, 2.1), C_evidence=(-0.9, 0.9), D_round=(0.72, 0.19, 0.09), D_verification=(0.78,
+    0.22), and E=(0.60, 0.28, 0.12) are authored priors for stakes, the manual unverified start, and the
+    manual habit.
+  - Horizon 12 and gamma 16 are interface conventions; Demo Day figures cited in the essay are context,
+    not model parameters.
   empirical_anchors:
   - Time from first investor contact to qualified conversations, term sheets, and signed documents for
     founders using manual outreach versus private matching channels, measured from fundraising CRM or
     platform logs.
-  - Response and conversion rates when verified company data (billing, bank, cap-table, product usage)
-    is connected once versus shared piecemeal, and whether qualified engagement predicts term sheets.
+  - Response and conversion rates when verified company data (billing, bank, cap-table, usage) is connected
+    once versus shared piecemeal, and whether qualified engagement predicts term sheets.
   - Leakage or negative-selection indicators when a raise becomes publicly visible compared with private
     permissioned matching, such as bidder quality, renegotiation frequency, or withdrawal rates.
-  - Milestone-to-response latency, such as days between a verifiable company update and new investor engagement
-    or bids, which could test the milestone-refresh dynamic.
+  - Milestone-to-response latency in days between a verifiable company update and new investor engagement
+    or bids.
   rival_explanations:
-  - A standard relationship-finance account says fundraising remains primarily driven by warm introductions
-    and partner judgment, with software only speeding logistics; the model allows manual and permissioned
-    routes to compete but cannot separate network access from verification quality.
+  - A relationship-finance account says fundraising remains driven mainly by warm introductions and partner
+    judgment, with software only speeding logistics; the model lets manual and permissioned routes compete
+    but cannot separate network access from verification quality.
   - An adverse-selection account says public listing is bad mainly because it signals weak bargaining
-    position rather than because of leakage dynamics; the model represents public listing as state-eroding
-    leakage and information gain, so it cannot distinguish signaling from information leakage.
+    position rather than because of leakage dynamics; the model represents listing as stage erosion plus
+    evidence degradation and noise.
   - A market-structure account attributes outcomes to investor concentration and terms rather than discovery
-    costs; the model abstracts away investor theses, pricing, and term bargaining, so it cannot adjudicate
-    between protocol efficiency and bargaining-power explanations.
-  policy_reading: The model's contingent policy implies that founders should invoke the private permissioned
-    call while unmatched or once a verified match is plausible, use manual close follow-through when terms
-    and bidders need a person to sign, and avoid public listing except possibly in a narrow unmatched
-    corner where noisy broadcast information might briefly help. For platform and institutional design,
-    it supports building private verified routing and close tooling rather than open for-sale boards.
-    These implications depend on the authored leakage transitions and privacy-noise entries; they break
-    down if investors distrust private calls, if public listing does not actually erode matched rounds,
-    or if manual relationship work dominates verification in practice.
+    costs; investor theses, pricing, and term bargaining are abstracted.
+  policy_reading: Contingent policies imply founders should invoke the private permissioned call while
+    unmatched or staging and evidence unverified, use manual close work when terms need a signer or cleared
+    terms need sustaining, and avoid public listing except possibly in a narrow unmatched corner. For
+    platforms this supports private verified routing and close tooling rather than open for-sale boards.
+    Implications break down if investors distrust private calls, if public listing does not erode terms,
+    or if manual relationships dominate verification.
   revision_conditions:
-  - If observed founders using private verified matching still rely heavily on manual close work and get
-    similar outcomes to public listing, the transition parameters for u0, u1, and u2 should be re-estimated
-    or restructured.
-  - If public listings do not lower subsequent bid quality or increase renegotiation once verified metrics
-    are attached, the leakage assumptions for u2 should be weakened.
-  - If the major bottleneck proves to be investor thesis matching rather than founder verification, the
-    state space should add an investor-match dimension and separate the verification and staging stages
-    currently compressed into s1.
+  - If founders using private verified matching still rely on manual close work and get outcomes similar
+    to public listing, the B_round and B_verification priors for u0, u1, and u2 should be revised.
+  - If public listings do not lower bid quality or increase renegotiation once verified metrics are attached,
+    the leakage and evidence-degradation terms for u2 should be weakened.
+  - If investor-thesis matching rather than verification is the binding constraint, add an explicit investor-match
+    factor and separate verification from staging.

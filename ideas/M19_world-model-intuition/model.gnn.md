@@ -2,7 +2,7 @@
 
 ## GNNSection
 
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
 
@@ -14,161 +14,145 @@ Inverse-Question World Model
 
 ## ModelAnnotation
 
-This is a compact categorical Active Inference model of the world-model intuition thesis in "AI will start to see straight to the answer": the decision maker is a scientific research lead deciding how to turn an AI world model's intuition into a grounded discovery. Hidden states track grounding: s[0] an unverified guess, s[1] a checkable candidate with a concrete prediction, and s[2] a verified insight that survived physical-world checking. Observations are noisy model-and-check readouts: o[0] an ungrounded answer, o[1] a testable lead, and o[2] a verified answer, where fluent world-model outputs can masquerade as verified answers or testable leads from s[0] and verified insights continue to generate testable predictions. Actions differ in mechanism: u[0] conventional forward simulation is slow and assumption-locked, u[1] inverse questioning ("What would make this happen?") is a cheap, broad candidate generator that can confabulate and disturb verified insights, and u[2] a fast physical check in a self-driving-lab loop verifies checkable candidates but wastes effort on vague ungrounded guesses and can occasionally produce misleading confirmation. C=(-2.6, 0.3, 2.8) ranks verified answers above testable leads above ungrounded answers, D=(0.60, 0.26, 0.14) starts mostly on unverified guesses, E=(0.50, 0.30, 0.20) reflects conventional-simulation habit, and the intended adaptive policy asks inverse questions while ungrounded, runs a fast physical check once a candidate is testable, and preserves verified insights with forward simulation; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI world-model capability.
+This is a custom factored categorical POMDP of the world-model intuition thesis in "AI will start to see straight to the answer": a scientific research lead uses two state factors (s_grounding size 3: unverified_guess, checkable_candidate, verified_insight; s_verification_context size 4 crossing slow or fast verification access with brittle or grounded world-model calibration) and two observation modalities (o_answer size 3 and o_calibration size 2). Action u chooses forward simulation, inverse questioning, or a fast physical check; A_answer and A_calibration encode confident confabulation and ambiguous-check confusions, while B_grounding and B_verification_context encode assumption lock-in, candidate generation, verification conversion, disturbance, and calibration feedback. C_answer=(-1.8, 0.1, 1.5) and C_calibration=(-0.8, 0.9) rank verified calibrated answers highest, D starts mostly unverified and slow/brittle, and E=(0.46, 0.30, 0.24) favors forward simulation. This is an illustrative factored categorical POMDP, not an empirical forecast or a 3x3x3 model.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]       # P(o | s); rows o[0]=ungrounded answer, o[1]=testable lead, o[2]=verified answer; columns s[0]=unverified guess, s[1]=checkable candidate, s[2]=verified insight
-B[3,3,3,type=float]     # Transition tensor: action, next state, previous state; slices u[0]=forward simulation, u[1]=inverse question, u[2]=fast physical check
-C[3,type=float]         # Log-preference over o: o[2]=verified answer best, o[1]=testable lead next, o[0]=ungrounded answer worst
-D[3,1,type=float]       # Prior over s[0]=unverified guess, s[1]=checkable candidate, s[2]=verified insight
-E[3,type=float]         # Habit prior over u[0]=forward simulation, u[1]=inverse question, u[2]=fast physical check
-s[3,1,type=float]       # Current hidden-state belief: s[0]=unverified guess, s[1]=checkable candidate, s[2]=verified insight
-s_prime[3,1,type=float] # Next hidden-state belief: s'[0]=unverified guess, s'[1]=checkable candidate, s'[2]=verified insight
-o[3,1,type=int]         # Observation: o[0]=ungrounded answer, o[1]=testable lead, o[2]=verified answer
-u[1,type=int]           # Chosen action index: u[0]=forward simulation, u[1]=inverse question, u[2]=fast physical check
-π[3,type=float]         # Policy over the three actions (u0, u1, u2)
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_grounding[3,1,type=float]
+s_verification_context[4,1,type=float]
+o_answer[3,1,type=int]
+o_calibration[2,1,type=int]
+u[3,1,type=int]
+A_answer[3, 3, 4,type=float]
+A_calibration[2, 3, 4,type=float]
+B_grounding[3,3,3,type=float]
+B_verification_context[3,4,4,type=float]
+C_answer[3,type=float]
+C_calibration[2,type=float]
+D_grounding[3,type=float]
+D_verification_context[4,type=float]
+E[3,type=float]
 
 ## Connections
 
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_grounding>s_grounding
+D_verification_context>s_verification_context
+(s_grounding,u)>B_grounding
+(s_verification_context,u)>B_verification_context
+(s_grounding,s_verification_context)>A_answer
+A_answer>o_answer
+C_answer>o_answer
+(s_grounding,s_verification_context)>A_calibration
+A_calibration>o_calibration
+C_calibration>o_calibration
+B_grounding>s_grounding
+B_verification_context>s_verification_context
 
 ## InitialParameterization
 
-# A: noisy readout of grounding status. Rows are o[0]=ungrounded answer,
-# o[1]=testable lead, o[2]=verified answer; columns are s[0]=unverified guess,
-# s[1]=checkable candidate, s[2]=verified insight; every column sums to 1.
-# Asymmetric confusions: a fluent world-model answer can read as a testable lead
-# (0.34) or even a verified answer (0.24) from s0; a checkable candidate can read
-# as ungrounded when a check is ambiguous (0.26), as a testable lead (0.60), or as
-# verified (0.14); a verified insight still emits testable leads (0.22) as new
-# predictions follow while rarely reading as ungrounded (0.02).
-A={
-  (0.42, 0.26, 0.02),
-  (0.34, 0.60, 0.22),
-  (0.24, 0.14, 0.76)
+# A_answer and A_calibration encode noisy grounding and calibration readouts: fluent answers from unverified guesses can look testable or verified, checkable candidates can look ungrounded when checks are ambiguous, and calibrated grounding is harder to read in slow or brittle contexts. B_grounding and B_verification_context encode tool-specific conversion, disturbance, access building, and model grounding. All entries are authored illustrative priors, not fitted estimates.
+# AUTO-VERIFIED MATRIX READING (numbers match InitialParameterization):
+# A_answer rows are o_answer outcomes ['ungrounded_answer', 'testable_lead', 'verified_answer']; columns are (s_grounding, s_verification_context) in declaration order; each column sums to 1.
+#   modal outcome by state combo: [unverified_guess: 0,0->ungrounded_answer 0.42; 0,1->ungrounded_answer 0.48; 0,2->ungrounded_answer 0.38; 0,3->ungrounded_answer 0.44] [checkable_candidate: 1,0->testable_lead 0.58; 1,1->testable_lead 0.58; 1,2->testable_lead 0.58; 1,3->testable_lead 0.58] [verified_insight: 2,0->verified_answer 0.75; 2,1->verified_answer 0.72; 2,2->verified_answer 0.75; 2,3->verified_answer 0.72]
+# A_calibration rows are o_calibration outcomes ['confabulation_prone', 'calibrated_grounding']; columns are (s_grounding, s_verification_context) in declaration order; each column sums to 1.
+#   modal outcome by state combo: [unverified_guess: 0,0->confabulation_prone 0.94; 0,1->confabulation_prone 0.82; 0,2->confabulation_prone 0.88; 0,3->confabulation_prone 0.76] [checkable_candidate: 1,0->confabulation_prone 0.64; 1,1->confabulation_prone 0.52; 1,2->confabulation_prone 0.58; 1,3->calibrated_grounding 0.54] [verified_insight: 2,0->calibrated_grounding 0.72; 2,1->calibrated_grounding 0.84; 2,2->calibrated_grounding 0.78; 2,3->calibrated_grounding 0.9]
+# B_grounding rows are next s_grounding levels ['unverified_guess', 'checkable_candidate', 'verified_insight'], columns are previous levels, action slices outer (u0..u2); every prev column sums to 1 per action.
+#   u0 Run forward simulation: unverified_guess->unverified_guess 0.68; checkable_candidate->checkable_candidate 0.62; verified_insight->verified_insight 0.8
+#   u1 Ask inverse question: unverified_guess->checkable_candidate 0.66; checkable_candidate->checkable_candidate 0.54; verified_insight->checkable_candidate 0.44
+#   u2 Run fast physical check: unverified_guess->unverified_guess 0.7; checkable_candidate->verified_insight 0.78; verified_insight->verified_insight 0.56
+# B_verification_context rows are next s_verification_context levels ['slow_brittle_verification', 'slow_grounded_verification', 'fast_brittle_verification', 'fast_grounded_verification'], columns are previous levels, action slices outer (u0..u2); every prev column sums to 1 per action.
+#   u0 Run forward simulation: slow_brittle_verification->slow_brittle_verification 0.5016; slow_grounded_verification->slow_grounded_verification 0.4408; fast_brittle_verification->slow_brittle_verification 0.3828; fast_grounded_verification->slow_grounded_verification 0.3364
+#   u1 Ask inverse question: slow_brittle_verification->slow_brittle_verification 0.396; slow_grounded_verification->slow_grounded_verification 0.396; fast_brittle_verification->fast_brittle_verification 0.336; fast_grounded_verification->fast_grounded_verification 0.336
+#   u2 Run fast physical check: slow_brittle_verification->slow_grounded_verification 0.336; slow_grounded_verification->slow_grounded_verification 0.456; fast_brittle_verification->fast_grounded_verification 0.4704; fast_grounded_verification->fast_grounded_verification 0.6384
+# C_answer over ['ungrounded_answer', 'testable_lead', 'verified_answer']: {(-1.8, 0.1, 1.5)}
+# C_calibration over ['confabulation_prone', 'calibrated_grounding']: {(-0.8, 0.9)}
+# D_grounding over ['unverified_guess', 'checkable_candidate', 'verified_insight']: {(0.6, 0.27, 0.13)}
+# D_verification_context over ['slow_brittle_verification', 'slow_grounded_verification', 'fast_brittle_verification', 'fast_grounded_verification']: {(0.276, 0.184, 0.324, 0.216)}
+# E over actions Run forward simulation, Ask inverse question, Run fast physical check: {(0.46, 0.3, 0.24)}
+
+A_answer={
+  ((0.4200, 0.4800, 0.3800, 0.4400), (0.1800, 0.2400, 0.1800, 0.2400), (0.0192, 0.0400, 0.0192, 0.0400)),
+  ((0.3400, 0.3400, 0.3800, 0.3800), (0.5800, 0.5800, 0.5800, 0.5800), (0.2308, 0.2400, 0.2308, 0.2400)),
+  ((0.2400, 0.1800, 0.2400, 0.1800), (0.2400, 0.1800, 0.2400, 0.1800), (0.7500, 0.7200, 0.7500, 0.7200))
 }
 
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s'[0..2] and columns are previous states s[0..2]; every
-# column sums to 1.
-# Slice u[0]=forward simulation (assumption-locked and slow): from s0 stays
-#   unverified 0.68 with checkable 0.24 and false verified 0.08; from s1 often too
-#   coarse or slow to confirm a candidate (s1 0.62, s2 0.24, s0 0.14); from s2
-#   preserves verified insight best (s2 0.80, s1 0.14, s0 0.06).
-# Slice u[1]=inverse question (high-throughput candidate generator that can
-#   confabulate and disturb): from s0 turns guesses into checkable leads 0.66
-#   (s0 0.24, s2 0.10); from s1 refines candidates but cannot confirm physically
-#   (s1 0.54, s2 0.28, s0 0.18); from s2 chases alternatives and disturbs grounded
-#   insight (s2 0.32, s1 0.44, s0 0.24).
-# Slice u[2]=fast physical check (self-driving-lab verification): weak on vague
-#   unverified guesses (s0 0.70, s1 0.20) with a misleading false-verification risk
-#   s2 0.10; converts a checkable candidate to verified insight 0.78 (s1 0.18,
-#   s0 0.04); reconfirms verified insight less strongly than simulation (s2 0.56,
-#   s1 0.32, s0 0.12).
-B={
-  ( (0.68, 0.14, 0.06),
-    (0.24, 0.62, 0.14),
-    (0.08, 0.24, 0.80) ),
-  ( (0.24, 0.18, 0.24),
-    (0.66, 0.54, 0.44),
-    (0.10, 0.28, 0.32) ),
-  ( (0.70, 0.04, 0.12),
-    (0.20, 0.18, 0.32),
-    (0.10, 0.78, 0.56) )
+A_calibration={
+  ((0.9400, 0.8200, 0.8800, 0.7600), (0.6400, 0.5200, 0.5800, 0.4600), (0.2800, 0.1600, 0.2200, 0.1000)),
+  ((0.0600, 0.1800, 0.1200, 0.2400), (0.3600, 0.4800, 0.4200, 0.5400), (0.7200, 0.8400, 0.7800, 0.9000))
 }
 
-# C: log-preferences over observations o0 < o1 < o2 (ungrounded < testable lead < verified answer).
-C={(-2.6, 0.3, 2.8)}
+B_grounding={
+  ((0.6800, 0.1400, 0.0600), (0.2400, 0.6200, 0.1400), (0.0800, 0.2400, 0.8000)),
+  ((0.2400, 0.1800, 0.2400), (0.6600, 0.5400, 0.4400), (0.1000, 0.2800, 0.3200)),
+  ((0.7000, 0.0400, 0.1200), (0.2000, 0.1800, 0.3200), (0.1000, 0.7800, 0.5600))
+}
 
-# D: prior over initial hidden states; starts mostly on an unverified guess with
-# substantial checkable-candidate mass and a small share of verified insights.
-D={(0.60, 0.26, 0.14)}
+B_verification_context={
+  ((0.5016, 0.3192, 0.3828, 0.2436), (0.2584, 0.4408, 0.1972, 0.3364), (0.1584, 0.1008, 0.2772, 0.1764), (0.0816, 0.1392, 0.1428, 0.2436)),
+  ((0.3960, 0.2640, 0.2640, 0.1760), (0.2640, 0.3960, 0.1760, 0.2640), (0.2040, 0.1360, 0.3360, 0.2240), (0.1360, 0.2040, 0.2240, 0.3360)),
+  ((0.2640, 0.1440, 0.0704, 0.0384), (0.3360, 0.4560, 0.0896, 0.1216), (0.1760, 0.0960, 0.3696, 0.2016), (0.2240, 0.3040, 0.4704, 0.6384))
+}
 
-# E: habit prior over actions; favors conventional forward simulation over inverse
-# questioning and physical checks.
-E={(0.50, 0.30, 0.20)}
+C_answer={(-1.8000, 0.1000, 1.5000)}
+C_calibration={(-0.8000, 0.9000)}
+D_grounding={(0.6000, 0.2700, 0.1300)}
+D_verification_context={(0.2760, 0.1840, 0.3240, 0.2160)}
+E={(0.4600, 0.3000, 0.2400)}
 
 ## Equations
 
-# Generative model for the inverse-question world model:
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s) maps s[0]=unverified guess, s[1]=checkable candidate,
-# s[2]=verified insight to o[0]=ungrounded answer, o[1]=testable lead,
-# o[2]=verified answer.
-# B[u, s', s] = P(s' | s, u) for u[0]=forward simulation, u[1]=inverse question,
-# u[2]=fast physical check.
-# Prediction under action u: q(s') = B[u] q(s), with
-# q(s'_j) = sum_i B[u, s'_j, s_i] q(s_i); predicted observation q(o | u) = A q(s').
-# Bayesian belief update after observing o_t:
-# q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})),
-# i.e. q(s_t = j) ∝ A[o_t, j] sum_i B[u_{t-1}, j, i] q(s_{t-1} = i).
-# Pragmatic term (expected utility): EU(u) = sum_o q(o | u) C[o]
-# = -2.6 q(o0 | u) + 0.3 q(o1 | u) + 2.8 q(o2 | u), with C = (-2.6, 0.3, 2.8).
-# Epistemic term (expected state information gain): IG(u) = I(S'; O)
-# = sum_{s',o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).
-# One-step negative expected free energy: neg-EFE(u) = EU(u) + IG(u) (PyMDP 1.0 sign convention).
-# Policy posterior: q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), with
-# E = (0.50, 0.30, 0.20) and gamma = 16.
-# Mechanism reading: pragmatic value rewards moving from unverified guess to checked
-# insight and preserving verified insight; epistemic value rewards inverse questions
-# from s0 (broad candidate generation) and physical checks from s1 (decisive test),
-# while forward simulation is assumption-locked from s0 and inverse questioning risks
-# disturbing a verified insight at s2.
-# Exact t=0 and t=1 worked values for this parameterization are generated in
-# evidence/worked_examples/M19.json and the manuscript table; no hand-copied
-# numerics are asserted here.
+# Factored categorical POMDP for Inverse-Question World Model (idea M19):
+# Joint hidden state s = (s_grounding, s_verification_context) with 12 joint states; joint observation o = (o_answer, o_calibration) with 6 joint observations.
+# Observation likelihood: P(o | s) = A_answer[o_answer | s_grounding, s_verification_context] * A_calibration[o_calibration | s_grounding, s_verification_context] (modalities conditionally independent given the two state factors).
+# Transition model: P(s' | s, u) = B_grounding[s_grounding' | s_grounding, u] * B_verification_context[s_verification_context' | s_verification_context, u].
+# Preference: C(o) = C_answer[o_answer] + C_calibration[o_calibration]; EU(u) = sum_o q(o | u) C(o).
+# Bayesian belief update after observing o_t: q(s_t) ∝ P(o_t | s_t) sum_{s_{t-1}} P(s_t | s_{t-1}, u_{t-1}) q(s_{t-1}).
+# Epistemic term (expected state information gain): IG(u) = I(S'; O) = sum_{s',o} q(s' | u) P(o | s') log(P(o | s') / q(o | u)).
+# One-step negative expected free energy (PyMDP 1.0 convention): neg-EFE(u) = EU(u) + IG(u).
+# Policy posterior: q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), with E = {(0.46, 0.3, 0.24)} and gamma = 16.
+# Mechanism reading: Pragmatic value rewards grounded verified answers and calibrated model behavior; epistemic value rewards inverse questions from unverified guesses and physical checks from checkable candidates. Forward simulation preserves verified insight, inverse questioning generates candidates but can disturb verified insight, and fast physical checks convert checkable candidates while risking wasted or misleading checks from vague guesses.
+# Exact t=0 and t=1 worked values for this parameterization are generated in evidence/worked_examples/M19.json and the manuscript table; no hand-copied numerics are asserted here.
 
 ## Time
 
-Time=t
 Dynamic
-Discrete
+DiscreteTime=t
 ModelTimeHorizon=12
 
 ## ActInfOntologyAnnotation
 
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_grounding=HiddenStateFactor0
+s_verification_context=HiddenStateFactor1
+o_answer=ObservationModality0
+o_calibration=ObservationModality1
 u=Action
-t=Time
+A_answer=LikelihoodMatrixModality0
+A_calibration=LikelihoodMatrixModality1
+B_grounding=TransitionMatrixFactor0
+B_verification_context=TransitionMatrixFactor1
+C_answer=PreferenceModality0
+C_calibration=PreferenceModality1
+D_grounding=PriorFactor0
+D_verification_context=PriorFactor1
+E=Habit
 
 ## ModelParameters
 
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
+num_hidden_states: 12
+num_obs: 6
 num_actions: 3
+num_factors: 2
+num_modalities: 2
+num_control_factors: 1
+b_tensor_order_grounding: action_next_state_previous_state
+b_tensor_order_verification_context: action_next_state_previous_state
 num_timesteps: 12
 gamma: 16.0
 
 ## Footer
 
-Inverse-Question World Model v5 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M19 (Scott Duke Kominers: "AI will start to see straight to the answer").
-Redesigned A/B/C/D/E with domain-specific observation confusions and research-tool transition mechanisms.
-Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
+Inverse-Question World Model v6 - situation-specific factored categorical POMDP of a16z Big Ideas 2027 idea M19 (Scott Duke Kominers: "AI will start to see straight to the answer").
+Illustrative factored categorical POMDP, not an empirical forecast.
 
 ## Signature
 

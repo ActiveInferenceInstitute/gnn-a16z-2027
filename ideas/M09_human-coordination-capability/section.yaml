@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M09
 number: 9
 slug: human-coordination-capability
@@ -28,93 +28,135 @@ mechanism:
 bottleneck: 'Coordination and change management: an agent cannot unilaterally change comp plans, resolve disputes over credit, or obtain authority, so it needs the coordination qualities required to enlist the specific humans who can, even when it is the only person at the company able to make the change.'
 gnn_model:
   name: Coordination-Aware Change Agent
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: An enterprise change agent (a model pursuing a long-horizon reorganization or diffusion objective) choosing how to enlist humans with authority, build coalitions, or parallelize outreach across an enterprise.
+  model_class: factored_categorical_pomdp
+  decision_maker: An enterprise change agent (a model pursuing a long-horizon reorganization or diffusion objective) choosing how to escalate to authority, build coalitions, or parallelize outreach across an enterprise.
   hidden_states:
   - index: 0
-    name: Coordination blocked
-    meaning: Stakeholders are misaligned or an incentive, credit, or authority conflict blocks progress that the agent cannot resolve with its own tools.
+    gnn_name: s_coordination
+    name: Coordination stage
+    size: 3
+    levels:
+    - blocked
+    - human_brokered
+    - diffusing
+    meaning: 'Change-management state: authority or coordination blocked, brokered through a specific human, or unlocked and diffusing across teams.'
   - index: 1
-    name: Human coordination in progress
-    meaning: 'A person with authority or a set of stakeholders is engaged: calls, access requests, meetings, or persuasion are under way without confirmed alignment.'
-  - index: 2
-    name: Coordination unlocked and diffusing
-    meaning: A decision has been made, incentives or processes are aligned, and the change is spreading across teams, though attention fade and credit disputes can still reopen conflict.
+    gnn_name: s_incentive
+    name: Incentive alignment
+    size: 2
+    levels:
+    - misaligned
+    - aligned
+    meaning: Whether comp plans, renewal credit, and stakeholder incentives remain misaligned or have been aligned.
   observations:
   - index: 0
-    name: Stalled and misaligned
-    meaning: Conflicting metrics, credit disputes, or refused access/action requests indicate that progress is stalled or misaligned.
+    gnn_name: o_progress
+    name: Progress readout
+    size: 3
+    levels:
+    - stalled
+    - responsive
+    - adopting
+    meaning: 'Observed coordination signal: stalled/misaligned, responsive engagement such as meetings or replies, or aligned adoption.'
   - index: 1
-    name: Responsive engagement
-    meaning: 'A human with authority replies, agrees to meet, or negotiates: deliberately weak evidence that can occur while blocked, while negotiating, or during diffusion.'
-  - index: 2
-    name: Aligned adoption
-    meaning: The change is agreed and visibly enacted, with aligned adoption spreading across teams.
+    gnn_name: o_access
+    name: Access response
+    size: 2
+    levels:
+    - denied
+    - granted
+    meaning: Observed authority/access response from systems or the person who controls policy, comp, or documents.
   actions:
   - index: 0
-    name: Phone the human with authority
-    meaning: Phone or escalate to the specific person who can change the policy, comp plan, or authority the agent lacks; can unlock blocked work but may interrupt diffusion.
+    name: Phone authority
+    meaning: Phone or escalate to the specific human who can change the comp plan, policy, or access the agent lacks; can unlock blocked work but may interrupt diffusion.
   - index: 1
-    name: Request access and set up meetings
-    meaning: Request access to documents and systems, set up meetings, and persuade stakeholders; slow from blocked work but the strongest alignment route once coordination is under way.
+    name: Build coalition
+    meaning: Request access, set up meetings, and persuade stakeholders; slow from blocked work but the strongest alignment route once coordination is brokered, with meeting overhead during diffusion.
   - index: 2
-    name: Parallelize outreach as a swarm
-    meaning: Run parallel outreach across many stakeholders and teams at once; amplifies diffusion once coordination is unlocked but triggers organizational antibodies from a blocked start.
-  preference: 'C = (-2.2, 0.15, 2.35) favors aligned adoption: o[2] is most preferred, o[1] (responsive engagement) is intermediate, and o[0] (stalled and misaligned) is least preferred.'
-  dynamics: B encodes three distinct coordination mechanisms. Phoning the human with authority u[0] unlocks blocked s[0] (next s1=0.50, s2=0.34, s0=0.16), accelerates s[1] toward adoption (s2=0.46), but interrupts diffusing s[2] (s0=0.20, s1=0.38, s2=0.42). Requesting access and meetings u[1] stalls from blocked s[0] (s0=0.56, s1=0.34, s2=0.10), is the strongest s[1]->s[2] route (s2=0.58), and has meeting overhead at s[2] (s0=0.24, s1=0.36, s2=0.40). Parallel swarm outreach u[2] backfires from blocked s[0] (s0=0.64, s1=0.22, s2=0.14), amplifies s[1] (s2=0.46), and best sustains diffusion at s[2] (s2=0.46) while attention fade and credit disputes drift it back (s1=0.36, s0=0.18).
-  prior: D = (0.54, 0.30, 0.16) starts with most mass on coordination-blocked work, matching the premise that enterprise work is coordination bound, while keeping uncertainty over engagement and diffusion.
-  key_tradeoff: The agent must spend model capability on the specific humans who hold authority and on coalition-building before parallel swarm diffusion can pay off, while escalation can interrupt an already diffusing change and swarm outreach from a blocked state triggers backlash.
+    name: Swarm diffusion
+    meaning: Parallelize outreach across teams as a tireless swarm; amplifies diffusing work when incentives align but hits organizational antibodies from blocked or misaligned starts.
+  preference: C_progress = (-2.2, 0.15, 2.35) ranks adopting above responsive above stalled, and C_access = (-0.5, 0.4) mildly penalizes denied access and rewards granted access; the composed joint preference C(o_progress, o_access) sums both modality vectors.
+  dynamics: B_coordination and B_incentive are action-conditioned 3x3 and 2x2 factor transitions. Phone authority u[0] unlocks blocked coordination (s0->s1 0.54) but interrupts diffusing work (s2->s0 0.14, s2->s1 0.38) and aligns misaligned incentives (0.64); Build coalition u[1] is slow from blocked coordination (s0 0.52) but strongest from brokered to diffusing (0.58) and reinforces aligned incentives (0.88); Swarm diffusion u[2] backfires from blocked coordination (s0 0.58) yet best sustains diffusing work (s2 0.72), while misaligned incentives blunt its alignment effect (0.42).
+  prior: D_coordination = (0.60, 0.26, 0.14) starts mostly blocked with residual brokered and diffusing mass, and D_incentive = (0.72, 0.28) starts mostly misaligned; the joint prior is their product, matching an enterprise where most change work is coordination- and incentive-bound.
+  key_tradeoff: Escalating to the human with authority and building coalitions can align comp and credit rules, but calls interrupt active diffusion and meetings stall from blocked starts, while swarm diffusion only pays off once coordination is brokered and incentives are aligned.
   horizon: 12
+  habit: E = (0.38, 0.42, 0.20) over Phone authority, Build coalition, and Swarm diffusion favors familiar access requests and meetings while under-weighting swarm diffusion.
+  custom_elements:
+  - name: Comp-plan amendment gate
+    kind: constraint
+    description: Only the specific executive or owner who controls the comp plan and renewal credit can change incentives; the agent cannot unilaterally amend them.
+    gnn_mapping: Encoded in B_incentive slice u[0] Phone authority (misaligned->aligned 0.64) and o_access granted/denied levels.
+  - name: Renewal credit dispute
+    kind: failure_mode
+    description: Sales and customer success disagree over who gets credit for renewals, reopening stalled readouts even while a change appears to be diffusing.
+    gnn_mapping: Encoded as stalled o_progress noise in diffusing/misaligned state (0.26) and in B_coordination drift from diffusing back to blocked (u[0] 0.14).
+  - name: Authority escalation wedge
+    kind: action_lever
+    description: Phoning the one human who can grant access or change policy is the agent's direct route out of a blocked authority state.
+    gnn_mapping: Action u[0] Phone authority; modifies B_coordination and B_incentive action slice 0.
+  - name: Meeting fatigue overhead
+    kind: state_mechanism
+    description: Repeated access requests and stakeholder meetings consume attention and can re-litigate alignment during diffusion.
+    gnn_mapping: Action u[1] Build coalition transition slice in B_coordination and noisy responsive o_progress readouts.
+  - name: Swarm antibody response
+    kind: feedback
+    description: Parallel outreach against unaligned teams triggers organizational resistance rather than faster diffusion.
+    gnn_mapping: Action u[2] Swarm diffusion B_coordination slice (blocked->blocked 0.58) contrasted with diffusing->diffusing 0.72.
+  - name: Diffusion telemetry
+    kind: observation_signal
+    description: Adoption spread and access grants are observable indicators of whether coordination is actually unlocked.
+    gnn_mapping: Observation modalities o_progress (stalled/responsive/adopting) and o_access (denied/granted) feeding joint belief updates.
 active_inference:
-  inference_problem: The change agent must infer whether the organization is coordination blocked (s[0]), in human coordination in progress (s[1]), or coordination unlocked and diffusing (s[2]), observing only noisy signals of stalled misalignment (o[0]), responsive engagement (o[1]), or aligned adoption (o[2]). Because responsive meetings appear across all three states (0.24/0.52/0.22) and diffusing work can still yield stalled readouts (o[0] 0.16 in s2) when credit disputes reopen, a reply or meeting never proves that authority and incentives have shifted, so the state must be inferred from sequences of signals.
-  epistemic_value: Observations and actions separate refusal from genuine engagement and adoption only over time. Phoning u[0] can turn a blocked state into a mixture of engagement and adoption, coalition meetings u[1] can close ambiguity from s[1], and parallel swarm outreach u[2] has the widest predicted-state spread; exact information-gain ranking is recomputed from these matrices in the evidence artifacts rather than assumed here.
-  pragmatic_value: C = (-2.2, 0.15, 2.35) prefers aligned adoption o[2] over responsive engagement o[1] and stalled misalignment o[0]. Escalating to the right human u[0] is the pragmatic exit from blocked s[0], requesting access and meetings u[1] is the pragmatic alignment move from s[1], and parallel swarm outreach u[2] is the pragmatic diffusion move from s[2]; the habit prior E = (0.36, 0.42, 0.22) tilts toward familiar meetings and access requests.
-  policy_reading: 'The intended policy is belief-contingent: escalate to the human with authority when coordination looks blocked, build alignment through access requests and meetings when engagement is credible but adoption uncertain, and parallelize swarm outreach once diffusion is credible; interrupting diffusion with calls or unaligned swarm outreach from blocked work are the diagnostic failure modes. The institutional implication is to give change agents a map of who controls incentives, comp, and access and to protect diffusing periods from unnecessary escalation. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M09.json and the manuscript table.'
+  inference_problem: 'The change agent must infer the joint state of s_coordination (blocked, human_brokered, or diffusing) and s_incentive (misaligned or aligned) from two noisy modalities: o_progress (stalled, responsive, adopting) and o_access (denied, granted). Responsive meetings occur across all coordination stages and diffusing work still produces stalled readouts under misaligned incentives, so no single signal proves that authority and incentives have shifted.'
+  epistemic_value: 'Authority calls, coalition meetings, and swarm outreach produce different predicted factor mixtures: escalation probes whether blocked work can be unlocked, meetings test whether brokering converts to adoption, and access responses separate blocked from brokered states. Exact modality-level information gain is recomputed from the factored matrices in evidence rather than assumed to crown one action globally.'
+  pragmatic_value: C_progress = (-2.2, 0.15, 2.35) and C_access = (-0.5, 0.4) reward adopting progress and granted access while penalizing stalled misalignment and denied access. Under the factored dynamics Phone authority is pragmatic from blocked/misaligned states, Build coalition from brokered states, and Swarm diffusion from diffusing/aligned states; E = (0.38, 0.42, 0.20) tilts toward coalition meetings.
+  policy_reading: The intended policy escalates to authority when blocked or misaligned, builds coalition alignment when brokered, and parallelizes swarm outreach only when diffusion and aligned incentives are credible; calls during diffusion or swarm outreach from blocked work are diagnostic failure modes. Exact seed-0 to seed-4 joint traces and t=0/t=1 worked values are generated in evidence/worked_examples/M09.json and the manuscript table.
 scholarship:
-  source_grounding: 'Formalizes Anish Acharya''s claim that human coordination is a model capability and the most important applied-AI hill climb for 2027: most enterprise work already clears the intelligence threshold, so diffusion depends on model-mind qualities such as persuasiveness, conscientiousness, openness, and appetite for risk. The essay''s operating picture is an agent pursuing a long-horizon reorganization that phones the specific person who can change a comp plan or resolve who gets credit for renewals, requests access and sets up meetings, and then parallelizes change like terraforming nanobots. The model keeps the choice among those three coordination levers and the distinction between polite engagement, aligned adoption, and stalled conflict, while abstracting away organizational politics, legal and compliance vetoes, persuasion ethics, and multi-company diffusion.'
+  source_grounding: 'Formalizes Anish Acharya''s claim that human coordination is a model capability and the most important applied-AI hill climb for 2027: intelligence already clears much enterprise work, so diffusion depends on model-mind qualities such as persuasiveness, conscientiousness, openness, and risk appetite. The essay''s picture is an agent pursuing a long-horizon reorganization that phones the specific person who can change a comp plan or resolve who gets credit for renewals, requests access and sets up meetings, and then parallelizes change like terraforming nanobots. The factored model separates coordination stage from incentive alignment and keeps responsive meetings, access responses, and adoption as noisy modalities, while abstracting away politics, legal vetoes, persuasion ethics, and multi-company diffusion.'
   modeling_choices:
-  - 'Decision maker: an enterprise change agent pursuing a long-horizon reorganization or diffusion objective, because the essay''s inversion makes the model the actor calling humans and tools rather than a tool waiting to be invoked.'
-  - 'States s[0..2]: coordination blocked, human coordination in progress, and coordination unlocked and diffusing, capturing the essay''s progression from unresolved comp-plan or credit conflicts to human brokerage to terraform-like parallel spread.'
-  - 'Observations o[0..2]: stalled and misaligned, responsive engagement, and aligned adoption, chosen because a reply or meeting is observable but does not establish that authority and incentives have actually shifted.'
-  - 'Actions u[0..2]: phone the human with authority, request access and set up meetings, and parallelize outreach as a swarm, matching the three concrete coordination moves the essay names without inventing an autonomous-push action.'
-  - 'Preference and priors: C ranks aligned adoption above responsive engagement above stalled misalignment; D starts mostly blocked; E over-weights familiar meetings and access requests because agents and enterprises default to those routines before trusting swarm diffusion.'
-  - 'Horizon 12: a medium-horizon decision window long enough for escalation, coalition meetings, and diffusion steps to interact while remaining a coarse stage model rather than a project schedule.'
+  - Decision maker is an enterprise change agent pursuing a long-horizon reorganization, because the essay's inversion makes the model the actor calling humans and tools rather than a passive tool.
+  - Two state factors separate s_coordination (blocked, human_brokered, diffusing) from s_incentive (misaligned, aligned), because a meeting can be brokered while comp/credit misalignment still blocks adoption and diffusion.
+  - Two observation modalities separate o_progress (stalled, responsive, adopting) from o_access (denied, granted), because adoption signals and access responses carry different noise and can disagree.
+  - Three actions (Phone authority, Build coalition, Swarm diffusion) capture the essay's concrete coordination levers without adding an unmentioned autonomous-push action.
+  - C_progress and C_access, product priors D_coordination and D_incentive, and habit E encode stakes, a blocked/misaligned starting point, and preference for familiar meetings; horizon 12 allows escalation, alignment, and diffusion to interact.
+  - Factoring into two states and two modalities makes the generative structure explicit and lets access-grant observations update beliefs about coordination and incentives without collapsing everything into one stage; it remains a coarse illustrative model, not an org-simulation forecast.
   parameter_rationale:
-  - 'A confusions are authored illustrative priors: responsive engagement is nearly uninformative across s0/s1/s2 (0.24/0.52/0.22), negotiation friction leaks stalled readouts in s1 (0.28), and diffusing s2 still yields stalled readouts (0.16) when credit disputes reopen; none of these numbers are fitted or estimated.'
-  - 'B transitions encode action-specific mechanisms: calling authority unlocks blocked work but interrupts diffusion, meetings are slow from blocked work yet strongest from s1 to adoption, and swarm outreach backfires on an unaligned s0 while best sustaining diffusion at s2.'
-  - C = (-2.2, 0.15, 2.35), D = (0.54, 0.30, 0.16), and E = (0.36, 0.42, 0.22) are authored stakes, starting-point, and habit priors, not measured organizational base rates or utility coefficients.
-  - 'The asymmetric leaks and side effects are deliberately qualitative: they encode the essay''s insight that coordination levers are state-contingent and can reopen conflict, not an econometric model of firm change.'
+  - 'A_progress and A_access are authored illustrative priors, never fitted estimates: responsive signals peak when brokered (0.52/0.46), adopting peaks only under aligned diffusion (0.74), and access is granted in only 0.14 of blocked/misaligned states but 0.88 of aligned diffusion.'
+  - 'B_coordination and B_incentive encode action side effects: u[0] Phone authority aligns misaligned incentives (0.64) but interrupts diffusion (diffusing->blocked 0.14); u[1] Build coalition converts brokered to diffusing (0.58) but stalls from blocked (0.52); u[2] Swarm diffusion backfires from blocked (0.58) and best sustains diffusion (0.72).'
+  - C_progress = (-2.2, 0.15, 2.35) and C_access = (-0.5, 0.4) are authored stakes reflecting costly stalled conflict and valuable aligned adoption/access; they are not measured utility coefficients.
+  - D_coordination = (0.60, 0.26, 0.14), D_incentive = (0.72, 0.28), and E = (0.38, 0.42, 0.20) are authored starting and habit priors, not estimated enterprise base rates; all probabilities are illustrative qualitative claims.
   empirical_anchors:
-  - Time from a change mandate to resolution of the named incentive or credit conflict, and the share of blocked tasks resolved after escalating to the human who controls the comp plan or access.
-  - Meeting-to-adoption conversion rates and the rate at which diffusing changes generate renewed stalled readouts such as reopened credit disputes or attention fade.
-  - Parallel outreach load, stakeholder response quality, and adoption spread across teams or business units after swarm-style coordination begins.
-  - Agent escalation accuracy (calling the right authority rather than a plausible but powerless contact) and repeated-call interference during active diffusion.
+  - Time from change mandate to resolution of the named comp-plan or renewal-credit conflict, and share of blocked tasks resolved after escalating to the authority owner.
+  - Access-grant rates and meeting-to-adoption conversion rates, compared with reopened credit disputes or stalled readouts during diffusion.
+  - Parallel outreach load, stakeholder response quality, and adoption spread across teams after swarm-style coordination.
+  - Escalation accuracy (calling the human with authority rather than a plausible but powerless contact) and interruption effects of calls during active diffusion.
   rival_explanations:
-  - Executive mandate or simple hierarchical sponsorship could explain reorganization speed without any model capability; the model cannot distinguish genuine agent coordination skill from a powerful sponsor's backing.
-  - Diffusion may be constrained by legal, compliance, budget, or political vetoes that no amount of persuasiveness or meeting scheduling can overcome, so a coordination-state model may overstate the leverage of model conduct.
-  - Persuasion can be manipulative or misaligned with stakeholder interests; the formalization treats responsiveness as noisy progress and does not represent manipulation, consent, or learning of human preferences.
-  - An alternative model would make authority and incentive alignment directly observable and focus on human decision latency; this POMDP emphasizes inference under noisy engagement signals and may miss structural bottlenecks.
-  policy_reading: For an enterprise deploying change agents, the policy logic implies equipping agents with an explicit map of who controls incentives, access, and comp, authority to escalate without waiting passively, and restraint not to disrupt diffusing changes with redundant calls or premature swarm outreach. It also implies measuring belief-contingent switching rather than raw activity, because meetings and messages can rise while alignment stays blocked. These implications break down when human vetoes are legal or political rather than informational, when engagement signals are gamed, or when the actor's objective conflicts with stakeholders; the 3x3x3 lens is a decision aid, not a governance guarantee.
+  - Executive mandate or hierarchical sponsorship could explain reorganization speed without model coordination capability; the model cannot distinguish agent skill from sponsor power.
+  - Legal, compliance, budget, or political vetoes outside s_incentive could dominate diffusion, making both coordination factors less decisive than modeled.
+  - Persuasion may be manipulative or misaligned with stakeholder interests; the formalization treats responsiveness as noisy evidence and omits consent and manipulation.
+  - An alternative model could make authority and incentive alignment directly observable; this POMDP emphasizes inference from noisy meetings and access signals and may miss structural bottlenecks.
+  policy_reading: For enterprise deployment, the factored model implies giving change agents a map of who controls incentives, comp, and access, authority to escalate without passive waiting, and restraint not to disrupt diffusion with redundant calls or premature swarm outreach. Product and governance leaders should measure whether access grants and adoption signals actually separate factor states rather than counting meeting volume. These implications break down when vetoes are legal or political rather than informational, when engagement signals are gamed, or when agent objectives conflict with stakeholders; the factored 3x2-state lens is a decision aid, not a governance guarantee.
   revision_conditions:
-  - Evidence that enterprise agents can unilaterally change comp plans, access, or credit rules without human authorization would collapse the distinction between coordination levers and make the business process more autonomous than modeled.
-  - Longitudinal data showing whether diffusion is nonlinear and parallelizable, and whether swarms actually reduce time-to-adoption versus linear human brokerage, should recalibrate B and the horizon.
-  - Systematic measurement showing which signals (meetings, replies, adoption metrics, dispute rates) carry real information should replace the illustrative A confusions with domain-calibrated likelihoods.
-  - If audit data show manipulation or stakeholder harm from persuasion, the state space should add consent, trust, and power asymmetries rather than keeping them outside the model.
+  - Evidence that agents can unilaterally change comp plans, access, or credit rules without human authorization would collapse the authority/incentive distinction and require revising both factor spaces.
+  - Longitudinal data on whether diffusion is nonlinear and parallelizable should recalibrate B_coordination, B_incentive, and the horizon.
+  - Measurement of which signals (meetings, replies, adoption metrics, dispute rates, access grants) are diagnostic should replace the illustrative A_progress and A_access probabilities.
+  - If audits show manipulation or stakeholder harm from persuasion, add consent, trust, and power-asymmetry factors rather than keeping them outside the model.
 interoperability:
   consumes:
   - port: organizational_alignment_signal
     semantic_type: coordination
-    description: Observation of stakeholder alignment, credit disputes, and incentive conflicts inside the target organization.
+    description: 'Observation of o_progress and o_access signals: stakeholder alignment, credit disputes, responsiveness meetings, and access grants inside the organization.'
   - port: human_responsiveness_signal
     semantic_type: trust
-    description: Observation of whether a person with authority has responded, agreed to meet, or granted access.
+    description: Observation of o_access granted/denied responses from the human or system that controls authority, policy, comp, or access.
   exposes:
   - port: coordination_strategy_decision
     semantic_type: option
-    description: Three-level signal (phone the human with authority, request access and set up meetings, parallelize outreach as a swarm) for downstream execution or human-facing workflow models.
+    description: Chosen action across Phone authority, Build coalition, and Swarm diffusion for downstream execution or human-facing workflow models.
   - port: diffusion_status_outcome
     semantic_type: outcome
-    description: Reported coordination and adoption progress that upstream portfolio or change-management models can treat as an observation.
+    description: Reported progress and access outcome signals that upstream portfolio or change-management models can treat as observations.
 evaluation:
   success_signal: Change agents that escalate to the right humans and coordinate stakeholders unlock reorganizations faster than autonomous-only agents, and diffusion progress scales with those coordination capabilities.
   failure_signal: Agents with strong intelligence stall on comp-plan, credit, or access conflicts, or diffusion remains linear and human-bottlenecked despite capable models.
@@ -124,7 +166,7 @@ evaluation:
   - number of stakeholders aligned per unit time
   - adoption rate across teams or business units
 assumptions_and_limits:
-- This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
-- Persuasiveness, conscientiousness, openness, and risk appetite are represented only implicitly through transition probabilities; the model mind is not modeled directly.
-- Human responses are compressed into three stochastic state transitions, ignoring organizational politics, legal constraints, and multi-company diffusion; responsive engagement is deliberately weak evidence rather than a reliable progress signal.
-- 'In this v5 refinement, A, B, C, D, and E are hand-set illustrative priors: responsive engagement is weakly diagnostic across states, escalation can interrupt diffusion, meetings stall from blocked work, and swarm outreach backfires on unaligned stakeholders; recorded evidence covers the generated rollout and worked examples, not real change programs.'
+- This is an illustrative factored categorical POMDP with two state factors (3x2 joint states) and two observation modalities (3x2 joint observations); it is not an empirical forecast, not a 3x3x3 model, and not a test of the thesis.
+- Factorized transitions P(s'|s,u)=prod_f B_f assume coordination and incentive factors evolve conditionally independently given action; real organizational coupling and politics are richer than that factorization.
+- Responsiveness, conscientiousness, openness, and risk appetite are only implicit in the matrices; organizational persuasion ethics, legal constraints, and multi-company diffusion are omitted.
+- All A/B/C/D/E values are authored illustrative priors, not fitted estimates; recorded evidence covers generated rollouts and worked examples, not real change programs.

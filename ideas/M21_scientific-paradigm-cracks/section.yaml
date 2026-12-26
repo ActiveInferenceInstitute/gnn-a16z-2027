@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M21
 number: 21
 slug: scientific-paradigm-cracks
@@ -27,76 +27,121 @@ mechanism:
 bottleneck: 'The binding constraint is independent replication: unusual claims remain fringe until multiple independent experiments confirm them as firm results, and only then can they resist existing explanations and force theoretical revision.'
 gnn_model:
   name: Anomaly-Replication Paradigm Probe
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: A scientific community lead or research program director deciding how to treat an anomalous observation that current scientific theory cannot explain.
+  model_class: factored_categorical_pomdp
+  decision_maker: A scientific community lead or research program director deciding how to treat an anomalous observation that current scientific theory cannot explain, given replication depth and theoretical tension.
   hidden_states:
   - index: 0
-    name: Dismissed fringe anomaly
-    meaning: The observation is treated as noise or artifact outside the current paradigm; occasional positive reports can look like early replication.
+    gnn_name: s_epistemic_status
+    name: Anomaly epistemic status
+    size: 3
+    levels:
+    - dismissed_fringe
+    - replicated_contested
+    - paradigm_crack
+    meaning: 'Anomaly epistemic status: dismissed_fringe, replicated_contested, or paradigm_crack that resists existing explanations.'
   - index: 1
-    name: Independently replicated result
-    meaning: The unusual claim has survived independent replication and resists existing explanation, but replication remains contested and has not yet forced a paradigm crack.
-  - index: 2
-    name: Paradigm-crack anomaly
-    meaning: Replicated results resist existing explanations, draw serious scientific and media attention, and force theory revision; the crack remains contested and is read as ongoing replication.
+    gnn_name: s_evidence_context
+    name: Replication depth and theory-tension context
+    size: 4
+    levels:
+    - single_lab_accommodated
+    - single_lab_theory_strained
+    - multi_lab_accommodated
+    - multi_lab_theory_strained
+    meaning: 'Combined replication depth and theory-tension context in four levels: single-lab or multi-lab independent replication crossed with theory accommodated or strained.'
   observations:
   - index: 0
-    name: Dismissible anomaly
-    meaning: A single-lab, low-credibility, or artifact-consistent report that the paradigm can dismiss; can also arise from failed replications in s1.
+    gnn_name: o_replication_signal
+    name: Replication readout
+    size: 3
+    levels:
+    - dismissible_claim
+    - replication_in_progress
+    - firm_replicated_result
+    meaning: Noisy replication readout across dismissible_claim, replication_in_progress, and firm_replicated_result; fringe reports can look positive and firm cracks remain contested.
   - index: 1
-    name: Replication in progress
-    meaning: Independent groups are attempting replication with partial or mixed signal; persists at s2 because replication remains contested and theory work reopens questions.
-  - index: 2
-    name: Firm replicated result
-    meaning: Independent replication confirms a result existing theory cannot explain; can be noisily suggested by fringe reports.
+    gnn_name: o_theory_pressure
+    name: Theory-pressure readout
+    size: 2
+    levels:
+    - domesticated_explanation
+    - unreconciled_tension
+    meaning: Noisy theory-pressure readout distinguishing domesticated_explanation from unreconciled_tension.
   actions:
   - index: 0
     name: Dismiss as fringe
-    meaning: Treat the claim as noise and allocate no replication or theory resources; collapses all states toward dismissed fringe and represents paradigm-protective bias.
+    meaning: Dismiss the claim as fringe and allocate no replication or theory resources; collapses states toward dismissed fringe and represents paradigm-protective bias.
   - index: 1
     name: Attempt independent replication
-    meaning: Run independent experiments to test whether the unusual claim is real; central probe that turns fringe into replicated results and reopens contestation at an established crack.
+    meaning: Attempt independent replication; central probe that turns fringe claims into replicated results and reopens contestation at an established crack.
   - index: 2
     name: Seek theoretical reconciliation
-    meaning: Try to explain the anomaly within existing theory or build a new theory; crystallizes a paradigm crack from replicated results but is speculative from fringe and can normalize or backslide an established crack.
-  preference: 'C = (-2.8, 0.35, 2.6) favors firm replicated results over replication in progress over dismissible anomalies: o2 most preferred, o1 next, o0 least; asymmetric magnitudes reflect the high cost of dismissing a real anomaly and the value of firm replicated results.'
-  dynamics: B encodes dismissal, replication, and theory mechanisms. u0 dismissal collapses every state toward dismissed fringe (s0 to s0 0.86; s1 to s0 0.58; s2 to s0 0.46). u1 independent replication moves fringe s0 toward ongoing replication (0.50), firm results (0.16), and failed replication (0.34); strengthens replicated s1 into a crack (0.46) while staying contested (0.44); and at crack s2 reopens contestation (s1 0.54, s2 0.30, s0 0.16). u2 theoretical reconciliation is speculative from s0 (s0 0.48, s1 0.34, s2 0.18), crystallizes a crack from replicated s1 (s2 0.68), and from crack s2 backslides or domesticates the anomaly (s1 0.46, s2 0.32, s0 0.22).
-  prior: D = (0.70, 0.21, 0.09) starts mostly on the dismissed-fringe state with smaller replicated and crack mass, reflecting that the essay's candidate clues are currently dismissed as fringe.
-  key_tradeoff: Protecting normal science by dismissing unusual claims versus spending resources on independent replication and theory work; replication is the binding constraint that turns fringe claims into firm results, and theory work only converts a replicated result into a paradigm crack when evidence already exists, while trying to reconcile an established crack can backslide.
+    meaning: Seek theoretical reconciliation; crystallizes a paradigm crack from replicated results but is speculative from fringe and can normalize or backslide an established crack.
+  preference: 'C_replication_signal ranks firm_replicated_result over replication_in_progress over dismissible_claim, while C_theory_pressure ranks unreconciled_tension over domesticated_explanation. Additive preferences reward firm replicated anomalies that strain existing theory. Exact modality vectors: C_replication_signal=(-1.8, 0.05, 1.5), C_theory_pressure=(-0.6, 0.9); the joint preference C(o) is the sum across modalities.'
+  dynamics: 'Dismissal u0 collapses all states toward dismissed_fringe; independent replication u1 moves fringe toward in-progress and firm results, strengthens replicated results toward a crack while leaving contestation, and reopens contestation at a crack; theoretical reconciliation u2 is speculative from fringe, crystallizes a replicated result into a paradigm crack, and can backslide or domesticate an established crack. B_evidence_context tracks replication depth and theory tension under each action. Exact action-conditioned factor transitions: B_epistemic_status u0 (Dismiss as fringe): dismissed_fringe->dismissed_fringe 0.86, replicated_contested->dismissed_fringe 0.58, paradigm_crack->dismissed_fringe 0.46. B_epistemic_status u1 (Attempt independent replication): dismissed_fringe->replicated_contested 0.5, replicated_contested->paradigm_crack 0.48, paradigm_crack->replicated_contested 0.62. B_epistemic_status u2 (Seek theoretical reconciliation): dismissed_fringe->dismissed_fringe
+    0.48, replicated_contested->paradigm_crack 0.8, paradigm_crack->replicated_contested 0.48. B_evidence_context u0 (Dismiss as fringe): single_lab_accommodated->single_lab_accommodated 0.6396, single_lab_theory_strained->single_lab_accommodated 0.4592, multi_lab_accommodated->single_lab_accommodated 0.4836, multi_lab_theory_strained->single_lab_accommodated 0.3472. B_evidence_context u1 (Attempt independent replication): single_lab_accommodated->multi_lab_accommodated 0.3364, single_lab_theory_strained->multi_lab_theory_strained 0.348, multi_lab_accommodated->multi_lab_accommodated 0.4524, multi_lab_theory_strained->multi_lab_theory_strained 0.468. B_evidence_context u2 (Seek theoretical reconciliation): single_lab_accommodated->single_lab_accommodated 0.4176, single_lab_theory_strained->single_lab_theory_strained 0.4752, multi_lab_accommodated->single_lab_accommodated 0.3016, multi_lab_theory_strained->single_lab_theory_strained 0.3432.'
+  prior: 'The epistemic-status prior starts mostly dismissed_fringe with smaller replicated and crack shares; the evidence-context prior starts most heavily in single-lab and theory-accommodated contexts, matching the essay''s claim that candidate clues are currently dismissed. Exact factor priors: D_epistemic_status=(0.68, 0.22, 0.1), D_evidence_context=(0.396, 0.264, 0.204, 0.136).'
+  habit: 'The habit prior favors dismissing anomalies, then independent replication, then theoretical reconciliation. Exact habit vector over actions: E=(0.46, 0.32, 0.22).'
+  key_tradeoff: Protecting normal science by dismissing unusual claims versus spending resources on independent replication and theory work; replication is the binding constraint that turns fringe claims into firm results, theory work only converts replicated results into paradigm cracks when evidence exists, and reconciling an established crack can backslide or domesticate it.
   horizon: 20
+  custom_elements:
+  - name: Independent Replication Bottleneck
+    kind: constraint
+    description: Unusual claims remain fringe until multiple independent replications confirm them as firm experimental results.
+    gnn_mapping: s_evidence_context single-lab vs multi-lab levels and B_epistemic_status/B_evidence_context under u1.
+  - name: Paradigm-Protective Dismissal Bias
+    kind: incentive
+    description: Scientific communities tend to dismiss anomalies as fringe to protect the prevailing paradigm.
+    gnn_mapping: Habit vector E favoring dismissal and B_epistemic_status u0 collapse toward dismissed_fringe.
+  - name: Theory-Tension Amplifier
+    kind: feedback
+    description: Replicated results that resist existing explanations raise theoretical tension and force new theory work.
+    gnn_mapping: s_evidence_context theory_strained levels, A_theory_pressure, and B_epistemic_status u2.
+  - name: Fringe-to-Firm Evidence Filter
+    kind: threshold
+    description: A claim must pass independent replication to become a firm replicated result that draws attention.
+    gnn_mapping: s_epistemic_status levels and A_replication_signal conditional confusions, plus C_replication_signal stakes.
+  - name: Replication-Contestation Loop
+    kind: state_mechanism
+    description: Further replication can reopen contestation at a paradigm crack while theory work can domesticate or sharpen tension.
+    gnn_mapping: B_epistemic_status u1/u2 transitions between replicated_contested and paradigm_crack.
+  - name: Scientific Community Gatekeeper
+    kind: actor
+    description: Research program directors allocate replication and theory resources across dismissed, replicated, and crack states.
+    gnn_mapping: Decision maker controlling action u and reading o_replication_signal and o_theory_pressure.
 active_inference:
-  inference_problem: The research lead must infer whether an anomalous claim is a dismissed fringe anomaly s0, an independently replicated result s1, or a paradigm-crack anomaly s2. Status is hidden because fringe reports can look positive, failed replications look dismissible, and even an established crack remains contested and reads as replication in progress.
-  epistemic_value: 'Independent replication (u1) is the central probe: from fringe s0 it spreads outcomes across failed, ongoing, and firm results, reducing uncertainty about whether a claim is real; theory work (u2) is more diagnostic once a replicated result s1 exists because it tests whether the finding resists existing explanation. Dismissing (u0) collapses to the least-preferred observation and provides little resolving evidence; exact IG values depend on the committed priors and are generated in evidence.'
-  pragmatic_value: C = (-2.8, 0.35, 2.6) prefers firm replicated results o2 over replication in progress o1 over dismissible anomalies o0. Replication moves fringe s0 toward ongoing and firm results (s1 0.50, s2 0.16), theory work converts replicated s1 into a crack s2 0.68, and dismissal drives mass to o0 (s0 0.86 from s0, 0.58 from s1); further replication at s2 reopens contestation (s1 0.54).
-  policy_reading: 'Design intent: independently replicate (u1) when belief favors dismissed fringe s0, seek theoretical reconciliation (u2) when a replicated result s1 appears, and return to replication (u1) to sustain a contested paradigm crack s2 rather than letting theory work domesticate it; dismissing as fringe (u0) is modeled as paradigm-protective bias misaligned with the preference ordering. Noisy replication signals switch belief between s1 and s2; exact rollout traces and threshold metrics are generated by the evidence pipeline.'
+  inference_problem: The research lead must infer whether an anomaly is dismissed_fringe, replicated_contested, or a paradigm_crack and whether its evidence context is single-lab or multi-lab and theory-accommodated or strained, from noisy o_replication_signal and o_theory_pressure readouts. Fringe reports can look positive, failed replications look dismissible, and even cracks remain contested.
+  epistemic_value: Independent replication is the central probe from dismissed fringe because it spreads outcomes across failed, ongoing, and firm results and builds multi-lab depth; theory reconciliation is more diagnostic once a replicated result exists because it tests whether the finding resists existing explanation. Exact IG and EFE values are generated from the committed matrices.
+  pragmatic_value: C_replication_signal=(-1.8, 0.05, 1.5) prefers firm replicated results over replication in progress over dismissible claims, and C_theory_pressure=(-0.6, 0.9) prefers unreconciled tension. Replication moves fringe toward ongoing and firm results, theory work converts replicated results into paradigm cracks, and dismissal drives mass toward dismissible claims.
+  policy_reading: The contingent policy should replicate when dismissed_fringe and single-lab/accommodated context dominate, turn to theoretical reconciliation when replicated_contested results strain theory, and return to replication to sustain a contested paradigm_crack rather than letting theory work domesticate it; dismissal is paradigm-protective bias. Noisy replication signals switch belief between contested and crack states; implications break down if candidate claims lack testable content or replication is methodologically biased, and exact traces and metrics come from generated evidence.
 scholarship:
-  source_grounding: 'Formalizes Tom Hollands''s prediction that 2027 will show cracks in the current scientific paradigm of the Standard Model, general relativity, and a reductionist materialist outlook: exacting tests have passed, yet empirical data remain unreconciled and the theories do not form one complete account of nature. Drawing on special relativity''s path from Faraday and Maxwell through Michelson-Morley to Einstein in 1905, Hollands expects clues from observations now dismissed as fringe—candidate flashes in pre-Sputnik sky photographs, the Baltic Sea anomaly, and reported telepathy involving nonspeaking autistic people—to become firm experimental results through independent replication, draw serious scientific and media attention, and resist existing explanations enough to force new theories. The model treats these examples only as generic anomalies in three epistemic-status states, three noisy replication readouts, and three actions (dismiss as fringe, attempt independent
-    replication, seek theoretical reconciliation); it does not evaluate the scientific merit of the examples or model media, funding, and sociological dynamics in detail.'
+  source_grounding: 'Formalizes Tom Hollands''s prediction that 2027 will show cracks in the current scientific paradigm of the Standard Model, general relativity, and a reductionist materialist outlook: exacting tests have passed, yet empirical data remain unreconciled and the theories do not form one complete account of nature. Drawing on special relativity''s path from Faraday and Maxwell through Michelson-Morley to Einstein in 1905, Hollands expects clues from observations now dismissed as fringe—candidate flashes in pre-Sputnik sky photographs, the Baltic Sea anomaly, and reported telepathy involving nonspeaking autistic people—to become firm experimental results through independent replication, draw scientific and media attention, and resist existing explanations enough to force new theories. The factored model treats these examples only as generic anomalies in two state factors (epistemic status and a combined replication-depth/theory-tension context), two observation modalities (replication
+    signal and theory pressure), and three actions (dismiss, replicate, seek theory reconciliation); it does not evaluate the scientific merit of the examples or model media, funding, and sociology in detail.'
   modeling_choices:
   - A scientific community lead or research program director is the decision maker because the source emphasizes how the scientific community treats anomalous claims and allocates replication and theory work.
-  - Three hidden states capture dismissed fringe anomaly, independently replicated result, and paradigm-crack anomaly, matching the essay's progression from fringe dismissal through replication to theory-forcing anomalies.
-  - Observations are dismissible anomaly, replication in progress, and firm replicated result; noise captures contested replications, noisy positive fringe reports, and the need for replication to become firm.
-  - Actions are dismiss as fringe, attempt independent replication, and seek theoretical reconciliation, mirroring the essay's claim that replication is the binding step toward theory change while dismissal is the prevailing paradigm-protective response.
-  - Preferences rank firm replicated results above replication in progress above dismissible anomalies; the prior starts mostly dismissed, habit favors dismissal, and a twenty-step horizon allows repeated replication and theory-reconciliation cycles.
+  - Two state factors separate anomaly epistemic status (dismissed_fringe, replicated_contested, paradigm_crack) from a four-level replication-depth/theory-tension context, keeping 12 joint states and the essay's replication bottleneck explicit.
+  - Two observation modalities capture replication signal (dismissible, in progress, firm result) and theory pressure (domesticated vs unreconciled), with noise reflecting contested replications and noisy positive fringe reports.
+  - Actions are dismissal as fringe, independent replication, and theoretical reconciliation, mirroring the essay's central replication step and paradigm-protective dismissal response.
+  - Additive preferences reward firm replicated results and unreconciled theory tension; the prior starts dismissed and single-lab/accommodated; the habit prior favors dismissal; a twenty-step horizon allows repeated replication and theory cycles.
   parameter_rationale:
-  - 'A''s illustrative confusions: fringe reports emit noisy positive signals o1 0.28 and o2 0.14 from s0; failed or contested replication reads dismissible o0 0.14 from s1 while replicated s1 emits firm o2 0.40 and ongoing o1 0.46; crack s2 remains contested o1 0.32 with firm o2 0.64 and rare dismissible 0.04.'
-  - 'B''s illustrative priors: dismissal collapses every state toward dismissed fringe (s0 0.86, s1 to s0 0.58, s2 to s0 0.46); replication moves s0 to ongoing 0.50/firm 0.16/failed 0.34, strengthens s1 into crack 0.46 while contested 0.44, and reopens contestation at s2 (s1 0.54, s2 0.30, s0 0.16); theory reconciliation is speculative from s0 (s0 0.48), crystallizes s1 into s2 0.68, and backslides from s2 (s1 0.46, s2 0.32).'
-  - C=(-2.8, 0.35, 2.6) encodes high cost of dismissing a real anomaly and value of firm replicated results; D=(0.70, 0.21, 0.09) starts at dismissed fringe matching the essay's present; E=(0.50, 0.33, 0.17) reflects paradigm-protective dismissal bias. All are hand-set illustrative priors, never fitted numbers.
-  - The 3x3x3 lens makes the essay's central bottleneck—independent replication turning fringe claims into theory-relevant results—explicit while keeping dismissal and theory work as real actions.
+  - 'A_replication_signal and A_theory_pressure are authored illustrative priors, not fitted numbers: fringe reports emit noisy positive signals, failed or contested replication reads dismissible, replicated results emit firm and ongoing signals, cracks remain contested, and theory pressure rises with multi-lab replication depth and strained theory context.'
+  - 'B_epistemic_status and B_evidence_context encode illustrative mechanisms: dismissal collapses toward dismissed_fringe; independent replication moves fringe toward in-progress and firm results, strengthens replicated results into a crack while leaving contestation, and reopens contestation at a crack; theory work crystallizes replicated results but can backslide or domesticate cracks.'
+  - C_replication_signal=(-1.8, 0.05, 1.5) and C_theory_pressure=(-0.6, 0.9) reflect asymmetric stakes of dismissing a real anomaly versus producing firm replicated, theory-straining results; D and E=(0.46, 0.32, 0.22) are authored priors, never fitted estimates.
+  - The 12-state, 6-observation factored model makes the essay's replication bottleneck and theory-revision cycle explicit; custom elements are conceptual mappings, not fitted sociological parameters.
   empirical_anchors:
   - Independent replication attempts and success, failure, or mixed-outcome rates for anomalous claims, including pre-registered protocols and multi-lab designs.
   - Expert-panel or audit ratings of whether a replicated anomaly resists existing theoretical explanation and whether new theory proposals account for it.
   - Time from initial fringe report to independent replication, serious scientific attention, media coverage, and formal theory revision.
-  - Records of failed or contested replications and later reversals, which probe whether replication-in-progress readouts are noisy or whether dismissal erases real signals.
+  - Records of failed or contested replications and later reversals, probing whether replication-in-progress readouts are noisy or dismissal erases real signals.
   rival_explanations:
-  - The named fringe claims may fail independent replication and prove to be artifacts, in which case dismissal would be pragmatically correct and the model's C ordering of dismissal as worst would need revision.
+  - The named fringe claims may fail independent replication and prove to be artifacts, in which case dismissal would be pragmatically correct and the model's preference ordering would need revision.
   - Paradigm cracks may come mainly from mainstream anomalies in established theory rather than fringe reports, changing the relevant starting state and the role of replication.
-  - Theory-laden interpretation or media amplification could mean replication alone is insufficient to create paradigm cracks, or conversely that theoretical reconciliation can proceed without new replication; the model cannot resolve these epistemologies from priors alone.
+  - Theory-laden interpretation or media amplification could mean replication alone is insufficient to create paradigm cracks, or conversely that theoretical reconciliation proceeds without new replication; the model cannot resolve these epistemologies from priors alone.
   policy_reading: For research funders and scientific leaders, the model implies taking reported anomalies seriously enough to attempt independent replication before dismissing them, and directing theoretical reconciliation work once replicated results resist explanation rather than endlessly repeating replication or letting theory work domesticate a contested crack. It supports institutional designs that fund replication and protect anomalous results from premature dismissal. These implications break down if candidate claims lack testable content, if replication is methodologically biased, or if media attention distorts evidence; the model does not adjudicate the scientific merit of Hollands's specific examples.
   revision_conditions:
-  - Independent replications of the essay's cited fringe claims failing or succeeding should shift the prior D, observation confusions in A, and the dismissal-versus-replication transition values.
-  - Evidence that paradigm change is driven mostly by mainstream theory anomalies or by theory-first work should revise the state space and the role of replication.
-  - If theory reconciliation on an established crack reliably consolidates a new paradigm instead of backsliding, update B's s2 theory transitions and the policy reading.
+  - Independent replications of the essay's cited fringe claims failing or succeeding should shift the prior D, A confusions, and dismissal-versus-replication transition values.
+  - Evidence that paradigm change is driven mostly by mainstream theory anomalies or theory-first work should revise the state factors and the role of replication.
+  - If theory reconciliation on an established crack reliably consolidates a new paradigm instead of backsliding, update B_epistemic_status and the policy reading.
 interoperability:
   consumes:
   - port: anomaly_claim_signal
@@ -121,7 +166,7 @@ evaluation:
   - scientific and media attention devoted to replicated anomalies
   - number of new theoretical proposals that account for anomalies
 assumptions_and_limits:
-- Coarse 3x3x3 illustrative POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of whether a paradigm shift will occur in 2027.
-- The specific fringe examples named in the essay only appear as generic anomalies and their scientific merit is not evaluated; the model collapses a complex social process of scientific attention and theory change into three hidden states and three actions.
-- Dismissing as fringe (u0) is modeled as paradigm-protective bias misaligned with the stated preference ordering; this is an illustrative choice to represent dismissal inertia, not a claim that dismissal has no role in normal science.
-- Observation confusions (contested replication persisting at a crack, noisy positive fringe reports) and transition numbers are hand-set illustrative priors authored for the v5 enriched redesign, not fitted to scientific replication data; EU, IG, and EFE behavior is reported from generated evidence.
+- Illustrative factored categorical POMDP for anomaly replication and paradigm tension with two state factors (12 joint states), two observation modalities (6 joint observations), and three actions; not an empirical forecast or a 3x3x3 model.
+- The specific fringe examples named in the essay appear only as generic anomalies and their scientific merit is not evaluated; media, funding, and sociological dynamics are collapsed into the four-level evidence context.
+- Dismissal as fringe is modeled as paradigm-protective bias; custom elements are conceptual mappings to the factored matrices rather than additional numeric mechanisms.
+- Matrix entries are hand-set illustrative priors not fitted to scientific replication data; EU, IG, and EFE behavior is reported from generated evidence.

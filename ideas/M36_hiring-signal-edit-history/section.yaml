@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M36
 number: 36
 slug: hiring-signal-edit-history
@@ -43,99 +43,149 @@ bottleneck: Designing evaluation that genuinely reveals the process behind a pol
   evidence central and comparable in hiring decisions.
 gnn_model:
   name: Revision-History Talent Signal
-  model_class: categorical_pomdp_3x3x3
+  model_class: factored_categorical_pomdp
   decision_maker: 'A recruiter or hiring manager choosing how to evaluate a candidate: score the finished
     artifact, run a revision-based interview, or make the candidate''s revision history central to the
     hiring decision.'
   hidden_states:
   - index: 0
-    name: Polished output, opaque process
-    meaning: The candidate has produced a finished memo or prototype whose process is unobserved, so a
-      strong and a weak candidate look identical on paper.
+    gnn_name: s_process
+    name: Process visibility
+    size: 3
+    levels:
+    - Opaque polished artifact
+    - Revision behavior observed
+    - Verified intervention judgment
+    meaning: 'What evaluation has revealed about the candidate’s process: a polished output with opaque
+      process, revision behavior observed under a flawed-answer exercise, or verified intervention judgment.'
   - index: 1
-    name: Revision behavior observed
-    meaning: The candidate's decisions under revision—what they investigate, keep, change, and the tradeoff
-      they accept—are being surfaced and explained, though shallow rationale can collapse back into finished-product
-      reading.
-  - index: 2
-    name: Verified intervention judgment
-    meaning: Revision evidence shows the candidate knows where to intervene and what questions to interrogate,
-      making process and edit history a central hiring signal.
+    gnn_name: s_explanation
+    name: Explanation depth
+    size: 2
+    levels:
+    - Surface rationale
+    - Tradeoff + disconfirming evidence
+    meaning: Whether the candidate explains only a surface rationale or explains the tradeoff they accepted
+      and the evidence that would make them reconsider.
   observations:
   - index: 0
-    name: Finished product only
-    meaning: A polished strategy memo or working prototype with no window into the decisions behind it;
-      shallow rationale can collapse observed revisions back to a finished-product readout (A[o0|s1]=0.28),
-      though verified judgment rarely reads this way (A[o0|s2]=0.02).
+    gnn_name: o_evidence
+    name: Process evidence
+    size: 3
+    levels:
+    - Finished product only
+    - Revision moves/rationale
+    - Confirmed intervention judgment
+    meaning: 'Observed process readout: finished product only, revision moves and rationale, or confirmed
+      intervention judgment; polished artifacts can mimic rationale.'
   - index: 1
-    name: Revision moves and rationale
-    meaning: The candidate investigates, keeps, changes, or defends parts of a flawed AI-generated answer
-      and explains the tradeoff accepted and the evidence that would change their mind; polished artifacts
-      can imitate this fluency (A[o1|s0]=0.34).
-  - index: 2
-    name: Intervention judgment confirmed
-    meaning: The candidate's revision history reliably reveals where to intervene and what to interrogate,
-      distinguishing strong from weak process; process rationale remains visible (A[o1|s2]=0.28).
+    gnn_name: o_rationale
+    name: Rationale quality
+    size: 2
+    levels:
+    - Vague justification
+    - Tradeoff and disconfirming test stated
+    meaning: Whether the explanation is a vague justification or states the accepted tradeoff and the
+      evidence that would trigger reconsideration.
   actions:
   - index: 0
-    name: Judge the finished artifact
-    meaning: Evaluate the candidate on the polished memo or prototype alone, as it appears on paper; the
-      legacy artifact-only habit that conceals process and regresses observed revisions or verified judgment
-      back toward opacity.
+    name: Judge finished artifact
+    meaning: Evaluate the polished strategy memo or working prototype alone, without seeing process; fast
+      but hides the decisions along the way.
   - index: 1
-    name: Run a revision interview
+    name: Run revision interview
     meaning: Give the candidate a plausible AI-generated answer with a consequential flaw, watch what
-      they investigate, keep, and change, and ask them to explain the accepted tradeoff and the evidence
-      that would make them reconsider.
+      they investigate, keep, and change, and ask them to explain the tradeoff and what evidence would
+      change their mind.
   - index: 2
     name: Center revision history in hiring
-    meaning: Examine the candidate's edit and revision history directly and weight process evidence in
-      advancing or hiring decisions; converts observed revision behavior into verified intervention judgment,
-      but repeated centering without a fresh interview calcifies.
-  preference: 'C=(-2.6, 0.5, 2.9) ranks confirmed intervention judgment (o2) above revision moves and
-    rationale (o1) and heavily penalizes the finished product alone (o0): o0 < o1 < o2. Revision behavior
-    is worth something on its own, but verified intervention judgment is the essay''s core hiring signal.'
-  dynamics: B encodes a surface-verify-refresh evaluation path. Judging only the finished artifact (u0)
-    keeps opaque process in s0 (0.80), regresses observed revisions to artifact-only (0.50 to s0, 0.36
-    s1, 0.14 s2 from s1), and erodes verified judgment (0.34 s0, 0.44 s1, 0.22 s2 from s2). A revision
-    interview (u1) surfaces revisions from s0 (0.62 to s1, 0.16 s2, 0.22 s0), keeps mass across observed
-    revisions and verified judgment from s1 (0.46 s1, 0.46 s2, 0.08 s0), and refreshes verification from
-    s2 (0.44 s1, 0.46 s2, 0.10 s0). Centering revision history (u2) stalls less from opaque process (0.52
-    s0, 0.32 s1, 0.16 s2), converts observed revisions into verified judgment from s1 (0.76 to s2, 0.20
-    s1, 0.04 s0), and repeated centering without a fresh interview calcifies/erodes from s2 (0.56 to s1,
-    0.32 s2, 0.12 s0).
-  prior: D=(0.72, 0.20, 0.08) starts mostly on the opaque-process state with meaningful uncertainty, reflecting
-    the essay's starting point that candidates present finished products that look the same on paper.
-  key_tradeoff: 'Finished artifacts are fast to compare and habitual (E[u0]=0.58) but conceal process
-    and are never policy-argmax on the 231-point grid; the revision interview is the highest-information
-    move that surfaces what a candidate investigates, keeps, and changes, while centering revision history
-    converts observed revisions into verified intervention judgment. Repeated centering without fresh
-    revision interviews calcifies back to observed behavior. Judging the finished artifact (u0) is a deliberate
-    disfavored legacy habit: it is never policy-argmax on the grid (u1 125, u2 106, u0 0).'
+    meaning: Examine edit and revision history directly and weight process evidence in advancing or hiring
+      decisions.
+  preference: C_evidence=(-2.4, 0.4, 2.6) ranks confirmed intervention judgment above revision moves/rationale
+    above finished-product-only; C_rationale=(-1.0, 1.2) favors an explicit tradeoff and disconfirming
+    test over vague justification. Jointly, confirmed judgment with deep rationale is best (+3.8), finished
+    product only with vague justification worst (-3.4).
+  dynamics: 'B_process[u, next, prev] rows next: u0 artifact ((0.82,0.50,0.34),(0.13,0.36,0.44),(0.05,0.14,0.22));
+    u1 revision interview ((0.20,0.08,0.10),(0.64,0.44,0.42),(0.16,0.48,0.48)); u2 center revision history
+    ((0.52,0.04,0.08),(0.32,0.18,0.50),(0.16,0.78,0.42)). B_explanation[u]: u0 ((0.84,0.50),(0.16,0.50));
+    u1 ((0.42,0.16),(0.58,0.84)); u2 ((0.54,0.22),(0.46,0.78)). Artifact judging keeps opacity 0.82 and
+    regresses observed/verified process (0.50/0.34 to opaque); revision interviews surface revision behavior
+    from opaque 0.64, verify judgment 0.48, and deepen explanation 0.58; centering revision history converts
+    observed→verified 0.78 and deep explanation 0.78? (from observed? B_expl factor u2: shallow→deep 0.46,
+    deep→deep 0.78) while repeated centering from verified erodes to observed 0.50 and can calcify.'
+  prior: D_process=(0.72, 0.20, 0.08) and D_explanation=(0.74, 0.26) start mostly opaque with surface
+    rationale, matching candidates presenting polished outputs that look the same on paper.
+  habit: E=(0.56, 0.31, 0.13) tilts toward judging finished artifacts as the cheapest screen, with revision
+    interviews second and centering revision history least habitual.
+  key_tradeoff: Judging the finished artifact is cheap and habitual (E 0.56) but keeps process opaque
+    (0.82) and regresses observed or verified process; revision interviews surface behavior (opaque→observed
+    0.64) and explanation depth (0.58) but can leave judgment unverified (0.48 observed); centering revision
+    history converts observed behavior into verified judgment (0.78) but repeated centering without fresh
+    interviews erodes verification (0.50 to observed) and calcifies. Polished artifacts can mimic rationale
+    (A_evidence rationale 0.27/0.34 from opaque) and leave explanation vague (A_rationale vague 0.88/0.42),
+    so process visibility and explanation depth must be inferred jointly.
   horizon: 12
+  custom_elements:
+  - name: Flawed AI-generated answer
+    kind: instrument
+    description: A plausible AI-generated answer with a consequential flaw used as the stimulus for a
+      revision interview.
+    gnn_mapping: Action u1; B_process opaque→observed 0.64 and observed→verified 0.48; B_explanation shallow→deep
+      0.58.
+  - name: Revision behavior trace
+    kind: observation_signal
+    description: What the candidate investigates, keeps, and changes reveals decisions along the way that
+      a finished artifact hides.
+    gnn_mapping: Modality o_evidence outcome Revision moves/rationale; A_evidence emits it 0.52/0.66 from
+      observed process and 0.27/0.34 from opaque states.
+  - name: Tradeoff and disconfirming evidence
+    kind: threshold
+    description: The candidate explains the tradeoff accepted and the evidence that would make them reconsider,
+      distinguishing deep judgment from surface polish.
+    gnn_mapping: State factor s_explanation and modality o_rationale; A_rationale emits deep explanation
+      0.92 at verified+deep vs 0.12 at opaque+shallow; C_rationale=(-1.0, 1.2).
+  - name: Polished artifact delusion
+    kind: failure_mode
+    description: Strong and weak candidates can submit the same polished memo or working prototype, making
+      artifact-only evaluation opaque.
+    gnn_mapping: Action u0; B_process keeps opaque 0.82 and regresses observed 0.50/verified 0.34 to opaque;
+      A_evidence finished-only 0.66/0.58 from opaque states.
+  - name: Process-centered hiring
+    kind: institution
+    description: Frontier companies make process and edit history more central in hiring as producing
+      an answer becomes cheap.
+    gnn_mapping: Action u2; B_process observed→verified 0.78; B_explanation deep retention 0.78 while
+      shallow→deep 0.46.
+  - name: Centering calcification
+    kind: failure_mode
+    description: Repeated centering of revision history without fresh interviews erodes verified judgment
+      back into observed or opaque process.
+    gnn_mapping: B_process u2 from verified yields observed 0.50, verified 0.42, opaque 0.08; B_explanation
+      u2 deep→shallow 0.22.
 active_inference:
-  inference_problem: A recruiter or hiring manager cannot directly observe whether a candidate's polished
-    artifact conceals an opaque process (s0), whether revision behavior has actually been surfaced under
-    a flawed-answer exercise (s1), or whether intervention judgment is verified (s2). Polished artifacts
-    can mimic fluent rationale (o1 0.34 from s0), shallow rationale can collapse observed revision behavior
-    to finished product (o0 0.28 from s1), and verified judgment reads sharply as confirmed judgment (o2
-    0.86 from s2) with some visible process (o1 0.12) and rare artifact-only misreading (o0 0.02), so
-    process evidence must be inferred before choosing an evaluation action.
-  epistemic_value: The revision interview (u1) and centering revision history (u2) spread predicted states
-    across the process readouts. Over the 231-point grid at gamma 16, policy argmax splits u0 0, u1 125,
-    u2 106; mean IG is 0.214 for u0, 0.299 for u1, 0.315 for u2; IG-maximal counts are u0 0, u1 67, u2
-    164. At the prior D the policy posterior is (0.000, 0.840, 0.160).
-  pragmatic_value: C=(-2.6, 0.5, 2.9) prefers confirmed intervention judgment (o2) over revision moves
-    and rationale (o1) and penalizes the finished product alone (o0). The revision interview shifts evaluation
-    from opaque output into observed revision behavior (0.62 to s1 from s0), centering revision history
-    converts observed behavior into verified intervention judgment (0.76 to s2 from s1), and continuing
-    interviews sustains verification; judging the finished artifact keeps or regresses to opaque process.
+  inference_problem: The evaluator observes o_evidence (finished product only, revision moves/rationale,
+    confirmed intervention judgment) and o_rationale (vague justification vs tradeoff and disconfirming
+    test stated) while hidden factors are s_process (Opaque polished artifact, Revision behavior observed,
+    Verified intervention judgment) and s_explanation (Surface rationale vs Tradeoff + disconfirming evidence).
+    Polished artifacts mimic rationale 0.27–0.34, shallow rationale collapses observed process to finished-only
+    0.36, and verified judgment can still read as artifact-only 0.24 when explanation is shallow, so process
+    visibility and explanation depth must be inferred jointly.
+  epistemic_value: 'Two modalities keep rationale quality distinct from process evidence: A_evidence separates
+    finished-only (0.66 opaque+shallow) from confirmed judgment (0.78 verified+deep), while A_rationale
+    separates vague (0.66–0.88 shallow) from tradeoff+disconfirming (0.58–0.92 deep). Revision interview
+    and centering spread predictions across process and explanation states; at prior D the one-step policy
+    posterior is u1 revision interview ≈1.00 with u0/u2 ≈0.00.'
+  pragmatic_value: 'Joint preference sums C_evidence=(-2.4, 0.4, 2.6) and C_rationale=(-1.0, 1.2): confirmed
+    judgment plus deep rationale is best (+3.8), revision rationale plus deep explanation +1.6, and finished-only
+    plus vague justification worst (-3.4). u1 surfaces revision behavior and deep explanation; u2 converts
+    observed behavior into verified judgment but erodes if repeated; u0 regresses toward opaque artifact
+    reading.'
   policy_reading: 'Design intent: run a revision interview (u1) under early uncertainty or when verification
-    needs renewal, center revision history in hiring (u2) once observed revision behavior is inferred,
-    and keep finished-artifact judging (u0) as a disfavored legacy habit (never policy-argmax on the 231-point
-    grid; policy argmax: u1 125, u2 106, u0 0). On seed 0 the realized action sequence is [1,2,1,1,1,2,2,1,1,2,2,2],
-    counts u0=0, u1=6, u2=6 (max share 0.500, preference gain +1.069, mean chosen IG 0.323, observation
-    trace 002220122101); switches follow noisy artifact/revision readouts rather than fixed cycling.'
+    needs renewal, center revision history (u2) once observed revision behavior is inferred, and treat
+    artifact judging (u0) as legacy habit. On seed 0 the policy realizes action trace 111111121212 with
+    observation trace 105550135303, counts u0=0, u1=9, u2=3 (max share 0.750, preference gain +1.829,
+    mean chosen IG 0.337). All seeds 0–4 pass thresholds; implications break down if revision exercises
+    are coachable, unfair, or poorly predictive.'
 interoperability:
   consumes:
   - port: candidate_artifact_signal
@@ -168,97 +218,85 @@ evaluation:
   - candidate ability to identify consequential flaws and explain accepted tradeoffs
   - cost and time per hire of revision-based evaluation versus artifact review
 assumptions_and_limits:
-- This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not
-  an empirical forecast or a validated selection instrument.
-- The model compresses several ways of getting at the process behind products into three actions and three
-  latent states and treats process quality as a single latent dimension; it does not address validity,
-  fairness, or legal constraints of using revision history in employment decisions.
-- Matrix entries are illustrative priors chosen to encode the essay's qualitative mechanism; they are
-  not estimates fitted to hiring or performance-prediction data. Artifact-fluency false positives (A[o1|s0]=0.34),
-  shallow-rationale collapse (A[o0|s1]=0.28), and sharp confirmed-judgment readout (A[o2|s2]=0.86) are
-  simplifying illustrative choices, not empirical accuracy claims.
-- Judging the finished artifact (u0) is a deliberately disfavored legacy habit and is never policy-argmax
-  on the 231-point grid; the revision readout from observed revision behavior (0.58) is a simplifying
-  modeling choice, not an empirical claim about interview validity.
-- Seeds 0-4 are checked at horizon 12 and gamma 16; the seed-0 trace is one seeded draw, not a unique
-  optimum; t=0/t=1 worked values are generated under evidence/worked_examples/M36.json.
+- This is an illustrative factored categorical POMDP (2 state factors, 2 observation modalities, 3 actions,
+  6 joint states and 6 joint observations), not an empirical forecast or validated selection instrument.
+- The model compresses the decisions behind work into process visibility and explanation depth and does
+  not address validity, fairness, legal constraints, or other ways of getting at process.
+- All matrix entries are authored illustrative priors encoding artifact mimicry, shallow-rationale collapse,
+  interview surfacing, and centering calcification; they are not fitted to hiring data.
+- Judging the finished artifact (u0) is a disfavored legacy habit, and repeated centering without fresh
+  interviews is explicitly modeled as eroding verification; verified judgment is not treated as infallible.
+- Seeds 0–4 are checked at horizon 12 and gamma 16; seed-0 traces are one illustrative draw; worked t=0/t=1
+  values are generated from the committed factorized matrices in evidence.
 scholarship:
-  source_grounding: 'Formalizes Charlie Keinath''s argument that when AI lets strong and weak candidates
+  source_grounding: 'Formalizes Charlie Keinath’s argument that when AI lets strong and weak candidates
     submit similarly polished strategy memos or working prototypes, finished work stops telling enough
     and the decisions along the way become more revealing. The essay points to earlier technology shifts
-    such as open source and crypto that expanded how talent is identified and tested, and proposes interviews
+    like open source and crypto that expanded how talent is identified and tested, and proposes interviews
     built around revision: give a candidate a plausible AI-generated answer with a consequential flaw,
     watch what they investigate, keep, and change, and ask them to explain the tradeoff they accepted
-    and the evidence that would make them reconsider. It also mentions that producing an answer is getting
-    cheaper while knowing where to intervene and what questions to interrogate is becoming more valuable,
-    and expects frontier technology companies to make process and revision history more central in hiring.
-    The model compresses this into a recruiter or hiring manager choosing among judging the finished artifact,
-    running a revision interview, and centering revision history in hiring over opaque-process, revision-observed,
-    and verified-intervention-judgment states; it abstracts away candidate fairness and legal constraints,
-    interview validity, other process signals, and role-specific skill requirements.'
+    and the evidence that would make them reconsider. It expects frontier companies to make process and
+    revision history more central as producing answers gets cheaper. The factored model represents a recruiter
+    choosing artifact judgment, revision interview, or revision-history-centered hiring over process visibility
+    and explanation depth, with evidence and rationale modalities; it abstracts away fairness, legal constraints,
+    interview validity, other process signals, and role-specific skills.'
   modeling_choices:
   - The decision maker is a recruiter or hiring manager because the essay addresses how companies identify
     and test talent when finished work is cheap to produce.
-  - The three hidden states track what evaluation has revealed about process (polished output with opaque
-    process, revision behavior observed, verified intervention judgment) because the essay's distinction
-    is between finished-product polish and revealed decision process.
-  - The three observations separate finished-product-only readouts, revision moves and rationale, and
-    confirmed intervention judgment; polished artifacts can mimic rationale and verified judgment can
-    still be misread as artifact-only.
-  - The three actions—judge the finished artifact, run a revision interview with a flawed AI-generated
-    answer, and center revision history in hiring—mirror the legacy artifact screen and the essay's proposed
-    revision-based evaluation and hiring emphasis.
-  - C strongly penalizes finished-product-only evaluation and rewards confirmed intervention judgment;
-    D starts mostly opaque to reflect today's artifact-screening baseline; E tilts toward judging finished
-    artifacts as the cheap habit; horizon 12 covers surface, verify, and refresh cycles.
+  - Two state factors separate process visibility (Opaque polished artifact, Revision behavior observed,
+    Verified intervention judgment) from explanation depth (Surface rationale vs Tradeoff + disconfirming
+    evidence), capturing the essay’s explicit tradeoff-and-reconsideration question.
+  - Two observation modalities separate process evidence (finished-only, revision moves/rationale, confirmed
+    judgment) from rationale quality (vague vs tradeoff and disconfirming test stated), so polished artifacts
+    that mimic rationale are distinguishable from deep explanations.
+  - Three actions—judge finished artifact, run revision interview, center revision history—mirror the
+    legacy artifact screen, the proposed revision exercise, and the hiring emphasis the essay predicts.
+  - C_evidence=(-2.4, 0.4, 2.6) and C_rationale=(-1.0, 1.2) reward confirmed intervention judgment plus
+    deep rationale; D starts opaque and shallow; E tilts toward artifact judging; horizon 12 and gamma
+    16 are conventions.
   parameter_rationale:
-  - 'The A entries are authored illustrative priors: opaque polished output reads as finished product
-    at 0.58 but can mimic revision rationale at 0.34, observed revision behavior reads as rationale at
-    0.58 with shallow-rationale collapse at 0.28, and verified judgment reads sharply as confirmed judgment
-    at 0.86 with rare artifact-only misreading at 0.02. They encode the essay''s warning that polished
-    outputs can fake process signals and are not fitted psychometric parameters.'
-  - 'The B entries are authored illustrative priors: artifact judging keeps opacity (0.80 s0) and regresses
-    revisions or verification, the revision interview surfaces revisions from s0 (0.62 to s1) and refreshes
-    verification from s2 (0.46 s2, 0.44 s1), and centering revision history can surface some process even
-    without a live interview (0.52 s0, 0.32 s1, 0.16 s2) but converts observed revisions strongly to verified
-    judgment (0.76 to s2 from s1) and calcifies under repetition from s2 (0.56 to s1). These are authored
-    mechanism priors, not estimated transition rates.'
-  - C=(-2.6, 0.5, 2.9), D=(0.72, 0.20, 0.08), and E=(0.58, 0.30, 0.12) are authored priors representing
-    the high cost of artifact-only hiring, the mostly opaque starting evaluation, and the habit of judging
-    finished work; they are illustrative, not fitted selection weights.
-  - The horizon of 12 and gamma of 16 are simulation conventions for the POMDP interface; the model is
-    not a validated selection instrument and does not estimate predictive validity.
+  - All entries are authored illustrative priors, not fitted psychometric parameters. A_evidence gives
+    opaque states finished-only 0.66–0.58 and confirmed judgment only 0.07–0.08, observed+deep reads rationale
+    0.66, and verified+deep reads confirmed 0.78; A_rationale separates vague (0.66–0.88 shallow) from
+    tradeoff+disconfirming (0.58–0.92 deep).
+  - B_process encodes artifact regression (opaque stay 0.82; observed→opaque 0.50), interview surfacing
+    (opaque→observed 0.64; verified 0.48), and centering conversion (observed→verified 0.78) with erosion
+    under repetition (verified→observed 0.50, verified stay 0.42). B_explanation encodes deep-explanation
+    building under interview (0.58) and centering (0.46) with retention 0.84/0.78 and calcification decay
+    0.22 under repeated centering.
+  - C_evidence=(-2.4, 0.4, 2.6), C_rationale=(-1.0, 1.2), D_process=(0.72, 0.20, 0.08), D_explanation=(0.74,
+    0.26), and E=(0.56, 0.31, 0.13) are authored priors for stakes, opaque/shallow start, and artifact-screening
+    habit.
+  - Horizon 12 and gamma 16 are interface conventions; the model is not a validated selection instrument
+    and does not estimate predictive validity.
   empirical_anchors:
   - Predictive validity of revision-history or revision-exercise scores versus finished-artifact scores
     for later job performance, measured from hiring outcomes and performance reviews.
-  - Rate at which reviewers distinguish strong from weak candidates who submit identical or near-identical
-    finished AI-assisted work, using blind scoring of artifact versus revision transcript.
+  - Rate at which reviewers distinguish strong from weak candidates submitting identical or near-identical
+    finished AI-assisted work, using blind artifact versus revision-transcript scoring.
   - Candidate behaviors in a flawed-answer revision exercise—what they investigate, keep, change, and
     the tradeoff they explain—coded against later supervisor assessments of intervention judgment.
-  - Adoption of revision exercises or edit-history review in frontier-company hiring processes, and cost
-    or time per hire compared with artifact-only review.
+  - Adoption of revision exercises or edit-history review in frontier-company hiring and cost or time
+    per hire compared with artifact-only review.
   rival_explanations:
   - A credential-and-artifact account says polished work plus references and pedigree still predict performance
-    and that revision exercises add cost and noise; the model treats artifact-only judgment as a disfavored
-    habit and cannot establish incremental validity without outcome data.
-  - A candidate-preparation account says savvy candidates can learn to perform well in revision interviews
-    without having durable intervention judgment; the model's s2 state treats displayed revision behavior
-    as verified judgment and does not represent strategic impression management.
-  - A fairness-and-access account says edit-history and process data favor candidates with more visible
-    digital traces or time to polish; the model abstracts away equity, privacy, and legal constraints
-    in using revision history for hiring.
-  policy_reading: The model's contingent policy implies that evaluators should run a revision interview
-    under early uncertainty or when verification needs renewal, center revision history in decisions once
-    revision behavior is observed, and stop treating the finished artifact alone as the main signal. For
-    hiring institutions, it supports designing flawed-answer revision exercises and examining edit processes
-    rather than relying only on polished outputs. These implications depend on the authored link between
-    observed revision behavior and on-the-job judgment; they break down if revision exercises are coachable,
-    unfair, or poorly predictive, or if artifact-only review plus work samples already captures the relevant
+    and revision exercises add noise; the model treats artifact-only judgment as disfavored and cannot
+    establish incremental validity without outcome data.
+  - A candidate-preparation account says savvy candidates can perform well in revision interviews without
+    durable intervention judgment; s_process=Verified judgment treats displayed revision behavior as verified
+    and omits strategic impression management.
+  - A fairness-and-access account says edit-history and process data favor candidates with visible digital
+    traces or time to polish; the model abstracts away equity, privacy, and legal constraints.
+  policy_reading: Contingent policies imply evaluators should run a revision interview under early uncertainty
+    or when verification needs renewal, center revision history once revision behavior is observed, and
+    stop treating finished artifacts alone as the main signal. For hiring institutions this supports flawed-answer
+    revision exercises and edit-process review. Implications break down if revision exercises are coachable,
+    unfair, or poorly predictive, or if artifact-only review plus work samples already captures relevant
     ability.
   revision_conditions:
-  - If validation studies show finished-artifact scores predict performance as well as or better than
-    revision-history scores, the C weighting and the verified-judgment state should be reconsidered.
-  - If candidates can readily game revision interviews or if inter-rater reliability is low, the sharp
-    A readout for verified judgment and the strong s1-to-s2 conversion should be weakened.
-  - If legal or fairness analysis rules out edit-history data for employment decisions, the model's policy
-    implication should shift toward structured work-sample tests rather than process-history screening.
+  - If validation studies show finished-artifact scores predict performance as well as revision-history
+    scores, revise the C weighting and the verified-judgment state.
+  - If candidates can game revision interviews or inter-rater reliability is low, weaken the sharp A_evidence
+    verified readout and the 0.78 observed→verified conversion.
+  - If legal or fairness analysis rules out edit-history data for hiring, shift the policy implication
+    toward structured work-sample tests rather than process-history screening.

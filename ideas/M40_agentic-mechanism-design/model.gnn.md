@@ -1,152 +1,120 @@
-# GNN Model: Agentic Marketplace Mechanism
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Agentic Marketplace Mechanism
 
 ## ModelAnnotation
-
-A two-sided marketplace platform designer chooses whether to treat agents like human users (u[0]), block or restrict agents into a gated lane (u[1]), or design an agent-native mechanism with richer interfaces and shared offer visibility (u[2]) while market quality of the agent channel is hidden. Hidden states are a legacy or blocked channel s[0], a rich interface without shared offers s[1] where agents can disclose selectively but cannot see each other's offers, and an agent-native mechanism s[2] with shared offer boards; observations o[0] strained interaction, o[1] partial agent fit, and o[2] well-run market are noisy because legacy friction can look strained, selective disclosure without offer visibility creates hold-ups, and experimental churn contradicts a clean native market. In this v5 refinement A sharpens that distortion: legacy s[0] reads strained 0.58 and partial 0.34; rich-without-offers s[1] reads strained 0.36 and partial 0.48 because hidden-offer races are visible, while native s[2] reads well-run 0.66. C=(-2.1, 0.55, 2.4) ranks a well-run agent market above partial fit above strain, D=(0.78, 0.16, 0.06) starts mostly legacy because platforms so far treated agents as humans or blocked them, and E=(0.38, 0.34, 0.28) carries incumbent human-style and blocking habits. B gives distinct mechanisms: human-style treatment slowly reaches partial fit and consolidates it but erodes native mechanisms; restricted gating restores order only from chaotic legacy and breaks richer channels; native design stalls from legacy, converts partial fit only modestly (s2 0.26) amid experimental churn, and sustains s2 (0.52) imperfectly. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of agentic marketplace design.
+A two-sided marketplace platform designer chooses interface and mechanism posture for buyer and seller agents. The model is an illustrative factored categorical POMDP with exactly two state factors: s_channel_arch (Agent channel architecture, size 3: legacy_blocked/rich_no_offers/agent_native) and s_disclosure_regime (Disclosure regime, size 2: opaque_unmanaged/rule_bound_reciprocal), giving 6 joint states. Two observation modalities separate o_market_fit (Market fit readout, size 3: strained_interaction/partial_fit/well_run_market) and o_agent_conduct (Agent conduct readout, size 2: gaming_or_withdrawal/reciprocal_negotiation). One control factor chooses among 4 actions (u0 Treat agents as humans, u1 Block or restrict agents, u2 Deploy richer agent interface, u3 Design agent-native mechanism with offer board); preference is C_market_fit=(-1.9, 0.5, 2.4) ranks well_run_market over partial_fit over strained_interaction; C_agent_conduct=(-1.1, 1.6) ranks reciprocal_negotiation over gaming_or_withdrawal; joint C favors native/rule-bound markets. Prior is D_channel_arch=(0.78, 0.16, 0.06) is legacy-heavy because platforms treated agents as humans or blocked them; D_disclosure_regime=(0.62, 0.38) starts mostly opaque/self-serving, giving joint prior product concentrated in legacy/opaque states. Habit is E=(0.34, 0.28, 0.22, 0.16) favors human-style treatment and blocking over richer-interface and agent-native experimentation, reflecting incumbent posture inertia. This is an illustrative factored categorical POMDP, not an empirical forecast; matrix values are authored illustrative priors, not fitted estimates.
 
 ## StateSpaceBlock
-
-A[3,3,type=float]       # Likelihood P(o | s): rows observations, columns hidden states; o[0]=strained agent interaction, o[1]=partial agent fit, o[2]=well-run agent market; s[0]=legacy or blocked agent channel, s[1]=rich interface without shared offers, s[2]=agent-native mechanism
-B[3,3,3,type=float]     # Transition tensor B[u,next,prev]; u[0]=treat agents as humans, u[1]=block or restrict agents, u[2]=design agent-native mechanism
-C[3,type=float]         # Log-preference over observations o[0..2]: C=(-2.1, 0.55, 2.4)
-D[3,1,type=float]       # Prior over initial hidden states s[0..2]: D=(0.78, 0.16, 0.06)
-E[3,type=float]         # Habit prior over actions u[0..2]: E=(0.38, 0.34, 0.28)
-s[3,1,type=float]       # Current belief q(s): s[0]=legacy or blocked agent channel (agents forced through human UI or blocked; thin interface); s[1]=rich interface without shared offers (selective disclosure possible, no global offer visibility); s[2]=agent-native mechanism (rich interface plus shared offer board for agent-to-agent negotiation)
-s_prime[3,1,type=float] # Predicted next-state belief q(s')
-o[3,1,type=int]         # Observation: o[0]=strained agent interaction (failed, blocked, or adversarial flows); o[1]=partial agent fit (agents act and disclose selectively but cannot easily compare offers); o[2]=well-run agent market (buyer and seller agents negotiate terms smoothly)
-u[1,type=int]           # Chosen action: u[0]=treat agents as humans (safe human-style baseline; opens partial fit from legacy, erodes native mechanism); u[1]=block or restrict agents (gated lane restores order from chaotic legacy but severs richer channels); u[2]=design agent-native mechanism (adds shared offer visibility; experimental churn from partial and native states)
-π[3,type=float]         # Policy posterior over actions u[0], u[1], u[2]
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_channel_arch[3,1,type=float]
+s_disclosure_regime[2,1,type=float]
+o_market_fit[3,1,type=int]
+o_agent_conduct[2,1,type=int]
+u[4,1,type=int]
+A_market_fit[3,3,2,type=float]
+A_agent_conduct[2,3,2,type=float]
+B_channel_arch[4,3,3,type=float]
+B_disclosure_regime[4,2,2,type=float]
+C_market_fit[3,type=float]
+C_agent_conduct[2,type=float]
+D_channel_arch[3,type=float]
+D_disclosure_regime[2,type=float]
+E[4,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_channel_arch>s_channel_arch
+B_channel_arch>s_channel_arch
+(s_channel_arch,u)>B_channel_arch
+D_disclosure_regime>s_disclosure_regime
+B_disclosure_regime>s_disclosure_regime
+(s_disclosure_regime,u)>B_disclosure_regime
+(s_channel_arch,s_disclosure_regime)>A_market_fit
+A_market_fit>o_market_fit
+C_market_fit>o_market_fit
+(s_channel_arch,s_disclosure_regime)>A_agent_conduct
+A_agent_conduct>o_agent_conduct
+C_agent_conduct>o_agent_conduct
 
 ## InitialParameterization
-
-# A[o,s]=P(o|s); rows o0..o2, columns s0..s2; every column sums to 1. Asymmetric readouts:
-#   legacy/blocked s0 reads strained o0 0.58 and partial o1 0.34, with rare well-run o2 0.08;
-#   rich interface without shared offers s1 reads strained o0 0.36 (hidden-offer hold-ups/races) and partial o1 0.48, with rare o2 0.16;
-#   agent-native s2 mostly runs well o2 0.66, but experimental churn still emits strained o0 0.09 and partial o1 0.25 (v5 refinement).
-A={
-  (0.58, 0.36, 0.09),
-  (0.34, 0.48, 0.25),
-  (0.08, 0.16, 0.66)
-}
-
-# B[u,next,prev] stored as (action, next_state, previous_state). Within each action slice rows are next
-# states s0..s2 and columns are previous states; every column sums to 1.
-# u0 treat agents as humans: from s0 opens partial s1 0.38 (s0 0.54, s2 0.08); from s1 consolidates
-#   s1 0.62 (s0 0.16, s2 0.22); from s2 erodes native s2 0.32 with s1 0.50 and s0 0.18.
-# u1 block/restrict into a gated allowlisted lane: from chaotic s0 restores partial s1 0.60 (s0 0.32, s2 0.08);
-#   from rich s1 breaks interface continuity to s0 0.50 (s1 0.40, s2 0.10); from native s2 severs shared
-#   offer visibility to s0 0.48/s1 0.36 (s2 0.16).
-# u2 design agent-native: stalls from legacy s0 0.68 (s0 0.68, s1 0.24, s2 0.08); from partial s1 moves
-#   to s0 0.30/s1 0.44/s2 0.26 under experimental churn; from native s2 sustains s2 0.52 with churn to
-#   s1 0.32 and s0 0.16.
-B={
-  ( (0.54, 0.16, 0.18),
-    (0.38, 0.62, 0.50),
-    (0.08, 0.22, 0.32) ),
-  ( (0.32, 0.50, 0.48),
-    (0.60, 0.40, 0.36),
-    (0.08, 0.10, 0.16) ),
-  ( (0.68, 0.30, 0.16),
-    (0.24, 0.44, 0.32),
-    (0.08, 0.26, 0.52) )
-}
-
-# C: log-preferences over o[0..2] with ordering explained in ModelAnnotation.
-C={-2.10, 0.55, 2.40}
-
-# D: prior over initial hidden states s[0..2]; sums to 1.
-D={0.78, 0.16, 0.06}
-
-# E: habit prior over actions u[0..2]; sums to 1.
-E={0.38, 0.34, 0.28}
+# s_channel_arch: levels ['legacy_blocked', 'rich_no_offers', 'agent_native'] — Marketplace interface posture: legacy or blocked agent channel, rich interface lacking shared offer visibility, or agent-native mechanism with shared offer boards.
+# s_disclosure_regime: levels ['opaque_unmanaged', 'rule_bound_reciprocal'] — Whether agents disclose context opaquely/self-servingly or operate under rule-bound reciprocal disclosure that makes offers comparable and negotiable.
+# o_market_fit: levels ['strained_interaction', 'partial_fit', 'well_run_market'] — Observed market outcome: strained agent interaction, partial agent fit, or a well-run agent market with smooth buyer/seller agent negotiation.
+# o_agent_conduct: levels ['gaming_or_withdrawal', 'reciprocal_negotiation'] — Observed agent conduct: gaming, withdrawal, or hold-up behavior versus productive reciprocal negotiation and disclosure.
+# A_market_fit: P(o_market_fit | s_channel_arch,s_disclosure_regime); outcomes axis first, each outcome distribution sums to 1 for every factor combination.
+A_market_fit={((0.66,0.56),(0.50,0.12),(0.32,0.04)),((0.28,0.36),(0.42,0.46),(0.42,0.16)),((0.06,0.08),(0.08,0.42),(0.26,0.80))}
+# A_agent_conduct: P(o_agent_conduct | s_channel_arch,s_disclosure_regime); outcomes axis first, each outcome distribution sums to 1 for every factor combination.
+A_agent_conduct={((0.82,0.72),(0.66,0.18),(0.60,0.08)),((0.18,0.28),(0.34,0.82),(0.40,0.92))}
+# B_channel_arch: action slices outer (action_next_state_previous_state), rows next state, columns previous state; every column sums to 1 per action.
+B_channel_arch={((0.54,0.16,0.18),(0.38,0.62,0.50),(0.08,0.22,0.32)),((0.32,0.50,0.48),(0.60,0.40,0.36),(0.08,0.10,0.16)),((0.46,0.20,0.28),(0.46,0.50,0.44),(0.08,0.30,0.28)),((0.68,0.30,0.20),(0.24,0.42,0.36),(0.08,0.28,0.44))}
+# B_disclosure_regime: action slices outer (action_next_state_previous_state), rows next state, columns previous state; every column sums to 1 per action.
+B_disclosure_regime={((0.68,0.42),(0.32,0.58)),((0.74,0.52),(0.26,0.48)),((0.58,0.24),(0.42,0.76)),((0.40,0.16),(0.60,0.84))}
+# C_market_fit: log-preferences over o_market_fit outcomes.
+C_market_fit={(-1.90,0.50,2.40)}
+# C_agent_conduct: log-preferences over o_agent_conduct outcomes.
+C_agent_conduct={(-1.10,1.60)}
+# D_channel_arch: prior over s_channel_arch levels; sums to 1.
+D_channel_arch={(0.78,0.16,0.06)}
+# D_disclosure_regime: prior over s_disclosure_regime levels; sums to 1.
+D_disclosure_regime={(0.62,0.38)}
+# E: habit prior over actions u0..u3; sums to 1.
+E={(0.34,0.28,0.22,0.16)}
 
 ## Equations
-
-# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# where A[o,s] = P(o | s) maps hidden states s[0..2] to observations o[0..2] and B[u,s',s] =
-# P(s_next | s_prev, u) for action slices u[0..2] in action_next_state_previous_state order.
-# Prediction after action u: q(s') = B[u] q(s), and q(o | u) = A q(s') = A B[u] q(s).
-# Bayesian belief update after observing o_t following previous action u_{t-1}:
-#   q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})), normalized to sum to 1,
-# where A[o_t, :] is the likelihood row for o_t and ⊙ is elementwise multiplication.
-# Pragmatic value with C=(-2.10, 0.55, 2.40), D=(0.78, 0.16, 0.06), E=(0.38, 0.34, 0.28):
-#   EU(u) = sum_o q(o | u) C[o] = -2.1 q(o0|u) + 0.55 q(o1|u) + 2.4 q(o2|u).
-# Epistemic value, expected state information gain:
-#   IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o,s'] log( A[o,s'] / q(o | u) ).
-# One-step negative expected free energy (PyMDP 1.0 sign convention) and policy posterior:
-#   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic,
-#   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)), u_t ~ q(pi).
-# Mechanism: human-style treatment is a slow safe path to partial fit that erodes native mechanisms; restricted gating is legacy-only containment that backfires on richer channels; agent-native design is the only route to shared-offer markets but stalls from legacy and carries experimental churn from partial and native states.
-# Exact t=0 and t=1 worked numeric values are generated in evidence/worked_examples/M40.json
-# and the manuscript table; they are not hand-copied into this model file.
+# Factored categorical POMDP over two state factors and two observation modalities:
+# P(o_market_fit, o_agent_conduct | s_channel_arch, s_disclosure_regime) = A_market_fit[o | s] * A_agent_conduct[o | s]
+# P(s_channel_arch', s_disclosure_regime' | s_channel_arch, s_disclosure_regime, u) = B_channel_arch[u] * B_disclosure_regime[u]
+# Joint preference C(o) = C_market_fit[o_market_fit] + C_agent_conduct[o_agent_conduct]; joint prior D = D_channel_arch x D_disclosure_regime.
+# q(s_t) is the joint belief over the Cartesian product of state factors; prediction q(s') = (B_f0[u] x B_f1[u]) q(s), q(o|u) = A q(s').
+# Bayesian update: q(s_t) proportional to A(o_t | s) * predicted q(s_t).
+# EU(u) = sum_o q(o|u) C(o); IG(u) = I(S'; O) under predictive joint; neg-EFE(u) = EU(u) + IG(u).
+# Policy posterior: q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)); E=E=(0.34, 0.28, 0.22, 0.16) favors human-style treatment and blocking over richer-interface and agent-native experimentation, reflecting incumbent posture inertia. encoded numerically above.
+# Mechanism: B_channel_arch (size 3): human-style u0 opens legacy to rich 0.38 and consolidates rich 0.62 while eroding native (native holds 0.32); blocking u1 moves legacy to rich 0.60 but pushes rich/native back to legacy 0.50/0.48; richer interface u2 moves legacy/rich/native with rich stays 0.50 and native spillover 0.30 from rich; native design u3 stalls from legacy (0.68) and moves rich to native only 0.28 with churn to rich 0.42/legacy 0.30, sustaining native 0.44 with churn. B_disclosure_regime (size 2): u0/u1 erode rule-bound reciprocity (granted/rule holds 0.58/0.48), u2 consolidates rules from rich/native (rule holds 0.76), and u3 builds and sustains rule-bound reciprocity (rule 0.60 from opaque, 0.84 from rule-bound).
 
 ## Time
-
-Time=t
 Dynamic
-Discrete
+DiscreteTime=t
 ModelTimeHorizon=15
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_channel_arch=HiddenStateFactor0
+s_disclosure_regime=HiddenStateFactor1
+o_market_fit=ObservationModality0
+o_agent_conduct=ObservationModality1
 u=Action
-t=Time
+A_market_fit=LikelihoodMatrixModality0
+A_agent_conduct=LikelihoodMatrixModality1
+B_channel_arch=TransitionMatrixFactor0
+B_disclosure_regime=TransitionMatrixFactor1
+C_market_fit=PreferenceModality0
+C_agent_conduct=PreferenceModality1
+D_channel_arch=PriorFactor0
+D_disclosure_regime=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
-num_actions: 3
+num_hidden_states: 6
+num_obs: 6
+num_actions: 4
+num_factors: 2
+num_modalities: 2
+num_control_factors: 1
+b_tensor_order_channel_arch: action_next_state_previous_state
+b_tensor_order_disclosure_regime: action_next_state_previous_state
+num_hidden_states_channel_arch: 3
+num_hidden_states_disclosure_regime: 2
+num_obs_market_fit: 3
+num_obs_agent_conduct: 2
 num_timesteps: 15
 gamma: 16.0
 
 ## Footer
-
-Agentic Marketplace Mechanism v5.0.0 - GNN representation of a16z Big Ideas 2027 idea M40 (Pranav Garimidi: "Mechanism design by agents becomes real").
-v5.0.0 scholarship-enrichment pass: refined asymmetries/mechanisms, exact C substitution, structured scholarship rationale, distinct seed-0 trace.
-Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
+Agentic Marketplace Mechanism v6.0.0 - GNN representation of a16z Big Ideas 2027 idea M40 (Pranav Garimidi: "Mechanism design by agents becomes real").
+Illustrative factored categorical POMDP; not an empirical forecast.
 
 ## Signature
-
 pending

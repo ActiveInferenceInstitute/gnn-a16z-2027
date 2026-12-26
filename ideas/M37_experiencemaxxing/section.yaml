@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M37
 number: 37
 slug: experiencemaxxing
@@ -36,97 +36,145 @@ bottleneck: Making experiences that are genuinely immersive and social rather th
   of only efficiency.
 gnn_model:
   name: Experience-Seeking Consumer Choice
-  model_class: categorical_pomdp_3x3x3
+  model_class: factored_categorical_pomdp
   decision_maker: A consumer choosing how to spend their next block of attention and participation among
     efficient utility work, solo AI experiences, and shared AI experiences.
   hidden_states:
   - index: 0
-    name: Shallow single-player state
-    meaning: The experience is generic, single-player, single-medium, or absent, so it delivers little
-      immersion or story worth remembering; novelty sheen can make it look responsive.
+    gnn_name: s_depth
+    name: Experience depth
+    size: 3
+    levels:
+    - Shallow/utilitarian
+    - Responsive solo
+    - Shared immersive
+    meaning: Whether the session is shallow or utilitarian, a responsive solo AI experience that adapts
+      and remembers, or a shared immersive experience co-created with friends.
   - index: 1
-    name: Responsive solo experience
-    meaning: An AI-generated experience adapts to the consumer's choices and remembers prior interactions,
-      producing an engaging but still solo experience.
-  - index: 2
-    name: Shared immersive experience
-    meaning: Friends or characters are present in the experience and co-create or change it together,
-      combining what happens next with community and relationship.
+    gnn_name: s_persistence
+    name: Memory persistence
+    size: 2
+    levels:
+    - Stateless novelty
+    - Persistent memory/world
+    meaning: Whether the experience is a stateless one-off gimmick or a persistent world with memory and
+      continuity that brings the consumer back.
   observations:
   - index: 0
-    name: Flat or utilitarian outcome
-    meaning: The activity feels like an efficient utility task or forgettable output with low fun, agency,
-      or emotional pull; a bad solo session can also feel flat (A[o0|s1]=0.26) though a shared session
-      rarely does (A[o0|s2]=0.02).
+    gnn_name: o_experience
+    name: Experience outcome
+    size: 3
+    levels:
+    - Flat/utilitarian
+    - Engaging adaptive
+    - Shared story worth remembering
+    meaning: 'Observed experience readout: flat or utilitarian, engaging and adaptive, or a shared story
+      worth remembering; novelty can make shallow sessions look adaptive.'
   - index: 1
-    name: Engaging adaptive experience
-    meaning: The experience visibly responds to choices and memory, making the consumer care what happens
-      next even though it remains mostly solo; shallow novelty can imitate this (A[o1|s0]=0.28) and shared
-      sessions can still read this way (A[o1|s2]=0.28).
-  - index: 2
-    name: Shared story worth remembering
-    meaning: The experience is fun and socially shared, with friends present and a story or community
-      worth returning to.
+    gnn_name: o_continuity
+    name: Continuity signal
+    size: 2
+    levels:
+    - One-off/forgettable
+    - Memorable/return-worthy
+    meaning: Whether the session feels one-off and forgettable or memorable and worth returning to.
   actions:
   - index: 0
     name: Use efficient utility
     meaning: Spend the session on an outcome-maxxing or productivity task instead of an immersive experience;
-      keeps or drags sessions shallow.
+      efficient and habitual but keeps sessions shallow.
   - index: 1
     name: Engage solo AI experience
     meaning: Enter a single-player AI-generated game, story, or character interaction and iterate with
-      it alone; lifts shallow sessions into responsive solo play and can sustain a responsive solo experience
-      when friends lapse.
+      it alone.
   - index: 2
     name: Invite friends to co-create
     meaning: Bring friends into an AI-generated experience so they are present and can create and change
-      it together; converts responsive solo play into shared co-creation, but is premature from shallow
-      sessions and lapses under repeated inviting without engagement.
-  preference: 'C=(-1.4, 1.0, 2.2) puts shared story worth remembering (o2) first, engaging adaptive experience
-    (o1) second, and flat utilitarian outcome (o0) last: o0 < o1 < o2. The moderate penalty on o0 reflects
-    that utility work is not harmful, just less alive than experience.'
-  dynamics: B is state-contingent and cyclic rather than a generic ladder. Efficient utility (u0) mostly
-    keeps s0 shallow (0.86) and drags responsive or shared sessions back toward shallow/utilitarian use
-    (0.52 s0 from s1; 0.36 s0, 0.46 s1 from s2). Solo engagement (u1) lifts shallow s0 toward responsive
-    s1 (0.56 to s1, 0.12 to s2), consolidates s1 (0.66 s1, 0.22 s2), and sustains a shared session as
-    a responsive solo fallback when friends lapse (0.56 s1, 0.34 s2, 0.10 s0 from s2). Inviting friends
-    (u2) is premature from shallow s0 (0.50 s0, 0.42 s1, 0.08 s2), converts responsive solo s1 into shared
-    s2 (0.72 to s2, 0.23 s1, 0.05 s0), and repeated inviting without solo engagement lapses shared sessions
-    (0.56 s1, 0.24 s2, 0.20 s0 from s2).
-  prior: D=(0.68, 0.22, 0.10) starts mostly shallow single-player/utilitarian with meaningful uncertainty,
-    reflecting the essay's early single-player single-medium AI entertainment and the possibility that
-    some sessions already adapt or include friends.
-  key_tradeoff: 'Efficient utility is habitual (E[u0]=0.54) and safe but keeps or drags sessions shallow;
-    solo engagement is the entry move from shallow beliefs and the fallback that keeps a session responsive
-    after friends lapse; inviting friends is the conversion move from responsive solo to shared co-creation,
-    but is premature from shallow s0 and lapses under repeated inviting without solo engagement. The consumer
-    must infer whether a session is shallow, responsive solo, or genuinely shared before allocating attention;
-    u0 is a deliberately disfavored incumbent habit (never policy-argmax on the 231-point grid; policy
-    argmax: u1 98, u2 133, u0 0).'
+      it together.
+  preference: C_experience=(-1.5, 0.8, 2.1) ranks shared story worth remembering above engaging adaptive
+    experience above flat/utilitarian; C_continuity=(-0.9, 1.1) favors memorable/return-worthy over one-off.
+    Jointly, shared story plus memorable is best (+3.2), flat plus forgettable worst (-2.4).
+  dynamics: 'B_depth[u, next, prev] rows next: u0 utility ((0.86,0.52,0.36),(0.10,0.38,0.46),(0.04,0.10,0.18));
+    u1 solo ((0.32,0.12,0.10),(0.56,0.64,0.54),(0.12,0.24,0.36)); u2 invite ((0.50,0.05,0.18),(0.42,0.23,0.54),(0.08,0.72,0.28)).
+    B_persistence[u]: u0 ((0.86,0.52),(0.14,0.48)); u1 ((0.56,0.18),(0.44,0.82)); u2 ((0.44,0.24),(0.56,0.76)).
+    Utility keeps shallow 0.86 and drags responsive/shared; solo lifts shallow→responsive 0.56, consolidates
+    responsive 0.64, and sustains shared as responsive fallback 0.54; inviting friends converts responsive→shared
+    0.72 but is premature from shallow 0.50 and lapses shared sessions under repetition to responsive
+    0.54/shallow 0.18. Persistence builds under solo (0.44 stateless→persistent) and inviting (0.56),
+    and erodes under utility (persistent→stateless 0.52).'
+  prior: D_depth=(0.66, 0.23, 0.11) and D_persistence=(0.72, 0.28) start mostly shallow single-player/utilitarian
+    and stateless, reflecting early single-player, single-medium AI entertainment with some glimpses of
+    responsive or shared experiences.
+  habit: E=(0.52, 0.32, 0.16) leans toward efficient utility use and solo AI experiences after the outcomemaxxing
+    phase, with inviting friends least habitual.
+  key_tradeoff: Efficient utility is habitual (E 0.52) and safe but keeps or drags sessions shallow (0.86;
+    responsive→shallow 0.52) and erodes persistence (persistent→stateless 0.52). Solo engagement lifts
+    shallow into responsive (0.56) and builds persistent memory (0.44) but can pull shared sessions back
+    toward responsive solo (0.54); inviting friends converts responsive solo into shared co-creation (0.72)
+    and builds persistence (0.56) but is premature from shallow (0.50) and lapses shared sessions under
+    repetition (0.54 responsive, 0.18 shallow). Novelty sheen makes shallow sessions look adaptive (A_experience
+    adaptive 0.24/0.32) and shared sessions still read adaptive (0.34/0.18), so depth and persistence
+    must be inferred jointly.
   horizon: 12
+  custom_elements:
+  - name: Outcome-maxxing utility habit
+    kind: action_lever
+    description: Efficient utility work is safe and habitual but keeps sessions shallow and forgettable
+      rather than alive.
+    gnn_mapping: Action u0; B_depth keeps shallow 0.86 and pulls responsive→shallow 0.52; B_persistence
+      persistent→stateless 0.52.
+  - name: Responsive solo experience
+    kind: state_mechanism
+    description: An AI-generated experience adapts to consumer choices and remembers prior interactions,
+      making the consumer care what happens next.
+    gnn_mapping: Action u1 and state s_depth=Responsive solo; B_depth shallow→responsive 0.56; B_persistence
+      stateless→persistent 0.44.
+  - name: Shared co-creation invite
+    kind: action_lever
+    description: Friends are present and co-create or change the experience together, combining what happens
+      next with community.
+    gnn_mapping: Action u2; B_depth responsive→shared 0.72; A_experience shared story 0.50/0.78 from shared
+      states; A_continuity memorable 0.42/0.94.
+  - name: Memory persistence layer
+    kind: instrument
+    description: Better memory, reasoning, and computer use let stories remember prior interactions and
+      worlds persist across sessions.
+    gnn_mapping: State factor s_persistence; B_persistence builds persistent under u1 (0.44) and u2 (0.56)
+      and retains persistent 0.82/0.76.
+  - name: Friends-present return loop
+    kind: feedback
+    description: People return because their friends are there and because they care what happens next;
+      repeated inviting without engagement lapses shared sessions.
+    gnn_mapping: B_depth u2 from shared returns to responsive 0.54 and shallow 0.18 with only 0.28 staying
+      shared; A_continuity memorable 0.94 at shared+persistent.
+  - name: Novelty sheen
+    kind: observation_signal
+    description: Early AI entertainment gimmicks can appear engaging and adaptive even when the session
+      remains shallow and stateless.
+    gnn_mapping: A_experience emits engaging-adaptive 0.24 (stateless) and 0.32 (persistent) from shallow
+      states, while A_continuity stays forgettable 0.86/0.44.
 active_inference:
-  inference_problem: The consumer cannot observe whether the current session is shallow single-player
-    or utilitarian (s0), a responsive solo experience (s1), or a genuinely shared immersive experience
-    (s2). Novelty sheen makes shallow sessions emit engaging-adaptive readouts (o1 0.28 from s0), bad
-    solo sessions feel flat (o0 0.26 from s1), and shared sessions still read as adaptive solo play (o1
-    0.28 from s2) though rarely flat (o0 0.02), so experience depth must be inferred before allocating
-    the next block of attention.
-  epistemic_value: Inviting friends (u2) spreads predicted outcomes most across the states the likelihood
-    distinguishes. Over the 231-point grid at gamma 16, policy argmax splits u0 0, u1 98, u2 133; mean
-    IG is 0.162 for u0, 0.202 for u1, 0.243 for u2; IG-maximal counts are u0 0, u1 31, u2 200. At the
-    prior D the policy posterior is (0.000, 0.527, 0.473).
-  pragmatic_value: C=(-1.4, 1.0, 2.2) ranks shared story o2 above adaptive solo o1 above flat/utilitarian
-    o0. Solo engagement (u1) lifts shallow s0 into responsive s1 (0.56) and sustains a responsive solo
-    experience from s2 when friends lapse (0.34 s2, 0.56 s1); inviting friends (u2) converts responsive
-    solo s1 into shared co-creation (0.72 s2) but stalls from s0 and lapses under repetition; utility
-    (u0) keeps or pulls sessions shallow.
-  policy_reading: 'Design intent: probe with solo engagement (u1) while shallow s0 is plausible, invite
-    friends (u2) once responsive solo depth is believed, return to solo engagement (u1) when a shared
-    session lapses toward solo or needs re-entry, and treat utility (u0) as the outcome-maxxing incumbent
-    habit (never policy-argmax on the 231-point grid; policy argmax: u1 98, u2 133, u0 0). On seed 0 the
-    realized action sequence is [1,2,1,2,1,2,2,2,1,2,2,2], counts u0=0, u1=4, u2=8 (max share 0.667, preference
-    gain +0.281, mean chosen IG 0.249, observation trace 002120102101), with switches following noisy
-    flat, adaptive, and shared-story readouts.'
+  inference_problem: The consumer observes o_experience (flat/utilitarian, engaging adaptive, shared story
+    worth remembering) and o_continuity (one-off/forgettable vs memorable/return-worthy) while hidden
+    factors are s_depth (Shallow/utilitarian, Responsive solo, Shared immersive) and s_persistence (Stateless
+    novelty vs Persistent memory/world). Novelty makes shallow sessions emit adaptive 0.24–0.32 while
+    forgettable 0.44–0.86, bad solo sessions feel flat 0.30, and shared sessions still read adaptive 0.34/0.18,
+    so depth and persistence must be inferred jointly.
+  epistemic_value: 'Two modalities separate adaptive engagement from persistence: A_experience separates
+    flat (0.70 shallow+stateless) from shared story (0.78 shared+persistent), while A_continuity separates
+    forgettable (0.58–0.86 stateless) from memorable (0.56–0.94 persistent). Solo and invite actions spread
+    predictions across depth and persistence; at prior D the one-step policy posterior is u2 invite 0.61
+    and u1 solo 0.39, with utility 0.00.'
+  pragmatic_value: 'Joint preference sums C_experience=(-1.5, 0.8, 2.1) and C_continuity=(-0.9, 1.1):
+    shared story plus memorable is best (+3.2), adaptive plus memorable +1.9, and flat plus forgettable
+    worst (-2.4). u1 lifts shallow into responsive and builds persistence; u2 converts responsive into
+    shared co-creation and builds persistence but lapses; u0 drags toward shallow and stateless.'
+  policy_reading: 'Design intent: probe with solo engagement (u1) while shallow or stateless, invite friends
+    (u2) once responsive depth is established, return to solo engagement when shared sessions lapse, and
+    treat utility (u0) as the outcomemaxxing habit. On seed 0 the policy realizes action trace 121212221222
+    with observation trace 105351125303, counts u0=0, u1=4, u2=8 (max share 0.667, preference gain +1.187,
+    mean chosen IG 0.362). All seeds 0–4 pass; implications break down if social presence overwhelms content
+    quality or platform distribution drives retention.'
 interoperability:
   consumes:
   - port: experience_engagement_signal
@@ -158,96 +206,86 @@ evaluation:
   - share of experience sessions that include friends or other participants
   - willingness to pay for immersive AI entertainment products
 assumptions_and_limits:
-- This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not
-  an empirical forecast or a test of whether a breakout consumer platform appears in 2027.
-- The model compresses fun, status, community, agency, healthier bodies, longer lives, and memorable stories
-  into three hidden states and three observation classes, and treats inviting friends as an action one
-  consumer can take, ignoring network effects, platform design, and multi-user coordination complexity.
-- Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative mechanism;
-  they are not estimates fitted to consumer engagement data. Novelty-sheen false adaptivity (A[o1|s0]=0.28),
-  flat solo sessions (A[o0|s1]=0.26), and shared sessions still reading as adaptive solo play (A[o1|s2]=0.28)
-  are illustrative confusions.
-- Efficient utility (u0) is a deliberately disfavored incumbent outcomemaxxing habit in this illustrative
-  model and is never policy-argmax on the 231-point grid; seeds 0-4 pass thresholds at horizon 12 and
-  gamma 16.
-- The model does not represent pricing, platform catalogs, or long-run habit formation; t=0/t=1 worked
-  values are generated from the committed matrices under evidence/worked_examples/M37.json and the manuscript
-  table.
+- This is an illustrative factored categorical POMDP (2 state factors, 2 observation modalities, 3 actions,
+  6 joint states and 6 joint observations), not an empirical forecast or test of a breakout consumer platform.
+- The model compresses fun, status, community, agency, health, longevity, and memorable stories into experience
+  depth and persistence, and treats inviting friends as an individual action ignoring network effects
+  and platform design.
+- All matrix entries are authored illustrative priors encoding novelty sheen, flat sessions, memory building,
+  and shared-session lapses; they are not fitted to consumer engagement data.
+- Efficient utility (u0) is a disfavored outcomemaxxing habit; utility is not treated as harmful, only
+  less alive than experience, and solo engagement remains a fallback rather than being replaced by inviting
+  friends.
+- Seeds 0–4 are checked at horizon 12 and gamma 16; seed-0 traces are one illustrative draw; worked t=0/t=1
+  values are generated from the committed factorized matrices in evidence.
 scholarship:
-  source_grounding: 'Formalizes Alex Immerman''s claim that after a period of AI outcomemaxxing, consumers
+  source_grounding: 'Formalizes Alex Immerman’s claim that after a period of AI outcomemaxxing, consumers
     in 2027 will demand experiencemaxxing: fun, status, community, agency, healthier bodies, longer lives,
-    and stories worth remembering. The essay points to early single-player, single-medium AI entertainment
-    from products like Character.AI, ElevenLabs, and Suno, notes that immersive experiences have been
-    lacking, and highlights enabling capabilities—better reasoning, memory, computer use, faster image/voice/video
+    and stories worth remembering. The essay describes early single-player, single-medium AI entertainment
+    from products like Character.AI, ElevenLabs, and Suno, notes immersive experiences have been lacking,
+    and highlights enabling capabilities—better reasoning, memory, computer use, faster image/voice/video
     models including real-time video, and capable affordable open-weight models—that let games generate
     worlds around choices, stories remember prior interactions and adapt, characters from a series join
     a game or live conversation, and friends co-create and change the experience. It predicts a breakout
-    consumer platform built around immersive AI-generated experiences where people return because they
-    care what happens next, their friends are present, and it is fun. The model compresses a consumer''s
-    session allocation among utility work, a solo AI experience, and inviting friends to co-create over
-    shallow, responsive-solo, and shared-immersive states; it abstracts away genres, pricing, platform
-    distribution, network effects, moderation, and long-run habit formation.'
+    consumer platform where people return because they care what happens next, friends are there, and
+    it is fun. The factored model represents a consumer choosing utility, solo AI experience, or inviting
+    friends over experience depth and persistence, with outcome and continuity modalities; it abstracts
+    away genres, pricing, platform distribution, network effects, moderation, and long-run habit formation.'
   modeling_choices:
-  - The decision maker is a consumer allocating attention across a session because the essay shifts the
+  - The decision maker is a consumer allocating attention across sessions because the essay shifts the
     consumer question from efficiency to experience depth and social presence.
-  - The three hidden states track experience depth (shallow single-player/utilitarian, responsive solo,
-    shared immersive) because the essay's progression is from generic utility to adaptive memory-driven
-    experiences to shared co-creation.
-  - The three observations separate flat/utilitarian outcomes, engaging adaptive experiences, and shared
-    stories worth remembering, with novelty mimicking adaptivity and bad solo sessions feeling flat.
-  - The three actions are use efficient utility, engage a solo AI experience, and invite friends to co-create,
-    matching the essay's contrast between outcomemaxxing, single-player AI entertainment, and friends-present
-    shared experiences.
-  - C values shared stories most and flat utility least while keeping utility only mildly negative, reflecting
-    that utility is safe but less alive; D starts mostly shallow with some early glimpses; E leans toward
-    utility and solo habits; horizon 12 covers engagement and social-conversion cycles.
+  - Two state factors separate experience depth (Shallow/utilitarian, Responsive solo, Shared immersive)
+    from memory persistence (Stateless novelty vs Persistent memory/world), reflecting the essay’s emphasis
+    on memory and continuity as enablers of caring what happens next.
+  - Two observation modalities separate experience outcome (flat, adaptive, shared story) from continuity
+    (forgettable vs memorable/return-worthy), so novelty sheen and forgettable sessions are distinguishable.
+  - Three actions—efficient utility, solo AI experience, invite friends to co-create—map the essay’s contrast
+    among outcomemaxxing, single-player AI entertainment, and friends-present shared experiences.
+  - C_experience=(-1.5, 0.8, 2.1) and C_continuity=(-0.9, 1.1) reward shared memorable stories and mildly
+    penalize utility; D starts shallow and stateless; E leans 0.52/0.32/0.16 toward utility and solo;
+    horizon 12 covers engagement cycles.
   parameter_rationale:
-  - 'The A entries are authored illustrative priors: shallow sessions look adaptive through novelty at
-    0.28, bad solo sessions feel flat at 0.26, shared sessions read as shared story at 0.70 but still
-    as adaptive solo play at 0.28 and rarely flat at 0.02. These encode the essay''s subjective experience
-    ambiguity and are not fitted engagement parameters.'
-  - 'The B entries are authored illustrative priors: utility keeps or drags sessions shallow (0.86 s0;
-    0.52 s1 to s0), solo engagement lifts shallow sessions (0.56 to s1) and sustains shared sessions as
-    a responsive solo fallback (0.56 s1, 0.34 s2 from s2), inviting friends converts responsive solo strongly
-    into shared co-creation (0.72 to s2 from s1, 0.23 s1, 0.05 s0), is premature from s0 (0.50 s0), and
-    lapses when repeated without solo engagement (0.56 s1 from s2). These are hand-authored mechanism
-    priors, not measured behavioral transition rates.'
-  - C=(-1.4, 1.0, 2.2), D=(0.68, 0.22, 0.10), and E=(0.54, 0.31, 0.15) are authored priors reflecting
-    hedonic stakes, the shallow baseline of early single-player use, and the utility/solo habit; they
-    are illustrative, not estimated from consumer panels.
-  - The horizon of 12 and gamma of 16 are POMDP interface conventions; the essay's broad list of human
-    goods is compressed into a single experience-depth ordering rather than modeled separately.
+  - All entries are authored illustrative priors, not fitted engagement parameters. A_experience lets
+    shallow states emit adaptive 0.24/0.32 via novelty while flat 0.70/0.56; shared+persistent emits shared
+    story 0.78; A_continuity separates forgettable 0.58–0.86 (stateless) from memorable 0.56–0.94 (persistent).
+  - B_depth encodes utility drag (shallow stay 0.86; responsive→shallow 0.52), solo lift and fallback
+    (shallow→responsive 0.56; shared→responsive 0.54), and invite conversion (responsive→shared 0.72)
+    with premature shallow failure (0.50) and repeated-invite lapse (shared→responsive 0.54, shallow 0.18).
+    B_persistence encodes persistence-building under solo (0.44) and inviting (0.56) retention 0.82/0.76,
+    and erosion under utility (0.52).
+  - C_experience=(-1.5, 0.8, 2.1), C_continuity=(-0.9, 1.1), D_depth=(0.66, 0.23, 0.11), D_persistence=(0.72,
+    0.28), and E=(0.52, 0.32, 0.16) are authored priors for hedonic stakes, shallow/stateless start, and
+    utility/solo habit.
+  - Horizon 12 and gamma 16 are interface conventions; the essay’s broad list of human goods is compressed
+    into experience depth and persistence rather than modeled separately.
   empirical_anchors:
   - Session length, return frequency, and replay/continuation rates for AI experiences compared with utilitarian
     task sessions, measured from product telemetry.
   - Share of sessions that include friends or other participants and repeat engagement after social features
-    are introduced, which could test the conversion and lapse dynamics.
+    are introduced, testing conversion and lapse dynamics.
   - Self-reported fun, agency, memorability, and parasocial attachment after adaptive multi-session experiences,
-    correlated with whether users return because they care what happens next.
-  - Willingness to pay or time spent across single-medium, single-player novelty versus persistent, cross-medium,
+    correlated with return because the consumer cares what happens next.
+  - Willingness to pay or time spent across single-medium single-player novelty versus persistent, cross-medium,
     socially shared AI experiences.
   rival_explanations:
   - A content-and-production-quality account says breakout entertainment depends mainly on storytelling
-    craft, IP, or production budgets rather than interactive memory or social presence; the model abstracts
-    away content quality and genres.
-  - A novelty-cycle account says early AI entertainment churn is driven by shallow gimmicks and that social
+    craft, IP, or production budgets; content quality and genres are abstracted.
+  - A novelty-cycle account says early AI entertainment churn is driven by shallow gimmicks and social
     features will not change retention unless core fun is high; the model separates shallow and responsive
-    solo states but cannot fully separate novelty from genuine adaptivity.
+    states but cannot fully separate novelty from adaptivity.
   - A business-model and distribution account says platform bundling, pricing, device reach, or network
-    effects determine which consumer products win; the model treats inviting friends as an individual
-    action and ignores platform-level network effects and distribution.
-  policy_reading: The model's contingent policy implies that a consumer should start with solo engagement
-    while a session is shallow, invite friends once responsive solo depth is established, return to solo
-    engagement when a shared session lapses, and treat efficient utility as a fallback rather than the
-    goal. For builders, it suggests investing in memory, adaptivity, and shared co-creation features that
-    convert solo responsiveness into shared stories. These implications depend on the authored conversion
-    and lapse rates; they break down if social presence overwhelms content quality, if utility use is
-    fully satisfying for many users, or if platform distribution rather than experience design drives
-    retention.
+    effects determine winners; inviting friends is treated as an individual action without platform-level
+    network effects.
+  policy_reading: Contingent policies imply consumers should start with solo engagement while shallow
+    or stateless, invite friends once responsive depth is established, return to solo engagement when
+    shared sessions lapse, and treat utility as fallback. For builders this supports memory, adaptivity,
+    and shared co-creation that convert responsiveness into persistent shared stories. Implications break
+    down if social presence overwhelms content quality, if utility is satisfying enough, or if platform
+    distribution drives retention.
   revision_conditions:
-  - If telemetry shows that inviting friends early works as well as after solo responsiveness is established,
-    the premature-invite penalty and s1 conversion sequence should be revised.
-  - If shared sessions rarely lapse into solo play when repeatedly invited, the erosion transition from
-    s2 under u2 should be weakened.
-  - If hedonic value and retention are driven mainly by a single dimension such as community or story
-    memory rather than a three-level depth hierarchy, the three states should be expanded or re-factored.
+  - If telemetry shows inviting friends early works as well as after solo responsiveness is established,
+    revise the premature-invite penalty and s_depth conversion sequence.
+  - If shared sessions rarely lapse into responsive solo play when repeatedly invited, weaken the u2 erosion
+    transition from Shared immersive.
+  - If retention is driven mainly by one dimension such as community or story memory rather than a depth-plus-persistence
+    hierarchy, re-factor the state space.

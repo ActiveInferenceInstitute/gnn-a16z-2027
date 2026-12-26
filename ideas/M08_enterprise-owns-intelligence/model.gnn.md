@@ -1,191 +1,165 @@
-# GNN Model: Sovereign Enterprise Reward Model
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Sovereign Enterprise Reward Model
 
 ## ModelAnnotation
-
-An enterprise AI lead, working with a vertical AI partner, chooses how to convert proprietary data and employee judgment into sovereign specialized intelligence: make data and rubrics AI-ready (u0), train the proprietary reward model (u1), or deploy and refine in production (u2). Hidden states are s0 generic and moat-exposed, s1 data and rubrics AI-ready with a reward model calibrating, and s2 sovereign specialized intelligence. Observations are noisy evaluation signals: o0 a data and rubric gap, o1 specialization gains emerging, and o2 defensible performance, where prompt-tuned generic models can look specialized (o1 at s0 0.36) and calibration on the company's own rubric can overfit and read as defensible performance (o2 at s1 0.42). Preferences C = (-2.25, -0.20, 2.40) rank o2 above o1 above o0; prior D = (0.58, 0.28, 0.14) starts heavily on generic s0 with residual calibration and sovereignty, and habit E = (0.44, 0.32, 0.24) tilts toward data/rubric preparation. Transitions encode the essay's mechanism: data and rubric preparation moves s0 into calibration, reward-model training without AI-ready data and employee rubrics wastes effort at s0 while converting calibration more strongly into sovereignty and disturbing deployed models at s2, and production deployment holds sovereignty while stale data and rubrics pull it back. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+Curating proprietary decisions into training tasks and employee-defined rubrics moves a generic enterprise toward calibration, engaging a vertical partner fills expertise gaps, training a proprietary reward model converts calibration into sovereignty but disturbs deployed models when retrained, and in-house deployment/refinement holds sovereignty while stale data or rubrics pull it back. Hidden state is factored into 2 factors: s_intelligence_sovereignty (3) = ['generic_moat_exposed', 'data_rubric_ready_calibrating', 'sovereign_specialized_model'] tracking whether the enterprise relies on generic AI, has data/rubrics ready and a reward model calibrating, or owns specialized intelligence.; s_data_and_partner_base (4) = ['raw_in_house', 'raw_with_partner', 'ready_in_house', 'ready_with_partner'] tracking combined AI-ready data/rubric asset and vertical partner engagement.. Observations have 3 modalities: o_task_performance (3) = ['data_rubric_gap', 'emerging_specialization_gains', 'defensible_performance'] (Noisy enterprise evaluation signal where prompt tuning and rubric overfitting look like specialization.); o_rubric_fit_signal (2) = ['rubric_overfit_risk', 'held_out_book_generalization'] (Whether performance generalizes beyond the rubric it was calibrated on.); o_economics_moat (2) = ['inference_cost_high_or_data_leak', 'lower_cost_moat_protected'] (Whether specialization lowers inference cost and keeps proprietary feedback in-house.). Actions are: u0 Curate data and employee rubrics: Turn past decisions into training tasks and have employees define success rubrics.; u1 Engage vertical AI partner: Bring in a vertical partner such as legal, compliance, or payments specialists to fill expertise gaps.; u2 Train proprietary reward model: Train or tune an open-weight specialized reward model on the company's own book of business.; u3 Deploy and refine in-house: Put the specialized model to work on company workflows and keep feedback inside the enterprise.. Preferences sum modality log-preferences, priors factorize across state factors, and the habit prior is non-uniform. This is an illustrative factored categorical POMDP with 12 joint states and 12 joint observations, not an empirical forecast.
 
 ## StateSpaceBlock
-
-A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]     # Transition tensor: u[action], next state, previous state
-C[3,type=float]         # Log-preference over observations o[0..2]
-D[3,1,type=float]       # Prior over initial hidden states s[0..2]
-E[3,type=float]         # Habit prior over actions u[0..2]
-s[3,1,type=float]       # Belief: s[0]=generic/moat-exposed, s[1]=data and rubrics AI-ready with reward model calibrating, s[2]=sovereign specialized intelligence
-s_prime[3,1,type=float] # Predicted next-state belief over the same three ownership states
-o[3,1,type=int]         # Observation: o[0]=data and rubric gap, o[1]=specialization gains emerging, o[2]=defensible performance
-u[1,type=int]           # Action: u[0]=make data and rubrics AI-ready, u[1]=train proprietary reward model, u[2]=deploy and refine in production
-π[3,type=float]         # Policy over u[0..2]
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_intelligence_sovereignty[3,1,type=float]
+s_data_and_partner_base[4,1,type=float]
+o_task_performance[3,1,type=int]
+o_rubric_fit_signal[2,1,type=int]
+o_economics_moat[2,1,type=int]
+u[4,1,type=int]
+A_task_performance[3,3,4,type=float]
+A_rubric_fit_signal[2,3,4,type=float]
+A_economics_moat[2,3,4,type=float]
+B_intelligence_sovereignty[4,3,3,type=float]
+B_data_and_partner_base[4,4,4,type=float]
+C_task_performance[3,type=float]
+C_rubric_fit_signal[2,type=float]
+C_economics_moat[2,type=float]
+D_intelligence_sovereignty[3,type=float]
+D_data_and_partner_base[4,type=float]
+E[4,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_intelligence_sovereignty>s_intelligence_sovereignty
+D_data_and_partner_base>s_data_and_partner_base
+(s_intelligence_sovereignty,u)>B_intelligence_sovereignty
+(s_data_and_partner_base,u)>B_data_and_partner_base
+(s_intelligence_sovereignty,s_data_and_partner_base)>A_task_performance
+(s_intelligence_sovereignty,s_data_and_partner_base)>A_rubric_fit_signal
+(s_intelligence_sovereignty,s_data_and_partner_base)>A_economics_moat
+A_task_performance>o_task_performance
+A_rubric_fit_signal>o_rubric_fit_signal
+A_economics_moat>o_economics_moat
+C_task_performance>o_task_performance
+C_rubric_fit_signal>o_rubric_fit_signal
+C_economics_moat>o_economics_moat
+B_intelligence_sovereignty>s_intelligence_sovereignty
+B_data_and_partner_base>s_data_and_partner_base
 
 ## InitialParameterization
-
-# A[o,s] = P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
-# Enterprise evaluation signals are optimistic-prone: generic s0 emits o1 0.36
-# when prompt tuning looks like specialization, o0 0.58, and o2 only 0.06;
-# calibrating s1 emits o2 0.42 because the reward model is tested on the same
-# rubric it is fit to (overfitting risk), with o1 0.40 and o0 0.18; sovereign
-# s2 emits o2 0.74 with o1 0.20 and o0 0.06. Rows: o[0]=data and rubric gap,
-# o[1]=specialization gains emerging, o[2]=defensible performance.
-# Columns: s[0]=generic/moat-exposed, s[1]=data-ready reward model calibrating, s[2]=sovereign specialized intelligence.
-A={
-  (0.58, 0.18, 0.06),
-  (0.36, 0.40, 0.20),
-  (0.06, 0.42, 0.74)
+# Factored observation likelihoods A_<modality>[outcome, state_factor0, state_factor1, ...];
+# every outcome distribution over axis 0 sums to 1 for each factor-state combination.
+# Situation-specific mechanism: Curating proprietary decisions into training tasks and employee-defined rubrics moves a generic enterprise toward calibration, engaging a vertical partner fills expertise gaps, training a proprietary reward model converts calibration into sovereignty but disturbs deployed models when retrained, and in-house deployment/refinement holds sovereignty while stale data or rubrics pull it back.
+# Authored illustrative priors, not fitted or estimated numbers; all probability vectors sum to one by construction.
+# o_task_performance levels: 0=data_rubric_gap; 1=emerging_specialization_gains; 2=defensible_performance
+#   representative columns: state(0, 0) -> (0.6336,0.3142,0.0522); state(2, 3) -> (0.0495,0.2017,0.7488)
+A_task_performance={
+ ((0.6336,0.606,0.5799,0.5513),(0.237,0.2176,0.1844,0.1685),(0.079,0.0716,0.0546,0.0495)),
+ ((0.3142,0.3388,0.3443,0.3691),(0.4141,0.4285,0.3857,0.3973),(0.2385,0.2439,0.1975,0.2017)),
+ ((0.0522,0.0552,0.0758,0.0796),(0.3489,0.3539,0.4299,0.4342),(0.6825,0.6845,0.7479,0.7488))
+}
+# o_rubric_fit_signal levels: 0=rubric_overfit_risk; 1=held_out_book_generalization
+#   representative columns: state(0, 0) -> (0.88,0.12); state(2, 3) -> (0.16,0.84)
+A_rubric_fit_signal={
+ ((0.88,0.78,0.5,0.4),(0.72,0.62,0.34,0.24),(0.64,0.54,0.26,0.16)),
+ ((0.12,0.22,0.5,0.6),(0.28,0.38,0.66,0.76),(0.36,0.46,0.74,0.84))
+}
+# o_economics_moat levels: 0=inference_cost_high_or_data_leak; 1=lower_cost_moat_protected
+#   representative columns: state(0, 0) -> (0.86,0.14); state(2, 3) -> (0.18,0.82)
+A_economics_moat={
+ ((0.86,0.78,0.7,0.62),(0.66,0.58,0.5,0.42),(0.42,0.34,0.26,0.18)),
+ ((0.14,0.22,0.3,0.38),(0.34,0.42,0.5,0.58),(0.58,0.66,0.74,0.82))
 }
 
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s[0..2] and columns are previous states s[0..2]; every
-# column sums to 1.
-# Action u[0] = make data and rubrics AI-ready: the route out of generic s0
-#   (s1 0.62, s0 0.30, s2 0.08); from s1 it keeps calibration supplied (s1 0.56,
-#   s2 0.34, s0 0.10); at s2 refreshing data and rubrics maintains sovereignty
-#   with some drift (s2 0.60, s1 0.34, s0 0.06).
-# Action u[1] = train proprietary reward model: training without AI-ready data
-#   and employee rubrics wastes effort at s0 (s0 0.68, s1 0.24, s2 0.08); from
-#   s1 it calibrates the reward model on the company's own book of business more
-#   strongly (s2 0.56, s1 0.36, s0 0.08); at s2 retraining disturbs the deployed
-#   model (s1 0.46, s2 0.44, s0 0.10).
-# Action u[2] = deploy and refine in production: premature from s0 (s0 0.74,
-#   s1 0.20, s2 0.06); from s1 production feedback partially helps (s1 0.48,
-#   s2 0.38, s0 0.14); at s2 production deployment and feedback keep the model
-#   sovereign (s2 0.74, s1 0.22, s0 0.04).
-# Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
-B={
-  ( (0.30, 0.10, 0.06),
-    (0.62, 0.56, 0.34),
-    (0.08, 0.34, 0.60) ),
-  ( (0.68, 0.08, 0.10),
-    (0.24, 0.36, 0.46),
-    (0.08, 0.56, 0.44) ),
-  ( (0.74, 0.14, 0.04),
-    (0.20, 0.48, 0.22),
-    (0.06, 0.38, 0.74) )
+# Factor transition tensors B_<factor>: action slices outer, rows next state, columns previous state;
+# each previous-state column sums to 1 per action. Uncontrolled factors use one 2D block wrapped once.
+# Action indices: u0=Curate data and employee rubrics; u1=Engage vertical AI partner; u2=Train proprietary reward model; u3=Deploy and refine in-house
+# s_intelligence_sovereignty levels: 0=generic_moat_exposed; 1=data_rubric_ready_calibrating; 2=sovereign_specialized_model
+#   action 0 (Curate data and employee rubrics): prev0->(0.3,0.6,0.1) prev1->(0.12,0.54,0.34) prev2->(0.06,0.34,0.6)
+#   action 1 (Engage vertical AI partner): prev0->(0.44,0.42,0.14) prev1->(0.1,0.44,0.46) prev2->(0.06,0.26,0.68)
+#   action 2 (Train proprietary reward model): prev0->(0.68,0.24,0.08) prev1->(0.08,0.36,0.56) prev2->(0.1,0.46,0.44)
+#   action 3 (Deploy and refine in-house): prev0->(0.74,0.2,0.06) prev1->(0.14,0.48,0.38) prev2->(0.04,0.22,0.74)
+B_intelligence_sovereignty={
+ ((0.3,0.12,0.06),(0.6,0.54,0.34),(0.1,0.34,0.6)),
+ ((0.44,0.1,0.06),(0.42,0.44,0.26),(0.14,0.46,0.68)),
+ ((0.68,0.08,0.1),(0.24,0.36,0.46),(0.08,0.56,0.44)),
+ ((0.74,0.14,0.04),(0.2,0.48,0.22),(0.06,0.38,0.74))
+}
+# s_data_and_partner_base levels: 0=raw_in_house; 1=raw_with_partner; 2=ready_in_house; 3=ready_with_partner
+#   action 0 (Curate data and employee rubrics): prev0->(0.2464,0.0336,0.6336,0.0864) prev1->(0.0336,0.2464,0.0864,0.6336) prev2->(0.0528,0.0072,0.8272,0.1128) prev3->(0.0072,0.0528,0.1128,0.8272)
+#   action 1 (Engage vertical AI partner): prev0->(0.1248,0.3552,0.1352,0.3848) prev1->(0.024,0.456,0.026,0.494) prev2->(0.0312,0.0888,0.2288,0.6512) prev3->(0.006,0.114,0.044,0.836)
+#   action 2 (Train proprietary reward model): prev0->(0.672,0.128,0.168,0.032) prev1->(0.08,0.72,0.02,0.18) prev2->(0.1344,0.0256,0.7056,0.1344) prev3->(0.016,0.144,0.084,0.756)
+#   action 3 (Deploy and refine in-house): prev0->(0.6724,0.1476,0.1476,0.0324) prev1->(0.082,0.738,0.018,0.162) prev2->(0.0984,0.0216,0.7216,0.1584) prev3->(0.012,0.108,0.088,0.792)
+B_data_and_partner_base={
+ ((0.2464,0.0336,0.0528,0.0072),(0.0336,0.2464,0.0072,0.0528),(0.6336,0.0864,0.8272,0.1128),(0.0864,0.6336,0.1128,0.8272)),
+ ((0.1248,0.024,0.0312,0.006),(0.3552,0.456,0.0888,0.114),(0.1352,0.026,0.2288,0.044),(0.3848,0.494,0.6512,0.836)),
+ ((0.672,0.08,0.1344,0.016),(0.128,0.72,0.0256,0.144),(0.168,0.02,0.7056,0.084),(0.032,0.18,0.1344,0.756)),
+ ((0.6724,0.082,0.0984,0.012),(0.1476,0.738,0.0216,0.108),(0.1476,0.018,0.7216,0.088),(0.0324,0.162,0.1584,0.792))
 }
 
-# C: log preferences ordered o[0] < o[1] < o[2]; a data and rubric gap is heavily
-# penalized, emerging specialization gains are mildly negative, and defensible
-# specialized performance carries the large positive payoff.
-C={(-2.25, -0.20, 2.40)}
-
-# D: start mostly on the generic, moat-exposed state while retaining uncertainty
-# about calibration and sovereignty.
-D={(0.58, 0.28, 0.14)}
-
-# E: habit prior tilts toward preparing data and rubrics, the enterprise's first
-# practical response to weak AI performance.
-E={(0.44, 0.32, 0.24)}
+# Log-preferences C_<modality>[outcome], factor priors D_<factor>[level], habit E[action].
+C_task_performance={(-2.3,-0.2,2.45)}  # ordered data_rubric_gap < emerging_specialization_gains < defensible_performance
+C_rubric_fit_signal={(-0.15,0.4)}  # ordered rubric_overfit_risk < held_out_book_generalization
+C_economics_moat={(-0.22,0.42)}  # ordered inference_cost_high_or_data_leak < lower_cost_moat_protected
+D_intelligence_sovereignty={(0.54,0.3,0.16)}  # levels: generic_moat_exposed, data_rubric_ready_calibrating, sovereign_specialized_model
+D_data_and_partner_base={(0.462,0.198,0.238,0.102)}  # levels: raw_in_house, raw_with_partner, ready_in_house, ready_with_partner
+E={(0.3,0.16,0.22,0.32)}  # habit over actions: Curate data and employee rubrics, Engage vertical AI partner, Train proprietary reward model, Deploy and refine in-house
 
 ## Equations
-
-# Generative model over enterprise intelligence ownership:
-#   s_t in {s0 generic/moat-exposed, s1 data/rubrics ready and reward model calibrating, s2 sovereign specialized intelligence}
-#   o_t in {o0 data and rubric gap, o1 specialization gains emerging, o2 defensible performance}
-#   u_t in {u0 make data/rubrics AI-ready, u1 train proprietary reward model, u2 deploy and refine in production}
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# with A[o,s] = P(o | s) (rows o, columns s) and
-# B[u, s_next, s_prev] = P(s_next | s_prev, u).
-#
-# 1. Prediction under action u:
-#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
-#    Data/rubric preparation u0 moves generic s0 into calibration s1, reward-model
-#    training u1 wastes effort without AI-ready data at s0, converts calibration
-#    into sovereignty more strongly from s1 (s2 0.56), and disturbs a deployed
-#    model at s2; production deployment/refinement u2 holds sovereignty at s2.
-#
-# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
-#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
-#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-#    Because s1 emits o2 0.42 under rubric overfitting and s0 emits o1 0.36,
-#    defensibility on the company's own book of business must be inferred across trials.
-#
-# 3. Pragmatic term, expected utility of sovereign performance with C substituted:
-#    EU(u) = sum_o q(o | u) C[o]
-#          = -2.25 q(o0 | u) - 0.20 q(o1 | u) + 2.40 q(o2 | u).
-#    Defensible specialized performance dominates; data/rubric gaps are costly.
-#
-# 4. Epistemic term, expected state information gain about ownership state:
-#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),
-#    with 0 log 0 = 0. Transitions across generic, calibrating, and sovereign
-#    states make evaluation outcomes informative about actual defensibility.
-#
-# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):
-#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.
-#    With precision gamma = 16, habit E = (0.44, 0.32, 0.24), and u_t sampled
-#    from the policy posterior:
-#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).
-#
-# The structure is designed so a generic belief favors preparing data/rubrics u0,
-# a calibrating belief favors training the reward model u1, and a sovereign
-# belief favors production deployment and refinement u2. Exact t=0/t=1 worked
-# values are generated from these committed parameters in
-# evidence/worked_examples/M08.json and the manuscript table, not hand-copied here.
+# Factored categorical POMDP over 2 state factors (s_intelligence_sovereignty, s_data_and_partner_base) and 3 observation modalities:
+#   P(o_task_performance, o_rubric_fit_signal, o_economics_moat | s_intelligence_sovereignty, s_data_and_partner_base) = A_task_performance[o_task_performance|s_intelligence_sovereignty, s_data_and_partner_base] * A_rubric_fit_signal[o_rubric_fit_signal|s_intelligence_sovereignty, s_data_and_partner_base] * A_economics_moat[o_economics_moat|s_intelligence_sovereignty, s_data_and_partner_base]
+#   P(s_intelligence_sovereignty', s_data_and_partner_base' | s_intelligence_sovereignty, s_data_and_partner_base, u) = B_intelligence_sovereignty[s_intelligence_sovereignty'|s_intelligence_sovereignty,u] * B_data_and_partner_base[s_data_and_partner_base'|s_data_and_partner_base,u]
+#   C(o_task_performance, o_rubric_fit_signal, o_economics_moat) = C_task_performance[o_task_performance] + C_rubric_fit_signal[o_rubric_fit_signal] + C_economics_moat[o_economics_moat]
+# Joint belief q(s_t) is a distribution over the Cartesian product of the state factors; factor transitions are conditionally independent given action u.
+# Prediction: q(s'|u) = prod_f B_f q(s_f), q(o|u) = prod_m A_m over predicted joint state; Bayesian belief update multiplies observation likelihoods across modalities and renormalizes.
+# Expected utility EU(u) = sum_o q(o|u) C(o); state information gain IG(u) = I(S';O) under the predictive joint; neg-EFE(u) = EU(u) + IG(u); policy q(u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.
+# Mechanism for this situation: Curating proprietary decisions into training tasks and employee-defined rubrics moves a generic enterprise toward calibration, engaging a vertical partner fills expertise gaps, training a proprietary reward model converts calibration into sovereignty but disturbs deployed models when retrained, and in-house deployment/refinement holds sovereignty while stale data or rubrics pull it back.
+# Exact t=0/t=1 worked decompositions and rollout traces are generated from these committed matrices in evidence, not hand-copied here.
 
 ## Time
-
-Time=t
 Dynamic
 Discrete
+Time=t
 ModelTimeHorizon=12
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_intelligence_sovereignty=HiddenStateFactor0
+s_data_and_partner_base=HiddenStateFactor1
+o_task_performance=ObservationModality0
+o_rubric_fit_signal=ObservationModality1
+o_economics_moat=ObservationModality2
 u=Action
-t=Time
+A_task_performance=LikelihoodMatrixModality0
+A_rubric_fit_signal=LikelihoodMatrixModality1
+A_economics_moat=LikelihoodMatrixModality2
+B_intelligence_sovereignty=TransitionMatrixFactor0
+B_data_and_partner_base=TransitionMatrixFactor1
+C_task_performance=PreferenceModality0
+C_rubric_fit_signal=PreferenceModality1
+C_economics_moat=PreferenceModality2
+D_intelligence_sovereignty=PriorFactor0
+D_data_and_partner_base=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
-num_actions: 3
+num_hidden_states: 12
+num_obs: 12
+num_actions: 4
+num_factors: 2
+num_modalities: 3
+num_control_factors: 1
+b_tensor_order_intelligence_sovereignty: action_next_state_previous_state
+b_tensor_order_data_and_partner_base: action_next_state_previous_state
+num_hidden_states_intelligence_sovereignty: 3
+num_hidden_states_data_and_partner_base: 4
+num_obs_task_performance: 3
+num_obs_rubric_fit_signal: 2
+num_obs_economics_moat: 2
 num_timesteps: 12
+gamma: 16.0
 
 ## Footer
-
-Sovereign Enterprise Reward Model v5 - GNN representation of a16z Big Ideas 2027 idea M08 (Angela Strange & James da Costa, Apps: "In 2027, enterprises will take back ownership of their intelligence").
-v5.0.0 scholarship enrichment: reward-model training without AI-ready data and employee-defined rubrics now wastes more effort at the generic state, conversion from calibration improves, and retraining disturbs a deployed model slightly more.
-Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
+Sovereign Enterprise Reward Model v6 - GNN representation of a16z Big Ideas 2027 idea M08. v6.0.0 architecture pass: custom factored categorical POMDP with multiple state factors, observation modalities, and actions; illustrative, not an empirical forecast.
 
 ## Signature
-
 pending

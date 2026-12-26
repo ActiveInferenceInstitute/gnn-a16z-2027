@@ -1,178 +1,145 @@
-# GNN Model: Spiky-Specialist Team Assembly
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Spiky-Specialist Team Assembly
 
 ## ModelAnnotation
-
-This team-assembly model encodes the specialist-hiring thesis in "Why specialists will win in AI-native startups". An AI-native startup founder chooses whom to hire and how to support a spiky specialist while the team's hidden configuration is a consensus generalist team (s[0]), an unmanaged spiky specialist hire (s[1]), or an AI-leveraged specialist team (s[2]). Observations are consensus output (o[0]), a visible specialist edge (o[1]), and specialist-as-generalist outperformance (o[2]); a fluent consensus answer can look like specialist edge (0.30), a spiky hire's uncovered weaknesses make output look consensus-grade (0.38) and a rare spike hit mimics broad outperformance (0.12), while an AI-leveraged team reads outperformance (0.81). With C = (-2.2, 0.6, 2.8), spiky hiring moves a consensus team to an unmanaged spike (s0->s1 = 0.68) but stacking spikes without AI support stalls (s1->s1 = 0.62), AI leverage converts a spike into an AI-leveraged team (s1->s2 = 0.62) yet on a consensus team mostly yields consensus output (s0->s0 = 0.74) and saturates when over-applied, and consensus hiring dilutes unmanaged spikes (s1->s0 = 0.44) yet complements an AI-leveraged team (s2->s2 = 0.62). The prior D = (0.56, 0.25, 0.19) starts mostly with a consensus team and E = (0.48, 0.32, 0.20) reflects incumbent-style consensus hiring; the assembly is illustrative, not an empirical forecast.
+This illustrative factored categorical POMDP encodes the specialist-hiring thesis in "Why specialists will win in AI-native startups". An AI-native startup founder chooses hire_consensus_generalist (u0), hire_spiky_specialist (u1), or equip_with_ai_leverage (u2) over two state factors: s_team (consensus_generalists, unmanaged_spiky_hire, ai_leveraged_specialists) and s_edge_coverage (consensus_thin, consensus_broad, spike_thin, spike_broad), which folds judgment edge (consensus vs non-consensus spike) and AI coverage of surrounding weaknesses (thin vs broad). Two observation modalities report o_output_signal (consensus_output, visible_specialist_edge, specialist_generalist_outperformance) and o_coverage_signal (weakness_exposed, weakness_covered), with C_output_signal = (-2.4, 0.5, 3.0) and C_coverage_signal = (-0.8, 0.7). Spiky hiring moves consensus to unmanaged (0.70) and creates a spike (0.76) but stacking spikes without AI support stalls (0.64 stays), AI leverage converts unmanaged to leveraged (0.62) and broadens coverage (0.74/0.88) but homogenizes a spike if over-applied, consensus hiring dilutes spikes (0.46 to consensus) yet complements a leveraged team (0.60 stays), and fluent consensus answers mimic visible edge. Priors D_team = (0.56, 0.26, 0.18), D_edge_coverage = (0.3472, 0.2128, 0.2728, 0.1672), and E = (0.48, 0.32, 0.20) start near consensus-thin with a consensus habit; this illustrative factored model is not an empirical forecast.
 
 ## StateSpaceBlock
-
-A[3,3,type=float]       # Likelihood P(o|s): rows o[0]=consensus output, o[1]=specialist edge visible, o[2]=specialist-as-generalist outperformance; cols s[0]=consensus generalist team, s[1]=spiky specialist hired, s[2]=AI-leveraged specialist team
-B[3,3,3,type=float]     # Transition tensor P(s'|s,u): action slices u[0]=hire consensus generalist, u[1]=hire spiky specialist, u[2]=equip specialist with AI leverage; rows s'[0..2], cols s[0..2]
-C[3,type=float]         # Log-preference over observations o[0]=consensus output, o[1]=specialist edge visible, o[2]=specialist-as-generalist outperformance
-D[3,1,type=float]       # Prior over hidden states s[0]=consensus generalist team, s[1]=spiky specialist hired, s[2]=AI-leveraged specialist team
-E[3,type=float]         # Habit prior over actions u[0]=hire consensus generalist, u[1]=hire spiky specialist, u[2]=equip specialist with AI leverage
-s[3,1,type=float]       # Current hidden-state belief over s[0..2]
-s_prime[3,1,type=float] # Next hidden-state belief over s'[0..2]
-o[3,1,type=int]         # Observation index o[0]=consensus output, o[1]=specialist edge visible, o[2]=outperformance
-u[1,type=int]           # Chosen action index u[0]=consensus hire, u[1]=spiky specialist hire, u[2]=equip with AI leverage
-π[3,type=float]         # Policy posterior over u[0..2]
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_team[3,1,type=float]
+s_edge_coverage[4,1,type=float]
+o_output_signal[3,1,type=int]
+o_coverage_signal[2,1,type=int]
+u[3,1,type=int]
+A_output_signal[3,3,4,type=float]
+A_coverage_signal[2,3,4,type=float]
+B_team[3,3,3,type=float]
+B_edge_coverage[3,4,4,type=float]
+C_output_signal[3,type=float]
+C_coverage_signal[2,type=float]
+D_team[3,type=float]
+D_edge_coverage[4,type=float]
+E[3,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_team>s_team
+D_edge_coverage>s_edge_coverage
+(s_team,u)>B_team
+(s_edge_coverage,u)>B_edge_coverage
+(s_team,s_edge_coverage)>A_output_signal
+A_output_signal>o_output_signal
+C_output_signal>o_output_signal
+(s_team,s_edge_coverage)>A_coverage_signal
+A_coverage_signal>o_coverage_signal
+C_coverage_signal>o_coverage_signal
+B_team>s_team
+B_edge_coverage>s_edge_coverage
 
 ## InitialParameterization
-
-# A: asymmetric P(o|s); rows are observations and columns are hidden states,
-# every column sums to 1.
-# Hidden states: s[0]=consensus generalist team, s[1]=spiky specialist hired,
-# s[2]=AI-leveraged specialist team.
-# Observations: o[0]=consensus output, o[1]=specialist edge visible,
-# o[2]=specialist-as-generalist outperformance.
-# Confusions: a consensus team can produce a fluent answer that looks like a
-# specialist edge (o[1]|s0 = 0.30); a spiky hire whose weaknesses show can look
-# consensus-grade (o[0]|s1 = 0.38) and a rare spike hit can look like broad
-# outperformance (o[2]|s1 = 0.12); an AI-leveraged team can still show visible
-# edge without full breadth (o[1]|s2 = 0.16).
-A={
-  (0.64, 0.38, 0.03),
-  (0.3, 0.5, 0.16),
-  (0.06, 0.12, 0.81)
+# A_output_signal[o_output_signal | s_team, s_edge_coverage]: outcomes
+# (consensus_output, visible_specialist_edge, outperformance); conditional rows
+# sum to 1 across the 3x4 grid. Consensus teams with consensus judgment read
+# consensus 0.78-0.86, but a latent spike with broad coverage reads 0.44
+# consensus / 0.32 edge / 0.24 outperformance. Unmanaged hires with spike read
+# visible_edge 0.52 thin / 0.46 broad, with outweighing weaknesses exposing
+# consensus-like output 0.40 thin / 0.26 broad. Leveraged teams with consensus
+# judgment mostly read consensus (0.64-0.68); leveraged + spike + broad
+# coverage reads outperformance 0.70. A_coverage_signal: outcomes (weakness
+# exposed, covered); exposure falls with AI coverage (0.80/0.20 unmanaged thin
+# to 0.08/0.92 leveraged broad).
+A_output_signal={
+ ((0.86,0.78,0.58,0.44),(0.66,0.52,0.4,0.26),(0.64,0.68,0.2,0.06)),
+ ((0.1,0.14,0.3,0.32),(0.26,0.3,0.52,0.46),(0.24,0.22,0.48,0.24)),
+ ((0.04,0.08,0.12,0.24),(0.08,0.18,0.08,0.28),(0.12,0.1,0.32,0.7))
 }
-
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s'[0..2] and columns are previous states s[0..2]; every
-# column sums to 1.
-# Action u[0]=hire a consensus generalist: keeps a consensus team in place
-# (s0->s0 = 0.80, s0->s1 = 0.14); dilutes a spiky hire toward consensus
-# (s1->s0 = 0.44, s1->s1 = 0.40, s1->s2 = 0.16); once a specialist team is
-# AI-leveraged, a complementary generalist operator absorbs routine breadth and
-# sustains it (s2->s2 = 0.62, s2->s1 = 0.26, s2->s0 = 0.12).
-# Action u[1]=hire a spiky specialist: moves a consensus team to an unmanaged
-# spike (s0->s1 = 0.68, s0->s0 = 0.20, s0->s2 = 0.12); stacking more spikes
-# without AI support multiplies weaknesses and coordination cost
-# (s1->s0 = 0.26, s1->s1 = 0.62, s1->s2 = 0.12); further spiky hires sustain an
-# AI-leveraged team (s2->s2 = 0.42, s2->s1 = 0.42, s2->s0 = 0.16).
-# Action u[2]=equip the specialist with AI leverage: on a consensus team it
-# mostly produces plausible consensus output and can homogenize the team
-# (s0->s0 = 0.74, s0->s1 = 0.12, s0->s2 = 0.14); converts a spiky hire into an
-# AI-leveraged team (s1->s2 = 0.62, s1->s1 = 0.24, s1->s0 = 0.14, with
-# Gell-Mann-amnesia failures sending the specialist astray); re-equipping an
-# already leveraged team has diminishing returns (s2->s2 = 0.36,
-# s2->s1 = 0.46, s2->s0 = 0.18).
-B={
-  (     (0.8, 0.44, 0.12),
-    (0.14, 0.4, 0.26),
-    (0.06, 0.16, 0.62) ),
-  (     (0.2, 0.26, 0.16),
-    (0.68, 0.62, 0.42),
-    (0.12, 0.12, 0.42) ),
-  (     (0.74, 0.14, 0.18),
-    (0.12, 0.24, 0.46),
-    (0.14, 0.62, 0.36) )
+A_coverage_signal={
+ ((0.66,0.34,0.66,0.34),(0.8,0.26,0.8,0.26),(0.46,0.08,0.46,0.08)),
+ ((0.34,0.66,0.34,0.66),(0.2,0.74,0.2,0.74),(0.54,0.92,0.54,0.92))
 }
-
-# C: log preferences favor specialist-as-generalist outperformance:
-# o[0] consensus output < o[1] specialist edge visible < o[2] outperformance.
-C={(-2.2, 0.6, 2.8)}
-
-# D: start mostly with a consensus generalist team (0.56), with 0.25 a spiky
-# hire and 0.19 AI-leveraged.
-D={(0.56, 0.25, 0.19)}
-
-# E: habit prior reflects incumbent-style consensus hiring and specialist
-# hiring with some AI-leverage habit.
-E={(0.48, 0.32, 0.2)}
+# s_team controlled by u (columns are previous states, rows next states):
+#   u0: from consensus_generalists -> consensus_generalists:0.84, unmanaged_spiky_hire:0.10, ai_leveraged_specialists:0.06; from unmanaged_spiky_hire -> consensus_generalists:0.46, unmanaged_spiky_hire:0.40, ai_leveraged_specialists:0.14; from ai_leveraged_specialists -> consensus_generalists:0.14, unmanaged_spiky_hire:0.26, ai_leveraged_specialists:0.60
+#   u1: from consensus_generalists -> consensus_generalists:0.18, unmanaged_spiky_hire:0.70, ai_leveraged_specialists:0.12; from unmanaged_spiky_hire -> consensus_generalists:0.24, unmanaged_spiky_hire:0.64, ai_leveraged_specialists:0.12; from ai_leveraged_specialists -> consensus_generalists:0.12, unmanaged_spiky_hire:0.38, ai_leveraged_specialists:0.50
+#   u2: from consensus_generalists -> consensus_generalists:0.70, unmanaged_spiky_hire:0.14, ai_leveraged_specialists:0.16; from unmanaged_spiky_hire -> consensus_generalists:0.14, unmanaged_spiky_hire:0.26, ai_leveraged_specialists:0.60; from ai_leveraged_specialists -> consensus_generalists:0.24, unmanaged_spiky_hire:0.48, ai_leveraged_specialists:0.28
+# s_edge_coverage controlled by u (columns are previous states, rows next states):
+#   u0: from consensus_thin -> consensus_thin:0.62, consensus_broad:0.24, spike_thin:0.10, spike_broad:0.04; from consensus_broad -> consensus_thin:0.43, consensus_broad:0.43, spike_thin:0.07, spike_broad:0.07; from spike_thin -> consensus_thin:0.42, consensus_broad:0.16, spike_thin:0.30, spike_broad:0.12; from spike_broad -> consensus_thin:0.29, consensus_broad:0.29, spike_thin:0.21, spike_broad:0.21
+#   u1: from consensus_thin -> consensus_thin:0.20, consensus_broad:0.04, spike_thin:0.62, spike_broad:0.14; from consensus_broad -> consensus_thin:0.14, consensus_broad:0.10, spike_thin:0.44, spike_broad:0.32; from spike_thin -> consensus_thin:0.10, consensus_broad:0.02, spike_thin:0.72, spike_broad:0.16; from spike_broad -> consensus_thin:0.07, consensus_broad:0.05, spike_thin:0.51, spike_broad:0.37
+#   u2: from consensus_thin -> consensus_thin:0.16, consensus_broad:0.46, spike_thin:0.10, spike_broad:0.28; from consensus_broad -> consensus_thin:0.07, consensus_broad:0.55, spike_thin:0.05, spike_broad:0.33; from spike_thin -> consensus_thin:0.11, consensus_broad:0.31, spike_thin:0.15, spike_broad:0.43; from spike_broad -> consensus_thin:0.05, consensus_broad:0.37, spike_thin:0.07, spike_broad:0.51
+B_team={
+ ((0.84,0.46,0.14),(0.1,0.4,0.26),(0.06,0.14,0.6)),
+ ((0.18,0.24,0.12),(0.7,0.64,0.38),(0.12,0.12,0.5)),
+ ((0.7,0.14,0.24),(0.14,0.26,0.48),(0.16,0.6,0.28))
+}
+B_edge_coverage={
+ ((0.62,0.43,0.42,0.29),(0.24,0.43,0.16,0.29),(0.1,0.07,0.3,0.21),(0.04,0.07,0.12,0.21)),
+ ((0.2,0.14,0.1,0.07),(0.04,0.1,0.02,0.05),(0.62,0.44,0.72,0.51),(0.14,0.32,0.16,0.37)),
+ ((0.16,0.07,0.11,0.05),(0.46,0.55,0.31,0.37),(0.1,0.05,0.15,0.07),(0.28,0.33,0.43,0.51))
+}
+# C_output_signal = (-2.8, 0.5, 3.2) for (consensus, visible_edge, outperformance); C_coverage_signal = (-0.8, 0.4) for (exposed, covered).
+C_output_signal={(-2.8,0.5,3.2)}
+C_coverage_signal={(-0.8,0.4)}
+# D_team = (0.56, 0.26, 0.18); D_edge_coverage = (0.3472, 0.2128, 0.2728, 0.1672)
+# = edge (consensus .56 / spike .44) x coverage (thin .62 / broad .38).
+D_team={(0.6,0.24,0.16)}
+D_edge_coverage={(0.4,0.2,0.26,0.14)}
+# E = (0.48, 0.32, 0.20) for (consensus hire, spiky hire, AI leverage).
+E={(0.48,0.32,0.2)}
 
 ## Equations
-
-# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over
-# observations [o0=consensus output, o1=specialist edge visible, o2=specialist-as-generalist outperformance]
-# for hidden states [s0=consensus generalist team, s1=spiky specialist hired, s2=AI-leveraged specialist team].
-# Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and
-# q(o|u) = sum_s' A[o,s'] q(s'|u).
-# Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].
-# Bayesian belief update after observing o_t:
-#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),
-#   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).
-# Pragmatic value with C = (-2.2, 0.6, 2.8) substituted:
-#   EU(u) = -2.2 q(o0|u) + 0.6 q(o1|u) + 2.8 q(o2|u).
-# Epistemic value (expected state information gain):
-#   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).
-# One-step negative expected free energy (PyMDP 1.0 sign convention):
-#   neg-EFE(u) = EU(u) + IG(u).
-# Policy posterior with gamma = 16 and E = (0.48, 0.32, 0.2):
-#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).
+# Factored categorical POMDP over state factors s_team (size 3: consensus_generalists, unmanaged_spiky_hire, ai_leveraged_specialists), s_edge_coverage (size 4: consensus_thin, consensus_broad, spike_thin, spike_broad)
+# and observation modalities o_output_signal (size 3: consensus_output, visible_specialist_edge, specialist_generalist_outperformance), o_coverage_signal (size 2: weakness_exposed, weakness_covered).
+# P(o_output_signal, o_coverage_signal | s_team, s_edge_coverage) = product over modalities of A_<mod>[outcome | all factors].
+# P(s_team_prime, s_edge_coverage_prime | s_team, s_edge_coverage, u) = product over factors of B_<factor>[next | prev, u] (or B_<factor>[next | prev] if uncontrolled).
+# Joint preference C(o) = C_output_signal[o_output_signal] + C_coverage_signal[o_coverage_signal].
+# Belief q_t over the 12 joint states updates by Bayes with the composed likelihood; expected utility is sum_o q(o|u) C(o),
+# state information gain IG(u) = I(S'; O | u), neg-EFE(u) = EU(u) + IG(u), and q(pi=u) proportional to E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0.
 # Mechanism: spiky hiring creates an unmanaged spike from a consensus team but
-# stacking spikes without AI support multiplies weaknesses; AI leverage is the
-# conversion move from unmanaged spike to AI-leveraged team; consensus hiring
-# dilutes a spike yet consolidates an already leveraged specialist team.
-# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M30.json
-# and the manuscript table.
+# stacking spikes without AI support multiplies weaknesses; AI leverage covers
+# surrounding weaknesses and converts unmanaged spikes into a leveraged team
+# yet saturates or homogenizes if over-applied; consensus hiring dilutes spikes
+# while complementing an already leveraged team with routine breadth.
+# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M30.json and the manuscript table.
 
 ## Time
-
-Time=t
 Dynamic
-Discrete
+DiscreteTime=t
 ModelTimeHorizon=16
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_team=HiddenStateFactor0
+s_edge_coverage=HiddenStateFactor1
+o_output_signal=ObservationModality0
+o_coverage_signal=ObservationModality1
 u=Action
-t=Time
+A_output_signal=LikelihoodMatrixModality0
+A_coverage_signal=LikelihoodMatrixModality1
+B_team=TransitionMatrixFactor0
+B_edge_coverage=TransitionMatrixFactor1
+C_output_signal=PreferenceModality0
+C_coverage_signal=PreferenceModality1
+D_team=PriorFactor0
+D_edge_coverage=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
+num_hidden_states: 12
+num_obs: 6
 num_actions: 3
+num_factors: 2
+num_modalities: 2
+num_control_factors: 1
+b_tensor_order_team: action_next_state_previous_state
+b_tensor_order_edge_coverage: action_next_state_previous_state
 num_timesteps: 16
 gamma: 16.0
 
 ## Footer
-
-Spiky-Specialist Team Assembly v1.5 (v5 scholarship enrichment) - GNN representation of a16z Big Ideas 2027 idea M30 (Tom Hammer: "Why specialists will win in AI-native startups").
-Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
+Spiky-Specialist Team Assembly v2.0 (v6 factored architecture) - GNN representation of a16z Big Ideas 2027 idea M30 (Tom Hammer: "Why specialists will win in AI-native startups").
+Illustrative factored categorical POMDP; not an empirical forecast.
 
 ## Signature
-
 pending

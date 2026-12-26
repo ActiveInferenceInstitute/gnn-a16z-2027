@@ -1,171 +1,149 @@
-# GNN Model: Traction-First Seed Screen
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Traction-First Seed Screen
 
 ## ModelAnnotation
-
-An illustrative 3x3x3 categorical POMDP of the traction-first screening thesis in “Revenue is the new pre-seed”, where a seed investor’s screening agent chooses how to evaluate a company at the first screen. Hidden state s is the basis of the screening relationship: an unverified proxy match built on name, school, last employer, or warm introduction (s0), verified traction measured from billing, bank, cap table, and product usage (s1), or a traction-backed commitment to a meeting or early check (s2). Observations o are noisy readouts of proxy signals only (o0), verified traction numbers (o1), and a traction-backed meeting or check (o2), with proxy matches frequently emitting pseudo-traction readouts (A[o1|s0]=0.35) while verified traction reads sharply (A[o1|s1]=0.84) and commitments can still carry proxy chatter (A[o0|s2]=0.18). Actions u are screening on proxies (u0, the legacy habit), verifying traction numbers (u1), and committing to a meeting or early check (u2); C=(-2.2, 0.2, 2.8) ranks o0 < o1 < o2 with most value on a traction-backed commitment, D=(0.79, 0.14, 0.07) starts mostly proxy-based, and E=(0.67, 0.23, 0.10) reflects the legacy proxy/introduction habit. Verification converts proxy matches and re-verifies commitments, commitment converts verified traction and erodes to verified traction when repeated without fresh diligence, and proxy screening keeps or regresses the screen; this is illustrative, not an investment model or empirical forecast.
+An illustrative factored categorical POMDP of the traction-first screening thesis in “Revenue is the new pre-seed”, where a seed investor’s screening agent chooses proxy screening (u0), traction verification (u1), or commitment to a meeting or early check (u2). State factors separate screening basis s_screen (Unverified proxy match, Verified traction, Traction-backed commitment) from diligence depth s_diligence (Thin diligence, Deep system-level diligence), giving six joint states. Observation modalities separate screening signal o_signal (proxy-only, verified traction numbers, traction-backed meeting/check) from founder identity visibility o_identity (anonymous vs founder name revealed), giving six joint observations. C_signal=(-2.0, 0.5, 2.4), C_identity=(-0.7, 0.9), D_screen=(0.76, 0.16, 0.08), D_diligence=(0.78, 0.22), and E=(0.64, 0.24, 0.12) encode stakes, start, and habit. Proxy matches can fake traction and hide founder names, verification dips into systems to deepen diligence, and repeated commitments erode without fresh verification; this is an illustrative factored categorical POMDP, not an empirical forecast or investment model.
 
 ## StateSpaceBlock
-
-# Hidden states s: s[0]=unverified proxy match, s[1]=verified traction, s[2]=traction-backed commitment
-# Observations o: o[0]=proxy signals only, o[1]=verified traction numbers, o[2]=traction-backed meeting or check
-# Actions u: u[0]=screen on proxies, u[1]=verify traction numbers, u[2]=commit to a meeting or early check
-A[3,3,type=float]      # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]    # Transition tensor B[u, s', s]: action u[0..2], next state s'[0..2], previous state s[0..2]
-C[3,type=float]        # Log-preference vector over observations o[0..2]
-D[3,1,type=float]      # Prior over initial hidden states s[0..2]
-E[3,type=float]        # Habit prior over actions u[0..2]
-s[3,1,type=float]      # Current hidden-state belief over s[0..2]
-s_prime[3,1,type=float] # Next hidden-state belief over s[0..2]
-o[3,1,type=int]        # Observation index over o[0..2]
-u[1,type=int]          # Chosen action index over u[0..2]
-π[3,type=float]        # Policy over the three actions u[0..2]
-G[π,type=float]        # Expected free energy per policy
-t[1,type=int]          # Discrete time step
+s_screen[3,1,type=float]
+s_diligence[2,1,type=float]
+o_signal[3,1,type=int]
+o_identity[2,1,type=int]
+u[3,1,type=int]
+A_signal[3,3,2,type=float]
+A_identity[2,3,2,type=float]
+B_screen[3,3,3,type=float]
+B_diligence[3,2,2,type=float]
+C_signal[3,type=float]
+C_identity[2,type=float]
+D_screen[3,type=float]
+D_diligence[2,type=float]
+E[3,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_screen>s_screen
+D_diligence>s_diligence
+(s_screen,u)>B_screen
+(s_diligence,u)>B_diligence
+(s_screen,s_diligence)>A_signal
+A_signal>o_signal
+C_signal>o_signal
+(s_screen,s_diligence)>A_identity
+A_identity>o_identity
+C_identity>o_identity
+B_screen>s_screen
+B_diligence>s_diligence
 
 ## InitialParameterization
+# A_signal[screening_signal, s_screen, s_diligence]: probabilities over [proxy-only, verified traction, meeting/check] sum to 1 per pair. Proxy+thin reads proxy 0.60 and pseudo-traction 0.34; proxy+deep reads proxy 0.50 and traction 0.42; verified+deep reads traction 0.84; commitment+deep reads meeting/check 0.76.
+# A_identity[founder_identity, s_screen, s_diligence]: sums to 1 over [anonymous, name revealed]. Proxy states stay anonymous 0.95/0.88, verified traction 0.86/0.72, and commitment reveals founder name 0.70 (thin) or 0.92 (deep).
 
-# A: noisy readout of the screening basis. Columns s0/s1/s2 sum to 1. An unverified
-# proxy match (s0) produces proxy signals (0.57) but also pseudo-traction noise from
-# unverified charts and pitches that looks like hard numbers (0.35), and rarely a
-# commitment readout (0.08). Verified traction (s1) reads sharply as traction numbers
-# (0.84) with small proxy-only noise (0.08) and early meeting chatter (0.08). A
-# traction-backed commitment (s2) reads as o2 (0.63) with ongoing metric reporting as o1
-# (0.19) and lingering proxy chatter as o0 (0.18).
-A={
-  (0.57, 0.08, 0.18),
-  (0.35, 0.84, 0.19),
-  (0.08, 0.08, 0.63)
+A_signal={
+ ((0.60,0.50),(0.20,0.06),(0.16,0.05)),
+ ((0.34,0.42),(0.66,0.84),(0.34,0.19)),
+ ((0.06,0.08),(0.14,0.10),(0.50,0.76))
 }
 
-# B: stored as (action, next_state, previous_state). Rows are next states s'[0..2],
-# columns are previous states s[0..2]; every column sums to 1.
-# u0 screen on proxies (legacy habit): keeps proxy matches unverified (0.86 from s0),
-# regresses verified traction back to proxies (0.54 to s0, 0.34 s1), and erodes commitments
-# (0.38 s0, 0.42 s1, 0.20 s2).
-# u1 verify traction numbers: converts proxy matches into verified traction (0.67 to s1,
-# 0.17 to s2, 0.16 staying proxy), sustains verified traction and thesis ranking (0.58 s1,
-# 0.36 s2), and
-# re-verifies commitments with diligence churn (0.48 s2, 0.44 s1, 0.08 s0).
-# u2 commit to a meeting or early check: stalls from proxies (0.68 stays s0, 0.22 s1, 0.10 s2),
-# converts verified traction into commitment (0.73 to s2, 0.22 s1), and repeated commitments
-# without fresh verification erode commitment back toward verified traction (0.44 to s1,
-# 0.50 staying s2, 0.06 to s0).
-B={
-  ( (0.86, 0.54, 0.38),
-    (0.10, 0.34, 0.42),
-    (0.04, 0.12, 0.20) ),
-  ( (0.16, 0.06, 0.08),
-    (0.67, 0.58, 0.44),
-    (0.17, 0.36, 0.48) ),
-  ( (0.68, 0.05, 0.06),
-    (0.22, 0.22, 0.44),
-    (0.10, 0.73, 0.50) )
+A_identity={
+ ((0.95,0.88),(0.86,0.72),(0.30,0.08)),
+ ((0.05,0.12),(0.14,0.28),(0.70,0.92))
 }
 
-# C: log preferences; proxy-only signals penalized, verified numbers valued modestly, traction-backed commitment best.
-C={(-2.20, 0.20, 2.80)}
+# B_screen[u, next_screen, previous_screen]: action slices u0 proxy, u1 verify, u2 commit; previous columns sum to 1. u0 keeps proxy 0.86 and regresses traction 0.54; u1 gives proxy→traction 0.64, traction retention 0.58, commitment 0.48; u2 gives traction→commitment 0.73, stalls from proxy 0.68, and from commitment splits 0.46 traction / 0.46 commitment.
+# B_diligence[u, next_diligence, previous_diligence]: 2x2 per action, columns sum to 1. u0 thin→thin 0.82; u1 thin→deep 0.66 and deep retention 0.86; u2 deep→thin 0.42 and thin→thin 0.70.
 
-# D: starts mostly on the unverified proxy state with meaningful uncertainty, matching today's name/school/employer/intro screen.
-D={(0.79, 0.14, 0.07)}
+B_screen={
+ ((0.86,0.54,0.34),(0.11,0.36,0.46),(0.03,0.10,0.20)),
+ ((0.20,0.06,0.08),(0.64,0.58,0.44),(0.16,0.36,0.48)),
+ ((0.68,0.05,0.08),(0.22,0.22,0.46),(0.10,0.73,0.46))
+}
 
-# E: habit prior leans strongly toward proxy/introduction screening.
-E={(0.67, 0.23, 0.10)}
+B_diligence={
+ ((0.82,0.46),(0.18,0.54)),
+ ((0.34,0.14),(0.66,0.86)),
+ ((0.70,0.42),(0.30,0.58))
+}
+
+# C_signal=(−2.0, 0.5, 2.4); C_identity=(−0.7, 0.9). Joint preference sums modalities.
+
+C_signal={(-2.00, 0.50, 2.40)}
+
+C_identity={(-0.70, 0.90)}
+
+# D_screen=(0.76, 0.16, 0.08); D_diligence=(0.78, 0.22).
+
+D_screen={(0.76, 0.16, 0.08)}
+
+D_diligence={(0.78, 0.22)}
+
+# E=(0.64, 0.24, 0.12) over proxy, verify, commit.
+
+E={(0.64, 0.24, 0.12)}
 
 ## Equations
-
-# Generative model for Traction-First Seed Screen:
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).
-# 1. Prediction of next state and observation under action u:
-#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).
-# 2. Bayesian belief update after observing o_t following action u_{t-1}:
-#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-# 3. Pragmatic value (expected utility) of action u:
-#    EU(u) = sum_o q(o | u) C[o]
-#          = -2.20 q(o0 | u) +0.20 q(o1 | u) +2.80 q(o2 | u), with C = (-2.20, 0.20, 2.80).
-# 4. Epistemic value (expected state information gain) of action u:
-#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).
-# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):
-#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,
-#    with E = (0.67, 0.23, 0.10).
+# Factored categorical POMDP for Traction-First Seed Screen:
+# Joint hidden state s = (s_screen, s_diligence) with cardinalities 3 x 2 = 6;
+# joint observation o = (o_signal, o_identity) with cardinalities 3 x 2 = 6.
+# Likelihood factorizes across modalities:
+#   P(o | s) = A_signal[o_signal | s_screen, s_diligence] * A_identity[o_identity | s_screen, s_diligence]
+# Transition factorizes across state factors:
+#   P(s' | s, u) = B_screen[s_screen' | s_screen, u] * B_diligence[s_diligence' | s_diligence, u]
+# Preference sums across modalities:
+#   C(o) = C_signal[o_signal] + C_identity[o_identity] = (-2.00,0.50,2.40)[signal] + (-0.70,0.90)[identity].
+# Belief update after observation o_t and previous action u_{t-1}:
+#   q(s_t) propto [prod_m A_m[o_{m,t} | s_t]] * sum_{s_{t-1}} [prod_f B_f[s_{f,t} | s_{f,t-1}, u_{t-1}]] q(s_{t-1}).
+# Expected utility, state information gain, and one-step policy posterior:
+#   EU(u) = sum_o q(o | u) C(o);  IG(u) = I(S'; O | u);
+#   neg-EFE(u) = EU(u) + IG(u);  q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)).
 #
-# Proxy screening (u0) is the legacy habit: it keeps proxy matches opaque (0.86 s0), regresses
-# verified traction (0.54 to s0) and commitments (0.38 s0, 0.42 s1), and is never policy-argmax
-# on the 231-point grid. Verifying traction (u1) converts proxy matches into verified numbers
-# (0.67 to s1 from s0, 0.16 still proxy), sustains verified traction (0.58 s1, 0.36 s2), and re-verifies
-# commitments with diligence churn (0.48 s2, 0.44 s1 from s2). Committing to a meeting or early
-# check (u2) converts verified traction into commitment (0.73 to s2 from s1), stalls from
-# proxies (0.68 s0), and erodes under repeated commitments without fresh verification (0.44 to
-# s1, 0.50 s2 from s2). Proxy matches emit pseudo-traction readouts (A[o1|s0]=0.35) while
-# verified traction reads sharply (A[o1|s1]=0.84), so verification status must be inferred.
+# Proxy screening (u0) is legacy opacity: it keeps proxy matches unverified (0.86) and regresses traction and commitment while keeping diligence thin (0.82). Verifying traction (u1) converts proxy matches (0.64 to traction) and connects systems (0.66 thin→deep), making verified traction read sharply (A_signal 0.84 at traction+deep) while commitment still retains some commitment (0.48). Committing (u2) converts verified traction to commitment (0.73) and reveals founder identity (A_identity 0.70/0.92) but stalls from proxies (0.68), erodes under repetition, and decays diligence. Proxy matches emit pseudo-traction noise 0.34/0.42 and stay anonymous, so screening basis and diligence depth must be inferred jointly.
 #
-# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices
-# in evidence/worked_examples/M34.json and the manuscript worked-example table; they
-# are not hand-copied here.
+# Exact t=0 policy values and t=1 belief updates are generated from these committed factorized
+# matrices in evidence/worked_examples/M34.json and the manuscript table; they are
+# not hand-copied here.
 
 ## Time
-
 Time=t
 Dynamic
 Discrete
 ModelTimeHorizon=14
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_screen=HiddenStateFactor0
+s_diligence=HiddenStateFactor1
+o_signal=ObservationModality0
+o_identity=ObservationModality1
 u=Action
-t=Time
+A_signal=LikelihoodMatrixModality0
+A_identity=LikelihoodMatrixModality1
+B_screen=TransitionMatrixFactor0
+B_diligence=TransitionMatrixFactor1
+C_signal=PreferenceModality0
+C_identity=PreferenceModality1
+D_screen=PriorFactor0
+D_diligence=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
+num_hidden_states: 6
+num_obs: 6
 num_actions: 3
+num_factors: 2
+num_modalities: 2
+num_control_factors: 1
+b_tensor_order_screen: action_next_state_previous_state
+b_tensor_order_diligence: action_next_state_previous_state
 num_timesteps: 14
+gamma: 16.0
 
 ## Footer
-
-Traction-First Seed Screen v4 - GNN representation of a16z Big Ideas 2027 idea M34 (Jacqueline Young: "Revenue is the new pre-seed").
-Illustrative 3x3x3 categorical POMDP redesigned in v4 with situation-specific asymmetric likelihood, distinct action mechanisms, explicit C substitution, and state-contingent policy; not an empirical forecast.
+Traction-First Seed Screen v6 - factored categorical POMDP representation of a16z Big Ideas 2027 idea M34 (source contributors as in section.yaml). Illustrative factored model; not an empirical forecast.
 
 ## Signature
-
 pending

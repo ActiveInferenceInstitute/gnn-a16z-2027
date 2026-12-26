@@ -1,193 +1,165 @@
-# GNN Model: Cost-Down Learning Curve
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Cost-Down Learning Curve
 
 ## ModelAnnotation
-
-A hardware program lead chooses the next industrialization move in a cost-down program: pilot a small batch (u0), commit production volume (u1), or verticalize and automate (u2). Hidden states are s0 early-and-expensive with an unproven learning rate, s1 learning-rate-proven volume scaling, and s2 a mature low-cost equilibrium. Observations are noisy cost-trajectory readouts where o0 signals high cost pressure, o1 an emerging cost decline, and o2 a low-cost equilibrium; o1 is deliberately ambiguous because supplier or product-mix effects can mimic a decline at s0 and pricing noise can produce o1 at s2. Preferences C = (-2.30, -0.15, 2.20) rank o2 above o1 above o0; prior D = (0.58, 0.28, 0.14) starts mostly early-and-expensive, and habit E = (0.34, 0.42, 0.24) tilts toward committing volume. Transitions encode the essay's asymmetry: a cheap pilot proves the learning rate from s0, repeated pilots without volume commitment erode scaling and mature equilibrium, volume commitment carries s1 into s2 while failing expensively if locked into an unproven design at s0, and automation resolves the cost floor at s2 while premature automation strands capital at s0. This is an illustrative 3x3x3 categorical POMDP, not an empirical cost model or forecast for any hardware category.
+Pilot-and-simplify proves a learning rate and simplifies the design, committing volume moves cumulative output down the learning curve, verticalizing removes supplier rents, and premature automation locks in an unproven design; repeated pilots without committed volume erode scale. Hidden state is factored into 2 factors: s_cost_stage (3) = ['early_expensive', 'scaling_proven', 'mature_low_cost'] tracking program position on the cost-down learning curve.; s_scale_and_integration (4) = ['thin_outsourced', 'thin_integrated', 'committed_outsourced', 'committed_integrated'] tracking combined volume commitment and industrial integration state: thin or committed volume crossed with outsourced or integrated/automated production.. Observations have 3 modalities: o_cost_readout (3) = ['high_cost_pressure', 'ambiguous_decline', 'low_cost_equilibrium'] (Noisy unit-cost trajectory readout with ambiguous decline.); o_learning_signal (2) = ['noisy_unproven', 'measured_learning'] (Whether production experience yields a measurable learning rate.); o_supply_margin (2) = ['supplier_rent_paid', 'inhouse_margin_gain'] (Whether supplier rents or in-house integration drive margin.). Actions are: u0 Pilot and simplify: Run a small proof batch while questioning requirements and deleting/swapping parts.; u1 Commit volume: Place a large enough order for cumulative learning to cut cost.; u2 Verticalize supply: Bring key supplier steps in-house to remove supplier margins.; u3 Automate floor: Automate production steps once the design and volume base justify it.. Preferences sum modality log-preferences, priors factorize across state factors, and the habit prior is non-uniform. This is an illustrative factored categorical POMDP with 12 joint states and 12 joint observations, not an empirical forecast.
 
 ## StateSpaceBlock
-
-A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]     # Transition tensor: u[action], next state, previous state
-C[3,type=float]         # Log-preference over observations o[0..2]
-D[3,1,type=float]       # Prior over initial hidden states s[0..2]
-E[3,type=float]         # Habit prior over actions u[0..2]
-s[3,1,type=float]       # Belief: s[0]=early/expensive unproven learning rate, s[1]=learning rate proven/volume scaling, s[2]=mature low-cost equilibrium
-s_prime[3,1,type=float] # Predicted next-state belief over the same three cost-down regimes
-o[3,1,type=int]         # Observation: o[0]=high cost pressure, o[1]=ambiguous emerging decline, o[2]=low-cost equilibrium
-u[1,type=int]           # Action: u[0]=pilot small batch, u[1]=commit production volume, u[2]=verticalize and automate
-π[3,type=float]         # Policy over u[0..2]
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_cost_stage[3,1,type=float]
+s_scale_and_integration[4,1,type=float]
+o_cost_readout[3,1,type=int]
+o_learning_signal[2,1,type=int]
+o_supply_margin[2,1,type=int]
+u[4,1,type=int]
+A_cost_readout[3,3,4,type=float]
+A_learning_signal[2,3,4,type=float]
+A_supply_margin[2,3,4,type=float]
+B_cost_stage[4,3,3,type=float]
+B_scale_and_integration[4,4,4,type=float]
+C_cost_readout[3,type=float]
+C_learning_signal[2,type=float]
+C_supply_margin[2,type=float]
+D_cost_stage[3,type=float]
+D_scale_and_integration[4,type=float]
+E[4,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_cost_stage>s_cost_stage
+D_scale_and_integration>s_scale_and_integration
+(s_cost_stage,u)>B_cost_stage
+(s_scale_and_integration,u)>B_scale_and_integration
+(s_cost_stage,s_scale_and_integration)>A_cost_readout
+(s_cost_stage,s_scale_and_integration)>A_learning_signal
+(s_cost_stage,s_scale_and_integration)>A_supply_margin
+A_cost_readout>o_cost_readout
+A_learning_signal>o_learning_signal
+A_supply_margin>o_supply_margin
+C_cost_readout>o_cost_readout
+C_learning_signal>o_learning_signal
+C_supply_margin>o_supply_margin
+B_cost_stage>s_cost_stage
+B_scale_and_integration>s_scale_and_integration
 
 ## InitialParameterization
-
-# A[o,s] = P(o | s); rows are o[0..2], columns are s[0..2], every column sums to 1.
-# o[1] (emerging cost decline) is the least diagnostic readout: transient supplier
-# or product-mix effects produce it at s0 (0.36), scaling noise and partial
-# learning produce it at s1 (0.52), and pricing or mix artifacts still produce it
-# at s2 (0.26). By contrast o0 anchors s0 (0.58 vs 0.30/0.06) and o2 anchors s2
-# (0.68 vs 0.06/0.18). This makes a visible decline insufficient evidence of a
-# proven learning curve.
-# Rows: o[0]=high cost pressure, o[1]=emerging cost decline, o[2]=low-cost equilibrium.
-# Columns: s[0]=early and expensive, s[1]=learning rate proven and scaling, s[2]=mature low cost.
-A={
-  (0.58, 0.30, 0.06),
-  (0.36, 0.52, 0.26),
-  (0.06, 0.18, 0.68)
+# Factored observation likelihoods A_<modality>[outcome, state_factor0, state_factor1, ...];
+# every outcome distribution over axis 0 sums to 1 for each factor-state combination.
+# Situation-specific mechanism: Pilot-and-simplify proves a learning rate and simplifies the design, committing volume moves cumulative output down the learning curve, verticalizing removes supplier rents, and premature automation locks in an unproven design; repeated pilots without committed volume erode scale.
+# Authored illustrative priors, not fitted or estimated numbers; all probability vectors sum to one by construction.
+# o_cost_readout levels: 0=high_cost_pressure; 1=ambiguous_decline; 2=low_cost_equilibrium
+#   representative columns: state(0, 0) -> (0.7053,0.2499,0.0448); state(2, 3) -> (0.0406,0.1911,0.7683)
+A_cost_readout={
+ ((0.7053,0.6399,0.6108,0.5354),(0.3279,0.2605,0.2379,0.1817),(0.106,0.07,0.0633,0.0406)),
+ ((0.2499,0.2912,0.3165,0.3562),(0.5087,0.5189,0.5396,0.5293),(0.2656,0.2251,0.2319,0.1911)),
+ ((0.0448,0.0689,0.0727,0.1084),(0.1634,0.2206,0.2225,0.289),(0.6284,0.7049,0.7048,0.7683))
+}
+# o_learning_signal levels: 0=noisy_unproven; 1=measured_learning
+#   representative columns: state(0, 0) -> (0.87,0.13); state(2, 3) -> (0.11,0.89)
+A_learning_signal={
+ ((0.87,0.79,0.73,0.65),(0.63,0.55,0.35,0.27),(0.49,0.41,0.19,0.11)),
+ ((0.13,0.21,0.27,0.35),(0.37,0.45,0.65,0.73),(0.51,0.59,0.81,0.89))
+}
+# o_supply_margin levels: 0=supplier_rent_paid; 1=inhouse_margin_gain
+#   representative columns: state(0, 0) -> (0.88,0.12); state(2, 3) -> (0.18,0.82)
+A_supply_margin={
+ ((0.88,0.3,0.83,0.25),(0.88,0.3,0.83,0.25),(0.81,0.23,0.76,0.18)),
+ ((0.12,0.7,0.17,0.75),(0.12,0.7,0.17,0.75),(0.19,0.77,0.24,0.82))
 }
 
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s[0..2] and columns are previous states s[0..2]; every
-# column sums to 1.
-# Action u[0] = pilot small batch: cheap proof of the learning rate. From s0 it
-#   moves to s1 with 0.48 (stays s0 0.42, s2 0.10); from s1 repeated pilots
-#   without volume commitment erode scaling (s1 0.52, s0 0.22, s2 0.26); at s2
-#   low-volume tinkering erodes equilibrium (s2 0.56, s1 0.38, s0 0.06).
-# Action u[1] = commit volume: capital-heavy bet on the learning curve. From s0
-#   premature commitment mostly locks capital into s0 (0.58) with 0.34 to s1 and
-#   0.08 to s2; from s1 it carries scaling into s2 with 0.52 (s1 0.36, s0 0.12);
-#   at s2 sustaining volume holds low cost with 0.68 (s1 0.26, s0 0.06).
-# Action u[2] = verticalize and automate: premature automation at s0 freezes an
-#   unproven design (s0 0.80, s1 0.14, s2 0.06); from s1 it consolidates process
-#   gains partway (s2 0.34, s1 0.46, s0 0.20); at s2 it resolves the cost floor
-#   and holds equilibrium with 0.78 (s1 0.18, s0 0.04).
-# Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
-B={
-  ( (0.42, 0.22, 0.06),
-    (0.48, 0.52, 0.38),
-    (0.10, 0.26, 0.56) ),
-  ( (0.58, 0.12, 0.06),
-    (0.34, 0.36, 0.26),
-    (0.08, 0.52, 0.68) ),
-  ( (0.80, 0.20, 0.04),
-    (0.14, 0.46, 0.18),
-    (0.06, 0.34, 0.78) )
+# Factor transition tensors B_<factor>: action slices outer, rows next state, columns previous state;
+# each previous-state column sums to 1 per action. Uncontrolled factors use one 2D block wrapped once.
+# Action indices: u0=Pilot and simplify; u1=Commit volume; u2=Verticalize supply; u3=Automate floor
+# s_cost_stage levels: 0=early_expensive; 1=scaling_proven; 2=mature_low_cost
+#   action 0 (Pilot and simplify): prev0->(0.46,0.46,0.08) prev1->(0.18,0.56,0.26) prev2->(0.06,0.34,0.6)
+#   action 1 (Commit volume): prev0->(0.62,0.3,0.08) prev1->(0.08,0.32,0.6) prev2->(0.05,0.2,0.75)
+#   action 2 (Verticalize supply): prev0->(0.56,0.34,0.1) prev1->(0.12,0.42,0.46) prev2->(0.04,0.18,0.78)
+#   action 3 (Automate floor): prev0->(0.74,0.2,0.06) prev1->(0.18,0.46,0.36) prev2->(0.04,0.14,0.82)
+B_cost_stage={
+ ((0.46,0.18,0.06),(0.46,0.56,0.34),(0.08,0.26,0.6)),
+ ((0.62,0.08,0.05),(0.3,0.32,0.2),(0.08,0.6,0.75)),
+ ((0.56,0.12,0.04),(0.34,0.42,0.18),(0.1,0.46,0.78)),
+ ((0.74,0.18,0.04),(0.2,0.46,0.14),(0.06,0.36,0.82))
+}
+# s_scale_and_integration levels: 0=thin_outsourced; 1=thin_integrated; 2=committed_outsourced; 3=committed_integrated
+#   action 0 (Pilot and simplify): prev0->(0.7708,0.0492,0.1692,0.0108) prev1->(0.082,0.738,0.018,0.162) prev2->(0.2632,0.0168,0.6768,0.0432) prev3->(0.028,0.252,0.072,0.648)
+#   action 1 (Commit volume): prev0->(0.162,0.018,0.738,0.082) prev1->(0.0126,0.1674,0.0574,0.7626) prev2->(0.054,0.006,0.846,0.094) prev3->(0.0042,0.0558,0.0658,0.8742)
+#   action 2 (Verticalize supply): prev0->(0.2322,0.6278,0.0378,0.1022) prev1->(0.043,0.817,0.007,0.133) prev2->(0.0324,0.0876,0.2376,0.6424) prev3->(0.006,0.114,0.044,0.836)
+#   action 3 (Automate floor): prev0->(0.45,0.45,0.05,0.05) prev1->(0.108,0.792,0.012,0.088) prev2->(0.05,0.05,0.45,0.45) prev3->(0.012,0.088,0.108,0.792)
+B_scale_and_integration={
+ ((0.7708,0.082,0.2632,0.028),(0.0492,0.738,0.0168,0.252),(0.1692,0.018,0.6768,0.072),(0.0108,0.162,0.0432,0.648)),
+ ((0.162,0.0126,0.054,0.0042),(0.018,0.1674,0.006,0.0558),(0.738,0.0574,0.846,0.0658),(0.082,0.7626,0.094,0.8742)),
+ ((0.2322,0.043,0.0324,0.006),(0.6278,0.817,0.0876,0.114),(0.0378,0.007,0.2376,0.044),(0.1022,0.133,0.6424,0.836)),
+ ((0.45,0.108,0.05,0.012),(0.45,0.792,0.05,0.088),(0.05,0.012,0.45,0.108),(0.05,0.088,0.45,0.792))
 }
 
-# C: log preferences ordered o[0] < o[1] < o[2]; a high cost pressure is heavily
-# penalized, an ambiguous emerging decline is still mildly negative, and a
-# low-cost equilibrium carries the large positive payoff.
-C={(-2.30, -0.15, 2.20)}
-
-# D: program starts mostly early and expensive, with real uncertainty whether a
-# learning rate has been proven and a smaller chance of mature scale.
-D={(0.58, 0.28, 0.14)}
-
-# E: habit prior tilts toward committing volume, reflecting the engineering
-# culture that internalized the volume-led learning-curve lesson.
-E={(0.34, 0.42, 0.24)}
+# Log-preferences C_<modality>[outcome], factor priors D_<factor>[level], habit E[action].
+C_cost_readout={(-2.5,-0.15,2.25)}  # ordered high_cost_pressure < ambiguous_decline < low_cost_equilibrium
+C_learning_signal={(-0.1,0.45)}  # ordered noisy_unproven < measured_learning
+C_supply_margin={(-0.15,0.4)}  # ordered supplier_rent_paid < inhouse_margin_gain
+D_cost_stage={(0.55,0.3,0.15)}  # levels: early_expensive, scaling_proven, mature_low_cost
+D_scale_and_integration={(0.52,0.13,0.28,0.07)}  # levels: thin_outsourced, thin_integrated, committed_outsourced, committed_integrated
+E={(0.28,0.34,0.2,0.18)}  # habit over actions: Pilot and simplify, Commit volume, Verticalize supply, Automate floor
 
 ## Equations
-
-# Generative model over the cost-down program:
-#   s_t in {s0 early/expensive, s1 learning rate proven and scaling, s2 mature low cost}
-#   o_t in {o0 high cost pressure, o1 ambiguous emerging decline, o2 low-cost equilibrium}
-#   u_t in {u0 pilot small batch, u1 commit volume, u2 verticalize and automate}
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# with A[o,s] = P(o | s) (rows o, columns s) and
-# B[u, s_next, s_prev] = P(s_next | s_prev, u).
-#
-# 1. Prediction under action u:
-#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
-#    B makes the pilot a cheap proof step out of s0 but erodes scale when repeated
-#    without volume commitment, volume commitment the scaling engine from s1, and
-#    automation the consolidation lever at s2, with premature commitment or
-#    automation locking capital in s0 and a visible o1 decline requiring
-#    confirmation because A lets s0/s1/s2 all emit it.
-#
-# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
-#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
-#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-#    An o1 readout could be a transient supplier or mix effect, so o0 or o2
-#    readouts are needed to move belief decisively between s0, s1, and s2.
-#
-# 3. Pragmatic term, expected utility of cost-down progress with C substituted:
-#    EU(u) = sum_o q(o | u) C[o]
-#          = -2.30 q(o0 | u) - 0.15 q(o1 | u) + 2.20 q(o2 | u).
-#    High cost pressure is penalized; genuinely low unit cost dominates the payoff.
-#
-# 4. Epistemic term, expected state information gain about the learning stage:
-#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),
-#    with 0 log 0 = 0. The ambiguous o1 readout makes distinguishing proven
-#    scaling from an early cost artifact and from mature pricing informative.
-#
-# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):
-#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.
-#    With precision gamma = 16, habit E = (0.34, 0.42, 0.24), and u_t sampled
-#    from the policy posterior:
-#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).
-#
-# The structure is designed so a strong s0 belief favors piloting (u0), a strong
-# s1 belief favors committing volume (u1), and a strong s2 belief favors
-# automation (u2); the pilot's optimal region is narrow and the mixed prior with
-# its volume-commitment habit favors u1 or u2 early. Exact t=0/t=1 worked values
-# are generated from these committed parameters in evidence/worked_examples/M01.json
-# and the manuscript table, not hand-copied here.
+# Factored categorical POMDP over 2 state factors (s_cost_stage, s_scale_and_integration) and 3 observation modalities:
+#   P(o_cost_readout, o_learning_signal, o_supply_margin | s_cost_stage, s_scale_and_integration) = A_cost_readout[o_cost_readout|s_cost_stage, s_scale_and_integration] * A_learning_signal[o_learning_signal|s_cost_stage, s_scale_and_integration] * A_supply_margin[o_supply_margin|s_cost_stage, s_scale_and_integration]
+#   P(s_cost_stage', s_scale_and_integration' | s_cost_stage, s_scale_and_integration, u) = B_cost_stage[s_cost_stage'|s_cost_stage,u] * B_scale_and_integration[s_scale_and_integration'|s_scale_and_integration,u]
+#   C(o_cost_readout, o_learning_signal, o_supply_margin) = C_cost_readout[o_cost_readout] + C_learning_signal[o_learning_signal] + C_supply_margin[o_supply_margin]
+# Joint belief q(s_t) is a distribution over the Cartesian product of the state factors; factor transitions are conditionally independent given action u.
+# Prediction: q(s'|u) = prod_f B_f q(s_f), q(o|u) = prod_m A_m over predicted joint state; Bayesian belief update multiplies observation likelihoods across modalities and renormalizes.
+# Expected utility EU(u) = sum_o q(o|u) C(o); state information gain IG(u) = I(S';O) under the predictive joint; neg-EFE(u) = EU(u) + IG(u); policy q(u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.
+# Mechanism for this situation: Pilot-and-simplify proves a learning rate and simplifies the design, committing volume moves cumulative output down the learning curve, verticalizing removes supplier rents, and premature automation locks in an unproven design; repeated pilots without committed volume erode scale.
+# Exact t=0/t=1 worked decompositions and rollout traces are generated from these committed matrices in evidence, not hand-copied here.
 
 ## Time
-
-Time=t
 Dynamic
 Discrete
+Time=t
 ModelTimeHorizon=12
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_cost_stage=HiddenStateFactor0
+s_scale_and_integration=HiddenStateFactor1
+o_cost_readout=ObservationModality0
+o_learning_signal=ObservationModality1
+o_supply_margin=ObservationModality2
 u=Action
-t=Time
+A_cost_readout=LikelihoodMatrixModality0
+A_learning_signal=LikelihoodMatrixModality1
+A_supply_margin=LikelihoodMatrixModality2
+B_cost_stage=TransitionMatrixFactor0
+B_scale_and_integration=TransitionMatrixFactor1
+C_cost_readout=PreferenceModality0
+C_learning_signal=PreferenceModality1
+C_supply_margin=PreferenceModality2
+D_cost_stage=PriorFactor0
+D_scale_and_integration=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
-num_actions: 3
+num_hidden_states: 12
+num_obs: 12
+num_actions: 4
+num_factors: 2
+num_modalities: 3
+num_control_factors: 1
+b_tensor_order_cost_stage: action_next_state_previous_state
+b_tensor_order_scale_and_integration: action_next_state_previous_state
+num_hidden_states_cost_stage: 3
+num_hidden_states_scale_and_integration: 4
+num_obs_cost_readout: 3
+num_obs_learning_signal: 2
+num_obs_supply_margin: 2
 num_timesteps: 12
+gamma: 16.0
 
 ## Footer
-
-Cost-Down Learning Curve v5 - GNN representation of a16z Big Ideas 2027 idea M01 (Jess Leão, American Dynamism: "Cost down everything").
-v5.0.0 scholarship enrichment: repeated pilots without volume now explicitly erode scaling and mature equilibrium, matching the essay's emphasis that volume commitment makes the learning curve work.
-Illustrative 3x3x3 categorical POMDP; not an empirical cost model or forecast.
+Cost-Down Learning Curve v6 - GNN representation of a16z Big Ideas 2027 idea M01. v6.0.0 architecture pass: custom factored categorical POMDP with multiple state factors, observation modalities, and actions; illustrative, not an empirical forecast.
 
 ## Signature
-
 pending

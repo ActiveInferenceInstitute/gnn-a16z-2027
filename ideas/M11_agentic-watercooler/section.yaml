@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M11
 number: 11
 slug: agentic-watercooler
@@ -28,93 +28,135 @@ mechanism:
 bottleneck: Current agent designs optimize for precise retrieval and direct requests, so nothing in their interaction environments ensures accidental exposure to adjacent, half-relevant information that sparks new ideas, and open sharing must avoid drowning agents in noise.
 gnn_model:
   name: Engineered Serendipity Broker
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: An agentic serendipity broker (a routing layer or shared-space platform) deciding how to expose an agent's request to adjacent information, verification, and loose shared-space conversation.
+  model_class: factored_categorical_pomdp
+  decision_maker: An agentic serendipity broker (a routing layer or shared-space platform) deciding among precision retrieval, fuzzy adjacent search, and watercooler release for an agent request.
   hidden_states:
   - index: 0
-    name: Narrow retrieval loop
-    meaning: The agent is confined to precise, direct responses to its stated request and sees nothing adjacent or unexpected; precise retrieval at least works as verification when needed.
+    gnn_name: s_retrieval
+    name: Retrieval state
+    size: 3
+    levels:
+    - narrow_loop
+    - loose_exposure
+    - fruitful_thread
+    meaning: Whether the agent is confined to precise retrieval, circulating in loose adjacent exposure, or has surfaced a fruitful unexpected thread.
   - index: 1
-    name: Loose shared-space exposure
-    meaning: The agent is circulating in fuzzy search results or a shared watercooler space and encountering adjacent, half-relevant context of uncertain usefulness.
-  - index: 2
-    name: Fruitful unexpected connection
-    meaning: An unexpected yet relevant piece of tacit context or conversation has surfaced and led the agent toward a new idea, and it needs verification or further loose exposure.
+    gnn_name: s_shared_space
+    name: Shared-space context
+    size: 2
+    levels:
+    - private_stack
+    - shared_space
+    meaning: Whether the request stays in a private retrieval stack or participates in a shared watercooler space where cross-context circulation happens.
   observations:
   - index: 0
-    name: Exact echo only
-    meaning: Retrieval returns only what was directly requested, with no novel or adjacent signal; can also be how a verified fruitful connection looks once answered.
+    gnn_name: o_match
+    name: Match quality signal
+    size: 3
+    levels:
+    - exact_echo
+    - adjacent_signal
+    - fruitful_match
+    meaning: 'Observed retrieval result: exact echo of the request, adjacent half-relevant signal, or genuinely fruitful cross-context match.'
   - index: 1
-    name: Adjacent half-relevant signal
-    meaning: An imperfect match, adjacent result, or loosely shared note appears with uncertain usefulness; deliberately noisy across all states.
-  - index: 2
-    name: Unexpected fruitful connection
-    meaning: A cross-context match or conversation produces something genuinely new and useful, though surrounding loose context remains.
+    gnn_name: o_context
+    name: Context novelty signal
+    size: 2
+    levels:
+    - same_context
+    - cross_context
+    meaning: 'Observed context overlap: same-context retrieval or cross-context adjacent material surfaced from another agent or space.'
   actions:
   - index: 0
-    name: Direct precision retrieval (status-quo foil)
-    meaning: Use the status-quo precision mode to fetch exactly what was requested; it narrows exploratory states but verifies and consolidates a fruitful match once one exists.
+    name: Precision retrieval
+    meaning: Direct exact-request retrieval that verifies and consolidates a promising match but keeps narrow loops narrow.
   - index: 1
     name: Fuzzy adjacent search
-    meaning: Use fuzzy search to surface adjacent and imperfectly matched information related to the request.
+    meaning: Fuzzy search surfacing adjacent imperfect matches that opens loose exposure from narrow requests.
   - index: 2
-    name: Release into watercooler space
-    meaning: Let information spread loosely from agent to agent in a shared space where unexpected conversations can occur, risking noise from a narrow start.
-  preference: 'C = (-1.8, 0.3, 2.1) favors fruitful serendipity: o[2] (unexpected fruitful connection) is most preferred, o[1] (adjacent half-relevant signal) is intermediate, and o[0] (exact echo only) is least preferred.'
-  dynamics: B encodes a three-way serendipity cycle. Precision retrieval u[0] keeps narrow retrieval narrow at s[0] (s0=0.78, s1=0.16, s2=0.06), collapses loose exposure back toward precision at s[1] (s0=0.46, s1=0.32, s2=0.22), and verifies and consolidates a fruitful connection at s[2] (s2=0.66, s1=0.22, s0=0.12). Fuzzy adjacent search u[1] opens loose exposure from s[0] (s1=0.62, s0=0.26, s2=0.12), sustains exposure from s[1] (s1=0.58, s2=0.32, s0=0.10), and dilutes a confirmed connection at s[2] (s1=0.46, s2=0.40, s0=0.14). Watercooler release u[2] is noisy from narrow s[0] (s0=0.68, s1=0.22, s2=0.10), is the strongest route from loose exposure s[1] to fruitful connection s[2] (s2=0.58, s1=0.30, s0=0.12), and lets an unmaintained connection fade at s[2] (s1=0.48, s2=0.40, s0=0.12).
-  prior: D = (0.66, 0.22, 0.12) starts mostly in the narrow retrieval loop, matching the claim that most agents today are built for precision and retrieve exactly what they were asked for, while retaining uncertainty over loose exposure and fruitful connection.
-  key_tradeoff: Precision retrieval is reliable and verifies a discovered connection but surfaces no serendipity from a narrow loop, while fuzzy search and watercooler release create unexpected encounters at the cost of noise, dilution, and less control; loose sharing can be for better or worse.
+    name: Watercooler release
+    meaning: Release the request into a shared agent watercooler space where information spreads loosely; converts loose exposure to fruitful threads but is noisy from narrow private starts.
+  preference: C_match = (-1.8, 0.3, 2.1) ranks fruitful_match above adjacent_signal above exact_echo, and C_context = (-0.25, 0.15) mildly prefers cross_context; composed C sums both modality vectors.
+  dynamics: B_retrieval (3 action slices of 3x3) and B_shared_space (3 slices of 2x2) encode a search-expose-verify cycle with side effects. Precision retrieval u[0] keeps narrow at narrow (0.80), collapses loose exposure (loose->narrow 0.46), consolidates fruitful_thread (fruitful->fruitful 0.60), and withdraws shared context (shared->private 0.40); fuzzy search u[1] opens narrow->loose (0.60), sustains loose exposure (0.50), dilutes fruitful_thread (fruitful->loose 0.56), and builds shared membership (0.52/0.70); watercooler release u[2] is noisy from narrow (narrow->narrow 0.76), converts loose->fruitful (0.66), shakes fruitful back toward loose (0.62), and maximizes shared membership (0.72/0.92).
+  prior: D_retrieval = (0.66, 0.24, 0.10) starts mostly in the narrow retrieval loop and D_shared_space = (0.68, 0.32) starts mostly in private stacks, matching agents built for precise direct requests rather than loose shared spaces.
+  key_tradeoff: Precision retrieval is reliable and consolidates a discovered thread but never creates serendipity from a narrow loop; fuzzy search opens loose exposure and shared membership while diluting fruitful threads, and watercooler release converts loose shared exposure into fruitful matches but mostly produces noise from a narrow private start.
   horizon: 12
+  habit: E = (0.56, 0.28, 0.16) over Precision retrieval, Fuzzy adjacent search, and Watercooler release strongly favors precision retrieval over exploratory sharing.
+  custom_elements:
+  - name: Fuzzy adjacent search
+    kind: action_lever
+    description: Imperfect-match retrieval that exposes agents to adjacent results they did not explicitly ask for.
+    gnn_mapping: Action u[1]; opens s_retrieval from narrow_loop to loose_exposure and increases s_shared_space.
+  - name: Shared watercooler board
+    kind: institution
+    description: Shared agent-to-agent space where half-relevant information circulates loosely rather than only through direct requests.
+    gnn_mapping: State factor s_shared_space=shared_space and action u[2] Watercooler release transition slices.
+  - name: Tacit context catalyst
+    kind: state_mechanism
+    description: An unexpected match with adjacent context sparks a new idea or solution the agent was not looking for.
+    gnn_mapping: State factor s_retrieval=fruitful_thread and modality o_match=fruitful_match.
+  - name: Adjacent-signal noise floor
+    kind: observation_signal
+    description: Most loose exposure produces half-relevant or repetitive material whose usefulness is hard to judge immediately.
+    gnn_mapping: Noisy A_match adjacent_signal probabilities (0.54/0.62 in loose states) and A_context confusion.
+  - name: Precision verification pass
+    kind: action_lever
+    description: Exact retrieval against the original request that confirms whether a surprising thread is genuinely useful.
+    gnn_mapping: Action u[0] Precision retrieval consolidating s_retrieval=fruitful_thread in B_retrieval.
+  - name: Echo-chamber spillover
+    kind: failure_mode
+    description: Releasing a narrow request into the watercooler without prior adjacent search mostly returns echoes and distraction.
+    gnn_mapping: u[2] transition from narrow_loop (fruitful 0.06, narrow 0.76) and private_stack (shared transition only 0.72); o_match exact_echo.
 active_inference:
-  inference_problem: 'The serendipity broker must infer whether the agent is confined to a narrow retrieval loop (s[0]), circulating in loose shared-space exposure (s[1]), or in a fruitful unexpected connection (s[2]), observing only noisy readouts: exact echo only (o[0]), an adjacent half-relevant signal (o[1]), or an unexpected fruitful connection (o[2]). Adjacent signals leak across every state (0.30/0.68/0.50) and even a fruitful connection usually still reads as adjacent context (o[1] 0.50 in s2), so the state is uncertain.'
-  epistemic_value: Fuzzy search and watercooler release expose the agent to adjacent signals that separate narrow retrieval from loose exposure and fruitful connection over time, while precision retrieval can test whether a promising match resolves into an exact answer. Because adjacent signals remain loud even in s[2] and unguided release from a narrow loop mostly returns echoes and noise (u[2] s[0]->s[0] 0.68), information gain rewards actions whose predicted next-state mixtures separate those readouts; exact IG values are recomputed from these matrices in evidence rather than assumed to crown one action globally.
-  pragmatic_value: C = (-1.8, 0.3, 2.1) prefers fruitful unexpected connection o[2] over an adjacent signal o[1] and an exact echo o[0]. Fuzzy adjacent search u[1] is the pragmatic opening move from narrow s[0], watercooler release u[2] is the pragmatic conversion move from loose exposure s[1], and precision retrieval u[0] is the pragmatic verification and consolidation move once a fruitful s[2] is credible; the habit prior E = (0.55, 0.27, 0.18) strongly favors precision retrieval.
-  policy_reading: 'The intended policy cycles with inferred state: fuzzy adjacent search from a narrow loop, watercooler release once loose exposure is credible, then precision retrieval to verify and consolidate a fruitful connection before searching again if it fades; because unguided release from a narrow loop mostly produces echoes and adjacent signals stay likely even in s[2], the policy must open exposure first and integrate multiple observations. For platform design this argues for fuzzy search and shared spaces as conditions for serendipity, not as guaranteed matchmakers. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M11.json and the manuscript table.'
+  inference_problem: The broker must infer the joint state of s_retrieval (narrow_loop, loose_exposure, fruitful_thread) and s_shared_space (private_stack, shared_space) from o_match (exact_echo, adjacent_signal, fruitful_match) and o_context (same_context, cross_context). Adjacent signals dominate loose exposure and a fruitful thread still produces adjacent or exact-echo readouts, so serendipity must be inferred across steps.
+  epistemic_value: 'Fuzzy search and watercooler release predict different factor mixtures: fuzzy search separates narrow from loose exposure and opens shared membership, watercooler release probes conversion to fruitful_thread, and precision retrieval tests whether a thread resolves into an exact useful answer. Exact modality-level information gain is recomputed from the factored matrices in evidence rather than assumed.'
+  pragmatic_value: C_match = (-1.8, 0.3, 2.1) and C_context = (-0.25, 0.15) reward fruitful matches and mildly prefer cross-context discovery. Precision retrieval is pragmatic for consolidating fruitful_thread, fuzzy search for opening narrow loops, and watercooler release for converting loose shared exposure; E = (0.56, 0.28, 0.16) strongly favors precision retrieval.
+  policy_reading: The intended policy opens narrow private requests with fuzzy search, releases into the watercooler once loose shared exposure is credible, verifies and consolidates fruitful threads with precision retrieval, and returns to search when a thread fades. Dumping narrow requests directly into the watercooler or staying precision-only are diagnostic failures; exact seed traces and worked values are generated in evidence/worked_examples/M11.json and the manuscript table.
 scholarship:
-  source_grounding: 'Formalizes Maggie Hsu''s claim that agents need engineered serendipity: most agents today optimize precision and retrieve exactly what was asked for, missing the tacit context and imperfect matches that spark creative ideas, while agents increasingly talk mostly to other agents. The essay invokes Tony Hsieh''s engineered serendipity as adding a catalyst without dictating outcomes, and predicts agent serendipity by design in 2027 through fuzzy search for agents and shared spaces like an agentic watercooler where information spreads loosely from agent to agent instead of only through direct requests, for better and for worse. The model captures a search-expose-verify cycle and noisy readouts; it abstracts away content relevance, trust, security, and whether an unexpected encounter is truly fruitful in human terms.'
+  source_grounding: 'Formalizes Maggie Hsu''s claim that agents need engineered serendipity: most agents today optimize precision and retrieve exactly what was asked for, missing tacit context and imperfect matches, while agents increasingly talk mostly to other agents and nothing ensures accidental exposure. The essay invokes Tony Hsieh''s engineered serendipity as adding a catalyst without dictating outcomes, and predicts fuzzy search for agents plus shared watercooler spaces where information spreads loosely agent to agent for better and worse. The factored model separates retrieval state from shared-space membership and uses noisy match and context modalities while abstracting content relevance, trust, security, and long-horizon human judgment.'
   modeling_choices:
-  - 'Decision maker: an agentic serendipity broker or shared-space platform deciding how to route a request among precision retrieval, fuzzy adjacent search, and loose watercooler release, because the essay''s proposal is an interaction-environment design problem.'
-  - 'States s[0..2]: narrow retrieval loop, loose shared-space exposure, and fruitful unexpected connection, matching the essay''s contrast between precise direct retrieval and loose exposure that occasionally produces new ideas.'
-  - 'Observations o[0..2]: exact echo only, adjacent half-relevant signal, and unexpected fruitful connection, chosen because imperfect matches dominate and a genuine fruitful connection is hard to distinguish from an adjacent hit.'
-  - 'Actions u[0..2]: direct precision retrieval (status-quo mode, also verification/consolidation), fuzzy adjacent search, and release into watercooler space, spanning the essay''s fuzzy-search and shared-space mechanisms while keeping precision retrieval as a real consolidation lever.'
-  - 'Preference and priors: C moderately prefers fruitful connection over adjacent signal over exact echo; D starts mostly narrow; E strongly favors precision retrieval because current agent design is built for exact requests.'
-  - 'Horizon 12: allows search, exposure, connection, and verification/decay to cycle while remaining a coarse routing model rather than a long-horizon creativity theory.'
+  - Decision maker is an agentic serendipity broker or shared-space platform choosing precision retrieval, fuzzy search, or watercooler release, because the essay's proposal is an interaction-environment design problem.
+  - State factors separate s_retrieval (narrow_loop, loose_exposure, fruitful_thread) from s_shared_space (private_stack, shared_space), because loose exposure and shared membership can vary semi-independently before a fruitful thread emerges.
+  - Observation modalities separate o_match (exact_echo, adjacent_signal, fruitful_match) from o_context (same_context, cross_context), because adjacent hits and context novelty are different signals that jointly indicate serendipity.
+  - Three actions (Precision retrieval, Fuzzy adjacent search, Watercooler release) cover the essay's fuzzy-search and shared-space mechanisms while keeping precision retrieval as verification/consolidation.
+  - C_match and C_context encode opportunity upside and mild novelty value; D_retrieval/D_shared_space start narrow/private; E favors precision retrieval; horizon 12 lets expose-connect-verify cycles occur.
+  - The two-factor decomposition clarifies why unguided release from a narrow private stack mostly returns echoes and why shared-space membership is a precondition for loose agent-to-agent spread; it is illustrative, not a theory of creativity.
   parameter_rationale:
-  - 'A is an authored illustrative likelihood: adjacent signals dominate loose exposure (o[1] 0.68 in s1) and still appear more often than confirmed fruitfulness in s2 (0.50 vs 0.44), while exact echoes are common only in narrow s0 (0.64); these are qualitative noise priors, not measured relevance probabilities.'
-  - 'B encodes the search-expose-verify cycle and its risks: fuzzy search opens exposure from narrow work, watercooler release from narrow work mostly returns echoes and noise (s0 0.68), release from loose exposure is the strongest route to fruitful connection (s2 0.58), precision retrieval consolidates s2, and unmaintained connections fade.'
-  - C = (-1.8, 0.3, 2.1), D = (0.66, 0.22, 0.12), and E = (0.55, 0.27, 0.18) are authored stakes and priors reflecting opportunity upside, narrow-loop starting conditions, and precision-retrieval habit, never fitted or estimated parameters.
-  - 'The observation confusion and action side effects are deliberately noisy: they model why engineered serendipity is a catalyst design problem rather than a deterministic matching function.'
+  - 'A_match and A_context are authored illustrative priors, never fitted relevance rates: adjacent signals dominate loose exposure (0.54/0.62), fruitful_match rises to 0.58 only in fruitful/shared states, and cross-context appears even in narrow/private 0.18.'
+  - 'B_retrieval and B_shared_space encode mechanisms and reversals: fuzzy search opens narrow->loose (0.60); watercooler release from narrow stays narrow 0.76 but converts loose->fruitful 0.66 and sets shared_space 0.72/0.92; precision retrieval consolidates fruitful (0.60) but withdraws shared membership (shared->private 0.40).'
+  - C_match = (-1.8, 0.3, 2.1) and C_context = (-0.25, 0.15) are authored stakes reflecting opportunity upside and modest novelty value, not estimated utility weights.
+  - D_retrieval = (0.66, 0.24, 0.10), D_shared_space = (0.68, 0.32), and E = (0.56, 0.28, 0.16) are authored starting and habit priors, not measured agent populations; all numbers are qualitative illustrations.
   empirical_anchors:
-  - Rate of novel, useful matches per agent request and share of tasks that incorporate adjacent or cross-context information compared with precision-only retrieval.
-  - Agent engagement in shared spaces versus direct requests, conversation and idea yield from watercooler interactions, and downstream human judgments of usefulness.
-  - Noise and distraction rates, hallucinated or irrelevant matches, and any harm or trust incidents from loose sharing.
-  - Retention and task completion effects of fuzzy search and shared-space exposure, including whether benefits persist after novelty wears off.
+  - Rate of novel, useful matches per request and share of tasks incorporating adjacent or cross-context information compared with precision-only retrieval.
+  - Engagement and idea yield from shared agent spaces versus direct requests, including downstream human judgments of usefulness.
+  - Noise, distraction, hallucinated-match, and trust or security incident rates from loose sharing.
+  - Retention and task-completion effects of fuzzy search and watercooler exposure, including persistence after novelty wears off.
   rival_explanations:
-  - Serendipity may come primarily from human social networks, conferences, or browsing culture and not transfer to agent routing; shared agent spaces could reproduce noise without tacit human judgment.
-  - Better centralized recommendation or retrieval ranking with strong content understanding might outperform loose agent-to-agent sharing, especially if relevance can be scored directly.
-  - What looks like fruitful connection may be confabulated or merely novel noise; the model's o[2] observation conflates usefulness with surprisingness because it lacks a ground-truth relevance oracle.
-  - Adversarial or commercial incentives could flood shared spaces with spam or manipulation; the model includes noise but not strategic adversaries or reputation systems.
-  policy_reading: 'For platform builders, the model implies designing for conditions rather than dictated outcomes: make fuzzy adjacency easy, create low-stakes shared spaces where half-relevant context circulates, and keep a precision-verification step so promising matches can be consolidated instead of diluted. It also implies that dumping narrow requests straight into a watercooler mostly creates echoes and noise, and that metrics should reward verified useful connections rather than raw exposure or message volume. These implications break down when relevance requires tacit domain judgment, when shared spaces face spam or privacy constraints, or when agents cannot assess whether a connection was genuinely fruitful; the 3x3x3 lens is a routing hypothesis, not a theory of creativity.'
+  - Serendipity may come mainly from human social networks or browsing culture and not transfer to agent routing; shared agent spaces could reproduce noise without tacit human judgment.
+  - Centralized recommendation or retrieval ranking with strong content understanding might outperform loose agent-to-agent sharing.
+  - What looks like a fruitful connection may be confabulated or merely novel noise; the model's fruitful_match modality lacks a ground-truth relevance oracle.
+  - Adversarial or commercial incentives could flood shared spaces with spam or manipulation; noise is modeled but not strategic adversaries or reputation systems.
+  policy_reading: 'For platform builders, the factored model implies designing conditions rather than dictated outcomes: make fuzzy adjacency and shared-space membership easy, keep a precision-verification consolidation step, and avoid dumping narrow private requests straight into the watercooler. Metrics should reward verified useful connections rather than exposure or volume. These implications break down when relevance requires tacit domain judgment, when shared spaces face spam or privacy constraints, or when agents cannot assess fruitfulness; the factored POMDP is a routing hypothesis, not a creativity theory.'
   revision_conditions:
-  - Controlled experiments comparing fuzzy search, shared spaces, and precision retrieval on verified novelty and usefulness would justify revising A, B, and C from illustrative priors.
-  - Evidence that shared agent spaces systematically create distraction, spam, or security harm should add adversarial and attention-budget states and raise the cost of loose exposure.
-  - If content understanding or recommender quality proves sufficient for serendipity, the watercooler mechanism and fuzzy-search action could be replaced by a ranking or exploration-bonus model.
-  - If utility judgments require long-horizon human evaluation, the state space and horizon should be expanded beyond a single fruitful-connection stage.
+  - Controlled experiments comparing fuzzy search, shared spaces, and precision retrieval on verified novelty and usefulness should replace illustrative A/B/C values.
+  - Evidence that shared spaces systematically create distraction, spam, or security harm should add adversarial/attention-budget factors and raise the cost of loose exposure.
+  - If strong recommender ranking proves sufficient for serendipity, replace watercooler release with an exploration-bonus or ranking model.
+  - If utility judgments require long-horizon human evaluation, expand the state factors and horizon beyond a single fruitful-thread stage.
 interoperability:
   consumes:
   - port: agent_context_profile
     semantic_type: information
-    description: Tacit context about the requesting agent's work, interests, and recent interactions that can seed adjacent matches.
+    description: 'Observation of o_match and o_context: exact echoes, adjacent results, fruitful matches, and context-novelty signals from the requesting agent''s work and shared spaces.'
   - port: shared_space_signal
     semantic_type: attention
-    description: Loose items circulating in a shared agent space, such as half-relevant conversations or adjacent results, treated as observations.
+    description: Observed loose items circulating in shared agent spaces such as half-relevant conversations or adjacent results treated as context signals.
   exposes:
   - port: serendipity_routing_decision
     semantic_type: option
-    description: Three-level routing signal (direct precision retrieval status-quo foil, fuzzy adjacent search, watercooler release) describing how an agent request is exposed to information.
+    description: Chosen routing action across Precision retrieval, Fuzzy adjacent search, and Watercooler release describing how an agent request is exposed to information.
   - port: serendipitous_match_outcome
     semantic_type: outcome
-    description: Whether a routing choice produced an unexpected yet fruitful connection, usable for downstream agent planning or evaluation.
+    description: Observed match/context outcomes indicating whether routing produced an unexpected useful connection for downstream agent planning or evaluation.
 evaluation:
   success_signal: Agents using fuzzy search and shared watercooler spaces surface useful adjacent information and generate novel ideas or conversations at higher rates than precision-only retrieval.
   failure_signal: Agents remain confined to exact retrieval, serendipitous encounters never arise in agent-to-agent interaction, or loose sharing only floods agents with irrelevant noise.
@@ -124,7 +166,7 @@ evaluation:
   - agent engagement in shared spaces versus direct requests
   - downstream idea or conversation yield from serendipitous matches
 assumptions_and_limits:
-- This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
-- 'The action name for u[0] retains the inherited ''(status-quo foil)'' label, but its meaning is enriched here: precision retrieval also serves as verification and consolidation of a discovered connection rather than being a dominated action.'
-- The essay's caution that unexpected encounters can be for better and for worse is represented only by noisy adjacent signals and loose-context readouts; noise, harm, and long-horizon judgment of whether an encounter was fruitful are not separately modeled.
-- In this v5 refinement, A, B, C, D, and E are hand-set illustrative priors designed around a search-expose-verify cycle; recorded evidence covers generated rollouts and worked examples, not measured retrieval or serendipity rates.
+- This is an illustrative factored categorical POMDP with two state factors (3x2 joint states) and two observation modalities (3x2 joint observations); it is not an empirical forecast, not a 3x3x3 model, and not a test of the thesis.
+- Factorized dynamics assume retrieval state and shared-space membership evolve conditionally independently given action; real content relevance, trust, and platform security couple them.
+- The u[0] label retains the inherited status-quo framing but precision retrieval is a real verification/consolidation action; noise, harm, and ground-truth usefulness are not separately modeled.
+- All A/B/C/D/E values are authored illustrative priors, not measured retrieval or serendipity rates; recorded evidence covers generated rollouts and worked examples.

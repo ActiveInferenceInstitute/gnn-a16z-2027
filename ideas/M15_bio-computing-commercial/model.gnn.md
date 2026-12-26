@@ -1,8 +1,6 @@
-# GNN Model: Bio-Computing Validation Gate
-
 ## GNNSection
 
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
 
@@ -14,147 +12,141 @@ Bio-Computing Validation Gate
 
 ## ModelAnnotation
 
-A categorical Active Inference model of Guy Wuollet's bio-computing commercialization idea, in which the decision maker is a bio-computing platform or venture lead deciding whether to sustain and stabilize living neuron cultures, validate them in drug discovery, or scale toward a new computing architecture. Hidden state s[0] is a fragile tissue demo, s[1] is a viable large-scale assay, and s[2] is a commercial bio-computing architecture; observations o[0] are viability failure, o[1] is a validation signal, and o[2] is commercial traction. Actions u[0] sustain and stabilize cultures, u[1] validate in drug discovery and testing, and u[2] scale toward a new architecture. Living things die, so viability failures still occur at commercial scale (o[0] 0.16 in s[2]) and short-lived demos can still produce a validation signal (o[1] 0.26 in s[0]) or premature traction claim (o[2] 0.10 in s[0]); viable assays mostly yield validation signal (o[1] 0.74 in s[1]) and only rarely commercial traction (o[2] 0.04), while commercial architecture confirms traction in o[2] 0.64 of readouts. The log-preference vector C = (-2.2, 0.3, 2.3) favors commercial traction over validation signal over viability failure, the prior D = (0.66, 0.22, 0.12) starts mostly in the fragile tissue-demo state, and the habit prior E = (0.46, 0.24, 0.30) favors the operational default of sustaining cultures; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A factored categorical Active Inference model of Guy Wuollet's bio-computing commercialization thesis, in which a platform or venture lead decides whether to stabilize cultures, validate in drug discovery, or scale toward a new architecture. State factor s_maturity distinguishes fragile_demo, viable_assay, and commercial_architecture while s_culture_health distinguishes oxidation_prone from microfluidic_stable, because living tissue viability and commercial stage vary semi-independently and can fail at any scale. Modalities o_commercial (viability_failure, validation_signal, commercial_traction) and o_culture (culture_unstable, culture_stable) are noisy: commercial scale still crashes 0.28 under oxidation-prone health, and viable assays rarely trace to traction (0.08-0.10). Actions are u[0] Stabilize cultures, u[1] Validate in drug discovery, and u[2] Scale toward new architecture. Log-preferences C_commercial = (-2.2, 0.3, 2.3) and C_culture = (-0.5, 0.4) reward commercial traction and stable cultures while penalizing viability failure; D_maturity = (0.62, 0.24, 0.14), D_culture_health = (0.74, 0.26), and E = (0.46, 0.24, 0.30) start mostly fragile/oxidation-prone with a maintenance habit; this is an illustrative factored categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]     # Transition tensor: [action u[0..2], next state s'[0..2], previous state s[0..2]]
-C[3,type=float]         # Log-preference over observations: o[0]=viability failure: tissue dies or oxidation and manufacturing limits prevent sustained operation, o[1]=validation signal: viable neuron cultures produce useful assay results and early commercial traction, o[2]=commercial traction: commercial deployment or credible progress toward a transistor-supplanting architecture
-D[3,1,type=float]       # Prior over initial hidden states: s[0]=fragile tissue demo: neurons grow on chips but cultures are short-lived and microfluidics/bio-manufacturing immature, s[1]=viable large-scale assay: tissue samples exceeding 100M neurons remain viable for drug discovery and testing, s[2]=commercial bio-computing architecture: commercial traction and a credible path to a new computing architecture
-E[3,type=float]         # Habit prior over actions: u[0]=sustain and stabilize cultures through microfluidics and bio-manufacturing, u[1]=validate in drug discovery and testing using neuron-on-chip tissue assays, u[2]=scale toward a new bio-computing architecture
-s[3,1,type=float]       # Current hidden-state belief over s[0]=fragile tissue demo: neurons grow on chips but cultures are short-lived and microfluidics/bio-manufacturing immature, s[1]=viable large-scale assay: tissue samples exceeding 100M neurons remain viable for drug discovery and testing, s[2]=commercial bio-computing architecture: commercial traction and a credible path to a new computing architecture
-s_prime[3,1,type=float] # Next hidden-state belief over s'[0..2] with the same state meanings
-o[3,1,type=int]         # Observation: o[0]=viability failure: tissue dies or oxidation and manufacturing limits prevent sustained operation, o[1]=validation signal: viable neuron cultures produce useful assay results and early commercial traction, o[2]=commercial traction: commercial deployment or credible progress toward a transistor-supplanting architecture
-u[1,type=int]           # Chosen action index: u[0]=sustain and stabilize cultures through microfluidics and bio-manufacturing, u[1]=validate in drug discovery and testing using neuron-on-chip tissue assays, u[2]=scale toward a new bio-computing architecture
-π[3,type=float]         # Policy over the three actions u[0..2]
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_maturity[3,1,type=float]
+s_culture_health[2,1,type=float]
+o_commercial[3,1,type=int]
+o_culture[2,1,type=int]
+u[3,1,type=int]
+A_commercial[3,3,2,type=float]
+A_culture[2,3,2,type=float]
+B_maturity[3,3,3,type=float]
+B_culture_health[3,2,2,type=float]
+C_commercial[3,type=float]
+C_culture[2,type=float]
+D_maturity[3,type=float]
+D_culture_health[2,type=float]
+E[3,type=float]
 
 ## Connections
 
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_maturity>s_maturity
+(s_maturity,u)>B_maturity
+B_maturity>s_maturity
+D_culture_health>s_culture_health
+(s_culture_health,u)>B_culture_health
+B_culture_health>s_culture_health
+(s_maturity,s_culture_health)>A_commercial
+A_commercial>o_commercial
+C_commercial>o_commercial
+(s_maturity,s_culture_health)>A_culture
+A_culture>o_culture
+C_culture>o_culture
 
 ## InitialParameterization
 
-# A: P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
-# o[0]=viability failure, o[1]=validation signal, o[2]=commercial traction.
-# Living cultures can crash even at commercial s2 (o[0] 0.16), and short-lived demos can produce
-# a validation signal (o[1] 0.26 in s0) or premature traction claim (o[2] 0.10 in s0). Viable
-# assays yield validation signal most often (o[1] 0.74 in s1) and rarely commercial traction
-# (o[2] 0.04), while commercial architecture confirms traction in o[2] 0.64 of readouts and
-# validation signals remain at o[1] 0.20.
-A={
-  (0.64, 0.22, 0.16),
-  (0.26, 0.74, 0.20),
-  (0.10, 0.04, 0.64)
+# A_commercial[outcome, s_maturity, s_culture_health]: observations axis first, then all state factors in declaration order; every outcome distribution over axis 0 sums to 1.
+# Domain reading: Viability_failure dominates fragile/oxidation states (0.78) and falls to 0.08 in commercial/stable; commercial_traction rises from 0.46 in commercial/oxidation to 0.76 in commercial/stable; validation_signal peaks in viable/stable 0.74 but leaks into commercial 0.16-0.26.
+A_commercial={
+ ((0.780, 0.580), (0.360, 0.160), (0.280, 0.080)),
+ ((0.180, 0.340), (0.560, 0.740), (0.260, 0.160)),
+ ((0.040, 0.080), (0.080, 0.100), (0.460, 0.760))
 }
 
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s'[0..2] and columns are previous states s[0..2]; every column sums to 1.
-# s[0]=fragile tissue demo, s[1]=viable large-scale assay, s[2]=commercial bio-computing architecture.
-# u[0] sustain and stabilize cultures: matures fragile s0 toward viable s1 (s1 0.56, s0 0.36, s2 0.08),
-#   holds viable s1 (s1 0.64, s0 0.20, s2 0.16), and maintains commercial s2 modestly (s2 0.44, s1 0.40).
-# u[1] validate in drug discovery and testing: premature from fragile s0 (s0 0.58, s1 0.32, s2 0.10),
-#   converts viable s1 toward commercial traction (s2 0.46, s1 0.40, s0 0.14), and sustains
-#   commercial s2 through contracts and revenue (s2 0.42, s1 0.46, s0 0.12).
-# u[2] scale toward a new architecture: kills fragile cultures from s0 (s0 0.72, s1 0.18, s2 0.10),
-#   converts viable s1 strongly to commercial s2 (s2 0.66, s1 0.26, s0 0.08), and erodes s2 when
-#   repeated without maintenance (s1 0.46, s2 0.32, s0 0.22).
-B={
-  ( (0.36, 0.20, 0.16),
-    (0.56, 0.64, 0.40),
-    (0.08, 0.16, 0.44) ),
-  ( (0.58, 0.10, 0.12),
-    (0.32, 0.40, 0.46),
-    (0.10, 0.50, 0.42) ),
-  ( (0.72, 0.08, 0.22),
-    (0.18, 0.26, 0.46),
-    (0.10, 0.66, 0.32) )
+# A_culture[outcome, s_maturity, s_culture_health]: observations axis first, then all state factors in declaration order; every outcome distribution over axis 0 sums to 1.
+# Domain reading: Stable readouts increase with microfluidic stability (0.50-0.88) but oxidation-prone viable/commercial states still look stable 0.36/0.42, while stable fragile demos still look unstable 0.50, making culture health a noisy standalone signal.
+A_culture={
+ ((0.880, 0.500), (0.640, 0.220), (0.580, 0.120)),
+ ((0.120, 0.500), (0.360, 0.780), (0.420, 0.880))
 }
 
-# C: log preferences over observations; o[0] < o[1] < o[2].
-C={(-2.20, 0.30, 2.30)}
+# B_maturity[action, next_state, previous_state]: action slices outer, rows next, columns previous; each column sums to 1 per action. Levels: fragile_demo, viable_assay, commercial_architecture.
+# Domain reading: Stabilize u[0] matures fragile->viable 0.54 and holds viable 0.66 but only maintains commercial 0.40; validate u[1] converts viable->commercial 0.52 but is premature from fragile (0.56 stays) and lets commercial drift back to viable 0.54; scale u[2] converts viable->commercial 0.68 but backfires on fragile (0.74 stays) and erodes commercial (commercial 0.34, viable 0.54).
+B_maturity={
+ ((0.380, 0.180, 0.180),(0.540, 0.660, 0.420),(0.080, 0.160, 0.400)),
+ ((0.560, 0.080, 0.120),(0.340, 0.400, 0.540),(0.100, 0.520, 0.340)),
+ ((0.740, 0.080, 0.240),(0.180, 0.240, 0.440),(0.080, 0.680, 0.320))
+}
 
-# D: prior over initial hidden states; sums to 1 and matches the situation's starting point.
-D={(0.66, 0.22, 0.12)}
+# B_culture_health[action, next_state, previous_state]: action slices outer, rows next, columns previous; each column sums to 1 per action. Levels: oxidation_prone, microfluidic_stable.
+# Domain reading: Stabilize u[0] best builds microfluidic stability (oxidation->stable 0.70, stable->stable 0.86); validation helps moderately (0.46/0.74); scaling stresses cultures (oxidation->stable 0.32, stable->oxidation 0.30).
+B_culture_health={
+ ((0.300, 0.140),(0.700, 0.860)),
+ ((0.580, 0.340),(0.420, 0.660)),
+ ((0.680, 0.300),(0.320, 0.700))
+}
 
-# E: habit prior over actions; sums to 1 and encodes real actor bias.
-E={(0.46, 0.24, 0.30)}
+# C_commercial[outcome] log-preferences over viability_failure, validation_signal, commercial_traction.
+C_commercial={(-2.200, 0.300, 2.300)}
+
+# C_culture[outcome] log-preferences over culture_unstable, culture_stable.
+C_culture={(-0.500, 0.400)}
+
+# D_maturity[state] prior over fragile_demo, viable_assay, commercial_architecture.
+D_maturity={(0.620, 0.240, 0.140)}
+
+# D_culture_health[state] prior over oxidation_prone, microfluidic_stable.
+D_culture_health={(0.740, 0.260)}
+
+# E[action] habit prior over Stabilize cultures, Validate in drug discovery, Scale toward new architecture.
+E={(0.460, 0.240, 0.300)}
 
 ## Equations
 
-# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s) with o[0]=viability failure: tissue dies or oxidation and manufacturing limits prevent sustained operation, o[1]=validation signal: viable neuron cultures produce useful assay results and early commercial traction,
-# o[2]=commercial traction: commercial deployment or credible progress toward a transistor-supplanting architecture; s[0]=fragile tissue demo: neurons grow on chips but cultures are short-lived and microfluidics/bio-manufacturing immature,
-# s[1]=viable large-scale assay: tissue samples exceeding 100M neurons remain viable for drug discovery and testing, s[2]=commercial bio-computing architecture: commercial traction and a credible path to a new computing architecture.
-# B[u, s_next, s_prev] = P(s_next | s_prev, u) for u[0]=sustain and stabilize cultures through microfluidics and bio-manufacturing,
-# u[1]=validate in drug discovery and testing using neuron-on-chip tissue assays, u[2]=scale toward a new bio-computing architecture.
-# Prediction: q(s') = B[u] q(s), i.e. q(s') = sum_s B[u, s', s] q(s), and q(o | u) = A q(s') = sum_{s'} A[o, s'] q(s').
-# Bayesian belief update after observation o_t (likelihood row A[o_t, :]):
-#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),
-#   equivalently q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).
-# Expected utility (pragmatic value):
-#   EU(u) = sum_o q(o | u) C[o] = -2.20 q(o0 | u) + 0.30 q(o1 | u) + 2.30 q(o2 | u).
-# Expected state information gain (epistemic value):
-#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).
-# One-step negative expected free energy (PyMDP 1.0 sign convention):
-#   neg-EFE(u) = EU(u) + IG(u), where EU(u) is pragmatic and IG(u) is epistemic.
-# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.46, 0.24, 0.30)} and gamma = 16.
-# (Explicit E weighting: log E[u] is added to gamma * neg-EFE(u) before normalizing.)
-# Mechanism: sustaining cultures u[0] is the survival move from fragile s[0]; scaling u[2] is the
-# pragmatic conversion from viable assay s[1] to commercial s[2] but backfires on fragile tissue;
-# validation u[1] sustains commercial traction at s[2] through contracts and revenue.
-# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M15.json and the manuscript table.
-
+# Factored categorical POMDP with joint hidden state s = (s_maturity, s_culture_health) and joint observation o = (o_commercial, o_culture).
+# Generative factorization: P(o | s) = A_commercial[o_commercial | s_maturity,s_culture_health] * A_culture[o_culture | s_maturity,s_culture_health].
+# Action-conditioned transitions: P(s' | s, u) = B_maturity[s_maturity' | s_maturity, u] * B_culture_health[s_culture_health' | s_culture_health, u].
+# Observation log-preference (additive across modalities): C(o) = C_commercial[o_commercial] + C_culture[o_culture], with C_commercial = {(-2.200, 0.300, 2.300)}; C_culture = {(-0.500, 0.400)}.
+# Joint belief prediction and update: q(s') = sum_s [prod_f B_f[s_f'|s_f,u]] q(s); after observing o_t, q(s_t) is proportional to [prod_m A_m[o_m | s_t]] q(s_t | u_{t-1}).
+# Expected utility (pragmatic value): EU(u) = E_{q(o|u)}[sum_m C_m[o_m]] = sum_m sum_{o_m} q(o_m | u) C_m[o_m].
+# Expected state information gain (epistemic value): IG(u) = I(S'; O) = sum_{s',o} q(s') A(o | s') log( A(o | s') / q(o | u) ).
+# One-step negative expected free energy (PyMDP 1.0 sign convention): neg-EFE(u) = EU(u) + IG(u), pragmatic EU plus epistemic IG.
+# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.460, 0.240, 0.300)} and gamma = 16.
+# Mechanism: u[0] stabilization improves s_culture_health and matures fragile demos but cannot create traction alone; u[1] validation converts viable assays to commercial traction while relying on existing culture stability; u[2] scaling converts viable assays best but backfires on fragile/oxidation-prone states and erodes commercial architecture without maintenance.
+# Exact t=0/t=1 worked values and seed traces are generated in evidence/worked_examples/M15.json and the manuscript table.
 
 ## Time
 
-Time=t
 Dynamic
-Discrete
+DiscreteTime=t
 ModelTimeHorizon=12
 
 ## ActInfOntologyAnnotation
 
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_maturity=HiddenStateFactor0
+s_culture_health=HiddenStateFactor1
+o_commercial=ObservationModality0
+o_culture=ObservationModality1
 u=Action
-t=Time
+A_commercial=LikelihoodMatrixModality0
+A_culture=LikelihoodMatrixModality1
+B_maturity=TransitionMatrixFactor0
+B_culture_health=TransitionMatrixFactor1
+C_commercial=PreferenceModality0
+C_culture=PreferenceModality1
+D_maturity=PriorFactor0
+D_culture_health=PriorFactor1
+E=Habit
 
 ## ModelParameters
 
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
+num_hidden_states: 6
+num_obs: 6
 num_actions: 3
+num_factors: 2
+num_modalities: 2
+num_control_factors: 1
+b_tensor_order_maturity: action_next_state_previous_state
+b_tensor_order_culture_health: action_next_state_previous_state
 num_timesteps: 12
 gamma: 16.0
 
 ## Footer
 
-Bio-Computing Validation Gate v5.0.0 (scholarly enriched Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M15 (Guy Wuollet, Frontier: "We’ll see early commercial applications of bio-computing").
-Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
+Bio-Computing Validation Gate v6.0.0 (factored categorical POMDP) - GNN representation of a16z Big Ideas 2027 idea M15; illustrative model, not an empirical forecast.
 
 ## Signature
 

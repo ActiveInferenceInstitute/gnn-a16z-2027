@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M14
 number: 14
 slug: model-the-scientist
@@ -27,94 +27,139 @@ mechanism:
 bottleneck: Collecting expert R&D traces is costlier than collecting code, and the physical world still limits how fast experiments and verification can run.
 gnn_model:
   name: Scientist-Trace R&D Learner
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: An R&D platform or AI-for-science lead choosing how to invest in modeling nature versus collecting expert R&D traces and running closed-loop experimental programs.
+  model_class: factored_categorical_pomdp
+  decision_maker: An R&D platform or AI-for-science lead choosing among nature-only modeling, expert-trace collection, closed-loop R&D, and lab instrumentation/expert grading.
   hidden_states:
   - index: 0
-    name: Nature-only modeling
-    meaning: Model predicts natural objects such as proteins, materials, or cells but lacks expert R&D process knowledge, leaving slow physical experiments as the bottleneck.
+    gnn_name: s_capability
+    name: R&D model capability
+    size: 3
+    levels:
+    - nature_only
+    - trace_apprentice
+    - closed_loop
+    meaning: Whether the model is nature-only, a trace-trained R&D apprentice, or a closed-loop R&D runner.
   - index: 1
-    name: Trace-trained R&D apprentice
-    meaning: Model has learned from long sequences of expert work and feedback and can interpret results and propose useful next steps, though the loop is not yet self-sustaining.
-  - index: 2
-    name: Closed-loop R&D runner
-    meaning: Model runs iterative R&D programs with experimental outcomes and expert grading feeding back, generating outcome gains and new mechanistic data.
+    gnn_name: s_lab_feedback
+    name: Lab feedback environment
+    size: 2
+    levels:
+    - bottlenecked_lab
+    - feedback_rich_program
+    meaning: Whether physical experiments are bottlenecked with sparse feedback or run in a feedback-rich R&D program with logged outcomes.
   observations:
   - index: 0
-    name: Physical bottleneck
-    meaning: Experiments are slow and expensive and model predictions do not yet translate into faster R&D outcomes.
+    gnn_name: o_outcome
+    name: R&D outcome readout
+    size: 3
+    levels:
+    - physical_bottleneck
+    - trace_progress
+    - outcome_gain
+    meaning: 'Observed readout: physical-experiment bottleneck, trace-trained progress, or R&D outcome gains such as fab yields or shorter drug cycles.'
   - index: 1
-    name: Trace-trained progress
-    meaning: Model shows better judgment on expert R&D sequences and uses experimental feedback effectively, though benchmarks can overstate loop capability.
-  - index: 2
-    name: R&D outcome gains
-    meaning: Measurable outcome gains such as higher semiconductor fab yields or shorter drug discovery cycles, plus new mechanistic data; can be confounded by unrelated process work.
+    gnn_name: o_instrumentation
+    name: Lab instrumentation signal
+    size: 2
+    levels:
+    - sparse_logs
+    - rich_traces
+    meaning: 'Observed instrumentation/trace stream: sparse notebook or instrument logs versus rich expert trace and outcome logs.'
   actions:
   - index: 0
     name: Model nature only
-    meaning: Train foundation models on natural-world data such as proteins, materials, and cells; traps nature-only modeling and erodes trace-trained skills, but consolidates mechanism understanding once a closed loop exists.
+    meaning: Train foundation models on natural-world data such as proteins, materials, and cells; traps nature-only work and erodes trace skills but consolidates mechanisms once a loop runs.
   - index: 1
-    name: Collect and train on expert traces
-    meaning: Gather R&D traces from electronic lab notebooks, instrument logs, and simulation records with expert grading, and train on them; costly entry move that builds the apprentice.
+    name: Collect expert traces
+    meaning: Gather expert R&D traces from notebooks, instrument logs, and simulation records with expert grading and train on them.
   - index: 2
     name: Run closed-loop R&D
-    meaning: Deploy the model in iterative R&D programs and feed experimental outcomes back into training; converts a trace-trained apprentice into a closed-loop runner but stalls without process knowledge and erodes if repeated without new modeling.
-  preference: 'C = (-2.3, 0.25, 2.4) favors R&D outcome gains: o[2] (R&D outcome gains) is most preferred, o[1] (trace-trained progress) next, and o[0] (physical bottleneck) least preferred.'
-  dynamics: B encodes a sequence with a consolidation reversal. Modeling nature only u[0] traps nature-only s[0] (next s0=0.84, s1=0.10, s2=0.06), erodes trace training from s[1] (s0=0.36, s1=0.44, s2=0.20), but consolidates closed-loop s[2] by converting fresh loop outcomes into physical mechanism understanding (s2=0.66, s1=0.24, s0=0.10). Collecting expert traces u[1] opens s[0] toward s[1] (s1=0.64, s0=0.22, s2=0.14), sustains s[1] (s1=0.64, s2=0.28, s0=0.08), and harvests traces from s[2] while cooling the loop (s2=0.42, s1=0.48, s0=0.10). Closed-loop R&D u[2] stalls from s[0] (s0=0.72, s1=0.20, s2=0.08), converts s[1] strongly to s[2] (s2=0.78, s1=0.16, s0=0.06), and erodes s[2] when repeated without new hypotheses or modeling (s2=0.36, s1=0.50, s0=0.14).
-  prior: D = (0.56, 0.26, 0.18) starts mostly in nature-only modeling with a substantial trace-trained tail, reflecting the essay's observation that modeling nature is the default and expert R&D-trace collection has begun but remains a smaller stage.
-  key_tradeoff: Expert R&D traces are costlier to collect than natural-world data, and closed-loop R&D stalls without process knowledge or erodes without fresh mechanisms; modeling nature is a trap from the start but a consolidation move once loop outcomes generate new physical-world understanding.
+    meaning: Deploy the model in iterative R&D programs and feed experimental outcomes back into training; converts apprentices but stalls without process knowledge and erodes without new modeling.
+  - index: 3
+    name: Instrument lab and grade traces
+    meaning: Fund lab instrumentation, logging, and expert grading so feedback-rich traces accumulate and the apprentice deepens.
+  preference: C_outcome = (-2.3, 0.25, 2.4) ranks outcome_gain above trace_progress above physical_bottleneck, and C_instrumentation = (-0.6, 0.45) penalizes sparse logs and rewards rich traces; composed C sums both modality vectors.
+  dynamics: B_capability (4 action slices of 3x3) and B_lab_feedback (4 slices of 2x2) encode a sequence with consolidation and feedback dependencies. Model nature u[0] traps nature_only (0.84), erodes trace->nature (0.34), and consolidates closed_loop (0.62) while neglecting lab feedback (rich->bottlenecked 0.40); trace collection u[1] opens nature->trace (0.60) and supports feedback-rich programs (0.54); closed-loop u[2] stalls from nature (0.70), converts trace->closed (0.74), and erodes closed without new modeling (closed->trace 0.46); instrumentation u[3] deepens trace_apprentice (0.66), supports closed_loop (0.54), and builds feedback-rich programs best (bottlenecked->rich 0.76).
+  prior: D_capability = (0.56, 0.26, 0.18) starts mostly in nature-only modeling with a trace-trained tail, and D_lab_feedback = (0.70, 0.30) starts mostly bottlenecked, matching the current default and the slower physical feedback loop.
+  key_tradeoff: Expert traces and instrumentation are costlier than natural-world data and physical experiments remain slow, but closed-loop R&D stalls without process knowledge and erodes without new modeling; nature modeling traps early capability yet consolidates mechanisms once loop outcomes accumulate.
   horizon: 12
+  habit: E = (0.46, 0.26, 0.18, 0.10) over Model nature only, Collect expert traces, Run closed-loop R&D, and Instrument lab and grade traces favors familiar nature modeling while giving trace/closed-loop work meaningful but smaller habit weight.
+  custom_elements:
+  - name: Expert trace corpus
+    kind: resource
+    description: Long sequences of expert R&D work from notebooks, process logs, and simulations used to train process judgment.
+    gnn_mapping: State factor s_capability=trace_apprentice, observation o_instrumentation=rich_traces, and action u[1] Collect expert traces.
+  - name: Electronic lab notebook log
+    kind: instrument
+    description: Recorded experiments, instrument runs, interpretations, and course changes that make expert work trainable.
+    gnn_mapping: o_instrumentation sparse_logs/rich_traces and lab-feedback transitions in B_lab_feedback.
+  - name: Expert grading queue
+    kind: feedback
+    description: Human expert grading of model-proposed R&D steps that expands usable training data and feedback signal.
+    gnn_mapping: Action u[3] Instrument lab and grade traces improving B_lab_feedback and B_capability slices.
+  - name: Physical experiment bottleneck
+    kind: constraint
+    description: Slow, expensive experiments limit how much data can be collected and how quickly results can be verified.
+    gnn_mapping: State s_lab_feedback=bottlenecked_lab and o_outcome=physical_bottleneck readouts.
+  - name: Fab yield and drug-cycle endpoint
+    kind: threshold
+    description: Concrete R&D outcome gains such as higher semiconductor fab yields or shorter drug discovery cycles.
+    gnn_mapping: o_outcome=outcome_gain and C_outcome stakes (2.4).
+  - name: Scientist-science feedback loop
+    kind: feedback
+    description: More productive R&D generates data that uncovers mechanisms and deepens physical-world models, while better models accelerate R&D.
+    gnn_mapping: Joint closed_loop + feedback_rich_program states, B_capability u[2]/u[0] consolidation, and B_lab_feedback transitions.
 active_inference:
-  inference_problem: 'An R&D platform lead sees only noisy signs of how far the platform has climbed from modeling nature (s[0]) to a trace-trained apprentice (s[1]) to a closed-loop R&D runner (s[2]). Physical-experiment bottlenecks, trace-trained progress, and outcome gains such as fab yields or shorter drug cycles are imperfect clues: outcome gains can be confounded in s[0] (0.28), trace progress is noisy in every state (0.18/0.54/0.40), and even a closed-loop runner still hits physical bottlenecks (0.16) with only 0.44 outcome gains.'
-  epistemic_value: Trace collection, closed-loop experiments, and nature modeling produce different predicted outcome mixtures; expert traces and experimental feedback can separate process capability from benchmark progress, while confounded outcome gains and persistent physical bottlenecks keep all states uncertain. Exact information-gain rankings are recomputed from these matrices in evidence rather than assumed here.
-  pragmatic_value: C = (-2.3, 0.25, 2.4) prefers R&D outcome gains o[2] over trace-trained progress o[1] over the physical bottleneck o[0]. Collecting and training on expert traces u[1] is the pragmatic entry move from nature-only s[0], closed-loop R&D u[2] is the pragmatic conversion move from s[1] to s[2], and nature-only modeling u[0] is the pragmatic consolidation move from s[2]; the habit prior E = (0.48, 0.28, 0.24) still tilts toward the familiar nature-modeling default but gives trace collection and closed-loop exploration meaningful weight.
-  policy_reading: The intended investment path is traces first, then closed-loop runs, then nature-modeling consolidation at s[2], falling back to trace collection if capability decays; premature closed-loop R&D from s0 or repeated closed-loop runs without mechanism consolidation are the diagnostic failure modes. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M14.json and the manuscript table.
+  inference_problem: The R&D lead must infer the joint state of s_capability (nature_only, trace_apprentice, closed_loop) and s_lab_feedback (bottlenecked_lab, feedback_rich_program) from o_outcome (physical_bottleneck, trace_progress, outcome_gain) and o_instrumentation (sparse_logs, rich_traces). Outcome gains can be confounded in nature-only states, and even closed-loop runners hit bottlenecks when feedback is poor.
+  epistemic_value: 'Trace collection, lab instrumentation, and closed-loop runs produce different factor mixtures: instrumentation probes lab feedback and trace richness, trace collection separates apprentice capability, and closed-loop trials test conversion when feedback is rich. Exact modality information gain is recomputed from the factored matrices in evidence rather than assumed.'
+  pragmatic_value: C_outcome = (-2.3, 0.25, 2.4) and C_instrumentation = (-0.6, 0.45) reward outcome gains and rich traces while penalizing bottlenecks and sparse logs. Trace collection is pragmatic from nature-only capability, instrumentation builds the feedback environment, closed-loop runs convert trace_apprentice when feedback is rich, and nature modeling consolidates closed_loop; E = (0.46, 0.26, 0.18, 0.10) favors nature modeling.
+  policy_reading: The intended investment path builds lab instrumentation and expert traces first, runs closed-loop R&D when apprentice capability and feedback are credible, and consolidates mechanisms with nature modeling once loops generate new data, falling back to trace collection if capability decays. Premature closed-loop R&D from nature-only or repeated loops without feedback are diagnostic failures; exact seed traces and worked values are generated in evidence/worked_examples/M14.json and the manuscript table.
 scholarship:
-  source_grounding: 'Formalizes Lisha Li''s argument to model the scientist, not just the science: AI for science has focused on modeling nature such as proteins, materials, and cells, but that path is bottlenecked by slow, expensive experiments that limit data collection and verification. The complementary path is to collect traces of how expert scientists work through long iterative R&D programs, from advanced manufacturing to drug development, using simulations, experiments, interpretations, and reasons for changing course recorded in electronic lab notebooks, process and instrument logs, and simulation records. Like coding, gains should come from training on long expert-work sequences with experimental outcomes as direct feedback and expert grading expanding usable data; 2027 payoff would appear as higher semiconductor fab yields and shorter drug discovery cycles, with more productive R&D feeding physical-world understanding. The model abstracts data-collection cost, grading protocols,
-    and lab modalities into a three-stage investment problem.'
+  source_grounding: 'Formalizes Lisha Li''s argument to model the scientist, not just the science: AI for science has focused on modeling nature such as proteins, materials, and cells, but that path is bottlenecked by slow, expensive experiments limiting data and verification. The complementary path collects traces of how expert scientists work through long iterative R&D programs, from advanced manufacturing to drug development, using simulations, experiments, interpretations, and reasons for changing course recorded in electronic lab notebooks, process and instrument logs, and simulation records. Like coding, training on long expert-work sequences with experimental outcomes as direct feedback and expert grading expanding usable data should improve R&D, showing up in fab yields and shorter drug cycles and creating a feedback loop where more productive R&D deepens physical understanding. The factored model separates model capability from lab feedback richness and abstracts specific architectures,
+    data costs, and lab modalities.'
   modeling_choices:
-  - 'Decision maker: an R&D platform or AI-for-science lead allocating investment among modeling nature, collecting and training on expert traces, and running closed-loop R&D, matching the essay''s strategic choice between nature modeling and scientist modeling.'
-  - 'States s[0..2]: nature-only modeling, trace-trained R&D apprentice, and closed-loop R&D runner, because the essay describes a progression from benchmark/nature models to process-aware models to feedback-running R&D systems.'
-  - 'Observations o[0..2]: physical-experiment bottleneck, trace-trained progress, and R&D outcome gains such as fab yields or shorter drug cycles, the essay''s own categories of signal.'
-  - 'Actions u[0..2]: model nature only, collect/train on expert traces, and run closed-loop R&D, covering the complementary investments while leaving specific architectures and lab automation implicit.'
-  - 'Preference and priors: C ranks outcome gains above trace progress above bottleneck; D starts mostly nature-only with a trace-trained tail; E tilts toward nature modeling but now gives trace collection and closed-loop exploration meaningful weight rather than a pure status-quo habit.'
-  - 'Horizon 12: long enough for trace collection, closed-loop conversion, and consolidation to sequence while remaining a coarse investment-stage model.'
+  - Decision maker is an R&D platform or AI-for-science lead choosing among nature modeling, expert-trace collection, closed-loop R&D, and lab instrumentation/expert grading.
+  - State factors separate s_capability (nature_only, trace_apprentice, closed_loop) from s_lab_feedback (bottlenecked_lab, feedback_rich_program), because the same model capability performs differently when experimental feedback is slow or rich.
+  - Observation modalities separate o_outcome (physical_bottleneck, trace_progress, outcome_gain) from o_instrumentation (sparse_logs, rich_traces), because outcome gains can be confounded while log richness is a different noisy signal.
+  - Four actions cover the essay's nature-modeling, trace-collection, closed-loop, and expert-grading/instrumentation mechanisms.
+  - C_outcome and C_instrumentation reward outcome gains and rich traces; D_capability starts nature-only and D_lab_feedback bottlenecked; E favors nature modeling; horizon 12 lets trace, instrumentation, and loop effects sequence.
+  - Factoring capability from lab feedback makes explicit why closed-loop R&D needs both process knowledge and feedback-rich experiments, and why instrumentation is a distinct investment; it remains a coarse stage model.
   parameter_rationale:
-  - 'A is an authored illustrative likelihood: outcome gains are heavily confounded in s0 (o[2] 0.28 vs o[1] 0.18), trace progress is noisy across states (0.18/0.54/0.40), even a closed-loop runner hits physical bottlenecks (o[0] 0.16 in s2), and confirmed outcome gains appear at o[2] 0.44; these are qualitative noise priors, never fitted estimates.'
-  - 'B encodes a sequence with a reversal: trace collection opens s0 to s1, closed-loop R&D converts s1 to s2 but stalls from s0 and erodes s2 without new hypotheses, while nature-only modeling traps s0, erodes trace capability from s1, and consolidates s2 by turning loop outcomes into mechanistic understanding.'
-  - C = (-2.3, 0.25, 2.4), D = (0.56, 0.26, 0.18), and E = (0.48, 0.28, 0.24) are authored stakes and priors for lab bottlenecks, the current default mix, and realistic actor enthusiasm, not estimated ROI or fitted behavioral weights.
-  - 'The observation confounding and consolidation reversal are deliberately illustrative: they encode claims about physical bottlenecks and feedback loops, not econometric estimates of R&D productivity.'
+  - 'A_outcome and A_instrumentation are authored illustrative priors, never fitted estimates: outcome gains are confounded at 0.10-0.14 in nature-only states, closed_loop/feedback_rich reaches 0.76 outcome gains, while closed_loop/bottlenecked drops to 0.32.'
+  - 'B_capability and B_lab_feedback encode mechanisms: nature modeling traps nature_only 0.84 but consolidates closed_loop 0.62; trace collection opens nature->trace 0.60; closed-loop converts trace->closed 0.74 but stalls from nature 0.70 and erodes closed->trace 0.46; instrumentation builds feedback-rich programs 0.76 and deepens trace 0.66.'
+  - C_outcome = (-2.3, 0.25, 2.4) and C_instrumentation = (-0.6, 0.45) are authored stakes reflecting bottleneck costs and outcome/trace value, not measured ROI.
+  - D_capability = (0.56, 0.26, 0.18), D_lab_feedback = (0.70, 0.30), and E = (0.46, 0.26, 0.18, 0.10) are authored starting and habit priors, not fitted lab-productivity distributions; all numbers are qualitative illustrations.
   empirical_anchors:
-  - Volume, coverage, and expert-graded quality of R&D traces collected from electronic lab notebooks, instrument logs, and simulation records.
-  - Model performance on held-out expert R&D task sequences and whether trace-trained models outperform nature-only baselines on interpretation and next-step judgment.
-  - Downstream outcomes such as semiconductor fab yield, drug discovery cycle time, experiment success rates, and how often experimental feedback changes the next proposed step.
-  - Cost and time to collect traces and expert grades, plus whether closed-loop programs generate new mechanistic datasets that improve physical-world prediction.
+  - Volume, coverage, and expert-graded quality of traces collected from electronic lab notebooks, instrument logs, and simulation records, and richness of feedback logs.
+  - Held-out expert R&D task performance and whether trace-trained models outperform nature-only baselines on interpretation and next-step judgment.
+  - Downstream outcomes such as semiconductor fab yield, drug discovery cycle time, experiment success rates, and whether experimental feedback changes the next proposed step.
+  - Cost/time of trace collection and expert grading, and whether closed-loop programs produce new mechanistic datasets improving physical-world prediction.
   rival_explanations:
-  - Scaling nature models, active learning, or domain simulators with better experiment design could capture most R&D gains without modeling scientist process traces; the model cannot separate process-trace value from generic model scale.
-  - Gains in fab yield or drug timelines may come from lab automation, robotics, or improved assays rather than better expert judgment models; physical bottlenecks and automation are compressed into observation noise and transitions.
-  - Expert traces may be too sparse, proprietary, or biased by how experts document work; the model assumes traces capture usable judgment once collected and does not model missing-data bias.
-  - Closed-loop degradation in s2 may reflect organizational habits or incentive misalignment rather than a need for nature-modeling consolidation; the B reversal is one interpretation of the feedback loop.
-  policy_reading: For research institutions and AI-for-science funders, the model implies investing in the unglamorous infrastructure of expert-trace capture, expert grading, and experimental feedback loops, sequencing trace collection before closed-loop deployment and using nature modeling to consolidate mechanisms once loop outcomes accumulate. It also implies not mistaking confounded outcome gains or benchmark progress for genuine R&D capability, and not letting a nature-only default persist indefinitely. These implications break down when proprietary data cannot be shared, when experiments are too slow for closed-loop iteration, or when expert work is too tacit to log; the POMDP is an investment heuristic, not a productivity forecast.
+  - Scaling nature models, active learning, or domain simulators with better experiment design could deliver most gains without process traces; the model cannot separate trace value from generic model scale.
+  - Fab-yield or drug-timeline gains may come from lab automation, robotics, or improved assays rather than expert-judgment models.
+  - Expert traces may be sparse, proprietary, or biased by documentation habits; the model assumes collected traces and logs contain usable judgment.
+  - Closed-loop degradation may reflect organizational habits or incentives rather than a need for nature-modeling consolidation; the B reversal is one interpretation.
+  policy_reading: For research institutions and AI-for-science funders, the factored model implies investing in unglamorous infrastructure—instrumented labs, expert-trace capture, and expert grading—before or alongside closed-loop deployment, and using nature modeling to consolidate mechanisms once loop outcomes accumulate. It also implies not mistaking confounded outcome gains or rich logs for genuine R&D capability. These implications break down when proprietary data cannot be shared, experiments are too slow for closed-loop iteration, or expert work is too tacit to log; the POMDP is an investment heuristic, not a productivity forecast.
   revision_conditions:
-  - Ablation studies showing that expert process traces add no measurable value over nature-model scaling or outcome-only feedback should shrink the role of u[1] and revise the state progression.
-  - Empirical lab studies quantifying how trace collection and expert grading change R&D outcomes, time-to-cycle, or failure rates should replace the illustrative A probabilities and C stakes.
-  - If data rights, privacy, or competitive secrecy prevent trace pooling, the model should add explicit data-access and incentive states rather than assuming trace collection is merely costly.
-  - If automation or robotic labs absorb the physical bottleneck, the s0/s1/s2 distinction and the s2 bottleneck observation should be redesigned around data quality and hypothesis generation.
+  - Ablation studies showing expert process traces add no measurable value over nature-model scaling or outcome-only feedback should shrink u[1] and revise the capability factor.
+  - Empirical lab studies quantifying how trace collection, lab instrumentation, and expert grading change R&D outcomes or cycle time should replace illustrative A/B/C values.
+  - If data rights, privacy, or competitive secrecy prevent trace pooling, add explicit data-access and incentive factors rather than assuming trace collection is merely costly.
+  - If automation or robotic labs absorb the physical bottleneck, redesign the lab_feedback factor around data quality and hypothesis generation.
 interoperability:
   consumes:
   - port: expert_rnd_trace_stream
     semantic_type: information
-    description: Observations from electronic lab notebooks, process and instrument logs, and simulation records capturing expert R&D work.
+    description: 'Observation of o_instrumentation and o_outcome: expert R&D traces from notebooks, instrument logs, and simulation records plus experimental outcome feedback.'
   - port: experimental_outcome_feedback
     semantic_type: evidence
-    description: Experimental results and expert grading that provide direct feedback on model-proposed R&D steps.
+    description: Observation of experimental results and expert grading that provide direct feedback on model-proposed R&D steps, mapped to o_outcome trace/outcome levels.
   exposes:
   - port: rnd_capability_stage
     semantic_type: capability
-    description: The inferred R&D capability stage (nature-only, trace-trained, or closed-loop) that downstream lab and discovery models can consume.
+    description: Inferred capability and lab feedback states (nature-only, trace-trained, closed-loop; bottlenecked vs feedback-rich) that downstream lab and discovery models can consume.
   - port: rnd_investment_choice
     semantic_type: option
-    description: The chosen investment action (model nature, collect traces, or run closed-loop R&D) that downstream data and experiment planners can treat as an observation.
+    description: Chosen investment action among Model nature only, Collect expert traces, Run closed-loop R&D, and Instrument lab and grade traces that downstream data and experiment planners can treat as observations.
 evaluation:
   success_signal: Frontier models trained on expert R&D traces show measurable gains in running R&D programs, such as higher semiconductor fab yields or shorter drug discovery cycles, and those gains compound as experimental feedback accumulates.
   failure_signal: Models trained on R&D traces fail to outperform nature-only models on real R&D outcomes, or trace collection stays too costly and sparse to improve expert judgment.
@@ -124,7 +169,7 @@ evaluation:
   - volume and coverage of expert R&D traces collected
   - model performance on expert-graded R&D tasks
 assumptions_and_limits:
-- Platform stages, readouts, and investments here are illustrative 3x3x3 POMDP parameters designed from the essay's R&D-trace argument, not empirical estimates of lab productivity or a forecast of fab yields and drug timelines.
-- Scaling laws, data-collection costs, and experiment design are omitted; the scientist-science feedback loop appears only as the s2-consolidating u0 slice and the trace/loop transitions, not as a separate physical-world model.
-- Priors and likelihoods encode qualitative claims about trace collection, closed-loop feedback, confounded outcome gains, and bottlenecked nature modeling; they are not fitted to semiconductor, clinical, or laboratory data.
-- 'In this v5 refinement, A, B, C, D, and E are hand-set illustrative priors: outcome gains can be confounded in s0, physical bottlenecks persist in s2, and nature modeling has a specific consolidation role at s2 rather than being globally good or bad; recorded evidence covers generated rollouts and worked examples.'
+- This is an illustrative factored categorical POMDP with two state factors (3x2 joint states) and two observation modalities (3x2 joint observations); it is not an empirical forecast, not a 3x3x3 model, and not a test of the thesis.
+- Factorized transitions assume model capability and lab feedback environment evolve conditionally independently given action; real lab automation, data rights, and organizational coupling are richer.
+- Scaling laws, data-collection costs, and experiment design are compressed into four actions and two factors; the scientist-science feedback loop appears only through factor transitions and observations.
+- All A/B/C/D/E values are authored illustrative priors, not fitted semiconductor, clinical, or laboratory data; recorded evidence covers generated rollouts and worked examples.

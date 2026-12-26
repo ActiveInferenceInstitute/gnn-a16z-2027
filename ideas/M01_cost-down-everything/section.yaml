@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M01
 number: 1
 slug: cost-down-everything
@@ -17,198 +17,263 @@ source:
   excerpt: 'SpaceX taught us a lesson with Starlink: cost down matters.'
 idea_kind: prescription
 call_to_builders: false
-thesis: Hardware categories from interceptors to reactors become abundant only when builders drive unit
-  cost down aggressively, compress hardware into cheaper designs, and commit enough production volume
-  for learning curves to compound.
-request_or_prediction: Builders should question every requirement, delete parts, swap and verticalize
-  components, automate, and commit to volume so that expensive hardware categories reach low-cost, large-scale
-  production.
+thesis: Hardware categories from interceptors to reactors become abundant only when builders drive unit cost down
+  aggressively, compress hardware into cheaper designs, and commit enough production volume for learning curves
+  to compound.
+request_or_prediction: Builders should question every requirement, delete parts, swap and verticalize components,
+  automate, and commit to volume so that expensive hardware categories reach low-cost, large-scale production.
 mechanism:
-- Requirements are interrogated and nonessential parts are deleted or swapped, lowering bill-of-materials
-  cost.
+- Requirements are interrogated and nonessential parts are deleted or swapped, lowering bill-of-materials cost.
 - Vertical integration and automation remove supplier margins and labor steps from the production process.
 - Enough volume is committed for cumulative production to move down the learning curve.
 - Lower unit costs expand demand and make previously uneconomic hardware categories deployable at scale.
-bottleneck: Committing enough volume to move down the learning curve before unit costs have fallen, across
-  categories such as interceptors, motors, satellites, and reactors.
+bottleneck: Committing enough volume to move down the learning curve before unit costs have fallen, across categories
+  such as interceptors, motors, satellites, and reactors.
 gnn_model:
   name: Cost-Down Learning Curve
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: Hardware program lead choosing how aggressively to industrialize a hardware category
-    across piloting, volume commitment, and verticalization/automation.
+  model_class: factored_categorical_pomdp
+  decision_maker: Hardware program lead choosing how aggressively to industrialize a hardware category across piloting,
+    volume commitment, and verticalization/automation.
   hidden_states:
   - index: 0
-    name: Early and expensive
-    meaning: Low-volume, high-unit-cost production where the learning rate is unproven; emerging cost-decline
-      readouts are frequently transient supplier or product-mix artifacts.
+    gnn_name: s_cost_stage
+    name: Cost-down stage
+    size: 3
+    levels:
+    - early_expensive
+    - scaling_proven
+    - mature_low_cost
+    meaning: Program position on the cost-down learning curve.
   - index: 1
-    name: Learning rate proven, volume scaling
-    meaning: Cumulative output has begun to show a measurable learning rate and committed volume turns
-      experience into falling unit cost, though repeated pilots without volume erode this scaling state.
-  - index: 2
-    name: Mature low-cost equilibrium
-    meaning: Verticalized and automated production at low stable unit cost supporting wide deployment;
-      low-volume tinkering erodes equilibrium and pricing or mix effects can still emit an emerging-decline
-      readout.
+    gnn_name: s_scale_and_integration
+    name: Scale and integration base
+    size: 4
+    levels:
+    - thin_outsourced
+    - thin_integrated
+    - committed_outsourced
+    - committed_integrated
+    meaning: 'Combined volume commitment and industrial integration state: thin or committed volume crossed with
+      outsourced or integrated/automated production.'
   observations:
   - index: 0
-    name: High cost pressure
-    meaning: Costs remain high and volume is too thin to reveal a durable learning curve; strongly associated
-      with s0 (0.58) but still emitted at s1 (0.30).
+    gnn_name: o_cost_readout
+    name: Cost readout
+    size: 3
+    levels:
+    - high_cost_pressure
+    - ambiguous_decline
+    - low_cost_equilibrium
+    meaning: Noisy unit-cost trajectory readout with ambiguous decline.
   - index: 1
-    name: Emerging cost decline
-    meaning: 'Deliberately ambiguous readout emitted by every stage (s0 0.36, s1 0.52, s2 0.26): it can
-      be a transient supplier/mix effect, scaling noise, or mature pricing noise.'
+    gnn_name: o_learning_signal
+    name: Learning signal
+    size: 2
+    levels:
+    - noisy_unproven
+    - measured_learning
+    meaning: Whether production experience yields a measurable learning rate.
   - index: 2
-    name: Low-cost equilibrium
-    meaning: Scale-produced low cost supporting wide deployment; strongly specific to s2 (0.68) with only
-      small s1 (0.18) and s0 (0.06) leakage.
+    gnn_name: o_supply_margin
+    name: Supply margin signal
+    size: 2
+    levels:
+    - supplier_rent_paid
+    - inhouse_margin_gain
+    meaning: Whether supplier rents or in-house integration drive margin.
   actions:
   - index: 0
-    name: Pilot small batch
-    meaning: Fund a limited pilot whose main payoff is proving whether a learning rate exists without
-      large volume commitment; cheap proof from s0, but repeated pilots without volume erode scaling from
-      s1 and equilibrium at s2.
+    name: Pilot and simplify
+    meaning: Run a small proof batch while questioning requirements and deleting/swapping parts.
   - index: 1
     name: Commit volume
-    meaning: Place a large enough order for the learning curve to work; risky capital lock-in from an
-      unproven s0 design, the scaling engine from s1, and the sustaining lever at s2.
+    meaning: Place a large enough order for cumulative learning to cut cost.
   - index: 2
-    name: Verticalize and automate
-    meaning: Bring key steps in-house and automate to remove supplier and labor cost; premature lock-in
-      from s0, partial consolidation from s1, and the lever that resolves the cost floor at s2.
-  preference: 'C = (-2.30, -0.15, 2.20) ranks o2 (low-cost equilibrium) above o1 (ambiguous emerging decline)
-    above o0 (high cost pressure): high cost pressure is heavily penalized, an ambiguous decline is still
-    mildly negative because it can be noise, and low-cost equilibrium carries the large payoff.'
-  dynamics: B encodes asymmetric cost-down mechanisms. Piloting u0 from s0 moves to s1 with 0.48 (s0 0.42,
-    s2 0.10); repeated pilots without volume commitment erode scaling from s1 (s1 0.52, s0 0.22, s2 0.26)
-    and erode equilibrium at s2 (s2 0.56, s1 0.38, s0 0.06). Committing volume u1 from s0 mostly locks
-    capital in s0 0.58 (s1 0.34, s2 0.08), from s1 carries scaling into s2 0.52 (s1 0.36), and at s2 holds
-    s2 0.68 (s1 0.26). Verticalizing/automating u2 is premature from s0 (s0 0.80), consolidates partially
-    from s1 (s2 0.34, s1 0.46), and resolves the cost floor at s2 (s2 0.78, s1 0.18).
-  prior: D = (0.58, 0.28, 0.14) starts the program mostly early and expensive with real mass on proven
-    scaling and a smaller chance of maturity; because o1 is ambiguous across stages, cost readouts update
-    the belief gradually.
-  key_tradeoff: Paying for a cheap pilot to prove the learning rate, committing volume so the learning
-    curve can work, and risking premature automation that locks an unproven design; the v5 transition
-    nuance adds that piloting without volume erodes scale and mature cost equilibrium.
+    name: Verticalize supply
+    meaning: Bring key supplier steps in-house to remove supplier margins.
+  - index: 3
+    name: Automate floor
+    meaning: Automate production steps once the design and volume base justify it.
+  preference: 'Joint preference sums modality log-preferences so a joint outcome is preferred according to the sum
+    of its modality outcomes: C_cost_readout=(-2.5, -0.15, 2.25) ranks 0:high_cost_pressure < 1:ambiguous_decline
+    < 2:low_cost_equilibrium; C_learning_signal=(-0.1, 0.45) ranks 0:noisy_unproven < 1:measured_learning; C_supply_margin=(-0.15,
+    0.4) ranks 0:supplier_rent_paid < 1:inhouse_margin_gain. Contrasts across modalities encode the stakes of the
+    situation.'
+  dynamics: 'Pilot-and-simplify proves a learning rate and simplifies the design, committing volume moves cumulative
+    output down the learning curve, verticalizing removes supplier rents, and premature automation locks in an unproven
+    design; repeated pilots without committed volume erode scale. B_cost_stage over [''early_expensive'', ''scaling_proven'',
+    ''mature_low_cost'']: u0 Pilot and simplify: early_expensive->(0.46, 0.46, 0.08), scaling_proven->(0.18, 0.56,
+    0.26), mature_low_cost->(0.06, 0.34, 0.60); u1 Commit volume: early_expensive->(0.62, 0.30, 0.08), scaling_proven->(0.08,
+    0.32, 0.60), mature_low_cost->(0.05, 0.20, 0.75); u2 Verticalize supply: early_expensive->(0.56, 0.34, 0.10),
+    scaling_proven->(0.12, 0.42, 0.46), mature_low_cost->(0.04, 0.18, 0.78); u3 Automate floor: early_expensive->(0.74,
+    0.20, 0.06), scaling_proven->(0.18, 0.46, 0.36), mature_low_cost->(0.04, 0.14, 0.82) B_scale_and_integration
+    over [''thin_outsourced'', ''thin_integrated'', ''committed_outsourced'', ''committed_integrated'']: u0 Pilot
+    and simplify: thin_outsourced->(0.77, 0.05, 0.17, 0.01), thin_integrated->(0.08, 0.74, 0.02, 0.16), committed_outsourced->(0.26,
+    0.02, 0.68, 0.04), committed_integrated->(0.03, 0.25, 0.07, 0.65); u1 Commit volume: thin_outsourced->(0.16,
+    0.02, 0.74, 0.08), thin_integrated->(0.01, 0.17, 0.06, 0.76), committed_outsourced->(0.05, 0.01, 0.85, 0.09),
+    committed_integrated->(0.00, 0.06, 0.07, 0.87); u2 Verticalize supply: thin_outsourced->(0.23, 0.63, 0.04, 0.10),
+    thin_integrated->(0.04, 0.82, 0.01, 0.13), committed_outsourced->(0.03, 0.09, 0.24, 0.64), committed_integrated->(0.01,
+    0.11, 0.04, 0.84); u3 Automate floor: thin_outsourced->(0.45, 0.45, 0.05, 0.05), thin_integrated->(0.11, 0.79,
+    0.01, 0.09), committed_outsourced->(0.05, 0.05, 0.45, 0.45), committed_integrated->(0.01, 0.09, 0.11, 0.79)'
+  prior: 'The joint prior is the product of independent factor priors (renormalized if needed): D_cost_stage=(0.55,
+    0.3, 0.15) over 0=early_expensive, 1=scaling_proven, 2=mature_low_cost; D_scale_and_integration=(0.52, 0.13,
+    0.28, 0.07) over 0=thin_outsourced, 1=thin_integrated, 2=committed_outsourced, 3=committed_integrated, representing
+    the situation''s starting point before any observations.'
+  key_tradeoff: Cheap pilot proof and design simplification versus irreversible volume commitment, supplier verticalization,
+    and automation timing; ambiguous cost-decline readouts can hide whether the learning rate is real.
   horizon: 12
+  habit: E=(0.28, 0.34, 0.2, 0.18) is a non-uniform habit prior over actions u0=Pilot and simplify, u1=Commit volume,
+    u2=Verticalize supply, u3=Automate floor. Habit leans toward volume commitment and piloting, reflecting the
+    manufacturing culture that internalized volume-led learning curves while still needing proof.
+  custom_elements:
+  - name: Learning-rate threshold
+    kind: threshold
+    description: Cumulative production volume must cross a threshold before unit cost visibly declines; below it
+      pilots look inconclusive.
+    gnn_mapping: Encoded in B_cost_stage transitions to mature_low_cost and the B_learning_signal readout.
+  - name: Delete-and-swap simplification
+    kind: action_lever
+    description: Questioning requirements and deleting or swapping components lowers bill-of-materials cost before
+      automation.
+    gnn_mapping: Maps to action u0 Pilot and simplify and its B_cost_stage/B_scale_and_integration transitions.
+  - name: Volume commitment irreversibility
+    kind: constraint
+    description: Large production orders lock capital and supplier tooling; premature volume cannot be recalled
+      cheaply if the learning rate is unproven.
+    gnn_mapping: B_scale_and_integration moves thin_volume to committed_volume under u1 while B_cost_stage u1 from
+      early_expensive retains high stay probability.
+  - name: Supplier-rent elimination
+    kind: incentive
+    description: Verticalization removes supplier margins and exposes in-house margin gains.
+    gnn_mapping: B_scale_and_integration under u2 and the B_supply_margin observation signal.
+  - name: Transient supplier/mix distortion
+    kind: observation_signal
+    description: Temporary supplier pricing or product-mix shifts can mimic a durable cost decline.
+    gnn_mapping: A_cost_readout emits ambiguous_decline across many state combinations.
+  - name: Defense cost asymmetry
+    kind: failure_mode
+    description: Expensive interceptors fired at cheap drones illustrate the strategic penalty of high unit cost.
+    gnn_mapping: Large negative C_cost_readout weight on high_cost_pressure and prior mass on early_expensive.
 active_inference:
-  inference_problem: 'The program lead never observes the learning-curve stage directly: the emerging-decline
-    readout o1 is emitted by s0 (0.36), s1 (0.52), and s2 (0.26), so an apparent decline can be a transient
-    supplier or product-mix artifact, ordinary scaling noise, or mature price noise. Belief over early/expensive,
-    proven-scaling, and mature low-cost states must be updated from repeated o0/o1/o2 readouts and action
-    effects, including the erosion caused by repeated piloting without volume commitment.'
-  epistemic_value: Because o1 is ambiguous across all three stages, distinguishing a proven learning rate
-    from an early artifact or mature pricing is informative; actions whose transitions spread probability
-    across s0/s1/s2 yield state information gain about the true stage. The pilot remains the cheap probe
-    from pure s0, while mixed beliefs may favor other levers for pragmatic reasons. Exact IG, EU, neg-EFE,
-    and t=0/t=1 worked values are generated from the committed matrices in evidence/worked_examples/M01.json
-    and evidence, not hard-coded here.
-  pragmatic_value: C = (-2.30, -0.15, 2.20) prices high cost pressure at -2.30, ambiguous emerging decline
-    at -0.15, and low-cost equilibrium at +2.20. The transition design makes piloting the expected-utility
-    leader from pure s0, volume commitment from proven scaling s1, and automation from mature s2; repeated
-    pilots from s1/s2 erode scale, so they are not a free probe. Exact numeric EU/EFE decompositions are
-    generated in evidence/worked_examples/M01.json and evidence.
-  policy_reading: 'Intended behavior is stage-contingent: pilot when s0 is strongly believed, commit volume
-    once s1 scaling is inferred, and automate at mature s2; because o1 is ambiguous, the policy may wait
-    for o0 or o2 confirmation before switching, and it should avoid repeated pilots once volume scaling
-    or maturity is believed because they erode scale. On the default seed-0 rollout the policy exercises
-    u1 and u2 rather than u0, while all five seeds 0-4 pass the recorded thresholds; the pilot optimal
-    region is narrow near pure s0. Exact traces and metrics are generated in evidence, not claimed here,
-    and this is illustrative rather than an empirical cost forecast.'
+  inference_problem: The program lead cannot directly observe cost-down stage, volume commitment, or industrial
+    integration; the emerging-decline readout in o_cost_readout is ambiguous across early, scaling, and mature states,
+    o_learning_signal confuses pilot noise with measured learning, and supplier-margin signals lag verticalization.
+    Joint belief over 12 combinations of s_cost_stage and s_scale_and_integration must be updated from three observation
+    modalities.
+  epistemic_value: Actions spread joint beliefs differently across cost-stage, volume, and integration factors;
+    pilot-and-simplify probes learning and simplifies design, commit-volume tests whether volume actually reveals
+    a learning rate, verticalize-supply exposes margin effects, and automate-floor reveals whether a mature base
+    holds. Exact IG/EU decompositions and t=0/t=1 worked values are generated from the committed matrices in evidence,
+    not hard-coded here.
+  pragmatic_value: C_cost_readout=(-2.50,-0.15,2.25), C_learning_signal=(-0.10,0.45), and C_supply_margin=(-0.15,0.40)
+    sum across modalities, so joint preference strongly values low-cost equilibrium with measured learning and in-house
+    margin gains. Priors D and habit E are illustrative; exact numeric decompositions are in generated evidence.
+  policy_reading: Contingent policy should pilot and simplify when early-expensive learning is unproven, commit
+    volume when scaling is credible, verticalize when supplier rents dominate without maturity, and automate only
+    when a mature integrated base exists; repeated piloting at scale erodes value. This is illustrative and breaks
+    down when supplier markets are flexible or strategic urgency overrides learning-curve waits. Exact seed traces
+    and metrics belong to generated evidence.
 interoperability:
   consumes:
   - port: chemical_supply_signal
     semantic_type: state
-    description: Upstream observation of component, material, or supply-chain readiness that constrains
-      production cost.
+    description: Upstream observation of component, material, or supply-chain readiness that constrains production
+      cost.
   exposes:
   - port: production_volume_commitment
     semantic_type: option
-    description: A three-level commitment signal (pilot, volume, verticalize) that downstream factory
-      and supply models can treat as an observation.
+    description: A three-level commitment signal (pilot, volume, verticalize) that downstream factory and supply
+      models can treat as an observation.
 evaluation:
-  success_signal: Unit cost falls materially as cumulative production volume rises, and the cost decline
-    unlocks demand that was previously uneconomic.
-  failure_signal: Unit costs plateau or rise despite volume commitments, or the program remains trapped
-    in small pilots without reaching a lower-cost regime.
+  success_signal: Unit cost falls materially as cumulative production volume rises, and the cost decline unlocks
+    demand that was previously uneconomic.
+  failure_signal: Unit costs plateau or rise despite volume commitments, or the program remains trapped in small
+    pilots without reaching a lower-cost regime.
   observable_metrics:
   - unit cost per unit produced
   - cumulative production volume
   - share of production steps automated or verticalized
 assumptions_and_limits:
-- This is a coarse 3x3x3 categorical POMDP that formalizes the decision structure of the essay; it is
-  not an empirical cost model or a forecast for any hardware category.
-- The model collapses distinct levers (questioning requirements, deleting parts, swapping components,
-  verticalizing, automating, and committing volume) into three actions and represents the learning curve
-  with only three hidden states.
-- Matrix entries, horizon, and all policy outcomes are hand-set illustrative priors and their consequences,
-  not estimates fitted to manufacturing data; o1 is intentionally ambiguous across stages and the v5 pilot
-  erosion is illustrative.
-- This v5.0.0 scholarship-enrichment pass makes piloting without volume erode scaling and mature equilibrium
-  and documents the rationale; all five seeds 0-4 pass the recorded criteria, though the default seed-0
-  rollout uses only u1 and u2.
-- No entropy-reduction or optimality claim is made; noise in o1 can keep posterior entropy high or make
-  it rise, and exact seed-0..seed-4 metrics belong to generated evidence rather than hand-authored text.
+- This is a coarse illustrative factored categorical POMDP (schema 2.0, 12 joint states, 12 joint observations,
+  4 actions), not a 3x3x3 model, an empirical forecast, or a test of the thesis.
+- All observation likelihoods, transition probabilities, preferences, priors, habits, and horizon values are hand-set
+  illustrative priors chosen to encode the essay's qualitative mechanisms; they are not fitted or estimated from
+  field data.
+- State factors and observation modalities are conditionally independent given the action and joint state by construction
+  (product A and B), which simplifies real-world correlations and omits detailed institutional, financial, and technical
+  constraints.
+- Simulation behavior (distinct actions, preference gain, and seed traces) diagnoses the authored matrices under
+  a horizon-1 PyMDP policy with gamma=16 and is not evidence of real-world efficacy; exact traces and metrics belong
+  to generated evidence.
+- Custom elements describe domain mechanisms narratively and map them to factors, modalities, actions, or parameters;
+  they are not extra latent variables in the numerical model.
 scholarship:
-  source_grounding: 'Formalizes Jess Leão''s cost-down prescription: Starlink terminals falling from $3,000
-    to a $599 unsubsidized price, battery-pack cost declines, the Ukraine interceptor-versus-drone cost
-    asymmetry, and the playbook of questioning requirements, deleting/swapping parts, verticalizing, automating,
-    and committing enough volume for the learning curve. It models a program lead choosing among a cheap
-    pilot, volume commitment, and verticalization/automation under ambiguous cost readouts; it abstracts
-    away specific hardware categories, supplier contracts, design-for-manufacture steps, and aggregate
-    demand feedback.'
+  source_grounding: 'Formalizes Jess Leão''s cost-down prescription: Starlink terminals falling from $3,000 to a
+    $599 unsubsidized price, battery-pack cost declines, the Ukraine interceptor-versus-drone cost asymmetry, and
+    the playbook of questioning requirements, deleting/swapping parts, verticalizing, automating, and committing
+    enough volume for the learning curve. It models a program lead choosing among a cheap pilot, volume commitment,
+    and verticalization/automation under ambiguous cost readouts; it abstracts away specific hardware categories,
+    supplier contracts, design-for-manufacture steps, and aggregate demand feedback. In v6 the model is a factored
+    categorical POMDP with state factors s_cost_stage (3 levels: early_expensive, scaling_proven, mature_low_cost),
+    s_scale_and_integration (4 levels: thin_outsourced, thin_integrated, committed_outsourced, committed_integrated),
+    observation modalities o_cost_readout (3 levels), o_learning_signal (2 levels), o_supply_margin (2 levels),
+    and actions u0=Pilot and simplify, u1=Commit volume, u2=Verticalize supply, u3=Automate floor.'
   modeling_choices:
-  - The decision maker is a hardware program lead choosing the next industrialization lever because the
-    essay is a prescription for builders and program leaders rather than a market forecast.
-  - Three hidden states compress the cost-down curve into early/expensive, proven-scaling, and mature
-    low-cost regimes, preserving the learning-curve ordering while keeping the POMDP finite and inspectable.
-  - Three observations capture high cost pressure, emerging decline, and low-cost equilibrium, with o1
-    intentionally ambiguous because supplier, mix, and pricing effects can mimic genuine learning.
-  - Actions are pilot small batch, commit volume, and verticalize/automate because they correspond to
-    the essay's proof, volume-learning, and industrial-consolidation levers.
-  - Preference ordering C treats low-cost equilibrium as strongly valuable, emerging decline as still
-    mildly negative, and high cost pressure as punitive, reflecting the asymmetric stakes of defense and
-    hardware deployment.
+  - The decision maker is a hardware program lead allocating the next industrialization move because the essay prescribes
+    a builder playbook across cost-down levers.
+  - 'Two state factors separate cost-down stage (3) and a combined scale-and-integration base (4: thin/committed
+    volume crossed with outsourced/integrated base), giving 12 joint states without exceeding the 2-factor renderer
+    limit while preserving volume/integration interactions.'
+  - Three observation modalities separate cost readout (3), learning signal (2), and supply margin (2), yielding
+    12 joint observations so ambiguous decline and supplier-margin signals can conflict.
+  - Four actions distinguish pilot-and-simplify, commit-volume, verticalize-supply, and automate-floor because the
+    essay treats design simplification, volume, verticalization, and automation as distinct levers with different
+    timing.
+  - C adds modality log-preferences with heavy cost pressure penalties, D is a product of factor priors, and E is
+    a non-uniform habit prior over four actions; the factored lens makes side effects and cross-factor readouts
+    explicit, though it omits detailed manufacturing process models.
   parameter_rationale:
-  - A is authored so o1 is emitted across all three states (0.36, 0.52, 0.26) while o0 anchors s0 (0.58)
-    and o2 anchors s2 (0.68); these are illustrative priors, not estimated probabilities.
-  - B encodes pilot proof from s0 (s1 0.48), repeated pilots eroding scaling (s1 0.52, s0 0.22, s2 0.26)
-    and mature equilibrium (s2 0.56), volume scaling s1 to s2 (0.52), and premature automation lock-in
-    at s0 (0.80); all are hand-set illustrative values.
-  - C=(-2.30,-0.15,2.20), D=(0.58,0.28,0.14), E=(0.34,0.42,0.24), and horizon 12 are hand-set illustrative
-    priors encoding heavy cost-pressure penalties, a mostly early start, and a volume-commitment habit;
-    they are never fitted numbers.
-  - The 3x3x3 lens is useful because it exposes how ambiguous decline readouts interact with irreversible
-    volume and automation commitments, but it is a coarse qualitative model rather than a manufacturing
-    cost estimate.
+  - 'Observation confusions are authored illustrative priors: o_cost_readout maps state (0, 0) to (0.71, 0.25, 0.04)
+    and state (2, 3) to (0.04, 0.19, 0.77); o_learning_signal maps state (0, 0) to (0.87, 0.13) and state (2, 3)
+    to (0.11, 0.89); o_supply_margin maps state (0, 0) to (0.88, 0.12) and state (2, 3) to (0.18, 0.82). These A
+    matrices define 3 conditionally independent modalities across 2 factors and are hand-set, never fitted or estimated
+    numbers.'
+  - 'Transition mechanisms are hand-authored: B_cost_stage action 0 sends level0->(0.46, 0.46, 0.08) and level2->(0.06,
+    0.34, 0.60), action 1 sends level0->(0.62, 0.30, 0.08) and level2->(0.05, 0.20, 0.75); B_scale_and_integration
+    action 0 sends level0->(0.77, 0.05, 0.17, 0.01) and level3->(0.03, 0.25, 0.07, 0.65), action 1 sends level0->(0.16,
+    0.02, 0.74, 0.08) and level3->(0.00, 0.06, 0.07, 0.87). Each controlled B tensor uses action slices with rows
+    next state and columns previous state and is an illustrative prior, not estimated data.'
+  - Preference stakes use C_cost_readout=(-2.5, -0.15, 2.25) C_learning_signal=(-0.1, 0.45) C_supply_margin=(-0.15,
+    0.4); D_cost_stage=(0.55, 0.3, 0.15) D_scale_and_integration=(0.52, 0.13, 0.28, 0.07); E=(0.28, 0.34, 0.2, 0.18).
+    These are authored illustrative log-preferences, priors, and habits, not fitted numbers.
+  - The factored model has 2 state factors (12 joint states), 3 observation modalities (12 joint observations),
+    4 actions, and horizon 12; the 3x3x3 flat lens is intentionally replaced to expose cross-factor mechanisms,
+    while still being an illustrative coarse model, not an empirical forecast.
   empirical_anchors:
-  - Unit cost per unit and cumulative production volume by program quarter, allowing learning-curve slopes
-    to be estimated against the model's s0/s1/s2 ordering.
-  - Bill-of-materials composition and supplier-mix changes, which could distinguish a transient o1 cost
-    decline from a durable learning-rate improvement.
-  - Capital committed to production tooling and automation, plus utilization and changeover cost, measuring
-    lock-in and reversal risks in B.
-  - Cost readout decomposition (material, labor, overhead, pricing/mix) to test how often o1 is ambiguous
-    across early, scaling, and mature stages.
+  - Unit cost per unit and cumulative production volume by program quarter, allowing learning-curve slopes to be
+    estimated against the model's s0/s1/s2 ordering.
+  - Bill-of-materials composition and supplier-mix changes, which could distinguish a transient o1 cost decline
+    from a durable learning-rate improvement.
+  - Capital committed to production tooling and automation, plus utilization and changeover cost, measuring lock-in
+    and reversal risks in B.
+  - Cost readout decomposition (material, labor, overhead, pricing/mix) to test how often o1 is ambiguous across
+    early, scaling, and mature stages.
   rival_explanations:
-  - Cost declines may be driven mainly by exogenous commodity prices or foreign supply competition rather
-    than learning-by-doing and committed volume.
-  - Vertical integration and automation may raise fixed cost and reduce flexibility so much that they
-    dominate volume learning in some hardware categories.
-  - A firm may rationally choose to buy from suppliers rather than own volume commitments, a strategy
-    the three-lever action set cannot represent.
-  policy_reading: 'The model suggests a contingent posture: use a pilot as a cheap learning-rate test
-    when early/expensive s0 is strongly believed, commit volume once scaling s1 is credible, and reserve
-    automation for mature s2 where it resolves the cost floor; because o1 can mislead and repeated pilots
-    erode scale, a program lead should demand corroborating o0/o2 evidence or staged commitments before
-    irreversible capital. This implication breaks down when learning is quick, supplier contracts are
-    flexible, or strategic defense urgency justifies paying for capacity before costs fall.'
+  - Cost declines may be driven mainly by exogenous commodity prices or foreign supply competition rather than learning-by-doing
+    and committed volume.
+  - Vertical integration and automation may raise fixed cost and reduce flexibility so much that they dominate volume
+    learning in some hardware categories.
+  - A firm may rationally choose to buy from suppliers rather than own volume commitments, a strategy the three-lever
+    action set cannot represent.
+  policy_reading: 'The model recommends a staged but non-monotone cost-down policy: probe and simplify when early-expensive,
+    commit volume once learning is credible, verticalize to capture supplier margins, and automate only at maturity.
+    It warns that ambiguous cost-decline signals and premature automation can lock in an expensive design. Implications
+    break down under flexible supplier contracting, exogenous commodity swings, or defense urgency that justifies
+    capacity before costs fall.'
   revision_conditions:
-  - If empirical cost decompositions show emerging declines are rarely informative or are explained by
-    commodity cycles, revise the A confusions and the value of pilot probes.
-  - If volume commitments fail to produce learning-curve slopes in some hardware categories, revise the
-    B scaling mechanism and the prior over learning rates.
-  - If automation often improves flexibility rather than locking in bad designs, revise the B automation
-    backfire structure and the C stakes.
+  - If empirical cost decompositions show emerging declines are rarely informative or are explained by commodity
+    cycles, revise the A confusions and the value of pilot probes.
+  - If volume commitments fail to produce learning-curve slopes in some hardware categories, revise the B scaling
+    mechanism and the prior over learning rates.
+  - If automation often improves flexibility rather than locking in bad designs, revise the B automation backfire
+    structure and the C stakes.

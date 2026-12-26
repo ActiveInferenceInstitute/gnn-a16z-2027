@@ -1,8 +1,6 @@
-# GNN Model: Coordination-Aware Change Agent
-
 ## GNNSection
 
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
 
@@ -14,148 +12,141 @@ Coordination-Aware Change Agent
 
 ## ModelAnnotation
 
-A compact categorical Active Inference model of Anish Acharya's thesis that human coordination becomes a model capability, in which the decision maker is an enterprise change agent—a model pursuing a long-horizon reorganization—choosing how to enlist humans and diffuse change. Hidden state s[0] is coordination blocked, s[1] is human coordination in progress, and s[2] is coordination unlocked and diffusing; observations o[0] are stalled and misaligned, o[1] is responsive engagement, and o[2] is aligned adoption. Actions u[0] phone the human with authority who can change incentives, comp, or access, u[1] request access and set up meetings with stakeholders, and u[2] parallelize outreach as a tireless swarm across teams. Responsive meetings are deliberately a weak signal that appears in all three states (o[1] 0.24/0.52/0.22 across s0/s1/s2), and diffusing organizations still produce stalled readouts (o[0] 0.16 in s2) when credit disputes or attention fade reopen conflict, so the agent cannot treat polite engagement or apparent progress as proof that authority and incentives have shifted; it must infer whether comp-plan or credit conflicts still block change. The log-preference vector C = (-2.2, 0.15, 2.35) orders aligned adoption above responsive engagement above stalled misalignment, the prior D = (0.54, 0.30, 0.16) starts mostly blocked with residual uncertainty, and the habit prior E = (0.36, 0.42, 0.22) over-weights familiar access requests and meetings over swarm diffusion; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A factored categorical Active Inference model of Anish Acharya's thesis that human coordination becomes a model capability, in which the decision maker is an enterprise change agent pursuing a long-horizon reorganization. State factor s_coordination has levels blocked, human_brokered, and diffusing, coupled with incentive factor s_incentive (misaligned/aligned) so adoption can fail even when meetings happen. Observation modality o_progress reports stalled, responsive, or adopting signals while o_access reports denied or granted authority/access across all state combinations; responsive meetings are deliberately weak evidence and diffusing organizations can still produce stalled readouts when credit disputes reopen. Actions are u[0] Phone authority (comp-plan and access escalation), u[1] Build coalition (access requests and meetings), and u[2] Swarm diffusion (parallel outreach). Log-preferences C_progress = (-2.2, 0.15, 2.35) and C_access = (-0.5, 0.4) reward aligned adoption plus granted access, while prior D_coordination = (0.60, 0.26, 0.14), D_incentive = (0.72, 0.28), and habit E = (0.38, 0.42, 0.20) start mostly blocked and misaligned with a preference for familiar coalition meetings; this is an illustrative factored categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]     # Transition tensor: [action u[0..2], next state s'[0..2], previous state s[0..2]]
-C[3,type=float]         # Log-preference over observations: o[0]=stalled and misaligned: refusals, conflicting metrics, or credit disputes, o[1]=responsive engagement: reply, scheduled meeting, or polite negotiation (weak evidence), o[2]=aligned adoption: decision enacted and change spreading
-D[3,1,type=float]       # Prior over initial hidden states: s[0]=coordination blocked by misaligned incentives, credit disputes, or missing authority, s[1]=human coordination in progress: meetings, access requests, or persuasion under way, s[2]=coordination unlocked and diffusing across teams
-E[3,type=float]         # Habit prior over actions: u[0]=phone or escalate to the human with authority to change comp, policy, or access, u[1]=request access, set up meetings, and persuade stakeholders, u[2]=parallelize outreach across teams as a tireless swarm
-s[3,1,type=float]       # Current hidden-state belief over s[0]=coordination blocked by misaligned incentives, credit disputes, or missing authority, s[1]=human coordination in progress: meetings, access requests, or persuasion under way, s[2]=coordination unlocked and diffusing across teams
-s_prime[3,1,type=float] # Next hidden-state belief over s'[0..2] with the same state meanings
-o[3,1,type=int]         # Observation: o[0]=stalled and misaligned: refusals, conflicting metrics, or credit disputes, o[1]=responsive engagement: reply, scheduled meeting, or polite negotiation (weak evidence), o[2]=aligned adoption: decision enacted and change spreading
-u[1,type=int]           # Chosen action index: u[0]=phone or escalate to the human with authority to change comp, policy, or access, u[1]=request access, set up meetings, and persuade stakeholders, u[2]=parallelize outreach across teams as a tireless swarm
-π[3,type=float]         # Policy over the three actions u[0..2]
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_coordination[3,1,type=float]
+s_incentive[2,1,type=float]
+o_progress[3,1,type=int]
+o_access[2,1,type=int]
+u[3,1,type=int]
+A_progress[3,3,2,type=float]
+A_access[2,3,2,type=float]
+B_coordination[3,3,3,type=float]
+B_incentive[3,2,2,type=float]
+C_progress[3,type=float]
+C_access[2,type=float]
+D_coordination[3,type=float]
+D_incentive[2,type=float]
+E[3,type=float]
 
 ## Connections
 
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_coordination>s_coordination
+(s_coordination,u)>B_coordination
+B_coordination>s_coordination
+D_incentive>s_incentive
+(s_incentive,u)>B_incentive
+B_incentive>s_incentive
+(s_coordination,s_incentive)>A_progress
+A_progress>o_progress
+C_progress>o_progress
+(s_coordination,s_incentive)>A_access
+A_access>o_access
+C_access>o_access
 
 ## InitialParameterization
 
-# A: P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
-# o[0]=stalled and misaligned, o[1]=responsive engagement, o[2]=aligned adoption.
-# Responsive engagement is nearly uninformative (0.24/0.52/0.22 across s0/s1/s2):
-# polite replies and meetings happen while authority is still blocked and continue during
-# diffusion. Negotiation friction produces stalled readouts in s1 (0.28) and adoption leaks
-# early (0.20), while diffusing s2 still shows stalled readouts when credit disputes reopen
-# (o[0] 0.16) and aligned adoption remains rare in s0 (0.04).
-A={
-  (0.72, 0.28, 0.16),
-  (0.24, 0.52, 0.22),
-  (0.04, 0.20, 0.62)
+# A_progress[outcome, s_coordination, s_incentive]: observations axis first, then all state factors in declaration order; every outcome distribution over axis 0 sums to 1.
+# Domain reading: Outcome stalled dominates blocked coordination (0.72/0.56 across incentive levels), responsive peaks when brokered (0.52/0.46), and adopting peaks only when diffusing with aligned incentives (0.74), while misaligned diffusion still leaks stalled readouts (0.26).
+A_progress={
+ ((0.720, 0.560), (0.340, 0.180), (0.260, 0.060)),
+ ((0.240, 0.360), (0.520, 0.460), (0.360, 0.200)),
+ ((0.040, 0.080), (0.140, 0.360), (0.380, 0.740))
 }
 
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s'[0..2] and columns are previous states s[0..2]; every column sums to 1.
-# s[0]=coordination blocked, s[1]=human coordination in progress, s[2]=coordination unlocked and diffusing.
-# u[0] phone the human with authority: authority escalation unlocks blocked s0 (s1 0.50, s2 0.34),
-#   accelerates s1 toward s2 (0.46), but interrupts diffusion from s2 and reopens credit/attention
-#   disputes (s0 0.20, s1 0.38, s2 0.42).
-# u[1] request access and set up meetings: coalition-building is slow from blocked s0 (s0 0.56),
-#   is the strongest alignment route from s1 (s2 0.58), and meeting overhead re-litigates diffusion
-#   from s2 (s0 0.24, s1 0.36, s2 0.40).
-# u[2] parallelize outreach as a swarm: without authority alignment it hits organizational antibodies
-#   from blocked s0 (s0 0.64, s1 0.22, s2 0.14), amplifies momentum from s1 (s2 0.46), and best
-#   sustains diffusion from s2 (0.46) though attention fade and credit disputes drift it back.
-B={
-  ( (0.16, 0.12, 0.20),
-    (0.50, 0.42, 0.38),
-    (0.34, 0.46, 0.42) ),
-  ( (0.56, 0.08, 0.24),
-    (0.34, 0.34, 0.36),
-    (0.10, 0.58, 0.40) ),
-  ( (0.64, 0.16, 0.18),
-    (0.22, 0.38, 0.36),
-    (0.14, 0.46, 0.46) )
+# A_access[outcome, s_coordination, s_incentive]: observations axis first, then all state factors in declaration order; every outcome distribution over axis 0 sums to 1.
+# Domain reading: Denied is frequent when blocked and misaligned (0.86) while granted is frequent only under aligned diffusion (0.88); access is an asymmetric noisy signal because swapped alignment or brokering can grant access before true adoption (0.50-0.58) and aligned blocked work is still denied 0.68.
+A_access={
+ ((0.860, 0.680), (0.500, 0.260), (0.420, 0.120)),
+ ((0.140, 0.320), (0.500, 0.740), (0.580, 0.880))
 }
 
-# C: log preferences over observations; o[0] < o[1] < o[2].
-C={(-2.20, 0.15, 2.35)}
+# B_coordination[action, next_state, previous_state]: action slices outer, rows next, columns previous; each column sums to 1 per action. Levels: blocked, human_brokered, diffusing.
+# Domain reading: Action u[0] Phone authority unlocks blocked states strongly (s1=0.54, s2=0.22) but interrupts diffusing work (s0=0.14); u[1] Build coalition is slow from blocked (s0=0.52) and strongest brokered-to-diffusing (s2=0.58); u[2] Swarm diffusion backfires from blocked (s0=0.58) and best sustains diffusion (s2=0.72).
+B_coordination={
+ ((0.240, 0.100, 0.140),(0.540, 0.420, 0.380),(0.220, 0.480, 0.480)),
+ ((0.520, 0.080, 0.180),(0.380, 0.340, 0.360),(0.100, 0.580, 0.460)),
+ ((0.580, 0.120, 0.080),(0.260, 0.320, 0.200),(0.160, 0.560, 0.720))
+}
 
-# D: prior over initial hidden states; sums to 1 and matches the situation's starting point.
-D={(0.54, 0.30, 0.16)}
+# B_incentive[action, next_state, previous_state]: action slices outer, rows next, columns previous; each column sums to 1 per action. Levels: misaligned, aligned.
+# Domain reading: Action u[0] Phone authority aligns misaligned incentives most strongly (0.64, vs 0.46 for coalition and 0.42 for swarm), reflecting that only the human with authority can change comp or credit rules; coalition reinforces aligned incentives (0.88) while swarm outreach from misaligned incentives can entrench them (0.42 aligned).
+B_incentive={
+ ((0.360, 0.220),(0.640, 0.780)),
+ ((0.540, 0.120),(0.460, 0.880)),
+ ((0.580, 0.300),(0.420, 0.700))
+}
 
-# E: habit prior over actions; sums to 1 and encodes real actor bias.
-E={(0.36, 0.42, 0.22)}
+# C_progress[outcome] log-preferences over stalled, responsive, adopting.
+C_progress={(-2.200, 0.150, 2.350)}
+
+# C_access[outcome] log-preferences over denied, granted.
+C_access={(-0.500, 0.400)}
+
+# D_coordination[state] prior over blocked, human_brokered, diffusing.
+D_coordination={(0.600, 0.260, 0.140)}
+
+# D_incentive[state] prior over misaligned, aligned.
+D_incentive={(0.720, 0.280)}
+
+# E[action] habit prior over Phone authority, Build coalition, Swarm diffusion.
+E={(0.380, 0.420, 0.200)}
 
 ## Equations
 
-# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s) with o[0]=stalled and misaligned: refusals, conflicting metrics, or credit disputes, o[1]=responsive engagement: reply, scheduled meeting, or polite negotiation (weak evidence),
-# o[2]=aligned adoption: decision enacted and change spreading; s[0]=coordination blocked by misaligned incentives, credit disputes, or missing authority,
-# s[1]=human coordination in progress: meetings, access requests, or persuasion under way, s[2]=coordination unlocked and diffusing across teams.
-# B[u, s_next, s_prev] = P(s_next | s_prev, u) for u[0]=phone or escalate to the human with authority to change comp, policy, or access,
-# u[1]=request access, set up meetings, and persuade stakeholders, u[2]=parallelize outreach across teams as a tireless swarm.
-# Prediction: q(s') = B[u] q(s), i.e. q(s') = sum_s B[u, s', s] q(s), and q(o | u) = A q(s') = sum_{s'} A[o, s'] q(s').
-# Bayesian belief update after observation o_t (likelihood row A[o_t, :]):
-#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),
-#   equivalently q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) ).
-# Expected utility (pragmatic value):
-#   EU(u) = sum_o q(o | u) C[o] = -2.20 q(o0 | u) + 0.15 q(o1 | u) + 2.35 q(o2 | u).
-# Expected state information gain (epistemic value):
-#   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).
-# One-step negative expected free energy (PyMDP 1.0 sign convention):
-#   neg-EFE(u) = EU(u) + IG(u), where EU(u) is pragmatic and IG(u) is epistemic.
-# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.36, 0.42, 0.22)} and gamma = 16.
-# (Explicit E weighting: log E[u] is added to gamma * neg-EFE(u) before normalizing.)
-# Mechanism: phoning the right human u[0] is the escalation route out of blocked s[0];
-# requesting access and meetings u[1] is the coalition route from s[1] to s[2]; parallel swarm
-# outreach u[2] amplifies and sustains diffusion at s[2] but backfires against an unaligned s[0].
-# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M09.json and the manuscript table.
-
+# Factored categorical POMDP with joint hidden state s = (s_coordination, s_incentive) and joint observation o = (o_progress, o_access).
+# Generative factorization: P(o | s) = A_progress[o_progress | s_coordination,s_incentive] * A_access[o_access | s_coordination,s_incentive].
+# Action-conditioned transitions: P(s' | s, u) = B_coordination[s_coordination' | s_coordination, u] * B_incentive[s_incentive' | s_incentive, u].
+# Observation log-preference (additive across modalities): C(o) = C_progress[o_progress] + C_access[o_access], with C_progress = {(-2.200, 0.150, 2.350)}; C_access = {(-0.500, 0.400)}.
+# Joint belief prediction and update: q(s') = sum_s [prod_f B_f[s_f'|s_f,u]] q(s); after observing o_t, q(s_t) is proportional to [prod_m A_m[o_m | s_t]] q(s_t | u_{t-1}).
+# Expected utility (pragmatic value): EU(u) = E_{q(o|u)}[sum_m C_m[o_m]] = sum_m sum_{o_m} q(o_m | u) C_m[o_m].
+# Expected state information gain (epistemic value): IG(u) = I(S'; O) = sum_{s',o} q(s') A(o | s') log( A(o | s') / q(o | u) ).
+# One-step negative expected free energy (PyMDP 1.0 sign convention): neg-EFE(u) = EU(u) + IG(u), pragmatic EU plus epistemic IG.
+# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.380, 0.420, 0.200)} and gamma = 16.
+# Mechanism: u[0] authority escalation and u[1] coalition building jointly move s_coordination and s_incentive with side effects (calls interrupt diffusion; meetings stall from blocked starts), while u[2] swarm diffusion pays off only from brokered/aligned states and backfires against blocked/misaligned states.
+# Exact t=0/t=1 worked values and seed traces are generated in evidence/worked_examples/M09.json and the manuscript table.
 
 ## Time
 
-Time=t
 Dynamic
-Discrete
+DiscreteTime=t
 ModelTimeHorizon=12
 
 ## ActInfOntologyAnnotation
 
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_coordination=HiddenStateFactor0
+s_incentive=HiddenStateFactor1
+o_progress=ObservationModality0
+o_access=ObservationModality1
 u=Action
-t=Time
+A_progress=LikelihoodMatrixModality0
+A_access=LikelihoodMatrixModality1
+B_coordination=TransitionMatrixFactor0
+B_incentive=TransitionMatrixFactor1
+C_progress=PreferenceModality0
+C_access=PreferenceModality1
+D_coordination=PriorFactor0
+D_incentive=PriorFactor1
+E=Habit
 
 ## ModelParameters
 
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
+num_hidden_states: 6
+num_obs: 6
 num_actions: 3
+num_factors: 2
+num_modalities: 2
+num_control_factors: 1
+b_tensor_order_coordination: action_next_state_previous_state
+b_tensor_order_incentive: action_next_state_previous_state
 num_timesteps: 12
 gamma: 16.0
 
 ## Footer
 
-Coordination-Aware Change Agent v5.0.0 (scholarly enriched Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M09 (Anish Acharya, Apps: "Human coordination becomes a model capability").
-Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
+Coordination-Aware Change Agent v6.0.0 (factored categorical POMDP) - GNN representation of a16z Big Ideas 2027 idea M09; illustrative model, not an empirical forecast.
 
 ## Signature
 

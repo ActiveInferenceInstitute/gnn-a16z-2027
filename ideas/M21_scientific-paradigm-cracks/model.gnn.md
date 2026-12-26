@@ -2,7 +2,7 @@
 
 ## GNNSection
 
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
 
@@ -14,158 +14,145 @@ Anomaly-Replication Paradigm Probe
 
 ## ModelAnnotation
 
-This is a compact categorical Active Inference model of the paradigm-crack thesis in "Cracks in the scientific paradigm begin to show": the decision maker is a scientific community lead or research program director deciding how to treat an anomalous observation that current theory cannot explain. Hidden states track epistemic status: s[0] a dismissed fringe anomaly, s[1] an independently replicated result that resists explanation, and s[2] a paradigm-crack anomaly that forces theory revision and draws serious attention. Observations are noisy signals: o[0] a dismissible anomaly, o[1] replication in progress, and o[2] a firm replicated result, where fringe reports can produce noisy positive signals, failed replications can read as dismissible, and even a paradigm crack remains contested and reads as ongoing replication. Actions differ in mechanism: u[0] dismissing as fringe collapses every state toward the dismissed anomaly, u[1] independent replication is the central probe that turns fringe claims into replicated results and further replication reopens contestation at a crack, and u[2] theoretical reconciliation converts a replicated result into a paradigm crack but is speculative from fringe and can normalize or backslide an established crack. C=(-2.8, 0.35, 2.6) ranks firm replicated results above replication in progress above dismissible anomalies, D=(0.70, 0.21, 0.09) starts mostly on dismissed fringe matching the essay's current moment, E=(0.50, 0.33, 0.17) reflects paradigm-protective dismissal bias, and the intended policy replicates while fringe, seeks theory reconciliation at a replicated result, then returns to replication to sustain a contested crack; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast that a paradigm shift will occur in 2027.
+This is a custom factored categorical POMDP of the paradigm-crack thesis in "Cracks in the scientific paradigm begin to show": a scientific community lead acts on two state factors (s_epistemic_status size 3: dismissed_fringe, replicated_contested, paradigm_crack; s_evidence_context size 4 crossing single-lab or multi-lab replication depth with theory accommodated or strained) and two observation modalities (o_replication_signal size 3 and o_theory_pressure size 2). Action u chooses dismissal as fringe, independent replication, or theoretical reconciliation; A_replication_signal and A_theory_pressure encode noisy positive fringe reports and contested crack readouts, while B_epistemic_status and B_evidence_context encode dismissal collapse, replication/theory conversion, opening of contestation, and backsliding. C_replication_signal=(-1.8, 0.05, 1.5) and C_theory_pressure=(-0.6, 0.9) rank firm replicated results with unreconciled tension highest, D starts mostly dismissed with single-lab accommodated context, and E=(0.46, 0.32, 0.22) reflects dismissal bias. This is an illustrative factored categorical POMDP, not an empirical forecast or a 3x3x3 model.
 
 ## StateSpaceBlock
 
-A[3,3,type=float]       # P(o | s); rows o[0]=dismissible anomaly, o[1]=replication in progress, o[2]=firm replicated result; columns s[0]=dismissed fringe, s[1]=replicated result, s[2]=paradigm crack
-B[3,3,3,type=float]     # Transition tensor: action, next state, previous state; slices u[0]=dismiss as fringe, u[1]=independent replication, u[2]=theoretical reconciliation
-C[3,type=float]         # Log-preference over o: o[2]=firm replicated result best, o[1]=replication in progress next, o[0]=dismissible anomaly worst
-D[3,1,type=float]       # Prior over s[0]=dismissed fringe, s[1]=independently replicated result, s[2]=paradigm-crack anomaly
-E[3,type=float]         # Habit prior over u[0]=dismiss, u[1]=independent replication, u[2]=theoretical reconciliation
-s[3,1,type=float]       # Current hidden-state belief: s[0]=dismissed fringe anomaly, s[1]=independently replicated result, s[2]=paradigm-crack anomaly
-s_prime[3,1,type=float] # Next hidden-state belief: s'[0]=dismissed fringe, s'[1]=replicated result, s'[2]=paradigm crack
-o[3,1,type=int]         # Observation: o[0]=dismissible anomaly, o[1]=replication in progress, o[2]=firm replicated result
-u[1,type=int]           # Chosen action index: u[0]=dismiss as fringe, u[1]=independent replication, u[2]=theoretical reconciliation
-π[3,type=float]         # Policy over the three actions (u0, u1, u2)
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_epistemic_status[3,1,type=float]
+s_evidence_context[4,1,type=float]
+o_replication_signal[3,1,type=int]
+o_theory_pressure[2,1,type=int]
+u[3,1,type=int]
+A_replication_signal[3, 3, 4,type=float]
+A_theory_pressure[2, 3, 4,type=float]
+B_epistemic_status[3,3,3,type=float]
+B_evidence_context[3,4,4,type=float]
+C_replication_signal[3,type=float]
+C_theory_pressure[2,type=float]
+D_epistemic_status[3,type=float]
+D_evidence_context[4,type=float]
+E[3,type=float]
 
 ## Connections
 
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_epistemic_status>s_epistemic_status
+D_evidence_context>s_evidence_context
+(s_epistemic_status,u)>B_epistemic_status
+(s_evidence_context,u)>B_evidence_context
+(s_epistemic_status,s_evidence_context)>A_replication_signal
+A_replication_signal>o_replication_signal
+C_replication_signal>o_replication_signal
+(s_epistemic_status,s_evidence_context)>A_theory_pressure
+A_theory_pressure>o_theory_pressure
+C_theory_pressure>o_theory_pressure
+B_epistemic_status>s_epistemic_status
+B_evidence_context>s_evidence_context
 
 ## InitialParameterization
 
-# A: noisy readout of the anomaly's epistemic status. Rows are o[0]=dismissible
-# anomaly, o[1]=replication in progress, o[2]=firm replicated result; columns are
-# s[0]=dismissed fringe, s[1]=replicated result, s[2]=paradigm crack; every column
-# sums to 1. Asymmetric confusions: fringe reports can emit noisy positive signals
-# (o1 0.28, o2 0.14 from s0); failed or contested replication attempts read as
-# dismissible o0 0.14 from s1, while a replicated result emits firm o2 0.40 and
-# ongoing o1 0.46; an established crack remains contested, reading as ongoing
-# replication o1 0.32 while firm results o2 0.64 exist and dismissal is rare 0.04.
-A={
-  (0.58, 0.14, 0.04),
-  (0.28, 0.46, 0.32),
-  (0.14, 0.40, 0.64)
+# A_replication_signal and A_theory_pressure encode noisy epistemic readouts: fringe reports emit noisy positive signals, failed/contested replication reads dismissible, cracks remain contested as replication-in-progress, and theory pressure rises with multi-lab evidence and strained theory context. B_epistemic_status and B_evidence_context encode dismissal collapse, replication/theory conversion, contestation reopening, and backsliding. All entries are authored illustrative priors, not fitted estimates.
+# AUTO-VERIFIED MATRIX READING (numbers match InitialParameterization):
+# A_replication_signal rows are o_replication_signal outcomes ['dismissible_claim', 'replication_in_progress', 'firm_replicated_result']; columns are (s_epistemic_status, s_evidence_context) in declaration order; each column sums to 1.
+#   modal outcome by state combo: [dismissed_fringe: 0,0->dismissible_claim 0.6; 0,1->dismissible_claim 0.6; 0,2->dismissible_claim 0.56; 0,3->dismissible_claim 0.56] [replicated_contested: 1,0->replication_in_progress 0.56; 1,1->replication_in_progress 0.52; 1,2->replication_in_progress 0.48; 1,3->replication_in_progress 0.44] [paradigm_crack: 2,0->firm_replicated_result 0.56; 2,1->firm_replicated_result 0.6; 2,2->firm_replicated_result 0.68; 2,3->firm_replicated_result 0.72]
+# A_theory_pressure rows are o_theory_pressure outcomes ['domesticated_explanation', 'unreconciled_tension']; columns are (s_epistemic_status, s_evidence_context) in declaration order; each column sums to 1.
+#   modal outcome by state combo: [dismissed_fringe: 0,0->domesticated_explanation 0.88; 0,1->domesticated_explanation 0.58; 0,2->domesticated_explanation 0.76; 0,3->unreconciled_tension 0.54] [replicated_contested: 1,0->domesticated_explanation 0.68; 1,1->unreconciled_tension 0.62; 1,2->domesticated_explanation 0.56; 1,3->unreconciled_tension 0.74] [paradigm_crack: 2,0->unreconciled_tension 0.52; 2,1->unreconciled_tension 0.82; 2,2->unreconciled_tension 0.64; 2,3->unreconciled_tension 0.92]
+# B_epistemic_status rows are next s_epistemic_status levels ['dismissed_fringe', 'replicated_contested', 'paradigm_crack'], columns are previous levels, action slices outer (u0..u2); every prev column sums to 1 per action.
+#   u0 Dismiss as fringe: dismissed_fringe->dismissed_fringe 0.86; replicated_contested->dismissed_fringe 0.58; paradigm_crack->dismissed_fringe 0.46
+#   u1 Attempt independent replication: dismissed_fringe->replicated_contested 0.5; replicated_contested->paradigm_crack 0.48; paradigm_crack->replicated_contested 0.62
+#   u2 Seek theoretical reconciliation: dismissed_fringe->dismissed_fringe 0.48; replicated_contested->paradigm_crack 0.8; paradigm_crack->replicated_contested 0.48
+# B_evidence_context rows are next s_evidence_context levels ['single_lab_accommodated', 'single_lab_theory_strained', 'multi_lab_accommodated', 'multi_lab_theory_strained'], columns are previous levels, action slices outer (u0..u2); every prev column sums to 1 per action.
+#   u0 Dismiss as fringe: single_lab_accommodated->single_lab_accommodated 0.6396; single_lab_theory_strained->single_lab_accommodated 0.4592; multi_lab_accommodated->single_lab_accommodated 0.4836; multi_lab_theory_strained->single_lab_accommodated 0.3472
+#   u1 Attempt independent replication: single_lab_accommodated->multi_lab_accommodated 0.3364; single_lab_theory_strained->multi_lab_theory_strained 0.348; multi_lab_accommodated->multi_lab_accommodated 0.4524; multi_lab_theory_strained->multi_lab_theory_strained 0.468
+#   u2 Seek theoretical reconciliation: single_lab_accommodated->single_lab_accommodated 0.4176; single_lab_theory_strained->single_lab_theory_strained 0.4752; multi_lab_accommodated->single_lab_accommodated 0.3016; multi_lab_theory_strained->single_lab_theory_strained 0.3432
+# C_replication_signal over ['dismissible_claim', 'replication_in_progress', 'firm_replicated_result']: {(-1.8, 0.05, 1.5)}
+# C_theory_pressure over ['domesticated_explanation', 'unreconciled_tension']: {(-0.6, 0.9)}
+# D_epistemic_status over ['dismissed_fringe', 'replicated_contested', 'paradigm_crack']: {(0.68, 0.22, 0.1)}
+# D_evidence_context over ['single_lab_accommodated', 'single_lab_theory_strained', 'multi_lab_accommodated', 'multi_lab_theory_strained']: {(0.396, 0.264, 0.204, 0.136)}
+# E over actions Dismiss as fringe, Attempt independent replication, Seek theoretical reconciliation: {(0.46, 0.32, 0.22)}
+
+A_replication_signal={
+  ((0.6000, 0.6000, 0.5600, 0.5600), (0.2000, 0.2000, 0.1600, 0.1600), (0.0600, 0.0600, 0.0200, 0.0200)),
+  ((0.3200, 0.2800, 0.2400, 0.2000), (0.5600, 0.5200, 0.4800, 0.4400), (0.3800, 0.3400, 0.3000, 0.2600)),
+  ((0.0800, 0.1200, 0.2000, 0.2400), (0.2400, 0.2800, 0.3600, 0.4000), (0.5600, 0.6000, 0.6800, 0.7200))
 }
 
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s'[0..2] and columns are previous states s[0..2]; every
-# column sums to 1.
-# Slice u[0]=dismiss as fringe (paradigm-protective suppression): s0 stays s0 0.86;
-#   replicated s1 is dismissed back to s0 0.58 (s1 0.30, s2 0.12); established crack
-#   s2 is suppressed toward s0 0.46 (s1 0.34, s2 0.20) although physical results resist.
-# Slice u[1]=independent replication: from fringe s0 yields ongoing replication 0.50,
-#   firm results 0.16, and failed/non-replicated 0.34; from replicated s1 strengthens
-#   into crack 0.46 while staying contested 0.44 (s0 0.10); from crack s2 further
-#   replication reopens contestation (s1 0.54, s2 0.30, s0 0.16).
-# Slice u[2]=seek theoretical reconciliation: speculative from fringe (s0 0.48,
-#   s1 0.34, s2 0.18); from replicated s1 strongly crystallizes a paradigm crack
-#   (s2 0.68, s1 0.24, s0 0.08); from crack s2 reconciliation attempts backslide or
-#   domesticate the anomaly (s1 0.46, s2 0.32, s0 0.22).
-B={
-  ( (0.86, 0.58, 0.46),
-    (0.10, 0.30, 0.34),
-    (0.04, 0.12, 0.20) ),
-  ( (0.34, 0.10, 0.16),
-    (0.50, 0.44, 0.54),
-    (0.16, 0.46, 0.30) ),
-  ( (0.48, 0.08, 0.22),
-    (0.34, 0.24, 0.46),
-    (0.18, 0.68, 0.32) )
+A_theory_pressure={
+  ((0.8800, 0.5800, 0.7600, 0.4600), (0.6800, 0.3800, 0.5600, 0.2600), (0.4800, 0.1800, 0.3600, 0.0800)),
+  ((0.1200, 0.4200, 0.2400, 0.5400), (0.3200, 0.6200, 0.4400, 0.7400), (0.5200, 0.8200, 0.6400, 0.9200))
 }
 
-# C: log-preferences over observations o0 < o1 < o2 (dismissible < replication in progress < firm replicated).
-C={(-2.8, 0.35, 2.6)}
+B_epistemic_status={
+  ((0.8600, 0.5800, 0.4600), (0.1000, 0.3000, 0.3400), (0.0400, 0.1200, 0.2000)),
+  ((0.3400, 0.0800, 0.1400), (0.5000, 0.4400, 0.6200), (0.1600, 0.4800, 0.2400)),
+  ((0.4800, 0.0400, 0.2400), (0.3400, 0.1600, 0.4800), (0.1800, 0.8000, 0.2800))
+}
 
-# D: prior over initial hidden states; starts mostly dismissed as fringe, matching
-# the essay's current moment where candidate clues are dismissed.
-D={(0.70, 0.21, 0.09)}
+B_evidence_context={
+  ((0.6396, 0.4592, 0.4836, 0.3472), (0.1804, 0.3608, 0.1364, 0.2728), (0.1404, 0.1008, 0.2964, 0.2128), (0.0396, 0.0792, 0.0836, 0.1672)),
+  ((0.2436, 0.1680, 0.1276, 0.0880), (0.1764, 0.2520, 0.0924, 0.1320), (0.3364, 0.2320, 0.4524, 0.3120), (0.2436, 0.3480, 0.3276, 0.4680)),
+  ((0.4176, 0.2448, 0.3016, 0.1768), (0.3024, 0.4752, 0.2184, 0.3432), (0.1624, 0.0952, 0.2784, 0.1632), (0.1176, 0.1848, 0.2016, 0.3168))
+}
 
-# E: habit prior over actions; favors dismissing anomalies most, then replication,
-# then theoretical reconciliation.
-E={(0.50, 0.33, 0.17)}
+C_replication_signal={(-1.8000, 0.0500, 1.5000)}
+C_theory_pressure={(-0.6000, 0.9000)}
+D_epistemic_status={(0.6800, 0.2200, 0.1000)}
+D_evidence_context={(0.3960, 0.2640, 0.2040, 0.1360)}
+E={(0.4600, 0.3200, 0.2200)}
 
 ## Equations
 
-# Generative model for the anomaly-replication paradigm probe:
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s) maps s[0]=dismissed fringe, s[1]=independently replicated
-# result, s[2]=paradigm crack to o[0]=dismissible anomaly, o[1]=replication in
-# progress, o[2]=firm replicated result.
-# B[u, s', s] = P(s' | s, u) for u[0]=dismiss as fringe, u[1]=independent
-# replication, u[2]=seek theoretical reconciliation.
-# Prediction under action u: q(s') = B[u] q(s), with
-# q(s'_j) = sum_i B[u, s'_j, s_i] q(s_i); predicted observation q(o | u) = A q(s').
-# Bayesian belief update after observing o_t:
-# q(s_t) ∝ A[o_t, :] ⊙ (B[u_{t-1}] q(s_{t-1})),
-# i.e. q(s_t = j) ∝ A[o_t, j] sum_i B[u_{t-1}, j, i] q(s_{t-1} = i).
-# Pragmatic term (expected utility): EU(u) = sum_o q(o | u) C[o]
-# = -2.8 q(o0 | u) + 0.35 q(o1 | u) + 2.6 q(o2 | u), with C = (-2.8, 0.35, 2.6).
-# Epistemic term (expected state information gain): IG(u) = I(S'; O)
-# = sum_{s',o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).
-# One-step negative expected free energy: neg-EFE(u) = EU(u) + IG(u) (PyMDP 1.0 sign convention).
-# Policy posterior: q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), with
-# E = (0.50, 0.33, 0.17) and gamma = 16.
-# Mechanism reading: pragmatic value rewards firm replicated results; epistemic
-# value rewards independent replication from fringe s0 and contested mixed beliefs,
-# while theory work crystallizes a replicated result s1 into a crack. Dismissal
-# collapses toward the least-preferred observation; further replication reopens
-# contestation at s2 while theory work from s2 can backslide or domesticate.
-# Exact t=0 and t=1 worked values for this parameterization are generated in
-# evidence/worked_examples/M21.json and the manuscript table; no hand-copied
-# numerics are asserted here.
+# Factored categorical POMDP for Anomaly-Replication Paradigm Probe (idea M21):
+# Joint hidden state s = (s_epistemic_status, s_evidence_context) with 12 joint states; joint observation o = (o_replication_signal, o_theory_pressure) with 6 joint observations.
+# Observation likelihood: P(o | s) = A_replication_signal[o_replication_signal | s_epistemic_status, s_evidence_context] * A_theory_pressure[o_theory_pressure | s_epistemic_status, s_evidence_context] (modalities conditionally independent given the two state factors).
+# Transition model: P(s' | s, u) = B_epistemic_status[s_epistemic_status' | s_epistemic_status, u] * B_evidence_context[s_evidence_context' | s_evidence_context, u].
+# Preference: C(o) = C_replication_signal[o_replication_signal] + C_theory_pressure[o_theory_pressure]; EU(u) = sum_o q(o | u) C(o).
+# Bayesian belief update after observing o_t: q(s_t) ∝ P(o_t | s_t) sum_{s_{t-1}} P(s_t | s_{t-1}, u_{t-1}) q(s_{t-1}).
+# Epistemic term (expected state information gain): IG(u) = I(S'; O) = sum_{s',o} q(s' | u) P(o | s') log(P(o | s') / q(o | u)).
+# One-step negative expected free energy (PyMDP 1.0 convention): neg-EFE(u) = EU(u) + IG(u).
+# Policy posterior: q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)), with E = {(0.46, 0.32, 0.22)} and gamma = 16.
+# Mechanism reading: Pragmatic value rewards firm replicated results and unreconciled theory pressure; epistemic value rewards independent replication from dismissed fringe and theory work that tests whether replicated results resist explanation. Dismissal collapses toward the least-preferred observation; further replication reopens contestation at a crack while theory work can domesticate it.
+# Exact t=0 and t=1 worked values for this parameterization are generated in evidence/worked_examples/M21.json and the manuscript table; no hand-copied numerics are asserted here.
 
 ## Time
 
-Time=t
 Dynamic
-Discrete
+DiscreteTime=t
 ModelTimeHorizon=20
 
 ## ActInfOntologyAnnotation
 
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_epistemic_status=HiddenStateFactor0
+s_evidence_context=HiddenStateFactor1
+o_replication_signal=ObservationModality0
+o_theory_pressure=ObservationModality1
 u=Action
-t=Time
+A_replication_signal=LikelihoodMatrixModality0
+A_theory_pressure=LikelihoodMatrixModality1
+B_epistemic_status=TransitionMatrixFactor0
+B_evidence_context=TransitionMatrixFactor1
+C_replication_signal=PreferenceModality0
+C_theory_pressure=PreferenceModality1
+D_epistemic_status=PriorFactor0
+D_evidence_context=PriorFactor1
+E=Habit
 
 ## ModelParameters
 
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
+num_hidden_states: 12
+num_obs: 6
 num_actions: 3
+num_factors: 2
+num_modalities: 2
+num_control_factors: 1
+b_tensor_order_epistemic_status: action_next_state_previous_state
+b_tensor_order_evidence_context: action_next_state_previous_state
 num_timesteps: 20
 gamma: 16.0
 
 ## Footer
 
-Anomaly-Replication Paradigm Probe v5 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M21 (Tom Hollands: "Cracks in the scientific paradigm begin to show").
-Redesigned A/B/C/D/E with contested-replication observation confusions and replication/theory transition mechanisms.
-Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
+Anomaly-Replication Paradigm Probe v6 - situation-specific factored categorical POMDP of a16z Big Ideas 2027 idea M21 (Tom Hollands: "Cracks in the scientific paradigm begin to show").
+Illustrative factored categorical POMDP, not an empirical forecast.
 
 ## Signature
 

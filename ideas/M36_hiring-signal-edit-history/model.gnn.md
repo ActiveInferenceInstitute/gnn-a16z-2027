@@ -1,172 +1,149 @@
-# GNN Model: Revision-History Talent Signal
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Revision-History Talent Signal
 
 ## ModelAnnotation
-
-An illustrative 3x3x3 categorical POMDP of the revision-history thesis in “The hiring signal is in the edit history”, where a recruiter or hiring manager chooses how to evaluate a candidate when AI can produce a polished memo or prototype for anyone. Hidden state s tracks what evaluation has revealed about process: a polished output with opaque process (s0), revision behavior observed under a flawed-answer exercise (s1), or verified intervention judgment (s2); observations o are noisy readouts of the finished product only (o0), revision moves and rationale (o1), and confirmed intervention judgment (o2). Actions u are judging the finished artifact (u0), running a revision interview with a plausible AI-generated answer containing a consequential flaw (u1), and centering revision history in the hiring decision (u2); C=(-2.6, 0.5, 2.9) ranks o0 < o1 < o2, D=(0.72, 0.20, 0.08) starts mostly opaque, and E=(0.58, 0.30, 0.12) tilts toward artifact judging. Polished artifacts can mimic fluent revision rationale (A[o1|s0]=0.34), observed revisions can still read like a finished product (A[o0|s1]=0.28), and verified judgment reads sharply as confirmed judgment (A[o2|s2]=0.86) with some visible process (A[o1|s2]=0.12) and rare artifact-only misreading (A[o0|s2]=0.02); the interview surfaces behavior, centering converts it into verified judgment while repeated centering without fresh interviews calcifies, and artifact judging regresses; this is illustrative, not a validated selection instrument or empirical forecast.
+An illustrative factored categorical POMDP of the revision-history thesis in “The hiring signal is in the edit history”, where a recruiter or hiring manager chooses finished-artifact judging (u0), a revision interview (u1), or centering revision history in hiring (u2). State factors separate process visibility s_process (Opaque polished artifact, Revision behavior observed, Verified intervention judgment) from explanation depth s_explanation (Surface rationale vs Tradeoff + disconfirming evidence), giving six joint states. Observation modalities separate process evidence o_evidence (finished product only, revision moves/rationale, confirmed intervention judgment) from rationale quality o_rationale (vague justification vs tradeoff and disconfirming test stated), giving six joint observations. C_evidence=(-2.4, 0.4, 2.6), C_rationale=(-1.0, 1.2), D_process=(0.72, 0.20, 0.08), D_explanation=(0.74, 0.26), and E=(0.56, 0.31, 0.13) encode stakes, start, and habit. Polished artifacts can mimic rationale while hiding process, revision interviews surface behavior and tradeoff reasoning, and repeated centering without fresh interviews calcifies; this is an illustrative factored categorical POMDP, not a validated selection instrument or empirical forecast.
 
 ## StateSpaceBlock
-
-# Hidden states s: s[0]=polished output with opaque process, s[1]=revision behavior observed, s[2]=verified intervention judgment
-# Observations o: o[0]=finished product only, o[1]=revision moves and rationale, o[2]=intervention judgment confirmed
-# Actions u: u[0]=judge the finished artifact, u[1]=run a revision interview, u[2]=center revision history in hiring
-A[3,3,type=float]      # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]    # Transition tensor B[u, s', s]: action u[0..2], next state s'[0..2], previous state s[0..2]
-C[3,type=float]        # Log-preference vector over observations o[0..2]
-D[3,1,type=float]      # Prior over initial hidden states s[0..2]
-E[3,type=float]        # Habit prior over actions u[0..2]
-s[3,1,type=float]      # Current hidden-state belief over s[0..2]
-s_prime[3,1,type=float] # Next hidden-state belief over s[0..2]
-o[3,1,type=int]        # Observation index over o[0..2]
-u[1,type=int]          # Chosen action index over u[0..2]
-π[3,type=float]        # Policy over the three actions u[0..2]
-G[π,type=float]        # Expected free energy per policy
-t[1,type=int]          # Discrete time step
+s_process[3,1,type=float]
+s_explanation[2,1,type=float]
+o_evidence[3,1,type=int]
+o_rationale[2,1,type=int]
+u[3,1,type=int]
+A_evidence[3,3,2,type=float]
+A_rationale[2,3,2,type=float]
+B_process[3,3,3,type=float]
+B_explanation[3,2,2,type=float]
+C_evidence[3,type=float]
+C_rationale[2,type=float]
+D_process[3,type=float]
+D_explanation[2,type=float]
+E[3,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_process>s_process
+D_explanation>s_explanation
+(s_process,u)>B_process
+(s_explanation,u)>B_explanation
+(s_process,s_explanation)>A_evidence
+A_evidence>o_evidence
+C_evidence>o_evidence
+(s_process,s_explanation)>A_rationale
+A_rationale>o_rationale
+C_rationale>o_rationale
+B_process>s_process
+B_explanation>s_explanation
 
 ## InitialParameterization
+# A_evidence[process_evidence, s_process, s_explanation]: probabilities over [finished-only, revision/rationale, confirmed judgment] sum to 1 per pair. Opaque+shallow reads finished-only 0.66; opaque+deep reads rationale 0.34 and finished 0.58; observed+deep reads rationale 0.66 and confirmed 0.20; verified+deep reads confirmed judgment 0.78.
+# A_rationale[rationale_quality, s_process, s_explanation]: sums to 1 over [vague, tradeoff+disconfirming]. Shallow explanation reads vague 0.88/0.76/0.66 across process stages; deep explanation reads deep 0.58/0.76/0.92.
 
-# A: noisy readout of what evaluation has revealed about process. Columns s0/s1/s2 sum
-# to 1. A polished artifact with opaque process (s0) reads as finished product only (0.58)
-# while its fluency can mimic revision rationale (0.34) and rarely confirmed judgment (0.08).
-# Observed revision behavior (s1) reads as revision moves and rationale (0.58), with shallow
-# rationale collapsing to finished product (0.28) and some judgment leakage (0.14). Verified
-# intervention judgment (s2) reads sharply as confirmed judgment (0.86), with process still
-# visible as revision rationale (0.12) and rare artifact-only misreading (0.02).
-A={
-  (0.58, 0.28, 0.02),
-  (0.34, 0.58, 0.12),
-  (0.08, 0.14, 0.86)
+A_evidence={
+ ((0.66,0.58),(0.36,0.14),(0.24,0.04)),
+ ((0.27,0.34),(0.52,0.66),(0.42,0.18)),
+ ((0.07,0.08),(0.12,0.20),(0.34,0.78))
 }
 
-# B: stored as (action, next_state, previous_state). Rows are next states s'[0..2],
-# columns are previous states s[0..2]; every column sums to 1.
-# u0 judge the finished artifact: keeps opaque process (0.80 from s0), regresses observed
-# revisions to artifact-only (0.50 to s0, 0.36 s1), and erodes verified judgment (0.34 s0,
-# 0.44 s1, 0.22 s2).
-# u1 run a revision interview: almost always surfaces revisions from s0 (0.62 to s1, 0.16
-# to s2, 0.22 left opaque), keeps mass across observed revisions and verified judgment from
-# s1 (0.46 s1, 0.46 s2, 0.08 s0), and refreshes verification from s2 (0.44 s1, 0.46 s2, 0.10 s0).
-# u2 center revision history in hiring: stalls less from opaque process (0.52 stays s0,
-# 0.32 s1, 0.16 s2), converts observed revisions into verified judgment from s1 (0.76 to s2, 0.20 s1),
-# and repeated centering without a fresh interview calcifies/erodes from s2 (0.56 to s1,
-# 0.32 s2, 0.12 s0).
-B={
-  ( (0.80, 0.50, 0.34),
-    (0.13, 0.36, 0.44),
-    (0.07, 0.14, 0.22) ),
-  ( (0.22, 0.08, 0.10),
-    (0.62, 0.46, 0.44),
-    (0.16, 0.46, 0.46) ),
-  ( (0.52, 0.04, 0.12),
-    (0.32, 0.20, 0.56),
-    (0.16, 0.76, 0.32) )
+A_rationale={
+ ((0.88,0.42),(0.76,0.24),(0.66,0.08)),
+ ((0.12,0.58),(0.24,0.76),(0.34,0.92))
 }
 
-# C: log preferences; finished-product-only strongly penalized, revision rationale valued, confirmed intervention judgment best.
-C={(-2.60, 0.50, 2.90)}
+# B_process[u, next_process, previous_process]: action slices u0 artifact, u1 revision interview, u2 center revision history; previous columns sum to 1. u0 keeps opaque 0.82 and regresses observed/verified; u1 gives opaque→observed 0.64, observed→verified 0.48, verified retention 0.48; u2 gives observed→verified 0.78, but verified→observed 0.50 with only 0.42 staying verified.
+# B_explanation[u, next_explanation, previous_explanation]: 2x2 per action, columns sum to 1. u0 keeps shallow 0.84; u1 builds deep 0.58 from shallow and retains deep 0.84; u2 builds deep 0.46 from shallow and retains deep 0.78.
 
-# D: starts mostly on polished output with opaque process and meaningful uncertainty.
-D={(0.72, 0.20, 0.08)}
+B_process={
+ ((0.82,0.50,0.34),(0.13,0.36,0.44),(0.05,0.14,0.22)),
+ ((0.20,0.08,0.10),(0.64,0.44,0.42),(0.16,0.48,0.48)),
+ ((0.52,0.04,0.08),(0.32,0.18,0.50),(0.16,0.78,0.42))
+}
 
-# E: habit prior tilts toward judging finished artifacts.
-E={(0.58, 0.30, 0.12)}
+B_explanation={
+ ((0.84,0.50),(0.16,0.50)),
+ ((0.42,0.16),(0.58,0.84)),
+ ((0.54,0.22),(0.46,0.78))
+}
+
+# C_evidence=(−2.4, 0.4, 2.6); C_rationale=(−1.0, 1.2). Joint preference sums modalities.
+
+C_evidence={(-2.40, 0.40, 2.60)}
+
+C_rationale={(-1.00, 1.20)}
+
+# D_process=(0.72, 0.20, 0.08); D_explanation=(0.74, 0.26).
+
+D_process={(0.72, 0.20, 0.08)}
+
+D_explanation={(0.74, 0.26)}
+
+# E=(0.56, 0.31, 0.13) over artifact judging, interview, center revision history.
+
+E={(0.56, 0.31, 0.13)}
 
 ## Equations
-
-# Generative model for Revision-History Talent Signal:
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).
-# 1. Prediction of next state and observation under action u:
-#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).
-# 2. Bayesian belief update after observing o_t following action u_{t-1}:
-#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-# 3. Pragmatic value (expected utility) of action u:
-#    EU(u) = sum_o q(o | u) C[o]
-#          = -2.60 q(o0 | u) +0.50 q(o1 | u) +2.90 q(o2 | u), with C = (-2.60, 0.50, 2.90).
-# 4. Epistemic value (expected state information gain) of action u:
-#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).
-# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):
-#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,
-#    with E = (0.58, 0.30, 0.12).
+# Factored categorical POMDP for Revision-History Talent Signal:
+# Joint hidden state s = (s_process, s_explanation) with cardinalities 3 x 2 = 6;
+# joint observation o = (o_evidence, o_rationale) with cardinalities 3 x 2 = 6.
+# Likelihood factorizes across modalities:
+#   P(o | s) = A_evidence[o_evidence | s_process, s_explanation] * A_rationale[o_rationale | s_process, s_explanation]
+# Transition factorizes across state factors:
+#   P(s' | s, u) = B_process[s_process' | s_process, u] * B_explanation[s_explanation' | s_explanation, u]
+# Preference sums across modalities:
+#   C(o) = C_evidence[o_evidence] + C_rationale[o_rationale] = (-2.40,0.40,2.60)[evidence] + (-1.00,1.20)[rationale].
+# Belief update after observation o_t and previous action u_{t-1}:
+#   q(s_t) propto [prod_m A_m[o_{m,t} | s_t]] * sum_{s_{t-1}} [prod_f B_f[s_{f,t} | s_{f,t-1}, u_{t-1}]] q(s_{t-1}).
+# Expected utility, state information gain, and one-step policy posterior:
+#   EU(u) = sum_o q(o | u) C(o);  IG(u) = I(S'; O | u);
+#   neg-EFE(u) = EU(u) + IG(u);  q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)).
 #
-# Judging the finished artifact (u0) is the legacy habit: it keeps process opaque from s0
-# (0.80), regresses observed revisions to artifact-only (0.50 to s0 from s1), and erodes
-# verified judgment (0.34 s0, 0.44 s1 from s2). A revision interview (u1) surfaces revisions
-# from s0 (0.62 to s1, only 0.22 left opaque), keeps mass across observed revisions and
-# verified judgment from s1 (0.46 s1, 0.46 s2), and refreshes verification from s2 (0.44 s1,
-# 0.46 s2). Centering revision history (u2) converts observed revision behavior into verified
-# intervention judgment (0.76 to s2 from s1), stalls less from opaque process (0.52 s0, 0.32 s1,
-# 0.16 s2), and
-# calcifies/erodes from s2 under repeated centering without a fresh interview (0.56 to s1).
-# Polished artifacts can mimic fluent rationale (A[o1|s0]=0.34), while verified judgment reads
-# sharply as confirmed judgment (A[o2|s2]=0.86) with rare artifact-only misreading (A[o0|s2]=0.02).
+# Artifact judging (u0) keeps process opaque (0.82) and explanation shallow (0.84); revision interviews (u1) surface process from opaque (0.64 to observed) and deepen explanation (0.58 shallow→deep) but may leave judgment observed (0.44 observed, 0.48 verified). Centering revision history (u2) converts observed process into verified judgment (0.78) and deepens explanation (0.46), but repeated centering from verified erodes back to observed 0.50 with only 0.42 staying verified and calcifies explanation (deep→shallow 0.22). Two modalities keep process evidence separate from rationale quality; polished artifacts emit rationale 0.27–0.34 while opaque and shallow explanations read vague 0.66–0.88.
 #
-# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices
-# in evidence/worked_examples/M36.json and the manuscript worked-example table; they
-# are not hand-copied here.
+# Exact t=0 policy values and t=1 belief updates are generated from these committed factorized
+# matrices in evidence/worked_examples/M36.json and the manuscript table; they are
+# not hand-copied here.
 
 ## Time
-
 Time=t
 Dynamic
 Discrete
 ModelTimeHorizon=12
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_process=HiddenStateFactor0
+s_explanation=HiddenStateFactor1
+o_evidence=ObservationModality0
+o_rationale=ObservationModality1
 u=Action
-t=Time
+A_evidence=LikelihoodMatrixModality0
+A_rationale=LikelihoodMatrixModality1
+B_process=TransitionMatrixFactor0
+B_explanation=TransitionMatrixFactor1
+C_evidence=PreferenceModality0
+C_rationale=PreferenceModality1
+D_process=PriorFactor0
+D_explanation=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
+num_hidden_states: 6
+num_obs: 6
 num_actions: 3
+num_factors: 2
+num_modalities: 2
+num_control_factors: 1
+b_tensor_order_process: action_next_state_previous_state
+b_tensor_order_explanation: action_next_state_previous_state
 num_timesteps: 12
+gamma: 16.0
 
 ## Footer
-
-Revision-History Talent Signal v4 - GNN representation of a16z Big Ideas 2027 idea M36 (Charlie Keinath: "The hiring signal is in the edit history").
-Illustrative 3x3x3 categorical POMDP redesigned in v4 with situation-specific asymmetric likelihood, distinct action mechanisms, explicit C substitution, and state-contingent policy; not an empirical forecast.
+Revision-History Talent Signal v6 - factored categorical POMDP representation of a16z Big Ideas 2027 idea M36 (source contributors as in section.yaml). Illustrative factored model; not an empirical forecast.
 
 ## Signature
-
 pending

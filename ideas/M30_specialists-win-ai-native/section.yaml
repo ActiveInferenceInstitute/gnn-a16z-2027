@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M30
 number: 30
 slug: specialists-win-ai-native
@@ -54,103 +54,168 @@ bottleneck: >-
   true spikes matched to the narrow problem and pair them with AI to cover weaknesses.
 gnn_model:
   name: Spiky-Specialist Team Assembly
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: AI-native startup founder deciding whom to hire—a consensus generalist or a spiky specialist—and
-    how to deploy AI leverage around a specialist.
+  model_class: factored_categorical_pomdp
+  decision_maker: AI-native startup founder deciding whom to hire and how to deploy AI leverage around
+    a spiky specialist.
   hidden_states:
   - index: 0
-    name: Consensus generalist team
-    meaning: Balanced hires with no glaring weaknesses and no exceptional edge produce consensus output.
+    gnn_name: s_team
+    name: Team configuration
+    size: 3
+    levels:
+    - consensus_generalists
+    - unmanaged_spiky_hire
+    - ai_leveraged_specialists
+    meaning: How the team is composed and supported.
   - index: 1
-    name: Spiky specialist hired
-    meaning: An uncomfortably spiky specialist with towering narrow judgment and glaring weaknesses is
-      on board without AI coverage.
-  - index: 2
-    name: AI-leveraged specialist team
-    meaning: AI covers the specialist's weaknesses across surrounding work while the specialist keeps
-      a non-consensus edge, producing specialist-as-generalist performance.
+    gnn_name: s_edge_coverage
+    name: Judgment edge and AI coverage
+    size: 4
+    levels:
+    - consensus_thin
+    - consensus_broad
+    - spike_thin
+    - spike_broad
+    meaning: Cross-product of judgment edge (consensus vs non-consensus spike) and AI coverage of surrounding
+      weaknesses (thin vs broad).
   observations:
   - index: 0
-    name: Consensus output
-    meaning: Plausible but consensus-grade results with no differentiated alpha; dominant for a consensus
-      team (0.64) but a spiky hire whose weaknesses show looks consensus-grade too (0.38), while an AI-leveraged
-      team rarely looks this way (0.03).
+    gnn_name: o_output_signal
+    name: Output signal
+    size: 3
+    levels:
+    - consensus_output
+    - visible_specialist_edge
+    - specialist_generalist_outperformance
+    meaning: Observed quality and distinctiveness of team output.
   - index: 1
-    name: Specialist edge visible
-    meaning: Exceptional narrow judgment shows while surrounding weaknesses are also apparent; dominant
-      for a spiky hire (0.50), but a fluent consensus answer can look like a specialist edge (0.30) and
-      an AI-leveraged team still shows a visible spike (0.16).
-  - index: 2
-    name: Specialist-as-generalist outperformance
-    meaning: Unique non-consensus judgment plus broad AI-enabled execution beats consensus thinking; dominant
-      for an AI-leveraged specialist team (0.81), but a rare spike hit can mimic broad outperformance
-      (0.12) and consensus output rarely does (0.06).
+    gnn_name: o_coverage_signal
+    name: Coverage signal
+    size: 2
+    levels:
+    - weakness_exposed
+    - weakness_covered
+    meaning: Observed whether surrounding weaknesses are covered.
   actions:
   - index: 0
-    name: Hire a consensus generalist
-    meaning: 'Hire a consensus generalist: keeps a consensus team in place (s0->s0 = 0.80, s0->s1 = 0.14),
-      dilutes a spiky hire toward consensus (s1->s0 = 0.44, s1->s1 = 0.40, s1->s2 = 0.16), and once a
-      specialist team is AI-leveraged acts as a complementary breadth operator that sustains it (s2->s2
-      = 0.62, s2->s1 = 0.26, s2->s0 = 0.12).'
+    name: hire_consensus_generalist
+    meaning: 'Action hire_consensus_generalist acts through action slice u0: s_team: consensus_generalists->consensus_generalists
+      0.84; unmanaged_spiky_hire->consensus_generalists 0.46; ai_leveraged_specialists->ai_leveraged_specialists
+      0.60 | s_edge_coverage: consensus_thin->consensus_thin 0.62; consensus_broad->consensus_thin 0.43;
+      spike_thin->consensus_thin 0.42; spike_broad->consensus_thin 0.29.'
   - index: 1
-    name: Hire a spiky specialist
-    meaning: 'Hire a spiky specialist: moves a consensus team to an unmanaged spike (s0->s1 = 0.68, s0->s0
-      = 0.20, s0->s2 = 0.12), stacking more spikes without AI support multiplies weaknesses and coordination
-      cost (s1->s0 = 0.26, s1->s1 = 0.62, s1->s2 = 0.12), and further spiky hires sustain an AI-leveraged
-      team (s2->s2 = 0.42, s2->s1 = 0.42, s2->s0 = 0.16).'
+    name: hire_spiky_specialist
+    meaning: 'Action hire_spiky_specialist acts through action slice u1: s_team: consensus_generalists->unmanaged_spiky_hire
+      0.70; unmanaged_spiky_hire->unmanaged_spiky_hire 0.64; ai_leveraged_specialists->ai_leveraged_specialists
+      0.50 | s_edge_coverage: consensus_thin->spike_thin 0.62; consensus_broad->spike_thin 0.44; spike_thin->spike_thin
+      0.72; spike_broad->spike_thin 0.51.'
   - index: 2
-    name: Equip the specialist with AI leverage
-    meaning: 'Equip the specialist with AI leverage: on a consensus team it mostly produces plausible
-      consensus output and can homogenize the team (s0->s0 = 0.74, s0->s1 = 0.12, s0->s2 = 0.14), converts
-      a spiky hire into an AI-leveraged team (s1->s2 = 0.62, s1->s1 = 0.24, s1->s0 = 0.14) with Gell-Mann-amnesia
-      failures sending the specialist astray, and re-equipping an already leveraged team has diminishing
-      returns (s2->s2 = 0.36, s2->s1 = 0.46, s2->s0 = 0.18).'
-  preference: 'C = (-2.2, 0.6, 2.8) ranks o2 specialist-as-generalist outperformance (2.8) above o1 visible
-    specialist edge (0.6) above o0 consensus output (-2.2): non-consensus outperformance is the target,
-    a visible spike is positive but incomplete, and consensus output is penalized.'
-  dynamics: Spiky hiring (u1) moves a consensus team to a specialist hire (s0->s1 = 0.68) but stacking
-    spikes without AI support keeps or degrades the unmanaged spike state (s1->s1 = 0.62, s1->s0 = 0.26);
-    AI leverage (u2) converts a spiky hire into an AI-leveraged team (s1->s2 = 0.62) but on a consensus
-    team mostly yields consensus output (s0->s0 = 0.74) and saturates once already leveraged (s2->s2 =
-    0.36, s2->s1 = 0.46); consensus hiring (u0) dilutes an unmanaged spike (s1->s0 = 0.44) yet sustains
-    an AI-leveraged team through complementary breadth (s2->s2 = 0.62). A encodes the Gell-Mann-amnesia
-    confusion that consensus output can look like specialist edge (0.30) and that a spiky hire's weaknesses
-    look consensus-grade (0.38).
-  prior: D = (0.56, 0.25, 0.19) starts mostly with a consensus generalist team, some probability on a
-    spiky hire, and little on an AI-leveraged team, reflecting typical startup teams before founders deliberately
-    hire and support spiky specialists.
-  key_tradeoff: Tolerating glaring weaknesses to hire a spiky specialist and pairing them with AI leverage,
-    versus consensus hiring that dilutes edge but can supply complementary breadth once AI leverage exists;
-    stacking more spikes or more AI tools has diminishing or risky returns.
+    name: equip_with_ai_leverage
+    meaning: 'Action equip_with_ai_leverage acts through action slice u2: s_team: consensus_generalists->consensus_generalists
+      0.70; unmanaged_spiky_hire->ai_leveraged_specialists 0.60; ai_leveraged_specialists->unmanaged_spiky_hire
+      0.48 | s_edge_coverage: consensus_thin->consensus_broad 0.46; consensus_broad->consensus_broad 0.55;
+      spike_thin->spike_broad 0.43; spike_broad->spike_broad 0.51.'
+  preference: C_output_signal = (-2.8, 0.5, 3.2) over outcomes (consensus_output, visible_specialist_edge,
+    specialist_generalist_outperformance); C_coverage_signal = (-0.8, 0.4) over outcomes (weakness_exposed,
+    weakness_covered); the composed joint preference sums all modality vectors.
+  dynamics: 'B_team is action-controlled over [''consensus_generalists'', ''unmanaged_spiky_hire'', ''ai_leveraged_specialists'']:
+    u0 (from consensus_generalists: consensus_generalists 0.84, unmanaged_spiky_hire 0.10, ai_leveraged_specialists
+    0.06, from unmanaged_spiky_hire: consensus_generalists 0.46, unmanaged_spiky_hire 0.40, ai_leveraged_specialists
+    0.14, from ai_leveraged_specialists: consensus_generalists 0.14, unmanaged_spiky_hire 0.26, ai_leveraged_specialists
+    0.60); u1 (from consensus_generalists: consensus_generalists 0.18, unmanaged_spiky_hire 0.70, ai_leveraged_specialists
+    0.12, from unmanaged_spiky_hire: consensus_generalists 0.24, unmanaged_spiky_hire 0.64, ai_leveraged_specialists
+    0.12, from ai_leveraged_specialists: consensus_generalists 0.12, unmanaged_spiky_hire 0.38, ai_leveraged_specialists
+    0.50); u2 (from consensus_generalists: consensus_generalists 0.70, unmanaged_spiky_hire 0.14, ai_leveraged_specialists
+    0.16, from unmanaged_spiky_hire: consensus_generalists 0.14, unmanaged_spiky_hire 0.26, ai_leveraged_specialists
+    0.60, from ai_leveraged_specialists: consensus_generalists 0.24, unmanaged_spiky_hire 0.48, ai_leveraged_specialists
+    0.28). B_edge_coverage is action-controlled over [''consensus_thin'', ''consensus_broad'', ''spike_thin'',
+    ''spike_broad'']: u0 (from consensus_thin: consensus_thin 0.62, consensus_broad 0.24, spike_thin 0.10,
+    spike_broad 0.04, from consensus_broad: consensus_thin 0.43, consensus_broad 0.43, spike_thin 0.07,
+    spike_broad 0.07, from spike_thin: consensus_thin 0.42, consensus_broad 0.16, spike_thin 0.30, spike_broad
+    0.12, from spike_broad: consensus_thin 0.29, consensus_broad 0.29, spike_thin 0.21, spike_broad 0.21);
+    u1 (from consensus_thin: consensus_thin 0.20, consensus_broad 0.04, spike_thin 0.62, spike_broad 0.14,
+    from consensus_broad: consensus_thin 0.14, consensus_broad 0.10, spike_thin 0.44, spike_broad 0.32,
+    from spike_thin: consensus_thin 0.10, consensus_broad 0.02, spike_thin 0.72, spike_broad 0.16, from
+    spike_broad: consensus_thin 0.07, consensus_broad 0.05, spike_thin 0.51, spike_broad 0.37); u2 (from
+    consensus_thin: consensus_thin 0.16, consensus_broad 0.46, spike_thin 0.10, spike_broad 0.28, from
+    consensus_broad: consensus_thin 0.07, consensus_broad 0.55, spike_thin 0.05, spike_broad 0.33, from
+    spike_thin: consensus_thin 0.11, consensus_broad 0.31, spike_thin 0.15, spike_broad 0.43, from spike_broad:
+    consensus_thin 0.05, consensus_broad 0.37, spike_thin 0.07, spike_broad 0.51).'
+  prior: D_team = (0.6, 0.24, 0.16) over ['consensus_generalists', 'unmanaged_spiky_hire', 'ai_leveraged_specialists'];
+    D_edge_coverage = (0.4, 0.2, 0.26, 0.14) over ['consensus_thin', 'consensus_broad', 'spike_thin',
+    'spike_broad']; factor priors compose into the joint prior over all joint states.
+  habit: E = (0.48, 0.32, 0.2) over actions (hire_consensus_generalist, hire_spiky_specialist, equip_with_ai_leverage).
+  key_tradeoff: Tolerating glaring weaknesses to hire a spiky specialist and covering them with AI leverage
+    versus consensus hiring that dilutes edge but supplies complementary breadth; stacking more spikes
+    without AI support or over-applying AI coverage both have diminishing or homogenizing returns.
   horizon: 16
+  custom_elements:
+  - name: Spiky specialist
+    kind: actor
+    description: An uncomfortably spiky candidate with towering narrow judgment and glaring weaknesses
+      matched to the startup's narrow problem.
+    gnn_mapping: s_team unmanaged_spiky_hire level, s_edge_coverage spike levels, action u1 hire_spiky_specialist,
+      and B_team consensus->unmanaged 0.70.
+  - name: Gell-Mann amnesia
+    kind: observation_signal
+    description: AI or consensus answers sound authoritative outside expertise yet are merely consensus
+      or subtly wrong in a specialist domain.
+    gnn_mapping: o_output_signal consensus_output / visible_specialist_edge confusion and o_coverage_signal
+      weakness_exposed; B_team u2 from consensus stays consensus 0.70.
+  - name: AI leverage coverage
+    kind: instrument
+    description: AI agents cover surrounding work so the specialist's weaknesses matter less while the
+      spike remains the edge.
+    gnn_mapping: s_edge_coverage broad coverage levels, action u2 equip_with_ai_leverage, and B_edge_coverage
+      thin->broad 0.74/0.88.
+  - name: Incumbent consensus hiring filter
+    kind: institution
+    description: Large-company hiring panels err toward consensus and veto spiky candidates with glaring
+      weaknesses.
+    gnn_mapping: Action u0 hire_consensus_generalist transitions and habit E weight 0.48; o_output_signal
+      consensus_output penalty in C_output_signal.
+  - name: Weakness overload
+    kind: failure_mode
+    description: Stacking multiple spiky hires without AI coverage multiplies weaknesses and coordination
+      costs rather than adding teams.
+    gnn_mapping: 'B_team u1 from unmanaged_spiky_hire: 0.64 stays unmanaged, 0.24 returns consensus, 0.12
+      leveraged; o_coverage_signal exposes weaknesses 0.80 with thin AI coverage.'
+  - name: Complementary consensus breadth
+    kind: action_lever
+    description: A consensus generalist hire can absorb routine breadth around an already AI-leveraged
+      specialist team.
+    gnn_mapping: 'B_team u0 from ai_leveraged_specialists: 0.60 stays leveraged, 0.26 unmanaged, 0.14
+      consensus; supports o_coverage_signal covered 0.50 broad even under consensus hiring.'
+  - name: Non-consensus alpha
+    kind: incentive
+    description: Startups win by exploiting narrow structural advantages and non-consensus answers rather
+      than excellent consensus output.
+    gnn_mapping: C_output_signal = (-2.4, 0.5, 3.0) and C_coverage_signal = (-0.8, 0.7) prefer spike-broad
+      outperformance.
 active_inference:
-  inference_problem: The startup founder cannot directly observe whether the team is a consensus generalist
-    group, an unmanaged spiky specialist hire, or an AI-leveraged specialist team. A fluent consensus
-    answer can look like a specialist edge (o1 from s0 = 0.30), a spiky hire's uncovered weaknesses make
-    its output look consensus-grade (o0 from s1 = 0.38) and a rare spike hit can mimic broad outperformance
-    (o2 from s1 = 0.12), while an AI-leveraged team still shows a visible edge without full breadth (o1
-    from s2 = 0.16).
-  epistemic_value: Information gain comes from actions that spread predicted next-state mass across team
-    configurations whose output signatures differ. Hiring a spiky specialist can resolve a consensus team
-    into an unmanaged spike or a still-consensus outcome; AI leverage can resolve a spiky hire into broad
-    outperformance, a lingering spike, or a misdirected consensus result; consensus hiring can resolve
-    an unmanaged spike into dilution or a leveraged team into consolidated breadth. Because consensus
-    output can masquerade as edge or vice versa, the founder learns by testing whether an edge survives
-    AI coverage and whether broad outperformance persists.
-  pragmatic_value: C = (-2.2, 0.6, 2.8) strongly rewards specialist-as-generalist outperformance, positively
-    values a visible edge, and penalizes consensus output. Spiky hiring is the route from a consensus
-    team to a specialist hire (s0->s1 = 0.68) and sustains an AI-leveraged team; AI leverage is the conversion
-    move from unmanaged spike to leveraged team (s1->s2 = 0.62) but is misaligned without a specialist
-    (s0->s0 = 0.74) and saturates once leveraged (s2->s1 = 0.46); consensus hiring is misaligned early
-    but consolidates an already leveraged team (s2->s2 = 0.62).
+  inference_problem: The startup founder must infer team configuration s_team (consensus generalists,
+    unmanaged spiky hire, AI-leveraged specialists) and edge/coverage s_edge_coverage (consensus vs non-consensus
+    spike crossed with thin vs broad AI coverage) from o_output_signal and o_coverage_signal. Fluent consensus
+    answers can mimic visible edge, uncovered weaknesses make spiky hires look consensus-grade, and AI
+    leverage without a spike can look broad but homogenize.
+  epistemic_value: 'Information gain comes from actions that reveal whether a spike exists, whether AI
+    coverage actually covers weaknesses, and whether team composition sustains or dilutes the edge: spiky
+    hiring probes for a non-consensus spike, AI leverage tests whether weaknesses become covered, and
+    consensus hiring tests whether breadth complements or dilutes the team.'
+  pragmatic_value: C_output_signal = (-2.8, 0.5, 3.2) rewards specialist-generalist outperformance most,
+    modestly values visible edge, and penalizes consensus output; C_coverage_signal = (-0.8, 0.4) penalizes
+    exposed weaknesses and mildly rewards coverage. Spiky hiring moves consensus to unmanaged (0.70) and
+    creates a spike (0.76), AI leverage converts unmanaged to leveraged (0.62) and broadens coverage (0.74/0.88)
+    but homogenizes spikes if over-applied, and consensus hiring dilutes spikes (0.46 to consensus) yet
+    sustains leveraged teams (0.60).
   policy_reading: 'Design intent: hire a spiky specialist when consensus output dominates, equip that
-    specialist with AI leverage when a visible edge signals uncovered weaknesses, and use a complementary
-    consensus generalist or further spiky hires to sustain an AI-leveraged team; AI leverage is misaligned
-    before a specialist exists. On seed 0 the 16-step rollout uses all three actions with counts u0/u1/u2
-    = [6, 1, 9], max single-action share 0.562, preference gain +0.894, action sequence [2,1,2,0,0,2,2,2,0,2,2,2,2,0,0,0],
-    and observation sequence [0,0,2,2,2,0,1,1,2,1,0,1,0,2,2,2]. Seeds 0-4 all pass the recorded thresholds
-    (max share 0.50-0.69, preference gain +0.657 to +1.694); seed 0 exercises all three actions while
-    seed 4 uses two.'
+    specialist with AI leverage to cover weaknesses, and sustain the leveraged team with further spiky
+    hires or complementary consensus breadth rather than over-applying AI or stacking unmanaged spikes.
+    In the seed-0 factored rollout the 16-step action counts are u0/u1/u2 = [0, 5, 11] with max single-action
+    share 0.688, preference gain +0.824, action sequence [2,1,2,2,2,2,1,2,2,1,2,1,2,1,2,2], and joint-observation
+    sequence [0,0,5,3,4,0,1,1,3,1,0,3,1,5,3,3]. All seeds 0-4 pass the recorded thresholds (max share
+    0.56-0.69, preference gain +0.111 to +2.530); implications break down if the modeled domain mechanisms
+    or observations are falsified.'
 scholarship:
   source_grounding: 'This model formalizes the essay''s specialist thesis: generalists think AI turns
     them into specialists, but agents let specialists operate as generalists while keeping their unique
@@ -158,37 +223,39 @@ scholarship:
     consensus answers or subtle gaps in a specialist''s own domain, so startups win by hiring uncomfortably
     spiky people whose towering strength fits the narrow problem and using AI to reduce the cost of their
     glaring weaknesses. The decision situation is a startup founder assembling and supporting a team.
-    The model abstracts away individual personalities, hiring processes, org design, and labor markets
-    into three configurations and three personnel/AI moves.'
+    The model abstracts individual personalities, hiring processes, org design, and labor markets into
+    two state factors: a 3-level team configuration and a 4-level cross-product of judgment edge and AI
+    weakness coverage.'
   modeling_choices:
   - The AI-native startup founder is the decision maker because the essay asks founders to hire spiky
     specialists and deploy AI around them as a deliberate structural advantage over incumbents.
-  - Three hidden states separate consensus generalist team, unmanaged spiky specialist hire, and AI-leveraged
-    specialist team, because the value of a spike depends on whether AI covers its weaknesses.
-  - Three observations represent consensus output, visible specialist edge, and specialist-as-generalist
-    outperformance, preserving Gell-Mann-amnesia confusion and the way weaknesses mask an edge.
-  - Three actions correspond to hiring a consensus generalist, hiring a spiky specialist, and equipping
-    the specialist with AI leverage; consensus hiring is not a pure foil because it can complement a leveraged
-    team.
-  - A 3x3x3 POMDP is useful because hiring spikes without support can backfire, AI leverage saturates
-    if over-applied, and consensus breadth has a late-stage consolidation role, while remaining an auditable
-    illustration.
+  - 'Two state factors structure the model: s_team (consensus_generalists, unmanaged_spiky_hire, ai_leveraged_specialists)
+    tracks composition, and s_edge_coverage (consensus_thin, consensus_broad, spike_thin, spike_broad)
+    folds non-consensus edge with AI coverage of weaknesses.'
+  - Two observation modalities separate output quality (consensus_output, visible_specialist_edge, specialist_generalist_outperformance)
+    from coverage (weakness_exposed, weakness_covered), preserving Gell-Mann-amnesia confusion and visible
+    weaknesses.
+  - Three actions encode hiring a consensus generalist, hiring a spiky specialist, and equipping the specialist
+    with AI leverage.
+  - A 12-joint-state, 6-joint-observation factored POMDP captures weakness overload from stacking spikes,
+    AI homogenization/saturation when over-applied, and the late-stage complementary breadth of consensus
+    hires.
   parameter_rationale:
-  - A is authored so a fluent consensus answer can look like specialist edge (0.30), spiky-hire weaknesses
-    make output look consensus-grade (0.38), rare spike hits mimic broad outperformance (0.12), and an
-    AI-leveraged team reads outperformance (0.81); these are authored illustrative priors, not fitted
-    or estimated numbers.
-  - 'B encodes state-contingent effects and reversals: spiky hiring moves consensus teams to unmanaged
-    spikes (0.68) but stacking spikes without AI support stalls or degrades (s1->s1 = 0.62, s1->s0 = 0.26),
-    AI leverage converts spiky hires (s1->s2 = 0.62) but on consensus teams mostly yields consensus output
-    (s0->s0 = 0.74), and consensus hiring dilutes spikes (s1->s0 = 0.44) yet complements AI-leveraged
-    teams (s2->s2 = 0.62).'
-  - C = (-2.2, 0.6, 2.8) makes consensus output a penalty, a visible spike a modest positive, and specialist-as-generalist
-    outperformance the target, matching the essay's distinction between consensus answers without alpha
-    and spiky judgment amplified by AI.
-  - D = (0.56, 0.25, 0.19) and E = (0.48, 0.32, 0.20) start mostly with a consensus generalist team and
-    reflect incumbent-style consensus hiring; all values are illustrative authored priors, never fitted
-    estimates.
+  - A_output_signal is authored so consensus teams with consensus judgment read consensus 0.78-0.86, latent
+    spikes with broad coverage show visible edge/outperformance, unmanaged spikes expose weaknesses (0.40
+    thin consensus output), and leveraged spike-broad states read outperformance 0.70; A_coverage_signal
+    exposes thin coverage 0.80 unmanaged vs 0.08 covered leveraged-broad; these are authored illustrative
+    priors, never fitted numbers.
+  - 'B_team and B_edge_coverage encode side effects and reversals: spiky hiring moves consensus to unmanaged
+    (0.70) and creates a spike (0.76), stacking spikes stays unmanaged (0.64), AI leverage converts unmanaged
+    to leveraged (0.62) and broadens coverage (0.74/0.88) while homogenizing spikes and saturating, consensus
+    hiring dilutes unmanaged (0.46) yet sustains leveraged teams (0.60).'
+  - C_output_signal = (-2.4, 0.5, 3.0) and C_coverage_signal = (-0.8, 0.7) reward non-consensus outperformance
+    and coverage while penalizing consensus output and exposed weaknesses; all are authored illustrative
+    stakes.
+  - D_team = (0.56, 0.26, 0.18), D_edge_coverage = (0.3472, 0.2128, 0.2728, 0.1672), and E = (0.48, 0.32,
+    0.20) start near a consensus team with consensus judgment and thin AI coverage; all are authored illustrative
+    priors.
   empirical_anchors:
   - Performance of teams built around spiky specialists with AI support versus consensus-hired teams on
     narrow target problems and adjacent generalist work.
@@ -208,13 +275,14 @@ scholarship:
   - A star-hire story holds that one exceptional specialist suffices without AI or complementary hires;
     the model explicitly includes weakness overload from stacking spikes and a consolidation role for
     consensus breadth, but cannot separate individual talent from team process.
-  policy_reading: The contingent policy implies founders should first hire for a genuine spike matched
-    to the narrow problem, then invest in AI leverage around that person's weaknesses, and use complementary
-    consensus breadth or further spiky hires to sustain a leveraged team rather than over-applying AI
-    or stacking unmanaged spikes. For institutional design it implies startups should protect non-consensus
-    hiring from large-panel vetoes while pairing it with AI support systems. The implications break down
-    if AI can reliably supply the spike itself, if consensus teams match outperformance through breadth,
-    or if coordination costs dominate any single-spike advantage.
+  policy_reading: 'Design intent: hire a spiky specialist when consensus output dominates, equip that
+    specialist with AI leverage to cover weaknesses, and sustain the leveraged team with further spiky
+    hires or complementary consensus breadth rather than over-applying AI or stacking unmanaged spikes.
+    In the seed-0 factored rollout the 16-step action counts are u0/u1/u2 = [0, 5, 11] with max single-action
+    share 0.688, preference gain +0.824, action sequence [2,1,2,2,2,2,1,2,2,1,2,1,2,1,2,2], and joint-observation
+    sequence [0,0,5,3,4,0,1,1,3,1,0,3,1,5,3,3]. All seeds 0-4 pass the recorded thresholds (max share
+    0.56-0.69, preference gain +0.111 to +2.530); implications break down if the modeled domain mechanisms
+    or observations are falsified.'
   revision_conditions:
   - Evidence that AI agents provide reliable non-consensus judgment in specialist domains would reduce
     the need for spiky human hires and revise the consensus-to-spike transition value.
@@ -251,13 +319,12 @@ evaluation:
   - time to hire and retain spiky specialists
   - rate of non-consensus answers providing alpha in the startup's target domain
 assumptions_and_limits:
-- This 3x3x3 hiring POMDP is a qualitative toy model rather than a forecast or empirical test of the claim
-  that 2027 will be the year of the specialist; all matrix values are authored hand-chosen priors.
-- 'The consensus-generalist action u0 is not a pure foil: besides diluting an unmanaged spike, it is modeled
-  as a complementary breadth hire that can sustain an already AI-leveraged specialist team; this is an
-  illustrative mechanism, not a claim the essay endorses.'
-- Team composition, hiring process, and AI coverage collapse into three postures, omitting individual
-  personalities, org design, and labor-market dynamics.
-- Seeds 0-4 all pass (max single-action share 0.50-0.69, preference gain +0.657 to +1.694); seed 0 exercises
-  all three actions while seed 4 uses two, and these threshold checks do not show that spiky-specialist
-  teams outperform in practice.
+- This is a 12-joint-state, 6-joint-observation illustrative factored categorical POMDP (state factors
+  s_team and s_edge_coverage, observation modalities o_output_signal and o_coverage_signal), not an empirical
+  forecast or test of the 2027 thesis; all matrix entries are authored illustrative priors, not fitted
+  estimates.
+- The model compresses a rich real situation into two state factors and two observation modalities; the
+  folded mechanisms (Spiky specialist; Gell-Mann amnesia; AI leverage coverage) are represented only through
+  factor levels, transition entries, and custom-element notes.
+- Seeds 0-4 all pass the recorded thresholds (max single-action share 0.56-0.69, preference gain +0.111
+  to +2.530); clearing these diagnostics does not establish real-world validity or a unique policy optimum.

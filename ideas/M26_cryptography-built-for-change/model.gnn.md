@@ -1,174 +1,141 @@
-# GNN Model: Crypto-Agility Upgrade Planner
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Crypto-Agility Upgrade Planner
 
 ## ModelAnnotation
-
-This planning model represents the cryptography-for-change thesis in "Cryptography gets built for change". A cryptography platform owner sequences hardening for a deployed system whose posture is a rigid assumption-bound design (s[0]), a hardened but not agile design (s[1]), or an agile and resilient design with flexible hardware (s[2]). Observations are an assumption under stress (o[0]), a hedge absorbing pressure (o[1]), and a cleanly absorbed upgrade (o[2]); rigid designs can look hedged (0.25), and hardened software layers can absorb an upgrade while fixed hardware stays rigid (o2 from s1 = 0.18). With C = (-2.4, 0.5, 2.4), margins harden rigid designs (s0->s1 = 0.80) but ossify agile ones (s2->s1 = 0.36), layering bridges hardened designs toward resilience (s1->s2 = 0.56), and building algorithm agility and flexible hardware carries migration disruption from hardened systems (s1->s0 = 0.40) while sustaining agile ones (s2->s2 = 0.66). The prior D = (0.64, 0.24, 0.12) starts mostly in the rigid legacy design and E = (0.52, 0.28, 0.20) leans toward widening margins; this is a qualitative 3x3x3 illustration, not an empirical forecast.
+This illustrative factored categorical POMDP models the cryptography-for-change thesis in "Cryptography gets built for change". A cryptography platform owner chooses widen_margins (u0), layer_defense_in_depth (u1), or build_agility_flexible_hardware (u2) over two state factors: s_stack (4 levels: rigid_fixed_hsm, hardened_fixed_hsm, agile_fixed_chip, agile_flexible_chip) folds algorithm agility and hardware replaceability, while s_assumption (assumption_sound, assumption_stressed) drifts exogenously. Observations report o_security_readout (assumption_break, hedge_holding, clean_upgrade) and o_hardware_readout (fixed_readout, flexible_readout), with C_security_readout = (-2.5, 0.5, 2.4) and C_hardware_readout = (-0.4, 0.8). Margins harden rigid stacks (0.80) and sustain hardened ones (0.82) but ossify agile stacks, layering bridges hardened to agile_fixed_chip (0.52), and hardware/agility migration stalls from rigid (0.62 stays), is disruptive from hardened (0.44 falls to rigid), converts agile_fixed_chip to agile_flexible_chip (0.28), and only partially sustains flexible stacks (0.36) so continued migration churns; software-only upgrades and agile software on fixed chips mimic clean upgrades. Priors D_stack = (0.56, 0.26, 0.12, 0.06), D_assumption = (0.76, 0.24), and E = (0.50, 0.30, 0.20) start near fixed HSM hardware with a margins habit; this illustrative factored model is not an empirical forecast.
 
 ## StateSpaceBlock
-
-A[3,3,type=float]       # Likelihood P(o|s): rows o[0]=assumption under stress, o[1]=hedge absorbing pressure, o[2]=upgrade absorbed cleanly; cols s[0]=rigid design, s[1]=hardened not agile, s[2]=agile and resilient
-B[3,3,3,type=float]     # Transition tensor P(s'|s,u): action slices u[0]=widen margins, u[1]=layer defense in depth, u[2]=build agility and flexible hardware; rows s'[0..2], cols s[0..2]
-C[3,type=float]         # Log-preference over observations o[0]=assumption under stress, o[1]=hedge absorbing, o[2]=clean upgrade
-D[3,1,type=float]       # Prior over hidden states s[0]=rigid design, s[1]=hardened not agile, s[2]=agile and resilient
-E[3,type=float]         # Habit prior over actions u[0]=widen margins, u[1]=layer defense in depth, u[2]=build agility and flexible hardware
-s[3,1,type=float]       # Current hidden-state belief over s[0..2]
-s_prime[3,1,type=float] # Next hidden-state belief over s'[0..2]
-o[3,1,type=int]         # Observation index o[0]=stress, o[1]=hedge absorbing, o[2]=clean upgrade
-u[1,type=int]           # Chosen action index u[0]=widen margins, u[1]=layer defense in depth, u[2]=build agility and flexible hardware
-π[3,type=float]         # Policy posterior over u[0..2]
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_stack[4,1,type=float]
+s_assumption[2,1,type=float]
+o_security_readout[3,1,type=int]
+o_hardware_readout[2,1,type=int]
+u[3,1,type=int]
+A_security_readout[3,4,2,type=float]
+A_hardware_readout[2,4,2,type=float]
+B_stack[3,4,4,type=float]
+B_assumption[2,2,type=float]
+C_security_readout[3,type=float]
+C_hardware_readout[2,type=float]
+D_stack[4,type=float]
+D_assumption[2,type=float]
+E[3,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_stack>s_stack
+D_assumption>s_assumption
+(s_stack,u)>B_stack
+s_assumption>B_assumption
+(s_stack,s_assumption)>A_security_readout
+A_security_readout>o_security_readout
+C_security_readout>o_security_readout
+(s_stack,s_assumption)>A_hardware_readout
+A_hardware_readout>o_hardware_readout
+C_hardware_readout>o_hardware_readout
+B_stack>s_stack
+B_assumption>s_assumption
 
 ## InitialParameterization
-
-# A: asymmetric P(o|s); rows are observations and columns are hidden states,
-# every column sums to 1.
-# Hidden states: s[0]=rigid assumption-bound design, s[1]=hardened but not agile,
-# s[2]=agile and resilient design with flexible hardware.
-# Observations: o[0]=assumption under stress, o[1]=hedge absorbing pressure,
-# o[2]=upgrade absorbed cleanly.
-# Confusions: an untested rigid design can look hedged (o[1]|s0 = 0.25) and
-# even pass shallow checks (o[2]|s0 = 0.05); a hardened but rigid system can
-# absorb a software-only upgrade while fixed hardware stays rigid
-# (o[2]|s1 = 0.18, o[1]|s1 = 0.56, o[0]|s1 = 0.26); redundant agile layers can
-# read as hedging (o[1]|s2 = 0.12).
-A={
-  (0.7, 0.26, 0.04),
-  (0.25, 0.56, 0.12),
-  (0.05, 0.18, 0.84)
+# A_security_readout[o_security_readout | s_stack, s_assumption]: outcomes
+# (assumption_break, hedge_holding, clean_upgrade); every conditional over
+# the 4x2 grid sums to 1. Rigid stacks break under stress (0.80) but look hedged
+# when sound (0.86); hardened stacks hold mostly when sound (0.72) and break
+# 0.32 stressed; agile_fixed_chip absorbs mostly when sound (clean 0.68) but
+# only 0.62 under stress; agile_flexible_chip reads clean 0.85 either way.
+# A_hardware_readout[o_hardware_readout | s_stack, s_assumption]: outcomes
+# (fixed_readout, flexible_readout). flexible_readout rises across stack levels
+# (0.06 rigid_fixed, 0.12 hardened_fixed, 0.30 agile_fixed_chip -- software-only
+# mimicry -- and 0.95 agile_flexible_chip), independent of assumption status.
+A_security_readout={
+ ((0.08,0.8),(0.05,0.32),(0.04,0.14),(0.03,0.05)),
+ ((0.86,0.16),(0.72,0.54),(0.28,0.24),(0.12,0.1)),
+ ((0.06,0.04),(0.23,0.14),(0.68,0.62),(0.85,0.85))
 }
-
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s'[0..2] and columns are previous states s[0..2]; every
-# column sums to 1.
-# Action u[0]=widen security margins: hardens a rigid design cheaply
-# (s0->s1 = 0.80, s0->s0 = 0.14), sustains a hardened design but cannot create
-# agility (s1->s1 = 0.76, s1->s2 = 0.08), and over-tightening margins ossifies
-# an agile system (s2->s2 = 0.48, s2->s1 = 0.36, s2->s0 = 0.16).
-# Action u[1]=layer defense in depth: complex to bolt onto a rigid design
-# without margins (s0->s0 = 0.58, s0->s1 = 0.26, s0->s2 = 0.16), bridges a
-# hardened design into layered resilience (s1->s2 = 0.56, s1->s1 = 0.36), and
-# adds complexity without the full agility benefit once agile
-# (s2->s2 = 0.50, s2->s1 = 0.34, s2->s0 = 0.16).
-# Action u[2]=build agility and flexible hardware: slow and disruptive from a
-# rigid design (s0->s0 = 0.60, s0->s1 = 0.26, s0->s2 = 0.14); migrating from a
-# partially hardened design carries the sharpest hardware disruption risk
-# (s1->s0 = 0.40, s1->s1 = 0.26, s1->s2 = 0.34); sustains an agile posture
-# (s2->s2 = 0.66, s2->s1 = 0.22, s2->s0 = 0.12).
-B={
-  (     (0.14, 0.16, 0.16),
-    (0.8, 0.76, 0.36),
-    (0.06, 0.08, 0.48) ),
-  (     (0.58, 0.08, 0.16),
-    (0.26, 0.36, 0.34),
-    (0.16, 0.56, 0.5) ),
-  (     (0.6, 0.4, 0.12),
-    (0.26, 0.26, 0.22),
-    (0.14, 0.34, 0.66) )
+A_hardware_readout={
+ ((0.94,0.94),(0.88,0.88),(0.7,0.7),(0.05,0.05)),
+ ((0.06,0.06),(0.12,0.12),(0.3,0.3),(0.95,0.95))
 }
-
-# C: log preferences favor cleanly absorbed changes: o[0] stress < o[1] hedge
-# absorbing < o[2] clean upgrade.
-C={(-2.4, 0.5, 2.4)}
-
-# D: start mostly in the rigid assumption-bound design (0.64), with 0.24
-# hardened and 0.12 agile.
-D={(0.64, 0.24, 0.12)}
-
-# E: habit prior leans toward widening margins as the familiar incremental step.
-E={(0.52, 0.28, 0.2)}
+# s_stack controlled by u (columns are previous states, rows next states):
+#   u0: from rigid_fixed_hsm -> rigid_fixed_hsm:0.14, hardened_fixed_hsm:0.80, agile_fixed_chip:0.04, agile_flexible_chip:0.02; from hardened_fixed_hsm -> rigid_fixed_hsm:0.12, hardened_fixed_hsm:0.82, agile_fixed_chip:0.04, agile_flexible_chip:0.02; from agile_fixed_chip -> rigid_fixed_hsm:0.14, hardened_fixed_hsm:0.42, agile_fixed_chip:0.40, agile_flexible_chip:0.04; from agile_flexible_chip -> rigid_fixed_hsm:0.10, hardened_fixed_hsm:0.34, agile_fixed_chip:0.14, agile_flexible_chip:0.42
+#   u1: from rigid_fixed_hsm -> rigid_fixed_hsm:0.56, hardened_fixed_hsm:0.28, agile_fixed_chip:0.14, agile_flexible_chip:0.02; from hardened_fixed_hsm -> rigid_fixed_hsm:0.08, hardened_fixed_hsm:0.36, agile_fixed_chip:0.52, agile_flexible_chip:0.04; from agile_fixed_chip -> rigid_fixed_hsm:0.12, hardened_fixed_hsm:0.32, agile_fixed_chip:0.48, agile_flexible_chip:0.08; from agile_flexible_chip -> rigid_fixed_hsm:0.08, hardened_fixed_hsm:0.26, agile_fixed_chip:0.14, agile_flexible_chip:0.52
+#   u2: from rigid_fixed_hsm -> rigid_fixed_hsm:0.62, hardened_fixed_hsm:0.26, agile_fixed_chip:0.08, agile_flexible_chip:0.04; from hardened_fixed_hsm -> rigid_fixed_hsm:0.44, hardened_fixed_hsm:0.28, agile_fixed_chip:0.20, agile_flexible_chip:0.08; from agile_fixed_chip -> rigid_fixed_hsm:0.10, hardened_fixed_hsm:0.18, agile_fixed_chip:0.44, agile_flexible_chip:0.28; from agile_flexible_chip -> rigid_fixed_hsm:0.14, hardened_fixed_hsm:0.28, agile_fixed_chip:0.22, agile_flexible_chip:0.36
+# s_assumption is uncontrolled (columns previous, rows next):
+#   from assumption_sound -> assumption_sound:0.88, assumption_stressed:0.12
+#   from assumption_stressed -> assumption_sound:0.32, assumption_stressed:0.68
+B_stack={
+ ((0.14,0.12,0.14,0.1),(0.8,0.82,0.42,0.34),(0.04,0.04,0.4,0.14),(0.02,0.02,0.04,0.42)),
+ ((0.56,0.08,0.12,0.08),(0.28,0.36,0.32,0.26),(0.14,0.52,0.48,0.14),(0.02,0.04,0.08,0.52)),
+ ((0.62,0.44,0.1,0.14),(0.26,0.28,0.18,0.28),(0.08,0.2,0.44,0.22),(0.04,0.08,0.28,0.36))
+}
+B_assumption={
+ ((0.88,0.32),(0.12,0.68))
+}
+# C_security_readout = (-2.5, 0.50, 2.4) for (assumption_break, hedge_holding,
+# clean_upgrade); C_hardware_readout = (-0.4, 0.8) for (fixed_readout,
+# flexible_readout); the joint preference sums modalities.
+C_security_readout={(-2.5,0.5,2.4)}
+C_hardware_readout={(-0.4,0.8)}
+# D_stack = (0.56, 0.26, 0.12, 0.06) over the 4 stack levels; D_assumption =
+# (0.76, 0.24) over (sound, stressed).
+D_stack={(0.56,0.26,0.12,0.06)}
+D_assumption={(0.76,0.24)}
+# E = (0.50, 0.30, 0.20) for (margins, layering, agility/flexible hardware).
+E={(0.5,0.3,0.2)}
 
 ## Equations
-
-# Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over
-# observations [o0=assumption under stress, o1=hedge absorbing pressure, o2=clean upgrade absorbed]
-# for hidden states [s0=rigid assumption-bound design, s1=hardened not agile, s2=agile and resilient design].
-# Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and
-# q(o|u) = sum_s' A[o,s'] q(s'|u).
-# Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].
-# Bayesian belief update after observing o_t:
-#   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),
-#   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).
-# Pragmatic value with C = (-2.4, 0.5, 2.4) substituted:
-#   EU(u) = -2.4 q(o0|u) + 0.5 q(o1|u) + 2.4 q(o2|u).
-# Epistemic value (expected state information gain):
-#   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).
-# One-step negative expected free energy (PyMDP 1.0 sign convention):
-#   neg-EFE(u) = EU(u) + IG(u).
-# Policy posterior with gamma = 16 and E = (0.52, 0.28, 0.2):
-#   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).
-# Mechanism: margins are the low-risk first hardening step from rigid but
-# ossify agile designs; layering is the safer bridge from hardened to agile;
-# hardware agility is slow from rigid, disruption-prone from partially hardened
-# designs, and the sustaining move once algorithms and hardware are replaceable.
-# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M26.json
-# and the manuscript table.
+# Factored categorical POMDP over state factors s_stack (size 4: rigid_fixed_hsm, hardened_fixed_hsm, agile_fixed_chip, agile_flexible_chip), s_assumption (size 2: assumption_sound, assumption_stressed)
+# and observation modalities o_security_readout (size 3: assumption_break, hedge_holding, clean_upgrade), o_hardware_readout (size 2: fixed_readout, flexible_readout).
+# P(o_security_readout, o_hardware_readout | s_stack, s_assumption) = product over modalities of A_<mod>[outcome | all factors].
+# P(s_stack_prime, s_assumption_prime | s_stack, s_assumption, u) = product over factors of B_<factor>[next | prev, u] (or B_<factor>[next | prev] if uncontrolled).
+# Joint preference C(o) = C_security_readout[o_security_readout] + C_hardware_readout[o_hardware_readout].
+# Belief q_t over the 8 joint states updates by Bayes with the composed likelihood; expected utility is sum_o q(o|u) C(o),
+# state information gain IG(u) = I(S'; O | u), neg-EFE(u) = EU(u) + IG(u), and q(pi=u) proportional to E[u] exp(gamma * neg-EFE(u)) with gamma = 16.0.
+# Mechanism: margins are the cheap first hardening step from rigid but ossify
+# agile stacks; layering is the safer bridge from hardened to agile software;
+# hardware agility is slow from rigid, disruption-prone from hardened, and only
+# partially sustaining once flexible, so continued hardware/agility work matters.
+# Exact t=0/t=1 worked values are generated in evidence/worked_examples/M26.json and the manuscript table.
 
 ## Time
-
-Time=t
 Dynamic
-Discrete
+DiscreteTime=t
 ModelTimeHorizon=14
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_stack=HiddenStateFactor0
+s_assumption=HiddenStateFactor1
+o_security_readout=ObservationModality0
+o_hardware_readout=ObservationModality1
 u=Action
-t=Time
+A_security_readout=LikelihoodMatrixModality0
+A_hardware_readout=LikelihoodMatrixModality1
+B_stack=TransitionMatrixFactor0
+B_assumption=TransitionMatrixFactor1
+C_security_readout=PreferenceModality0
+C_hardware_readout=PreferenceModality1
+D_stack=PriorFactor0
+D_assumption=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
+num_hidden_states: 8
+num_obs: 6
 num_actions: 3
+num_factors: 2
+num_modalities: 2
+num_control_factors: 1
+b_tensor_order_stack: action_next_state_previous_state
 num_timesteps: 14
 gamma: 16.0
 
 ## Footer
-
-Crypto-Agility Upgrade Planner v1.5 (v5 scholarship enrichment) - GNN representation of a16z Big Ideas 2027 idea M26 (Ittai Abraham, Justin Thaler: "Cryptography gets built for change").
-Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
+Crypto-Agility Upgrade Planner v2.0 (v6 factored architecture) - GNN representation of a16z Big Ideas 2027 idea M26 (Ittai Abraham, Justin Thaler: "Cryptography gets built for change").
+Illustrative factored categorical POMDP; not an empirical forecast.
 
 ## Signature
-
 pending

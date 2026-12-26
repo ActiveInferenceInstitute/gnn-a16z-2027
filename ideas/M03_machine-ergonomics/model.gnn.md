@@ -1,192 +1,165 @@
-# GNN Model: Machine-Ergonomic Factory Retrofitter
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Machine-Ergonomic Factory Retrofitter
 
 ## ModelAnnotation
-
-A factory operations lead chooses the next retrofit lever: instrument the plant for machine-readable data collection (u0), redesign layouts and tools for human-machine teaming cells (u1), or encode production logic for model training and fleet management (u2). Hidden states are s0 a human-ergonomic legacy plant, s1 an instrumented human-machine teaming plant, and s2 a machine-ergonomic cellular plant. Observations are noisy plant readouts: o0 human-centric friction, o1 partial instrumentation and teaming, and o2 machine-ergonomic readiness, where s1 leaks heavily into o2 and s2 into o1 because local readiness pockets coexist with legacy or partially team-based cells. Preferences C = (-1.55, 0.25, 1.35) rank o2 above o1 above o0; prior D = (0.60, 0.28, 0.12) starts mostly legacy with meaningful retrofit already underway, and habit E = (0.31, 0.41, 0.28) tilts toward the human-machine teaming story. Transitions encode the essay's sequencing: instrumentation first makes a legacy plant legible, sensor placement optimized for RL and simulation deepens partial teaming toward readiness but reworking mature sensors disturbs working cells, teaming redesign converts instrumentation into cellular readiness while disturbing working cells at s2, and encoded production logic holds readiness once cells exist. This is an illustrative 3x3x3 categorical POMDP, not an empirical factory model.
+RL/simulation sensor placement makes legacy plants legible and tightens partial teaming, teaming cell pilots convert instrumentation into cellular layout, process knowledge encoding embodies production logic, and modular cell interfaces hold composability while re-instrumenting or redesigning mature cells causes disruption. Hidden state is factored into 2 factors: s_plant_layout (3) = ['human_ergonomic_legacy', 'instrumented_teaming_cells', 'cellular_composable_plant'] tracking retrofit stage of the plant from human-ergonomic legacy to composable cellular layout.; s_process_and_sensor_base (4) = ['tacit_poor_sensors', 'tacit_rl_sensors', 'embodied_poor_sensors', 'embodied_rl_sensors'] tracking combined state of process-knowledge embodiment and RL/simulation sensor readiness.. Observations have 3 modalities: o_friction_readout (3) = ['human_centric_friction', 'partial_teaming_signal', 'machine_ergonomic_readiness'] (Noisy plant readout conflating partial teaming with full readiness.); o_telemetry_coverage (2) = ['sensor_blind_spots', 'machine_readable_data'] (Whether plant data are machine-readable for RL and training.); o_technician_safety (2) = ['strain_and_safety_risk', 'productivity_and_safety_gain'] (Observed human-machine teaming effect on technicians.). Actions are: u0 Instrument RL/simulation sensors: Overhaul sensor and camera placement for model training and simulation while protecting IP.; u1 Pilot human-machine teaming cells: Redesign a production cell around technician-machine collaboration and safety.; u2 Encode production logic: Embody captured process knowledge and fleet-management logic into the factory.; u3 Modularize cell interfaces: Standardize composable interfaces so manufacturing cells can be reconfigured like software.. Preferences sum modality log-preferences, priors factorize across state factors, and the habit prior is non-uniform. This is an illustrative factored categorical POMDP with 12 joint states and 12 joint observations, not an empirical forecast.
 
 ## StateSpaceBlock
-
-A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]     # Transition tensor: u[action], next state, previous state
-C[3,type=float]         # Log-preference over observations o[0..2]
-D[3,1,type=float]       # Prior over initial hidden states s[0..2]
-E[3,type=float]         # Habit prior over actions u[0..2]
-s[3,1,type=float]       # Belief: s[0]=human-ergonomic legacy plant, s[1]=instrumented human-machine teaming plant, s[2]=machine-ergonomic cellular plant
-s_prime[3,1,type=float] # Predicted next-state belief over the same three readiness states
-o[3,1,type=int]         # Observation: o[0]=human-centric friction, o[1]=partial instrumentation and teaming, o[2]=machine-ergonomic readiness
-u[1,type=int]           # Action: u[0]=instrument for data collection, u[1]=redesign for human-machine teaming, u[2]=encode production logic
-π[3,type=float]         # Policy over u[0..2]
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_plant_layout[3,1,type=float]
+s_process_and_sensor_base[4,1,type=float]
+o_friction_readout[3,1,type=int]
+o_telemetry_coverage[2,1,type=int]
+o_technician_safety[2,1,type=int]
+u[4,1,type=int]
+A_friction_readout[3,3,4,type=float]
+A_telemetry_coverage[2,3,4,type=float]
+A_technician_safety[2,3,4,type=float]
+B_plant_layout[4,3,3,type=float]
+B_process_and_sensor_base[4,4,4,type=float]
+C_friction_readout[3,type=float]
+C_telemetry_coverage[2,type=float]
+C_technician_safety[2,type=float]
+D_plant_layout[3,type=float]
+D_process_and_sensor_base[4,type=float]
+E[4,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_plant_layout>s_plant_layout
+D_process_and_sensor_base>s_process_and_sensor_base
+(s_plant_layout,u)>B_plant_layout
+(s_process_and_sensor_base,u)>B_process_and_sensor_base
+(s_plant_layout,s_process_and_sensor_base)>A_friction_readout
+(s_plant_layout,s_process_and_sensor_base)>A_telemetry_coverage
+(s_plant_layout,s_process_and_sensor_base)>A_technician_safety
+A_friction_readout>o_friction_readout
+A_telemetry_coverage>o_telemetry_coverage
+A_technician_safety>o_technician_safety
+C_friction_readout>o_friction_readout
+C_telemetry_coverage>o_telemetry_coverage
+C_technician_safety>o_technician_safety
+B_plant_layout>s_plant_layout
+B_process_and_sensor_base>s_process_and_sensor_base
 
 ## InitialParameterization
-
-# A[o,s] = P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
-# Readiness readouts are deliberately confusable between partial teaming and full
-# machine ergonomics: s1 emits o2 0.42 (instrumented cells look ready locally)
-# and s2 still emits o1 0.28 (readiness is uneven across the plant). Legacy s0
-# emits o0 0.80 with only 0.14 o1 and 0.06 o2 leakage.
-# Rows: o[0]=human-centric friction, o[1]=partial instrumentation and teaming, o[2]=machine-ergonomic readiness.
-# Columns: s[0]=legacy plant, s[1]=instrumented teaming plant, s[2]=machine-ergonomic cellular plant.
-A={
-  (0.80, 0.08, 0.05),
-  (0.14, 0.50, 0.28),
-  (0.06, 0.42, 0.67)
+# Factored observation likelihoods A_<modality>[outcome, state_factor0, state_factor1, ...];
+# every outcome distribution over axis 0 sums to 1 for each factor-state combination.
+# Situation-specific mechanism: RL/simulation sensor placement makes legacy plants legible and tightens partial teaming, teaming cell pilots convert instrumentation into cellular layout, process knowledge encoding embodies production logic, and modular cell interfaces hold composability while re-instrumenting or redesigning mature cells causes disruption.
+# Authored illustrative priors, not fitted or estimated numbers; all probability vectors sum to one by construction.
+# o_friction_readout levels: 0=human_centric_friction; 1=partial_teaming_signal; 2=machine_ergonomic_readiness
+#   representative columns: state(0, 0) -> (0.7777,0.17,0.0523); state(2, 3) -> (0.0574,0.3411,0.6015)
+A_friction_readout={
+ ((0.7777,0.7189,0.7535,0.6892),(0.2387,0.1829,0.2131,0.1608),(0.0738,0.0622,0.0684,0.0574)),
+ ((0.17,0.1998,0.1821,0.2117),(0.5209,0.5073,0.514,0.4929),(0.3765,0.3531,0.3646,0.3411)),
+ ((0.0523,0.0813,0.0644,0.0991),(0.2404,0.3098,0.2729,0.3463),(0.5497,0.5847,0.567,0.6015))
+}
+# o_telemetry_coverage levels: 0=sensor_blind_spots; 1=machine_readable_data
+#   representative columns: state(0, 0) -> (0.88,0.12); state(2, 3) -> (0.12,0.88)
+A_telemetry_coverage={
+ ((0.88,0.3,0.8,0.22),(0.76,0.18,0.68,0.1),(0.78,0.2,0.7,0.12)),
+ ((0.12,0.7,0.2,0.78),(0.24,0.82,0.32,0.9),(0.22,0.8,0.3,0.88))
+}
+# o_technician_safety levels: 0=strain_and_safety_risk; 1=productivity_and_safety_gain
+#   representative columns: state(0, 0) -> (0.82,0.18); state(2, 3) -> (0.34,0.66)
+A_technician_safety={
+ ((0.82,0.68,0.74,0.6),(0.58,0.44,0.5,0.36),(0.56,0.42,0.48,0.34)),
+ ((0.18,0.32,0.26,0.4),(0.42,0.56,0.5,0.64),(0.44,0.58,0.52,0.66))
 }
 
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s[0..2] and columns are previous states s[0..2]; every
-# column sums to 1.
-# Action u[0] = instrument for data collection: from s0 it makes the legacy
-#   plant legible (s1 0.48, s0 0.42, s2 0.10); from s1 sensor coverage optimized
-#   for RL/simulation tightens partial teaming toward readiness (s2 0.38,
-#   s1 0.54, s0 0.08); at s2 reworking sensor placement disturbs working cells
-#   more (s2 0.56, s1 0.38, s0 0.06).
-# Action u[1] = redesign for human-machine teaming: premature cellular redesign
-#   in a legacy plant disrupts production while adding little data (s0 0.68,
-#   s1 0.24, s2 0.08); from s1 it converts instrumentation into cellular teaming
-#   (s2 0.58, s1 0.34, s0 0.08); at s2 further layout disruption slips back to
-#   partial teaming (s1 0.46, s2 0.44, s0 0.10).
-# Action u[2] = encode production logic: premature from s0 because process
-#   knowledge is not yet captured (s0 0.82, s1 0.14, s2 0.04); from s1 it
-#   embeds captured knowledge and fleet-management logic (s2 0.52, s1 0.42,
-#   s0 0.06); at s2 it holds machine-ergonomic readiness with more slippage to
-#   partial teaming (s2 0.56, s1 0.38, s0 0.06).
-# Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
-B={
-  ( (0.42, 0.08, 0.06),
-    (0.48, 0.54, 0.38),
-    (0.10, 0.38, 0.56) ),
-  ( (0.68, 0.08, 0.10),
-    (0.24, 0.34, 0.46),
-    (0.08, 0.58, 0.44) ),
-  ( (0.82, 0.06, 0.06),
-    (0.14, 0.42, 0.38),
-    (0.04, 0.52, 0.56) )
+# Factor transition tensors B_<factor>: action slices outer, rows next state, columns previous state;
+# each previous-state column sums to 1 per action. Uncontrolled factors use one 2D block wrapped once.
+# Action indices: u0=Instrument RL/simulation sensors; u1=Pilot human-machine teaming cells; u2=Encode production logic; u3=Modularize cell interfaces
+# s_plant_layout levels: 0=human_ergonomic_legacy; 1=instrumented_teaming_cells; 2=cellular_composable_plant
+#   action 0 (Instrument RL/simulation sensors): prev0->(0.42,0.48,0.1) prev1->(0.16,0.54,0.3) prev2->(0.12,0.42,0.46)
+#   action 1 (Pilot human-machine teaming cells): prev0->(0.68,0.26,0.06) prev1->(0.08,0.38,0.54) prev2->(0.2,0.44,0.36)
+#   action 2 (Encode production logic): prev0->(0.84,0.13,0.03) prev1->(0.12,0.42,0.46) prev2->(0.1,0.42,0.48)
+#   action 3 (Modularize cell interfaces): prev0->(0.78,0.18,0.04) prev1->(0.22,0.46,0.32) prev2->(0.1,0.34,0.56)
+B_plant_layout={
+ ((0.42,0.16,0.12),(0.48,0.54,0.42),(0.1,0.3,0.46)),
+ ((0.68,0.08,0.2),(0.26,0.38,0.44),(0.06,0.54,0.36)),
+ ((0.84,0.12,0.1),(0.13,0.42,0.42),(0.03,0.46,0.48)),
+ ((0.78,0.22,0.1),(0.18,0.46,0.34),(0.04,0.32,0.56))
+}
+# s_process_and_sensor_base levels: 0=tacit_poor_sensors; 1=tacit_rl_sensors; 2=embodied_poor_sensors; 3=embodied_rl_sensors
+#   action 0 (Instrument RL/simulation sensors): prev0->(0.2924,0.5676,0.0476,0.0924) prev1->(0.0688,0.7912,0.0112,0.1288) prev2->(0.068,0.132,0.272,0.528) prev3->(0.016,0.184,0.064,0.736)
+#   action 1 (Pilot human-machine teaming cells): prev0->(0.7052,0.1148,0.1548,0.0252) prev1->(0.1312,0.6888,0.0288,0.1512) prev2->(0.1548,0.0252,0.7052,0.1148) prev3->(0.0288,0.1512,0.1312,0.6888)
+#   action 2 (Encode production logic): prev0->(0.27,0.03,0.63,0.07) prev1->(0.036,0.264,0.084,0.616) prev2->(0.054,0.006,0.846,0.094) prev3->(0.0072,0.0528,0.1128,0.8272)
+#   action 3 (Modularize cell interfaces): prev0->(0.6888,0.1512,0.1312,0.0288) prev1->(0.084,0.756,0.016,0.144) prev2->(0.0984,0.0216,0.7216,0.1584) prev3->(0.012,0.108,0.088,0.792)
+B_process_and_sensor_base={
+ ((0.2924,0.0688,0.068,0.016),(0.5676,0.7912,0.132,0.184),(0.0476,0.0112,0.272,0.064),(0.0924,0.1288,0.528,0.736)),
+ ((0.7052,0.1312,0.1548,0.0288),(0.1148,0.6888,0.0252,0.1512),(0.1548,0.0288,0.7052,0.1312),(0.0252,0.1512,0.1148,0.6888)),
+ ((0.27,0.036,0.054,0.0072),(0.03,0.264,0.006,0.0528),(0.63,0.084,0.846,0.1128),(0.07,0.616,0.094,0.8272)),
+ ((0.6888,0.084,0.0984,0.012),(0.1512,0.756,0.0216,0.108),(0.1312,0.016,0.7216,0.088),(0.0288,0.144,0.1584,0.792))
 }
 
-# C: log preferences ordered o[0] < o[1] < o[2]; human-centric friction is
-# penalized, partial instrumentation and teaming is mildly valued, and
-# machine-ergonomic readiness carries the main payoff.
-C={(-1.55, 0.25, 1.35)}
-
-# D: existing factories were built around human operators, so the plant starts
-# mostly legacy with meaningful chance instrumentation or teaming has begun.
-D={(0.60, 0.28, 0.12)}
-
-# E: habit prior tilts toward teaming redesign, the visible human-machine story.
-E={(0.31, 0.41, 0.28)}
+# Log-preferences C_<modality>[outcome], factor priors D_<factor>[level], habit E[action].
+C_friction_readout={(-1.65,0.25,1.5)}  # ordered human_centric_friction < partial_teaming_signal < machine_ergonomic_readiness
+C_telemetry_coverage={(-0.2,0.45)}  # ordered sensor_blind_spots < machine_readable_data
+C_technician_safety={(-0.15,0.35)}  # ordered strain_and_safety_risk < productivity_and_safety_gain
+D_plant_layout={(0.58,0.3,0.12)}  # levels: human_ergonomic_legacy, instrumented_teaming_cells, cellular_composable_plant
+D_process_and_sensor_base={(0.504,0.216,0.196,0.084)}  # levels: tacit_poor_sensors, tacit_rl_sensors, embodied_poor_sensors, embodied_rl_sensors
+E={(0.24,0.3,0.18,0.28)}  # habit over actions: Instrument RL/simulation sensors, Pilot human-machine teaming cells, Encode production logic, Modularize cell interfaces
 
 ## Equations
-
-# Generative model over the factory retrofit:
-#   s_t in {s0 legacy plant, s1 instrumented teaming plant, s2 machine-ergonomic plant}
-#   o_t in {o0 human-centric friction, o1 partial instrumentation/teaming, o2 machine-ergonomic readiness}
-#   u_t in {u0 instrument, u1 redesign for teaming, u2 encode production logic}
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# with A[o,s] = P(o | s) (rows o, columns s) and
-# B[u, s_next, s_prev] = P(s_next | s_prev, u).
-#
-# 1. Prediction under action u:
-#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
-#    Instrumentation u0 is the entry lever from legacy s0 and, with sensor
-#    placement optimized for RL/simulation, also tightens partial teaming s1
-#    toward readiness s2 while reworking sensors disturbs mature cells; teaming
-#    redesign u1 converts partial readiness into cellular s2 but can disturb
-#    working cells at s2; encoding u2 holds readiness once process knowledge exists.
-#
-# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
-#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
-#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-#    Because s1 reads as o2 0.42 and s2 reads as o1 0.28, readiness must be
-#    inferred from repeated observations and the effect of the chosen lever.
-#
-# 3. Pragmatic term, expected utility of machine-ergonomic readiness with C substituted:
-#    EU(u) = sum_o q(o | u) C[o]
-#          = -1.55 q(o0 | u) + 0.25 q(o1 | u) + 1.35 q(o2 | u).
-#    A wired plant that machines cannot actually work in earns only partial value.
-#
-# 4. Epistemic term, expected state information gain about plant readiness:
-#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),
-#    with 0 log 0 = 0. Levers whose transitions spread probability across legacy,
-#    teaming, and cellular states generate more information about where the plant stands.
-#
-# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):
-#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.
-#    With precision gamma = 16, habit E = (0.31, 0.41, 0.28), and u_t sampled
-#    from the policy posterior:
-#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).
-#
-# The structure is designed so a legacy belief favors instrumentation u0, a
-# partial instrumentation/teaming belief favors teaming redesign u1, and a
-# cellular belief favors encoding production logic u2. Exact t=0/t=1 worked values
-# are generated from these committed parameters in evidence/worked_examples/M03.json
-# and the manuscript table, not hand-copied here.
+# Factored categorical POMDP over 2 state factors (s_plant_layout, s_process_and_sensor_base) and 3 observation modalities:
+#   P(o_friction_readout, o_telemetry_coverage, o_technician_safety | s_plant_layout, s_process_and_sensor_base) = A_friction_readout[o_friction_readout|s_plant_layout, s_process_and_sensor_base] * A_telemetry_coverage[o_telemetry_coverage|s_plant_layout, s_process_and_sensor_base] * A_technician_safety[o_technician_safety|s_plant_layout, s_process_and_sensor_base]
+#   P(s_plant_layout', s_process_and_sensor_base' | s_plant_layout, s_process_and_sensor_base, u) = B_plant_layout[s_plant_layout'|s_plant_layout,u] * B_process_and_sensor_base[s_process_and_sensor_base'|s_process_and_sensor_base,u]
+#   C(o_friction_readout, o_telemetry_coverage, o_technician_safety) = C_friction_readout[o_friction_readout] + C_telemetry_coverage[o_telemetry_coverage] + C_technician_safety[o_technician_safety]
+# Joint belief q(s_t) is a distribution over the Cartesian product of the state factors; factor transitions are conditionally independent given action u.
+# Prediction: q(s'|u) = prod_f B_f q(s_f), q(o|u) = prod_m A_m over predicted joint state; Bayesian belief update multiplies observation likelihoods across modalities and renormalizes.
+# Expected utility EU(u) = sum_o q(o|u) C(o); state information gain IG(u) = I(S';O) under the predictive joint; neg-EFE(u) = EU(u) + IG(u); policy q(u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.
+# Mechanism for this situation: RL/simulation sensor placement makes legacy plants legible and tightens partial teaming, teaming cell pilots convert instrumentation into cellular layout, process knowledge encoding embodies production logic, and modular cell interfaces hold composability while re-instrumenting or redesigning mature cells causes disruption.
+# Exact t=0/t=1 worked decompositions and rollout traces are generated from these committed matrices in evidence, not hand-copied here.
 
 ## Time
-
-Time=t
 Dynamic
 Discrete
+Time=t
 ModelTimeHorizon=16
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_plant_layout=HiddenStateFactor0
+s_process_and_sensor_base=HiddenStateFactor1
+o_friction_readout=ObservationModality0
+o_telemetry_coverage=ObservationModality1
+o_technician_safety=ObservationModality2
 u=Action
-t=Time
+A_friction_readout=LikelihoodMatrixModality0
+A_telemetry_coverage=LikelihoodMatrixModality1
+A_technician_safety=LikelihoodMatrixModality2
+B_plant_layout=TransitionMatrixFactor0
+B_process_and_sensor_base=TransitionMatrixFactor1
+C_friction_readout=PreferenceModality0
+C_telemetry_coverage=PreferenceModality1
+C_technician_safety=PreferenceModality2
+D_plant_layout=PriorFactor0
+D_process_and_sensor_base=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
-num_actions: 3
+num_hidden_states: 12
+num_obs: 12
+num_actions: 4
+num_factors: 2
+num_modalities: 3
+num_control_factors: 1
+b_tensor_order_plant_layout: action_next_state_previous_state
+b_tensor_order_process_and_sensor_base: action_next_state_previous_state
+num_hidden_states_plant_layout: 3
+num_hidden_states_process_and_sensor_base: 4
+num_obs_friction_readout: 3
+num_obs_telemetry_coverage: 2
+num_obs_technician_safety: 2
 num_timesteps: 16
+gamma: 16.0
 
 ## Footer
-
-Machine-Ergonomic Factory Retrofitter v5 - GNN representation of a16z Big Ideas 2027 idea M03 (Will Bitsky, American Dynamism: "Machine ergonomics").
-v5.0.0 scholarship enrichment: sensor instrumentation now tightens partial teaming toward readiness when optimized for RL/simulation, and reworking mature sensors causes stronger cell disturbance.
-Illustrative 3x3x3 categorical POMDP; not an empirical factory model.
+Machine-Ergonomic Factory Retrofitter v6 - GNN representation of a16z Big Ideas 2027 idea M03. v6.0.0 architecture pass: custom factored categorical POMDP with multiple state factors, observation modalities, and actions; illustrative, not an empirical forecast.
 
 ## Signature
-
 pending

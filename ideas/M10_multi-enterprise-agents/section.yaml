@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M10
 number: 10
 slug: multi-enterprise-agents
@@ -28,93 +28,138 @@ mechanism:
 bottleneck: A consistent cross-company way to verify agent permissions, scope limits, and validity that fits existing enterprise systems, especially before the first enterprise agents act on authority that should have been revoked.
 gnn_model:
   name: Verifiable Cross-Enterprise Delegation
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: The receiving enterprise's authorization gate enforcing customer-granted policy and shared permission records when an inbound cross-enterprise agent requests authority to act.
+  model_class: factored_categorical_pomdp
+  decision_maker: The receiving enterprise's authorization gate enforcing customer-granted policy and shared permission records when an inbound cross-enterprise provider agent requests authority to act.
   hidden_states:
   - index: 0
-    name: Invalid or revoked authority
-    meaning: The presented authority is absent, out of scope, expired, or revoked, so the requested action must not execute; superficial checks can still be fooled by stale credentials.
+    gnn_name: s_authority
+    name: Authority status
+    size: 3
+    levels:
+    - revoked
+    - ambiguous
+    - verified
+    meaning: Whether the presented cross-enterprise authority is invalid or revoked, ambiguous or partial, or verifiably authorized within preapproved limits.
   - index: 1
-    name: Ambiguous or partial authority
-    meaning: A credential or permission claim exists, or a manual fixable partial chain exists, but its scope, validity, or delegation chain across companies is uncertain or incomplete.
-  - index: 2
-    name: Verifiably authorized within limits
-    meaning: A signed delegation chain and shared permission record verify that the provider's agent holds valid authority inside preapproved limits for this action.
+    gnn_name: s_revocation
+    name: Revocation record freshness
+    size: 2
+    levels:
+    - stale_record
+    - fresh_revocation_record
+    meaning: Whether the receiving gate's view of the shared revocation and permission record is stale or freshly synchronized with the issuer and customer.
   observations:
   - index: 0
-    name: Verification failure
-    meaning: Signature, scope, expiry, or revocation checks fail, though clock skew or format mismatch can make valid authority look failed.
+    gnn_name: o_credential
+    name: Credential verification readout
+    size: 3
+    levels:
+    - verification_fail
+    - partial_credential
+    - valid_delegation
+    meaning: Observed result of signature, scope, expiry, and delegation checks on the presented credential.
   - index: 1
-    name: Partial or ambiguous credential
-    meaning: Some authority evidence exists but scope, validity, or the cross-company record is incomplete; cached attestations can also make ambiguous authority look valid.
-  - index: 2
-    name: Valid delegation
-    meaning: Authority chain, limits, and current validity are verified and consistent across organizations, though a revoked credential can look valid if revocation is not checked.
+    gnn_name: o_record
+    name: Revocation record readout
+    size: 2
+    levels:
+    - revocation_unclear
+    - revocation_clear
+    meaning: 'Observed status of the shared revocation record: unclear/stale or clearly resolved for the presented credential.'
   actions:
   - index: 0
-    name: Deny or require manual approval
-    meaning: 'Block the action in a manual review queue: safe containment for invalid authority, slow resolution for ambiguous requests, but stalls verified authority and lets credentials expire.'
+    name: Deny or manual approval
+    meaning: Block the action and queue a human reviewer; safe containment for invalid authority but slow and stalls valid overnight work.
   - index: 1
-    name: Challenge and request fresh signed proof
-    meaning: Send an interactive challenge to the provider or issuer for fresh signed proof, scope, and revocation status; resolves ambiguity best but adds latency to valid authority.
+    name: Challenge fresh proof
+    meaning: Send an interactive challenge to the provider or issuer for fresh signed proof, scope, and revocation status; resolves ambiguity at the cost of latency.
   - index: 2
-    name: Verify signed delegation and enforce limits
-    meaning: Run cryptographic verification of the signed delegation chain, scope, limits, and shared permission record, and enforce limits automatically; sustains verified authority best but cannot repair partial credentials.
-  preference: 'C = (-2.6, -0.2, 2.5) favors valid verifiable delegation: o[2] (valid delegation) is most preferred, o[1] (partial or ambiguous credential) is intermediate, and o[0] (verification failure) is least preferred.'
-  dynamics: B encodes three distinct gate mechanisms. Deny or require manual approval u[0] safely confirms or shunts invalid authority (next s0=0.46, s1=0.42, s2=0.12 from s0), resolves ambiguous authority slowly from s1 (s2=0.42, s1=0.46, s0=0.12), and stalls verified authority from s2 so credentials expire (s0=0.26, s1=0.46, s2=0.28). Fresh-proof challenge u[1] mostly confirms invalid authority from s0 (s0=0.78, s1=0.18, s2=0.04), is the strongest route from ambiguous s1 to verified s2 (s2=0.64, s1=0.28, s0=0.08), and adds re-challenge latency at s2 (s2=0.54, s1=0.34, s0=0.12). Automated verification and enforcement u[2] rejects invalid authority from s0 (s0=0.90, s1=0.07, s2=0.03), resolves partial checks only partially from s1 (s2=0.44, s1=0.42, s0=0.14), and best maintains verified delegation at s2 (s2=0.64, s1=0.24, s0=0.12) against expiry and revocation drift.
-  prior: D = (0.66, 0.21, 0.13) starts mostly in invalid or revoked authority, reflecting that existing identity systems were built for one organization vouching for its own people and that inbound cross-company requests often lack complete verifiable authority, while retaining residual ambiguity and verified-delegation mass.
-  key_tradeoff: Blocking or escalating to manual approval is safe from invalid authority but stalls valid overnight work, while fresh-proof challenges resolve ambiguity at the cost of delay and automated cryptographic verification sustains valid authority best; stale or revoked credentials can masquerade as valid, so premature acceptance is costly.
+    name: Verify and enforce
+    meaning: Automated cryptographic verification of the delegation chain, scope, limits, and shared permission record with immediate enforcement.
+  - index: 3
+    name: Refresh revocation registry
+    meaning: Synchronize and update the shared cross-company revocation and permission record so later gate checks observe fresher status.
+  preference: C_credential = (-2.6, -0.2, 2.5) strongly prefers valid_delegation over partial_credential over verification_fail, and C_record = (-0.5, 0.35) penalizes unclear revocation records and rewards clear ones; composed C sums both modality vectors.
+  dynamics: B_authority (4 action slices of 3x3) and B_revocation (4 slices of 2x2) encode distinct gate mechanisms. Deny/manual approval u[0] keeps revoked at revoked (0.56) and resolves ambiguous to verified only 0.44 but stalls verified (verified->ambiguous 0.50); Challenge fresh proof u[1] resolves ambiguous->verified 0.68 and pulls freshness 0.62; Verify and enforce u[2] sustains verified 0.72 but only partially resolves ambiguous (0.46) and does not refresh stale records (0.30); Refresh registry u[3] turns stale records fresh 0.82 and clarifies ambiguity (0.48) without validating revoked authority (revoked stays revoked 0.78).
+  prior: D_authority = (0.62, 0.24, 0.14) starts mostly revoked or ambiguous, reflecting single-organization identity systems breaking across company boundaries, and D_revocation = (0.74, 0.26) starts mostly stale because cross-company revocation propagation lags.
+  key_tradeoff: Manual denial and fresh-proof challenges contain false-valid risk but add queue or round-trip latency, automated verification sustains authorized 3 a.m. actions only when revocation records are fresh, and refreshing shared records is a slow infrastructure investment whose benefit appears in later gate decisions.
   horizon: 12
+  habit: E = (0.46, 0.26, 0.18, 0.10) over manual approval, fresh-proof challenge, automated verification, and registry refresh favors familiar manual denial/approval and under-weights shared-record maintenance.
+  custom_elements:
+  - name: Signed delegation chain
+    kind: instrument
+    description: Customer-granted, provider-operated signed scope and limits that the receiving system verifies before executing a cross-enterprise agent action.
+    gnn_mapping: Primary evidence for s_authority via o_credential and A_credential; target of Verify and enforce u[2].
+  - name: Shared revocation registry
+    kind: institution
+    description: Cross-company permission and revocation record not controlled by any single firm, meant to prevent revoked authority from passing as valid.
+    gnn_mapping: State factor s_revocation, modality o_record, and action u[3] Refresh revocation registry with its factor transition.
+  - name: 3 a.m. preapproved scope
+    kind: threshold
+    description: Autonomous overnight fix allowed only when scope, limits, and validity verify inside preapproved bounds without waiting for a human.
+    gnn_mapping: High preference in C_credential valid_delegation (2.5) and fast maintenance under u[2] Verify and enforce.
+  - name: Manual approval queue
+    kind: constraint
+    description: Human review that safely blocks suspicious actions but introduces delay and lets time-sensitive credentials expire.
+    gnn_mapping: Action u[0] Deny or manual approval and its slow B_authority/B_revocation transitions (verified->ambiguous 0.50).
+  - name: Revocation propagation lag
+    kind: state_mechanism
+    description: Delay between revocation at the customer or issuer and freshness at the receiving gate, making stale records dangerous.
+    gnn_mapping: Factor s_revocation=stale_record, A_credential false-valid entries (o_credential valid 0.26 for revoked/stale), and o_record unclear readouts.
+  - name: Clock-skew false failure
+    kind: observation_signal
+    description: Format or clock mismatch can make a valid signed credential fail or look partial at a cross-company gate.
+    gnn_mapping: A_credential verification_fail probabilities in verified states (0.26 stale, 0.10 fresh) and noisy o_record readouts.
 active_inference:
-  inference_problem: 'The authorization gate must infer whether the presented authority is invalid or revoked (s[0]), ambiguous or partial (s[1]), or verifiably authorized within preapproved limits (s[2]), observing only noisy verification outcomes: failure (o[0]), partial or ambiguous credential (o[1]), or valid delegation (o[2]). Most revoked credentials fail verification (o[0] 0.70 in s0), but a stale credential can look valid when revocation is not queried (o[2] 0.20 in s0), and clock skew or format mismatch can make valid authority fail (o[0] 0.20 in s2), so no single readout settles authority status.'
-  epistemic_value: 'Challenges and verification checks produce evidence that separates invalid, partial, and valid authority over time: fresh-proof challenge u[1] is designed to resolve ambiguous s[1], automated verification u[2] tests revocation and scope against shared records, and manual review u[0] gathers human confirmation; exact information-gain values are recomputed from these matrices in evidence rather than assumed.'
-  pragmatic_value: C = (-2.6, -0.2, 2.5) prefers verified delegation o[2] over partial credentials o[1] and penalizes verification failures o[0]. Denial/manual review u[0] is the pragmatic containment move from invalid s[0], fresh-proof challenge u[1] is the pragmatic resolution move from ambiguous s[1], and automated verification u[2] is the pragmatic move from verified s[2]; the habit prior E = (0.50, 0.28, 0.22) tilts toward familiar manual approval.
-  policy_reading: 'The intended policy is belief-contingent: contain invalid authority with denial or manual review, challenge ambiguous credentials for fresh signed proof, and verify and enforce limits automatically once authority is credible; false-valid stale credentials make premature automated acceptance the diagnostic failure, while endless manual queues stall authorized overnight work. Institutional design should pair high-assurance revocation records with graduated challenges so low-risk work can proceed while crisp limits bind. Exact seed-0 to seed-4 traces and t=0/t=1 worked values are generated in evidence/worked_examples/M10.json and the manuscript table.'
+  inference_problem: The authorization gate must infer the joint state of s_authority (revoked, ambiguous, verified) and s_revocation (stale_record, fresh_revocation_record) from o_credential (verification_fail, partial_credential, valid_delegation) and o_record (revocation_unclear, revocation_clear). Stale revoked credentials can appear valid (0.26) while stale records cause false failures for verified authority (0.26), so a single check cannot certify cross-company authority.
+  epistemic_value: 'Challenges and registry refreshes produce different evidence across factors: Challenge fresh proof tests authority and pulls freshness (0.62), Refresh registry isolates s_revocation (stale->fresh 0.82), and automated verification reveals scope only conditional on existing freshness. Exact modality information gain is recomputed from the factored matrices in evidence rather than assumed.'
+  pragmatic_value: C_credential = (-2.6, -0.2, 2.5) and C_record = (-0.5, 0.35) reward verified delegation with clear revocation and penalize verification failure and ambiguity. Manual containment is pragmatic for revoked authority, fresh-proof challenge for ambiguity, automated enforcement for verified/fresh authority, and registry refresh when staleness dominates; E = (0.46, 0.26, 0.18, 0.10) tilts toward manual approval.
+  policy_reading: The intended policy blocks or manually reviews revoked authority, challenges ambiguous claims for fresh signed proof, verifies and enforces automatically when authority and freshness are credible, and periodically refreshes shared revocation records so future checks remain accurate. Premature automated acceptance of stale valid-looking credentials or endless manual queues are diagnostic failures; exact seed traces and worked values are generated in evidence/worked_examples/M10.json and the manuscript table.
 scholarship:
-  source_grounding: 'Formalizes Christian Crowley''s prediction and prescription that cross-enterprise agents need verifiable delegation: who authorized an action, what limits apply, whether authority is still valid, and how authority passes from a customer to a provider''s agent and on to a receiving system. The essay''s motivating case is an external provider agent investigating a production incident that can read logs and propose a fix but needs approval before changing the system, with the bigger opportunity being an authorized 3 a.m. fix inside preapproved limits without waiting for a human. It points to signing, delegated authority, and shared permission records that no single company controls, and warns about agents acting on revoked authority. The model isolates the receiving gate''s decision under noisy verification readouts while abstracting away specific cryptographic standards, policy languages, key-compromise recovery, and multi-party governance.'
+  source_grounding: 'Formalizes Christian Crowley''s prediction and prescription that cross-enterprise agents need verifiable delegation: who authorized an action, what limits apply, whether authority is still valid, and how authority passes from customer to provider''s agent and on to a receiving system. The essay''s case is an external provider agent investigating a production incident that can read logs and propose a fix but needs approval to change the system, with the bigger opportunity being an authorized 3 a.m. fix inside preapproved limits without waiting for a human; it points to signing, delegated authority, and shared permission records no single company controls, and warns about agents acting on revoked authority. The factored model separates authority validity from revocation-record freshness to capture that enforcement depends on both, while abstracting specific cryptographic standards, key compromise, and governance disputes.'
   modeling_choices:
-  - 'Decision maker: the receiving enterprise''s authorization gate, because the essay locates enforcement in the receiving system while the customer grants scope and the provider operates the agent.'
-  - 'States s[0..2]: invalid or revoked authority, ambiguous or partial authority, and verifiably authorized within preapproved limits, matching the essay''s core distinction between stale/out-of-scope authority and valid delegation.'
-  - 'Observations o[0..2]: verification failure, partial or ambiguous credential, and valid delegation, because signatures, scope checks, revocation checks, and cross-company records yield exactly these practical gate readouts.'
-  - 'Actions u[0..2]: deny or require manual approval, challenge for fresh signed proof, and verify signed delegation and enforce limits automatically, spanning safe containment, interactive resolution, and autonomous enforcement.'
-  - 'Preference and priors: C strongly penalizes failure and rewards valid delegation, D starts mostly invalid because single-organization identity systems break across boundaries, and E favors manual approval over cryptographic automation as the familiar enterprise habit.'
-  - 'Horizon 12: enough steps for challenge-response, manual queue latency, expiry, and revocation drift to appear while keeping the gate model coarse.'
+  - Decision maker is the receiving enterprise's authorization gate, because the essay locates enforcement in the receiving system while customer grants scope and provider operates the agent.
+  - State factors separate s_authority (revoked, ambiguous, verified) from s_revocation (stale_record, fresh_revocation_record), because a valid credential can fail or a revoked one pass depending on revocation-record freshness.
+  - Observation modalities separate o_credential (verification_fail, partial_credential, valid_delegation) from o_record (revocation_unclear, revocation_clear), reflecting distinct signature/scope checks and shared-record readouts.
+  - Four actions (Deny or manual approval, Challenge fresh proof, Verify and enforce, Refresh revocation registry) span containment, interactive resolution, automated enforcement, and infrastructure maintenance.
+  - C_credential and C_record encode asymmetric security stakes and record clarity; D_authority/D_revocation start mostly revoked and stale; E favors manual approval; horizon 12 lets challenge latency and expiry appear.
+  - Factoring authority from revocation freshness makes explicit why automated verification can be right for verified/fresh authority yet dangerous under stale records, and why registry refresh is an action rather than a passive check; it remains an illustrative model.
   parameter_rationale:
-  - 'A is an authored illustrative likelihood, not fitted data: revoked authority mostly fails verification (o[0] 0.70 in s0) yet a stale credential can look valid when revocation is not queried (o[2] 0.20); ambiguous authority yields partial credentials (0.58) with a premature valid-looking readout (0.24); valid authority suffers false failures (0.20) and partial reads (0.16).'
-  - 'B encodes side effects and reversals: manual review can resolve ambiguous cases slowly but stalls valid authority so credentials expire; fresh-proof challenge resolves s1 best but adds latency at s2; automated verification sustains s2 best but cannot repair partial credentials.'
-  - 'C = (-2.6, -0.2, 2.5), D = (0.66, 0.21, 0.13), and E = (0.50, 0.28, 0.22) are authored stakes and priors: they encode asymmetric security cost, an inbound-request starting mix, and manual-approval habit rather than estimated loss functions.'
-  - All probabilities are illustrative qualitative statements about false-valid risk, cross-company ambiguity, and gate mechanisms; they are never measured incidence rates or vendor benchmarks.
+  - 'A_credential and A_record are authored illustrative priors, never fitted security rates: revoked/stale credentials falsely look valid 0.26, verified/fresh authority yields valid_delegation 0.78, and stale records are unclear even for verified authority 0.66.'
+  - 'B_authority and B_revocation encode mechanisms and side effects: manual approval stalls verified authority (verified->ambiguous 0.50), challenge resolves ambiguity (0.68) and pulls freshness (0.62), automated verification sustains verified 0.72 but does not refresh stale records (0.30), and registry refresh turns stale records fresh 0.82.'
+  - C_credential = (-2.6, -0.2, 2.5) and C_record = (-0.5, 0.35) are authored stakes reflecting costly security failure and valuable valid delegation/clear records, not measured loss functions.
+  - D_authority = (0.62, 0.24, 0.14), D_revocation = (0.74, 0.26), and E = (0.46, 0.26, 0.18, 0.10) are authored starting and habit priors, not measured enterprise incidence; all probabilities are qualitative illustrations.
   empirical_anchors:
-  - False-accept rate on revoked, expired, or out-of-scope credentials and false-reject rate on valid delegation in cross-company test traffic.
-  - Share of cross-enterprise agent actions resolved without manual approval, including emergency or overnight actions, versus time spent in manual review queues.
-  - Challenge-response latency and resolution rate for ambiguous credentials, plus revocation propagation lag between customer, provider, and receiving systems.
-  - Audit coverage of signed delegated authority and counts of actions attempted on invalid authority that were blocked or reversed.
+  - False-accept rate on revoked/out-of-scope credentials and false-reject rate on valid delegation in cross-company test traffic, stratified by revocation-record freshness.
+  - Share of cross-enterprise agent actions resolved without manual approval, challenge-response latency and resolution rate, and revocation propagation lag between organizations.
+  - Manual review queue time and expiry rate for verified credentials, and registry synchronization latency after refresh actions.
+  - Audit coverage of signed delegation and counts of blocked or reversed actions attempted on invalid authority.
   rival_explanations:
-  - A centralized identity provider or bilateral enterprise agreement might deliver sufficient verification without shared cross-company records or blockchain-like infrastructure; this gate model is agnostic about the trust substrate.
-  - For low-risk actions, reputation, insurance, or post-hoc audit may be cheaper than strict pre-execution verification; the model treats every gate decision as pre-execution and may overstate verification demand.
-  - Many failures attributed to authority verification may instead come from compromised provider keys, misconfigured policy engines, or compromised agents; the hidden state abstracts these into invalid or ambiguous authority.
-  - Human approval may remain preferable for high-stakes actions even if verification is technically sound; the model represents this as a habit and latency tradeoff but does not model accountability or liability directly.
-  policy_reading: 'For platform and security designers, the policy pattern implies a graduated gate: fail closed on clearly invalid authority, use challenges to resolve ambiguity, and reserve high-trust automated enforcement for credentials whose scope and revocation status verify against shared records. It also implies that a good gate must measure false-valid and false-failure asymmetrically and should not treat manual queues as automatically safe because expiry and latency create their own risk. These implications break down under key compromise, adversarial credential replay, or governance disputes that are not captured by three authority states; the model is an illustrative design probe, not a certification method.'
+  - A centralized identity provider or bilateral enterprise agreements might deliver sufficient verification without shared cross-company records; the gate model is agnostic about trust substrate.
+  - For low-risk actions reputation, insurance, or post-hoc audit may be cheaper than pre-execution verification; the model treats all decisions as pre-execution and may overstate verification demand.
+  - Failures attributed to authority verification may instead come from compromised provider keys or policy-engine bugs; the hidden states abstract these into authority and revocation states.
+  - Human approval may remain preferable for high-stakes actions even with sound verification; the model captures this as habit/latency tradeoff but omits accountability and liability directly.
+  policy_reading: 'For platform and security designers, the factored model implies a graduated gate plus explicit registry maintenance: fail closed on revoked authority, challenge ambiguous credentials, reserve automated enforcement for verified authority with fresh revocation records, and fund shared-record synchronization because stale records make both false-valid and false-failure errors more likely. It also implies measuring false-accept and false-reject asymmetrically and not treating manual queues as automatically safe. These implications break down under key compromise, adversarial replay, or governance disputes not captured by the two factors; the model is an illustrative design probe, not certification.'
   revision_conditions:
-  - Empirical measurements of false-valid, false-reject, and revocation lag across real cross-company agent transactions should replace the illustrative A probabilities and reveal whether one ambiguity state is enough.
-  - If standardized delegation formats, revocation registries, or confidential-computing attestations make verification cheap and immediate, the B latency and expiry mechanisms should be revised.
-  - Adversarial or red-team evidence of credential replay, key compromise, or confused-deputy attacks should expand the state space beyond invalid/ambiguous/valid to include compromise and deception.
-  - If audits show manual approval is systematically safer or costlier than modeled, E and the manual-review transitions should be recalibrated to reflect organizational incentives and liability.
+  - Empirical measurements of false-valid, false-reject, and revocation lag across real cross-company transactions should replace A_credential/A_record probabilities and test whether two factors suffice.
+  - If standardized delegation formats, revocation registries, or confidential attestations make verification and refresh cheap, revise B_authority/B_revocation latency and refresh transitions.
+  - Adversarial evidence of key compromise, credential replay, or confused-deputy attacks should add compromise/deception states beyond authority and revocation freshness.
+  - If audits show manual approval systematically safer or costlier than modeled, recalibrate u[0] transitions, E, and the stakes in C_credential/C_record.
 interoperability:
   consumes:
   - port: delegation_credential_signal
     semantic_type: trust
-    description: Signed credential or shared permission record describing who authorized the action, scope limits, and validity.
+    description: 'Observation of o_credential and o_record: signed delegation chain, requested action scope, and shared revocation-record clarity for the inbound agent request.'
   - port: action_request_scope
     semantic_type: state
-    description: Description of the requested cross-enterprise action and the preapproved limits the provider agent claims.
+    description: Observation of the requested cross-enterprise action and preapproved limit scope that the provider agent claims.
   exposes:
   - port: authorization_gate_decision
     semantic_type: option
-    description: Three-level gate outcome (deny or require manual approval, challenge and request fresh signed proof, verify signed delegation and enforce limits) passed to requesting agents and enterprise systems.
+    description: Chosen gate action across Deny or manual approval, Challenge fresh proof, Verify and enforce, and Refresh revocation registry for requesting agents and enterprise systems.
   - port: enforcement_receipt
     semantic_type: evidence
-    description: Record of the verification result and applied limits that supports auditability and shared permission records across organizations.
+    description: Record of credential and revocation verification results that supports auditability and shared permission records across organizations.
 evaluation:
   success_signal: Cross-enterprise agent actions are verified and executed inside preapproved limits without manual approval, including in emergencies, and revoked or out-of-scope authority is reliably blocked.
   failure_signal: Agents act on expired or revoked authority, or enterprises keep routing every cross-company agent action through slow manual approval because verification cannot fit existing systems.
@@ -124,7 +169,7 @@ evaluation:
   - time to authorize a cross-company action
   - share of delegations with verifiable scope and validity
 assumptions_and_limits:
-- This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the essay; it is not an empirical forecast or a test of the thesis.
-- The model compresses cryptographic signing, delegated credentials, and shared permission records into verifiable-authority states and observations and does not represent any specific technical standard.
-- The receiving gate is treated as a single decision maker, whereas real delegation involves customers, providers, and receiving systems as distinct parties with different information.
-- 'In this v5 refinement, A, B, C, D, and E are hand-set illustrative priors: revoked credentials can look valid when revocation is not queried, valid authority can suffer false verification failures, and manual review can surface fixable partial chains; recorded evidence covers generated rollouts and worked examples, not measured security outcomes.'
+- This is an illustrative factored categorical POMDP with two state factors (3x2 joint states) and two observation modalities (3x2 joint observations); it is not an empirical forecast, not a 3x3x3 model, and not a test of the thesis.
+- Factorized B transitions assume authority status and revocation-record freshness evolve conditionally independently given action; real cross-company trust, key compromise, and governance coupling are richer.
+- The model compresses cryptographic signing, delegated credentials, and shared records into two factors and does not represent any specific technical standard or liability regime.
+- All A/B/C/D/E values are authored illustrative priors, not fitted security or market probabilities; recorded evidence covers generated rollouts and worked examples, not measured security outcomes.

@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M25
 number: 25
 slug: models-rebuild-software
@@ -53,139 +53,208 @@ bottleneck: >-
   proofs of security properties, and isolation for foundations that remain un-upgradable.
 gnn_model:
   name: Specification-First Software Rebuild
-  model_class: categorical_pomdp_3x3x3
+  model_class: factored_categorical_pomdp
   decision_maker: Security engineering lead choosing how to remediate a component in the software and
-    critical-infrastructure stack, balancing two distinct repair endpoints—formal-spec rebuild with proofs
-    and isolation for un-patchable systems—against incremental patching.
+    critical-infrastructure stack across applications and aging infrastructure.
   hidden_states:
   - index: 0
-    name: Vulnerable legacy code
-    meaning: Decades-old human-written code with buried flaws and entire classes of bugs still present.
+    gnn_name: s_repair
+    name: Repair posture
+    size: 3
+    levels:
+    - vulnerable_legacy
+    - spec_proven_rebuild
+    - isolated_boundary
+    meaning: Posture of the component along the essay's repair routes.
   - index: 1
-    name: Spec-proven rebuild
-    meaning: Component rewritten from a formal specification with models proving it satisfies specific
-      security properties.
-  - index: 2
-    name: Isolated legacy infrastructure
-    meaning: Critical infrastructure that cannot be upgraded or patched, protected by an isolation boundary
-      designed around it.
+    gnn_name: s_context
+    name: Deployment context
+    size: 4
+    levels:
+    - app_quiet
+    - app_attacked
+    - infra_quiet
+    - infra_attacked
+    meaning: Cross-product of target layer (application vs aging critical infrastructure) and threat state
+      (dormant exposure vs active attack).
   observations:
   - index: 0
-    name: Vulnerability or attack exposure
-    meaning: Evidence of unfixed flaws, sandbox escapes, or external attack paths; dominant from vulnerable
-      legacy code (0.70) but still prominent on isolated systems under residual attack (0.21) and present
-      in rebuilt code with residual new-code bugs (0.08).
+    gnn_name: o_security_signal
+    name: Security signal
+    size: 3
+    levels:
+    - exposure_event
+    - containment_holding
+    - proof_passes
+    meaning: Diagnostic security readout combining vulnerability exposure, containment, and proof checks.
   - index: 1
-    name: Containment boundary holding
-    meaning: Containment boundary holding; dominant readout of isolated un-patchable infrastructure (0.60),
-      but legacy behind segmentation can look contained (0.23) and a spec-proven rebuild shows little
-      containment telemetry (0.16).
-  - index: 2
-    name: Security proof passes
-    meaning: Machine-checked security proof passes; dominant readout of a spec-proven rebuild (0.76),
-      but shallow checks on legacy (0.07) and proofs of an isolation wrapper rather than its legacy core
-      (0.19) can mislead.
+    gnn_name: o_service_state
+    name: Service state
+    size: 2
+    levels:
+    - service_disrupted
+    - service_available
+    meaning: Operational continuity of the component during remediation.
   actions:
   - index: 0
     name: Patch vulnerabilities
-    meaning: Patch vulnerabilities incrementally; high inertia on legacy (s0->s0 = 0.70), sustains a proof
-      best at s1 but even patches churn proofs (s1->s1 = 0.74, s1->s0 = 0.18, s1->s2 = 0.08), and attempting
-      to patch un-patchable isolated infrastructure erodes the boundary back to legacy (s2->s0 = 0.54,
-      s2->s2 = 0.36).
+    meaning: 'Action Patch vulnerabilities acts through action slice u0: s_repair: vulnerable_legacy->vulnerable_legacy
+      0.78; spec_proven_rebuild->spec_proven_rebuild 0.76; isolated_boundary->vulnerable_legacy 0.54 |
+      s_context: app_quiet->app_quiet 0.82; app_attacked->app_attacked 0.56; infra_quiet->infra_quiet
+      0.84; infra_attacked->infra_attacked 0.57.'
   - index: 1
     name: Rebuild from formal specification
-    meaning: Rewrite the component from a formal spec with proofs; the main route from legacy to proof
-      (s0->s1 = 0.60, s0->s2 = 0.12) but repeated rebuilding churns proven code (s1->s0 = 0.32, s1->s1
-      = 0.56) and risks collapsing isolated infrastructure back to legacy (s2->s0 = 0.52, s2->s1 = 0.14).
+    meaning: 'Action Rebuild from formal specification acts through action slice u1: s_repair: vulnerable_legacy->spec_proven_rebuild
+      0.60; spec_proven_rebuild->spec_proven_rebuild 0.56; isolated_boundary->vulnerable_legacy 0.52 |
+      s_context: app_quiet->app_quiet 0.66; app_attacked->app_attacked 0.60; infra_quiet->infra_quiet
+      0.66; infra_attacked->infra_attacked 0.59.'
   - index: 2
     name: Design isolation mechanism
-    meaning: Design an isolation mechanism for un-patchable infrastructure; converts legacy into isolation
-      (s0->s2 = 0.54, s0->s0 = 0.36), is mostly a redundant distraction on proven code (s1->s1 = 0.66,
-      s1->s0 = 0.16, s1->s2 = 0.18), and sustains isolation (s2->s2 = 0.74, s2->s0 = 0.14).
-  preference: 'C = (-2.5, 0.4, 2.3) ranks o2 security proof (2.3) above o1 containment holding (0.4) above
-    o0 vulnerability exposure (-2.5): a proof-verified component is the primary target, containment is
-    a modestly positive fallback, and exposure is strongly penalized.'
-  dynamics: 'B encodes three state-contingent remediation regimes rather than one ladder: patching sustains
-    a proven rebuild best (s1->s1 = 0.74) but churns proofs (s1->s0 = 0.18), stalls on legacy (s0->s0
-    = 0.70), and tears down isolation when applied to un-patchable infrastructure (s2->s0 = 0.54); rebuilding
-    converts legacy to proof (s0->s1 = 0.60) but churns proven code (s1->s0 = 0.32) and collapses isolated
-    systems (s2->s0 = 0.52); isolation design wraps legacy (s0->s2 = 0.54), distracts from proven code
-    (s1->s0 = 0.16, s1->s1 = 0.66), and sustains isolated infrastructure (s2->s2 = 0.74). A carries asymmetric
-    false-containment leakage from legacy (0.23), wrapper-proof leakage from isolated systems (0.19),
-    and residual attack exposure under isolation (0.21).'
-  prior: D = (0.64, 0.12, 0.24) starts mostly in vulnerable legacy code with a small spec-proven minority
-    and a substantial aging un-patchable isolated segment, matching the essay's buried-flaw backlog plus
-    critical infrastructure that cannot be upgraded.
-  key_tradeoff: Choosing between two different remediation endpoints—formal-spec rebuild with proofs versus
-    isolation for un-upgradable infrastructure—while using incremental patching to sustain a proof without
-    letting patch attempts erode an isolation boundary.
+    meaning: 'Action Design isolation mechanism acts through action slice u2: s_repair: vulnerable_legacy->isolated_boundary
+      0.56; spec_proven_rebuild->spec_proven_rebuild 0.66; isolated_boundary->isolated_boundary 0.76 |
+      s_context: app_quiet->app_quiet 0.84; app_attacked->app_attacked 0.52; infra_quiet->infra_quiet
+      0.86; infra_attacked->infra_attacked 0.51.'
+  preference: C_security_signal = (-2.6, 0.4, 2.4) over outcomes (exposure_event, containment_holding,
+    proof_passes); C_service_state = (-0.8, 0.4) over outcomes (service_disrupted, service_available);
+    the composed joint preference sums all modality vectors.
+  dynamics: 'B_repair is action-controlled over [''vulnerable_legacy'', ''spec_proven_rebuild'', ''isolated_boundary'']:
+    u0 (from vulnerable_legacy: vulnerable_legacy 0.78, spec_proven_rebuild 0.12, isolated_boundary 0.10,
+    from spec_proven_rebuild: vulnerable_legacy 0.16, spec_proven_rebuild 0.76, isolated_boundary 0.08,
+    from isolated_boundary: vulnerable_legacy 0.54, spec_proven_rebuild 0.08, isolated_boundary 0.38);
+    u1 (from vulnerable_legacy: vulnerable_legacy 0.28, spec_proven_rebuild 0.60, isolated_boundary 0.12,
+    from spec_proven_rebuild: vulnerable_legacy 0.32, spec_proven_rebuild 0.56, isolated_boundary 0.12,
+    from isolated_boundary: vulnerable_legacy 0.52, spec_proven_rebuild 0.12, isolated_boundary 0.36);
+    u2 (from vulnerable_legacy: vulnerable_legacy 0.34, spec_proven_rebuild 0.10, isolated_boundary 0.56,
+    from spec_proven_rebuild: vulnerable_legacy 0.16, spec_proven_rebuild 0.66, isolated_boundary 0.18,
+    from isolated_boundary: vulnerable_legacy 0.12, spec_proven_rebuild 0.12, isolated_boundary 0.76).
+    B_context is action-controlled over [''app_quiet'', ''app_attacked'', ''infra_quiet'', ''infra_attacked'']:
+    u0 (from app_quiet: app_quiet 0.82, app_attacked 0.14, infra_quiet 0.03, infra_attacked 0.01, from
+    app_attacked: app_quiet 0.38, app_attacked 0.56, infra_quiet 0.04, infra_attacked 0.02, from infra_quiet:
+    app_quiet 0.02, app_attacked 0.01, infra_quiet 0.84, infra_attacked 0.13, from infra_attacked: app_quiet
+    0.03, app_attacked 0.02, infra_quiet 0.38, infra_attacked 0.57); u1 (from app_quiet: app_quiet 0.66,
+    app_attacked 0.30, infra_quiet 0.03, infra_attacked 0.01, from app_attacked: app_quiet 0.34, app_attacked
+    0.60, infra_quiet 0.04, infra_attacked 0.02, from infra_quiet: app_quiet 0.02, app_attacked 0.01,
+    infra_quiet 0.66, infra_attacked 0.31, from infra_attacked: app_quiet 0.03, app_attacked 0.02, infra_quiet
+    0.36, infra_attacked 0.59); u2 (from app_quiet: app_quiet 0.84, app_attacked 0.12, infra_quiet 0.03,
+    infra_attacked 0.01, from app_attacked: app_quiet 0.44, app_attacked 0.52, infra_quiet 0.03, infra_attacked
+    0.01, from infra_quiet: app_quiet 0.02, app_attacked 0.01, infra_quiet 0.86, infra_attacked 0.11,
+    from infra_attacked: app_quiet 0.03, app_attacked 0.02, infra_quiet 0.44, infra_attacked 0.51).'
+  prior: D_repair = (0.64, 0.14, 0.22) over ['vulnerable_legacy', 'spec_proven_rebuild', 'isolated_boundary'];
+    D_context = (0.44, 0.2, 0.24, 0.12) over ['app_quiet', 'app_attacked', 'infra_quiet', 'infra_attacked'];
+    factor priors compose into the joint prior over all joint states.
+  habit: E = (0.48, 0.3, 0.22) over actions (Patch vulnerabilities, Rebuild from formal specification,
+    Design isolation mechanism).
+  key_tradeoff: Choosing between two repair endpoints (formal-spec rebuild with proofs versus isolation
+    for un-patchable infrastructure) while using patches to sustain proofs without churning them or eroding
+    an isolation boundary, and with asymmetric false-containment, wrapper-proof, and residual-exposure
+    readouts.
   horizon: 12
+  custom_elements:
+  - name: Formal proof gate
+    kind: threshold
+    description: A component is only rated proven when a machine-checked proof against its specification
+      passes, not merely when a rebuild attempt starts.
+    gnn_mapping: Controls the proof_passes outcome of o_security_signal and the likelihood contrast between
+      s_repair proven_rebuild and legacy_code.
+  - name: Un-patchable critical infrastructure
+    kind: constraint
+    description: Aging infrastructure that cannot be upgraded or patched normally, forcing isolation rather
+      than patching as its terminal repair route.
+    gnn_mapping: Encoded in s_context levels infra_quiet and infra_attacked, and in the s_repair transition
+      side effects of u0 patch and u2 isolation.
+  - name: Segmentation false containment
+    kind: observation_signal
+    description: Firewalls and network segmentation can make vulnerable legacy code emit containment_holding
+      even while vulnerabilities remain buried.
+    gnn_mapping: Raises containment_holding probability in A_security_signal when s_repair is legacy_code
+      (0.28 in infra_quiet, 0.19 in app_quiet).
+  - name: Isolation wrapper proof
+    kind: failure_mode
+    description: Proofs of an isolation wrapper or interface can pass without proving the legacy core
+      that cannot be patched.
+    gnn_mapping: Raises proof_passes probability in A_security_signal for s_repair isolated_boundary (0.16-0.22)
+      instead of pure exposure.
+  - name: Patch regression on proven code
+    kind: failure_mode
+    description: Incremental patches on an already proven rebuild can break verification coverage and
+      return code to legacy risk.
+    gnn_mapping: Sets B_repair u0 proven_rebuild -> legacy_code to 0.16 and reduces proven_rebuild persistence
+      to 0.76.
+  - name: Service continuity constraint
+    kind: constraint
+    description: Rebuilding or isolating critical components can disrupt live service, so operational
+      availability trades against security posture.
+    gnn_mapping: o_service_state with C_service_state = (-0.8, 0.4) and lower service_available probability
+      for proven or isolated critical infrastructure.
+  - name: Patch-first security reflex
+    kind: incentive
+    description: Security teams habitually reach for incremental patching before formal rebuild or isolation,
+      even when patching is misaligned.
+    gnn_mapping: E = (0.48, 0.30, 0.22) and D_repair legacy weight 0.64 bias early action selection toward
+      u0.
 active_inference:
-  inference_problem: 'The lead never directly sees whether a component is vulnerable legacy code, a spec-proven
-    rebuild, or isolated un-patchable infrastructure. Readouts overlap asymmetrically: legacy behind segmentation
-    can emit a false containment signal (0.23), isolated infrastructure can present proofs of its wrapper
-    rather than its legacy core (0.19), aging isolated systems still leak attack exposure (0.21), rebuilt
-    code still shows residual exposure (0.08), and every action can move the component between postures
-    before the next readout.'
-  epistemic_value: Information gain comes from actions whose transition slices spread predicted next-state
-    mass across postures that A separates only partially. Rebuilding from specification can resolve into
-    proof, lingering exposure, or containment-leaning partial repair; isolation design can resolve into
-    a holding boundary, lingering legacy, or a wrapper-proof readout; patching mostly preserves the current
-    posture but can cross into legacy when an isolation boundary breaks. Because false containment, wrapper
-    proofs, and residual exposure blur the likelihood, resolving those ambiguities requires observing
-    outcomes across remediation attempts rather than trusting a single proof or containment readout.
-  pragmatic_value: C = (-2.5, 0.4, 2.3) pays for a passing proof, gives modest positive value to containment,
-    and strongly penalizes exposure. Patching is the pragmatic sustainer once a proof is credible (s1->s1
-    = 0.74); rebuilding from a formal specification is the route out of legacy into a proven rebuild (s0->s1
-    = 0.60); isolation design is the sustaining move for isolated un-patchable infrastructure (s2->s2
-    = 0.74), while patching erodes that boundary (s2->s0 = 0.54) and rebuilding risks collapsing it (s2->s0
-    = 0.52). No single action is an unconditional ladder step because each has a state where it is misaligned.
+  inference_problem: The lead must infer both the repair posture s_repair (vulnerable legacy, spec-proven
+    rebuild, isolated boundary) and deployment context s_context (app/infra crossed with quiet/attacked
+    threat) from o_security_signal and o_service_state. Segmented legacy emits false containment, isolated
+    systems emit wrapper proofs and residual attack exposure, and rebuild or isolation can disrupt service,
+    so no single signal proves security posture.
+  epistemic_value: 'Information gain comes from actions whose transition slices spread predicted mass
+    across repair postures and contexts that the two modalities separate: rebuilding can resolve into
+    proof, residual exposure, or partial repair; isolation can reveal whether a boundary holds or leaks
+    exposure; patching probes whether proofs persist under maintenance. Service-state observations add
+    a second independent readout of operational side effects.'
+  pragmatic_value: C_security_signal = (-2.6, 0.4, 2.4) strongly penalizes exposure and rewards proof,
+    while C_service_state = (-0.8, 0.4) penalizes disruption and rewards availability. Rebuilding (u1)
+    converts legacy to proof (s_repair 0.60), patching (u0) sustains proven rebuild (0.76) but churns
+    proofs and erodes isolation, isolation (u2) wraps legacy (0.56) and sustains isolated systems (0.76);
+    actions also shift threat activation and service disruption probabilities.
   policy_reading: 'Design intent: rebuild from formal specification when vulnerable legacy is believed,
-    patch to sustain a credible proof while accepting some proof churn, and design or maintain isolation
-    when isolated un-patchable infrastructure is believed. In the diagnostic seed-0 rollout the 12-step
-    action counts are u0/u1/u2 = [3, 5, 4] with max single-action share 0.417, preference gain +0.553,
-    action sequence [1,1,0,0,0,1,1,2,2,2,1,2], and observation sequence [0,0,2,2,2,0,0,1,1,1,0,2]; switches
-    follow exposure, proof, and containment readouts rather than a fixed cycle. All seeds 0-4 pass the
-    recorded thresholds and exercise all three actions (max share 0.42-0.67, preference gain +0.395 to
-    +1.520); these are illustrative diagnostics, not a claim of a unique optimum.'
+    patch to sustain a credible proof while accepting churn, and design or maintain isolation when isolated
+    un-patchable infrastructure is likely; tolerate temporary service disruption only where security value
+    warrants. In the seed-0 factored rollout the 12-step action counts are u0/u1/u2 = [3, 3, 6] with max
+    single-action share 0.500, preference gain +0.378, action sequence [1,1,0,0,0,2,1,2,2,2,2,2], and
+    joint-observation sequence [1,0,5,5,5,0,1,2,3,3,1,3]. All seeds 0-4 pass the recorded thresholds (max
+    share 0.42-0.67, preference gain +0.378 to +1.728); implications break down if the modeled domain
+    mechanisms or observations are falsified.'
 scholarship:
-  source_grounding: 'This model formalizes the essay''s 2027 rebuild scenario: models that became extremely
-    good at finding vulnerabilities, escaping sandboxes, and communicating covertly now help repair decades
-    of human-written code; they fix flaws and rewrite components from formal specifications with proofs
-    of security properties, while for critical infrastructure that cannot be upgraded or patched they
-    design isolation mechanisms. The decision situation is a security lead allocating effort among incremental
-    patching, specification-first rebuild with proofs, and isolation. The model deliberately abstracts
-    away the breadth of the stack (applications, OS, hypervisors, firmware, hardware), the internal tools
-    and proof assistants, and the organizational/hardware supply constraints, representing them only as
-    three postures and three remediation moves.'
+  source_grounding: 'This model formalizes the essay''s 2027 software-rebuild scenario: models that became
+    extremely good at finding vulnerabilities now help repair decades of human-written code by fixing
+    flaws, rewriting components from formal specifications with proofs of security properties, and designing
+    isolation mechanisms for critical infrastructure that cannot be upgraded or patched. The decision
+    situation is a security lead allocating effort among patching, specification-first rebuild with proofs,
+    and isolation across both applications and aging infrastructure under latent or active threat. The
+    model deliberately abstracts the operating-system, hypervisor, firmware, and hardware layers, proof-assistant
+    tooling, and organizational constraints into two state factors: a 3-level repair posture and a 4-level
+    deployment-context cross-product of application vs critical infrastructure and quiet vs attacked threat.'
   modeling_choices:
-  - The decision maker is a security engineering lead because the essay's three remediation routes must
-    be sequenced around unknown component posture rather than chosen once from a known inventory.
-  - 'Three hidden states capture two distinct safe endpoints and one risky starting point: vulnerable
-    legacy code, spec-proven rebuild, and isolated un-patchable infrastructure are not a single maturity
-    ladder.'
-  - 'Three observation classes map to the essay''s diagnostic signals: vulnerability/attack exposure,
-    containment boundary holding, and proof passing; this keeps false containment and wrapper proofs representable.'
-  - 'Three actions correspond directly to the essay''s repair levers: patching vulnerabilities, rebuilding
-    from formal specification with proofs, and designing isolation mechanisms for un-upgradable systems.'
-  - A 3x3x3 categorical POMDP is the smallest lens that can separate two alternative terminal postures
-    under noisy readouts and sequential action-dependent side effects, while remaining auditable as an
-    illustrative model.
+  - A security engineering lead is the decision maker because the essay's three remediation routes must
+    be sequenced around hidden posture rather than chosen once from a known inventory.
+  - 'Two state factors structure the model: s_repair (legacy_code, proven_rebuild, isolated_boundary) captures
+    the repair posture and s_context (app_quiet, app_attacked, infra_quiet, infra_attacked) folds target
+    layer and threat pressure into one 4-level factor.'
+  - Two observation modalities separate security diagnostics (exposure_event, containment_holding, proof_passes)
+    from operational continuity (service_disrupted, service_available), allowing false containment and
+    service disruption to trade off.
+  - 'Three actions encode the essay''s concrete levers: patch_vulnerabilities, rebuild_from_formal_spec
+    with proofs, and design_isolation.'
+  - A 12-joint-state, 6-joint-observation factored POMDP is the smallest architecture that separates two
+    terminal repair endpoints and two target layers under noisy signals while remaining auditable and
+    fast to simulate.
   parameter_rationale:
-  - A is authored so legacy behind segmentation can look contained (0.23) while shallow checks look proven
-    (0.07), isolated systems can present wrapper proofs (0.19) yet still leak attack exposure (0.21),
-    and proven rebuilds read mostly as proof (0.76); these are illustrative priors, not fitted or estimated
-    numbers.
-  - 'B encodes state-contingent side effects and reversals: patching sustains a proof (0.74) but churns
-    it (0.18), rebuilding converts legacy to proof (0.60) but churns proofs (0.32 to legacy) and collapses
-    isolated infrastructure (0.52 to legacy), and isolation sustains only isolated infrastructure (0.74)
-    while distracting from proven code (0.66 stays).'
-  - C = (-2.5, 0.4, 2.3) makes exposure strongly costly, containment modestly positive, and proof the
-    primary target, matching the essay's emphasis on proven security properties while keeping containment
-    valuable for infrastructure that cannot be patched.
-  - D = (0.64, 0.12, 0.24) and E = (0.46, 0.30, 0.24) begin mostly in vulnerable legacy code with a patch-first
-    security habit; both are authored illustrative priors chosen to reflect a large backlog of aging code
-    and conventional patch reflexes, never fitted estimates.
+  - A_security_signal is authored so legacy reads as contained under segmentation (0.19 app_quiet, 0.28
+    infra_quiet), isolated boundaries can emit wrapper proofs (0.16-0.22) and residual attack exposure
+    (0.26-0.30), and proven rebuilds read proof most (0.77-0.82 quiet); these are illustrative authored
+    priors, never fitted or estimated numbers.
+  - 'B_repair and B_context encode side effects and reversals: patching sustains proofs (.76) but churns
+    them (.16 to legacy) and erodes isolation (.54 to legacy), rebuilding converts legacy to proof (.60)
+    while collapsing isolation (.52 to legacy), isolation sustains boundaries (.76), and rebuilding or
+    isolating critical infrastructure raises threat activation or service disruption.'
+  - C_security_signal = (-2.6, 0.4, 2.4) and C_service_state = (-0.8, 0.4) make exposure costly, proof
+    the primary target, and service availability a counterweight; all are authored illustrative stakes,
+    not fitted utilities.
+  - D_repair = (0.64, 0.14, 0.22), D_context = (0.44, 0.20, 0.24, 0.12), and E = (0.48, 0.30, 0.22) start
+    near vulnerable legacy applications with a patch-first habit; these are authored illustrative priors,
+    not measured distributions.
   empirical_anchors:
   - Severity and count of publicly or internally disclosed vulnerabilities in legacy components versus
     components rebuilt from formal specifications.
@@ -205,13 +274,14 @@ scholarship:
   - A tool-automation story holds that vulnerability discovery and repair scale independently of posture;
     the model attributes costs to action-state mismatches and cannot examine tool capability, cost, or
     labor constraints directly.
-  policy_reading: 'The contingent policy implies leaders should not treat patching, formal-spec rebuild,
-    and isolation as interchangeable severity tiers: rebuild is the route from legacy to proof, patching
-    consolidates proof at some regression risk, and isolation is a terminal constraint for un-patchable
-    systems that patching or rebuilding can destroy. For institutional design it suggests separating budgets
-    and discovery channels for proof-carrying rebuilds from containment maintenance. The implication breaks
-    down if proofs are shallow, patching stops causing regressions, or isolation and proof become composable
-    rather than competing endpoints.'
+  policy_reading: 'Design intent: rebuild from formal specification when vulnerable legacy is believed,
+    patch to sustain a credible proof while accepting churn, and design or maintain isolation when isolated
+    un-patchable infrastructure is likely; tolerate temporary service disruption only where security value
+    warrants. In the seed-0 factored rollout the 12-step action counts are u0/u1/u2 = [3, 3, 6] with max
+    single-action share 0.500, preference gain +0.378, action sequence [1,1,0,0,0,2,1,2,2,2,2,2], and
+    joint-observation sequence [1,0,5,5,5,0,1,2,3,3,1,3]. All seeds 0-4 pass the recorded thresholds (max
+    share 0.42-0.67, preference gain +0.378 to +1.728); implications break down if the modeled domain
+    mechanisms or observations are falsified.'
   revision_conditions:
   - Evidence that formal proofs in practice cover most critical properties with low specification-drift
     cost would revise the proof-churn and wrapper-proof parameters upward for rebuild.
@@ -248,12 +318,12 @@ evaluation:
   - number of un-patchable critical systems protected by designed isolation
   - breadth of rebuild across applications, operating systems, hypervisors, firmware, and hardware designs
 assumptions_and_limits:
-- This coarse 3x3x3 POMDP hand-codes the software-rebuild decision structure rather than forecasting the
-  2027 outcome or testing the thesis; A/B/C/D/E are authored illustrative priors, not fitted estimates.
-- Patching, proof-backed rebuild, and isolation collapse into three actions and three postures, omitting
-  the application, OS, hypervisor, firmware, and hardware layering of the real stack.
-- Spec-proven rebuild and isolation are modeled as alternative terminal postures instead of one maturity
-  ladder; the asymmetric false-containment (0.23), wrapper-proof (0.19), and residual-isolation exposure
-  (0.21) entries are illustrative priors.
-- Seeds 0-4 all pass the recorded thresholds (max single-action share 0.42-0.67, preference gain +0.395
-  to +1.520); clearing these diagnostics does not establish external validity or a unique policy optimum.
+- This is a 12-joint-state, 6-joint-observation illustrative factored categorical POMDP (state factors
+  s_repair and s_context, observation modalities o_security_signal and o_service_state), not an empirical
+  forecast or test of the 2027 thesis; all matrix entries are authored illustrative priors, not fitted
+  estimates.
+- The model compresses a rich real situation into two state factors and two observation modalities; the
+  folded mechanisms (Formal proof gate; Un-patchable critical infrastructure; Segmentation false containment)
+  are represented only through factor levels, transition entries, and custom-element notes.
+- Seeds 0-4 all pass the recorded thresholds (max single-action share 0.42-0.67, preference gain +0.378
+  to +1.728); clearing these diagnostics does not establish real-world validity or a unique policy optimum.

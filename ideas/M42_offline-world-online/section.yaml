@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M42
 number: 42
 slug: offline-world-online
@@ -38,109 +38,156 @@ bottleneck: Coordinating messy, multi-channel conversations with offline vendors
   clarifying details and comparing quotes, without requiring those vendors to adopt new software.
 gnn_model:
   name: Conversational Offline Marketplace
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: An AI procurement agent acting for a customer, choosing whether to require formal vendor
-    onboarding, contact vendors on their existing email/SMS/phone channels, or coordinate the purchase
-    using the vendors' existing tools.
+  model_class: factored_categorical_pomdp
+  decision_maker: An AI procurement agent acting for a customer decides how to onboard, contact, question,
+    and coordinate offline vendors.
   hidden_states:
   - index: 0
-    name: Offline unlisted supply
-    meaning: A local vendor is discoverable through a website or contact information, but prices and availability
-      live only in conversations and no quote or listing exists.
+    gnn_name: s_supply_state
+    name: Supply state
+    size: 3
+    levels:
+    - unlisted_supply
+    - conversational_quote
+    - coordinated_purchase
+    meaning: 'Offline transaction progress: unlisted supply whose prices/availability live in conversations,
+      a conversational quote being clarified, or a coordinated purchase using the vendor''s existing tools.'
   - index: 1
-    name: Conversational quote in progress
-    meaning: Details, prices, and availability are being clarified and compared across vendor email, SMS,
-      or phone threads; replies can be slow, stale, or ambiguous.
-  - index: 2
-    name: Coordinated offline purchase
-    meaning: A vendor is selected and the purchase or booking is coordinated using tools the vendor already
-      uses, subject to follow-up, rescheduling, and new-request resets.
+    gnn_name: s_thread_health
+    name: Thread health
+    size: 2
+    levels:
+    - stalled_ghosting
+    - responsive_thread
+    meaning: Whether the email/SMS/phone thread is stalled/ghosted or a responsive conversation with follow-up
+      and vendor replies.
   observations:
   - index: 0
-    name: Unlisted or stalled response
-    meaning: Supply cannot be discovered or compared, or vendors give little response, leaving the transaction
-      stuck in legwork and follow-up; slow vendors can look like stalls.
+    gnn_name: o_transaction_readout
+    name: Transaction readout
+    size: 3
+    levels:
+    - unlisted_or_stalled
+    - quote_gathered
+    - purchase_completed
+    meaning: 'Observed transaction outcome: unlisted or stalled response, quote and availability gathered,
+      or purchase completed with an offline vendor.'
   - index: 1
-    name: Quote and availability gathered
-    meaning: A vendor responds over an existing channel with price and availability details that allow
-      comparison, though tentative replies can impersonate a completed purchase.
-  - index: 2
-    name: Purchase completed with offline vendor
-    meaning: The agent coordinates a purchase or booking with a local vendor that never had to adopt new
-      software, though confirmation delays or follow-ups can look like a stall or quote.
+    gnn_name: o_vendor_cue
+    name: Vendor cue
+    size: 2
+    levels:
+    - auto_reply_or_silence
+    - prompt_vendor_confirmation
+    meaning: 'Observed vendor signal: auto-reply/silence or prompt human-vendor confirmation indicating
+      an engaged thread.'
   actions:
   - index: 0
     name: Require formal onboarding
-    meaning: Ask the vendor to join a platform, create a listing, and adopt new software before the transaction
-      can proceed; an incumbent barrier that stalls unlisted vendors and disrupts active or completed
-      conversations.
+    meaning: Ask vendors to join a platform, create listings, and adopt software; stalls unlisted supply
+      and disrupts live conversations though it may force formal records.
   - index: 1
-    name: Contact on existing channels
-    meaning: Reach vendors over email, SMS, or phone to clarify details, compare quotes and availability,
-      and follow up; turns unlisted supply into quotes, clarifies and closes quotes, and reopens completed
-      threads for new requests.
+    name: Contact existing channels
+    meaning: Reach vendors over email, SMS, or phone to discover availability and revive stalled threads;
+      effective from unlisted supply and can reopen follow-ups.
   - index: 2
+    name: Clarify and compare quotes
+    meaning: Follow up on details, compare quotes, and clarify availability; prepares quote readiness
+      but can stall or loop without closing.
+  - index: 3
     name: Coordinate purchase
-    meaning: Close the transaction and coordinate the purchase with the chosen vendor using the tools
-      they already use; converts a gathered quote into completion but stalls on unlisted supply and resets
-      after fulfillment.
-  preference: C=(-2.0, 0.55, 2.3) ranks a purchase completed with an offline vendor (o2) above a quote
-    and availability gathered (o1) and both above an unlisted or stalled response (o0).
-  dynamics: B captures conversational quote-gathering, follow-up, and resets. Requiring formal onboarding
-    (u0) keeps unlisted vendors stalled in s0 (0.84), pushes active conversations back to s0 (0.48, s1
-    0.42, s2 0.10), and degrades coordinated purchases to s1/s0 (0.48/0.16, s2 0.36). Contacting vendors
-    on existing channels (u1) turns unlisted s0 into conversational quoting s1 (0.60, s0 0.32, s2 0.08),
-    clarifies and closes quotes from s1 (s1 0.44, s2 0.44, s0 0.12), and reopens completed s2 for a new
-    request or follow-up (s1 0.46, s2 0.40, s0 0.14). Coordinating the purchase (u2) stalls from unlisted
-    s0 (0.72 stay s0, s1 0.22, s2 0.06), converts gathered quote s1 into completed s2 (0.52, s1 0.34,
-    s0 0.14), and resets/sustains completion s2 (0.36) while cycling new requests to s1 (0.46) or s0 (0.18).
-  prior: D=(0.74, 0.20, 0.06) places most mass on offline unlisted supply, reflecting the essay's claim
-    that a huge part of the economy never made the transition to online onboarding and listings, while
-    leaving meaningful mass on in-progress quotes and coordinated purchases so transaction progress must
-    be inferred.
-  key_tradeoff: Meeting offline vendors on the email/SMS/phone channels they already use versus requiring
-    the formal onboarding that stalled the rest of the economy; contacting gathers, clarifies, and closes
-    quotes more effectively while reopening follow-ups, coordinating closes quotes, but premature coordination
-    stalls, completion cycles after fulfillment, and onboarding kills momentum.
+    meaning: Close the transaction with the chosen vendor using their existing tools; converts gathered
+      quote readiness to completion but stalls on unlisted supply and cycles after fulfillment.
+  preference: C_transaction_readout=(-1.7, 0.5, 2.2) ranks purchase_completed over quote_gathered over
+    unlisted_or_stalled; C_vendor_cue=(-0.9, 1.3) prefers prompt_vendor_confirmation over auto_reply_or_silence.
+  dynamics: 'B_supply_state (size 3): onboarding u0 stalls unlisted 0.84, pushes quotes back to unlisted
+    0.48 and degrades coordinated 0.36; contact u1 turns unlisted into quote 0.62 and reopens follow-up;
+    clarify u2 moves quote to quote 0.60 with some completion 0.32; coordinate u3 stalls unlisted 0.72,
+    converts quote to purchase 0.54 and resets completed 0.36 with follow-up quote 0.48. B_thread_health
+    (size 2): contact/clarify sustain responsive threads strongly (0.80 responsive), onboarding stalls
+    them (responsive holds only 0.58), and coordinate leaves threads partially quiet (responsive 0.74).'
+  prior: D_supply_state=(0.74, 0.20, 0.06) reflects an economy mostly unlisted and never onboarded; D_thread_health=(0.62,
+    0.38) starts mostly stalled/ghosted, making joint prior concentrate on unlisted/stalled supply.
+  key_tradeoff: Using existing channels avoids onboarding barriers and revives unlisted supply, but messy
+    threads ghost and quotes need separate clarification before coordination; coordinating too early stalls
+    and fulfillment cycles into new requests.
   horizon: 14
+  habit: E=(0.34, 0.30, 0.20, 0.16) reflects habits of requiring onboarding and contacting existing channels,
+    with lower habit for systematic quote clarification and final coordination.
+  custom_elements:
+  - name: Universal messaging API
+    kind: instrument
+    description: Every offline business already has email, SMS, or phone; agents can use these existing
+      channels instead of requiring new software.
+    gnn_mapping: Mapped to action u1 contact existing channels and its advantage in B_supply_state/B_thread_health
+      from unlisted/stalled states.
+  - name: Offline unlisted supply
+    kind: resource
+    description: Much of the economy never onboarded to marketplaces; local vendors are discoverable online
+      but prices and availability live in conversations.
+    gnn_mapping: Mapped to unlisted_supply level of s_supply_state and D_supply_state=(0.74,0.20,0.06).
+  - name: Conversational quote thread
+    kind: state_mechanism
+    description: Prices, availability, and clarifications arrive across messy email/SMS/phone threads
+      that can stall, ghost, or reopen for follow-up.
+    gnn_mapping: Mapped to conversational_quote level and s_thread_health; B transitions and A_transaction_readout/A_vendor_cue
+      conditionals encode messy channel readouts.
+  - name: Multi-vendor quote comparison
+    kind: feedback
+    description: Comparing quotes and clarifying details across vendors is a distinct step from first
+      contact and from closing a purchase.
+    gnn_mapping: Mapped to action u2 clarify and compare quotes in B_supply_state (prepares quote but
+      lower close rate than u3).
+  - name: Ghosting and follow-up loop
+    kind: failure_mode
+    description: Slow or silent vendors look like stalls, tentative yeses look complete, and new requests
+      reopen threads after fulfillment.
+    gnn_mapping: Encoded in B_thread_health stalled/responsive transitions, A_vendor_cue confusions, and
+      B_supply_state u3 reset from coordinated to quote 0.48.
+  - name: Vendor existing tool stack
+    kind: constraint
+    description: Vendors participate using their existing tools, so demanding new software creates a barrier
+      rather than a smooth transaction.
+    gnn_mapping: Encoded in action u0 require formal onboarding, which stalls unlisted supply 0.84 and
+      pushes active quotes back to unlisted 0.48.
 active_inference:
-  inference_problem: The procurement agent cannot directly observe whether a local vendor is still offline-unlisted
-    s0, mid-conversation on a quote s1, or ready for a coordinated purchase s2; responses over email,
-    SMS, and phone are noisy observations o0/o1/o2 because auto-replies or stale web prices can impersonate
-    quotes, slow vendors can look unwilling, and tentative verbal yeses can look like completed purchases.
-  epistemic_value: 'Information gain comes from contacting vendors over existing channels: replies, clarifications,
-    and follow-ups separate unlisted supply from an active quote thread and reveal whether a quote is
-    credible, while premature coordination or onboarding demands mostly produce noisy stalls that reveal
-    little about true availability.'
-  pragmatic_value: C=(-2.0, 0.55, 2.3) ranks completed offline purchase o2 above gathered quote o1 above
-    stall o0. Contacting on existing channels moves unlisted s0 into conversational quoting s1 (0.60)
-    and closes quotes into s2 (0.44), coordinating converts a gathered quote s1 into completed s2 (0.52),
-    and requiring onboarding keeps vendors stalled.
-  policy_reading: 'Design intent: contact vendors on their existing channels while supply is unlisted
-    or a quote is incomplete, coordinate the purchase once a quote is credible, and return to contacting
-    after a stall or a new customer request; requiring formal onboarding u0 is an incumbent barrier that
-    mostly stalls offline vendors. Observed seed-0 illustrative rollout: observations 00122011210122 and
-    actions [1,1,2,1,1,1,2,1,1,2,1,2,1,1] with counts u0/onboarding=0, u1/contact=10, u2/coordinate=4
-    (max single-action share 0.714, preference gain 1.407); all seeds 0-4 pass thresholds in the v5 matrices.'
+  inference_problem: The agent cannot observe s_supply_state (unlisted/quote/coordinated) or s_thread_health
+    (stalled/responsive); it must infer both from noisy transaction readouts and vendor cues where auto-replies
+    impersonate quotes, slow vendors look stalled, and tentative yeses look complete.
+  epistemic_value: 'Information gain comes from contacting and clarifying with vendors: replies and confirmations
+    separate unlisted supply from active quotes and reveal whether a thread is responsive, while onboarding
+    demands or premature coordination mostly produce ambiguous stalls.'
+  pragmatic_value: C ranks completed purchase over gathered quote over stall and prefers prompt confirmation.
+    Contact existing channels moves unlisted/stalled beliefs toward quote/responsive, clarify prepares
+    quotes, and coordinate converts ready quotes into completion while managing new-request resets.
+  policy_reading: The policy implies builders should avoid onboarding barriers and design agents that
+    contact existing channels, clarify and compare quotes, and coordinate purchases while handling ghosting
+    and new-request resets. These implications break down if vendors systematically block agents, if scheduling
+    or disputes dominate effort, if repeat/high-value vendors benefit from formal onboarding, or if fraud
+    and liability favor closed platforms.
 interoperability:
   consumes:
   - port: vendor_channel_signal
     semantic_type: information
     description: Observation of vendor responses, prices, and availability arriving over email, SMS, or
-      phone conversations.
+      phone conversations. Factored model observation/action port; see gnn_model.hidden_states and custom_elements
+      for mapping.
   - port: request_details_signal
     semantic_type: state
     description: Observation of the customer's request details and the clarifications needed to compare
-      quotes and coordinate a purchase.
+      quotes and coordinate a purchase. Factored model observation/action port; see gnn_model.hidden_states
+      and custom_elements for mapping.
   exposes:
   - port: vendor_engagement_choice
     semantic_type: option
     description: Three-level engagement decision (require onboarding, contact vendors, coordinate purchase)
-      that marketplace models can treat as an observation.
+      that marketplace models can treat as an observation. Factored model observation/action port; see
+      gnn_model.hidden_states and custom_elements for mapping.
   - port: offline_quote_signal
     semantic_type: market
     description: Gathered quotes and availability from offline vendors exposed to downstream commerce
-      and pricing models.
+      and pricing models. Factored model observation/action port; see gnn_model.hidden_states and custom_elements
+      for mapping.
 evaluation:
   success_signal: Customers complete purchases from local offline vendors such as caterers, roofers, and
     mechanics through an agent over existing channels without vendors adopting new software, saving hours
@@ -154,87 +201,78 @@ evaluation:
   - vendor response rate and quote completeness over email, SMS, and phone
   - customer legwork hours saved per transaction
 assumptions_and_limits:
-- This is a coarse 3x3x3 categorical POMDP formalizing the decision structure of the essay; it is not
-  an empirical forecast or a test of whether AI brings the offline economy online in 2027.
-- The model collapses email, SMS, and phone conversations and vendor behavior into three hidden states
-  and three actions, abstracting away multiple parallel vendor threads and quote comparison details.
-- It abstracts away payments, trust, scheduling conflicts, disputes, regulation, and vendors' willingness
-  to respond to agents; requiring formal onboarding u0 is an illustrative incumbent barrier in this model.
-- Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not
-  estimates fitted to local-commerce data.
-- The v5.0.0 refinement strengthens existing-channel conversion and quote closing while making post-purchase
-  completion cycle more strongly into follow-up/new requests, and adds a structured scholarship rationale;
-  all entries remain illustrative.
+- This is an illustrative factored categorical POMDP with exactly two state factors (joint states 6) and
+  two observation modalities (joint observations 6), not a 3x3x3 model; it is a coarse formalization,
+  not an empirical forecast or test of the thesis.
+- Matrix entries are explicit authored illustrative priors chosen to encode the source's qualitative mechanisms
+  and stakes, not fitted or estimated parameters from field data.
+- The two-factor structure compresses several real mechanisms into levels and custom_elements; omitted
+  feedback loops, institutions, and strategic actors are documented in custom_elements and scholarship.rival_explanations.
+- All reported seed-0 rollout traces, action counts, preference gains, and multi-seed diagnostics come
+  from seeded illustrative simulations of this model, not empirical measurements.
 scholarship:
-  source_grounding: The essay argues earlier internet marketplaces brought retail, accommodations, and
-    rides online only by onboarding sellers, creating listings, and moving transactions onto new platforms,
-    leaving a huge part of the economy unlisted. For local caterers, roofers, or mechanics, prices and
-    availability live in conversations, emails, and text threads, and phone/email act as a universal API
-    because every business already has one; in 2027 an AI agent should take a customer request, contact
-    vendors over email, SMS, or phone, clarify details, compare quotes, and coordinate a purchase while
-    vendors use their existing tools, opening marketplaces whose supply extends beyond formally onboarded
-    businesses. The model formalizes a procurement agent's choice to require onboarding, contact existing
-    channels, or coordinate purchase under hidden transaction progress; it collapses multi-vendor threads
-    and quote comparison into one quote state and leaves out payments, disputes, regulation, and vendor
-    willingness or hostility toward agents.
+  source_grounding: The essay argues that earlier internet marketplaces required onboarding sellers and
+    listings, leaving much of the offline economy unlisted, while prices and availability for local vendors
+    live in email, SMS, and phone conversations that act as a universal API. In 2027 an AI agent should
+    take a request, contact vendors over existing channels, clarify details, compare quotes, and coordinate
+    a purchase while vendors use their existing tools, opening marketplaces beyond formally onboarded
+    supply. The factored model splits supply progress from thread health and transaction outcomes from
+    vendor cues, includes onboarding/contact/clarify/coordinate actions, and omits payments, disputes,
+    scheduling conflicts, regulation, and vendor hostility to agents.
   modeling_choices:
-  - Decision maker is the AI procurement agent acting for a customer, matching the essay's agent that
-    takes a request, contacts vendors, clarifies details, compares quotes, and coordinates purchase.
-  - States s0/s1/s2 track unlisted supply, a conversational quote in progress, and a coordinated purchase,
-    mirroring the essay's progression from website/phone contact to conversation to coordinated transaction;
-    three states are the minimum for progress plus reset.
-  - Observations o0/o1/o2 are transaction readouts (unlisted/stalled, quote gathered, completed) because
-    channel conversations are messy; A encodes auto-reply quote illusions, slow-vendor stalls, and tentative-yes
-    completion confusion.
-  - Actions require formal onboarding, contact existing channels, and coordinate purchase directly contrast
-    the essay's onboarding-required legacy marketplaces with the existing-channel universal API and a
-    closing move; B gives each distinct stall, follow-up, or reset behavior.
-  - C ranks completion over quote over stall to reflect customer legwork and transaction value; D starts
-    mostly unlisted because much of the economy never onboarded, E carries onboarding habit, and a 14-step
-    horizon allows several conversation turns and new-request resets.
+  - Decision maker is the customer's AI procurement agent, matching the essay's agent that contacts vendors,
+    clarifies details, compares quotes, and coordinates purchase.
+  - 'Exactly two state factors separate transaction progress (s_supply_state: unlisted_supply/conversational_quote/coordinated_purchase)
+    from thread responsiveness (s_thread_health: stalled_ghosting/responsive_thread), giving 6 joint states
+    and capturing messy follow-up alongside deal progress.'
+  - 'Two observation modalities separate deal readout (o_transaction_readout: unlisted_or_stalled/quote_gathered/purchase_completed)
+    from vendor cue (o_vendor_cue: auto_reply_or_silence/prompt_vendor_confirmation), letting auto-replies
+    and slow vendors confuse progress.'
+  - 'Four actions map the essay''s steps and contrast: require formal onboarding, contact existing channels,
+    clarify and compare quotes, and coordinate purchase.'
+  - C rewards completion over quotes over stalls and prompt vendor replies; D starts mostly unlisted and
+    stalled; E encodes onboarding/contact habits; a 14-step horizon allows multi-turn follow-up and new-request
+    resets.
   parameter_rationale:
-  - 'A entries are authored illustrative priors, never fitted or estimated: unlisted s0 reads o0 0.80,
-    quote o1 0.16, completed o2 0.04; quote-in-progress s1 reads o0 0.30, o1 0.62, o2 0.08; coordinated
-    s2 reads o0 0.02, o1 0.26, o2 0.72.'
-  - 'B mechanisms are authored illustrative priors: onboarding u0 stalls s0 .84, pushes s1 back to s0
-    .48, and degrades s2 to s1 .48/s0 .16/s2 .36; contacting u1 converts s0 to quote s1 .60 (s0 .32),
-    closes s1 to s2 .44 (s1 .44, s0 .12), and reopens s2 to s1 .46/s2 .40/s0 .14; coordinating u2 stalls
-    s0 .72, closes s1 to s2 .52 (s1 .34, s0 .14), and cycles s2 to s1 .46/s0 .18/s2 .36.'
-  - C=(-2.0, 0.55, 2.3) magnitudes encode the cost of stalled legwork and the value of completing a local
-    purchase relative to merely gathering a quote; D=(0.74, 0.20, 0.06) encodes the unlisted-supply prior;
-    E=(0.44, 0.34, 0.22) encodes the onboarding habit of earlier marketplaces; all are illustrative rather
-    than estimated.
-  - The 14-step horizon is an authored convenience for multi-turn follow-up, quote comparison, and new-request
-    resets; it does not model real vendor response latency distributions or multi-vendor scheduling.
+  - 'A_transaction_readout and A_vendor_cue are authored illustrative priors, never fitted: unlisted/stalled
+    reads stalled 0.86 and auto-reply/silence 0.88; quote/responsive reads quote 0.76 and prompt confirmation
+    0.82; coordinated/responsive emits completed 0.78 and confirmation 0.92.'
+  - 'B_supply_state and B_thread_health are authored illustrative priors: onboarding u0 stalls unlisted
+    0.84 and pushes quotes back to unlisted 0.48; contact u1 converts unlisted to quote 0.62; clarify
+    u2 raises quote-to-quote 0.60 but completion only 0.32; coordinate u3 converts quote to purchase 0.54
+    and cycles completed to quote 0.48; responsive threads hold 0.80 under contact/clarify but only 0.58
+    under onboarding.'
+  - C_transaction_readout=(-1.7,0.5,2.2) and C_vendor_cue=(-0.9,1.3) encode legwork cost and completion
+    value; D=(0.74,0.20,0.06)/(0.62,0.38) encodes unlisted/stalled prior; E=(0.34,0.30,0.20,0.16) encodes
+    onboarding/contact habits; all illustrative rather than estimated.
+  - The 14-step horizon is an authored convenience for quote gathering, clarification, coordination, and
+    reset; it does not model distributed vendor response latency or multi-vendor scheduling.
   empirical_anchors:
-  - Time and contact turns from customer request to first quote and to completed booking across email,
-    SMS, and phone, and share of transactions with vendors that never formally onboarded.
+  - Time and contact turns from request to first quote and completed booking across email, SMS, and phone,
+    and share of transactions with never-onboarded vendors.
   - Vendor response rates, quote completeness, ghosting rates, and follow-up counts over existing channels,
-    testing B u1 conversion and u2 completion/reset behavior.
+    testing B_supply_state and B_thread_health transitions.
   - Customer legwork hours saved, completion/cancellation/dispute rates, and vendor spam or opt-out complaints
-    when agents contact businesses at scale.
-  - Comparison of agent-mediated conversational procurement with platforms that require formal vendor
-    onboarding or booking software, to test whether onboarding remains a barrier.
+    under agent contact at scale.
+  - Comparison of conversational agent procurement with platforms requiring onboarding or booking software.
   rival_explanations:
-  - Offline vendors may adopt vertical SaaS or booking software faster than agents can work through email/phone,
+  - Offline vendors may adopt vertical SaaS or booking software faster than agents can work email/phone,
     making onboarding the more reliable path; the model treats onboarding only as a barrier.
-  - Lead-generation marketplaces or voice-AI call centers may consolidate supply before open agent interoperability;
-    the model lacks vendor competition, agent identity, and trust states.
+  - Lead-generation marketplaces or voice-AI call centers may consolidate supply first; the model lacks
+    vendor competition, agent identity, and trust factors.
   - Conversational procurement may fail because vendors block or ignore agents, fear liability, or send
-    spam-like replies; the model does not separate human from agent callers or model vendor consent.
-  policy_reading: The policy implies that builders should avoid requiring formal onboarding and instead
-    design agents that contact vendors on existing channels, clarify and compare quotes, and coordinate
-    purchases while handling stalls and follow-up resets. For customers and marketplaces this suggests
-    conversational procurement as an overlay on the offline economy rather than a new listing platform.
-    These implications break down if vendors systematically block agents, if effort is dominated by scheduling
-    or disputes rather than quote gathering, if repeat/high-value vendors benefit from formal onboarding,
-    or if fraud and liability make closed platforms preferable.
+    spam-like replies; the model does not separate human versus agent callers.
+  policy_reading: The policy implies builders should avoid onboarding barriers and design agents that
+    contact existing channels, clarify and compare quotes, and coordinate purchases while handling ghosting
+    and new-request resets. These implications break down if vendors systematically block agents, if scheduling
+    or disputes dominate effort, if repeat/high-value vendors benefit from formal onboarding, or if fraud
+    and liability favor closed platforms.
   revision_conditions:
-  - If field pilots show formal onboarding or vertical booking tools outperform conversational channels
-    for some vendor classes, add a vendor-type or transaction-complexity state and revise A/B.
+  - If field pilots show onboarding or vertical booking tools outperform conversational channels for some
+    vendor classes, add vendor-type or transaction-complexity factors.
   - If ghosting, follow-up failures, or tentative-yes misunderstandings dominate quote progress, retune
-    B u1/u2 and A confusion rates.
-  - If vendors frequently block, ignore, or complain about agents, add explicit agent-trust/consent states
-    or separate human versus agent contact channels.
-  - If payments, disputes, scheduling conflicts, or regulation determine completion more than quote gathering,
-    expand the observation/action space beyond the three transaction readouts.
+    B and A confusions.
+  - If vendors frequently block or ignore agents, add agent-trust/consent factors or separate human versus
+    agent contact channels.
+  - If payments, disputes, scheduling, or regulation determine completion more than quote gathering, expand
+    observations and actions.

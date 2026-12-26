@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M29
 number: 29
 slug: billion-dollar-lemonade-stand
@@ -52,135 +52,196 @@ bottleneck: >-
   can massively expand its audience beyond a small initial market.
 gnn_model:
   name: AI-Native Student Venture Launch
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: Young AI-native founder (student) deciding whether to build a small community-rooted
-    lemonade stand, launch a niche passion product with a fleet of agents, or scale the niche globally.
+  model_class: factored_categorical_pomdp
+  decision_maker: Young AI-native founder (student) deciding whether to keep a community-rooted lemonade
+    stand, launch a niche passion product, or scale globally.
   hidden_states:
   - index: 0
-    name: Passion experiment
-    meaning: A student with a personal passion and a fleet of agents is exploring an idea before real
-      market traction.
+    gnn_name: s_attraction
+    name: Venture attraction
+    size: 3
+    levels:
+    - passion_experiment
+    - niche_launched
+    - global_breakout
+    meaning: How far the venture has progressed from experiment to global breakout.
   - index: 1
-    name: Niche product launched
-    meaning: A niche product is live and serving a small but engaged audience that can still expand.
-  - index: 2
-    name: Global breakout business
-    meaning: The niche product has expanded its audience into a large global breakout business.
+    gnn_name: s_reach_runway
+    name: Audience reach and runway durability
+    size: 4
+    levels:
+    - local_fragile
+    - local_durable
+    - global_fragile
+    - global_durable
+    meaning: Cross-product of audience reach (local network vs global reach) and runway durability (fragile
+      vs durable student attention/resources).
   observations:
   - index: 0
-    name: Lemonade-stand traction
-    meaning: Tiny local sales to friends and family or no real market pull yet; dominant for a passion
-      experiment (0.64), but a launched niche can still show small local traction (0.18) and a breakout
-      can retain a tiny local community (0.02).
+    gnn_name: o_traction_signal
+    name: Traction signal
+    size: 3
+    levels:
+    - lemonade_traction
+    - niche_traction
+    - breakout_traction
+    meaning: Observed local, niche, or breakout traction.
   - index: 1
-    name: Niche traction
-    meaning: An engaged niche audience adopts the product and early traction appears; dominant for a launched
-      niche (0.62), but friends-and-family enthusiasm in a passion experiment can masquerade as niche
-      traction (0.28) and a global breakout retains a niche core (0.16).
-  - index: 2
-    name: Breakout traction
-    meaning: The audience expands massively beyond the original niche toward global scale; dominant for
-      a breakout (0.82), but a one-off viral post in a passion experiment (0.08) and niche-community spillover
-      (0.20) can mimic it.
+    gnn_name: o_community_signal
+    name: Community signal
+    size: 2
+    levels:
+    - niche_core_weak
+    - niche_core_strong
+    meaning: Observed strength of the community core.
   actions:
   - index: 0
-    name: Build a small lemonade stand
-    meaning: 'Build a small lemonade stand (community-rooted local build): mostly stays local from a passion
-      experiment (s0->s0 = 0.70, s0->s1 = 0.22), dilutes a launched niche back toward local focus (s1->s0
-      = 0.30, s1->s1 = 0.54, s1->s2 = 0.16), but preserving the community core sustains a breakout better
-      than over-scaling (s2->s2 = 0.66, s2->s1 = 0.22, s2->s0 = 0.12).'
+    name: Small community-rooted stand
+    meaning: 'Action Small community-rooted stand acts through action slice u0: s_attraction: passion_experiment->passion_experiment
+      0.68; niche_launched->niche_launched 0.56; global_breakout->global_breakout 0.66 | s_reach_runway:
+      local_fragile->local_fragile 0.63; local_durable->local_durable 0.46; global_fragile->local_fragile
+      0.50; global_durable->local_durable 0.36.'
   - index: 1
-    name: Launch a niche passion product
-    meaning: 'Launch a niche passion product with the agent fleet: converts a passion experiment into
-      a launched niche (s0->s1 = 0.60, s0->s0 = 0.24, s0->s2 = 0.16), sustains and expands a launched
-      niche organically (s1->s1 = 0.46, s1->s2 = 0.44, s1->s0 = 0.10), and launches adjacent niches once
-      global while fragmenting focus (s2->s2 = 0.48, s2->s1 = 0.42, s2->s0 = 0.10).'
+    name: Launch niche passion product
+    meaning: 'Action Launch niche passion product acts through action slice u1: s_attraction: passion_experiment->niche_launched
+      0.60; niche_launched->niche_launched 0.46; global_breakout->global_breakout 0.48 | s_reach_runway:
+      local_fragile->local_durable 0.33; local_durable->local_durable 0.45; global_fragile->global_durable
+      0.30; global_durable->global_durable 0.40.'
   - index: 2
-    name: Scale the niche product globally
-    meaning: 'Scale the niche product globally: premature scaling from a passion experiment stalls and
-      burns focus (s0->s0 = 0.62, s0->s1 = 0.26, s0->s2 = 0.12), converts a launched niche into global
-      breakout (s1->s2 = 0.72, s1->s1 = 0.20, s1->s0 = 0.08), and over-scaling a breakout fragments operations
-      and slips toward niche scale (s2->s1 = 0.54, s2->s2 = 0.30, s2->s0 = 0.16).'
-  preference: C = (-2.0, 0.6, 2.6) ranks o2 breakout traction (2.6) above o1 niche traction (0.6) above
-    o0 lemonade-stand traction (-2.0), so global breakout is the primary target and niche traction is
-    a positive intermediate.
-  dynamics: Launching a niche product (u1) converts a passion experiment to a launched niche (s0->s1 =
-    0.60) and sustains organic expansion (s1->s2 = 0.44); scaling globally (u2) converts a launched niche
-    to breakout (s1->s2 = 0.72) but stalls from a passion experiment (s0->s0 = 0.62) and over-scaling
-    fragments a breakout (s2->s1 = 0.54); a community-rooted small stand (u0) sustains a breakout by preserving
-    its niche core (s2->s2 = 0.66) while diluting earlier-stage ventures (s1->s0 = 0.30). A lets friends-and-family
-    enthusiasm mimic niche traction (0.28) and niche spillover or viral moments mimic breakout (0.20,
-    0.08).
-  prior: D = (0.62, 0.24, 0.14) starts mostly in the passion-experiment state with agents ready to launch,
-    some already niche-launched, and a little breakout.
-  key_tradeoff: Using the agent fleet to launch a niche and scale it globally without over-scaling before
-    niche traction exists, while recognizing that a community-rooted small stand sustains a breakout once
-    it arrives even though it dilutes a passion experiment or launched niche.
+    name: Scale globally
+    meaning: 'Action Scale globally acts through action slice u2: s_attraction: passion_experiment->passion_experiment
+      0.60; niche_launched->global_breakout 0.72; global_breakout->niche_launched 0.54 | s_reach_runway:
+      local_fragile->global_fragile 0.51; local_durable->global_durable 0.38; global_fragile->global_fragile
+      0.61; global_durable->global_durable 0.45.'
+  preference: C_traction_signal = (-2, 0.6, 2.6) over outcomes (lemonade_traction, niche_traction, breakout_traction);
+    C_community_signal = (-0.5, 0.8) over outcomes (niche_core_weak, niche_core_strong); the composed
+    joint preference sums all modality vectors.
+  dynamics: 'B_attraction is action-controlled over [''passion_experiment'', ''niche_launched'', ''global_breakout'']:
+    u0 (from passion_experiment: passion_experiment 0.68, niche_launched 0.24, global_breakout 0.08, from
+    niche_launched: passion_experiment 0.28, niche_launched 0.56, global_breakout 0.16, from global_breakout:
+    passion_experiment 0.12, niche_launched 0.22, global_breakout 0.66); u1 (from passion_experiment:
+    passion_experiment 0.24, niche_launched 0.60, global_breakout 0.16, from niche_launched: passion_experiment
+    0.10, niche_launched 0.46, global_breakout 0.44, from global_breakout: passion_experiment 0.10, niche_launched
+    0.42, global_breakout 0.48); u2 (from passion_experiment: passion_experiment 0.60, niche_launched
+    0.28, global_breakout 0.12, from niche_launched: passion_experiment 0.08, niche_launched 0.20, global_breakout
+    0.72, from global_breakout: passion_experiment 0.16, niche_launched 0.54, global_breakout 0.30). B_reach_runway
+    is action-controlled over [''local_fragile'', ''local_durable'', ''global_fragile'', ''global_durable'']:
+    u0 (from local_fragile: local_fragile 0.63, local_durable 0.25, global_fragile 0.09, global_durable
+    0.03, from local_durable: local_fragile 0.42, local_durable 0.46, global_fragile 0.06, global_durable
+    0.06, from global_fragile: local_fragile 0.50, local_durable 0.20, global_fragile 0.22, global_durable
+    0.08, from global_durable: local_fragile 0.34, local_durable 0.36, global_fragile 0.14, global_durable
+    0.16); u1 (from local_fragile: local_fragile 0.29, local_durable 0.33, global_fragile 0.17, global_durable
+    0.21, from local_durable: local_fragile 0.17, local_durable 0.45, global_fragile 0.11, global_durable
+    0.27, from global_fragile: local_fragile 0.21, local_durable 0.24, global_fragile 0.25, global_durable
+    0.30, from global_durable: local_fragile 0.13, local_durable 0.32, global_fragile 0.15, global_durable
+    0.40); u2 (from local_fragile: local_fragile 0.27, local_durable 0.07, global_fragile 0.51, global_durable
+    0.15, from local_durable: local_fragile 0.14, local_durable 0.20, global_fragile 0.28, global_durable
+    0.38, from global_fragile: local_fragile 0.17, local_durable 0.05, global_fragile 0.61, global_durable
+    0.17, from global_durable: local_fragile 0.09, local_durable 0.13, global_fragile 0.33, global_durable
+    0.45).'
+  prior: D_attraction = (0.62, 0.24, 0.14) over ['passion_experiment', 'niche_launched', 'global_breakout'];
+    D_reach_runway = (0.42, 0.3, 0.16, 0.12) over ['local_fragile', 'local_durable', 'global_fragile',
+    'global_durable']; factor priors compose into the joint prior over all joint states.
+  habit: E = (0.42, 0.36, 0.22) over actions (Small community-rooted stand, Launch niche passion product,
+    Scale globally).
+  key_tradeoff: Using the agent fleet to launch a niche and scale globally without premature over-scaling,
+    while recognizing that a community-rooted stand sustains breakout better than further scale yet dilutes
+    earlier-stage ventures.
   horizon: 18
+  custom_elements:
+  - name: Agent fleet leverage
+    kind: resource
+    description: Fleets of AI agents let a student cover coding, sales, fundraising, and recruiting while
+      learning by building.
+    gnn_mapping: Action u1 launch_niche_product and the s_attraction transition from passion_experiment
+      (0.60 to niche_launched).
+  - name: Niche community core
+    kind: feedback
+    description: An engaged niche audience and community core sustain a breakout product, but can be diluted
+      by local focus or over-scaling.
+    gnn_mapping: o_community_signal (niche_core_weak/strong), C_community_signal (-0.5, 0.8), and the
+      s_attraction breakout stay probability under u0 (0.66).
+  - name: Runway durability
+    kind: resource
+    description: Student attention, time, and resources can be fragile or durable; premature scaling burns
+      runway while disciplined launches build it.
+    gnn_mapping: 's_reach_runway fragile/durable levels and B_reach_runway transitions: u2 durable->fragile
+      0.42 and fragile stay 0.78 vs u1 fragile->durable 0.54.'
+  - name: Friendly-enthusiasm traction noise
+    kind: observation_signal
+    description: Friends-and-family enthusiasm and niche spillover can look like niche or breakout traction
+      before durable demand exists.
+    gnn_mapping: A_traction_signal niche probability 0.24-0.28 from passion_experiment/global and breakout
+      probability 0.18-0.20 in that noisy corner.
+  - name: Premature global scaling
+    kind: failure_mode
+    description: Scaling before niche traction stalls the venture and burns student focus, behaving differently
+      from scaling a launched niche.
+    gnn_mapping: 'B_attraction u2 passion_experiment column: 0.60 stays passion, 0.28 niche, 0.12 breakout;
+      B_reach_runway runway burn.'
+  - name: Local lemonade stand
+    kind: action_lever
+    description: A small community-rooted stand keeps the product local; it dilutes launched niches but
+      preserves community roots that sustain a breakout.
+    gnn_mapping: Action u0 small_community_stand with B_attraction niche->passion 0.28 and breakout stay
+      0.66.
 active_inference:
-  inference_problem: The student founder cannot directly observe whether the venture is still a passion
-    experiment, has launched a niche product with real traction, or has broken out globally. Friends-and-family
-    enthusiasm can look like niche traction from a passion experiment (o1 = 0.28) and a one-off viral
-    moment like breakout (o2 = 0.08); a launched niche can show tiny local traction (0.18) and adjacent-community
-    spillover that mimics breakout (0.20); a global breakout retains a niche core (o1 = 0.16).
-  epistemic_value: Information gain comes from actions that move predicted state mass across traction
-    signatures the likelihood only partly separates. Launching a niche splits a passion experiment into
-    local, niche, or early-breakout outcomes; scaling splits a launched niche into breakout, niche, or
-    stall; keeping a community-rooted small stand mostly preserves local or niche traction but can reveal
-    whether a breakout has an authentic community core. Because enthusiasm and spillover confound the
-    readouts, the founder learns by observing whether niche traction persists and whether breakout signals
-    survive repeated cycles rather than trusting one spike.
-  pragmatic_value: C = (-2.0, 0.6, 2.6) values breakout traction most, niche traction positively, and
-    local lemonade-stand traction negatively. Launching a niche product is the pragmatic route out of
-    a passion experiment (s0->s1 = 0.60); scaling globally is the conversion move from a launched niche
-    to breakout (s1->s2 = 0.72) but stalls from a passion experiment (s0->s0 = 0.62) and fragments an
-    existing breakout (s2->s1 = 0.54); keeping a community-rooted small stand is pragmatic for sustaining
-    an already global breakout (s2->s2 = 0.66) where over-scaling would fragment it.
+  inference_problem: The student founder must infer attraction s_attraction (passion experiment, niche
+    launched, global breakout) and reach/runway s_reach_runway (local vs global crossed with fragile vs
+    durable runway) from o_traction_signal and o_community_signal. Friends-and-family enthusiasm can mimic
+    niche traction, spillover or viral moments can mimic breakout, and fragile runway perturbs traction
+    readouts.
+  epistemic_value: 'Information gain comes from actions that test traction while revealing community strength
+    and runway effects: small stands probe local/community signal, niche launches test whether passion
+    converts into niche traction and global reach, and global scaling reveals whether breakout survives
+    expansion or burns runway while sustaining community core strength.'
+  pragmatic_value: C_traction_signal = (-2.0, 0.6, 2.6) values breakout above niche above local traction,
+    and C_community_signal = (-0.5, 0.8) rewards a strong niche core. Launching converts passion to niche
+    (0.60) and expands organically (0.44), scaling converts niche to breakout (0.72) but stalls from passion
+    (0.60) and fragments breakout (0.54 to niche) while burning durable runway to fragile (0.42), and
+    a community-rooted stand sustains breakout (0.66) but dilutes earlier stages.
   policy_reading: 'Design intent: launch a niche passion product from a passion experiment, scale globally
-    when niche traction is plausible, and preserve the community core with a small stand once breakout
-    is established rather than over-scaling it. On seed 0 the 18-step rollout uses all three actions with
-    counts u0/u1/u2 = [8, 5, 5], max single-action share 0.444, preference gain +1.293, action sequence
-    [1,1,1,0,0,1,2,2,0,2,1,2,0,0,0,0,2,0], and observation sequence [1,0,2,2,2,0,1,1,2,1,0,1,2,2,2,2,1,2].
-    Seeds 0-4 all pass the recorded thresholds and exercise all three actions (max share 0.44-0.61, preference
-    gain +0.960 to +2.060).'
+    once niche traction is plausible, and preserve the community core with a small stand after breakout
+    rather than over-scaling; premature scaling is misaligned. In the seed-0 factored rollout the 18-step
+    action counts are u0/u1/u2 = [0, 12, 6] with max single-action share 0.667, preference gain +1.385,
+    action sequence [1,1,1,1,1,1,2,2,1,2,1,2,1,1,1,2,2,1], and joint-observation sequence [2,0,5,5,5,0,1,2,5,3,0,3,5,5,5,4,2,0].
+    All seeds 0-4 pass the recorded thresholds (max share 0.56-0.67, preference gain +1.385 to +2.657);
+    implications break down if the modeled domain mechanisms or observations are falsified.'
 scholarship:
   source_grounding: 'This model formalizes the essay''s student-entrepreneurship thesis: AI and fleets
-    of agents remove the hard-skill and mentorship barriers that once gated student founders, letting
-    young founders pursue previously dismissed niche ideas (bespoke hardware, vertical models, dev tools,
-    micro-apps, mods, fan worlds) and turn personal passions into global products, with the prediction
-    that a high-school student will build a $1B business. The decision situation is a young founder deciding
-    whether to stay with a small local lemonade stand, launch a niche passion product, or scale a niche
-    globally. The model abstracts away specific niche categories, agent-fleet tooling, fundraising, team
-    formation, and the founder''s personal learning, keeping only three attraction states and three strategic
-    moves.'
+    of agents remove hard-skill and mentorship barriers that once gated student founders, letting young
+    founders pursue previously dismissed niche ideas (bespoke hardware, vertical models, dev tools, micro-apps,
+    mods, fan worlds) and turn personal passions into global products, with the prediction that a high-school
+    student will build a $1B business. The decision situation is a young founder deciding among a community-rooted
+    small lemonade stand, launching a niche passion product, and scaling globally. The model abstracts
+    niche product categories, agent tooling, fundraising, and team formation into two state factors: a
+    3-level attraction state and a 4-level cross-product of audience reach and runway durability.'
   modeling_choices:
   - A young AI-native founder is the decision maker because the essay centers on student founders empowered
     by agent fleets to launch and scale passion-driven ventures.
-  - 'Three hidden states capture the venture''s evidence or attraction state: passion experiment, niche
-    product launched, and global breakout business.'
-  - Three observations map to traction readouts—lemonade-stand traction, niche traction, and breakout
-    traction—including friendly-enthusiasm and spillover confusions that matter for a young founder.
-  - 'Three actions represent the essay''s progression options: keep a small local stand, launch a niche
-    passion product with agents, and scale the niche globally; launching adjacent niches is folded into
-    launch/scaling dynamics.'
-  - A 3x3x3 POMDP is useful because premature scaling, over-scaling, and community-rooted sustainment
-    are non-monotone effects that a simple stage ladder would hide, while preserving an auditable illustrative
-    structure.
+  - 'Two state factors structure the model: s_attraction (passion_experiment, niche_launched, global_breakout)
+    tracks venture evidence, and s_reach_runway (local_fragile, local_durable, global_fragile, global_durable)
+    folds audience reach with fragile vs durable student runway.'
+  - Two observation modalities separate traction (lemonade, niche, breakout) from community core strength
+    (weak, strong), exposing friendly-enthusiasm and spillover noise while rewarding durable community
+    roots.
+  - Three actions represent keeping a small community-rooted stand, launching a niche passion product
+    with agents, and scaling the niche globally.
+  - A 12-joint-state, 6-joint-observation factored POMDP captures non-monotone effects of premature scaling,
+    over-scaling, and community-rooted sustainment while staying fast for multi-seed simulation.
   parameter_rationale:
-  - A is authored so friends-and-family enthusiasm can mimic niche traction (0.28), a one-off viral post
-    or niche spillover can mimic breakout (0.08, 0.20), and a real breakout retains a niche core (0.16);
-    these are authored illustrative priors, not fitted or estimated numbers.
-  - 'B encodes side effects and reversals: niche launch converts a passion experiment to a launched niche
-    (0.60) and expands organically (s1->s2 = 0.44); scaling converts a launched niche to breakout (0.72)
-    but stalls from a passion experiment (s0->s0 = 0.62) and over-scaling fragments an existing breakout
-    (s2->s1 = 0.54); a community-rooted small stand sustains breakout (0.66) but dilutes earlier stages
-    (s1->s0 = 0.30).'
-  - C = (-2.0, 0.6, 2.6) treats local lemonade-stand traction as negative, niche traction as a positive
-    intermediate, and global breakout as the high-value target, matching the essay's contrast between
-    small old stands and globally expanding modern ones.
-  - D = (0.62, 0.24, 0.14) and E = (0.46, 0.36, 0.18) start mostly in the passion-experiment state and
-    tilt toward launching a niche with a residual local-stand habit; both are illustrative authored priors,
-    never fitted estimates.
+  - A_traction_signal is authored so friends-and-family enthusiasm mimics niche traction (0.24-0.28) and
+    global passion experiments or niche spillover mimic breakout (0.18-0.20, 0.32), while breakouts retain
+    a niche core; A_community_signal makes strong cores rise with attraction and global reach; these are
+    authored illustrative priors, never fitted numbers.
+  - 'B_attraction and B_reach_runway encode side effects and reversals: launch converts passion to niche
+    (0.60) and expands organically (0.44); scaling converts niche to breakout (0.72) but stalls from passion
+    (0.60) and fragments breakout (0.54 to niche) while burning runway (durable->fragile 0.42); community-rooted
+    stand sustains breakout (.66) but dilutes niches (.28 to passion).'
+  - C_traction_signal = (-2.0, 0.6, 2.6) and C_community_signal = (-0.5, 0.8) value global breakout and
+    strong community core over niche traction and local traction; all are illustrative authored stakes.
+  - D_attraction = (0.62, 0.24, 0.14), D_reach_runway = (0.4176, 0.3024, 0.1624, 0.1176), and E = (0.42,
+    0.36, 0.22) start local and fragile with a launch habit; all are authored illustrative priors.
   empirical_anchors:
   - Observed progression of student-founded or young founder ventures from first niche launch to audience/revenue
     expansion across categories.
@@ -200,13 +261,13 @@ scholarship:
   - A local-first story holds that small community-rooted stands are a durable end state rather than a
     dilution risk; the model gives community-rooted building a sustainment niche at breakout but cannot
     evaluate lifestyle-business goals outside the C preference ordering.
-  policy_reading: The contingent policy implies young founders should use agent fleets to launch a niche
-    from a passion experiment, wait for niche traction before scaling globally, and preserve community
-    roots once breakout occurs rather than maximizing scale indefinitely. For institutional design it
-    suggests accelerators and platforms should reward fast niche launches with evidence of expanding audience
-    while warning against premature global spending. The implications break down if traction signals cannot
-    distinguish polite enthusiasm from durable demand, if scale economies make community roots irrelevant,
-    or if funding constraints dominate the timing tradeoffs.
+  policy_reading: 'Design intent: launch a niche passion product from a passion experiment, scale globally
+    once niche traction is plausible, and preserve the community core with a small stand after breakout
+    rather than over-scaling; premature scaling is misaligned. In the seed-0 factored rollout the 18-step
+    action counts are u0/u1/u2 = [0, 12, 6] with max single-action share 0.667, preference gain +1.385,
+    action sequence [1,1,1,1,1,1,2,2,1,2,1,2,1,1,1,2,2,1], and joint-observation sequence [2,0,5,5,5,0,1,2,5,3,0,3,5,5,5,4,2,0].
+    All seeds 0-4 pass the recorded thresholds (max share 0.56-0.67, preference gain +1.385 to +2.657);
+    implications break down if the modeled domain mechanisms or observations are falsified.'
   revision_conditions:
   - Evidence that friends-and-family enthusiasm rarely predicts niche adoption would lower the o1-from-s0
     mimicry entry and make early traction readouts more trustworthy.
@@ -242,13 +303,12 @@ evaluation:
   - share of venture tasks executed by agent fleets
   - count of student-founded businesses reaching a billion-dollar valuation
 assumptions_and_limits:
-- This 3x3x3 student-venture POMDP is an illustrative construct, not a forecast or empirical test of whether
-  a high-school student creates a $1B business; all numbers are authored illustrative priors.
-- Diverse niche paths (bespoke hardware, vertical models, dev tools, micro-apps, mods, fan worlds) collapse
-  into one launch action, and team, cap table, and product specifics are omitted.
-- The small lemonade stand (u0) is modeled as a community-rooted local build that dilutes earlier-stage
-  ventures but sustains an established breakout; this dual role is an illustrative modeling choice, not
-  a causal claim.
-- Observations deliberately let friends-and-family enthusiasm mimic niche traction (0.28) and niche spillover
-  mimic breakout (0.20); seeds 0-4 pass (max share 0.44-0.61, preference gain +0.960 to +2.060), but these
-  diagnostics do not validate real venture outcomes.
+- This is a 12-joint-state, 6-joint-observation illustrative factored categorical POMDP (state factors
+  s_attraction and s_reach_runway, observation modalities o_traction_signal and o_community_signal), not
+  an empirical forecast or test of the 2027 thesis; all matrix entries are authored illustrative priors,
+  not fitted estimates.
+- The model compresses a rich real situation into two state factors and two observation modalities; the
+  folded mechanisms (Agent fleet leverage; Niche community core; Runway durability) are represented only
+  through factor levels, transition entries, and custom-element notes.
+- Seeds 0-4 all pass the recorded thresholds (max single-action share 0.56-0.67, preference gain +1.385
+  to +2.657); clearing these diagnostics does not establish real-world validity or a unique policy optimum.

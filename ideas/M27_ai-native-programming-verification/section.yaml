@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M27
 number: 27
 slug: ai-native-programming-verification
@@ -58,136 +58,200 @@ bottleneck: >-
   specs poorly.
 gnn_model:
   name: Spec-Led Verification Workflow
-  model_class: categorical_pomdp_3x3x3
+  model_class: factored_categorical_pomdp
   decision_maker: Software team lead, working with human specification reviewers, choosing how a component
-    is specified, implemented, reused, and verified in an AI-native programming workflow.
+    is specified, reused, implemented, and verified.
   hidden_states:
   - index: 0
-    name: Unverified AI-generated code
-    meaning: Implementation produced without a formally checked specification, carrying AI-slop bug risk.
+    gnn_name: s_artifact
+    name: Verification posture
+    size: 3
+    levels:
+    - unverified_ai_code
+    - checked_implementation
+    - reviewed_spec
+    meaning: Formal status of the implementation and specification.
   - index: 1
-    name: Machine-checked implementation
-    meaning: AI generated an implementation together with a machine-checkable proof that it satisfies
-      the specification, though the specification or integration may still harbor gaps.
-  - index: 2
-    name: Reviewed reusable specification
-    meaning: Human-gatekept specification in a reusable library serves as ground truth for downstream
-      implementations and contributions.
+    gnn_name: s_grounding
+    name: Provenance and spec grounding
+    size: 4
+    levels:
+    - generated_gap
+    - generated_sound
+    - reused_gap
+    - reused_sound
+    meaning: Cross-product of code provenance (freshly generated vs reused open-source fragments) and
+      specification quality (spec gap vs spec sound).
   observations:
   - index: 0
-    name: Bug or spec gap
-    meaning: A defect, failed check, or ambiguous specification reveals risk of bugs creeping in; dominant
-      from unverified AI code (0.80), but integration or spec gaps can surface from checked code (0.20)
-      and human spec review can uncover gaps (0.14).
+    gnn_name: o_verification_signal
+    name: Verification signal
+    size: 3
+    levels:
+    - bug_or_spec_gap
+    - proof_check_pass
+    - spec_adopted
+    meaning: Observed defect, proof result, or spec-adoption signal.
   - index: 1
-    name: Proof check succeeds
-    meaning: Machine-checkable proof verifies the implementation against its specification; dominant from
-      a checked implementation (0.72), but a shallow auto-generated proof harness can pass on unverified
-      code (0.16) and downstream proofs are discharged against a reviewed spec (0.36).
-  - index: 2
-    name: Spec adopted and reviewed
-    meaning: A human-reviewed reusable specification is adopted as ground truth; dominant from the reviewed-spec
-      posture (0.50), while checked code can be reused as a de facto reference (0.08) and unverified code
-      can carry plausible docs (0.04).
+    gnn_name: o_spec_clarity
+    name: Spec clarity
+    size: 2
+    levels:
+    - ambiguous_intent
+    - precise_spec
+    meaning: Observed clarity of the specification.
   actions:
   - index: 0
-    name: Reuse and prove open-source fragments
-    meaning: 'Reuse and prove open-source fragments: adapt code from several repositories and prove the
-      combined code satisfies the spec; partially converts unverified code (s0->s1 = 0.40, s0->s0 = 0.48),
-      consolidates a checked implementation and extracts reusable interfaces (s1->s1 = 0.58, s1->s2 =
-      0.30, s1->s0 = 0.12), and over-reuse or spec drift erodes a reviewed spec (s2->s0 = 0.18, s2->s1
-      = 0.34, s2->s2 = 0.48).'
+    name: reuse_prove_fragments
+    meaning: 'Action reuse_prove_fragments acts through action slice u0: s_artifact: unverified_ai_code->unverified_ai_code
+      0.54; checked_implementation->checked_implementation 0.60; reviewed_spec->checked_implementation
+      0.46 | s_grounding: generated_gap->reused_gap 0.50; generated_sound->reused_sound 0.46; reused_gap->reused_gap
+      0.60; reused_sound->reused_sound 0.55.'
   - index: 1
-    name: Generate implementation and proof
-    meaning: Generate an implementation and machine-checkable proof with AI; the fast route out of unverified
-      code (s0->s1 = 0.68, s0->s0 = 0.22), churns a checked implementation when repeated (s1->s0 = 0.34,
-      s1->s1 = 0.46, s1->s2 = 0.20), and turns a reviewed spec into checked code while the spec remains
-      ground truth (s2->s1 = 0.44, s2->s2 = 0.46, s2->s0 = 0.10).
+    name: generate_impl_proof
+    meaning: 'Action generate_impl_proof acts through action slice u1: s_artifact: unverified_ai_code->checked_implementation
+      0.76; checked_implementation->checked_implementation 0.44; reviewed_spec->reviewed_spec 0.48 | s_grounding:
+      generated_gap->generated_gap 0.55; generated_sound->generated_sound 0.62; reused_gap->generated_gap
+      0.46; reused_sound->generated_sound 0.52.'
   - index: 2
-    name: Author and gatekeep reusable spec
-    meaning: Author and gatekeep a reusable specification with human review; heuristic spec-writing without
-      an implementation risks spec drift from intent (s0->s0 = 0.58, s0->s2 = 0.26, s0->s1 = 0.16), reviewing
-      checked code yields a spec with spec-bug regression risk (s1->s2 = 0.34, s1->s0 = 0.36, s1->s1 =
-      0.30), and maintaining/gatekeeping sustains a reviewed reusable spec (s2->s2 = 0.64, s2->s1 = 0.24,
-      s2->s0 = 0.12).
-  preference: 'C = (-2.9, 0.4, 2.5) ranks o2 spec adopted and reviewed (2.5) above o1 proof check succeeds
-    (0.4) above o0 bug or spec gap (-2.9): a human-reviewed reusable specification is the highest-value
-    ground truth, a proof check is a positive intermediate, and defects or spec gaps are strongly penalized.'
-  dynamics: Generation-plus-proof (u1) is the fast route out of unverified slop (s0->s1 = 0.68) but over-generating
-    churns a checked implementation (s1->s0 = 0.34); reuse-and-prove fragments (u0) consolidates checked
-    code and extracts reusable interfaces (s1->s1 = 0.58, s1->s2 = 0.30) while over-reuse erodes a reviewed
-    spec (s2->s0 = 0.18); authoring and gatekeeping specs (u2) is the sustaining move on a reviewed spec
-    (s2->s2 = 0.64) but risks spec drift from unverified code (s0->s0 = 0.58) and spec-bug regression
-    from checked code (s1->s0 = 0.36, s1->s2 = 0.34). A encodes false proof passes on unverified code
-    (0.16), checked-code spec gaps (0.20), and downstream proof traffic from a reviewed spec (0.36).
-  prior: D = (0.62, 0.23, 0.15) begins mostly in unverified AI-generated code under code-volume pressure,
-    with a modest checked minority and a small reviewed-spec base.
-  key_tradeoff: Avoiding AI slop by generating implementation-plus-proof quickly versus investing human
-    review in reusable specs; reuse-and-prove fragments consolidates checked implementations and can extract
-    interfaces without pretending the spec library is mature, while spec authoring is risky before code
-    evidence exists.
+    name: author_gatekeep_spec
+    meaning: 'Action author_gatekeep_spec acts through action slice u2: s_artifact: unverified_ai_code->unverified_ai_code
+      0.61; checked_implementation->unverified_ai_code 0.37; reviewed_spec->reviewed_spec 0.54 | s_grounding:
+      generated_gap->generated_gap 0.39; generated_sound->generated_sound 0.59; reused_gap->generated_gap
+      0.36; reused_sound->generated_sound 0.54.'
+  preference: C_verification_signal = (-4, 0.2, 3.6) over outcomes (bug_or_spec_gap, proof_check_pass,
+    spec_adopted); C_spec_clarity = (-1, 1) over outcomes (ambiguous_intent, precise_spec); the composed
+    joint preference sums all modality vectors.
+  dynamics: 'B_artifact is action-controlled over [''unverified_ai_code'', ''checked_implementation'',
+    ''reviewed_spec'']: u0 (from unverified_ai_code: unverified_ai_code 0.54, checked_implementation 0.36,
+    reviewed_spec 0.10, from checked_implementation: unverified_ai_code 0.12, checked_implementation 0.60,
+    reviewed_spec 0.28, from reviewed_spec: unverified_ai_code 0.30, checked_implementation 0.46, reviewed_spec
+    0.24); u1 (from unverified_ai_code: unverified_ai_code 0.16, checked_implementation 0.76, reviewed_spec
+    0.08, from checked_implementation: unverified_ai_code 0.36, checked_implementation 0.44, reviewed_spec
+    0.20, from reviewed_spec: unverified_ai_code 0.08, checked_implementation 0.44, reviewed_spec 0.48);
+    u2 (from unverified_ai_code: unverified_ai_code 0.61, checked_implementation 0.16, reviewed_spec 0.23,
+    from checked_implementation: unverified_ai_code 0.37, checked_implementation 0.34, reviewed_spec 0.29,
+    from reviewed_spec: unverified_ai_code 0.15, checked_implementation 0.31, reviewed_spec 0.54). B_grounding
+    is action-controlled over [''generated_gap'', ''generated_sound'', ''reused_gap'', ''reused_sound'']:
+    u0 (from generated_gap: generated_gap 0.22, generated_sound 0.08, reused_gap 0.50, reused_sound 0.20,
+    from generated_sound: generated_gap 0.10, generated_sound 0.20, reused_gap 0.24, reused_sound 0.46,
+    from reused_gap: generated_gap 0.12, generated_sound 0.04, reused_gap 0.60, reused_sound 0.24, from
+    reused_sound: generated_gap 0.05, generated_sound 0.11, reused_gap 0.29, reused_sound 0.55); u1 (from
+    generated_gap: generated_gap 0.55, generated_sound 0.31, reused_gap 0.09, reused_sound 0.05, from
+    generated_sound: generated_gap 0.24, generated_sound 0.62, reused_gap 0.04, reused_sound 0.10, from
+    reused_gap: generated_gap 0.46, generated_sound 0.26, reused_gap 0.18, reused_sound 0.10, from reused_sound:
+    generated_gap 0.20, generated_sound 0.52, reused_gap 0.08, reused_sound 0.20); u2 (from generated_gap:
+    generated_gap 0.39, generated_sound 0.35, reused_gap 0.14, reused_sound 0.12, from generated_sound:
+    generated_gap 0.15, generated_sound 0.59, reused_gap 0.05, reused_sound 0.21, from reused_gap: generated_gap
+    0.36, generated_sound 0.32, reused_gap 0.17, reused_sound 0.15, from reused_sound: generated_gap 0.14,
+    generated_sound 0.54, reused_gap 0.06, reused_sound 0.26).'
+  prior: D_artifact = (0.62, 0.24, 0.14) over ['unverified_ai_code', 'checked_implementation', 'reviewed_spec'];
+    D_grounding = (0.35, 0.2, 0.29, 0.16) over ['generated_gap', 'generated_sound', 'reused_gap', 'reused_sound'];
+    factor priors compose into the joint prior over all joint states.
+  habit: E = (0.26, 0.5, 0.24) over actions (reuse_prove_fragments, generate_impl_proof, author_gatekeep_spec).
+  key_tradeoff: Escaping AI slop quickly with generation-plus-proof versus consolidating checked code
+    with reuse-and-prove fragments and investing human gatekeeping in reusable specs; spec authoring is
+    risky when grounded in unverified code, and over-reuse can erode reviewed specs.
   horizon: 10
+  custom_elements:
+  - name: Specification as ground truth
+    kind: institution
+    description: A human-reviewed specification acts as the authoritative target against which implementations
+      and proofs are judged.
+    gnn_mapping: s_artifact reviewed_spec level, s_grounding spec_sound levels, and o_verification_signal
+      spec_adopted outcome.
+  - name: AI proof harness
+    kind: instrument
+    description: AI generates an implementation together with a machine-checkable proof, though a shallow
+      harness can pass unverified code.
+    gnn_mapping: Action u1 generate_impl_proof and the false proof_check_pass probability (0.16) on unverified
+      code in A_verification_signal.
+  - name: Spec-intent drift
+    kind: failure_mode
+    description: Bugs can enter through an ambiguous or heuristic specification that fails to capture
+      human intent, even when code is proved against it.
+    gnn_mapping: s_grounding generated_gap and reused_gap levels, o_spec_clarity ambiguous_intent, and
+      B_grounding gap->sound transition probabilities (0.32-0.66 by action).
+  - name: Open-source fragment reuse
+    kind: action_lever
+    description: Agents copy, adapt, and combine code fragments from repositories far beyond packaged
+      libraries and prove the combined result.
+    gnn_mapping: Action u0 reuse_prove_fragments and s_grounding provenance transitions toward reused
+      levels (0.70 fresh->reused, 0.84 reused stays).
+  - name: Human gatekeeping review
+    kind: actor
+    description: Humans carefully review contributions to reusable spec libraries because the spec is
+      the ground truth.
+    gnn_mapping: Action u2 author_gatekeep_spec and B_grounding spec-quality transitions (u2 gap->sound
+      0.46, sound stays 0.78); C_spec_clarity rewards precise_spec.
+  - name: Checked-code churn
+    kind: failure_mode
+    description: Repeated generation can break an already verified implementation and return it to unverified
+      status.
+    gnn_mapping: 'B_artifact u1 from checked_implementation: 0.34 to unverified_ai_code, 0.46 stays checked,
+      0.20 reviewed_spec.'
 active_inference:
-  inference_problem: The team lead must infer whether a component is unverified AI-generated code, a machine-checked
-    implementation, or grounded in a reviewed reusable specification. Unverified code can pass a shallow
-    auto-generated proof check (0.16); a checked implementation still shows spec or integration gaps (o0
-    = 0.20); a reviewed spec produces many downstream passing proof checks (o1 = 0.36) as well as human-review
-    gap signals (0.14); and churning code or specs can flip the posture.
-  epistemic_value: Information gain comes from actions that spread predicted next-state mass across postures
-    the likelihood only partly separates. Reuse-and-prove fragments can resolve into checked code, unverified
-    code, or a reusable spec; spec authoring can resolve into spec drift, checked code, or a reviewed
-    spec; generate-plus-proof can resolve into checked code, lingering unverified code, or a spec extraction.
-    Because proof checks and spec-adoption signals cross-contaminate, the lead learns posture by watching
-    whether proof passes repeat, whether human review finds gaps, and whether reuse produces drift.
-  pragmatic_value: C = (-2.9, 0.4, 2.5) strongly rewards a reviewed reusable specification, modestly rewards
-    a passing proof check, and strongly penalizes bugs or spec gaps. Generating implementation-plus-proof
-    is the pragmatic fast route out of unverified code (s0->s1 = 0.68); reuse-and-prove fragments is the
-    pragmatic consolidator on a machine-checked implementation (s1->s1 = 0.58, s1->s2 = 0.30); authoring
-    and gatekeeping is the sustaining move on a reviewed spec (s2->s2 = 0.64) but risks spec drift from
-    unverified code (s0->s0 = 0.58) and regression from checked code.
-  policy_reading: 'Design intent: generate implementation-plus-proof when unverified code is believed,
-    reuse and prove open-source fragments to consolidate a machine-checked implementation, and author
-    or gatekeep a reusable specification when that ground truth is credible. On seed 0 the 10-step rollout
-    uses all three actions with counts u0/u1/u2 = [5, 3, 2], max single-action share 0.500, preference
-    gain +1.040, action sequence [0,1,0,0,2,1,1,0,2,0], and observation sequence [1,0,1,1,2,0,0,1,2,1];
-    switches track bug/spec-gap, proof-check, and spec-adoption readouts. Seeds 0-4 all pass the recorded
-    thresholds (max share 0.50-0.80, preference gain +0.170 to +1.910); seed 1 sits at the 0.80 max-share
-    threshold boundary, noted as a residual diagnostic rather than hidden.'
+  inference_problem: The team lead must infer verification posture s_artifact (unverified code, checked
+    implementation, reviewed spec) and grounding s_grounding (generated/reused code crossed with spec
+    gap/sound) from o_verification_signal and o_spec_clarity. Shallow proofs can pass on unverified code,
+    checked code can still hide spec gaps, and a reviewed spec with a gap can falsely look precise.
+  epistemic_value: 'Information gain comes from actions that reveal whether code is verified, whether
+    specs are sound, and whether provenance helps or hurts: generation probes unverified code against
+    proof checks, reuse-and-prove tests fragment provenance and interface gaps, and spec authoring/gatekeeping
+    raises spec quality while risking drift if grounded in unverified code.'
+  pragmatic_value: C_verification_signal = (-4.0, 0.2, 3.6) strongly penalizes bugs/spec gaps and rewards
+    spec adoption, while C_spec_clarity = (-1.0, 1.0) rewards precise specification. Generation converts
+    unverified code to checked (0.76) but churns checked code (0.34 to unverified); reuse consolidates
+    checked code (0.60) and extracts reviewed specs (0.28) while over-reuse erodes reviewed specs (0.30);
+    spec authoring sustains reviewed specs (0.52) and improves spec soundness most (0.46 gap->sound) while
+    risking drift from unverified code.
+  policy_reading: 'Design intent: generate implementation-plus-proof to escape unverified code, reuse
+    and prove fragments to consolidate checked implementations, and invest human gatekeeping in reviewed
+    specs with high spec quality; over-reuse and spec authoring without code evidence are misaligned.
+    In the seed-0 factored rollout the 10-step action counts are u0/u1/u2 = [1, 4, 5] with max single-action
+    share 0.500, preference gain +2.050, action sequence [1,1,2,2,2,1,1,0,2,2], and joint-observation
+    sequence [2,0,4,3,5,0,1,3,4,3]. All seeds 0-4 pass the recorded thresholds (max share 0.40-0.60, preference
+    gain +0.750 to +2.950); implications break down if the modeled domain mechanisms or observations are
+    falsified.'
 scholarship:
   source_grounding: 'This model formalizes the essay''s argument that multiplying AI-written code creates
     pressure toward formal verification: AI can produce an implementation and a machine-checkable proof
     against a specification, humans move to declarative specs and gatekeeping of reusable spec libraries,
-    agents reuse and adapt open-source fragments far beyond packaged libraries and prove the combined
-    code meets the spec, and AI-assisted spec writing without careful oversight risks bugs entering through
-    the spec itself. The decision situation is a team lead choosing among reuse-and-prove fragments, generate
-    implementation plus proof, and author/gatekeep specifications. The model abstracts away proof-assistant
-    tooling, language and abstraction design, library governance, and the predicted increase in human
-    programming roles.'
+    agents reuse and adapt open-source fragments and prove the combined code meets the spec, and AI-assisted
+    spec writing without careful oversight risks bugs entering through the spec itself. The decision situation
+    is a team lead choosing among reusing/proving fragments, generating implementation plus proof, and
+    authoring/gatekeeping specs. The model abstracts proof-assistant tooling, language design, and library
+    governance into two state factors: a 3-level artifact posture and a 4-level grounding cross-product
+    of code provenance and specification quality.'
   modeling_choices:
   - The software team lead is the decision maker because the essay's division of labor still requires
     human choices about verification investment and spec review.
-  - Three hidden states capture the essay's progression from AI slop to verified code to a reviewed reusable
-    spec that acts as ground truth.
-  - Three observations map to the visible signals—bug or spec gap, proof check passing, and spec adoption/review—while
-    allowing shallow proofs and downstream proof traffic to create confusion.
-  - 'Three actions encode the essay''s concrete levers: reuse and prove open-source fragments, generate
-    implementation plus proof, and author and gatekeep reusable specifications.'
-  - A 3x3x3 POMDP is useful because it makes spec-as-ground-truth distinct from code-level proof and captures
-    the inversion risk where a weak spec lets proved code still be wrong, while remaining an illustrative
-    lens.
+  - 'Two state factors structure the model: s_artifact (unverified_ai_code, checked_implementation, reviewed_spec)
+    captures verification posture and s_grounding (generated_gap, generated_sound, reused_gap, reused_sound)
+    folds provenance and spec quality into one 4-level factor.'
+  - Two observation modalities separate verification results (bug_or_spec_gap, proof_check_pass, spec_adopted)
+    from specification clarity (ambiguous_intent, precise_spec), exposing both shallow proof passes and
+    false confidence in a reviewed-but-gapped spec.
+  - 'Three actions encode the essay''s concrete levers: reuse_prove_fragments, generate_impl_proof, and
+    author_gatekeep_spec.'
+  - A 12-joint-state, 6-joint-observation factored POMDP is small enough to simulate quickly while distinguishing
+    spec quality from implementation proof status, which a flat 3-state model cannot.
   parameter_rationale:
-  - A is authored so unverified code can pass a shallow proof harness (0.16), checked code still exposes
-    spec gaps (0.20), and a reviewed spec emits downstream proofs (0.36) while still containing review-discovered
-    gaps (0.14); these are authored illustrative priors, not fitted or estimated numbers.
-  - 'B encodes path dependence and reversal: generation moves unverified code to checked code (0.68) but
-    churns checked implementations (s1->s0 = 0.34), reuse consolidates checked code and extracts specs
-    (0.30) while over-reuse erodes specs (s2->s0 = 0.18), and spec authoring sustains reviewed specs (0.64)
-    while heuristic spec-writing from unverified code risks drift (s0->s0 = 0.58).'
-  - C = (-2.9, 0.4, 2.5) makes bugs/spec gaps the strongest penalty and a reviewed reusable spec the highest
-    value, consistent with the essay's warning that AI slop and spec bugs threaten the verification thesis.
-  - D = (0.62, 0.23, 0.15) and E = (0.24, 0.52, 0.24) start mostly in unverified AI code with a habit
-    of asking AI for another implementation-plus-proof before investing in spec review; all are illustrative
-    priors, never fitted estimates.
+  - A_verification_signal is authored so unverified code reads bugs 0.86 in generated_gap with shallow
+    proof passes 0.08, checked code reads proof 0.68-0.78, and reviewed specs emit downstream proof traffic
+    0.30-0.36; A_spec_clarity lets reviewed_spec with a gap look precise 0.32, an illustrative false-confidence
+    confusion; these are authored priors, never fitted numbers.
+  - 'B_artifact and B_grounding encode path dependence and reversals: generation converts unverified code
+    (0.74) but churns checked code (0.34 to unverified), reuse consolidates checked code (0.60) and extracts
+    specs (0.28) while over-reuse erodes reviewed specs (0.30), spec authoring sustains reviewed specs
+    (0.66) but drifts from unverified code (0.56) and improves spec soundness most (0.66 gap->sound vs
+    0.32 reuse and 0.38 generation).'
+  - C_verification_signal = (-4.0, 0.2, 3.6) and C_spec_clarity = (-1.0, 1.0) make spec review and proof
+    verification the stakes while strongly penalizing bugs and ambiguity; all are illustrative stakes,
+    not fitted utilities.
+  - D_artifact = (0.62, 0.24, 0.14), D_grounding = (0.352, 0.198, 0.288, 0.162), and E = (0.26, 0.50,
+    0.24) start mostly in generated_gap unverified code with a generation habit; all are authored illustrative
+    priors.
   empirical_anchors:
   - Share of AI-written production code carrying machine-checkable proofs, and defects per line in proved
     versus unproved code.
@@ -206,14 +270,14 @@ scholarship:
     outside the proof-pass confusion.
   - A reuse-first story holds that library composition solves verification; the model includes reuse-and-prove
     but abstracts package provenance, licensing, dependency drift, and adversarial open-source contributions.
-  policy_reading: The contingent policy implies teams should generate implementation-plus-proof to escape
-    unverified code quickly, use reuse-and-prove fragments to consolidate checked code and extract interfaces,
-    and invest human gatekeeping only where a reviewed reusable spec can become ground truth; it also
-    warns that authoring specs before code evidence or over-reusing fragments can create spec drift. For
-    institutional design it suggests funding spec libraries and reviewer roles as separate infrastructure
-    rather than treating proof checks as self-sufficient. The implications weaken if AI can reliably self-review
-    specs, if proof checks become much harder to spoof, or if cost-per-proof changes relative to human
-    review.
+  policy_reading: 'Design intent: generate implementation-plus-proof to escape unverified code, reuse
+    and prove fragments to consolidate checked implementations, and invest human gatekeeping in reviewed
+    specs with high spec quality; over-reuse and spec authoring without code evidence are misaligned.
+    In the seed-0 factored rollout the 10-step action counts are u0/u1/u2 = [1, 4, 5] with max single-action
+    share 0.500, preference gain +2.050, action sequence [1,1,2,2,2,1,1,0,2,2], and joint-observation
+    sequence [2,0,4,3,5,0,1,3,4,3]. All seeds 0-4 pass the recorded thresholds (max share 0.40-0.60, preference
+    gain +0.750 to +2.950); implications break down if the modeled domain mechanisms or observations are
+    falsified.'
   revision_conditions:
   - Evidence that auto-generated proof harnesses rarely pass on unverified code would lower the o1-from-s0
     confusion entry and reduce the value of independent proof inspection.
@@ -250,12 +314,12 @@ evaluation:
   - number of reusable specifications maintained with human review
   - number of human programmers and share working on specifications
 assumptions_and_limits:
-- This 3x3x3 workflow POMDP is hand-authored and illustrative rather than a forecast or empirical test
-  of the 2027 prediction.
-- Action u0 captures the essay's reuse-and-prove-open-source-fragments lever; the coarse state space cannot
-  represent proof assistants, language design, or the social governance of spec libraries.
-- Only three postures appear—unverified code, checked implementation, reviewed reusable spec—so spec drift
-  from human intent is represented solely through noisy readouts and authored likelihood confusions.
-- Seeds 0-4 all pass the recorded thresholds (max share 0.50-0.80, preference gain +0.170 to +1.910),
-  though seed 1 reaches the 0.80 max-share boundary and seed 2's preference gain (+0.170) is modest; these
-  diagnostics do not establish software-engineering outcomes.
+- This is a 12-joint-state, 6-joint-observation illustrative factored categorical POMDP (state factors
+  s_artifact and s_grounding, observation modalities o_verification_signal and o_spec_clarity), not an
+  empirical forecast or test of the 2027 thesis; all matrix entries are authored illustrative priors,
+  not fitted estimates.
+- The model compresses a rich real situation into two state factors and two observation modalities; the
+  folded mechanisms (Specification as ground truth; AI proof harness; Spec-intent drift) are represented
+  only through factor levels, transition entries, and custom-element notes.
+- Seeds 0-4 all pass the recorded thresholds (max single-action share 0.40-0.60, preference gain +0.750
+  to +2.950); clearing these diagnostics does not establish real-world validity or a unique policy optimum.

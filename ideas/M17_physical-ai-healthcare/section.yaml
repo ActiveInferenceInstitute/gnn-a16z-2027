@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M17
 number: 17
 slug: physical-ai-healthcare
@@ -28,75 +28,120 @@ mechanism:
 bottleneck: The hands-on tasks are numerous and varied across clinical and behind-the-scenes settings, and the roles are expensive and hard to staff; automation must work reliably enough in practice to return physician hours and expand care supply.
 gnn_model:
   name: Hospital Physical-AI Task Router
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: A hospital operations leader or task router deciding how to route a hands-on clinical or behind-the-scenes care task among human-only staffing, partial physical AI, or scaling physical AI across tasks.
+  model_class: factored_categorical_pomdp
+  decision_maker: A hospital operations leader or task router deciding how to route hands-on clinical and behind-the-scenes care tasks among human-only staffing, partial physical-AI pilots, and scaling physical AI across tasks while managing task acuity and oversight capacity.
   hidden_states:
   - index: 0
-    name: Human-only bottleneck
-    meaning: Hands-on task is performed entirely by scarce, expensive staff; staffing constraints cap how many patients the system and physicians can see, even when temporary staffing or scheduling gains mask the bottleneck.
+    gnn_name: s_automation
+    name: Task automation posture
+    size: 3
+    levels:
+    - human_only
+    - partial_ai
+    - scaled_ai
+    meaning: 'Portfolio automation posture: human_only bottleneck tasks, partial_ai assistance in pilots, or scaled_ai deployment across tasks; transitions depend on the chosen routing action.'
   - index: 1
-    name: Partial physical-AI assistance
-    meaning: General-purpose robot models and cheaper hardware automate part of a clinical or behind-the-scenes task alongside staff, returning some physician hours while leaving supervision and residual staffing constraints.
-  - index: 2
-    name: Scaled physical-AI task coverage
-    meaning: Physical AI spreads across many hands-on tasks with human-in-the-loop oversight, expanding care supply, though scaling introduces technician and oversight capacity limits.
+    gnn_name: s_task_context
+    name: Task acuity and oversight context
+    size: 4
+    levels:
+    - routine_with_thin_oversight
+    - routine_with_adequate_oversight
+    - high_acuity_with_thin_oversight
+    - high_acuity_with_adequate_oversight
+    meaning: 'Combined task acuity and oversight context over four levels: routine or high-acuity exceptions crossed with thin or adequate oversight capacity, capturing whether automation strain and exceptions remain manageable.'
   observations:
   - index: 0
-    name: Staffing constraint
-    meaning: Staffing shortage, hard-to-fill roles, or supervision burden; persists noisily under partial or scaled automation because licensed staff and new technical roles remain scarce.
+    gnn_name: o_staffing
+    name: Staffing pressure readout
+    size: 3
+    levels:
+    - severe_shortage
+    - stretched_staffing
+    - relieved_staffing
+    meaning: Noisy operational readout of staffing pressure across severe_shortage, stretched_staffing, and relieved_staffing; vendor pilots and scheduling/billing gains can distort it.
   - index: 1
-    name: Partial automation value
-    meaning: Vendor pilot dashboards and partial task completion suggest value; can be overstated when a task is still effectively human-only or a pilot stalls before scaling.
-  - index: 2
-    name: Expanded care supply
-    meaning: Higher patient throughput or expanded care supply; can be mimicked by scheduling or billing gains before hands-on automation is truly scaled.
+    gnn_name: o_delivery
+    name: Care-value evidence
+    size: 2
+    levels:
+    - unproven_or_pilot
+    - verified_care_gain
+    meaning: Noisy readout of whether care-value evidence is unproven_or_pilot or a verified_care_gain, shaped by automation posture, task context, and oversight.
   actions:
   - index: 0
     name: Keep human-only
-    meaning: Keep the hands-on task human-only, preserving staffing constraints and status-quo workflows; modeled as a status-quo inertia action misaligned with the preference ordering.
+    meaning: Keep tasks human-only, preserving staffing constraints and status-quo workflows; modeled as a status-quo inertia lever.
   - index: 1
-    name: Deploy partial physical AI
-    meaning: Pilot and run partial physical AI on the task; converts a human-only bottleneck into assisted work but can stall in pilot purgatory or narrow a scaled stack.
+    name: Pilot partial physical AI
+    meaning: Pilot partial physical AI on selected tasks; converts human-only work to partial assistance but can stall in pilot purgatory and only slowly improves oversight.
   - index: 2
     name: Scale across tasks
-    meaning: Scale physical AI across clinical and behind-the-scenes tasks; converts tested partial assistance into coverage but risks oversight backfire or premature use from human-only bottlenecks.
-  preference: 'C = (-1.8, 0.6, 2.0) favors expanded care supply: o2 (expanded care supply) is most preferred, o1 (partial automation value) next, and o0 (staffing constraint) least preferred; magnitudes reflect the stakes of relieving staffing caps and returning physician hours versus over-reading partial pilots.'
-  dynamics: B encodes three distinct mechanisms. u0 keep human-only preserves staffing inertia (s0 to s0 0.88; s1 reverts to s0 0.62; s2 decays to s0/s1 0.46/0.40). u1 deploy partial physical AI moves s0 to s1 0.70 with 0.16 pilot-purgatory stall, sustains s1 0.66 with 0.24 scale spillover, and sustains s2 0.72 with human-in-loop oversight. u2 scale across tasks backfires from s0 (s0 0.54, s1 0.28, s2 0.18), converts s1 strongly to s2 0.76, and strains s2 with oversight spillover (s2 0.38, s1 0.42, s0 0.20).
-  prior: D = (0.52, 0.31, 0.17) starts mostly in the human-only bottleneck, with substantial partial-pilot weight and smaller scaled weight, reflecting scarce hands-on staff alongside a few physical-AI pilots.
-  key_tradeoff: Relieving expensive, hard-to-staff hands-on tasks quickly by piloting partial physical AI and scaling once tested, versus avoiding premature scale-up and oversight backfire; keeping tasks human-only preserves staffing constraints, while partial deployment must be paired with scaling and maintenance to sustain coverage.
+    meaning: Scale physical AI across tasks; converts tested partial assistance into scaled coverage but can backfire from human-only starts and strain thin oversight or high-acuity exceptions.
+  preference: 'C_staffing rewards relieved_staffing over stretched_staffing and severe_shortage, while C_delivery rewards verified_care_gain over unproven_or_pilot; the joint preference is additive across observation modalities and puts the largest stakes on relieving staffing bottlenecks with verified care value. Exact modality vectors: C_staffing=(-1.6, 0.05, 1.25), C_delivery=(-0.7, 1.05); the joint preference C(o) is the sum across modalities.'
+  dynamics: 'Action-conditioned factors separate automation progress from task-context strain: keeping human-only preserves staffing inertia and thin oversight; pilot partial AI moves human-only work toward partial assistance but can stall and only slowly builds oversight; scaling converts tested partial assistance to scaled coverage but can backfire from human-only starts and degrade task context toward thin oversight and high-acuity exceptions. Exact action-conditioned factor transitions: B_automation u0 (Keep human-only): human_only->human_only 0.86, partial_ai->human_only 0.64, scaled_ai->human_only 0.48. B_automation u1 (Pilot partial physical AI): human_only->partial_ai 0.72, partial_ai->partial_ai 0.66, scaled_ai->scaled_ai 0.58. B_automation u2 (Scale across tasks): human_only->human_only 0.56, partial_ai->scaled_ai 0.74, scaled_ai->scaled_ai 0.6. B_task_context u0 (Keep human-only): routine_with_thin_oversight->routine_with_thin_oversight 0.648, routine_with_adequate_oversight->routine_with_adequate_oversight
+    0.54, high_acuity_with_thin_oversight->high_acuity_with_thin_oversight 0.6336, high_acuity_with_adequate_oversight->high_acuity_with_adequate_oversight 0.528. B_task_context u1 (Pilot partial physical AI): routine_with_thin_oversight->routine_with_adequate_oversight 0.4756, routine_with_adequate_oversight->routine_with_adequate_oversight 0.6232, high_acuity_with_thin_oversight->high_acuity_with_adequate_oversight 0.464, high_acuity_with_adequate_oversight->high_acuity_with_adequate_oversight 0.608. B_task_context u2 (Scale across tasks): routine_with_thin_oversight->routine_with_thin_oversight 0.5304, routine_with_adequate_oversight->routine_with_thin_oversight 0.4216, high_acuity_with_thin_oversight->high_acuity_with_thin_oversight 0.5148, high_acuity_with_adequate_oversight->high_acuity_with_thin_oversight 0.4092.'
+  prior: 'The automation prior starts mostly at human_only with smaller partial and scaled shares; the task-context prior starts more often in routine or high-acuity contexts with thin oversight, reflecting scarce hands-on staff and supervision constraints. Exact factor priors: D_automation=(0.62, 0.26, 0.12), D_task_context=(0.319, 0.261, 0.231, 0.189).'
+  habit: 'The habit prior leans toward keeping tasks human-only and cautious partial pilots, underweighting scale across tasks. Exact habit vector over actions: E=(0.45, 0.33, 0.22).'
+  key_tradeoff: Relieving hard-to-staff hands-on care by piloting and scaling physical AI versus avoiding pilot purgatory and oversight/acuity backfire; partial assistance already creates value, but scaling too early from human-only or high-acuity/thin-oversight contexts strains supervision and care quality.
   horizon: 12
+  custom_elements:
+  - name: Physical-AI Task Router
+    kind: actor
+    description: Hospital operations leader routing hands-on clinical and back-office tasks across adoption options.
+    gnn_mapping: Decision maker controlling action u and reading o_staffing and o_delivery.
+  - name: Pilot Purgatory Threshold
+    kind: threshold
+    description: Stalled partial-automation pilot stage where deployments neither revert cleanly nor scale to care coverage.
+    gnn_mapping: Encoded in B_automation under u1 and delayed partial_ai to scaled_ai conversion; reflected in o_delivery.
+  - name: Oversight Capacity Spillover
+    kind: state_mechanism
+    description: Scaling and fast deployment consume supervision and technical-role capacity, worsening high-acuity and thin-oversight contexts.
+    gnn_mapping: s_task_context levels and B_task_context transitions under u1/u2, observed through o_staffing.
+  - name: Vendor Pilot Dashboard
+    kind: observation_signal
+    description: Vendor or pilot metrics that can make human-only tasks look partially automated or valuable before care supply expands.
+    gnn_mapping: Asymmetric confusions in A_delivery and A_staffing from human_only and thin-oversight task contexts.
+  - name: High-Acuity Human Fallback
+    kind: constraint
+    description: High-acuity exceptions require human judgment and limit safe automation even when routine tasks scale.
+    gnn_mapping: high_acuity levels of s_task_context and preference stakes in C_staffing/C_delivery.
+  - name: Care Supply Feedback Loop
+    kind: feedback
+    description: Returned physician hours and relieved staffing feed back into expanded care supply and further adoption.
+    gnn_mapping: o_delivery verified_care_gain and additive C_delivery/C_staffing preferences.
 active_inference:
-  inference_problem: Hospital operations must infer whether a task is truly a human-only bottleneck, a working partial physical-AI assistance arrangement, or scaled physical-AI coverage. Staffing signals persist across states, vendor pilots can report partial value from a task that is still effectively human-only, and scheduling or billing gains can mimic expanded supply, so task readiness is never directly observed.
-  epistemic_value: Deploying partial physical AI (u1) and scaling (u2) spread predicted observations differently across bottleneck, partial-value, and expanded-supply readouts; piloting reduces uncertainty about whether value is real, while scaling tests whether partial assistance converts into system coverage. The epistemic term rewards actions whose outcomes separate automation postures, weighed against the pragmatic risk of pilot stall and premature scale-up; exact IG values are generated from the committed matrices.
-  pragmatic_value: C = (-1.8, 0.6, 2.0) rewards expanded care supply most, partial automation value next, and staffing constraints least. u1 moves a human-only bottleneck toward partial assistance (s0 to s1 0.70) and sustains scaled coverage with human-in-loop work (s2 0.72), u2 converts tested partial assistance into coverage (s1 to s2 0.76), and u0 preserves the bottleneck (s0 to s0 0.88); premature u2 from s0 can fall back to s0 (0.54).
-  policy_reading: 'Design intent: pilot partial physical AI (u1) when belief favors human-only bottleneck s0, scale across tasks (u2) when partial automation value s1 is evident, and return to u1 to sustain scaled coverage s2 with human oversight; keeping tasks human-only (u0) is a status-quo inertia action misaligned with the stated preference ordering. Noisy observations move belief among s0/s1/s2 and switch between u1 and u2; exact rollout traces and threshold metrics are generated by the evidence pipeline from the committed matrices.'
+  inference_problem: The router must infer both the portfolio automation posture (human_only, partial_ai, or scaled_ai) and the task acuity/oversight context (routine or high-acuity crossed with thin or adequate oversight) from noisy o_staffing and o_delivery readouts; vendor pilots and scheduling gains can mimic partial value or relief, and scaling strain is hidden.
+  epistemic_value: Piloting partial AI and scaling produce distinct spreads across o_staffing and o_delivery and separate automation and task-context hypotheses; observation noise encourages pilot or scale probes, but information gain is weighed against pilot-purgatory risk and oversight spillover. Exact IG and EFE values are generated from the committed matrices.
+  pragmatic_value: 'Actions that move s_automation toward partial_ai or scaled_ai while preserving adequate oversight and routine context are rewarded: C_staffing favors relieved over stretched over severe shortage and C_delivery favors verified_care_gain over unproven_or_pilot. u1 moves human_only toward partial_ai and can build oversight, u2 converts tested partial_ai to scaled_ai but risks thin-oversight/high-acuity spillback, and u0 preserves the bottleneck.'
+  policy_reading: The contingent policy should pilot partial physical AI when human_only and constrained context dominate, scale across tasks when partial_ai value and adequate task context are inferred, and return to piloting or human oversight when readouts show exception or supervision strain; u0 is status-quo inertia and is rarely selected. Implications break down if task-level heterogeneity or capital constraints dominate; exact traces and metrics come from generated evidence.
 scholarship:
-  source_grounding: 'Formalizes Eva Steinman and Daisy Wolf''s claim that in 2027 physical AI will spread across the hands-on clinical and behind-the-scenes tasks that determine how many patients a health system can see: capturing an ultrasound, drawing blood, helping a patient out of bed, assisting a surgeon, dispensing and verifying medications, moving supplies and lab samples, and sterilizing instruments. Because these roles are expensive and hard to staff, general-purpose robot models and cheaper hardware make even partial automation valuable by freeing physician hours and expanding the supply of care. The model abstracts a hospital into a task router with three automation postures, three noisy operational readouts, and three routing actions; it deliberately leaves out task-level heterogeneity, capital and maintenance costs, regulatory approval, liability, and multi-task scheduling.'
+  source_grounding: 'Formalizes Eva Steinman and Daisy Wolf''s claim that in 2027 physical AI will spread across the hands-on clinical and behind-the-scenes tasks that determine how many patients a health system can see: capturing an ultrasound, drawing blood, helping a patient out of bed, assisting a surgeon, dispensing and verifying medications, moving supplies and lab samples, and sterilizing instruments. Because these roles are expensive and hard to staff, general-purpose robot models and cheaper hardware make even partial automation valuable by returning physician hours and expanding care supply. The factored model uses two state factors (automation posture and task acuity/oversight context), two noisy observation modalities (staffing pressure and care-value evidence), and three routing actions; it deliberately abstracts task-level heterogeneity, capital and maintenance costs, liability, regulatory approval, and multi-task scheduling.'
   modeling_choices:
-  - The decision maker is a hospital operations leader or task router because the source frames adoption as many task-level choices across clinical and back-office work rather than one hospital-wide switch.
-  - Three hidden states compress a task's automation posture into human-only bottleneck, partial physical-AI assistance, and scaled coverage so the model can represent the essay's claim that partial automation already creates value.
-  - The three observations are staffing constraint, partial automation value, and expanded care supply because the essay's value argument runs from scarce hands-on labor to returned physician hours to greater care supply.
-  - The actions keep the task human-only, deploy partial physical AI, or scale across tasks; these are the practical routing options implied by general-purpose robot models, cheaper hardware, and human oversight.
-  - Preferences rank expanded care supply above partial automation value above staffing constraints, the prior starts mostly at the human-only bottleneck, the habit prior encodes status-quo staffing inertia, and a twelve-step horizon approximates a pilot-to-scale review cycle.
+  - The decision maker is a hospital operations leader or task router because the essay frames adoption as many task-level choices across clinical and back-office work rather than one hospital-wide switch.
+  - Two state factors separate automation posture (human_only, partial_ai, scaled_ai) from task acuity and oversight context (four levels crossing routine/high-acuity with thin/adequate oversight), yielding 12 joint states while keeping the model renderable and traceable.
+  - Two observation modalities capture staffing pressure (severe, stretched, relieved) and care-value evidence (unproven/pilot vs verified gain), matching the essay's chain from hard-to-staff roles to returned physician hours and expanded supply.
+  - Actions keep tasks human-only, pilot partial physical AI, or scale across tasks; these encode the practical routing choices implied by general-purpose robots, cheaper hardware, and human oversight.
+  - Additive preferences reward relieved staffing and verified care gain, the prior starts mostly human_only with constrained task context, the habit prior biases human-only/pilots, and a twelve-step horizon approximates a pilot-to-scale review cycle.
   parameter_rationale:
-  - 'A''s asymmetric confusions are authored illustrative priors, not fitted numbers: partial-assistance s1 still emits staffing constraint 0.26 because licensed supervision and new technical roles remain scarce; human-only s0 can emit partial value 0.40 and expanded supply 0.12 through vendor pilots, scheduling, or billing gains; scaled s2 emits expanded supply 0.72.'
-  - 'B''s mechanisms are illustrative priors mapping the essay''s adoption path: human-only routing preserves s0 at 0.88 and reverts partial s1 to s0 at 0.62; partial deployment moves s0 to s1 at 0.70 with 0.16 pilot-purgatory stall; scaling converts tested s1 to s2 at 0.76 but backfires from s0 at 0.54 and spills into s1 0.42 at s2 under oversight strain.'
-  - C=(-1.8, 0.6, 2.0) encodes the essay's stakes by rewarding expanded care supply most, partial value next, and staffing constraints least; the magnitudes are authored to reflect the payoff of returned physician hours and expanded care rather than measured utility.
-  - D=(0.52, 0.31, 0.17) starts mostly at the human-only bottleneck with existing partial pilots, and E=(0.52, 0.33, 0.15) reflects status-quo staffing bias and cautious piloting; both are hand-set illustrative priors, never fitted or estimated parameters.
+  - 'A_staffing and A_delivery are authored illustrative priors, not fitted numbers: vendor pilots and scheduling gains can emit partial-value or relief signals from human_only or thin-oversight contexts, while partial and scaled automation still emit stretched or severe staffing readouts when high-acuity exceptions or thin oversight persist.'
+  - 'B_automation and B_task_context map the essay''s adoption path: human-only routing preserves staffing bottlenecks; partial pilots move human_only toward partial_ai with stall risk; scaling converts tested partial_ai toward scaled_ai but backfires from human_only and shifts thin or high-acuity contexts toward exceptions; all transition probabilities are hand-set illustrations.'
+  - C_staffing=(-1.6, 0.05, 1.25) and C_delivery=(-0.7, 1.05) encode the essay's asymmetric stakes by rewarding relieved staffing and verified care gains over shortages and unproven pilots; D and E=(0.45, 0.33, 0.22) are authored priors for the human-only bottleneck and status-quo bias, never estimated parameters.
+  - The joint model has 12 states and 6 observations via two factors and two modalities; custom elements such as pilot purgatory, oversight spillover, and high-acuity fallback are conceptual mappings to these matrices rather than extra fitted mechanisms.
   empirical_anchors:
-  - Task-level staffing vacancy rates, overtime, agency-labor use, and time-to-fill for the hands-on roles that physical AI is meant to relieve.
+  - Task-level staffing vacancy rates, overtime, agency-labor use, and time-to-fill for the hands-on roles physical AI is meant to relieve.
   - Robot-assisted task completion rates, exception and human-intervention rates, adverse-event reports, and measured clinician hours returned per week during pilots.
   - Operational throughput and quality measures such as patients seen per clinician, operating-room turnaround, medication dispensing and verification errors, and instrument sterilization cycle times.
-  - Utilization, maintenance, and downtime logs plus oversight staffing per deployed robot to test whether scaling across tasks creates the modeled oversight spillover or decay.
+  - Utilization, maintenance, and downtime logs plus oversight staffing per deployed robot to test whether scaling creates the modeled oversight spillover or decay.
   rival_explanations:
-  - Rapid general-purpose robot capability could skip a durable partial-assistance stage, collapsing s1 and making the human-in-the-loop maintenance mechanism less important than the model assumes.
-  - Hospital adoption may be gated primarily by reimbursement, liability, and regulatory approval rather than task automation readiness, so the relevant hidden state would be institutional authorization rather than automation posture.
-  - Staff shortages could be so acute that partial automation only fills gaps without expanding total care supply, which would alter preferences and the s0-to-s1 value mapping; the model cannot distinguish these interpretations from illustrative priors alone.
-  policy_reading: 'For hospital operations, the model implies conditional routing: pilot partial physical AI where human-only bottlenecks dominate, scale across tasks only once partial-automation value is credible, and return to human-in-the-loop partial deployment or human-only exceptions to sustain scale when oversight strain rises. It cautions against both status-quo drift and premature scaling into thin oversight. These implications break down if tasks require individual routing rather than coarse posture states, if capital or liability dominates clinical benefit, or if autonomous robots change the modeled transition probabilities.'
+  - Rapid general-purpose robot capability could skip a durable partial-assistance stage, making the pilot-to-scale sequencing and human-in-the-loop oversight mechanism less important than modeled.
+  - Hospital adoption may be gated primarily by reimbursement, liability, and regulatory approval rather than task automation posture and oversight context, so the relevant hidden factors would be institutional.
+  - Staff shortages could be so acute that partial automation only fills gaps without expanding care supply, altering the preference stakes and the value mapping from partial_ai to scaled_ai.
+  policy_reading: 'For hospital operations, the model implies conditional routing: pilot partial physical AI where human_only bottlenecks and thin oversight dominate, scale across tasks only once partial-automation value and adequate task context are credible, and return to human-in-the-loop piloting or human-only exceptions when high-acuity or supervision strain appears. It cautions against both status-quo drift and premature scaling into thin oversight. These implications break down if tasks require individual routing rather than joint posture/context factors, if capital or liability dominates clinical benefit, or if autonomous robots change the modeled transitions.'
   revision_conditions:
-  - Empirical pilots showing that robot-assisted tasks do not return clinician hours or that they increase exceptions and supervision burden should lower the s0-to-s1 transition and reshape C or D.
-  - Evidence that scaled multi-task deployments do not exhibit oversight spillover or decay would raise scale persistence and weaken the maintenance role assigned to partial deployment.
-  - Adoption data showing staffing constraints disappear under partial assistance would require revising A's staffing-confusion entries and the meaning of the human-only bottleneck state.
+  - Empirical pilots showing robot-assisted tasks do not return clinician hours or increase exceptions and supervision burden should lower partial_ai-to-scaled transitions and reshape C or D.
+  - Evidence that scaled multi-task deployments do not exhibit oversight spillover or task-context degradation would raise scale persistence and weaken the maintenance role assigned to piloting.
+  - Adoption data showing staffing constraints disappear under partial assistance, or that high-acuity tasks automate safely, would require revising A confusions and the task-context levels.
 interoperability:
   consumes:
   - port: task_automation_readiness
@@ -121,7 +166,7 @@ evaluation:
   - patients seen per health system or doctor
   - cost and staffing gap for automated roles
 assumptions_and_limits:
-- Coarse 3x3x3 illustrative POMDP of physical-AI task routing, not a forecast of hospital robotics adoption or a test of the thesis; all probabilities and preferences are hand-set illustrative priors.
-- Hands-on clinical and behind-the-scenes tasks, robot capability, hardware cost, staffing constraints, and oversight capacity collapse into three states and three actions; the essay's builder call is not represented as another agent.
-- Action u0 (keep human-only) is modeled as a status-quo inertia foil misaligned with the stated preference ordering; it preserves staffing constraints and is not a recommended routing choice in this model, though real hospitals may retain human-only tasks for safety or acuity reasons outside the model.
-- Observation confusions (persistent staffing signals, vendor-pilot partial value, scheduling or billing supply gains) and transition numbers were authored for the v5 enriched redesign; EU, IG, and EFE behavior depends on these priors and is reported only from generated evidence, not asserted as empirical findings.
+- Illustrative factored categorical POMDP for physical-AI task routing with two state factors (12 joint states), two observation modalities (6 joint observations), and three actions; not an empirical forecast or a 3x3x3 model.
+- Task heterogeneity, robot capability, capital and maintenance costs, regulatory approval, and liability are collapsed or omitted; matrix entries are hand-set illustrative priors, never fitted to hospital operations or robotics data.
+- Action u0 keep human-only is modeled as status-quo inertia misaligned with the stated preferences; real hospitals may retain human-only tasks for safety or acuity reasons outside the model.
+- Custom elements are conceptual mappings to the factored matrices rather than additional numeric parameters; EU, IG, and EFE behavior and trace metrics depend on these priors and are reported only from generated evidence.

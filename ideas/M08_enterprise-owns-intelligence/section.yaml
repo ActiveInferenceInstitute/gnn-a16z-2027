@@ -1,4 +1,4 @@
-schema_version: '1.0'
+schema_version: '2.0'
 code: M08
 number: 8
 slug: enterprise-owns-intelligence
@@ -14,227 +14,291 @@ source:
   url: https://www.a16z.news/p/big-ideas-2027-part-1
   anchor: https://www.a16z.news/i/229501557/angela-strange-and-james-da-costa-apps-in-2027-enterprises-will-take-back-ownership-of-their-intelligence
   published: '2026-12-16'
-  heading: 'Angela Strange & James da Costa, Apps: In 2027, enterprises will take back ownership of their
-    intelligence'
+  heading: 'Angela Strange & James da Costa, Apps: In 2027, enterprises will take back ownership of their intelligence'
   excerpt: It has something no lab can replicate — material for a reward model on their data.
 idea_kind: prediction_and_prescription
 call_to_builders: false
-thesis: Enterprises will take back ownership of their intelligence by turning proprietary data and employee
-  judgment into reward models and specialized open-weight models, often with vertical AI partners, to
-  protect their data moat, lower inference cost, and improve performance on real tasks.
-request_or_prediction: Angela Strange and James da Costa predict that in 2027 enterprises will use proprietary
-  data and expert-defined success rubrics to build their own specialized models, and that vertical AI
-  companies will fill the gap for enterprises that lack the in-house expertise to build company labs alone.
+thesis: Enterprises will take back ownership of their intelligence by turning proprietary data and employee judgment
+  into reward models and specialized open-weight models, often with vertical AI partners, to protect their data
+  moat, lower inference cost, and improve performance on real tasks.
+request_or_prediction: Angela Strange and James da Costa predict that in 2027 enterprises will use proprietary data
+  and expert-defined success rubrics to build their own specialized models, and that vertical AI companies will
+  fill the gap for enterprises that lack the in-house expertise to build company labs alone.
 mechanism:
-- Enterprises hold proprietary data such as decades of claims, decisions, and case judgment that AI labs
-  cannot replicate.
-- With open-weight models, past decisions become training tasks and employees act as experts who define
-  success rubrics.
-- The resulting enterprise reward model and specialized model are tested on the company's own book of
-  business and optimized for its workflows.
-- Specialization protects the data moat, lowers inference cost per completed task, and improves accuracy,
-  reliability, and speed on real tasks.
-- Where internal expertise is missing, vertical AI partners help make data AI-ready, train proprietary
-  models, and put those models to work.
-bottleneck: Enterprises often lack access to key data and well-defined success rubrics for the work, and
-  most lack the in-house expertise or talent to build company labs, so many need partners to get data
-  AI-ready, train proprietary models, and deploy them.
+- Enterprises hold proprietary data such as decades of claims, decisions, and case judgment that AI labs cannot
+  replicate.
+- With open-weight models, past decisions become training tasks and employees act as experts who define success
+  rubrics.
+- The resulting enterprise reward model and specialized model are tested on the company's own book of business and
+  optimized for its workflows.
+- Specialization protects the data moat, lowers inference cost per completed task, and improves accuracy, reliability,
+  and speed on real tasks.
+- Where internal expertise is missing, vertical AI partners help make data AI-ready, train proprietary models, and
+  put those models to work.
+bottleneck: Enterprises often lack access to key data and well-defined success rubrics for the work, and most lack
+  the in-house expertise or talent to build company labs, so many need partners to get data AI-ready, train proprietary
+  models, and deploy them.
 gnn_model:
   name: Sovereign Enterprise Reward Model
-  model_class: categorical_pomdp_3x3x3
-  decision_maker: An enterprise AI lead, working with a vertical AI partner, deciding how to make proprietary
-    data and employee judgment AI-ready, train a proprietary reward model, and deploy specialized intelligence
-    on the company's workflows.
+  model_class: factored_categorical_pomdp
+  decision_maker: An enterprise AI lead, working with a vertical AI partner, deciding how to make proprietary data
+    and employee judgment AI-ready, train a proprietary reward model, and deploy specialized intelligence on the
+    company's workflows.
   hidden_states:
   - index: 0
-    name: Generic and moat-exposed
-    meaning: Proprietary data is not AI-ready, rubrics are undefined, and generic models perform poorly
-      where it matters; prompt tuning can make s0 emit emerging-gains o1 0.36 while defensible o2 is rare
-      (0.06).
+    gnn_name: s_intelligence_sovereignty
+    name: Intelligence sovereignty
+    size: 3
+    levels:
+    - generic_moat_exposed
+    - data_rubric_ready_calibrating
+    - sovereign_specialized_model
+    meaning: Whether the enterprise relies on generic AI, has data/rubrics ready and a reward model calibrating,
+      or owns specialized intelligence.
   - index: 1
-    name: Data and rubrics AI-ready, reward model calibrating
-    meaning: Past decisions become training tasks and employees define success rubrics; calibration on
-      the company's own rubric can overfit, so s1 emits defensible-looking o2 0.42 alongside o1 0.40 and
-      o0 0.18.
-  - index: 2
-    name: Sovereign specialized intelligence
-    meaning: A proprietary model is deployed on company workflows with the data moat protected, lower
-      inference cost, and measured gains on real tasks; o2 emits 0.74 with o1 0.20 and o0 0.06.
+    gnn_name: s_data_and_partner_base
+    name: Data, rubric, and partner base
+    size: 4
+    levels:
+    - raw_in_house
+    - raw_with_partner
+    - ready_in_house
+    - ready_with_partner
+    meaning: Combined AI-ready data/rubric asset and vertical partner engagement.
   observations:
   - index: 0
-    name: Data and rubric gap
-    meaning: Agents lack access to key data or a well-defined success rubric and generic models miss the
-      quality bar; most likely at s0 (0.58) but still possible at s1 (0.18) and s2 (0.06).
+    gnn_name: o_task_performance
+    name: Task performance signal
+    size: 3
+    levels:
+    - data_rubric_gap
+    - emerging_specialization_gains
+    - defensible_performance
+    meaning: Noisy enterprise evaluation signal where prompt tuning and rubric overfitting look like specialization.
   - index: 1
-    name: Specialization gains emerging
-    meaning: Internal evaluation shows improvement against expert rubrics; s1 emits it 0.40 and prompt-tuned
-      generic s0 mimics it 0.36.
+    gnn_name: o_rubric_fit_signal
+    name: Rubric-fit signal
+    size: 2
+    levels:
+    - rubric_overfit_risk
+    - held_out_book_generalization
+    meaning: Whether performance generalizes beyond the rubric it was calibrated on.
   - index: 2
-    name: Defensible performance
-    meaning: Specialized model delivers accuracy, reliability, speed, and lower cost on the company's
-      book of business; strongest at s2 (0.74) but rubric overfitting at s1 can mimic it (0.42).
+    gnn_name: o_economics_moat
+    name: Economics and moat signal
+    size: 2
+    levels:
+    - inference_cost_high_or_data_leak
+    - lower_cost_moat_protected
+    meaning: Whether specialization lowers inference cost and keeps proprietary feedback in-house.
   actions:
   - index: 0
-    name: Make data and rubrics AI-ready
-    meaning: Turn decades of proprietary decisions into training tasks and have employees define success
-      rubrics, often with a vertical partner; route out of generic s0 (s1 0.62), keeps calibration supplied
-      from s1 (s1 0.56), and refreshes s2 data with some drift (s2 0.60, s1 0.34).
+    name: Curate data and employee rubrics
+    meaning: Turn past decisions into training tasks and have employees define success rubrics.
   - index: 1
-    name: Train proprietary reward model
-    meaning: Train or tune an open-weight specialized reward model on AI-ready data and rubrics; training
-      without AI-ready data and rubrics wastes effort at s0 (s0 0.68, s1 0.24, s2 0.08), converts calibration
-      more strongly into sovereignty from s1 (s2 0.56, s1 0.36) after the v5 refinement, and disturbs
-      a deployed model at s2 (s1 0.46, s2 0.44).
+    name: Engage vertical AI partner
+    meaning: Bring in a vertical partner such as legal, compliance, or payments specialists to fill expertise gaps.
   - index: 2
-    name: Deploy and refine in production
-    meaning: Put the specialized model to work on company workflows and measure performance and cost while
-      keeping feedback in-house; premature from s0 (s0 0.74), partially helps from s1 (s2 0.38, s1 0.48),
-      and holds sovereignty at s2 (s2 0.74, s1 0.22).
-  preference: 'C = (-2.25, -0.20, 2.40) favors defensible specialized performance: o2 (defensible performance)
-    is most preferred, o1 (specialization gains emerging) is mildly negative because it is unconfirmed,
-    and o0 (data and rubric gap) is least preferred.'
-  dynamics: Making data and rubrics AI-ready u0 is the strongest path from generic s0 into calibration
-    s1 (s1 0.62, s0 0.30, s2 0.08), keeps calibration supplied from s1 (s1 0.56, s2 0.34), and refreshes
-    s2 (s2 0.60, s1 0.34, s0 0.06) with residual drift. Training the reward model u1 without AI-ready
-    data and rubrics wastes effort at s0 (s0 0.68, s1 0.24, s2 0.08), converts calibration more strongly
-    into sovereignty from s1 after the v5 refinement (s2 0.56, s1 0.36, s0 0.08), and disturbs deployed
-    s2 (s1 0.46, s2 0.44, s0 0.10). Deploying and refining u2 is premature from s0 (s0 0.74), partially
-    helps from s1 (s1 0.48, s2 0.38), and holds sovereign s2 (s2 0.74, s1 0.22, s0 0.04).
-  prior: D = (0.58, 0.28, 0.14) starts heavily on generic and moat-exposed s0, reflecting the premise
-    that enterprises have abundant intelligence yet struggle because agents lack key data and well-defined
-    rubrics, while leaving uncertainty over calibration and sovereignty.
-  key_tradeoff: Investing first in AI-ready proprietary data and employee-defined rubrics versus training
-    a reward model and deploying specialized intelligence, where each stage pays off only after the previous
-    one, training without readiness wastes effort, rubric overfitting can make calibration look sovereign,
-    and stale data or rubrics force returns.
+    name: Train proprietary reward model
+    meaning: Train or tune an open-weight specialized reward model on the company's own book of business.
+  - index: 3
+    name: Deploy and refine in-house
+    meaning: Put the specialized model to work on company workflows and keep feedback inside the enterprise.
+  preference: 'Joint preference sums modality log-preferences so a joint outcome is preferred according to the sum
+    of its modality outcomes: C_task_performance=(-2.3, -0.2, 2.45) ranks 0:data_rubric_gap < 1:emerging_specialization_gains
+    < 2:defensible_performance; C_rubric_fit_signal=(-0.15, 0.4) ranks 0:rubric_overfit_risk < 1:held_out_book_generalization;
+    C_economics_moat=(-0.22, 0.42) ranks 0:inference_cost_high_or_data_leak < 1:lower_cost_moat_protected. Contrasts
+    across modalities encode the stakes of the situation.'
+  dynamics: 'Curating proprietary decisions into training tasks and employee-defined rubrics moves a generic enterprise
+    toward calibration, engaging a vertical partner fills expertise gaps, training a proprietary reward model converts
+    calibration into sovereignty but disturbs deployed models when retrained, and in-house deployment/refinement
+    holds sovereignty while stale data or rubrics pull it back. B_intelligence_sovereignty over [''generic_moat_exposed'',
+    ''data_rubric_ready_calibrating'', ''sovereign_specialized_model'']: u0 Curate data and employee rubrics: generic_moat_exposed->(0.30,
+    0.60, 0.10), data_rubric_ready_calibrating->(0.12, 0.54, 0.34), sovereign_specialized_model->(0.06, 0.34, 0.60);
+    u1 Engage vertical AI partner: generic_moat_exposed->(0.44, 0.42, 0.14), data_rubric_ready_calibrating->(0.10,
+    0.44, 0.46), sovereign_specialized_model->(0.06, 0.26, 0.68); u2 Train proprietary reward model: generic_moat_exposed->(0.68,
+    0.24, 0.08), data_rubric_ready_calibrating->(0.08, 0.36, 0.56), sovereign_specialized_model->(0.10, 0.46, 0.44);
+    u3 Deploy and refine in-house: generic_moat_exposed->(0.74, 0.20, 0.06), data_rubric_ready_calibrating->(0.14,
+    0.48, 0.38), sovereign_specialized_model->(0.04, 0.22, 0.74) B_data_and_partner_base over [''raw_in_house'',
+    ''raw_with_partner'', ''ready_in_house'', ''ready_with_partner'']: u0 Curate data and employee rubrics: raw_in_house->(0.25,
+    0.03, 0.63, 0.09), raw_with_partner->(0.03, 0.25, 0.09, 0.63), ready_in_house->(0.05, 0.01, 0.83, 0.11), ready_with_partner->(0.01,
+    0.05, 0.11, 0.83); u1 Engage vertical AI partner: raw_in_house->(0.12, 0.36, 0.14, 0.38), raw_with_partner->(0.02,
+    0.46, 0.03, 0.49), ready_in_house->(0.03, 0.09, 0.23, 0.65), ready_with_partner->(0.01, 0.11, 0.04, 0.84); u2
+    Train proprietary reward model: raw_in_house->(0.67, 0.13, 0.17, 0.03), raw_with_partner->(0.08, 0.72, 0.02,
+    0.18), ready_in_house->(0.13, 0.03, 0.71, 0.13), ready_with_partner->(0.02, 0.14, 0.08, 0.76); u3 Deploy and
+    refine in-house: raw_in_house->(0.67, 0.15, 0.15, 0.03), raw_with_partner->(0.08, 0.74, 0.02, 0.16), ready_in_house->(0.10,
+    0.02, 0.72, 0.16), ready_with_partner->(0.01, 0.11, 0.09, 0.79)'
+  prior: 'The joint prior is the product of independent factor priors (renormalized if needed): D_intelligence_sovereignty=(0.54,
+    0.3, 0.16) over 0=generic_moat_exposed, 1=data_rubric_ready_calibrating, 2=sovereign_specialized_model; D_data_and_partner_base=(0.462,
+    0.198, 0.238, 0.102) over 0=raw_in_house, 1=raw_with_partner, 2=ready_in_house, 3=ready_with_partner, representing
+    the situation''s starting point before any observations.'
+  key_tradeoff: Investing first in AI-ready proprietary data and employee-defined success rubrics versus enlisting
+    a vertical partner, training a proprietary reward model, and deploying in-house; rubric overfitting can make
+    calibration look defensible and retraining can disturb deployed models.
   horizon: 12
+  habit: E=(0.3, 0.16, 0.22, 0.32) is a non-uniform habit prior over actions u0=Curate data and employee rubrics,
+    u1=Engage vertical AI partner, u2=Train proprietary reward model, u3=Deploy and refine in-house. Habit tilts
+    toward in-house deployment and data/rubric work, reflecting an enterprise's instinct to deploy tools and clean
+    data rather than share control with partners.
+  custom_elements:
+  - name: Proprietary data moat
+    kind: resource
+    description: Decades of claims, decisions, and case judgment are material no AI lab can replicate.
+    gnn_mapping: State factor s_data_and_partner_base and B_data_and_partner_base transitions.
+  - name: Employee-defined success rubric
+    kind: instrument
+    description: Employees act as experts defining success rubrics for their own workflows.
+    gnn_mapping: Action u0 Curate data and employee rubrics and A_rubric_fit_signal.
+  - name: Enterprise reward model
+    kind: state_mechanism
+    description: Past decisions become training tasks for a reward model on the company's own book of business.
+    gnn_mapping: Action u2 Train proprietary reward model and state factor s_intelligence_sovereignty.
+  - name: Vertical AI partner
+    kind: actor
+    description: Legal, compliance, and payments specialist partners fill in-house expertise and talent gaps.
+    gnn_mapping: State factor s_data_and_partner_base and action u1 Engage vertical AI partner.
+  - name: Rubric overfitting risk
+    kind: failure_mode
+    description: A calibrating reward model tested on the same rubric it fits can look like defensible performance.
+    gnn_mapping: A_task_performance emits defensible_performance at data_rubric_ready_calibrating combinations.
+  - name: Data-sharing leak risk
+    kind: failure_mode
+    description: Sharing proprietary data with AI labs without capturing value erodes the moat.
+    gnn_mapping: Low o_economics_moat state and negative C_economics_moat weight.
+  - name: Inference cost per task
+    kind: threshold
+    description: Specialization should lower inference cost per completed task through better reasoning and tool
+      use.
+    gnn_mapping: o_economics_moat modality and C_economics_moat.
 active_inference:
-  inference_problem: The enterprise AI lead must infer whether the company is generic and moat-exposed
-    (s0), has data and rubrics AI-ready with a reward model calibrating (s1), or has sovereign specialized
-    intelligence (s2). Prompt-tuned generic s0 emits emerging-gains o1 0.36, calibrating s1 emits defensible-looking
-    o2 0.42 when evaluation shares the training rubric, and s2 emits o2 0.74 with residual gaps.
-  epistemic_value: Preparing data and rubrics makes gaps and emerging specialization visible, training
-    the reward model on the company's own book of business tests whether calibration generalizes, and
-    production refinement tests defensibility outside the fitting rubric. Exact IG, EU, neg-EFE, and t=0/t=1
-    worked values are generated from the committed matrices in evidence/worked_examples/M08.json and evidence,
+  inference_problem: 'The enterprise AI lead cannot see sovereignty, data/rubric readiness, or partner engagement
+    directly: prompt-tuned generic models emit specialization gains 0.36, calibrating reward models emit defensible-looking
+    performance 0.42 when evaluation shares the training rubric, and stale data or rubrics erode sovereignty. Joint
+    belief spans 12 combinations of s_intelligence_sovereignty and s_data_and_partner_base.'
+  epistemic_value: Curating data and rubrics tests readiness, engaging a partner adds expertise, training tests
+    whether calibration generalizes, and deployment tests economics in production; rubric-fit and economics/moat
+    modalities separate true defensibility from rubric-fitting artifacts. Exact IG/EU values are generated in evidence,
     not hard-coded here.
-  pragmatic_value: C = (-2.25, -0.20, 2.40) prefers defensible performance o2 to emerging gains o1 and
-    a data and rubric gap o0. The transition design makes data/rubric preparation the expected-utility
-    leader from generic s0, reward-model training from calibrating s1 with stronger conversion to sovereignty
-    after the v5 refinement (s2 0.56), and production deployment/refinement from sovereign s2; exact decompositions
-    are generated in evidence/worked_examples/M08.json and evidence.
-  policy_reading: Design intent is to prepare data and rubrics from generic s0, train the proprietary
-    reward model once s1 is credible, and deploy and refine from s2, with training without readiness wasting
-    effort and retraining disturbance or rubric staleness returning stale builds to earlier stages. The
-    default seed-0 rollout exercises all three actions, and all five seeds 0-4 pass the recorded criteria
-    with single-action share at or below 0.75; exact traces and metrics are generated in evidence, not
-    hand-coded here.
+  pragmatic_value: C_task_performance=(-2.30,-0.20,2.45), C_rubric_fit_signal=(-0.15,0.40), and C_economics_moat=(-0.22,0.42)
+    sum across modalities; defensible performance that generalizes beyond the fitting rubric and lowers cost per
+    task while protecting the moat is most preferred. Exact decompositions are generated in evidence.
+  policy_reading: Contingent policy should curate proprietary data and employee rubrics from the generic state,
+    engage a vertical partner when expertise is missing, train the proprietary reward model once calibration data
+    exist, and deploy/refine in-house from sovereignty; training without readiness wastes effort and retraining
+    can disturb deployed models. Exact seed traces and metrics belong to generated evidence.
 interoperability:
   consumes:
   - port: proprietary_data_readiness
     semantic_type: state
-    description: Assessment of how AI-ready the enterprise's proprietary data and employee-defined success
-      rubrics are.
+    description: Assessment of how AI-ready the enterprise's proprietary data and employee-defined success rubrics
+      are.
   - port: task_performance_signal
     semantic_type: outcome
-    description: Measured accuracy, reliability, speed, and cost per completed task on the company's own
-      book of business.
+    description: Measured accuracy, reliability, speed, and cost per completed task on the company's own book of
+      business.
   exposes:
   - port: intelligence_ownership_decision
     semantic_type: option
-    description: Three-level signal (make data and rubrics AI-ready, train proprietary reward model, deploy
-      and refine in production) for downstream enterprise AI planning models.
+    description: Three-level signal (make data and rubrics AI-ready, train proprietary reward model, deploy and
+      refine in production) for downstream enterprise AI planning models.
   - port: enterprise_reward_signal
     semantic_type: information
-    description: Enterprise-specific reward or rubric signal that downstream agent models can consume
-      to align behavior with company quality standards.
+    description: Enterprise-specific reward or rubric signal that downstream agent models can consume to align behavior
+      with company quality standards.
 evaluation:
-  success_signal: Enterprises that build reward models on proprietary data show better accuracy, reliability,
-    speed, and lower inference cost per completed task on their own workflows while keeping data and rubrics
-    in-house.
-  failure_signal: Enterprises share data with labs without gaining durable performance or a moat, or remain
-    stuck because data is never made AI-ready and success rubrics are never defined.
+  success_signal: Enterprises that build reward models on proprietary data show better accuracy, reliability, speed,
+    and lower inference cost per completed task on their own workflows while keeping data and rubrics in-house.
+  failure_signal: Enterprises share data with labs without gaining durable performance or a moat, or remain stuck
+    because data is never made AI-ready and success rubrics are never defined.
   observable_metrics:
   - share of proprietary data made AI-ready
   - performance on company tasks against expert-defined rubrics
   - inference cost per completed task
   - retention of proprietary data and feedback in-house
 assumptions_and_limits:
-- This is a coarse 3x3x3 illustrative categorical POMDP that formalizes the decision structure of the
-  essay; it is not an empirical forecast or a test of the thesis.
-- The essay names insurance, legal, compliance, and payments as illustrative verticals; the model abstracts
-  away industry differences and folds make-versus-partner into data-preparation and training actions.
-- In this v5.0.0 scholarship-enrichment pass A, B, C, D, and E are hand-set illustrative priors designed
-  around the essay's claims about data moats, rubrics, and specialization, not fitted to any enterprise
-  dataset or benchmark; sharing data with a lab is treated as a thesis risk rather than a modeled lever.
-- The recorded robustness checks cover seeds 0-4 at horizon 12 under a sharp gamma=16 horizon-1 policy;
-  they do not establish stability under longer horizons, other policies, or real enterprise evaluation
-  noise.
-- Rubric overfitting is represented structurally by s1 emitting defensible-looking performance o2 0.42,
-  training without AI-ready data wastes effort at s0, and retraining disturbs deployed s2; the model relies
-  on repeated evaluation and production feedback rather than a single rubric score.
+- This is a coarse illustrative factored categorical POMDP (schema 2.0, 12 joint states, 12 joint observations,
+  4 actions), not a 3x3x3 model, an empirical forecast, or a test of the thesis.
+- All observation likelihoods, transition probabilities, preferences, priors, habits, and horizon values are hand-set
+  illustrative priors chosen to encode the essay's qualitative mechanisms; they are not fitted or estimated from
+  field data.
+- State factors and observation modalities are conditionally independent given the action and joint state by construction
+  (product A and B), which simplifies real-world correlations and omits detailed institutional, financial, and technical
+  constraints.
+- Simulation behavior (distinct actions, preference gain, and seed traces) diagnoses the authored matrices under
+  a horizon-1 PyMDP policy with gamma=16 and is not evidence of real-world efficacy; exact traces and metrics belong
+  to generated evidence.
+- Custom elements describe domain mechanisms narratively and map them to factors, modalities, actions, or parameters;
+  they are not extra latent variables in the numerical model.
 scholarship:
-  source_grounding: 'Formalizes Angela Strange and James da Costa''s enterprise intelligence ownership
-    thesis: enterprises struggle to get AI working where it matters because agents lack access to key
-    data and well-defined success rubrics; proprietary data (such as decades of insurer claims, decisions,
-    and case judgment) is material for an enterprise reward model on their data, and open-weight models
-    let employees turn past decisions into training tasks, define success rubrics, and test models on
-    the company''s own book of business while protecting data moats, lowering inference cost, and improving
-    accuracy, reliability, and speed—often with vertical AI partners filling expertise gaps in legal,
-    compliance, or payments. It models an enterprise AI lead choosing data/rubric preparation, reward-model
-    training, or deployment/refinement; it abstracts away industry-specific regulation, make-versus-partner
-    contracting, and security controls.'
+  source_grounding: 'Formalizes Angela Strange and James da Costa''s enterprise intelligence ownership thesis: enterprises
+    struggle to get AI working where it matters because agents lack access to key data and well-defined success
+    rubrics; proprietary data (such as decades of insurer claims, decisions, and case judgment) is material for
+    an enterprise reward model on their data, and open-weight models let employees turn past decisions into training
+    tasks, define success rubrics, and test models on the company''s own book of business while protecting data
+    moats, lowering inference cost, and improving accuracy, reliability, and speed—often with vertical AI partners
+    filling expertise gaps in legal, compliance, or payments. It models an enterprise AI lead choosing data/rubric
+    preparation, reward-model training, or deployment/refinement; it abstracts away industry-specific regulation,
+    make-versus-partner contracting, and security controls. In v6 the model is a factored categorical POMDP with
+    state factors s_intelligence_sovereignty (3 levels: generic_moat_exposed, data_rubric_ready_calibrating, sovereign_specialized_model),
+    s_data_and_partner_base (4 levels: raw_in_house, raw_with_partner, ready_in_house, ready_with_partner), observation
+    modalities o_task_performance (3 levels), o_rubric_fit_signal (2 levels), o_economics_moat (2 levels), and actions
+    u0=Curate data and employee rubrics, u1=Engage vertical AI partner, u2=Train proprietary reward model, u3=Deploy
+    and refine in-house.'
   modeling_choices:
-  - The decision maker is an enterprise AI lead working with a vertical AI partner and choosing whether
-    to prepare data/rubrics, train a proprietary reward model, or deploy/refine in production.
-  - States are generic/moat-exposed, data-and-rubrics-ready with reward model calibrating, and sovereign
-    specialized intelligence, compressing the essay's data-to-reward-model-to-production progression.
-  - Observations are data/rubric gap, emerging specialization gains, and defensible performance, with
-    deliberate false-positive risk from prompt tuning and rubric overfitting.
-  - Actions are make data and rubrics AI-ready, train proprietary reward model, and deploy/refine in production,
-    matching the essay's data-readiness, reward-model, and real-task deployment steps.
-  - C strongly values defensible performance over emerging gains and gaps; D starts mostly generic and
-    moat-exposed; E tilts toward data/rubric preparation because enterprises often begin by fixing missing
-    data and rubrics.
+  - The decision maker is an enterprise AI lead working with a vertical partner on proprietary data, rubrics, reward-model
+    training, and deployment.
+  - 'Two state factors separate intelligence sovereignty (3) and a combined data/rubric/partner base (4: raw/ready
+    data crossed with in-house/partner expertise), giving 12 joint states while preserving partner contribution
+    and overfitting risk.'
+  - Three modalities separate task performance (3), rubric-fit/generalization (2), and economics/moat (2) for 12
+    joint observations, exposing rubric overfitting and moat leakage separately from performance claims.
+  - Four actions distinguish curating data/employee rubrics, engaging a vertical partner, training a proprietary
+    reward model, and deploying/refining in-house because the essay names each as a distinct lever and partner gap.
+  - C strongly values defensible performance, D starts mostly generic/moat-exposed, and E tilts toward data preparation
+    and deployment; the factored lens makes overfitting and partner contribution explicit while omitting regulation
+    and contract design.
   parameter_rationale:
-  - A lets s0 emit o1 0.36 via prompt tuning, s1 emit o2 0.42 when evaluation shares the training rubric,
-    and s2 emit o2 0.74 with residual gaps; these overfitting-prone readouts are authored illustrative
-    priors, not benchmark frequencies.
-  - B makes training without AI-ready data/rubrics waste effort at s0 (s0 0.68, s1 0.24, s2 0.08), converts
-    calibration to sovereignty from s1 (s2 0.56, s1 0.36) after our v5 refinement, and disturbs deployed
-    s2 models when retrained (s1 0.46, s2 0.44); all values are hand-set illustrative priors.
-  - C=(-2.25,-0.20,2.40), D=(0.58,0.28,0.14), E=(0.44,0.32,0.24), and horizon 12 are hand-set illustrative
-    priors reflecting heavy data-gap penalties, mostly generic starts, and a data-preparation habit; they
-    are never fitted numbers.
-  - The 3x3x3 lens makes the difference between specialization-looking evaluation and defensible enterprise
-    performance explicit, but it is not an empirical model of inference cost or enterprise ROI.
+  - 'Observation confusions are authored illustrative priors: o_task_performance maps state (0, 0) to (0.63, 0.31,
+    0.05) and state (2, 3) to (0.05, 0.20, 0.75); o_rubric_fit_signal maps state (0, 0) to (0.88, 0.12) and state
+    (2, 3) to (0.16, 0.84); o_economics_moat maps state (0, 0) to (0.86, 0.14) and state (2, 3) to (0.18, 0.82).
+    These A matrices define 3 conditionally independent modalities across 2 factors and are hand-set, never fitted
+    or estimated numbers.'
+  - 'Transition mechanisms are hand-authored: B_intelligence_sovereignty action 0 sends level0->(0.30, 0.60, 0.10)
+    and level2->(0.06, 0.34, 0.60), action 1 sends level0->(0.44, 0.42, 0.14) and level2->(0.06, 0.26, 0.68); B_data_and_partner_base
+    action 0 sends level0->(0.25, 0.03, 0.63, 0.09) and level3->(0.01, 0.05, 0.11, 0.83), action 1 sends level0->(0.12,
+    0.36, 0.14, 0.38) and level3->(0.01, 0.11, 0.04, 0.84). Each controlled B tensor uses action slices with rows
+    next state and columns previous state and is an illustrative prior, not estimated data.'
+  - Preference stakes use C_task_performance=(-2.3, -0.2, 2.45) C_rubric_fit_signal=(-0.15, 0.4) C_economics_moat=(-0.22,
+    0.42); D_intelligence_sovereignty=(0.54, 0.3, 0.16) D_data_and_partner_base=(0.462, 0.198, 0.238, 0.102); E=(0.3,
+    0.16, 0.22, 0.32). These are authored illustrative log-preferences, priors, and habits, not fitted numbers.
+  - The factored model has 2 state factors (12 joint states), 3 observation modalities (12 joint observations),
+    4 actions, and horizon 12; the 3x3x3 flat lens is intentionally replaced to expose cross-factor mechanisms,
+    while still being an illustrative coarse model, not an empirical forecast.
   empirical_anchors:
-  - Share of proprietary decisions converted into training tasks and employee-defined rubrics with expert
-    agreement, calibrating data/rubric readiness.
-  - Held-out performance on the company's own book of business versus rubric-fitting evaluations, measuring
-    rubric overfitting and defensible performance.
-  - Inference cost, latency, accuracy, and reliability per completed task before and after specialization,
-    anchoring the essay's cost and performance claims.
-  - Retention and access controls on proprietary data, feedback, and model weights, testing whether the
-    data moat is preserved rather than leaked to labs.
+  - Share of proprietary decisions converted into training tasks and employee-defined rubrics with expert agreement,
+    calibrating data/rubric readiness.
+  - Held-out performance on the company's own book of business versus rubric-fitting evaluations, measuring rubric
+    overfitting and defensible performance.
+  - Inference cost, latency, accuracy, and reliability per completed task before and after specialization, anchoring
+    the essay's cost and performance claims.
+  - Retention and access controls on proprietary data, feedback, and model weights, testing whether the data moat
+    is preserved rather than leaked to labs.
   rival_explanations:
-  - General-purpose frontier models with retrieval and prompt scaffolding may match specialized enterprise
-    models on most tasks, making sovereign reward-model training unnecessary.
-  - Vertical AI partners may own the model and most value capture, leaving the enterprise with data but
-    limited durable moat or reduced inference cost.
-  - Enterprise performance gains may come mainly from workflow integration and employee rubrics rather
-    than reward-model training, shifting the binding constraint to process design.
-  policy_reading: The model implies preparing data and employee rubrics from the generic state, training
-    the proprietary reward model once calibration data exist, and deploying and refining in production
-    from sovereignty, with retraining disturbance and rubric staleness returning stale models to earlier
-    stages. It warns that training without AI-ready data wastes effort and that rubric overfitting can
-    look like defensible performance. These implications break down when open-weight model quality lags
-    behind frontier APIs, when data-sharing partnerships capture the gains, or when regulatory constraints
-    prevent in-house model operation.
+  - General-purpose frontier models with retrieval and prompt scaffolding may match specialized enterprise models
+    on most tasks, making sovereign reward-model training unnecessary.
+  - Vertical AI partners may own the model and most value capture, leaving the enterprise with data but limited
+    durable moat or reduced inference cost.
+  - Enterprise performance gains may come mainly from workflow integration and employee rubrics rather than reward-model
+    training, shifting the binding constraint to process design.
+  policy_reading: 'The model implies building sovereign intelligence in sequence: convert proprietary decisions
+    into training tasks and employee-defined rubrics, engage vertical partners where in-house expertise is missing,
+    train a proprietary reward model on the company''s own book of business, and deploy/refine in-house while keeping
+    feedback and data protected. It breaks down when rubric overfitting masquerades as defensibility, when partners
+    capture the value, or when regulation blocks in-house model operation.'
   revision_conditions:
-  - If held-out evaluation shows rubric calibration generalizes reliably, reduce the A overfitting leak
-    from s1 to o2 and increase training conversion.
-  - If vertical partners routinely host and own the specialized model, revise the ownership states and
-    include partner-held intelligence as a distinct outcome.
-  - If data preparation takes much longer than model training across enterprises, lengthen the state/action
-    timing or split u0 into data cleaning and rubric authoring.
+  - If held-out evaluation shows rubric calibration generalizes reliably, reduce the A overfitting leak from s1
+    to o2 and increase training conversion.
+  - If vertical partners routinely host and own the specialized model, revise the ownership states and include partner-held
+    intelligence as a distinct outcome.
+  - If data preparation takes much longer than model training across enterprises, lengthen the state/action timing
+    or split u0 into data cleaning and rubric authoring.

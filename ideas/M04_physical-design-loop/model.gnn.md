@@ -1,189 +1,165 @@
-# GNN Model: Physical Design Verification Loop
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Physical Design Verification Loop
 
 ## ModelAnnotation
-
-A physical-design engineer or AI design agent chooses the next verification step: run the fast AI edit-and-check CAD loop (u0), run simulation and world models (u1), or build, measure, and test a physical prototype (u2). Hidden states are s0 an unverified design, s1 a digitally verified design, and s2 a physically validated prototype. Observations are noisy verification readouts: o0 verification failures, o1 digital checks pass, and o2 physical test confirms, where rule gaps let an unverified design pass digital checks and physical non-determinism makes digitally verified designs fail or pass noisily. Preferences C = (-1.25, 0.05, 1.55) rank o2 above o1 above o0, so survival in physical test is valued well above merely passing rules because real tests grow slower, costlier, and more expert-dependent closer to product. Prior D = (0.56, 0.31, 0.13) starts mostly unverified with meaningful digital progress, and habit E = (0.44, 0.30, 0.26) reflects an AI-coding-style bias toward cheap edit-check loops. Transitions are a rotated loop rather than a simple ladder: CAD edit-check is the early rule-fixing lever and causes churn at the validated frontier, build-measure-test converts digital verification to physical validation but risks regression from non-determinism, and calibrated simulation preserves the validated frontier. This is an illustrative 3x3x3 categorical POMDP, not an empirical design-productivity model.
+The CAD edit-check loop fixes rule violations on unverified designs but churns validated ones, codifying design rules makes checks verifiable, simulation catches physical risks without validating atoms, and build-measure-test converts digital verification into physical validation while non-deterministic parts risk regression. Hidden state is factored into 2 factors: s_verification_stage (3) = ['unverified_design', 'digitally_verified', 'physically_validated'] tracking whether the design is unverified, digitally verified, or physically validated.; s_rules_and_physical_base (4) = ['incomplete_stable', 'incomplete_nondeterministic', 'spelled_out_stable', 'spelled_out_nondeterministic'] tracking combined rule coverage and exogenous physical manufacturing variance (rule coverage is action-conditioned; variance persists as an exogenous component).. Observations have 3 modalities: o_verification_readout (3) = ['rule_failures', 'digital_checks_pass', 'physical_test_confirms'] (Noisy verification signal mixing false digital passes, non-deterministic failures, and physical confirmation.); o_rule_audit_signal (2) = ['rules_ambiguous', 'rules_spelled_out'] (Whether the rule set is spelled out enough for verifiable CAD checks.); o_prototype_yield (2) = ['prototype_fails_variance', 'working_prototype_measured'] (Whether real build and measurement yield a working prototype.). Actions are: u0 Edit and check CAD loop: Have AI edit the design and rerun spelled-out geometric or electrical checks in seconds.; u1 Codify design rules: Spell out alignment, collision, dimension, and electrical rules so machines can verify them.; u2 Simulate with world model: Use simulation to catch thermal or electrical problems before building.; u3 Build, measure, and test: Commit to a slow, costly physical prototype loop with real parts and human expertise.. Preferences sum modality log-preferences, priors factorize across state factors, and the habit prior is non-uniform. This is an illustrative factored categorical POMDP with 12 joint states and 12 joint observations, not an empirical forecast.
 
 ## StateSpaceBlock
-
-A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]     # Transition tensor: u[action], next state, previous state
-C[3,type=float]         # Log-preference over observations o[0..2]
-D[3,1,type=float]       # Prior over initial hidden states s[0..2]
-E[3,type=float]         # Habit prior over actions u[0..2]
-s[3,1,type=float]       # Belief: s[0]=unverified design, s[1]=digitally verified design, s[2]=physically validated prototype
-s_prime[3,1,type=float] # Predicted next-state belief over the same three verification states
-o[3,1,type=int]         # Observation: o[0]=verification failures, o[1]=digital checks pass, o[2]=physical test confirms
-u[1,type=int]           # Action: u[0]=AI edit-and-check CAD loop, u[1]=simulation and world models, u[2]=build/measure/test
-π[3,type=float]         # Policy over u[0..2]
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_verification_stage[3,1,type=float]
+s_rules_and_physical_base[4,1,type=float]
+o_verification_readout[3,1,type=int]
+o_rule_audit_signal[2,1,type=int]
+o_prototype_yield[2,1,type=int]
+u[4,1,type=int]
+A_verification_readout[3,3,4,type=float]
+A_rule_audit_signal[2,3,4,type=float]
+A_prototype_yield[2,3,4,type=float]
+B_verification_stage[4,3,3,type=float]
+B_rules_and_physical_base[4,4,4,type=float]
+C_verification_readout[3,type=float]
+C_rule_audit_signal[2,type=float]
+C_prototype_yield[2,type=float]
+D_verification_stage[3,type=float]
+D_rules_and_physical_base[4,type=float]
+E[4,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_verification_stage>s_verification_stage
+D_rules_and_physical_base>s_rules_and_physical_base
+(s_verification_stage,u)>B_verification_stage
+(s_rules_and_physical_base,u)>B_rules_and_physical_base
+(s_verification_stage,s_rules_and_physical_base)>A_verification_readout
+(s_verification_stage,s_rules_and_physical_base)>A_rule_audit_signal
+(s_verification_stage,s_rules_and_physical_base)>A_prototype_yield
+A_verification_readout>o_verification_readout
+A_rule_audit_signal>o_rule_audit_signal
+A_prototype_yield>o_prototype_yield
+C_verification_readout>o_verification_readout
+C_rule_audit_signal>o_rule_audit_signal
+C_prototype_yield>o_prototype_yield
+B_verification_stage>s_verification_stage
+B_rules_and_physical_base>s_rules_and_physical_base
 
 ## InitialParameterization
-
-# A[o,s] = P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
-# Digital checks are an imperfect filter: unverified s0 still emits o1 0.32
-# (rule gaps let design errors look clean) and fails o0 0.60; digitally verified
-# s1 emits o0 0.34 (physical non-determinism and noisy checks) with o1 0.50 and
-# o2 0.16; physically validated s2 emits o2 0.60 with o1 0.28 and o0 0.12.
-# Rows: o[0]=verification failures, o[1]=digital checks pass, o[2]=physical test confirms.
-# Columns: s[0]=unverified design, s[1]=digitally verified design, s[2]=physically validated prototype.
-A={
-  (0.60, 0.34, 0.12),
-  (0.32, 0.50, 0.28),
-  (0.08, 0.16, 0.60)
+# Factored observation likelihoods A_<modality>[outcome, state_factor0, state_factor1, ...];
+# every outcome distribution over axis 0 sums to 1 for each factor-state combination.
+# Situation-specific mechanism: The CAD edit-check loop fixes rule violations on unverified designs but churns validated ones, codifying design rules makes checks verifiable, simulation catches physical risks without validating atoms, and build-measure-test converts digital verification into physical validation while non-deterministic parts risk regression.
+# Authored illustrative priors, not fitted or estimated numbers; all probability vectors sum to one by construction.
+# o_verification_readout levels: 0=rule_failures; 1=digital_checks_pass; 2=physical_test_confirms
+#   representative columns: state(0, 0) -> (0.5809,0.3679,0.0512); state(2, 3) -> (0.127,0.2333,0.6397)
+A_verification_readout={
+ ((0.5809,0.6147,0.5924,0.6269),(0.2649,0.2972,0.2684,0.3026),(0.1106,0.1373,0.1013,0.127)),
+ ((0.3679,0.3452,0.3463,0.325),(0.5614,0.5585,0.5251,0.525),(0.2483,0.2733,0.2099,0.2333)),
+ ((0.0512,0.0401,0.0613,0.0481),(0.1737,0.1443,0.2065,0.1724),(0.6411,0.5894,0.6888,0.6397))
+}
+# o_rule_audit_signal levels: 0=rules_ambiguous; 1=rules_spelled_out
+#   representative columns: state(0, 0) -> (0.86,0.14); state(2, 3) -> (0.14,0.86)
+A_rule_audit_signal={
+ ((0.86,0.83,0.24,0.21),(0.79,0.76,0.17,0.14),(0.79,0.76,0.17,0.14)),
+ ((0.14,0.17,0.76,0.79),(0.21,0.24,0.83,0.86),(0.21,0.24,0.83,0.86))
+}
+# o_prototype_yield levels: 0=prototype_fails_variance; 1=working_prototype_measured
+#   representative columns: state(0, 0) -> (0.86,0.14); state(2, 3) -> (0.44,0.56)
+A_prototype_yield={
+ ((0.86,0.97,0.74,0.9),(0.62,0.78,0.5,0.66),(0.4,0.56,0.28,0.44)),
+ ((0.14,0.03,0.26,0.1),(0.38,0.22,0.5,0.34),(0.6,0.44,0.72,0.56))
 }
 
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s[0..2] and columns are previous states s[0..2]; every
-# column sums to 1. This is a rotated loop: u0 early, u2 middle, u1 late.
-# Action u[0] = AI edit-and-check CAD loop: fast rule verification moves s0 to
-#   s1 (0.62, s0 0.30, s2 0.08); from s1 it reshapes checks without building
-#   (s1 0.68, s2 0.18, s0 0.14); at s2 editing a validated design adds churn
-#   (s1 0.52, s2 0.38, s0 0.10).
-# Action u[1] = simulation and world models: premature before rules are clean
-#   (s0 0.68, s1 0.24, s2 0.08); from s1 catches thermal/electrical risks but
-#   does not validate physically (s1 0.54, s2 0.38, s0 0.08); at s2 calibrated
-#   simulation preserves the validated frontier (s2 0.64, s1 0.30, s0 0.06).
-# Action u[2] = build, measure, and test: expensive and failure-prone from s0
-#   (s0 0.74, s1 0.18, s2 0.08); from s1 physical measurement validates the
-#   prototype (s2 0.58, s1 0.34, s0 0.08); at s2 repeated builds confirm but
-#   non-determinism risks regression (s2 0.52, s1 0.38, s0 0.10).
-# Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
-B={
-  ( (0.30, 0.14, 0.10),
-    (0.62, 0.68, 0.52),
-    (0.08, 0.18, 0.38) ),
-  ( (0.68, 0.08, 0.06),
-    (0.24, 0.54, 0.30),
-    (0.08, 0.38, 0.64) ),
-  ( (0.74, 0.08, 0.10),
-    (0.18, 0.34, 0.38),
-    (0.08, 0.58, 0.52) )
+# Factor transition tensors B_<factor>: action slices outer, rows next state, columns previous state;
+# each previous-state column sums to 1 per action. Uncontrolled factors use one 2D block wrapped once.
+# Action indices: u0=Edit and check CAD loop; u1=Codify design rules; u2=Simulate with world model; u3=Build, measure, and test
+# s_verification_stage levels: 0=unverified_design; 1=digitally_verified; 2=physically_validated
+#   action 0 (Edit and check CAD loop): prev0->(0.3,0.62,0.08) prev1->(0.14,0.68,0.18) prev2->(0.1,0.52,0.38)
+#   action 1 (Codify design rules): prev0->(0.42,0.46,0.12) prev1->(0.12,0.58,0.3) prev2->(0.06,0.3,0.64)
+#   action 2 (Simulate with world model): prev0->(0.68,0.24,0.08) prev1->(0.1,0.54,0.36) prev2->(0.04,0.24,0.72)
+#   action 3 (Build, measure, and test): prev0->(0.74,0.18,0.08) prev1->(0.08,0.34,0.58) prev2->(0.1,0.38,0.52)
+B_verification_stage={
+ ((0.3,0.14,0.1),(0.62,0.68,0.52),(0.08,0.18,0.38)),
+ ((0.42,0.12,0.06),(0.46,0.58,0.3),(0.12,0.3,0.64)),
+ ((0.68,0.1,0.04),(0.24,0.54,0.24),(0.08,0.36,0.72)),
+ ((0.74,0.08,0.1),(0.18,0.34,0.38),(0.08,0.58,0.52))
+}
+# s_rules_and_physical_base levels: 0=incomplete_stable; 1=incomplete_nondeterministic; 2=spelled_out_stable; 3=spelled_out_nondeterministic
+#   action 0 (Edit and check CAD loop): prev0->(0.738,0.162,0.082,0.018) prev1->(0.27,0.63,0.03,0.07) prev2->(0.0984,0.0216,0.7216,0.1584) prev3->(0.036,0.084,0.264,0.616)
+#   action 1 (Codify design rules): prev0->(0.246,0.054,0.574,0.126) prev1->(0.09,0.21,0.21,0.49) prev2->(0.0492,0.0108,0.7708,0.1692) prev3->(0.018,0.042,0.282,0.658)
+#   action 2 (Simulate with world model): prev0->(0.7052,0.1548,0.1148,0.0252) prev1->(0.258,0.602,0.042,0.098) prev2->(0.0984,0.0216,0.7216,0.1584) prev3->(0.036,0.084,0.264,0.616)
+#   action 3 (Build, measure, and test): prev0->(0.656,0.144,0.164,0.036) prev1->(0.24,0.56,0.06,0.14) prev2->(0.1148,0.0252,0.7052,0.1548) prev3->(0.042,0.098,0.258,0.602)
+B_rules_and_physical_base={
+ ((0.738,0.27,0.0984,0.036),(0.162,0.63,0.0216,0.084),(0.082,0.03,0.7216,0.264),(0.018,0.07,0.1584,0.616)),
+ ((0.246,0.09,0.0492,0.018),(0.054,0.21,0.0108,0.042),(0.574,0.21,0.7708,0.282),(0.126,0.49,0.1692,0.658)),
+ ((0.7052,0.258,0.0984,0.036),(0.1548,0.602,0.0216,0.084),(0.1148,0.042,0.7216,0.264),(0.0252,0.098,0.1584,0.616)),
+ ((0.656,0.24,0.1148,0.042),(0.144,0.56,0.0252,0.098),(0.164,0.06,0.7052,0.258),(0.036,0.14,0.1548,0.602))
 }
 
-# C: log preferences ordered o[0] < o[1] < o[2]; failures are penalized,
-# digital passes barely valued (0.05), and physical confirmation carries the
-# large payoff (1.55) because build-measure-test is costlier and more
-# expert-dependent closer to product.
-C={(-1.25, 0.05, 1.55)}
-
-# D: most designs start unverified, with meaningful chance digital checks have
-# begun and a small chance a prototype is already validated.
-D={(0.56, 0.31, 0.13)}
-
-# E: habit prior tilts toward the AI edit-and-check CAD loop, the cheap familiar lever.
-E={(0.44, 0.30, 0.26)}
+# Log-preferences C_<modality>[outcome], factor priors D_<factor>[level], habit E[action].
+C_verification_readout={(-1.4,0.05,1.75)}  # ordered rule_failures < digital_checks_pass < physical_test_confirms
+C_rule_audit_signal={(-0.2,0.4)}  # ordered rules_ambiguous < rules_spelled_out
+C_prototype_yield={(-0.2,0.45)}  # ordered prototype_fails_variance < working_prototype_measured
+D_verification_stage={(0.56,0.31,0.13)}  # levels: unverified_design, digitally_verified, physically_validated
+D_rules_and_physical_base={(0.4752,0.1848,0.2448,0.0952)}  # levels: incomplete_stable, incomplete_nondeterministic, spelled_out_stable, spelled_out_nondeterministic
+E={(0.32,0.2,0.22,0.26)}  # habit over actions: Edit and check CAD loop, Codify design rules, Simulate with world model, Build, measure, and test
 
 ## Equations
-
-# Generative model over the physical-design verification loop:
-#   s_t in {s0 unverified, s1 digitally verified, s2 physically validated}
-#   o_t in {o0 verification failures, o1 digital checks pass, o2 physical test confirms}
-#   u_t in {u0 AI CAD edit-check, u1 simulation/world models, u2 build, measure, test}
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# with A[o,s] = P(o | s) (rows o, columns s) and
-# B[u, s_next, s_prev] = P(s_next | s_prev, u).
-#
-# 1. Prediction under action u:
-#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
-#    CAD edit-check u0 resolves rule failures from s0 but churns validated
-#    designs; build-measure-test u2 converts digital verification into physical
-#    validation from s1 but carries non-deterministic regression at s2; simulation
-#    u1 preserves the validated frontier at s2.
-#
-# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
-#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
-#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-#    A digital pass from s0 is possible through rule gaps, and a physical failure
-#    from s1 is possible through non-determinism, so both readouts require updating.
-#
-# 3. Pragmatic term, expected utility of physical verification with C substituted:
-#    EU(u) = sum_o q(o | u) C[o]
-#          = -1.25 q(o0 | u) + 0.05 q(o1 | u) + 1.55 q(o2 | u).
-#    A design that survives physical test is valued well above one that only passes digital checks.
-#
-# 4. Epistemic term, expected state information gain about verification stage:
-#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),
-#    with 0 log 0 = 0. Physical build-test outcomes are noisy but can separate
-#    unverified, digitally verified, and physically validated designs.
-#
-# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):
-#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.
-#    With precision gamma = 16, habit E = (0.44, 0.30, 0.26), and u_t sampled
-#    from the policy posterior:
-#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).
-#
-# The structure is designed so an unverified belief favors the CAD loop u0, a
-# digitally verified belief favors build-measure-test u2, and a physically
-# validated belief favors calibrated simulation u1. Exact t=0/t=1 worked values
-# are generated from these committed parameters in evidence/worked_examples/M04.json
-# and the manuscript table, not hand-copied here.
+# Factored categorical POMDP over 2 state factors (s_verification_stage, s_rules_and_physical_base) and 3 observation modalities:
+#   P(o_verification_readout, o_rule_audit_signal, o_prototype_yield | s_verification_stage, s_rules_and_physical_base) = A_verification_readout[o_verification_readout|s_verification_stage, s_rules_and_physical_base] * A_rule_audit_signal[o_rule_audit_signal|s_verification_stage, s_rules_and_physical_base] * A_prototype_yield[o_prototype_yield|s_verification_stage, s_rules_and_physical_base]
+#   P(s_verification_stage', s_rules_and_physical_base' | s_verification_stage, s_rules_and_physical_base, u) = B_verification_stage[s_verification_stage'|s_verification_stage,u] * B_rules_and_physical_base[s_rules_and_physical_base'|s_rules_and_physical_base,u]
+#   C(o_verification_readout, o_rule_audit_signal, o_prototype_yield) = C_verification_readout[o_verification_readout] + C_rule_audit_signal[o_rule_audit_signal] + C_prototype_yield[o_prototype_yield]
+# Joint belief q(s_t) is a distribution over the Cartesian product of the state factors; factor transitions are conditionally independent given action u.
+# Prediction: q(s'|u) = prod_f B_f q(s_f), q(o|u) = prod_m A_m over predicted joint state; Bayesian belief update multiplies observation likelihoods across modalities and renormalizes.
+# Expected utility EU(u) = sum_o q(o|u) C(o); state information gain IG(u) = I(S';O) under the predictive joint; neg-EFE(u) = EU(u) + IG(u); policy q(u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.
+# Mechanism for this situation: The CAD edit-check loop fixes rule violations on unverified designs but churns validated ones, codifying design rules makes checks verifiable, simulation catches physical risks without validating atoms, and build-measure-test converts digital verification into physical validation while non-deterministic parts risk regression.
+# Exact t=0/t=1 worked decompositions and rollout traces are generated from these committed matrices in evidence, not hand-copied here.
 
 ## Time
-
-Time=t
 Dynamic
 Discrete
+Time=t
 ModelTimeHorizon=14
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_verification_stage=HiddenStateFactor0
+s_rules_and_physical_base=HiddenStateFactor1
+o_verification_readout=ObservationModality0
+o_rule_audit_signal=ObservationModality1
+o_prototype_yield=ObservationModality2
 u=Action
-t=Time
+A_verification_readout=LikelihoodMatrixModality0
+A_rule_audit_signal=LikelihoodMatrixModality1
+A_prototype_yield=LikelihoodMatrixModality2
+B_verification_stage=TransitionMatrixFactor0
+B_rules_and_physical_base=TransitionMatrixFactor1
+C_verification_readout=PreferenceModality0
+C_rule_audit_signal=PreferenceModality1
+C_prototype_yield=PreferenceModality2
+D_verification_stage=PriorFactor0
+D_rules_and_physical_base=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
-num_actions: 3
+num_hidden_states: 12
+num_obs: 12
+num_actions: 4
+num_factors: 2
+num_modalities: 3
+num_control_factors: 1
+b_tensor_order_verification_stage: action_next_state_previous_state
+b_tensor_order_rules_and_physical_base: action_next_state_previous_state
+num_hidden_states_verification_stage: 3
+num_hidden_states_rules_and_physical_base: 4
+num_obs_verification_readout: 3
+num_obs_rule_audit_signal: 2
+num_obs_prototype_yield: 2
 num_timesteps: 14
+gamma: 16.0
 
 ## Footer
-
-Physical Design Verification Loop v5 - GNN representation of a16z Big Ideas 2027 idea M04 (Shangda Xu, Growth: "The next killer model use case is physical design").
-v5.0.0 scholarship enrichment: preference stakes now price physical validation much higher than digital rule passes, reflecting the slower, costlier, more expert-dependent physical loop closer to product.
-Illustrative 3x3x3 categorical POMDP; not an empirical model of design cycle time.
+Physical Design Verification Loop v6 - GNN representation of a16z Big Ideas 2027 idea M04. v6.0.0 architecture pass: custom factored categorical POMDP with multiple state factors, observation modalities, and actions; illustrative, not an empirical forecast.
 
 ## Signature
-
 pending

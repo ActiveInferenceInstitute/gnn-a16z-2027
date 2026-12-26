@@ -1,168 +1,149 @@
-# GNN Model: Experience-Seeking Consumer Choice
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Experience-Seeking Consumer Choice
 
 ## ModelAnnotation
-
-An illustrative 3x3x3 categorical POMDP of the experiencemaxxing thesis in “Experiencemaxxing”, where a consumer allocates a session among efficient utility work (u0), a solo AI-generated experience (u1), and inviting friends to co-create a shared AI experience (u2). Hidden state s is the depth of the current experience: a shallow single-player or utilitarian session (s0), a responsive solo experience that adapts and remembers (s1), or a shared immersive experience in which friends co-create and persist (s2). Observations o are noisy readouts of a flat or utilitarian outcome (o0), an engaging adaptive experience (o1), and a shared story worth remembering (o2), with novelty sheen making shallow sessions look adaptive (A[o1|s0]=0.28) and bad solo sessions feeling flat (A[o0|s1]=0.26). Log-preferences C=(-1.4, 1.0, 2.2) value shared stories most and flat utility least, D=(0.68, 0.22, 0.10) starts mostly shallow while allowing early glimpses, and E=(0.54, 0.31, 0.15) leans toward utility and solo habits. Solo engagement lifts shallow sessions and sustains shared ones as a responsive solo fallback, inviting friends converts responsive solo play into shared co-creation but repeated inviting without engagement lapses, and utility keeps or drags sessions shallow; this is illustrative, not an empirical forecast of entertainment demand.
+An illustrative factored categorical POMDP of the experiencemaxxing thesis in “Experiencemaxxing”, where a consumer allocates sessions among efficient utility work (u0), a solo AI experience (u1), and inviting friends to co-create (u2). State factors separate experience depth s_depth (Shallow/utilitarian, Responsive solo, Shared immersive) from memory persistence s_persistence (Stateless novelty vs Persistent memory/world), giving six joint states. Observation modalities separate experience outcome o_experience (flat/utilitarian, engaging adaptive, shared story worth remembering) from continuity o_continuity (one-off/forgettable vs memorable/return-worthy), giving six joint observations. C_experience=(-1.5, 0.8, 2.1), C_continuity=(-0.9, 1.1), D_depth=(0.66, 0.23, 0.11), D_persistence=(0.72, 0.28), and E=(0.52, 0.32, 0.16) encode hedonic stakes, starting point, and habit. Solo engagement builds responsive experiences and persistence, inviting friends converts responsive solo into shared co-creation but lapses without solo engagement, and utility keeps or drags sessions shallow; this is an illustrative factored categorical POMDP, not an empirical forecast of entertainment demand.
 
 ## StateSpaceBlock
-
-# Hidden states s: s[0]=shallow single-player state, s[1]=responsive solo experience, s[2]=shared immersive experience
-# Observations o: o[0]=flat or utilitarian outcome, o[1]=engaging adaptive experience, o[2]=shared story worth remembering
-# Actions u: u[0]=use efficient utility, u[1]=engage solo AI experience, u[2]=invite friends to co-create
-A[3,3,type=float]      # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]    # Transition tensor B[u, s', s]: action u[0..2], next state s'[0..2], previous state s[0..2]
-C[3,type=float]        # Log-preference vector over observations o[0..2]
-D[3,1,type=float]      # Prior over initial hidden states s[0..2]
-E[3,type=float]        # Habit prior over actions u[0..2]
-s[3,1,type=float]      # Current hidden-state belief over s[0..2]
-s_prime[3,1,type=float] # Next hidden-state belief over s[0..2]
-o[3,1,type=int]        # Observation index over o[0..2]
-u[1,type=int]          # Chosen action index over u[0..2]
-π[3,type=float]        # Policy over the three actions u[0..2]
-G[π,type=float]        # Expected free energy per policy
-t[1,type=int]          # Discrete time step
+s_depth[3,1,type=float]
+s_persistence[2,1,type=float]
+o_experience[3,1,type=int]
+o_continuity[2,1,type=int]
+u[3,1,type=int]
+A_experience[3,3,2,type=float]
+A_continuity[2,3,2,type=float]
+B_depth[3,3,3,type=float]
+B_persistence[3,2,2,type=float]
+C_experience[3,type=float]
+C_continuity[2,type=float]
+D_depth[3,type=float]
+D_persistence[2,type=float]
+E[3,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_depth>s_depth
+D_persistence>s_persistence
+(s_depth,u)>B_depth
+(s_persistence,u)>B_persistence
+(s_depth,s_persistence)>A_experience
+A_experience>o_experience
+C_experience>o_experience
+(s_depth,s_persistence)>A_continuity
+A_continuity>o_continuity
+C_continuity>o_continuity
+B_depth>s_depth
+B_persistence>s_persistence
 
 ## InitialParameterization
+# A_experience[experience_outcome, s_depth, s_persistence]: probabilities over [flat, adaptive, shared story] sum to 1 per pair. Shallow+stateless reads flat 0.70 with novelty-adaptive 0.24; shallow+persistent reads adaptive 0.32; responsive+persistent reads adaptive 0.64 and shared 0.20; shared+persistent reads shared story 0.78.
+# A_continuity[continuity, s_depth, s_persistence]: sums to 1 over [forgettable, memorable]. Stateless states read forgettable 0.86/0.72/0.58 across depth; persistent states read memorable 0.56/0.84/0.94.
 
-# A: P(o | s); rows o0/o1/o2, columns s0/s1/s2; every column sums to 1. A shallow
-# single-player or utilitarian session (s0) reads as flat (0.63) but novelty sheen can
-# mimic an engaging adaptive experience (0.28) and rarely a shared story (0.09). A
-# responsive solo experience (s1) reads as engaging adaptive (0.62), with bad sessions
-# feeling flat (0.26) and parasocial presence looking shared (0.12). A shared immersive
-# experience (s2) reads as a shared story (0.70), with group sessions still reading as
-# adaptive solo play (0.28) or rarely flat (0.02).
-A={
-  (0.63, 0.26, 0.02),
-  (0.28, 0.62, 0.28),
-  (0.09, 0.12, 0.70)
+A_experience={
+ ((0.70,0.56),(0.30,0.16),(0.16,0.04)),
+ ((0.24,0.32),(0.60,0.64),(0.34,0.18)),
+ ((0.06,0.12),(0.10,0.20),(0.50,0.78))
 }
 
-# B: stored as (action, next_state, previous_state). Rows are next states s'[0..2],
-# columns are previous states s[0..2]; every column sums to 1.
-# u0 use efficient utility: keeps shallow s0 shallow (0.86) and drags responsive or shared
-# sessions back toward shallow/utilitarian use (0.52 s0 from s1; 0.36 s0 and 0.46 s1 from s2).
-# u1 engage solo AI experience: lifts shallow s0 into responsive solo (0.56 to s1, 0.12 to
-# s2), consolidates responsive s1 (0.66 s1, 0.22 s2), and sustains a shared session as a
-# responsive solo fallback when friends lapse (0.56 to s1, 0.34 s2, 0.10 s0 from s2).
-# u2 invite friends to co-create: premature from shallow s0 (0.50 stays s0, 0.42 s1, 0.08 s2),
-# converts responsive solo s1 into shared co-creation (0.72 to s2, 0.23 s1, 0.05 s0), and repeated
-# inviting without solo engagement lapses shared sessions (0.56 to s1, 0.24 s2, 0.20 s0 from s2).
-B={
-  ( (0.86, 0.52, 0.36),
-    (0.10, 0.38, 0.46),
-    (0.04, 0.10, 0.18) ),
-  ( (0.32, 0.12, 0.10),
-    (0.56, 0.66, 0.56),
-    (0.12, 0.22, 0.34) ),
-  ( (0.50, 0.05, 0.20),
-    (0.42, 0.23, 0.56),
-    (0.08, 0.72, 0.24) )
+A_continuity={
+ ((0.86,0.44),(0.72,0.16),(0.58,0.06)),
+ ((0.14,0.56),(0.28,0.84),(0.42,0.94))
 }
 
-# C: log preferences; flat/utilitarian outcome penalized mildly, adaptive solo experience valued, shared story best.
-C={(-1.40, 1.00, 2.20)}
+# B_depth[u, next_depth, previous_depth]: action slices u0 utility, u1 solo, u2 invite; previous columns sum to 1. u0 keeps shallow 0.86 and drags responsive→shallow 0.52; u1 lifts shallow→responsive 0.56, consolidates responsive 0.64, keeps shared as responsive 0.54; u2 gives responsive→shared 0.72, premature from shallow 0.50, and from shared lapses to responsive 0.54/shallow 0.18 with 0.28 stay.
+# B_persistence[u, next_persistence, previous_persistence]: 2x2 per action, columns sum to 1. u0 keeps stateless 0.86 and erodes persistent→stateless 0.52; u1 builds persistent 0.44 and retains 0.82; u2 builds persistent 0.56 and retains 0.76.
 
-# D: starts mostly shallow single-player/utilitarian with meaningful uncertainty about responsive or shared depth.
-D={(0.68, 0.22, 0.10)}
+B_depth={
+ ((0.86,0.52,0.36),(0.10,0.38,0.46),(0.04,0.10,0.18)),
+ ((0.32,0.12,0.10),(0.56,0.64,0.54),(0.12,0.24,0.36)),
+ ((0.50,0.05,0.18),(0.42,0.23,0.54),(0.08,0.72,0.28))
+}
 
-# E: habit prior leans toward utility and solo use after the outcomemaxxing phase.
-E={(0.54, 0.31, 0.15)}
+B_persistence={
+ ((0.86,0.52),(0.14,0.48)),
+ ((0.56,0.18),(0.44,0.82)),
+ ((0.44,0.24),(0.56,0.76))
+}
+
+# C_experience=(−1.5, 0.8, 2.1); C_continuity=(−0.9, 1.1). Joint preference sums modalities.
+
+C_experience={(-1.50, 0.80, 2.10)}
+
+C_continuity={(-0.90, 1.10)}
+
+# D_depth=(0.66, 0.23, 0.11); D_persistence=(0.72, 0.28).
+
+D_depth={(0.66, 0.23, 0.11)}
+
+D_persistence={(0.72, 0.28)}
+
+# E=(0.52, 0.32, 0.16) over utility, solo experience, invite friends.
+
+E={(0.52, 0.32, 0.16)}
 
 ## Equations
-
-# Generative model for Experience-Seeking Consumer Choice:
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).
-# 1. Prediction of next state and observation under action u:
-#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).
-# 2. Bayesian belief update after observing o_t following action u_{t-1}:
-#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-# 3. Pragmatic value (expected utility) of action u:
-#    EU(u) = sum_o q(o | u) C[o]
-#          = -1.40 q(o0 | u) +1.00 q(o1 | u) +2.20 q(o2 | u), with C = (-1.40, 1.00, 2.20).
-# 4. Epistemic value (expected state information gain) of action u:
-#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).
-# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):
-#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,
-#    with E = (0.54, 0.31, 0.15).
+# Factored categorical POMDP for Experience-Seeking Consumer Choice:
+# Joint hidden state s = (s_depth, s_persistence) with cardinalities 3 x 2 = 6;
+# joint observation o = (o_experience, o_continuity) with cardinalities 3 x 2 = 6.
+# Likelihood factorizes across modalities:
+#   P(o | s) = A_experience[o_experience | s_depth, s_persistence] * A_continuity[o_continuity | s_depth, s_persistence]
+# Transition factorizes across state factors:
+#   P(s' | s, u) = B_depth[s_depth' | s_depth, u] * B_persistence[s_persistence' | s_persistence, u]
+# Preference sums across modalities:
+#   C(o) = C_experience[o_experience] + C_continuity[o_continuity] = (-1.50,0.80,2.10)[experience] + (-0.90,1.10)[continuity].
+# Belief update after observation o_t and previous action u_{t-1}:
+#   q(s_t) propto [prod_m A_m[o_{m,t} | s_t]] * sum_{s_{t-1}} [prod_f B_f[s_{f,t} | s_{f,t-1}, u_{t-1}]] q(s_{t-1}).
+# Expected utility, state information gain, and one-step policy posterior:
+#   EU(u) = sum_o q(o | u) C(o);  IG(u) = I(S'; O | u);
+#   neg-EFE(u) = EU(u) + IG(u);  q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)).
 #
-# Efficient utility (u0) is the incumbent habit: it keeps shallow sessions shallow (0.86 s0)
-# and drags responsive or shared sessions back toward shallow/utilitarian use. Solo engagement
-# (u1) lifts shallow s0 into responsive solo play (0.56 to s1, 0.12 to s2), consolidates s1
-# (0.66 s1, 0.22 s2), and sustains a shared session as a responsive solo fallback when friends
-# lapse (0.56 s1, 0.34 s2 from s2). Inviting friends (u2) converts responsive solo s1 into
-# shared co-creation (0.72 to s2, 0.23 s1, 0.05 s0), is premature from shallow s0 (0.50 s0), and lapses shared
-# sessions under repeated inviting without solo engagement (0.56 to s1, 0.24 s2 from s2).
-# Novelty sheen makes shallow sessions look adaptive (A[o1|s0]=0.28) and shared sessions
-# rarely feel flat (A[o0|s2]=0.02), so experience depth must be inferred from noisy readouts.
+# Utility (u0) keeps shallow sessions shallow (0.86) and erodes persistence (persistent→stateless 0.52); solo engagement (u1) lifts shallow into responsive 0.56, builds persistence 0.44, and sustains shared sessions only as responsive fallback 0.54; inviting friends (u2) converts responsive solo into shared co-creation 0.72 and builds persistence 0.56, but is premature from shallow 0.50 and lapses under repetition (shared→responsive 0.54, shared→shallow 0.18). Two modalities separate experience outcome from continuity, and novelty sheen lets shallow states look adaptive 0.24/0.32 while reading forgettable 0.86/0.44.
 #
-# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices
-# in evidence/worked_examples/M37.json and the manuscript worked-example table; they
-# are not hand-copied here.
+# Exact t=0 policy values and t=1 belief updates are generated from these committed factorized
+# matrices in evidence/worked_examples/M37.json and the manuscript table; they are
+# not hand-copied here.
 
 ## Time
-
 Time=t
 Dynamic
 Discrete
 ModelTimeHorizon=12
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_depth=HiddenStateFactor0
+s_persistence=HiddenStateFactor1
+o_experience=ObservationModality0
+o_continuity=ObservationModality1
 u=Action
-t=Time
+A_experience=LikelihoodMatrixModality0
+A_continuity=LikelihoodMatrixModality1
+B_depth=TransitionMatrixFactor0
+B_persistence=TransitionMatrixFactor1
+C_experience=PreferenceModality0
+C_continuity=PreferenceModality1
+D_depth=PriorFactor0
+D_persistence=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
+num_hidden_states: 6
+num_obs: 6
 num_actions: 3
+num_factors: 2
+num_modalities: 2
+num_control_factors: 1
+b_tensor_order_depth: action_next_state_previous_state
+b_tensor_order_persistence: action_next_state_previous_state
 num_timesteps: 12
+gamma: 16.0
 
 ## Footer
-
-Experience-Seeking Consumer Choice v4 - GNN representation of a16z Big Ideas 2027 idea M37 (Alex Immerman: "Experiencemaxxing").
-Illustrative 3x3x3 categorical POMDP redesigned in v4 with situation-specific asymmetric likelihood, distinct action mechanisms, explicit C substitution, and state-contingent policy; not an empirical forecast.
+Experience-Seeking Consumer Choice v6 - factored categorical POMDP representation of a16z Big Ideas 2027 idea M37 (source contributors as in section.yaml). Illustrative factored model; not an empirical forecast.
 
 ## Signature
-
 pending

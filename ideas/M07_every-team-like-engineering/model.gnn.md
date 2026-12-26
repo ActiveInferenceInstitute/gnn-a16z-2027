@@ -1,189 +1,165 @@
-# GNN Model: Goal-to-Experiment Business Loop
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Goal-to-Experiment Business Loop
 
 ## ModelAnnotation
-
-An experiment-orchestrating agent, or the business experiment system guiding it, chooses how to spend the next unit of effort on a measurable business goal: simulate candidates (u0), run a small live pilot (u1), or scale a validated move (u2). Hidden states are s0 off-target and uncalibrated, s1 a promising candidate under live test, and s2 a validated outcome. Observations are noisy experiment evidence: o0 a prediction-reality gap, o1 a promising but unconfirmed signal, and o2 validated goal progress; o1 is the least diagnostic readout because simulated buyers produce promising signals at s0 (0.40) and small live pilots produce them at s1 (0.68), while validated-looking o2 remains rare off target. Preferences C = (-2.10, -0.25, 2.30) rank o2 above o1 above o0; prior D = (0.50, 0.34, 0.16) spreads mass across uncalibrated hypotheses and candidates already under test, and habit E = (0.46, 0.32, 0.22) tilts toward cheap simulation. Transitions encode the essay's loop: simulation searches broadly from s0 (moving to promising s1 with 0.64) but is uncalibrated against live buyers, a small live pilot validates a candidate from s1 but exposes customers and disrupts a validated rollout, and scaling a validated move with an audit record holds s2 while calibration drift pulls it back. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast or business-outcome model.
+Simulation searches the option space from off-target states, live audits keep simulated environments calibrated, small live pilots validate promising candidates under customer exposure limits, and scaling a validated move records the decision while calibration drift pulls it back toward testing or simulation. Hidden state is factored into 2 factors: s_validation_state (3) = ['off_target_uncalibrated', 'promising_live_test', 'validated_outcome'] tracking whether the business goal is off-target, has a promising candidate under live test, or has a validated outcome.; s_calibration_and_option_space (4) = ['miscalibrated_familiar', 'miscalibrated_unexplored', 'calibrated_familiar', 'calibrated_unexplored'] tracking combined simulation-calibration quality and explored option-space breadth.. Observations have 3 modalities: o_goal_progress (3) = ['prediction_reality_gap', 'promising_unconfirmed_lift', 'validated_goal_progress'] (Noisy experiment readout where simulations and small pilots look promising.); o_calibration_signal (2) = ['sim_live_divergence', 'calibrated_prediction'] (Whether predicted experiment outcomes match live results.); o_experiment_breadth (2) = ['few_options_tried', 'broad_option_exploration'] (Whether the loop is exploring many options rather than a narrow familiar set.). Actions are: u0 Simulate candidates: Run many cheap experiments against simulated buyers or calibrated environments.; u1 Calibrate environment with live audit: Compare simulated predictions with live outcomes and keep environments calibrated.; u2 Run small live pilot: Expose the most promising candidate to a small live audience and compare prediction with reality.; u3 Scale validated move with audit record: Roll the proven move out to customers and record what was tried and why.. Preferences sum modality log-preferences, priors factorize across state factors, and the habit prior is non-uniform. This is an illustrative factored categorical POMDP with 12 joint states and 12 joint observations, not an empirical forecast.
 
 ## StateSpaceBlock
-
-A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]     # Transition tensor: u[action], next state, previous state
-C[3,type=float]         # Log-preference over observations o[0..2]
-D[3,1,type=float]       # Prior over initial hidden states s[0..2]
-E[3,type=float]         # Habit prior over actions u[0..2]
-s[3,1,type=float]       # Belief: s[0]=off-target/uncalibrated, s[1]=promising candidate under live test, s[2]=validated outcome
-s_prime[3,1,type=float] # Predicted next-state belief over the same three experiment states
-o[3,1,type=int]         # Observation: o[0]=prediction-reality gap, o[1]=promising unconfirmed signal, o[2]=validated goal progress
-u[1,type=int]           # Action: u[0]=simulate candidates, u[1]=small live pilot, u[2]=scale validated move
-π[3,type=float]         # Policy over u[0..2]
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_validation_state[3,1,type=float]
+s_calibration_and_option_space[4,1,type=float]
+o_goal_progress[3,1,type=int]
+o_calibration_signal[2,1,type=int]
+o_experiment_breadth[2,1,type=int]
+u[4,1,type=int]
+A_goal_progress[3,3,4,type=float]
+A_calibration_signal[2,3,4,type=float]
+A_experiment_breadth[2,3,4,type=float]
+B_validation_state[4,3,3,type=float]
+B_calibration_and_option_space[4,4,4,type=float]
+C_goal_progress[3,type=float]
+C_calibration_signal[2,type=float]
+C_experiment_breadth[2,type=float]
+D_validation_state[3,type=float]
+D_calibration_and_option_space[4,type=float]
+E[4,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_validation_state>s_validation_state
+D_calibration_and_option_space>s_calibration_and_option_space
+(s_validation_state,u)>B_validation_state
+(s_calibration_and_option_space,u)>B_calibration_and_option_space
+(s_validation_state,s_calibration_and_option_space)>A_goal_progress
+(s_validation_state,s_calibration_and_option_space)>A_calibration_signal
+(s_validation_state,s_calibration_and_option_space)>A_experiment_breadth
+A_goal_progress>o_goal_progress
+A_calibration_signal>o_calibration_signal
+A_experiment_breadth>o_experiment_breadth
+C_goal_progress>o_goal_progress
+C_calibration_signal>o_calibration_signal
+C_experiment_breadth>o_experiment_breadth
+B_validation_state>s_validation_state
+B_calibration_and_option_space>s_calibration_and_option_space
 
 ## InitialParameterization
-
-# A[o,s] = P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
-# Experiment readouts are optimism-prone: s0 emits o1 0.40 because simulations
-# and uncalibrated hypotheses look promising, leaking o2 only 0.06; s1 emits
-# o1 0.68 with o0 0.24 and only o2 0.08 because small live audiences mostly give
-# promising but unconfirmed signals; s2 emits o2 0.62 with o1 0.28 and o0 0.10.
-# Rows: o[0]=prediction-reality gap, o[1]=promising unconfirmed signal, o[2]=validated goal progress.
-# Columns: s[0]=off-target/uncalibrated, s[1]=promising under live test, s[2]=validated outcome.
-A={
-  (0.54, 0.24, 0.10),
-  (0.40, 0.68, 0.28),
-  (0.06, 0.08, 0.62)
+# Factored observation likelihoods A_<modality>[outcome, state_factor0, state_factor1, ...];
+# every outcome distribution over axis 0 sums to 1 for each factor-state combination.
+# Situation-specific mechanism: Simulation searches the option space from off-target states, live audits keep simulated environments calibrated, small live pilots validate promising candidates under customer exposure limits, and scaling a validated move records the decision while calibration drift pulls it back toward testing or simulation.
+# Authored illustrative priors, not fitted or estimated numbers; all probability vectors sum to one by construction.
+# o_goal_progress levels: 0=prediction_reality_gap; 1=promising_unconfirmed_lift; 2=validated_goal_progress
+#   representative columns: state(0, 0) -> (0.5238,0.4062,0.07); state(2, 3) -> (0.0723,0.2161,0.7116)
+A_goal_progress={
+ ((0.5238,0.4973,0.4641,0.4376),(0.2825,0.2601,0.2284,0.2087),(0.1146,0.1021,0.0815,0.0723)),
+ ((0.4062,0.4262,0.4396,0.458),(0.4815,0.4899,0.4754,0.48),(0.2538,0.2501,0.2206,0.2161)),
+ ((0.07,0.0765,0.0963,0.1044),(0.236,0.25,0.2962,0.3113),(0.6316,0.6478,0.6979,0.7116))
+}
+# o_calibration_signal levels: 0=sim_live_divergence; 1=calibrated_prediction
+#   representative columns: state(0, 0) -> (0.88,0.12); state(2, 3) -> (0.13,0.87)
+A_calibration_signal={
+ ((0.88,0.83,0.28,0.23),(0.78,0.73,0.18,0.13),(0.78,0.73,0.18,0.13)),
+ ((0.12,0.17,0.72,0.77),(0.22,0.27,0.82,0.87),(0.22,0.27,0.82,0.87))
+}
+# o_experiment_breadth levels: 0=few_options_tried; 1=broad_option_exploration
+#   representative columns: state(0, 0) -> (0.86,0.14); state(2, 3) -> (0.2,0.8)
+A_experiment_breadth={
+ ((0.86,0.26,0.8,0.2),(0.76,0.16,0.7,0.1),(0.86,0.26,0.8,0.2)),
+ ((0.14,0.74,0.2,0.8),(0.24,0.84,0.3,0.9),(0.14,0.74,0.2,0.8))
 }
 
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s[0..2] and columns are previous states s[0..2]; every
-# column sums to 1.
-# Action u[0] = simulate candidates: broad cheap search from s0 (s1 0.64,
-#   s0 0.26, s2 0.10); from s1 simulation narrows but is uncalibrated against
-#   live outcomes (s1 0.50, s2 0.30, s0 0.20); at s2 simulating instead of
-#   scaling drifts validated momentum back (s1 0.44, s2 0.42, s0 0.14).
-# Action u[1] = small live pilot: costly and noisy before calibration at s0
-#   (s0 0.60, s1 0.30, s2 0.10); from s1 it compares predicted with actual
-#   outcomes on a small audience and validates the candidate (s2 0.60, s1 0.32,
-#   s0 0.08); at s2 re-piloting exposes customers and disrupts rollout
-#   (s1 0.44, s2 0.46, s0 0.10).
-# Action u[2] = scale validated move: premature from s0 (s0 0.72, s1 0.20,
-#   s2 0.08); from s1 scaling before validation risks budget and customers
-#   (s2 0.40, s1 0.40, s0 0.20); at s2 rolling out and recording the decision
-#   holds validated progress (s2 0.74, s1 0.18, s0 0.08).
-# Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
-B={
-  ( (0.26, 0.20, 0.14),
-    (0.64, 0.50, 0.44),
-    (0.10, 0.30, 0.42) ),
-  ( (0.60, 0.08, 0.10),
-    (0.30, 0.32, 0.44),
-    (0.10, 0.60, 0.46) ),
-  ( (0.72, 0.20, 0.08),
-    (0.20, 0.40, 0.18),
-    (0.08, 0.40, 0.74) )
+# Factor transition tensors B_<factor>: action slices outer, rows next state, columns previous state;
+# each previous-state column sums to 1 per action. Uncontrolled factors use one 2D block wrapped once.
+# Action indices: u0=Simulate candidates; u1=Calibrate environment with live audit; u2=Run small live pilot; u3=Scale validated move with audit record
+# s_validation_state levels: 0=off_target_uncalibrated; 1=promising_live_test; 2=validated_outcome
+#   action 0 (Simulate candidates): prev0->(0.28,0.6,0.12) prev1->(0.2,0.5,0.3) prev2->(0.14,0.44,0.42)
+#   action 1 (Calibrate environment with live audit): prev0->(0.46,0.4,0.14) prev1->(0.12,0.48,0.4) prev2->(0.06,0.26,0.68)
+#   action 2 (Run small live pilot): prev0->(0.58,0.32,0.1) prev1->(0.08,0.32,0.6) prev2->(0.1,0.44,0.46)
+#   action 3 (Scale validated move with audit record): prev0->(0.72,0.2,0.08) prev1->(0.2,0.4,0.4) prev2->(0.1,0.28,0.62)
+B_validation_state={
+ ((0.28,0.2,0.14),(0.6,0.5,0.44),(0.12,0.3,0.42)),
+ ((0.46,0.12,0.06),(0.4,0.48,0.26),(0.14,0.4,0.68)),
+ ((0.58,0.08,0.1),(0.32,0.32,0.44),(0.1,0.6,0.46)),
+ ((0.72,0.2,0.1),(0.2,0.4,0.28),(0.08,0.4,0.62))
+}
+# s_calibration_and_option_space levels: 0=miscalibrated_familiar; 1=miscalibrated_unexplored; 2=calibrated_familiar; 3=calibrated_unexplored
+#   action 0 (Simulate candidates): prev0->(0.1924,0.5476,0.0676,0.1924) prev1->(0.1036,0.6364,0.0364,0.2236) prev2->(0.0624,0.1776,0.1976,0.5624) prev3->(0.0336,0.2064,0.1064,0.6536)
+#   action 1 (Calibrate environment with live audit): prev0->(0.1872,0.0528,0.5928,0.1672) prev1->(0.048,0.192,0.152,0.608) prev2->(0.039,0.011,0.741,0.209) prev3->(0.01,0.04,0.19,0.76)
+#   action 2 (Run small live pilot): prev0->(0.3672,0.1728,0.3128,0.1472) prev1->(0.0972,0.4428,0.0828,0.3772) prev2->(0.0952,0.0448,0.5848,0.2752) prev3->(0.0252,0.1148,0.1548,0.7052)
+#   action 3 (Scale validated move with audit record): prev0->(0.5472,0.1728,0.2128,0.0672) prev1->(0.1152,0.6048,0.0448,0.2352) prev2->(0.0912,0.0288,0.6688,0.2112) prev3->(0.0192,0.1008,0.1408,0.7392)
+B_calibration_and_option_space={
+ ((0.1924,0.1036,0.0624,0.0336),(0.5476,0.6364,0.1776,0.2064),(0.0676,0.0364,0.1976,0.1064),(0.1924,0.2236,0.5624,0.6536)),
+ ((0.1872,0.048,0.039,0.01),(0.0528,0.192,0.011,0.04),(0.5928,0.152,0.741,0.19),(0.1672,0.608,0.209,0.76)),
+ ((0.3672,0.0972,0.0952,0.0252),(0.1728,0.4428,0.0448,0.1148),(0.3128,0.0828,0.5848,0.1548),(0.1472,0.3772,0.2752,0.7052)),
+ ((0.5472,0.1152,0.0912,0.0192),(0.1728,0.6048,0.0288,0.1008),(0.2128,0.0448,0.6688,0.1408),(0.0672,0.2352,0.2112,0.7392))
 }
 
-# C: log preferences ordered o[0] < o[1] < o[2]; a prediction-reality gap is
-# heavily penalized, a promising unconfirmed signal is mildly negative, and
-# validated goal progress carries the large positive payoff.
-C={(-2.10, -0.25, 2.30)}
-
-# D: a new goal starts mixed across uncalibrated hypotheses and candidates already
-# under live test, with smaller mass on validated outcomes.
-D={(0.50, 0.34, 0.16)}
-
-# E: habit prior tilts toward cheap simulation, the lowest-cost way to try ideas.
-E={(0.46, 0.32, 0.22)}
+# Log-preferences C_<modality>[outcome], factor priors D_<factor>[level], habit E[action].
+C_goal_progress={(-2.1,-0.25,2.35)}  # ordered prediction_reality_gap < promising_unconfirmed_lift < validated_goal_progress
+C_calibration_signal={(-0.15,0.35)}  # ordered sim_live_divergence < calibrated_prediction
+C_experiment_breadth={(-0.1,0.22)}  # ordered few_options_tried < broad_option_exploration
+D_validation_state={(0.48,0.35,0.17)}  # levels: off_target_uncalibrated, promising_live_test, validated_outcome
+D_calibration_and_option_space={(0.4224,0.2176,0.2376,0.1224)}  # levels: miscalibrated_familiar, miscalibrated_unexplored, calibrated_familiar, calibrated_unexplored
+E={(0.3,0.12,0.26,0.32)}  # habit over actions: Simulate candidates, Calibrate environment with live audit, Run small live pilot, Scale validated move with audit record
 
 ## Equations
-
-# Generative model over the goal-to-experiment business loop:
-#   s_t in {s0 off-target/uncalibrated, s1 promising under live test, s2 validated outcome}
-#   o_t in {o0 prediction-reality gap, o1 promising unconfirmed signal, o2 validated goal progress}
-#   u_t in {u0 simulate candidates, u1 small live pilot, u2 scale validated move}
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# with A[o,s] = P(o | s) (rows o, columns s) and
-# B[u, s_next, s_prev] = P(s_next | s_prev, u).
-#
-# 1. Prediction under action u:
-#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
-#    Simulation u0 is the cheap broad search out of s0 (moving to promising s1
-#    with 0.64), a small live pilot u1 validates the promising candidate from s1
-#    by comparing predicted and actual outcomes, and scaling u2 with an audit
-#    record holds validated progress at s2.
-#
-# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
-#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
-#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-#    Because s0 emits the promising-signal readout o1 0.40 and s1 emits o2 only
-#    0.08, promising results are common but validated progress remains rare.
-#
-# 3. Pragmatic term, expected utility of validated goal progress with C substituted:
-#    EU(u) = sum_o q(o | u) C[o]
-#          = -2.10 q(o0 | u) - 0.25 q(o1 | u) + 2.30 q(o2 | u).
-#    Measured progress closes the goal gap; a prediction-reality gap is heavily penalized.
-#
-# 4. Epistemic term, expected state information gain about validation status:
-#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),
-#    with 0 log 0 = 0. Transitions that separate uncalibrated, live-tested, and
-#    validated states reveal whether a promising signal reflects real progress.
-#
-# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):
-#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.
-#    With precision gamma = 16, habit E = (0.46, 0.32, 0.22), and u_t sampled
-#    from the policy posterior:
-#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).
-#
-# The structure is designed so an off-target belief favors simulation u0, a
-# promising-under-test belief favors a small live pilot u1, and a validated
-# belief favors scaling with a decision record u2. Exact t=0/t=1 worked values
-# are generated from these committed parameters in evidence/worked_examples/M07.json
-# and the manuscript table, not hand-copied here.
+# Factored categorical POMDP over 2 state factors (s_validation_state, s_calibration_and_option_space) and 3 observation modalities:
+#   P(o_goal_progress, o_calibration_signal, o_experiment_breadth | s_validation_state, s_calibration_and_option_space) = A_goal_progress[o_goal_progress|s_validation_state, s_calibration_and_option_space] * A_calibration_signal[o_calibration_signal|s_validation_state, s_calibration_and_option_space] * A_experiment_breadth[o_experiment_breadth|s_validation_state, s_calibration_and_option_space]
+#   P(s_validation_state', s_calibration_and_option_space' | s_validation_state, s_calibration_and_option_space, u) = B_validation_state[s_validation_state'|s_validation_state,u] * B_calibration_and_option_space[s_calibration_and_option_space'|s_calibration_and_option_space,u]
+#   C(o_goal_progress, o_calibration_signal, o_experiment_breadth) = C_goal_progress[o_goal_progress] + C_calibration_signal[o_calibration_signal] + C_experiment_breadth[o_experiment_breadth]
+# Joint belief q(s_t) is a distribution over the Cartesian product of the state factors; factor transitions are conditionally independent given action u.
+# Prediction: q(s'|u) = prod_f B_f q(s_f), q(o|u) = prod_m A_m over predicted joint state; Bayesian belief update multiplies observation likelihoods across modalities and renormalizes.
+# Expected utility EU(u) = sum_o q(o|u) C(o); state information gain IG(u) = I(S';O) under the predictive joint; neg-EFE(u) = EU(u) + IG(u); policy q(u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.
+# Mechanism for this situation: Simulation searches the option space from off-target states, live audits keep simulated environments calibrated, small live pilots validate promising candidates under customer exposure limits, and scaling a validated move records the decision while calibration drift pulls it back toward testing or simulation.
+# Exact t=0/t=1 worked decompositions and rollout traces are generated from these committed matrices in evidence, not hand-copied here.
 
 ## Time
-
-Time=t
 Dynamic
 Discrete
+Time=t
 ModelTimeHorizon=12
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_validation_state=HiddenStateFactor0
+s_calibration_and_option_space=HiddenStateFactor1
+o_goal_progress=ObservationModality0
+o_calibration_signal=ObservationModality1
+o_experiment_breadth=ObservationModality2
 u=Action
-t=Time
+A_goal_progress=LikelihoodMatrixModality0
+A_calibration_signal=LikelihoodMatrixModality1
+A_experiment_breadth=LikelihoodMatrixModality2
+B_validation_state=TransitionMatrixFactor0
+B_calibration_and_option_space=TransitionMatrixFactor1
+C_goal_progress=PreferenceModality0
+C_calibration_signal=PreferenceModality1
+C_experiment_breadth=PreferenceModality2
+D_validation_state=PriorFactor0
+D_calibration_and_option_space=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
-num_actions: 3
+num_hidden_states: 12
+num_obs: 12
+num_actions: 4
+num_factors: 2
+num_modalities: 3
+num_control_factors: 1
+b_tensor_order_validation_state: action_next_state_previous_state
+b_tensor_order_calibration_and_option_space: action_next_state_previous_state
+num_hidden_states_validation_state: 3
+num_hidden_states_calibration_and_option_space: 4
+num_obs_goal_progress: 3
+num_obs_calibration_signal: 2
+num_obs_experiment_breadth: 2
 num_timesteps: 12
+gamma: 16.0
 
 ## Footer
-
-Goal-to-Experiment Business Loop v5 - GNN representation of a16z Big Ideas 2027 idea M07 (Seema Amble, Apps: "Every team operates like engineering").
-v5.0.0 scholarship enrichment: simulation from off-target states now searches a broader option space before live validation, reflecting the essay's claim that agents can explore far more ideas cheaply.
-Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
+Goal-to-Experiment Business Loop v6 - GNN representation of a16z Big Ideas 2027 idea M07. v6.0.0 architecture pass: custom factored categorical POMDP with multiple state factors, observation modalities, and actions; illustrative, not an empirical forecast.
 
 ## Signature
-
 pending

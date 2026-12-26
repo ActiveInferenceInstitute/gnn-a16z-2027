@@ -1,173 +1,149 @@
-# GNN Model: Imagine-to-Make Custom Product
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Imagine-to-Make Custom Product
 
 ## ModelAnnotation
-
-An illustrative 3x3x3 categorical POMDP of the imagination-to-product thesis in “From your imagination to real products almost instantly with AI”, where a shopper-creator chooses whether to fall back on an in-stock mass-produced item (u0), visualize and customize a design with AI (u1), or order a custom make (u2). Hidden state s is production readiness: a vague or generic product (s0), a refined custom design close to a buildable specification (s1), or a realized one-of-a-kind product made and shipped (s2). Observations o are noisy readouts of a generic or stalled outcome (o0), a fitting design preview (o1), and a custom product delivered (o2); a slick render can look building-ready when the idea is still vague (A[o1|s0]=0.26), production feasibility can stall a refined design (A[o0|s1]=0.28), and delivered products read as o2 (A[o2|s2]=0.66), though shipping glitches can make them look stalled or preview-like (A[o0|s2]=0.14, A[o1|s2]=0.20). Log-preferences C=(-1.9, 0.6, 2.7) rank o0 < o1 < o2, D=(0.73, 0.20, 0.07) starts mostly vague, and E=(0.62, 0.27, 0.11) reflects the in-stock habit. Customizing turns vague ideas into refined designs and begins the next iteration after delivery, ordering converts refined designs into realized products but mostly stalls from vague ideas and remake-resets after delivery, and in-stock purchasing keeps or pulls products back to generic bulk goods; this is illustrative, not an empirical forecast of custom manufacturing adoption.
+An illustrative factored categorical POMDP of the imagination-to-product thesis in “From your imagination to real products almost instantly with AI”, where a shopper-creator chooses an in-stock mass-produced item (u0), AI visualization and customization (u1), or ordering a custom make (u2). State factors separate production readiness s_readiness (Vague idea/generic item, Refined custom design, Realized one-of-a-kind product) from factory/supply routing s_route (Infeasible/unrouted vs Factory and supplies routed), giving six joint states. Observation modalities separate item signal o_item (generic/stalled, fitting design preview, custom product delivered) from feasibility o_feasibility (speculative/not buildable vs patterns and factory route confirmed), giving six joint observations. C_item=(-1.8, 0.5, 2.6), C_feasibility=(-0.8, 1.2), D_readiness=(0.71, 0.21, 0.08), D_route=(0.76, 0.24), and E=(0.60, 0.27, 0.13) encode stakes, starting point, and in-stock habit. Renders can fake previews before production is feasible, customization refines designs and improves routing, and repeated ordering remake-resets without a new design; this is an illustrative factored categorical POMDP, not an empirical forecast of custom manufacturing adoption.
 
 ## StateSpaceBlock
-
-# Hidden states s: s[0]=vague or generic product, s[1]=refined custom design, s[2]=realized one-of-a-kind product
-# Observations o: o[0]=generic or stalled outcome, o[1]=fitting design preview, o[2]=custom product delivered
-# Actions u: u[0]=pick in-stock mass-produced item, u[1]=visualize and customize with AI, u[2]=order custom make
-A[3,3,type=float]      # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]    # Transition tensor B[u, s', s]: action u[0..2], next state s'[0..2], previous state s[0..2]
-C[3,type=float]        # Log-preference vector over observations o[0..2]
-D[3,1,type=float]      # Prior over initial hidden states s[0..2]
-E[3,type=float]        # Habit prior over actions u[0..2]
-s[3,1,type=float]      # Current hidden-state belief over s[0..2]
-s_prime[3,1,type=float] # Next hidden-state belief over s[0..2]
-o[3,1,type=int]        # Observation index over o[0..2]
-u[1,type=int]          # Chosen action index over u[0..2]
-π[3,type=float]        # Policy over the three actions u[0..2]
-G[π,type=float]        # Expected free energy per policy
-t[1,type=int]          # Discrete time step
+s_readiness[3,1,type=float]
+s_route[2,1,type=float]
+o_item[3,1,type=int]
+o_feasibility[2,1,type=int]
+u[3,1,type=int]
+A_item[3,3,2,type=float]
+A_feasibility[2,3,2,type=float]
+B_readiness[3,3,3,type=float]
+B_route[3,2,2,type=float]
+C_item[3,type=float]
+C_feasibility[2,type=float]
+D_readiness[3,type=float]
+D_route[2,type=float]
+E[3,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_readiness>s_readiness
+D_route>s_route
+(s_readiness,u)>B_readiness
+(s_route,u)>B_route
+(s_readiness,s_route)>A_item
+A_item>o_item
+C_item>o_item
+(s_readiness,s_route)>A_feasibility
+A_feasibility>o_feasibility
+C_feasibility>o_feasibility
+B_readiness>s_readiness
+B_route>s_route
 
 ## InitialParameterization
+# A_item[item_signal, s_readiness, s_route]: probabilities over [generic/stalled, fitting preview, delivered] sum to 1 per pair. Vague+unrouted reads generic 0.72 with preview 0.22; vague+routed reads preview 0.32; refined+unrouted reads preview 0.56 and generic 0.36; refined+routed reads preview 0.68 with delivered 0.22; realized+routed reads delivered 0.80.
+# A_feasibility[feasibility_signal, s_readiness, s_route]: sums to 1 over [speculative, confirmed]. Unrouted states read speculative 0.90/0.80/0.62; routed states read confirmed 0.54/0.82/0.94 across readiness.
 
-# A: P(o | s); rows o0/o1/o2, columns s0/s1/s2; every column sums to 1. A vague or
-# generic product (s0) reads as generic/stalled (0.68), but a slick AI visual can look like
-# a fitting preview (0.26) and rarely like a delivered product (0.06). A refined design (s1)
-# reads as a fitting preview (0.62), while production-feasibility or supply stalls look
-# generic/stalled (0.28) and some renders read as delivery (0.10). A realized product (s2)
-# reads as delivered (0.66), but shipping or misrouting glitches can read as stalled (0.14)
-# or preview-like tracking (0.20).
-A={
-  (0.68, 0.28, 0.14),
-  (0.26, 0.62, 0.20),
-  (0.06, 0.10, 0.66)
+A_item={
+ ((0.72,0.58),(0.36,0.10),(0.24,0.05)),
+ ((0.22,0.32),(0.56,0.68),(0.46,0.15)),
+ ((0.06,0.10),(0.08,0.22),(0.30,0.80))
 }
 
-# B: stored as (action, next_state, previous_state). Rows are next states s'[0..2],
-# columns are previous states s[0..2]; every column sums to 1.
-# u0 pick in-stock mass-produced item: keeps vague supply generic (0.88 from s0), pulls a
-# refined design back to bulk generic (0.54 s0, 0.34 s1), and replaces a realized product
-# with generic bulk supply (0.38 s0, 0.44 s1, 0.18 s2).
-# u1 visualize and customize with AI: moves vague s0 to refined design (0.60 to s1, 0.12 to
-# s2), iterates on refined design (0.68 s1, 0.22 s2), and begins a fresh iteration after
-# delivery (0.58 s1, 0.22 s2, 0.20 s0 from s2).
-# u2 order custom make: mostly stalls from vague s0 (0.76 stays s0, 0.16 s1, 0.08 s2),
-# converts a refined design into a realized product with remake risk (0.58 to s2, 0.26 s1,
-# 0.16 s0), and repeated ordering without a new design remake-resets from s2 (0.60 s1,
-# 0.26 s0, 0.14 s2).
-B={
-  ( (0.88, 0.54, 0.38),
-    (0.08, 0.34, 0.44),
-    (0.04, 0.12, 0.18) ),
-  ( (0.28, 0.10, 0.20),
-    (0.60, 0.68, 0.58),
-    (0.12, 0.22, 0.22) ),
-  ( (0.76, 0.16, 0.26),
-    (0.16, 0.26, 0.60),
-    (0.08, 0.58, 0.14) )
+A_feasibility={
+ ((0.90,0.46),(0.80,0.18),(0.62,0.06)),
+ ((0.10,0.54),(0.20,0.82),(0.38,0.94))
 }
 
-# C: log preferences; generic/stalled outcome penalized, fitting design preview valued, delivered custom product best.
-C={(-1.90, 0.60, 2.70)}
+# B_readiness[u, next_readiness, previous_readiness]: action slices u0 in-stock, u1 customize, u2 order; previous columns sum to 1. u0 keeps generic 0.88 and pulls refined/realized back; u1 moves vague→refined 0.62, iterates refined 0.68, and rotates realized→refined 0.58; u2 moves refined→realized 0.60, stalls from vague 0.74, and from realized remake-resets to refined 0.58 with only 0.14 staying realized.
+# B_route[u, next_route, previous_route]: 2x2 per action, columns sum to 1. u0 keeps unrouted 0.88 and erodes routed→unrouted 0.56; u1 builds routed 0.40 and retains 0.80; u2 keeps unrouted 0.78 and retains routed 0.84.
 
-# D: starts mostly vague or generic, reflecting bulk in-stock defaults with meaningful design uncertainty.
-D={(0.73, 0.20, 0.07)}
+B_readiness={
+ ((0.88,0.54,0.38),(0.08,0.34,0.44),(0.04,0.12,0.18)),
+ ((0.26,0.10,0.22),(0.62,0.68,0.58),(0.12,0.22,0.20)),
+ ((0.74,0.16,0.26),(0.18,0.26,0.60),(0.08,0.58,0.14))
+}
 
-# E: habit prior leans strongly toward picking an existing in-stock mass-produced item.
-E={(0.62, 0.27, 0.11)}
+B_route={
+ ((0.88,0.56),(0.12,0.44)),
+ ((0.60,0.20),(0.40,0.80)),
+ ((0.78,0.16),(0.22,0.84))
+}
+
+# C_item=(−1.8, 0.5, 2.6); C_feasibility=(−0.8, 1.2). Joint preference sums modalities.
+
+C_item={(-1.80, 0.50, 2.60)}
+
+C_feasibility={(-0.80, 1.20)}
+
+# D_readiness=(0.71, 0.21, 0.08); D_route=(0.76, 0.24).
+
+D_readiness={(0.71, 0.21, 0.08)}
+
+D_route={(0.76, 0.24)}
+
+# E=(0.60, 0.27, 0.13) over in-stock, customize, order.
+
+E={(0.60, 0.27, 0.13)}
 
 ## Equations
-
-# Generative model for Imagine-to-Make Custom Product:
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t).
-# A[o, s] = P(o | s); B[u, s_next, s_prev] = P(s_next | s_prev, u).
-# 1. Prediction of next state and observation under action u:
-#    q(s' | u) = B[u] q(s),   q(o | u) = sum_{s'} A[o, s'] q(s' | u).
-# 2. Bayesian belief update after observing o_t following action u_{t-1}:
-#    q(s_t) propto A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-# 3. Pragmatic value (expected utility) of action u:
-#    EU(u) = sum_o q(o | u) C[o]
-#          = -1.90 q(o0 | u) +0.60 q(o1 | u) +2.70 q(o2 | u), with C = (-1.90, 0.60, 2.70).
-# 4. Epistemic value (expected state information gain) of action u:
-#    IG(u) = I(S'; O | u) = sum_{s', o} q(s' | u) A[o, s'] log(A[o, s'] / q(o | u)).
-# 5. One-step negative expected free energy and policy posterior (PyMDP 1.0 convention):
-#    neg-EFE(u) = EU(u) + IG(u);  q(pi = u) propto E[u] exp(gamma * neg-EFE(u)), gamma = 16.0,
-#    with E = (0.62, 0.27, 0.11).
+# Factored categorical POMDP for Imagine-to-Make Custom Product:
+# Joint hidden state s = (s_readiness, s_route) with cardinalities 3 x 2 = 6;
+# joint observation o = (o_item, o_feasibility) with cardinalities 3 x 2 = 6.
+# Likelihood factorizes across modalities:
+#   P(o | s) = A_item[o_item | s_readiness, s_route] * A_feasibility[o_feasibility | s_readiness, s_route]
+# Transition factorizes across state factors:
+#   P(s' | s, u) = B_readiness[s_readiness' | s_readiness, u] * B_route[s_route' | s_route, u]
+# Preference sums across modalities:
+#   C(o) = C_item[o_item] + C_feasibility[o_feasibility] = (-1.80,0.50,2.60)[item] + (-0.80,1.20)[feasibility].
+# Belief update after observation o_t and previous action u_{t-1}:
+#   q(s_t) propto [prod_m A_m[o_{m,t} | s_t]] * sum_{s_{t-1}} [prod_f B_f[s_{f,t} | s_{f,t-1}, u_{t-1}]] q(s_{t-1}).
+# Expected utility, state information gain, and one-step policy posterior:
+#   EU(u) = sum_o q(o | u) C(o);  IG(u) = I(S'; O | u);
+#   neg-EFE(u) = EU(u) + IG(u);  q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)).
 #
-# Picking in stock (u0) is the incumbent habit: it keeps vague supply generic (0.88 s0),
-# pulls refined designs back to bulk generic (0.54 to s0 from s1), and replaces realized
-# products with bulk supply (0.38 s0, 0.44 s1 from s2). Customizing with AI (u1) turns vague
-# ideas into refined designs (0.60 to s1 from s0), iterates on s1 (0.68 s1, 0.22 s2), and
-# begins a fresh iteration after delivery from s2 (0.58 s1, 0.22 s2, 0.20 s0). Ordering a
-# custom make (u2) converts a refined design into a realized product with remake risk (0.58
-# to s2 from s1), mostly stalls from vague s0 (0.76 s0, 0.16 s1, 0.08 s2), and remake-resets
-# from s2 under repeated ordering without a new design (0.60 s1, 0.26 s0, 0.14 s2). Slick
-# renders can look buildable from s0 (A[o1|s0]=0.26) and feasibility stalls can look generic
-# from s1 (A[o0|s1]=0.28), while delivered products read as o2 (A[o2|s2]=0.66) with glitch
-# confusions 0.14/0.20.
+# Picking in stock (u0) keeps generic readiness 0.88 and unrouted production 0.88; customization with AI (u1) moves vague to refined 0.62, iterates refined 0.68, improves routing 0.40, and starts a fresh iteration after delivery (realized→refined 0.58); ordering (u2) converts refined to realized 0.60 and executes routed production (routed retention 0.84) but stalls from vague 0.74 and remake-resets realized products to refined 0.58 with only 0.14 staying realized. Two modalities keep item outcome separate from feasibility, and slick renders emit preview 0.22–0.32 from vague states while production stalls read generic 0.36.
 #
-# Exact t=0 policy values and t=1 belief updates are generated from these committed matrices
-# in evidence/worked_examples/M38.json and the manuscript worked-example table; they
-# are not hand-copied here.
+# Exact t=0 policy values and t=1 belief updates are generated from these committed factorized
+# matrices in evidence/worked_examples/M38.json and the manuscript table; they are
+# not hand-copied here.
 
 ## Time
-
 Time=t
 Dynamic
 Discrete
 ModelTimeHorizon=10
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_readiness=HiddenStateFactor0
+s_route=HiddenStateFactor1
+o_item=ObservationModality0
+o_feasibility=ObservationModality1
 u=Action
-t=Time
+A_item=LikelihoodMatrixModality0
+A_feasibility=LikelihoodMatrixModality1
+B_readiness=TransitionMatrixFactor0
+B_route=TransitionMatrixFactor1
+C_item=PreferenceModality0
+C_feasibility=PreferenceModality1
+D_readiness=PriorFactor0
+D_route=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
+num_hidden_states: 6
+num_obs: 6
 num_actions: 3
+num_factors: 2
+num_modalities: 2
+num_control_factors: 1
+b_tensor_order_readiness: action_next_state_previous_state
+b_tensor_order_route: action_next_state_previous_state
 num_timesteps: 10
 gamma: 16.0
 
 ## Footer
-
-Imagine-to-Make Custom Product v4 - GNN representation of a16z Big Ideas 2027 idea M38 (Josh Elman: "From your imagination to real products almost instantly with AI").
-Illustrative 3x3x3 categorical POMDP redesigned in v4 with situation-specific asymmetric likelihood, distinct action mechanisms, explicit C substitution, and state-contingent policy; not an empirical forecast.
+Imagine-to-Make Custom Product v6 - factored categorical POMDP representation of a16z Big Ideas 2027 idea M38 (source contributors as in section.yaml). Illustrative factored model; not an empirical forecast.
 
 ## Signature
-
 pending

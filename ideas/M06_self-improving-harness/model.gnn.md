@@ -1,190 +1,165 @@
-# GNN Model: Self-Improving Harness
-
 ## GNNSection
-
-ActInfPOMDP
+ActInfFactored
 
 ## GNNVersionAndFlags
-
 GNN v1
 
 ## ModelName
-
 Self-Improving Harness
 
 ## ModelAnnotation
-
-An AI application team or harness controller chooses how to handle each workflow execution and its feedback: execute the workflow with the current harness (u0), capture failures and successes as regression tests, evals, and reusable methods (u1), or eval-gate and adopt a proposed change (u2). Hidden states are s0 a fixed-logic application where mistakes repeat, s1 an eval-gated learning harness, and s2 a compounding system of intelligence. Observations are noisy workflow outcomes: o0 repeated failure and stagnation, o1 eval-gated improvement, and o2 compounding improvement, where manual patches at s0 mimic o1 and eval-gated gains at s1 can look like compounding o2. Preferences C = (-1.60, 0.05, 1.45) rank o2 above o1 above o0; prior D = (0.44, 0.36, 0.20) is deliberately mixed because manual patching and informal learning coexist with fixed logic, and habit E = (0.40, 0.32, 0.28) slightly favors simply executing the current harness. Transitions encode the essay's loop: plain execution locks in stagnation at s0 but harvests compounding reliability at s2, capturing outcomes builds evals and reusable methods but alone is less sticky at s2, and eval-gated adoption converts an eval harness strongly into compounding improvement while carrying regression risk when adopted with stale evals at s2. This is an illustrative 3x3x3 categorical POMDP, not an empirical application-performance model.
+Executing with a fixed-logic harness locks in stagnation at low maturity and harvests compounding reliability at high maturity, capturing failures builds regression tests, capturing successes builds reusable methods, and eval-gated adoption converts an eval-gated harness into compounding improvement while risking regression when evals are stale. Hidden state is factored into 2 factors: s_harness_maturity (3) = ['fixed_logic_app', 'eval_gated_harness', 'compounding_intelligence'] tracking whether the application is fixed logic, an eval-gated harness, or a compounding system.; s_eval_and_method_asset (4) = ['thin_evals_ad_hoc', 'thin_evals_reusable', 'live_evals_ad_hoc', 'live_evals_reusable'] tracking combined eval-asset and reusable-method maturity.. Observations have 3 modalities: o_workflow_outcome (3) = ['repeated_failure', 'eval_gated_improvement', 'compounding_improvement'] (Noisy workflow result where manual patches mimic learning and selective gains mimic compounding.); o_eval_gate_signal (2) = ['eval_stale_or_overfit', 'live_eval_set_passes'] (Whether a live eval set validates candidate harness changes.); o_cost_latency_signal (2) = ['cost_latency_high', 'cost_per_task_falling'] (Whether accuracy, speed, and cost per completed task improve.). Actions are: u0 Execute current harness: Complete the workflow with the existing harness without changing it.; u1 Capture failures as regression tests: Turn repeated failures into new regression tests and evals.; u2 Capture successes as reusable methods: Turn successful workflow traces into reusable methods and skills.; u3 Eval-gate and adopt change: Test a proposed harness change against the live eval set and adopt only if it passes.. Preferences sum modality log-preferences, priors factorize across state factors, and the habit prior is non-uniform. This is an illustrative factored categorical POMDP with 12 joint states and 12 joint observations, not an empirical forecast.
 
 ## StateSpaceBlock
-
-A[3,3,type=float]       # Likelihood P(o | s): rows o[0..2], columns s[0..2]
-B[3,3,3,type=float]     # Transition tensor: u[action], next state, previous state
-C[3,type=float]         # Log-preference over observations o[0..2]
-D[3,1,type=float]       # Prior over initial hidden states s[0..2]
-E[3,type=float]         # Habit prior over actions u[0..2]
-s[3,1,type=float]       # Belief: s[0]=fixed-logic application, s[1]=eval-gated learning harness, s[2]=compounding system
-s_prime[3,1,type=float] # Predicted next-state belief over the same three maturity states
-o[3,1,type=int]         # Observation: o[0]=repeated failure and stagnation, o[1]=eval-gated improvement, o[2]=compounding improvement
-u[1,type=int]           # Action: u[0]=execute current harness, u[1]=capture failures and successes, u[2]=eval-gate and adopt a change
-π[3,type=float]         # Policy over u[0..2]
-G[π,type=float]         # Expected free energy per policy
-t[1,type=int]           # Discrete time step
+s_harness_maturity[3,1,type=float]
+s_eval_and_method_asset[4,1,type=float]
+o_workflow_outcome[3,1,type=int]
+o_eval_gate_signal[2,1,type=int]
+o_cost_latency_signal[2,1,type=int]
+u[4,1,type=int]
+A_workflow_outcome[3,3,4,type=float]
+A_eval_gate_signal[2,3,4,type=float]
+A_cost_latency_signal[2,3,4,type=float]
+B_harness_maturity[4,3,3,type=float]
+B_eval_and_method_asset[4,4,4,type=float]
+C_workflow_outcome[3,type=float]
+C_eval_gate_signal[2,type=float]
+C_cost_latency_signal[2,type=float]
+D_harness_maturity[3,type=float]
+D_eval_and_method_asset[4,type=float]
+E[4,type=float]
 
 ## Connections
-
-D>s
-s-A
-A-o
-s>s_prime
-s-B
-C>G
-E>π
-G>π
-π>u
-B>u
-u>s_prime
+D_harness_maturity>s_harness_maturity
+D_eval_and_method_asset>s_eval_and_method_asset
+(s_harness_maturity,u)>B_harness_maturity
+(s_eval_and_method_asset,u)>B_eval_and_method_asset
+(s_harness_maturity,s_eval_and_method_asset)>A_workflow_outcome
+(s_harness_maturity,s_eval_and_method_asset)>A_eval_gate_signal
+(s_harness_maturity,s_eval_and_method_asset)>A_cost_latency_signal
+A_workflow_outcome>o_workflow_outcome
+A_eval_gate_signal>o_eval_gate_signal
+A_cost_latency_signal>o_cost_latency_signal
+C_workflow_outcome>o_workflow_outcome
+C_eval_gate_signal>o_eval_gate_signal
+C_cost_latency_signal>o_cost_latency_signal
+B_harness_maturity>s_harness_maturity
+B_eval_and_method_asset>s_eval_and_method_asset
 
 ## InitialParameterization
-
-# A[o,s] = P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
-# Outcome readouts are false-positive prone at each boundary: s0 (fixed logic)
-# emits o1 0.28 when manual patches temporarily help and only 0.06 o2; s1
-# (eval-gated harness) emits o2 0.42 because selective eval-gated gains look
-# compounding; s2 (compounding system) still emits o0 0.10 and o1 0.22 under
-# distribution shift. Rows: o[0]=repeated failure and stagnation,
-# o[1]=eval-gated improvement, o[2]=compounding improvement.
-# Columns: s[0]=fixed-logic application, s[1]=eval-gated learning harness, s[2]=compounding system.
-A={
-  (0.66, 0.14, 0.10),
-  (0.28, 0.44, 0.22),
-  (0.06, 0.42, 0.68)
+# Factored observation likelihoods A_<modality>[outcome, state_factor0, state_factor1, ...];
+# every outcome distribution over axis 0 sums to 1 for each factor-state combination.
+# Situation-specific mechanism: Executing with a fixed-logic harness locks in stagnation at low maturity and harvests compounding reliability at high maturity, capturing failures builds regression tests, capturing successes builds reusable methods, and eval-gated adoption converts an eval-gated harness into compounding improvement while risking regression when evals are stale.
+# Authored illustrative priors, not fitted or estimated numbers; all probability vectors sum to one by construction.
+# o_workflow_outcome levels: 0=repeated_failure; 1=eval_gated_improvement; 2=compounding_improvement
+#   representative columns: state(0, 0) -> (0.6549,0.2753,0.0698); state(2, 3) -> (0.0647,0.1808,0.7545)
+A_workflow_outcome={
+ ((0.6549,0.625,0.5981,0.5648),(0.1732,0.1509,0.1327,0.1138),(0.1123,0.0934,0.0787,0.0647)),
+ ((0.2753,0.2904,0.301,0.3141),(0.4577,0.4405,0.4196,0.3979),(0.2373,0.2183,0.1991,0.1808)),
+ ((0.0698,0.0846,0.1009,0.1211),(0.3691,0.4086,0.4477,0.4883),(0.6504,0.6883,0.7222,0.7545))
+}
+# o_eval_gate_signal levels: 0=eval_stale_or_overfit; 1=live_eval_set_passes
+#   representative columns: state(0, 0) -> (0.88,0.12); state(2, 3) -> (0.14,0.86)
+A_eval_gate_signal={
+ ((0.88,0.82,0.3,0.24),(0.78,0.72,0.2,0.14),(0.78,0.72,0.2,0.14)),
+ ((0.12,0.18,0.7,0.76),(0.22,0.28,0.8,0.86),(0.22,0.28,0.8,0.86))
+}
+# o_cost_latency_signal levels: 0=cost_latency_high; 1=cost_per_task_falling
+#   representative columns: state(0, 0) -> (0.86,0.14); state(2, 3) -> (0.26,0.74)
+A_cost_latency_signal={
+ ((0.86,0.74,0.78,0.66),(0.66,0.54,0.58,0.46),(0.46,0.34,0.38,0.26)),
+ ((0.14,0.26,0.22,0.34),(0.34,0.46,0.42,0.54),(0.54,0.66,0.62,0.74))
 }
 
-# B: stored as (action, next_state, previous_state). Within each action slice,
-# rows are next states s[0..2] and columns are previous states s[0..2]; every
-# column sums to 1.
-# Action u[0] = execute workflow with current harness: locks in stagnation at s0
-#   (s0 0.80, s1 0.14, s2 0.06); from s1 gives modest harvest without learning
-#   (s1 0.58, s2 0.28, s0 0.14); at s2 harvests compounding reliability and cost
-#   (s2 0.62, s1 0.30, s0 0.08).
-# Action u[1] = capture failures and successes: the route out of fixed logic
-#   (s1 0.58, s0 0.34, s2 0.08); from s1 strengthens evals and methods
-#   (s1 0.54, s2 0.38, s0 0.08); at s2 ongoing capture supports compounding less
-#   stickily because capture alone does not adopt changes (s2 0.52, s1 0.40, s0 0.08).
-# Action u[2] = eval-gate and adopt a change: stalls without a live eval set at
-#   s0 (s0 0.76, s1 0.18, s2 0.06); from s1 it converts gated learning more
-#   strongly into compounding (s2 0.62, s1 0.32, s0 0.06); at s2 adopting
-#   changes with stale evals carries regression risk (s1 0.44, s2 0.42, s0 0.14).
-# Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
-B={
-  ( (0.80, 0.14, 0.08),
-    (0.14, 0.58, 0.30),
-    (0.06, 0.28, 0.62) ),
-  ( (0.34, 0.08, 0.08),
-    (0.58, 0.54, 0.40),
-    (0.08, 0.38, 0.52) ),
-  ( (0.76, 0.06, 0.14),
-    (0.18, 0.32, 0.44),
-    (0.06, 0.62, 0.42) )
+# Factor transition tensors B_<factor>: action slices outer, rows next state, columns previous state;
+# each previous-state column sums to 1 per action. Uncontrolled factors use one 2D block wrapped once.
+# Action indices: u0=Execute current harness; u1=Capture failures as regression tests; u2=Capture successes as reusable methods; u3=Eval-gate and adopt change
+# s_harness_maturity levels: 0=fixed_logic_app; 1=eval_gated_harness; 2=compounding_intelligence
+#   action 0 (Execute current harness): prev0->(0.8,0.14,0.06) prev1->(0.14,0.58,0.28) prev2->(0.06,0.28,0.66)
+#   action 1 (Capture failures as regression tests): prev0->(0.34,0.56,0.1) prev1->(0.08,0.54,0.38) prev2->(0.08,0.4,0.52)
+#   action 2 (Capture successes as reusable methods): prev0->(0.4,0.5,0.1) prev1->(0.1,0.52,0.38) prev2->(0.06,0.34,0.6)
+#   action 3 (Eval-gate and adopt change): prev0->(0.76,0.18,0.06) prev1->(0.06,0.3,0.64) prev2->(0.14,0.44,0.42)
+B_harness_maturity={
+ ((0.8,0.14,0.06),(0.14,0.58,0.28),(0.06,0.28,0.66)),
+ ((0.34,0.08,0.08),(0.56,0.54,0.4),(0.1,0.38,0.52)),
+ ((0.4,0.1,0.06),(0.5,0.52,0.34),(0.1,0.38,0.6)),
+ ((0.76,0.06,0.14),(0.18,0.3,0.44),(0.06,0.64,0.42))
+}
+# s_eval_and_method_asset levels: 0=thin_evals_ad_hoc; 1=thin_evals_reusable; 2=live_evals_ad_hoc; 3=live_evals_reusable
+#   action 0 (Execute current harness): prev0->(0.792,0.088,0.108,0.012) prev1->(0.1056,0.7744,0.0144,0.1056) prev2->(0.144,0.016,0.756,0.084) prev3->(0.0192,0.1408,0.1008,0.7392)
+#   action 1 (Capture failures as regression tests): prev0->(0.228,0.072,0.532,0.168) prev1->(0.042,0.258,0.098,0.602) prev2->(0.0608,0.0192,0.6992,0.2208) prev3->(0.0112,0.0688,0.1288,0.7912)
+#   action 2 (Capture successes as reusable methods): prev0->(0.2184,0.5616,0.0616,0.1584) prev1->(0.0468,0.7332,0.0132,0.2068) prev2->(0.0336,0.0864,0.2464,0.6336) prev3->(0.0072,0.1128,0.0528,0.8272)
+#   action 3 (Eval-gate and adopt change): prev0->(0.656,0.144,0.164,0.036) prev1->(0.08,0.72,0.02,0.18) prev2->(0.1148,0.0252,0.7052,0.1548) prev3->(0.014,0.126,0.086,0.774)
+B_eval_and_method_asset={
+ ((0.792,0.1056,0.144,0.0192),(0.088,0.7744,0.016,0.1408),(0.108,0.0144,0.756,0.1008),(0.012,0.1056,0.084,0.7392)),
+ ((0.228,0.042,0.0608,0.0112),(0.072,0.258,0.0192,0.0688),(0.532,0.098,0.6992,0.1288),(0.168,0.602,0.2208,0.7912)),
+ ((0.2184,0.0468,0.0336,0.0072),(0.5616,0.7332,0.0864,0.1128),(0.0616,0.0132,0.2464,0.0528),(0.1584,0.2068,0.6336,0.8272)),
+ ((0.656,0.08,0.1148,0.014),(0.144,0.72,0.0252,0.126),(0.164,0.02,0.7052,0.086),(0.036,0.18,0.1548,0.774))
 }
 
-# C: log preferences ordered o[0] < o[1] < o[2]; stagnation is penalized,
-# eval-gated improvement modestly positive, and compounding improvement most
-# preferred.
-C={(-1.60, 0.05, 1.45)}
-
-# D: starts mixed because many current applications still rely on fixed logic
-# while informal manual learning and patches create plausible partial progress.
-D={(0.44, 0.36, 0.20)}
-
-# E: habit prior slightly favors executing the current harness over investing
-# effort in capture and eval-gated adoption.
-E={(0.40, 0.32, 0.28)}
+# Log-preferences C_<modality>[outcome], factor priors D_<factor>[level], habit E[action].
+C_workflow_outcome={(-1.7,0.05,1.65)}  # ordered repeated_failure < eval_gated_improvement < compounding_improvement
+C_eval_gate_signal={(-0.12,0.38)}  # ordered eval_stale_or_overfit < live_eval_set_passes
+C_cost_latency_signal={(-0.15,0.34)}  # ordered cost_latency_high < cost_per_task_falling
+D_harness_maturity={(0.42,0.36,0.22)}  # levels: fixed_logic_app, eval_gated_harness, compounding_intelligence
+D_eval_and_method_asset={(0.476,0.204,0.224,0.096)}  # levels: thin_evals_ad_hoc, thin_evals_reusable, live_evals_ad_hoc, live_evals_reusable
+E={(0.34,0.2,0.18,0.28)}  # habit over actions: Execute current harness, Capture failures as regression tests, Capture successes as reusable methods, Eval-gate and adopt change
 
 ## Equations
-
-# Generative model over the self-improving harness:
-#   s_t in {s0 fixed logic, s1 eval-gated harness, s2 compounding system}
-#   o_t in {o0 stagnation, o1 eval-gated improvement, o2 compounding improvement}
-#   u_t in {u0 execute current harness, u1 capture failures/successes, u2 eval-gate and adopt}
-# P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
-# with A[o,s] = P(o | s) (rows o, columns s) and
-# B[u, s_next, s_prev] = P(s_next | s_prev, u).
-#
-# 1. Prediction under action u:
-#    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
-#    Capturing outcomes u1 builds evals and methods out of fixed logic but does not
-#    itself adopt changes; eval-gated adoption u2 converts an eval harness strongly
-#    into compounding improvement (s2 0.62) but risks regression at s2 with stale
-#    evals; execution u0 harvests s2 but locks in s0.
-#
-# 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
-#    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
-#    equivalently q(s_t) ∝ A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}).
-#    Manual patches can produce o1 at s0 and selective eval-gated gains can
-#    produce o2 at s1, so compounding maturity must be inferred over time.
-#
-# 3. Pragmatic term, expected utility of compounding improvement with C substituted:
-#    EU(u) = sum_o q(o | u) C[o]
-#          = -1.60 q(o0 | u) + 0.05 q(o1 | u) + 1.45 q(o2 | u).
-#    Repeated stagnation is costly; durable compounding improvement is most valued.
-#
-# 4. Epistemic term, expected state information gain about harness maturity:
-#    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),
-#    with 0 log 0 = 0. Transitions that spread probability across fixed,
-#    eval-gated, and compounding states yield information about true maturity.
-#
-# 5. One-step negative expected free energy (PyMDP 1.0 sign convention):
-#    neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic.
-#    With precision gamma = 16, habit E = (0.40, 0.32, 0.28), and u_t sampled
-#    from the policy posterior:
-#    q(pi = u) ∝ E[u] exp( 16 * neg-EFE(u) ).
-#
-# The structure is designed so a fixed-logic belief favors capturing feedback u1,
-# an eval-gated belief favors eval-gated adoption u2, and a compounding belief
-# favors executing the harness u0; adoption carries regression risk at s2.
-# Exact t=0/t=1 worked values are generated from these committed parameters in
-# evidence/worked_examples/M06.json and the manuscript table, not hand-copied here.
+# Factored categorical POMDP over 2 state factors (s_harness_maturity, s_eval_and_method_asset) and 3 observation modalities:
+#   P(o_workflow_outcome, o_eval_gate_signal, o_cost_latency_signal | s_harness_maturity, s_eval_and_method_asset) = A_workflow_outcome[o_workflow_outcome|s_harness_maturity, s_eval_and_method_asset] * A_eval_gate_signal[o_eval_gate_signal|s_harness_maturity, s_eval_and_method_asset] * A_cost_latency_signal[o_cost_latency_signal|s_harness_maturity, s_eval_and_method_asset]
+#   P(s_harness_maturity', s_eval_and_method_asset' | s_harness_maturity, s_eval_and_method_asset, u) = B_harness_maturity[s_harness_maturity'|s_harness_maturity,u] * B_eval_and_method_asset[s_eval_and_method_asset'|s_eval_and_method_asset,u]
+#   C(o_workflow_outcome, o_eval_gate_signal, o_cost_latency_signal) = C_workflow_outcome[o_workflow_outcome] + C_eval_gate_signal[o_eval_gate_signal] + C_cost_latency_signal[o_cost_latency_signal]
+# Joint belief q(s_t) is a distribution over the Cartesian product of the state factors; factor transitions are conditionally independent given action u.
+# Prediction: q(s'|u) = prod_f B_f q(s_f), q(o|u) = prod_m A_m over predicted joint state; Bayesian belief update multiplies observation likelihoods across modalities and renormalizes.
+# Expected utility EU(u) = sum_o q(o|u) C(o); state information gain IG(u) = I(S';O) under the predictive joint; neg-EFE(u) = EU(u) + IG(u); policy q(u) ∝ E[u] exp(gamma * neg-EFE(u)) with gamma = 16.
+# Mechanism for this situation: Executing with a fixed-logic harness locks in stagnation at low maturity and harvests compounding reliability at high maturity, capturing failures builds regression tests, capturing successes builds reusable methods, and eval-gated adoption converts an eval-gated harness into compounding improvement while risking regression when evals are stale.
+# Exact t=0/t=1 worked decompositions and rollout traces are generated from these committed matrices in evidence, not hand-copied here.
 
 ## Time
-
-Time=t
 Dynamic
 Discrete
+Time=t
 ModelTimeHorizon=20
 
 ## ActInfOntologyAnnotation
-
-A=LikelihoodMatrix
-B=TransitionMatrix
-C=LogPreferenceVector
-D=PriorOverHiddenStates
-E=Habit
-G=ExpectedFreeEnergy
-s=HiddenState
-s_prime=NextHiddenState
-o=Observation
-π=PolicyVector
+s_harness_maturity=HiddenStateFactor0
+s_eval_and_method_asset=HiddenStateFactor1
+o_workflow_outcome=ObservationModality0
+o_eval_gate_signal=ObservationModality1
+o_cost_latency_signal=ObservationModality2
 u=Action
-t=Time
+A_workflow_outcome=LikelihoodMatrixModality0
+A_eval_gate_signal=LikelihoodMatrixModality1
+A_cost_latency_signal=LikelihoodMatrixModality2
+B_harness_maturity=TransitionMatrixFactor0
+B_eval_and_method_asset=TransitionMatrixFactor1
+C_workflow_outcome=PreferenceModality0
+C_eval_gate_signal=PreferenceModality1
+C_cost_latency_signal=PreferenceModality2
+D_harness_maturity=PriorFactor0
+D_eval_and_method_asset=PriorFactor1
+E=Habit
 
 ## ModelParameters
-
-# B stores action slices with rows = next states and columns = previous states.
-b_tensor_order: action_next_state_previous_state
-
-num_hidden_states: 3
-num_obs: 3
-num_actions: 3
+num_hidden_states: 12
+num_obs: 12
+num_actions: 4
+num_factors: 2
+num_modalities: 3
+num_control_factors: 1
+b_tensor_order_harness_maturity: action_next_state_previous_state
+b_tensor_order_eval_and_method_asset: action_next_state_previous_state
+num_hidden_states_harness_maturity: 3
+num_hidden_states_eval_and_method_asset: 4
+num_obs_workflow_outcome: 3
+num_obs_eval_gate_signal: 2
+num_obs_cost_latency_signal: 2
 num_timesteps: 20
+gamma: 16.0
 
 ## Footer
-
-Self-Improving Harness v5 - GNN representation of a16z Big Ideas 2027 idea M06 (Fabrizio Serafini, Apps: "AI applications will become self-improving harnesses").
-v5.0.0 scholarship enrichment: capture alone is now less sticky at compounding maturity while live eval-gated adoption converts an eval harness more strongly into compounding improvement.
-Illustrative 3x3x3 categorical POMDP; not an empirical application-performance model.
+Self-Improving Harness v6 - GNN representation of a16z Big Ideas 2027 idea M06. v6.0.0 architecture pass: custom factored categorical POMDP with multiple state factors, observation modalities, and actions; illustrative, not an empirical forecast.
 
 ## Signature
-
 pending
