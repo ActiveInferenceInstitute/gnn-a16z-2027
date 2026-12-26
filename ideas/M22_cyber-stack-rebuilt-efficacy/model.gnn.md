@@ -52,21 +52,21 @@ u>s_prime
 # demonstrated and exposure contained; columns are s[0]=bloated unproven,
 # s[1]=continuously tested, s[2]=lean efficacy-proven; every column sums to 1.
 # Asymmetric confusions: procurement coverage claims make bloated s0 emit o2
-# efficacy at 0.22 and o1 gaps at 0.16 while unproven exposure is 0.62; tested s1
+# efficacy at 0.24 and o1 gaps at 0.16 while unproven exposure is 0.60; tested s1
 # exposes gaps at 0.54 but can read as unproven exposure 0.30 or efficacy 0.16;
 # lean proven s2 emits efficacy 0.82 with gaps 0.16 and almost no unproven readout 0.02.
 A={
-  (0.62, 0.30, 0.02),
+  (0.60, 0.30, 0.02),
   (0.16, 0.54, 0.16),
-  (0.22, 0.16, 0.82)
+  (0.24, 0.16, 0.82)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
 # rows are next states s'[0..2] and columns are previous states s[0..2]; every
 # column sums to 1.
 # Slice u[0]=buy another tool (bloat and attack-surface spillover): s0 stays s0 0.90;
-#   tested s1 degrades to s0/s1/s2 0.58/0.30/0.12; lean proven s2 degrades to
-#   0.38/0.48/0.14 as new permissions and connections expand reach.
+#   tested s1 degrades to s0/s1/s2 0.62/0.28/0.10; lean proven s2 degrades to
+#   0.42/0.46/0.12 as new permissions and connections expand reach.
 # Slice u[1]=deploy defensive swarm (continuous probing and operating): from bloated
 #   s0 exposes gaps and moves to tested s1 0.66 (s0 0.18, s2 0.16); from tested s1
 #   sustains s1 0.74 with s2 0.22 and re-exposure s0 0.04; from lean s2 sustains
@@ -76,9 +76,9 @@ A={
 #   (s1 0.16, s0 0.02); from lean s2 over-subtraction removes redundancy and
 #   re-exposes gaps (s2 0.32, s1 0.44, s0 0.24).
 B={
-  ( (0.90, 0.58, 0.38),
-    (0.06, 0.30, 0.48),
-    (0.04, 0.12, 0.14) ),
+  ( (0.90, 0.62, 0.42),
+    (0.06, 0.28, 0.46),
+    (0.04, 0.10, 0.12) ),
   ( (0.18, 0.04, 0.06),
     (0.66, 0.74, 0.28),
     (0.16, 0.22, 0.66) ),
@@ -163,7 +163,7 @@ gamma: 16.0
 
 ## Footer
 
-Continuous-Efficacy Defense Stack v4 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M22 (Stephenie Zhang: "The cyber stack (finally) gets rebuilt for efficacy").
+Continuous-Efficacy Defense Stack v5 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M22 (Stephenie Zhang: "The cyber stack (finally) gets rebuilt for efficacy").
 Redesigned A/B/C/D/E with procurement-efficacy false positives and swarm/subtraction transition mechanisms.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 

@@ -14,7 +14,7 @@ Machine-Ergonomic Factory Retrofitter
 
 ## ModelAnnotation
 
-A factory operations lead chooses the next retrofit lever: instrument the plant for machine-readable data collection (u0), redesign layouts and tools for human-machine teaming cells (u1), or encode production logic for model training and fleet management (u2). Hidden states are s0 a human-ergonomic legacy plant, s1 an instrumented human-machine teaming plant, and s2 a machine-ergonomic cellular plant. Observations are noisy plant readouts: o0 human-centric friction, o1 partial instrumentation and teaming, and o2 machine-ergonomic readiness, where s1 leaks heavily into o2 and s2 into o1 because local readiness pockets coexist with legacy or partially team-based cells. Preferences C = (-1.55, 0.25, 1.35) rank o2 above o1 above o0; prior D = (0.60, 0.28, 0.12) starts mostly legacy with meaningful retrofit already underway, and habit E = (0.31, 0.41, 0.28) tilts toward the human-machine teaming story. Transitions encode the essay's sequencing: instrumentation first makes a legacy plant legible, teaming redesign converts instrumentation into cellular readiness while disturbing working cells at s2, and encoded production logic holds readiness once cells exist. This is an illustrative 3x3x3 categorical POMDP, not an empirical factory model.
+A factory operations lead chooses the next retrofit lever: instrument the plant for machine-readable data collection (u0), redesign layouts and tools for human-machine teaming cells (u1), or encode production logic for model training and fleet management (u2). Hidden states are s0 a human-ergonomic legacy plant, s1 an instrumented human-machine teaming plant, and s2 a machine-ergonomic cellular plant. Observations are noisy plant readouts: o0 human-centric friction, o1 partial instrumentation and teaming, and o2 machine-ergonomic readiness, where s1 leaks heavily into o2 and s2 into o1 because local readiness pockets coexist with legacy or partially team-based cells. Preferences C = (-1.55, 0.25, 1.35) rank o2 above o1 above o0; prior D = (0.60, 0.28, 0.12) starts mostly legacy with meaningful retrofit already underway, and habit E = (0.31, 0.41, 0.28) tilts toward the human-machine teaming story. Transitions encode the essay's sequencing: instrumentation first makes a legacy plant legible, sensor placement optimized for RL and simulation deepens partial teaming toward readiness but reworking mature sensors disturbs working cells, teaming redesign converts instrumentation into cellular readiness while disturbing working cells at s2, and encoded production logic holds readiness once cells exist. This is an illustrative 3x3x3 categorical POMDP, not an empirical factory model.
 
 ## StateSpaceBlock
 
@@ -64,9 +64,10 @@ A={
 # rows are next states s[0..2] and columns are previous states s[0..2]; every
 # column sums to 1.
 # Action u[0] = instrument for data collection: from s0 it makes the legacy
-#   plant legible (s1 0.48, s0 0.42, s2 0.10); from s1 added sensor coverage for
-#   RL/simulation supports teaming (s1 0.56, s2 0.34, s0 0.10); at s2 reworking
-#   sensor placement disturbs working cells (s2 0.58, s1 0.36, s0 0.06).
+#   plant legible (s1 0.48, s0 0.42, s2 0.10); from s1 sensor coverage optimized
+#   for RL/simulation tightens partial teaming toward readiness (s2 0.38,
+#   s1 0.54, s0 0.08); at s2 reworking sensor placement disturbs working cells
+#   more (s2 0.56, s1 0.38, s0 0.06).
 # Action u[1] = redesign for human-machine teaming: premature cellular redesign
 #   in a legacy plant disrupts production while adding little data (s0 0.68,
 #   s1 0.24, s2 0.08); from s1 it converts instrumentation into cellular teaming
@@ -79,9 +80,9 @@ A={
 #   partial teaming (s2 0.56, s1 0.38, s0 0.06).
 # Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
 B={
-  ( (0.42, 0.10, 0.06),
-    (0.48, 0.56, 0.36),
-    (0.10, 0.34, 0.58) ),
+  ( (0.42, 0.08, 0.06),
+    (0.48, 0.54, 0.38),
+    (0.10, 0.38, 0.56) ),
   ( (0.68, 0.08, 0.10),
     (0.24, 0.34, 0.46),
     (0.08, 0.58, 0.44) ),
@@ -114,8 +115,10 @@ E={(0.31, 0.41, 0.28)}
 #
 # 1. Prediction under action u:
 #    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
-#    Instrumentation u0 is the entry lever from legacy s0; teaming redesign u1
-#    converts instrumented partial readiness into cellular s2 but can disturb
+#    Instrumentation u0 is the entry lever from legacy s0 and, with sensor
+#    placement optimized for RL/simulation, also tightens partial teaming s1
+#    toward readiness s2 while reworking sensors disturbs mature cells; teaming
+#    redesign u1 converts partial readiness into cellular s2 but can disturb
 #    working cells at s2; encoding u2 holds readiness once process knowledge exists.
 #
 # 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
@@ -180,8 +183,8 @@ num_timesteps: 16
 
 ## Footer
 
-Machine-Ergonomic Factory Retrofitter v4 - GNN representation of a16z Big Ideas 2027 idea M03 (Will Bitsky, American Dynamism: "Machine ergonomics").
-v4.0.0 redesign: confusable readiness observations, instrument/teaming/encode transition mechanisms with disruption risk, re-scaled preferences and habit, and regenerated worked-example pointers.
+Machine-Ergonomic Factory Retrofitter v5 - GNN representation of a16z Big Ideas 2027 idea M03 (Will Bitsky, American Dynamism: "Machine ergonomics").
+v5.0.0 scholarship enrichment: sensor instrumentation now tightens partial teaming toward readiness when optimized for RL/simulation, and reworking mature sensors causes stronger cell disturbance.
 Illustrative 3x3x3 categorical POMDP; not an empirical factory model.
 
 ## Signature

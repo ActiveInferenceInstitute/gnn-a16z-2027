@@ -53,7 +53,8 @@ gnn_model:
   - index: 1
     name: Promising candidate under live test
     meaning: A candidate has emerged from simulation and is tested with a small live audience; small live
-      audiences mostly emit promising signal o1 0.68 with gap o0 0.24 and rare apparent validation o2 0.08.
+      audiences mostly emit promising signal o1 0.68 with gap o0 0.24 and rare apparent validation o2
+      0.08.
   - index: 2
     name: Validated outcome
     meaning: A decision has been shown to move the business goal under calibrated measurement and is ready
@@ -74,27 +75,27 @@ gnn_model:
   actions:
   - index: 0
     name: Simulate candidates
-    meaning: Run many cheap experiments against simulated buyers or calibrated environments; searches
-      broadly from s0, narrows candidates uncalibrated from s1, and drifts validated momentum if overused
-      at s2.
+    meaning: Run many cheap experiments against simulated buyers or calibrated environments; broadens
+      option search from off-target s0 (s1 0.64 after the v5 refinement), narrows candidates uncalibrated
+      from s1, and drifts validated momentum if overused at s2.
   - index: 1
     name: Run small live pilot
     meaning: Test the most promising candidate with a limited live audience and compare predicted with
-      actual outcomes; costly and noisy from s0, validates from s1, and disturbs a validated rollout at
-      s2.
+      actual outcomes; costly and noisy from s0, validates from s1 (s2 0.60), and disturbs a validated
+      rollout at s2 (s1 0.44, s2 0.46).
   - index: 2
     name: Scale validated move
     meaning: Roll the proven decision out to customers and record what was tried and why; premature from
-      s0, risks budget/customers from s1, and holds validated progress at s2.
+      s0 (s0 0.72), risks budget/customers from s1, and holds validated progress at s2 (s2 0.74, s1 0.18).
   preference: 'C = (-2.10, -0.25, 2.30) favors validated progress toward the business goal: o2 (validated
     goal progress) is most preferred, o1 (promising but unconfirmed signal) is mildly negative because
     it is unconfirmed, and o0 (prediction-reality gap) is least preferred.'
-  dynamics: Simulation u0 is the search move from off-target s0 (s1 0.62, s0 0.28, s2 0.10), narrows candidates
-    uncalibrated from s1 (s1 0.50, s2 0.30, s0 0.20), and drifts validated momentum from s2 (s1 0.44,
-    s2 0.42, s0 0.14). Small live pilot u1 is weak from uncalibrated s0 (s0 0.60, s1 0.30, s2 0.10), validates
-    from s1 (s2 0.60, s1 0.32, s0 0.08), and exposes customers if repeated at s2 (s1 0.44, s2 0.46, s0
-    0.10). Scaling u2 is premature from s0 (s0 0.72) and s1 (s2 0.40, s1 0.40, s0 0.20), and holds validated
-    s2 (s2 0.74, s1 0.18, s0 0.08).
+  dynamics: Simulation u0 is the broad search move from off-target s0 (s1 0.64, s0 0.26, s2 0.10 after
+    the v5 refinement), narrows candidates uncalibrated from s1 (s1 0.50, s2 0.30, s0 0.20), and drifts
+    validated momentum from s2 (s1 0.44, s2 0.42, s0 0.14). Small live pilot u1 is weak from uncalibrated
+    s0 (s0 0.60, s1 0.30, s2 0.10), validates from s1 (s2 0.60, s1 0.32, s0 0.08), and exposes customers
+    if repeated at s2 (s1 0.44, s2 0.46, s0 0.10). Scaling u2 is premature from s0 (s0 0.72) and s1 (s2
+    0.40, s1 0.40, s0 0.20), and holds validated s2 (s2 0.74, s1 0.18, s0 0.08).
   prior: D = (0.50, 0.34, 0.16) places half the mass on off-target uncalibrated hypotheses, with substantial
     mass already on a promising candidate under live test and smaller mass on a validated outcome.
   key_tradeoff: Spending cheap simulated iterations to search broadly, paying for small live pilots that
@@ -102,7 +103,7 @@ gnn_model:
     once an outcome is validated; calibration drift keeps the loop from locking permanently.
   horizon: 12
 active_inference:
-  inference_problem: 'The experiment orchestrating agent must infer whether the business goal is off-target
+  inference_problem: 'The experiment-orchestrating agent must infer whether the business goal is off-target
     and uncalibrated (s0), has a promising candidate under live test (s1), or has a validated outcome
     (s2), but it observes only noisy evidence: simulations make s0 emit promising o1 0.40, small live
     pilots make s1 emit promising o1 0.68 with gap o0 0.24 and only o2 0.08, and s2 still emits o1 0.28
@@ -114,13 +115,14 @@ active_inference:
     and evidence, not hard-coded here.
   pragmatic_value: C = (-2.10, -0.25, 2.30) prefers validated goal progress o2 to a promising unconfirmed
     signal o1 and a prediction-reality gap o0. The transition design makes simulation the expected-utility
-    leader from pure s0, small live pilot from promising s1, and scaling from validated s2; exact decompositions
-    are generated in evidence/worked_examples/M07.json and evidence.
+    leader from pure s0 with broader option search after the v5 refinement (s1 0.64), small live pilot
+    from promising s1, and scaling from validated s2; exact decompositions are generated in evidence/worked_examples/M07.json
+    and evidence.
   policy_reading: Design intent is at prior D to search with simulation or pilot a promising candidate,
     shift to a small live pilot once s1 is credible, and scale with a decision record once s2 is credible;
     drift out of s2 returns the loop to testing or simulation when evidence regresses. The default seed-0
-    rollout exercises all three actions and switching tracks inferred validation stage; exact traces and
-    metrics are generated in evidence, not hand-coded here.
+    rollout exercises live pilot u1 and scaling u2 rather than simulation u0, while all five seeds 0-4
+    pass the recorded thresholds; exact traces and metrics are generated in evidence, not hand-coded here.
 interoperability:
   consumes:
   - port: business_goal_signal
@@ -155,10 +157,71 @@ assumptions_and_limits:
   essay; it is not an empirical forecast or a test of the thesis.
 - The essay's preconditions (measurable outcomes, enough history for a believable simulation, and more
   options than anyone has time to try) are assumed rather than modeled.
-- In this v4.0.0 redesign A, B, C, D, and E are hand-set illustrative priors designed for this loop, not
-  fitted parameters; the model collapses diverse business functions and experiment types into three states,
-  observations, and actions.
+- In this v5.0.0 scholarship-enrichment pass A, B, C, D, and E are hand-set illustrative priors designed
+  for this loop, not fitted parameters; the model collapses diverse business functions and experiment
+  types into three states, observations, and actions.
 - The recorded robustness checks cover seeds 0-4 at horizon 12 under a sharp gamma=16 horizon-1 policy;
   they do not establish stability under longer horizons, other policies, or real experiment noise.
-- The promising-signal readout o1 is intentionally optimism-prone across stages, so policy switching depends
-  on calibrated live evidence rather than simulated lift alone.
+- The promising-signal readout o1 is intentionally optimism-prone across stages, and simulation from off-target
+  states now searches more broadly; the default seed-0 rollout uses two actions while all five seeds pass.
+scholarship:
+  source_grounding: 'Formalizes Seema Amble''s every-team-like-engineering thesis: agents take messy measurable
+    business goals (for example 20% more qualified leads on the same budget) and run the change-run-measure-decide
+    loop across tools, using cheap simulations at scale, small live audiences for promising candidates,
+    and calibration against real outcomes; the gap between predicted and actual results shapes the next
+    dollar, and needed infrastructure connects goals to experiments, live rollouts, customer exposure
+    control, and an audit record of what was tried and why. It models an experiment-orchestrating agent
+    choosing simulation, small live pilot, or scaling; it abstracts away specific team functions, budget
+    constraints, and organizational adoption.'
+  modeling_choices:
+  - The decision maker is an experiment-orchestrating agent or experiment system spending the next unit
+    of effort toward a measurable business goal, matching the essay's change-measure-decide loop.
+  - States are off-target/uncalibrated, promising candidate under live test, and validated outcome, compressing
+    the essay's simulation-to-live-rollout-to-scale pipeline.
+  - Observations are prediction-reality gap, promising unconfirmed signal, and validated goal progress,
+    with optimism-prone overlaps because simulations and small pilots look promising.
+  - Actions are simulate candidates, small live pilot, and scale validated move, matching the essay's
+    simulated-buyer tests, limited live audience, and rollout with decision record.
+  - C strongly values validated progress over promising signals and gaps; D spreads across uncalibrated
+    hypotheses and live candidates; E tilts toward cheap simulation as the low-cost habit.
+  parameter_rationale:
+  - A lets s0 emit promising o1 0.40 and s1 emit promising o1 0.68 with only o2 0.08, while s2 emits o2
+    0.62 with o1 0.28 and o0 0.10; these are authored illustrative priors reflecting optimistic simulation
+    and noisy small live audiences.
+  - B makes simulation from s0 search more broadly (s1 0.64, s0 0.26, s2 0.10) after our v5 refinement,
+    small live pilot convert s1 to s2 (0.60), and scaling hold s2 (0.74) while re-piloting or over-simulating
+    disturbs validated momentum; all are hand-set illustrative values.
+  - C=(-2.10,-0.25,2.30), D=(0.50,0.34,0.16), E=(0.46,0.32,0.22), and horizon 12 are illustrative priors
+    encoding goal-gap penalties, mixed initial uncertainty, and cheap-simulation habit; none are fitted
+    numbers.
+  - The 3x3x3 lens makes the tension between cheap search and calibrated live validation explicit, but
+    it is not an empirical model of marketing lift, churn, or experiment ROI.
+  empirical_anchors:
+  - Gap between simulated and realized experiment outcomes on held-out live tests, calibrating the A o1
+    ambiguity and simulation mechanism.
+  - Number of experiments tried per unit budget and decision latency from goal to rollout, testing the
+    essay's claim that agent loops expand experimentation.
+  - Measured progress toward the business goal against a pre-experiment baseline and control audience,
+    anchoring validated progress.
+  - Share of live experiments preceded by a recorded rationale and calibration-monitoring review, measuring
+    audit and environment-calibration practices.
+  rival_explanations:
+  - Human experimentation teams using standard A/B testing and analytics may achieve the same loop without
+    agent orchestration, with the agent mainly lowering execution cost.
+  - Simulations may remain too miscalibrated for business decisions, making live pilots the only trustworthy
+    evidence and invalidating cheap simulation search.
+  - Organizational decision rights and incentives, rather than better experimentation tooling, may limit
+    whether teams try more ideas or act on measured gaps.
+  policy_reading: The model recommends spending effort on simulation when the goal is off-target and candidates
+    are uncalibrated, moving to a small live pilot once a promising candidate emerges under test, and
+    scaling with a recorded decision once progress is validated; it warns that re-piloting validated moves
+    or over-simulating exposes customers and delays progress. This breaks down when simulations are badly
+    miscalibrated, when live tests cannot isolate causal effects, or when customer or regulatory exposure
+    limits safe experimentation.
+  revision_conditions:
+  - If calibration studies show simulated buyer tests poorly predict live outcomes, lower simulation informativeness
+    and strengthen the live-pilot requirement.
+  - If large live pilots rather than small pilots drive most validated learning, revise the B transition
+    for u1 and the distinction between s1 and s2.
+  - If audit trails materially improve later decisions beyond the calibration mechanism, add a memory-like
+    state or revise C to value record-keeping.

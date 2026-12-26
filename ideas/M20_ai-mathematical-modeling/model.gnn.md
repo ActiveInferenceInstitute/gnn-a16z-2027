@@ -51,14 +51,14 @@ u>s_prime
 # o[1]=partial promise, o[2]=tractable and sharp; columns are s[0]=ill-posed/bloated,
 # s[1]=promising candidate, s[2]=balanced model; every column sums to 1.
 # Asymmetric confusions: from s0 a bloated or ill-posed formulation can look
-# tractable and sharp on a toy case (0.18) or partially promising (0.28); from s1 a
-# promising candidate can read as tractable and sharp (0.30) or intractable (0.22);
+# tractable and sharp on a toy case (0.20) or partially promising (0.28); from s1 a
+# promising candidate can read as tractable and sharp (0.30) or intractable (0.24);
 # from s2 a balanced model still reads as partial promise under stress tests or
-# neglected second-order detail (0.28) and occasionally intractable (0.12).
+# neglected second-order detail (0.28) and occasionally intractable (0.10).
 A={
-  (0.54, 0.22, 0.12),
-  (0.28, 0.48, 0.28),
-  (0.18, 0.30, 0.60)
+  (0.52, 0.24, 0.10),
+  (0.28, 0.46, 0.28),
+  (0.20, 0.30, 0.62)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -164,7 +164,7 @@ gamma: 16.0
 
 ## Footer
 
-Model-Formulation Search Loop v4 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M20 (Tim Roughgarden: "AI-assisted mathematical modeling").
+Model-Formulation Search Loop v5 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M20 (Tim Roughgarden: "AI-assisted mathematical modeling").
 Redesigned A/B/C/D/E with toy-case tractability false positives and trial-and-error transition mechanisms.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 

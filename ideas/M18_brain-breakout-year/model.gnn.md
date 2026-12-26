@@ -65,24 +65,24 @@ A={
 # rows are next states s'[0..2] and columns are previous states s[0..2]; every
 # column sums to 1.
 # Slice u[0]=advance brain-delivery medicine: opens s0 toward s1 0.72 (s0 0.14,
-#   s2 0.14); from s1 advances a subset to s2 0.52 while slowing (s1 0.38, s0 0.08);
-#   from s2 fails to hold broad scale (s2 0.34, s1 0.54, s0 0.14) because delivery
+#   s2 0.14); from s1 advances a subset to s2 0.56 while slowing (s1 0.36, s0 0.08);
+#   from s2 fails to hold broad scale (s2 0.30, s1 0.56, s0 0.14) because delivery
 #   is disease-specific and needs repeat dosing.
-# Slice u[1]=advance invasive BCI implants: risky from s0 (s0 0.64, s1 0.26,
-#   s2 0.10); from s1 converts strongly to s2 0.76 through chronic human implants
-#   and high-resolution brain data; from s2 sustains only partly (s2 0.46, s1 0.32,
-#   s0 0.22) under surgical and reliability risk.
+# Slice u[1]=advance invasive BCI implants: surgical and reliability risk from s0
+#   (s0 0.68, s1 0.24, s2 0.08); from s1 converts strongly to s2 0.76 through
+#   chronic human implants and high-resolution brain data; from s2 sustains only
+#   partly (s2 0.46, s1 0.32, s0 0.22).
 # Slice u[2]=advance noninvasive interfaces: slow and skeptical from s0 (s0 0.48,
 #   s1 0.42, s2 0.10); from s1 scaling laws and better AI decoding lift it to
 #   s2 0.54 (s1 0.38, s0 0.08); from s2 sustains consumer adoption and silent-speech
 #   scale with s2 0.52, s1 0.40, s0 0.08, leaving room for modality switching.
 B={
   ( (0.14, 0.08, 0.14),
-    (0.72, 0.38, 0.52),
-    (0.14, 0.54, 0.34) ),
-  ( (0.64, 0.04, 0.22),
-    (0.26, 0.20, 0.32),
-    (0.10, 0.76, 0.46) ),
+    (0.72, 0.36, 0.56),
+    (0.14, 0.56, 0.30) ),
+  ( (0.68, 0.04, 0.22),
+    (0.24, 0.20, 0.32),
+    (0.08, 0.76, 0.46) ),
   ( (0.48, 0.08, 0.08),
     (0.42, 0.38, 0.40),
     (0.10, 0.54, 0.52) )
@@ -165,7 +165,7 @@ gamma: 16.0
 
 ## Footer
 
-Brain-Interface Translation Cycle v4 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M18 (Zak Doric: "The brain’s breakout year").
+Brain-Interface Translation Cycle v5 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M18 (Zak Doric: "The brain’s breakout year").
 Redesigned A/B/C/D/E with modality-specific transition mechanisms and asymmetric observation confusions.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 

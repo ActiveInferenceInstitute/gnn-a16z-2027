@@ -14,7 +14,7 @@ Spec-Led Verification Workflow
 
 ## ModelAnnotation
 
-This workflow model formalizes the verification thesis in "AI-native programming changes how we design and verify software (but leave more room for human programmers)". A software team lead chooses how a component is specified, implemented, and verified in an AI-native workflow whose hidden posture is unverified AI-generated code (s[0]), a machine-checked implementation (s[1]), or a reviewed reusable specification serving as ground truth (s[2]). Observations are a bug or spec gap (o[0]), a proof check succeeding (o[1]), and a spec adopted and reviewed (o[2]); a weak AI-generated proof harness can falsely pass on unverified code, a checked implementation can still harbor spec or integration bugs, and a reviewed spec naturally produces many passing proof checks downstream. With C = (-2.9, 0.4, 2.5), a reviewed reusable spec above a passing proof above a bug or gap, the actions are reuse and prove open-source fragments (u[0]), generate an implementation and machine-checkable proof (u[1]), and author and gatekeep a reusable specification (u[2]). The prior D = (0.62, 0.23, 0.15) starts mostly in unverified AI-slop territory, and the habit prior E = (0.24, 0.52, 0.24) reflects a team's reflex to ask AI for another implementation-plus-proof; the model is hand-authored and illustrative, not a forecast.
+This workflow model formalizes the AI-native verification thesis in "AI-native programming changes how we design and verify software (but leave more room for human programmers)". A software team lead chooses how a component is specified, implemented, reused, and verified while its hidden posture is unverified AI-generated code (s[0]), a machine-checked implementation (s[1]), or a reviewed reusable specification serving as ground truth (s[2]). Observations are a bug or spec gap (o[0]), a proof check succeeding (o[1]), and a spec adopted and reviewed (o[2]); shallow proof harnesses can pass on unverified code (0.16), checked implementations still expose spec gaps (0.20), and reviewed specs discharge many downstream proofs (0.36). With C = (-2.9, 0.4, 2.5), generation-plus-proof is the fast exit from unverified code (s0->s1 = 0.68) but churns checked code (s1->s0 = 0.34), reuse-and-prove fragments consolidates checked implementations (s1->s1 = 0.58, s1->s2 = 0.30) while over-reuse erodes a reviewed spec (s2->s0 = 0.18), and spec authoring sustains reviewed specs (s2->s2 = 0.64) while risking spec drift from unverified code (s0->s0 = 0.58). The prior D = (0.62, 0.23, 0.15) starts mostly in unverified code and E = (0.24, 0.52, 0.24) reflects an AI-generation reflex; the model is illustrative, not a forecast.
 
 ## StateSpaceBlock
 
@@ -56,12 +56,12 @@ u>s_prime
 # Confusions: unverified AI code can pass a shallow or auto-generated proof
 # check (o[1]|s0 = 0.16) and carry plausible docs (o[2]|s0 = 0.04); a checked
 # implementation still exposes spec or integration gaps (o[0]|s1 = 0.20); a
-# reviewed reusable spec discharges many downstream proofs (o[1]|s2 = 0.34)
+# reviewed reusable spec discharges many downstream proofs (o[1]|s2 = 0.36)
 # while human review can still uncover gaps (o[0]|s2 = 0.14).
 A={
-  (0.80, 0.20, 0.14),
-  (0.16, 0.72, 0.34),
-  (0.04, 0.08, 0.52)
+  (0.8, 0.2, 0.14),
+  (0.16, 0.72, 0.36),
+  (0.04, 0.08, 0.5)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -78,22 +78,22 @@ A={
 # churns a checked implementation (s1->s0 = 0.34, s1->s1 = 0.46,
 # s1->s2 = 0.20); from a reviewed spec it produces checked code while leaving
 # the spec in place (s2->s1 = 0.44, s2->s2 = 0.46, s2->s0 = 0.10).
-# Action u[2]=author and gatekeep reusable spec: spec-writing without an
-# implementation risks spec drift from intent (s0->s0 = 0.54, s0->s2 = 0.28,
-# s0->s1 = 0.18); reviewing checked code yields a spec but with spec-bug
+# Action u[2]=author and gatekeep reusable spec: heuristic spec-writing without
+# an implementation risks spec drift from intent (s0->s0 = 0.58, s0->s2 = 0.26,
+# s0->s1 = 0.16); reviewing checked code yields a spec but with spec-bug
 # regression risk (s1->s2 = 0.34, s1->s0 = 0.36, s1->s1 = 0.30); maintaining and
 # gatekeeping sustains a reviewed reusable spec (s2->s2 = 0.64, s2->s1 = 0.24,
 # s2->s0 = 0.12).
 B={
-  ( (0.48, 0.12, 0.18),
-    (0.40, 0.58, 0.34),
-    (0.12, 0.30, 0.48) ),
-  ( (0.22, 0.34, 0.10),
+  (     (0.48, 0.12, 0.18),
+    (0.4, 0.58, 0.34),
+    (0.12, 0.3, 0.48) ),
+  (     (0.22, 0.34, 0.1),
     (0.68, 0.46, 0.44),
-    (0.10, 0.20, 0.46) ),
-  ( (0.54, 0.36, 0.12),
-    (0.18, 0.30, 0.24),
-    (0.28, 0.34, 0.64) )
+    (0.1, 0.2, 0.46) ),
+  (     (0.58, 0.36, 0.12),
+    (0.16, 0.3, 0.24),
+    (0.26, 0.34, 0.64) )
 }
 
 # C: log preferences favor a reviewed reusable specification: o[0] bug/spec gap
@@ -112,9 +112,8 @@ E={(0.24, 0.52, 0.24)}
 
 # Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
 # with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over
-# o[0]=bug or spec gap, o[1]=proof check succeeds, o[2]=spec adopted and
-# reviewed, for s[0]=unverified AI code, s[1]=machine-checked implementation,
-# s[2]=reviewed reusable specification.
+# observations [o0=bug or spec gap, o1=proof check succeeds, o2=spec adopted and reviewed]
+# for hidden states [s0=unverified AI-generated code, s1=machine-checked implementation, s2=reviewed reusable specification].
 # Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and
 # q(o|u) = sum_s' A[o,s'] q(s'|u).
 # Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].
@@ -172,7 +171,7 @@ gamma: 16.0
 
 ## Footer
 
-Spec-Led Verification Workflow v1.3 (v4 model redesign) - GNN representation of a16z Big Ideas 2027 idea M27 (Joachim Neu: "AI-native programming changes how we design and verify software (but leave more room for human programmers)").
+Spec-Led Verification Workflow v1.5 (v5 scholarship enrichment) - GNN representation of a16z Big Ideas 2027 idea M27 (Joachim Neu: "AI-native programming changes how we design and verify software (but leave more room for human programmers)").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

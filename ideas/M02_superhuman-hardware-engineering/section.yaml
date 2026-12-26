@@ -56,16 +56,16 @@ gnn_model:
   - index: 2
     name: Tight atoms-in-the-loop cycle
     meaning: Simulation, manufacturing capacity, and process-knowledge pipelines make design-build-test-iterate
-      fast, repeatable, and grounded in atoms.
+      fast, repeatable, and grounded in atoms; tight feedback is strong (o2 0.62) but not noiseless.
   observations:
   - index: 0
     name: Lossy physical feedback
     meaning: Sparse, slow, or non-uniform measurements and vendor friction; most likely at s0 (0.68) but
-      also common at s1 (0.36) when tests are late or fail.
+      also common at s1 (0.36) when tests are late or fail, and still emitted at s2 (0.10).
   - index: 1
     name: Partial loop closure
-    meaning: Some test measurements or supply signals feed back into design; s1 emits it 0.56 while
-      decoupled s0 emits it 0.24 and tight s2 emits it 0.28.
+    meaning: Some test measurements or supply signals feed back into design; s1 emits it 0.56 while decoupled
+      s0 emits it 0.24 and tight s2 emits it 0.28.
   - index: 2
     name: Tight physical feedback
     meaning: Fast, rich build-measure-test feedback and reusable process knowledge; strongest at s2 (0.62)
@@ -73,56 +73,60 @@ gnn_model:
   actions:
   - index: 0
     name: Improve simulation and world models
-    meaning: Invest in better digital simulation of physical behavior; cheap but bits-only from s0, a
-      calibrated amplifier of existing physical evidence from s1, and a drift from atoms if overused at
-      s2.
+    meaning: Invest in better digital simulation of physical behavior; cheap but bits-only from s0 (stays
+      decoupled 0.76), a calibrated amplifier of existing physical evidence from s1 (tightens to s2 0.56),
+      and a drift from atoms if overused at s2.
   - index: 1
     name: Build physical test pipeline
     meaning: Procure parts, build assemblies, and instrument tests to read real-world measurements back
-      into the computer faster; the route that puts atoms in the loop from s0.
+      into the computer faster; the route that puts atoms in the loop from s0 (s1 0.50).
   - index: 2
     name: Codify process knowledge and supply capacity
     meaning: Capture master-technician process knowledge in data pipelines and expand manufacturing and
-      supply-chain capacity; premature without a loop, converts partial closure into repeatable capacity,
-      and holds a tight cycle.
+      supply-chain capacity; premature without a loop (s0 0.82), converts partial closure into repeatable
+      capacity, and holds a tight cycle (s2 0.60).
   preference: C = (-1.80, 0.05, 1.70) ranks o2 (tight physical feedback) above o1 (partial loop closure)
     above o0 (lossy physical feedback), so pragmatic value rewards a genuinely closed atoms-in-the-loop
     cycle rather than fast digital iteration alone.
   dynamics: B encodes a non-monotone atoms-in-the-loop mechanism. Simulation u0 from s0 leaves the studio
-    decoupled (s0 0.76, s1 0.18, s2 0.06), from s1 amplifies physical evidence to tighten the loop (s2
-    0.52, s1 0.40), and at s2 over-simulation drifts back toward atoms (s2 0.40, s1 0.44, s0 0.16). Physical
-    test pipeline u1 puts atoms in the loop from s0 (s1 0.50, s2 0.10, s0 0.40), adds evidence from s1
-    (s2 0.44, s1 0.42), and holds s2 0.56 with build variance (s1 0.34). Codification/supply u2 is premature
-    from s0 (s0 0.82), captures knowledge and capacity from s1 (s2 0.48, s1 0.46), and holds the tight
-    cycle at s2 (s2 0.60, s1 0.32).
+    decoupled (s0 0.76, s1 0.18, s2 0.06); from s1 the v5-refined calibrated simulation amplifies existing
+    physical evidence more strongly and tightens the loop (s2 0.56, s1 0.38, s0 0.06); at s2 over-simulation
+    without new atoms drifts back toward partial closure (s2 0.40, s1 0.44, s0 0.16). Physical test pipeline
+    u1 puts atoms in the loop from s0 (s1 0.50, s2 0.10, s0 0.40), adds evidence from s1 (s2 0.44, s1
+    0.42), and holds s2 0.56 with build variance (s1 0.34). Codification/supply u2 is premature from s0
+    (s0 0.82), captures knowledge and capacity from s1 (s2 0.48, s1 0.46), and holds the tight cycle at
+    s2 (s2 0.60, s1 0.32).
   prior: D = (0.70, 0.22, 0.08) starts mostly decoupled from atoms because frontier design tools are strong
     while physical feedback is the lossy bottleneck, while retaining enough uncertainty about partial
     closure for observations to redirect investment.
-  key_tradeoff: Paying for a physical test pipeline to put atoms in the loop, using simulation to amplify
-    existing physical evidence from partial closure, and codifying process knowledge and supply capacity
-    only when a loop exists; simulation overuse at maturity drifts away from atoms.
+  key_tradeoff: Paying for a physical test pipeline to put atoms in the loop, using calibrated simulation
+    to amplify existing physical evidence from partial closure, and codifying process knowledge and supply
+    capacity only when a loop exists; bits-only simulation from s0 remains decoupled and over-simulation
+    at maturity drifts away from atoms.
   horizon: 14
 active_inference:
   inference_problem: 'The studio lead cannot directly see how tightly the design-build-test loop is closed:
     physical feedback arrives late, sparsely, and non-uniformly, and partial closure at s1 emits o1 0.56
-    while still leaking to o0 (0.36) and o2 (0.08); s0 emits partial closure 0.24 and s2 emits it 0.28 as
-    well. The loop state must be inferred from repeated build/test and supply readouts.'
-  epistemic_value: Simulation from partial closure spreads predicted outcomes across all three loop states,
-    making its result informative about whether physical evidence is calibrated; the physical test pipeline
-    from decoupled s0 reveals whether atoms actually enter the loop. Exact IG, EU, neg-EFE, and t=0/t=1
-    worked values are generated from the committed matrices in evidence/worked_examples/M02.json and evidence,
-    not hard-coded here.
+    while still leaking to o0 (0.36) and o2 (0.08); s0 emits partial closure 0.24 and s2 emits it 0.28
+    while tight s2 emits o2 only 0.62 with o1 0.28 and o0 0.10. The loop state must be inferred from repeated
+    build/test and supply readouts.'
+  epistemic_value: Calibrated simulation from partial closure spreads predicted outcomes across all three
+    loop states, making its result informative about whether physical evidence is calibrated, while the
+    physical test pipeline from decoupled s0 reveals whether atoms actually enter the loop. Exact IG,
+    EU, neg-EFE, and t=0/t=1 worked values are generated from the committed matrices in evidence/worked_examples/M02.json
+    and evidence, not hard-coded here.
   pragmatic_value: C = (-1.80, 0.05, 1.70) prefers tight physical feedback to partial closure to lossy
     feedback. The transition design makes the physical test pipeline the expected-utility leader from
-    pure s0, calibrated simulation from partial s1, and codification/supply capacity from tight s2; exact
-    numeric decompositions are generated in evidence/worked_examples/M02.json and evidence.
+    pure s0, calibrated simulation from partial s1 (s2 0.56 after the v5 refinement), and codification/supply
+    capacity from tight s2; exact numeric decompositions are generated in evidence/worked_examples/M02.json
+    and evidence.
   policy_reading: 'Intended behavior is a loop-closure ladder with drift: test pipeline when decoupled,
-    calibrated simulation when partially closed, and codify/supply capacity when tight. Because simulation
-    drifts from atoms at s2 and partial closure is observationally ambiguous, the policy should switch
-    as physical readouts change belief. On seed 0 the rollout exercises all three actions; when the true
-    state starts at mature s2, u2 can still remain selected for almost the whole horizon in some seeds,
-    a residual multi-seed limitation left for integration tuning. Exact traces and metrics are generated
-    in evidence; this is illustrative, not a forecast.'
+    calibrated simulation when partially closed, and codify/supply capacity when tight. Because calibrated
+    simulation now amplifies partial closure more strongly, the policy should move from physical testing
+    to simulation at partial closure and to codification at tight closure as readouts change belief. The
+    default seed-0 rollout exercises all three actions, and all five seeds 0-4 pass the recorded thresholds
+    with single-action share at or below 0.714; exact traces and metrics are generated in evidence, not
+    hand-coded here.'
 interoperability:
   consumes:
   - port: design_candidate_signal
@@ -165,6 +169,69 @@ assumptions_and_limits:
   confusable.
 - Matrix entries and the 14-step horizon are illustrative priors chosen to encode the essay's qualitative
   claims, not estimates fitted to manufacturing or test data.
-- This v4.0.0 redesign makes readouts and transitions idea-specific; seed 0 passes the recorded thresholds
-  using all three actions, but a seed starting at mature s2 can still lock onto codification u2 and exceed
-  the 0.80 single-action share, so multi-seed remediation remains for the integration lane.
+- This v5.0.0 scholarship-enrichment pass strengthens calibrated simulation from partial closure and documents
+  its rationale; all seeds 0-4 pass the recorded criteria, though belief entropy can rise on some seeds
+  and the model remains illustrative.
+scholarship:
+  source_grounding: 'Formalizes Christian Keil''s claim that frontier models make hardware design easier
+    but the binding constraint is the lossy bits-to-atoms interface: procuring compatible parts, manufacturing
+    custom components, assembling complex systems, navigating vendors at scale, and reading sparse, expensive,
+    non-uniform, time-delayed or qualitative physical measurements back into computers. It models a studio
+    lead choosing simulation/world models, a physical test pipeline, or process-knowledge and supply-chain
+    codification; it abstracts away specific vendor networks, part lead times, technician training, and
+    product-market fit.'
+  modeling_choices:
+  - The decision maker is a hardware studio engineering lead allocating the next iteration across digital
+    simulation, physical test infrastructure, and process codification, matching the essay's design-build-test-iterate
+    loop.
+  - States compress loop closure into decoupled design, partial closure, and tight atoms-in-the-loop cycle,
+    capturing the essay's claim that design alone is insufficient without physical feedback.
+  - Observations are lossy feedback, partial closure, and tight feedback, deliberately overlapping because
+    sparse tests and first-build successes make partial closure hard to read.
+  - Actions are simulation/world models, physical test pipeline, and process-knowledge/supply capacity
+    because these are the three levers the essay names for tightening the loop.
+  - C rewards tight physical feedback over partial closure and lossy feedback, D starts mostly decoupled
+    because design tools are strong, and E tilts toward simulation because it is the cheapest familiar
+    habit.
+  parameter_rationale:
+  - A sets s1 to emit o1 0.56 with o0 0.36 and o2 0.08, s2 to emit o2 0.62 with o1 0.28 and o0 0.10, and
+    s0 to emit o0 0.68 with o1 0.24; these asymmetric confusions are authored illustrative priors, not
+    fitted frequencies.
+  - B makes calibrated simulation from partial closure convert strongly to tight closure (s2 0.56, s1
+    0.38) while simulation from decoupled s0 stays decoupled (s0 0.76), and it makes physical testing
+    the s0-entry route (s1 0.50) with build-variance slips at s2; all values are hand-set illustrative
+    priors.
+  - Codification/supply capacity u2 holds tight closure at s2 (0.60) while remaining premature at s0 (0.82);
+    C=(-1.80,0.05,1.70), D=(0.70,0.22,0.08), E=(0.45,0.33,0.22), and horizon 14 are hand-authored illustrative
+    priors, never fitted numbers.
+  - The 3x3x3 lens usefully makes the loop's digital-vs-physical coupling explicit, but it is a coarse
+    qualitative architecture rather than a hardware engineering productivity estimate.
+  empirical_anchors:
+  - Iteration cycle time and cost from design edit to verified physical test, which could calibrate the
+    B transitions and horizon.
+  - Share of builds that pass first physical test and rate of test failures returning usable measurement
+    data, which inform A misclassification and u1 transition probabilities.
+  - Coverage of test data and master-technician process knowledge captured in reusable pipelines, which
+    could validate the codification u2 mechanism.
+  - Supplier lead times, compatible-part availability, and custom-component yield measured across builds,
+    anchoring the bits-to-atoms friction assumed in B.
+  rival_explanations:
+  - Tighter design-build-test loops may come mainly from modular off-the-shelf hardware and supplier ecosystems
+    rather than in-studio test pipelines or codified technician knowledge.
+  - Simulation may substitute for physical testing faster than the model allows, especially where physics
+    models are mature and physical variance is small.
+  - Organizational integration (vendor management, procurement, cross-functional teams) rather than technical
+    loop closure may be the true bottleneck.
+  policy_reading: The model recommends investing in a physical test pipeline when the studio is decoupled
+    from atoms, using calibrated simulation to amplify existing physical evidence when partial closure
+    exists, and codifying process knowledge and supply capacity when the loop is tight; it also warns
+    that over-simulating at maturity drifts away from non-uniform atoms. This breaks down if supplier
+    ecosystems supply test data directly, if a regulatory or safety context demands physical evidence
+    at every step, or if process knowledge resists codification because it is tacit and context-dependent.
+  revision_conditions:
+  - If empirical loop studies show simulation alone reliably closes physical feedback gaps, revise the
+    B simulation-drift and physical-test-entry assumptions.
+  - If partial closure is observationally easy to identify in real test logs, reduce the A overlap between
+    o0, o1, and o2.
+  - If supply-chain capacity is the dominant bottleneck across many hardware sectors, reweight or split
+    u2 and revise the D prior.

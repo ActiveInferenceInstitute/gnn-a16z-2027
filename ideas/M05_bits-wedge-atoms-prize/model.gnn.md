@@ -14,7 +14,7 @@ Bits-to-Atoms Crossing
 
 ## ModelAnnotation
 
-A software-native founder in a niche vertical chooses the next crossing step: deepen the bits operating system (u0), deploy AI glasses and teleoperation at partial autonomy (u1), or deploy an owned autonomous machine fleet (u2). Hidden states are s0 a bits-only wedge with software ownership and trust, s1 an assisted atoms deployment using glasses and teleoperation, and s2 owned autonomous operations. Observations are noisy crossing readouts: o0 bits-only traction, o1 partial-autonomy atoms, and o2 autonomous physical work, where s1 leaks to bits-only-looking o0 because humans still do the physical work and s2 still emits o1 for edge-case teleoperation. Preferences C = (-1.10, 0.15, 1.25) rank o2 above o1 above o0; prior D = (0.66, 0.25, 0.09) starts mostly in the bits-only wedge, and habit E = (0.48, 0.30, 0.22) reflects a software team's bias toward its native bits stack. Transitions are rotated: glasses and teleoperation u1 open the wedge from s0, the autonomous fleet u2 converts assisted deployment from s1 into owned operations, and the bits OS u0 becomes the orchestration control plane that holds autonomy at s2; premature fleet deployment stalls at s0. This is an illustrative 3x3x3 categorical POMDP, not an empirical startup-outcome model.
+A software-native founder in a niche vertical chooses the next crossing step: deepen the bits operating system (u0), deploy AI glasses and teleoperation at partial autonomy (u1), or deploy an owned autonomous machine fleet (u2). Hidden states are s0 a bits-only wedge with software ownership and trust, s1 an assisted atoms deployment using glasses and teleoperation, and s2 owned autonomous operations. Observations are noisy crossing readouts: o0 bits-only traction, o1 partial-autonomy atoms, and o2 autonomous physical work, where s1 leaks to bits-only-looking o0 because humans still do the physical work and s2 still emits o1 for edge-case teleoperation. Preferences C = (-1.10, 0.15, 1.25) rank o2 above o1 above o0; prior D = (0.66, 0.25, 0.09) starts mostly in the bits-only wedge, and habit E = (0.48, 0.30, 0.22) reflects a software team's bias toward its native bits stack. Transitions are rotated: glasses and teleoperation u1 open the wedge from s0 and convert more strongly from assisted deployment to owned operations as weekly footage and teleoperation data accumulate, the autonomous fleet u2 converts assisted deployment from s1 into owned operations, and the bits OS u0 becomes the orchestration control plane that holds autonomy at s2; premature fleet deployment stalls at s0. This is an illustrative 3x3x3 categorical POMDP, not an empirical startup-outcome model.
 
 ## StateSpaceBlock
 
@@ -68,9 +68,9 @@ A={
 #   atoms (s1 0.64, s2 0.22, s0 0.14); at s2 it is the control plane that holds
 #   owned autonomy best (s2 0.76, s1 0.20, s0 0.04).
 # Action u[1] = deploy glasses and teleoperation: the crossing wedge from s0
-#   (s1 0.58, s0 0.34, s2 0.08); from s1 weekly footage improves autonomy
-#   (s2 0.46, s1 0.46, s0 0.08); at s2 teleoperation tapers to edge cases
-#   (s2 0.56, s1 0.38, s0 0.06).
+#   (s1 0.58, s0 0.34, s2 0.08); from s1 weekly footage and teleoperation data
+#   accelerate the conversion to owned autonomy (s2 0.50, s1 0.42, s0 0.08); at
+#   s2 teleoperation tapers to edge cases (s2 0.56, s1 0.38, s0 0.06).
 # Action u[2] = deploy an autonomous machine fleet: premature from bits-only
 #   (s0 0.76, s1 0.18, s2 0.06); from s1 it converts assisted data into owned
 #   operations (s2 0.62, s1 0.32, s0 0.06); at s2 fleet expansion carries
@@ -81,8 +81,8 @@ B={
     (0.16, 0.64, 0.20),
     (0.04, 0.22, 0.76) ),
   ( (0.34, 0.08, 0.06),
-    (0.58, 0.46, 0.38),
-    (0.08, 0.46, 0.56) ),
+    (0.58, 0.42, 0.38),
+    (0.08, 0.50, 0.56) ),
   ( (0.76, 0.06, 0.08),
     (0.18, 0.32, 0.24),
     (0.06, 0.62, 0.68) )
@@ -112,10 +112,11 @@ E={(0.48, 0.30, 0.22)}
 #
 # 1. Prediction under action u:
 #    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
-#    Glasses/teleoperation u1 is the route out of the bits-only wedge, the
-#    autonomous fleet u2 converts assisted deployment into owned operations, and
-#    bits-OS work u0 holds autonomy as an orchestration layer while remaining
-#    sticky in s0 and premature fleet deployment stalls in s0.
+#    Glasses/teleoperation u1 is the route out of the bits-only wedge and, once
+#    footage accumulates, the stronger converter from assisted deployment to
+#    owned autonomy; the autonomous fleet u2 also converts assisted deployment
+#    into owned operations, and bits-OS work u0 holds autonomy as an orchestration
+#    layer while remaining sticky in s0 and premature fleet deployment stalls in s0.
 #
 # 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
 #    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
@@ -179,8 +180,8 @@ num_timesteps: 18
 
 ## Footer
 
-Bits-to-Atoms Crossing v4 - GNN representation of a16z Big Ideas 2027 idea M05 (Troy Kirwin, Speedrun: "Bits are the wedge, atoms are the prize").
-v4.0.0 redesign: video-asymmetric crossing observations, rotated glasses/teleop-fleet-bitsOS transition geometry, re-scaled preferences and software habit, and regenerated worked-example pointers.
+Bits-to-Atoms Crossing v5 - GNN representation of a16z Big Ideas 2027 idea M05 (Troy Kirwin, Speedrun: "Bits are the wedge, atoms are the prize").
+v5.0.0 scholarship enrichment: weekly glasses/teleoperation footage now strengthens the assisted-to-autonomous conversion, reflecting the essay's claim that every hour of frontline footage trains the eventual robot.
 Illustrative 3x3x3 categorical POMDP; not an empirical startup-outcome model.
 
 ## Signature

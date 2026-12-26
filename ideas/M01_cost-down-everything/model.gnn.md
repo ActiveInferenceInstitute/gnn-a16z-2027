@@ -14,7 +14,7 @@ Cost-Down Learning Curve
 
 ## ModelAnnotation
 
-A hardware program lead chooses the next industrialization move in a cost-down program: pilot a small batch (u0), commit production volume (u1), or verticalize and automate (u2). Hidden states are s0 early-and-expensive with an unproven learning rate, s1 learning-rate-proven volume scaling, and s2 a mature low-cost equilibrium. Observations are noisy cost-trajectory readouts where o0 signals high cost pressure, o1 an emerging cost decline, and o2 a low-cost equilibrium; o1 is deliberately ambiguous because supplier or product-mix effects can mimic a decline at s0 and pricing noise can produce o1 at s2. Preferences C = (-2.30, -0.15, 2.20) rank o2 above o1 above o0; prior D = (0.58, 0.28, 0.14) starts mostly early-and-expensive, and habit E = (0.34, 0.42, 0.24) tilts toward committing volume. Transitions encode the essay's asymmetry: a cheap pilot proves the learning rate from s0, volume commitment carries s1 into s2 while failing expensively if locked into an unproven design at s0, and automation resolves the cost floor at s2 while premature automation strands capital at s0. This is an illustrative 3x3x3 categorical POMDP, not an empirical cost model or forecast for any hardware category.
+A hardware program lead chooses the next industrialization move in a cost-down program: pilot a small batch (u0), commit production volume (u1), or verticalize and automate (u2). Hidden states are s0 early-and-expensive with an unproven learning rate, s1 learning-rate-proven volume scaling, and s2 a mature low-cost equilibrium. Observations are noisy cost-trajectory readouts where o0 signals high cost pressure, o1 an emerging cost decline, and o2 a low-cost equilibrium; o1 is deliberately ambiguous because supplier or product-mix effects can mimic a decline at s0 and pricing noise can produce o1 at s2. Preferences C = (-2.30, -0.15, 2.20) rank o2 above o1 above o0; prior D = (0.58, 0.28, 0.14) starts mostly early-and-expensive, and habit E = (0.34, 0.42, 0.24) tilts toward committing volume. Transitions encode the essay's asymmetry: a cheap pilot proves the learning rate from s0, repeated pilots without volume commitment erode scaling and mature equilibrium, volume commitment carries s1 into s2 while failing expensively if locked into an unproven design at s0, and automation resolves the cost floor at s2 while premature automation strands capital at s0. This is an illustrative 3x3x3 categorical POMDP, not an empirical cost model or forecast for any hardware category.
 
 ## StateSpaceBlock
 
@@ -67,8 +67,8 @@ A={
 # column sums to 1.
 # Action u[0] = pilot small batch: cheap proof of the learning rate. From s0 it
 #   moves to s1 with 0.48 (stays s0 0.42, s2 0.10); from s1 repeated pilots
-#   divert volume and mostly hold s1 (0.56) with some erosion to s0 (0.18); at s2
-#   low-volume tinkering preserves s2 only 0.58 (s1 0.36, s0 0.06).
+#   without volume commitment erode scaling (s1 0.52, s0 0.22, s2 0.26); at s2
+#   low-volume tinkering erodes equilibrium (s2 0.56, s1 0.38, s0 0.06).
 # Action u[1] = commit volume: capital-heavy bet on the learning curve. From s0
 #   premature commitment mostly locks capital into s0 (0.58) with 0.34 to s1 and
 #   0.08 to s2; from s1 it carries scaling into s2 with 0.52 (s1 0.36, s0 0.12);
@@ -79,9 +79,9 @@ A={
 #   and holds equilibrium with 0.78 (s1 0.18, s0 0.04).
 # Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
 B={
-  ( (0.42, 0.18, 0.06),
-    (0.48, 0.56, 0.36),
-    (0.10, 0.26, 0.58) ),
+  ( (0.42, 0.22, 0.06),
+    (0.48, 0.52, 0.38),
+    (0.10, 0.26, 0.56) ),
   ( (0.58, 0.12, 0.06),
     (0.34, 0.36, 0.26),
     (0.08, 0.52, 0.68) ),
@@ -115,10 +115,11 @@ E={(0.34, 0.42, 0.24)}
 #
 # 1. Prediction under action u:
 #    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
-#    B makes the pilot a cheap proof step out of s0, volume commitment the scaling
-#    engine from s1, and automation the consolidation lever at s2, with premature
-#    commitment or automation locking capital in s0 and a visible o1 decline
-#    requiring confirmation because A lets s0/s1/s2 all emit it.
+#    B makes the pilot a cheap proof step out of s0 but erodes scale when repeated
+#    without volume commitment, volume commitment the scaling engine from s1, and
+#    automation the consolidation lever at s2, with premature commitment or
+#    automation locking capital in s0 and a visible o1 decline requiring
+#    confirmation because A lets s0/s1/s2 all emit it.
 #
 # 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
 #    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
@@ -183,8 +184,8 @@ num_timesteps: 12
 
 ## Footer
 
-Cost-Down Learning Curve v4 - GNN representation of a16z Big Ideas 2027 idea M01 (Jess Leão, American Dynamism: "Cost down everything").
-v4.0.0 redesign: ambiguous cost-decline observation model, distinct pilot/volume/automation transition mechanisms, re-scaled preferences and habit prior, and regenerated worked-example pointers.
+Cost-Down Learning Curve v5 - GNN representation of a16z Big Ideas 2027 idea M01 (Jess Leão, American Dynamism: "Cost down everything").
+v5.0.0 scholarship enrichment: repeated pilots without volume now explicitly erode scaling and mature equilibrium, matching the essay's emphasis that volume commitment makes the learning curve work.
 Illustrative 3x3x3 categorical POMDP; not an empirical cost model or forecast.
 
 ## Signature

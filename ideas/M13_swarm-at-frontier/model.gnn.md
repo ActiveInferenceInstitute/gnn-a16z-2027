@@ -14,7 +14,7 @@ Frontier-Task Swarm Allocator
 
 ## ModelAnnotation
 
-A categorical Active Inference model of Andrew Tretyakov's frontier-swarm thesis, in which the decision maker is an engineering lead or orchestrator deciding how many agents to assign to a task. Hidden state s[0] is a routine task within reliable single-agent capability, s[1] is a near-frontier task at the edge of a single agent, and s[2] is a frontier task beyond single-agent reach; observations o[0] are clean single-agent success, o[1] are partial progress or small-team gain, and o[2] are repeated single-agent failure. Actions u[0] assign a single agent, u[1] a small coordinated swarm, and u[2] a large coordinated swarm. Progress signals are noisy: a capable single agent sometimes solves near-frontier or even frontier work cleanly, while partial progress appears across all difficulty levels and over-provisioning a large swarm on routine work creates coordination churn that makes the task look harder. The log-preference vector C = (2.1, 0.75, -1.65) favors clean resolution over partial progress and penalizes repeated failure, the prior D = (0.10, 0.16, 0.74) weights frontier work heavily because the allocator is invoked when a swarm deployment is under consideration, and the habit prior E = (0.28, 0.32, 0.40) tilts toward the ambitious large swarm; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A categorical Active Inference model of Andrew Tretyakov's frontier-swarm thesis, in which the decision maker is an engineering lead or orchestrator deciding how many agents to assign to a task. Hidden state s[0] is a routine task within reliable single-agent capability, s[1] is a near-frontier task at the edge of a single agent, and s[2] is a frontier task beyond single-agent reach; observations o[0] are clean single-agent success, o[1] are partial progress or small-team gain, and o[2] are repeated single-agent failure. Actions u[0] assign a single agent, u[1] a small coordinated swarm, and u[2] a large coordinated swarm. Frontier difficulty leaves a sharper repeated-failure signature (o[2] 0.62 in s2) while luck and noisy partial progress still blur the boundary with near-frontier work (o[2] 0.18 and o[0] 0.24 in s1). Progress signals are noisy: a capable single agent sometimes solves near-frontier or even frontier work cleanly, while partial progress appears across all difficulty levels and over-provisioning a large swarm on routine work creates coordination churn that makes the task look harder. The log-preference vector C = (2.1, 0.75, -1.65) favors clean resolution over partial progress and penalizes repeated failure, the prior D = (0.10, 0.16, 0.74) weights frontier work heavily because the allocator is invoked when a swarm deployment is under consideration, and the habit prior E = (0.28, 0.32, 0.40) tilts toward the ambitious large swarm; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -49,14 +49,14 @@ u>s_prime
 
 # A: P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
 # o[0]=clean single-agent success, o[1]=partial progress or small-team gain, o[2]=repeated single-agent failure.
-# A single agent sometimes solves near-frontier work cleanly (o[0] 0.26 in s1) and rarely cracks
-# frontier work by luck (o[0] 0.06 in s2). Partial progress is noisy everywhere (0.23/0.58/0.36),
-# while repeated failure is rare on routine work (0.05) but common at the frontier (0.58) and
-# still possible on near-frontier tasks (0.16).
+# A single agent sometimes solves near-frontier work cleanly (o[0] 0.24 in s1) and rarely cracks
+# frontier work by luck (o[0] 0.06 in s2). Partial progress is noisy everywhere (0.23/0.58/0.32),
+# while repeated failure is rare on routine work (0.05) but common at the frontier (0.62) and
+# still possible on near-frontier tasks (0.18).
 A={
-  (0.72, 0.26, 0.06),
-  (0.23, 0.58, 0.36),
-  (0.05, 0.16, 0.58)
+  (0.72, 0.24, 0.06),
+  (0.23, 0.58, 0.32),
+  (0.05, 0.18, 0.62)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -152,7 +152,7 @@ gamma: 16.0
 
 ## Footer
 
-Frontier-Task Swarm Allocator v4 (redesigned Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M13 (Andrew Tretyakov, Frontier: "A swarm will be useful only at the frontier").
+Frontier-Task Swarm Allocator v5.0.0 (scholarly enriched Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M13 (Andrew Tretyakov, Frontier: "A swarm will be useful only at the frontier").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

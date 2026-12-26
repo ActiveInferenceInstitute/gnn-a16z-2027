@@ -14,7 +14,7 @@ Coordination-Aware Change Agent
 
 ## ModelAnnotation
 
-A compact categorical Active Inference model of Anish Acharya's thesis that human coordination becomes a model capability, in which the decision maker is an enterprise change agent—a model pursuing a long-horizon reorganization—choosing how to enlist humans and diffuse change. Hidden state s[0] is coordination blocked, s[1] is human coordination in progress, and s[2] is coordination unlocked and diffusing; observations o[0] are stalled and misaligned, o[1] is responsive engagement, and o[2] is aligned adoption. Actions u[0] phone the human with authority who can change incentives, comp, or access, u[1] request access and set up meetings with stakeholders, and u[2] parallelize outreach as a tireless swarm across teams. Responsive meetings are deliberately a weak signal that appears in all three states, so the agent cannot treat polite engagement as proof that authority and incentives have shifted; it must infer whether comp-plan or credit conflicts still block change. The log-preference vector C = (-2.2, 0.15, 2.35) orders aligned adoption above responsive engagement above stalled misalignment, the prior D = (0.54, 0.30, 0.16) starts mostly blocked with residual uncertainty, and the habit prior E = (0.36, 0.42, 0.22) over-weights familiar access requests and meetings over swarm diffusion; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A compact categorical Active Inference model of Anish Acharya's thesis that human coordination becomes a model capability, in which the decision maker is an enterprise change agent—a model pursuing a long-horizon reorganization—choosing how to enlist humans and diffuse change. Hidden state s[0] is coordination blocked, s[1] is human coordination in progress, and s[2] is coordination unlocked and diffusing; observations o[0] are stalled and misaligned, o[1] is responsive engagement, and o[2] is aligned adoption. Actions u[0] phone the human with authority who can change incentives, comp, or access, u[1] request access and set up meetings with stakeholders, and u[2] parallelize outreach as a tireless swarm across teams. Responsive meetings are deliberately a weak signal that appears in all three states (o[1] 0.24/0.52/0.22 across s0/s1/s2), and diffusing organizations still produce stalled readouts (o[0] 0.16 in s2) when credit disputes or attention fade reopen conflict, so the agent cannot treat polite engagement or apparent progress as proof that authority and incentives have shifted; it must infer whether comp-plan or credit conflicts still block change. The log-preference vector C = (-2.2, 0.15, 2.35) orders aligned adoption above responsive engagement above stalled misalignment, the prior D = (0.54, 0.30, 0.16) starts mostly blocked with residual uncertainty, and the habit prior E = (0.36, 0.42, 0.22) over-weights familiar access requests and meetings over swarm diffusion; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -49,14 +49,15 @@ u>s_prime
 
 # A: P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
 # o[0]=stalled and misaligned, o[1]=responsive engagement, o[2]=aligned adoption.
-# Responsive engagement is nearly uninformative (0.24/0.52/0.26 across s0/s1/s2):
+# Responsive engagement is nearly uninformative (0.24/0.52/0.22 across s0/s1/s2):
 # polite replies and meetings happen while authority is still blocked and continue during
 # diffusion. Negotiation friction produces stalled readouts in s1 (0.28) and adoption leaks
-# early (0.20), while stalled readouts are rare in s2 (0.04) and aligned adoption rare in s0 (0.04).
+# early (0.20), while diffusing s2 still shows stalled readouts when credit disputes reopen
+# (o[0] 0.16) and aligned adoption remains rare in s0 (0.04).
 A={
-  (0.72, 0.28, 0.10),
-  (0.24, 0.52, 0.26),
-  (0.04, 0.20, 0.64)
+  (0.72, 0.28, 0.16),
+  (0.24, 0.52, 0.22),
+  (0.04, 0.20, 0.62)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -153,7 +154,7 @@ gamma: 16.0
 
 ## Footer
 
-Coordination-Aware Change Agent v4 (redesigned Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M09 (Anish Acharya, Apps: "Human coordination becomes a model capability").
+Coordination-Aware Change Agent v5.0.0 (scholarly enriched Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M09 (Anish Acharya, Apps: "Human coordination becomes a model capability").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

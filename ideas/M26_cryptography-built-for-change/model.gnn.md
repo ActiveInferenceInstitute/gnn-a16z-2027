@@ -14,7 +14,7 @@ Crypto-Agility Upgrade Planner
 
 ## ModelAnnotation
 
-This planning model represents the cryptography-for-change thesis in "Cryptography gets built for change". A cryptography platform owner chooses how to harden a deployed system whose hidden posture is a rigid assumption-bound design (s[0]), a hardened but not agile design (s[1]), or an agile and resilient design with flexible hardware (s[2]). Observations are an assumption under stress (o[0]), a hedge absorbing pressure (o[1]), and a cleanly absorbed upgrade (o[2]); rigid systems can falsely read as hedged in normal operation, hardened software layers can absorb an upgrade while fixed hardware remains rigid, and redundant agile layers can still show hedge-like signals. With C = (-2.4, 0.5, 2.4), clean absorption above hedge above stress, the actions are widen security margins (u[0]), layer defense in depth (u[1]), and build algorithm agility and flexible hardware (u[2]); widening margins hardens rigid designs but can ossify agile ones, layering bridges hardened designs toward resilience, and hardware agility carries migration disruption and is the sustainer once agile. The prior D = (0.64, 0.24, 0.12) starts mostly in the rigid design left alone for decades, and the habit prior E = (0.52, 0.28, 0.20) leans toward widening margins; this is a qualitative 3x3x3 illustration, not an empirical forecast.
+This planning model represents the cryptography-for-change thesis in "Cryptography gets built for change". A cryptography platform owner sequences hardening for a deployed system whose posture is a rigid assumption-bound design (s[0]), a hardened but not agile design (s[1]), or an agile and resilient design with flexible hardware (s[2]). Observations are an assumption under stress (o[0]), a hedge absorbing pressure (o[1]), and a cleanly absorbed upgrade (o[2]); rigid designs can look hedged (0.25), and hardened software layers can absorb an upgrade while fixed hardware stays rigid (o2 from s1 = 0.18). With C = (-2.4, 0.5, 2.4), margins harden rigid designs (s0->s1 = 0.80) but ossify agile ones (s2->s1 = 0.36), layering bridges hardened designs toward resilience (s1->s2 = 0.56), and building algorithm agility and flexible hardware carries migration disruption from hardened systems (s1->s0 = 0.40) while sustaining agile ones (s2->s2 = 0.66). The prior D = (0.64, 0.24, 0.12) starts mostly in the rigid legacy design and E = (0.52, 0.28, 0.20) leans toward widening margins; this is a qualitative 3x3x3 illustration, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -55,13 +55,13 @@ u>s_prime
 # o[2]=upgrade absorbed cleanly.
 # Confusions: an untested rigid design can look hedged (o[1]|s0 = 0.25) and
 # even pass shallow checks (o[2]|s0 = 0.05); a hardened but rigid system can
-# absorb a software-only upgrade (o[2]|s1 = 0.14) while still stressing under a
-# better attack (o[0]|s1 = 0.26); redundant agile layers can read as hedging
-# (o[1]|s2 = 0.12).
+# absorb a software-only upgrade while fixed hardware stays rigid
+# (o[2]|s1 = 0.18, o[1]|s1 = 0.56, o[0]|s1 = 0.26); redundant agile layers can
+# read as hedging (o[1]|s2 = 0.12).
 A={
-  (0.70, 0.26, 0.04),
-  (0.25, 0.60, 0.12),
-  (0.05, 0.14, 0.84)
+  (0.7, 0.26, 0.04),
+  (0.25, 0.56, 0.12),
+  (0.05, 0.18, 0.84)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -78,19 +78,19 @@ A={
 # (s2->s2 = 0.50, s2->s1 = 0.34, s2->s0 = 0.16).
 # Action u[2]=build agility and flexible hardware: slow and disruptive from a
 # rigid design (s0->s0 = 0.60, s0->s1 = 0.26, s0->s2 = 0.14); migrating from a
-# partially hardened design risks knocking back to rigid (s1->s0 = 0.36,
-# s1->s1 = 0.28, s1->s2 = 0.36); sustains an agile posture
+# partially hardened design carries the sharpest hardware disruption risk
+# (s1->s0 = 0.40, s1->s1 = 0.26, s1->s2 = 0.34); sustains an agile posture
 # (s2->s2 = 0.66, s2->s1 = 0.22, s2->s0 = 0.12).
 B={
-  ( (0.14, 0.16, 0.16),
-    (0.80, 0.76, 0.36),
+  (     (0.14, 0.16, 0.16),
+    (0.8, 0.76, 0.36),
     (0.06, 0.08, 0.48) ),
-  ( (0.58, 0.08, 0.16),
+  (     (0.58, 0.08, 0.16),
     (0.26, 0.36, 0.34),
-    (0.16, 0.56, 0.50) ),
-  ( (0.60, 0.36, 0.12),
-    (0.26, 0.28, 0.22),
-    (0.14, 0.36, 0.66) )
+    (0.16, 0.56, 0.5) ),
+  (     (0.6, 0.4, 0.12),
+    (0.26, 0.26, 0.22),
+    (0.14, 0.34, 0.66) )
 }
 
 # C: log preferences favor cleanly absorbed changes: o[0] stress < o[1] hedge
@@ -102,14 +102,14 @@ C={(-2.4, 0.5, 2.4)}
 D={(0.64, 0.24, 0.12)}
 
 # E: habit prior leans toward widening margins as the familiar incremental step.
-E={(0.52, 0.28, 0.20)}
+E={(0.52, 0.28, 0.2)}
 
 ## Equations
 
 # Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
 # with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over
-# o[0]=assumption under stress, o[1]=hedge absorbing pressure, o[2]=clean
-# upgrade, for s[0]=rigid design, s[1]=hardened not agile, s[2]=agile design.
+# observations [o0=assumption under stress, o1=hedge absorbing pressure, o2=clean upgrade absorbed]
+# for hidden states [s0=rigid assumption-bound design, s1=hardened not agile, s2=agile and resilient design].
 # Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and
 # q(o|u) = sum_s' A[o,s'] q(s'|u).
 # Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].
@@ -122,7 +122,7 @@ E={(0.52, 0.28, 0.20)}
 #   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).
 # One-step negative expected free energy (PyMDP 1.0 sign convention):
 #   neg-EFE(u) = EU(u) + IG(u).
-# Policy posterior with gamma = 16 and E = (0.52, 0.28, 0.20):
+# Policy posterior with gamma = 16 and E = (0.52, 0.28, 0.2):
 #   q(pi = u) proportional to E[u] exp(16 * neg-EFE(u)), and u_t ~ q(pi).
 # Mechanism: margins are the low-risk first hardening step from rigid but
 # ossify agile designs; layering is the safer bridge from hardened to agile;
@@ -166,7 +166,7 @@ gamma: 16.0
 
 ## Footer
 
-Crypto-Agility Upgrade Planner v1.3 (v4 model redesign) - GNN representation of a16z Big Ideas 2027 idea M26 (Ittai Abraham, Justin Thaler: "Cryptography gets built for change").
+Crypto-Agility Upgrade Planner v1.5 (v5 scholarship enrichment) - GNN representation of a16z Big Ideas 2027 idea M26 (Ittai Abraham, Justin Thaler: "Cryptography gets built for change").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

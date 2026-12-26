@@ -14,7 +14,7 @@ Mutual-Consent Introduction Agent
 
 ## ModelAnnotation
 
-A categorical Active Inference model of Erik Torenberg's agent-mediated introductions idea, in which the decision maker is a personal introduction agent deciding how to advance a potential connection under scarce attention. Hidden state s[0] is overlap unsurfaced, s[1] is overlap identified with consent unconfirmed, and s[2] is mutual consent confirmed; observations o[0] are no overlap or decline, o[1] is a one-sided or uncertain signal, and o[2] is a mutual yes. Actions u[0] scan for overlaps in the background, u[1] compare privately agent-to-agent, and u[2] make the introduction. Because silence and polite interest are conflated across states, one-sided signals are noisy everywhere (o[1] 0.68 in s1) and genuine mutual yes is rare before confirmation (o[2] 0.06 in s1), so a promising overlap is never permission to introduce. The log-preference vector C = (-2.4, 0.05, 2.5) penalizes no-overlap or decline and rewards mutual yes, the prior D = (0.66, 0.22, 0.12) starts with most overlaps unsurfaced, and the habit prior E = (0.40, 0.25, 0.35) favors familiar scanning and direct intros over the novel private agent-to-agent comparison; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A categorical Active Inference model of Erik Torenberg's agent-mediated introductions idea, in which the decision maker is a personal introduction agent deciding how to advance a potential connection under scarce attention. Hidden state s[0] is overlap unsurfaced, s[1] is overlap identified with consent unconfirmed, and s[2] is mutual consent confirmed; observations o[0] are no overlap or decline, o[1] is a one-sided or uncertain signal, and o[2] is a mutual yes. Actions u[0] scan for overlaps in the background, u[1] compare privately agent-to-agent, and u[2] make the introduction; premature introductions from an unsurfaced or unconfirmed overlap are more likely to produce decline and trust damage (u[2] s[0]->s[0] 0.78, s[1]->s[0] 0.42), while confirmed consent turns an introduction into a durable connection (s[2]->s[2] 0.64). Because silence and polite interest are conflated across states, one-sided signals are noisy everywhere (o[1] 0.68 in s1) and genuine mutual yes is rare before confirmation (o[2] 0.06 in s1), so a promising overlap is never permission to introduce. The log-preference vector C = (-2.4, 0.05, 2.5) penalizes no-overlap or decline and rewards mutual yes, the prior D = (0.66, 0.22, 0.12) starts with most overlaps unsurfaced, and the habit prior E = (0.40, 0.25, 0.35) favors familiar scanning and direct intros over the novel private agent-to-agent comparison; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -68,9 +68,9 @@ A={
 # u[1] compare privately agent-to-agent: noisy from unsurfaced s0 (s0 0.52, s1 0.36, s2 0.12),
 #   is the strongest s1->s2 consent-confirmation route (s2 0.58, s1 0.30), and over-checking
 #   confirmed s2 reintroduces doubt (s2 0.44, s1 0.38, s0 0.18).
-# u[2] make the introduction: premature from s0 risks decline and trust damage (s0 0.72),
-#   one-sided from s1 risks decline or fizzle (s0 0.34, s1 0.40, s2 0.26), and from confirmed
-#   mutual consent s2 the intro lands (s2 0.62, s1 0.26, s0 0.12).
+# u[2] make the introduction: premature from s0 risks decline and trust damage (s0 0.78, s2 0.06),
+#   one-sided from s1 risks decline or fizzle (s0 0.42, s1 0.40, s2 0.18), and from confirmed
+#   mutual consent s2 the intro lands (s2 0.64, s1 0.24, s0 0.12).
 B={
   ( (0.34, 0.30, 0.16),
     (0.58, 0.58, 0.40),
@@ -78,9 +78,9 @@ B={
   ( (0.52, 0.12, 0.18),
     (0.36, 0.30, 0.38),
     (0.12, 0.58, 0.44) ),
-  ( (0.72, 0.34, 0.12),
-    (0.22, 0.40, 0.26),
-    (0.06, 0.26, 0.62) )
+  ( (0.78, 0.42, 0.12),
+    (0.16, 0.40, 0.24),
+    (0.06, 0.18, 0.64) )
 }
 
 # C: log preferences over observations; o[0] < o[1] < o[2].
@@ -153,7 +153,7 @@ gamma: 16.0
 
 ## Footer
 
-Mutual-Consent Introduction Agent v4 (redesigned Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M12 (Erik Torenberg, New Media: "Agents close the gap between people who should know each other").
+Mutual-Consent Introduction Agent v5.0.0 (scholarly enriched Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M12 (Erik Torenberg, New Media: "Agents close the gap between people who should know each other").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

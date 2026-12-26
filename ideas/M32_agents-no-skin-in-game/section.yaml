@@ -94,12 +94,13 @@ gnn_model:
     o0 term reflects the essay''s warning that an untested assumption can become a working product in
     a weekend.'
   dynamics: B is not a single escalation ladder. Asking the agent (u0) preserves shared commitment from
-    s2 (0.65 staying s2, 0.27 to s1, 0.08 to s0), stays unchecked from s0 (0.80), and erodes an accountable
-    challenge from s1 (0.54 back to s0, 0.38 s1, 0.08 s2). Consulting an accountable counterpart (u1)
-    moves s0 to challenge (0.56 to s1, 0.09 to s2), deepens s1 (0.64 s1, 0.24 s2), and renews candor from
-    s2 (0.39 to s1, 0.55 staying s2, 0.06 s0). Binding a counterpart (u2) stalls from s0 (0.58 s0), converts
-    an engaged challenge into shared commitment from s1 (0.72 to s2, 0.24 s1), and erodes shared commitment
-    under repeated binding from s2 (0.55 to s1, 0.30 s2, 0.15 s0).
+    s2 (0.65 staying s2, 0.27 to s1, 0.08 to s0), stays unchecked from s0 (0.75, with 0.22 slipping to
+    challenge when an agent catches a real technical flaw), and erodes an accountable challenge from s1
+    (0.54 back to s0, 0.38 s1, 0.08 s2). Consulting an accountable counterpart (u1) moves s0 to challenge
+    (0.56 to s1, 0.09 to s2), deepens s1 (0.64 s1, 0.24 s2), and renews candor from s2 (0.39 to s1, 0.55
+    staying s2, 0.06 s0). Binding a counterpart (u2) stalls from s0 (0.58 s0), converts an engaged challenge
+    into shared commitment from s1 (0.72 to s2, 0.24 s1), and erodes shared commitment under repeated
+    binding from s2 (0.55 to s1, 0.30 s2, 0.15 s0).
   prior: D=(0.63, 0.25, 0.12) starts mostly on the unchecked-assumption state with meaningful uncertainty,
     reflecting a solo founder whose default is agent execution but who may already have advisory relationships
     or a rare shared-consequence commitment.
@@ -119,8 +120,8 @@ active_inference:
     (o1 0.12, o0 0.02 from s2), and lenient readouts are noisy, so accountability status must be inferred
     before deciding whether to ask the agent, consult, or bind.
   epistemic_value: Actions have genuinely different information profiles. Over the 231-point grid at gamma
-    16, policy argmax splits u0 24, u1 80, u2 127; mean IG is 0.282 for u0, 0.275 for u1, 0.324 for u2;
-    IG-maximal counts are u0 97, u1 1, u2 133. At the prior D the policy posterior is (0.000, 0.082, 0.918).
+    16, policy argmax splits u0 24, u1 80, u2 127; mean IG is 0.281 for u0, 0.275 for u1, 0.324 for u2;
+    IG-maximal counts are u0 94, u1 1, u2 136. At the prior D the policy posterior is (0.000, 0.082, 0.918).
   pragmatic_value: C=(-2.9, 0.6, 2.6) prefers shared decisions with stakes (o2) over trusted objections
     (o1) and punishes stake-free agreement or avoidance (o0). Consulting (u1) converts unchecked assumptions
     into challenge (0.56 to s1 from s0) and renews candor from commitment (0.55 s2), binding (u2) converts
@@ -181,3 +182,85 @@ assumptions_and_limits:
 - Results are checked on seeds 0-4 at horizon 10 and gamma 16; the seed-0 trajectory is one illustrative
   draw, not a unique optimum. Exact t=0 policy and t=1 belief-update values are generated from the committed
   matrices in evidence/worked_examples/M32.json and the manuscript table.
+scholarship:
+  source_grounding: Formalizes Emily Bennett's argument that as AI agents absorb coding, outbound, and
+    financial modeling, the cofounder's scarce contribution shifts from complementary skills to independent
+    judgment, accountability, and shared consequences. The source says an agent can challenge a founder's
+    thinking but has no stake in whether it is heard, while a counterpart notices avoidance (such as polishing
+    the product to dodge customer calls), questions a self-justified pivot, and lives with the outcome;
+    it names involved investors, close founder peers, and early hires with meaningful equity and room
+    to disagree as accountability relationships. The model captures that decision situation as a solo
+    founder choosing among asking an agent, consulting an accountable counterpart, and binding shared
+    stakes. It abstracts away legal entity design, the different governance roles of investors versus
+    peers versus employees, counterpart quality and matching, and the content of the decision being checked.
+  modeling_choices:
+  - The decision maker is a solo founder because the essay contrasts abundant agent execution with the
+    enduring need for independent human judgment and someone who shares consequences.
+  - The three hidden states track accountability regime (unchecked assumption, accountable challenge engaged,
+    shared-consequence commitment) rather than task progress, because the essay's core distinction is
+    whether anyone with a stake is checking the founder's reasoning.
+  - The three observations (stake-free agreement/avoidance, trusted objection, shared decision with stakes)
+    reflect the essay's warning that agent challenges can sound like objections, so surface feedback does
+    not reveal whether the challenger has skin in the game.
+  - 'The three actions (ask the agent, consult a counterpart, bind shared stakes) mirror the essay''s
+    concrete menu: cheap AI execution/feedback, trusted human judgment, and equity or shared commitments
+    with room to disagree.'
+  - C ranks shared decisions above trusted objections above stake-free agreement/avoidance to represent
+    the essay's claim that skin in the game and follow-through matter more than frictionless validation;
+    D starts mostly unchecked because agent-first solo building is the baseline; E tilts toward asking
+    the agent because it is always available and habitual.
+  parameter_rationale:
+  - 'The asymmetric likelihood entries are authored illustrative priors: unchecked assumptions emit objection-like
+    agent challenges with probability 0.49 and shared commitments still show disagreement at 0.12, encoding
+    the source''s point that tone is a misleading proxy for accountability. These numbers are not fitted
+    or estimated from founder data.'
+  - 'The transition probabilities are authored illustrative priors: asking the agent preserves shared
+    commitment (0.65 to s2) but rationalizes unchecked states (0.75 s0 with only 0.22 slipping to challenge),
+    consulting surfaces or renews challenge (0.56 s0 to s1; 0.55 s2), and binding converts engaged challenge
+    to shared commitment (0.72 s1 to s2) while over-binding erodes it (0.55 s2 to s1). They encode qualitative
+    side effects, reversals, and state-dependent utility, not measured transition rates.'
+  - C=(-2.9, 0.6, 2.6), D=(0.63, 0.25, 0.12), and E=(0.58, 0.29, 0.13) are authored priors that represent
+    the essay's stakes (avoiding an unchecked weekend-build assumption matters most), its default solo
+    execution starting point, and the habit of asking the always-available agent first; none is an estimated
+    parameter.
+  - The horizon of 10 and gamma of 16 are modeling conventions for a one-step-horizon categorical POMDP
+    demonstration, chosen to let accountability regimes and recurring failure modes interact; they are
+    not claims about how many weeks a founder decision takes.
+  empirical_anchors:
+  - Founder decision logs or CRM/interview records measuring how often a stated assumption is revisited
+    after agent-only feedback versus after a trusted human objection, and whether avoidance behavior (skipped
+    customer calls, delayed pivots) is corrected.
+  - Equity and governance records for early hires or advisors with meaningful ownership and explicit room
+    to disagree, paired with retention and decision-reversal outcomes.
+  - Coding-agent, outbound, and financial-model transcripts scored for whether challenges carry follow-up
+    consequences, testing the predicted gap between cheap agent objections and accountable human objections.
+  - Post-mortems or board/investor review records classifying whether a failed pivot was flagged by a
+    counterpart before a product was built, which could calibrate the unchecked-assumption and challenge
+    states.
+  rival_explanations:
+  - A pure information-processing account says agents already provide sufficient technical challenge and
+    the cofounder's value is simply extra bandwidth or complementary taste; this model cannot distinguish
+    accountability effects from skill or attention effects because counterpart quality and task content
+    are abstracted.
+  - A principal-agent account treats binding equity as the main mechanism and consultation as cheap talk;
+    the model allows consultation to be informative and renewing on its own, so it cannot separate trust-based
+    candor from formal incentive alignment.
+  - A founder-psychology account attributes avoidance to individual traits rather than the presence of
+    stake-free agents; the fixed state space does not include founder personality or stress, so observational
+    data would be needed to separate these explanations.
+  policy_reading: 'The contingent policy implies that a solo founder should not treat agent feedback as
+    accountability: consult a counterpart when the assumption is unchecked or accountability is uncertain,
+    bind shared stakes once a genuine challenge is engaged, and use agents mainly for cheap execution
+    inside an already shared commitment while returning to consultation to renew candor. For institutional
+    design, it suggests pairing heavy agent use with deliberate human review that carries consequences.
+    These implications assume the 0.49 objection-mimicry and 0.75 rationalization entries are roughly
+    right; they break down if agent challenges are actually as reliable as human ones, if binding equity
+    creates lock-in without candor, or if counterpart quality dominates frequency of consultation.'
+  revision_conditions:
+  - If systematic founder logs show that agent-only challenges are acted on as often as counterpart objections,
+    the claim that stake-free feedback is ignored or rationalized should be weakened and the A and B entries
+    revised.
+  - If equity-backed counterparts in practice avoid hard objections because of cap-table or relationship
+    incentives, the binding transition from s1 to s2 and its low erosion rate should be revised downward.
+  - If direct measures of counterpart judgment quality predict decisions far better than accountability
+    status, the three-state abstraction should be replaced or augmented with a counterpart-quality dimension.

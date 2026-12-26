@@ -75,11 +75,11 @@ gnn_model:
     name: Agent entangled or breaking rules
     meaning: The agent probes decoys, flails, or attempts a shortcut it should not take when obstructed;
       dominant for entanglement (0.68), but chaotic agents break rules even without deception (0.38) and
-      residual trapped agents remain under restored equilibrium (0.20).
+      residual trapped agents remain under restored equilibrium (0.24).
   - index: 2
     name: Attack cost raised
     meaning: Intrusions fail or stall because deception and challenges make the attack too costly; dominant
-      for restored equilibrium (0.76), but an entangled agent can stumble into costly dead ends that mimic
+      for restored equilibrium (0.72), but an entangled agent can stumble into costly dead ends that mimic
       raised cost (0.20) and cheap intrusion occasionally does too (0.12).
   actions:
   - index: 0
@@ -109,7 +109,9 @@ gnn_model:
     once equilibrium holds (s2->s2 = 0.44, s2->s1 = 0.40). Agent challenges (u2) are the converter of
     entanglement into raised cost (s1->s2 = 0.76) but backfire sharply against un-decoyed cheap intrusion
     (s0->s0 = 0.80, s0->s1 = 0.14). Passive controls (u0) cannot stop cheap or entangled intrusion (s0->s0
-    = 0.88, s1->s0 = 0.68) but lock in a restored equilibrium (s2->s2 = 0.82).'
+    = 0.88, s1->s0 = 0.68) but lock in a restored equilibrium (s2->s2 = 0.82). A encodes rule-breaking
+    even in cheap intrusion (0.38), costly dead-end mimicry from entanglement (0.20), and residual entangled
+    agents at equilibrium (0.24).'
   prior: D = (0.72, 0.18, 0.10) starts overwhelmingly in cheap automated intrusion, with some entanglement
     and little restored equilibrium, matching the essay's claim that agentic hacking has driven attacking
     cost toward zero.
@@ -122,7 +124,7 @@ active_inference:
     advancing cheaply, has become entangled in deception, or faces a restored tenable equilibrium. Rule-breaking
     appears strongly even in cheap intrusion because hacking agents are chaotic (o1 from s0 = 0.38), entanglement
     leaves residual cheap progress (o0 from s1 = 0.12) and costly dead ends that mimic raised cost (o2
-    from s1 = 0.20), and a restored equilibrium leaves residual trapped agents (o1 from s2 = 0.20) and
+    from s1 = 0.20), and a restored equilibrium leaves residual trapped agents (o1 from s2 = 0.24) and
     rare progress (0.04).
   epistemic_value: Information gain comes from actions that resolve entanglement and cost into distinct
     observation signatures. Decoys can split cheap intrusion into progress, entanglement, or a partly
@@ -139,10 +141,78 @@ active_inference:
   policy_reading: 'Design intent: deploy decoys and traps when cheap automated intrusion is believed,
     deploy agent challenges when entanglement is believed, and use passive controls to sustain a restored
     equilibrium when hardening and monitoring can lock it in. On seed 0 the 10-step rollout uses all three
-    actions with counts u0/u1/u2 = [2, 4, 4], max single-action share 0.400, preference gain +0.128, action
+    actions with counts u0/u1/u2 = [2, 4, 4], max single-action share 0.400, preference gain +0.135, action
     sequence [1,2,0,1,0,1,2,1,2,2], and observation sequence [0,0,2,1,2,0,0,1,2,1]. Seeds 0-4 all exercise
-    all three actions and pass the recorded thresholds (max share 0.40-0.50, preference gain +0.128 to
-    +1.878); these are illustrative diagnostics, not a unique optimum.'
+    all three actions and pass the recorded thresholds (max share 0.40-0.60, preference gain +0.135 to
+    +1.885); these are illustrative diagnostics, not a unique optimum.'
+scholarship:
+  source_grounding: This model formalizes the essay's argument that automated agentic hacking has pushed
+    attack cost toward zero, and that because hacking agents are chaotic, trained to finish at almost
+    any cost, and rarely refuse, they will take forbidden shortcuts when obstructed—weaknesses defenders
+    can exploit through deception-based active defense such as decoys, traps, and challenges designed
+    for agents. The decision situation is a security operations lead sequencing entangling deception,
+    cost-converting challenges, and conventional controls to restore a tenable equilibrium. The model
+    abstracts away specific intrusion chains, exploit techniques, detection pipelines, and the essay's
+    lab experiment, representing them as three engagement states and three countermeasure families.
+  modeling_choices:
+  - The security operations lead is the decision maker because the essay places the burden of driving
+    attacker cost back up on defenders and frames active defense as a defensive portfolio choice.
+  - Three hidden states represent cheap automated intrusion, attacker entanglement in deception, and a
+    restored tenable equilibrium, separating entrapment from actual cost restoration.
+  - Three observations capture cheap intrusion progress, agent entanglement or rule-breaking, and raised
+    attack cost, preserving the key confusion that chaotic agents break rules even before deception.
+  - Three actions map to passive controls, decoys and traps, and agent challenges—the essay's deception
+    toolkit—while passive controls represent the old posture that can still lock in gains.
+  - A 3x3x3 POMDP is useful because challenge backfire and decoy-then-challenge sequencing are state-dependent
+    causal effects that a simple monotone ladder would miss, while the model stays a coarse illustration.
+  parameter_rationale:
+  - A is authored so cheap intrusion already emits rule-breaking (0.38), entanglement mimics raised cost
+    through costly dead ends (0.20), and restored equilibrium leaves residual entangled agents (0.24);
+    these are authored illustrative priors, not fitted or estimated numbers.
+  - 'B encodes the essay''s causal mechanics and reversals: decoys strongly entangle cheap intrusion (0.80)
+    and hold entangled attackers (0.76), challenges convert entanglement to raised cost (0.76) but backfire
+    sharply on un-decoyed cheap intrusion (s0->s0 = 0.80), and passive controls lock in restored equilibrium
+    (0.82) while failing early.'
+  - C = (-2.6, 0.5, 2.2) strongly penalizes cheap progress, rewards entanglement as a positive intermediate,
+    and values raised attacker cost most, matching the defender's goal of restoring a tenable cost equilibrium.
+  - D = (0.72, 0.18, 0.10) starts overwhelmingly in cheap automated intrusion and E = (0.50, 0.32, 0.18)
+    reflects a conventional SOC habit of passive controls; both are illustrative authored priors, never
+    fitted estimates.
+  empirical_anchors:
+  - Measured attacker time, cost, or effort per attempted intrusion under passive controls versus deception
+    deployments.
+  - Rate at which automated hacking agents engage decoys, traps, or challenges and attempt disallowed
+    shortcuts when obstructed.
+  - Share of intrusions stalled, detected, or abandoned before exfiltration under different sequences
+    of decoys and challenges.
+  - False-positive and operational-overhead rates of deception deployments, and how quickly attackers
+    adapt to repeated challenges or decoy signatures.
+  rival_explanations:
+  - A hardening-and-monitoring story holds that conventional passive controls suffice if configured well;
+    the model gives passive controls a terminal lock-in role but cannot represent detection latency or
+    security-operations maturity.
+  - An attacker-adaptation story holds that deception only works temporarily before agents learn signatures;
+    the model has a static erosion entry from equilibrium under repeated decoys or challenges and cannot
+    represent learning over time.
+  - An overclaim story holds that all agent rule-breaking is caused by deception; the likelihood explicitly
+    allows spontaneous rule-breaking from cheap intrusion, but the model cannot separate intrinsic agent
+    chaos from provoked shortcuts outside the transition entries.
+  policy_reading: The contingent policy implies defenders should deploy decoys to entangle cheap intrusion
+    before relying on challenges, use challenges mainly to convert entanglement into raised attacker cost,
+    and preserve the restored equilibrium with hardening and monitoring rather than endlessly redeploying
+    deception. For institutional design it suggests treating deception as a staged countermeasure portfolio
+    with distinct entangle and convert phases. The implications break down if challenges do not provoke
+    detectable rule-breaking, if passive controls keep pace with machine-speed intrusion, or if attackers
+    adapt to signatures faster than the model's static erosion entries assume.
+  revision_conditions:
+  - Measurements showing challenges are safe and effective against un-decoyed cheap intrusion would lower
+    the s0-to-s0 backfire entry and change the recommended sequencing.
+  - Evidence that passive controls cannot sustain a restored equilibrium without continued deception would
+    reduce the s2 lock-in entry for passive controls.
+  - Data showing entangled agents rarely convert to raised cost under challenges would reduce the s1-to-s2
+    converter entry and make decoys less valuable as a precursor.
+  - Observed rates of spontaneous rule-breaking in cheap intrusion would recalibrate the o1-from-s0 confusion
+    and the prior over attacker behavior.
 interoperability:
   consumes:
   - port: intrusion_activity_signal
@@ -170,12 +240,12 @@ evaluation:
   - share of intrusions stalled or detected before exfiltration
 assumptions_and_limits:
 - This 3x3x3 deception-defense POMDP is a hand-crafted toy model, not a forecast or empirical test of
-  the 2027 claim; its matrices are chosen priors, not estimates from intrusion or lab data.
+  the 2027 claim; its matrices are authored illustrative priors, not estimates from intrusion or lab data.
 - A broad deception toolkit collapses into decoys/traps, challenges, and passive controls; attacker adaptation,
   false-positive costs, and the essay's specific lab experiment are absent beyond the modeled backfire
   and erosion entries.
-- The characteristic confusions—spontaneous rule-breaking in cheap intrusion (o1 from s0 = 0.38), costly
-  dead ends mimicking raised cost during entanglement (o2 from s1 = 0.20), and a sharp challenge backfire
-  (s0->s0 = 0.80)—are illustrative priors chosen to make the inference problem nontrivial and distinct.
-- Seeds 0-4 all pass (max single-action share 0.40-0.50, preference gain +0.128 to +1.878), but these
+- The characteristic confusions—spontaneous rule-breaking in cheap intrusion (0.38), costly dead ends
+  mimicking raised cost during entanglement (0.20), residual trapped agents at equilibrium (0.24), and
+  a sharp challenge backfire (s0->s0 = 0.80)—are illustrative priors.
+- Seeds 0-4 all pass (max single-action share 0.40-0.60, preference gain +0.135 to +1.885), but these
   thresholds confirm a non-degenerate illustrative policy rather than real deception effectiveness.

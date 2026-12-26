@@ -67,7 +67,8 @@ A={
 # columns are previous states s[0..2]; every column sums to 1.
 # u0 ask the agent: cheap execution and technical stress-testing. From s2 it mostly
 # preserves shared commitment (0.65 staying s2, 0.27 to s1, 0.08 to s0); from s0 it stays
-# unchecked (0.80); from s1 it substitutes stake-free validation for the human challenge
+# unchecked (0.75) though a genuine technical catch can still prompt consultation (0.22 to s1);
+# from s1 it substitutes stake-free validation for the human challenge
 # (0.54 to s0, 0.38 s1, 0.08 s2).
 # u1 consult an accountable counterpart: surfaces objections from s0 (0.56 to s1, 0.09 to
 # s2), deepens s1 (0.64 s1, 0.24 s2), and renews candor from s2 (0.39 to s1, 0.55 staying s2).
@@ -75,8 +76,8 @@ A={
 # an engaged challenge at s1 into shared commitment (0.72 to s2), and repeated binding or
 # cap-table churn from s2 erodes shared commitment (0.55 to s1, 0.30 staying s2, 0.15 to s0).
 B={
-  ( (0.80, 0.54, 0.08),
-    (0.17, 0.38, 0.27),
+  ( (0.75, 0.54, 0.08),
+    (0.22, 0.38, 0.27),
     (0.03, 0.08, 0.65) ),
   ( (0.35, 0.12, 0.06),
     (0.56, 0.64, 0.39),
@@ -115,7 +116,8 @@ E={(0.58, 0.29, 0.13)}
 #
 # Asking the agent (u0) is not a dummy foil: inside an already shared commitment (s2) it is
 # the cheap execution move that preserves shared consequences (0.65 s2), while from s0 it
-# rationalizes avoidance (0.80 s0) and from s1 it crowds out the human challenge (0.54 to s0).
+# rationalizes avoidance (0.75 s0, 0.22 to s1 when it catches a real technical flaw) and from s1
+# it crowds out the human challenge (0.54 to s0).
 # Consulting (u1) is the candor-probing move that surfaces objections from s0 (0.56 to s1),
 # deepens a live challenge (0.64 s1), and renews candor from s2 (0.39 s1, 0.55 s2). Binding
 # (u2) is the commitment move that converts a live challenge at s1 into shared stakes (0.72

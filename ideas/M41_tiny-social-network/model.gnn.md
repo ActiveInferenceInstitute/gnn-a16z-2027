@@ -14,7 +14,7 @@ Tiny-Network Trust Filter
 
 ## ModelAnnotation
 
-A person, or a tiny-network social product acting for them, chooses whether to expand reach and broadcast (u[0]), scroll the global feed (u[1]), or share within a small trusted circle (u[2]) while the relationship context behind content is hidden. Hidden states follow the essay's barbell: stranger or broadcast context s[0], the sprawling ambiguous acquaintance middle s[1], and trusted-circle context s[2] of a few close friends who know taste, history, and humor; observations o[0] attention-grabbing noise, o[1] useful information, and o[2] decisive trusted signal are asymmetrically noisy because a stranger's recommendation can be genuinely useful information while polished acquaintance content often competes for attention without settling anything. C=(-1.9, 0.5, 2.4) ranks decisive trusted signal over useful information over noise, D=(0.13, 0.86, 0.01) concentrates on the ambiguous acquaintance middle left by fifteen years of reach rewards, and E=(0.42, 0.36, 0.22) carries broadcast and global-feed habits. B is barbell-shaped and state-contingent: broadcasting consolidates stranger/broadcast context and converts the middle into broad audience, scrolling the global feed moves acquaintances back toward stranger/broadcast context, and tiny-circle sharing is ignored from strangers, deepens shared history from s[1], and sustains trust from s[2] with attention drift. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of social-product adoption.
+A person, or a tiny-network social product acting for them, chooses whether to expand reach and broadcast (u[0]), scroll the global feed (u[1]), or share within a small trusted circle (u[2]) while the relationship context behind content is hidden. Hidden states follow the essay's barbell: stranger or broadcast context s[0], the sprawling ambiguous acquaintance middle s[1], and trusted-circle context s[2] of a few close friends who know taste, history, and humor; observations o[0] attention-grabbing noise, o[1] useful information, and o[2] decisive trusted signal are asymmetrically noisy. In this v5 refinement A makes as AI-polished content becomes abundant the middle more clearly noise-dominated (o0 0.62, o1 0.32, o2 0.06) while a stranger's recommendation in global context remains reliably useful information (o1 0.80, o2 0.10), and a trusted friend still emits decisive signal o2 0.80. C=(-1.9, 0.5, 2.4) ranks decisive trusted signal over useful information over noise, D=(0.13, 0.86, 0.01) concentrates on the ambiguous acquaintance middle left by fifteen years of reach rewards, and E=(0.42, 0.36, 0.22) carries broadcast and global-feed habits. B is barbell-shaped and state-contingent: broadcasting consolidates stranger/broadcast context and converts the middle into broad audience, scrolling the global feed moves acquaintances back toward stranger/broadcast context, and tiny-circle sharing is ignored from strangers, deepens shared history slowly from s[1] (s2 0.09), and sustains trust from s[2] (0.52) with attention drift. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of social-product adoption.
 
 ## StateSpaceBlock
 
@@ -47,25 +47,25 @@ u>s_prime
 
 ## InitialParameterization
 
-# A[o,s]=P(o|s); rows o0..o2, columns s0..s2; every column sums to 1. Asymmetric confusions:
-#   stranger/broadcast s0 yields useful information o1 0.78 (a stranger's recommendation is information) and rare decisive o2 0.10;
-#   acquaintance middle s1 is noisy and unclear: attention noise o0 0.60, useful o1 0.34, rarely decisive o2 0.06;
-#   trusted circle s2 emits decisive trusted signals o2 0.80, but ordinary messages still read as info o1 0.17 or noise o0 0.03.
+# A[o,s]=P(o|s); rows o0..o2, columns s0..s2; every column sums to 1. Asymmetric confusions (v5 refinement):
+#   stranger/broadcast s0 yields useful information o1 0.80 (a stranger's recommendation is information), rare decisive o2 0.10, rare noise o0 0.10;
+#   acquaintance middle s1 is noise-dominated under abundant AI content: attention noise o0 0.62, useful o1 0.32, rarely decisive o2 0.06;
+#   trusted circle s2 emits decisive trusted signals o2 0.80, with ordinary messages still reading as info o1 0.17 or noise o0 0.03.
 A={
-  (0.12, 0.60, 0.03),
-  (0.78, 0.34, 0.17),
+  (0.10, 0.62, 0.03),
+  (0.80, 0.32, 0.17),
   (0.10, 0.06, 0.80)
 }
 
 # B[u,next,prev] stored as (action, next_state, previous_state). Within each action slice rows are next
 # states s0..s2 and columns are previous states; every column sums to 1.
 # u0 broadcast for reach: consolidates stranger/broadcast s0 from s0 0.68; expands middle acquaintances into a
-#   broad audience from s1 -> s0 0.58 (s1 0.34, s2 0.08); betrays trusted intimacy from s2 -> s0 0.44/s1 0.42.
-# u1 scroll global feed: keeps global/stranger context from s0 (s0 0.54, s1 0.38); pulls ambiguous middle s1
-#   back toward global/broadcast s0 0.62 (s1 0.28, s2 0.10); neglects close ties from s2 -> s1 0.56/s0 0.24.
+#   broad audience from s1 -> s0 0.58 (s1 0.34, s2 0.08); betrays trusted intimacy from s2 -> s0 0.44/s1 0.42 (s2 0.14).
+# u1 scroll global feed: keeps global/stranger context from s0 (s0 0.54, s1 0.38, s2 0.08); pulls ambiguous middle s1
+#   back toward global/broadcast s0 0.62 (s1 0.28, s2 0.10); neglects close ties from s2 -> s1 0.56/s0 0.24 (s2 0.20).
 # u2 share within tiny circle: cold and ignored from strangers s0 (stays s0 0.78, s1 0.17, s2 0.05), deepens
-#   shared history from acquaintances s1 -> s0 0.37/s1 0.54/s2 0.09, and sustains trust from s2 0.52 with attention
-#   drift to s1 0.36/s0 0.12.
+#   shared history only slowly from acquaintances s1 -> s0 0.37/s1 0.54/s2 0.09, and sustains trust from s2 0.52
+#   with attention drift to s1 0.36/s0 0.12.
 B={
   ( (0.68, 0.58, 0.44),
     (0.24, 0.34, 0.42),
@@ -103,7 +103,7 @@ E={0.42, 0.36, 0.22}
 # One-step negative expected free energy (PyMDP 1.0 sign convention) and policy posterior:
 #   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic,
 #   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)), u_t ~ q(pi).
-# Mechanism: Global context supplies useful information but rarely decisive trusted signals; the ambiguous acquaintance middle is noisy and sticky; broadcast can convert the middle back into broad audience while scrolling keeps global useful information, and tiny-circle sharing only deepens or sustains trust when shared history is already present.
+# Mechanism: global context supplies useful information but rarely decisive trusted signals; abundant polished content makes the ambiguous acquaintance middle noise-dominated; broadcast converts the middle back into broad audience while scrolling keeps global useful information, and tiny-circle sharing only slowly deepens or sustains trust when shared history exists.
 # Exact t=0 and t=1 worked numeric values are generated in evidence/worked_examples/M41.json
 # and the manuscript table; they are not hand-copied into this model file.
 
@@ -142,8 +142,8 @@ gamma: 16.0
 
 ## Footer
 
-Tiny-Network Trust Filter v4 - GNN representation of a16z Big Ideas 2027 idea M41 (Joshua Lu: "The rise of the tiny social network").
-v4 redesign: situation-specific asymmetric A, distinct state-contingent B mechanisms, exact C substitution, and evidence-generated worked values.
+Tiny-Network Trust Filter v5.0.0 - GNN representation of a16z Big Ideas 2027 idea M41 (Joshua Lu: "The rise of the tiny social network").
+v5.0.0 scholarship-enrichment pass: refined asymmetries/mechanisms, exact C substitution, structured scholarship rationale, distinct seed-0 trace.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

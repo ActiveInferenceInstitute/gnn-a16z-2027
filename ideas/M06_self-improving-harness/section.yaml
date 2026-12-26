@@ -70,26 +70,28 @@ gnn_model:
   - index: 0
     name: Execute workflow with current harness
     meaning: Complete the workflow using the current harness without changing it; locks in fixed logic
-      at s0, gives modest harvest at s1, and harvests compounding reliability at s2.
+      at s0 (s0 0.80), gives modest harvest at s1 (s2 0.28), and harvests compounding reliability at s2
+      (s2 0.62).
   - index: 1
     name: Capture failures and successes
     meaning: Convert failures into regression tests and new evals, and successes into reusable methods;
-      route out of fixed logic, strengthens a learning harness, and supports compounding without adopting
-      changes.
+      route out of fixed logic (s0→s1 0.58), strengthens a learning harness (s1 0.54), and supports compounding
+      less stickily at s2 because capture alone does not adopt changes (s2 0.52, s1 0.40).
   - index: 2
     name: Eval-gate and adopt a change
     meaning: Test a proposed harness change against the live eval set and adopt only if it passes; stalls
-      without evals at s0, converts s1 into compounding, and carries regression risk with stale evals
-      at s2.
+      without evals at s0 (s0 0.76), converts s1 into compounding more strongly after the v5 refinement
+      (s2 0.62, s1 0.32, s0 0.06), and carries regression risk with stale evals at s2 (s1 0.44, s2 0.42).
   preference: 'C = (-1.60, 0.05, 1.45) favors a compounding self-improving application: o2 (compounding
     improvement) is preferred to o1 (eval-gated improvement), which is preferred to o0 (repeated failure
     and stagnation).'
   dynamics: B makes plain execution lock in fixed logic from s0 (s0 0.80, s1 0.14, s2 0.06), give modest
     harvest from s1 (s1 0.58, s2 0.28), and harvest compounding from s2 (s2 0.62, s1 0.30, s0 0.08). Capturing
     feedback u1 moves fixed logic into eval-gated learning (s1 0.58, s0 0.34, s2 0.08), strengthens an
-    eval harness (s1 0.54, s2 0.38), and supports compounding at s2 (s2 0.54, s1 0.38). Eval-gated adoption
-    u2 stalls without evals at s0 (s0 0.76), converts s1 into compounding (s2 0.58, s1 0.34), and at s2
-    risks regression when evals are stale (s1 0.44, s2 0.42, s0 0.14).
+    eval harness (s1 0.54, s2 0.38), and at s2 supports compounding less stickily (s2 0.52, s1 0.40, s0
+    0.08) because capture alone does not adopt changes. Eval-gated adoption u2 stalls without evals at
+    s0 (s0 0.76), converts s1 into compounding more strongly (s2 0.62, s1 0.32, s0 0.06) after the v5
+    refinement, and at s2 risks regression when evals are stale (s1 0.44, s2 0.42, s0 0.14).
   prior: 'D = (0.44, 0.36, 0.20) starts deliberately mixed: fixed logic still dominates many applications,
     while manual patches and informal learning create plausible partial progress and a smaller chance
     of a compounding harness.'
@@ -111,14 +113,15 @@ active_inference:
     here.
   pragmatic_value: C = (-1.60, 0.05, 1.45) places compounding improvement above eval-gated improvement
     and repeated failure at the bottom. The transition design makes capturing feedback the expected-utility
-    leader from pure s0, eval-gated adoption from s1, and execution from compounding s2; exact decompositions
-    are generated in evidence/worked_examples/M06.json and evidence.
+    leader from pure s0, eval-gated adoption from s1 with stronger conversion to s2 (0.62) after the v5
+    refinement, and execution from compounding s2; exact decompositions are generated in evidence/worked_examples/M06.json
+    and evidence.
   policy_reading: Intended behavior is capture-first from fixed logic, eval-gated adoption from a live
     eval harness, and execution once compounding is believed; regression risk from stale evals keeps adoption
-    from being selected blindly at s2. On the default seed-0 rollout u0 and u1 are exercised while adoption
-    u2 remains a narrow s1-region option and is not taken; all seeds 0-4 still pass the recorded thresholds,
-    with seed 1 at the 0.80 single-action-share boundary. Exact traces and metrics are generated in evidence,
-    not hand-coded here.
+    from being selected blindly at s2, and capture alone does not adopt changes. The default seed-0 rollout
+    now exercises all three actions, and all five seeds 0-4 pass the recorded thresholds with maximum
+    single-action share at or below 0.50 after the v5 refinement; exact traces and metrics are generated
+    in evidence, not hand-coded here.
 interoperability:
   consumes:
   - port: workflow_execution_outcome
@@ -160,6 +163,68 @@ assumptions_and_limits:
   mechanisms.
 - Accuracy, speed, and cost are combined into one preferred observation class; matrix entries and the
   20-step horizon are illustrative priors, not fitted telemetry.
-- This v4.0.0 redesign makes outcome readouts false-positive prone and adds stale-eval regression risk;
-  all seeds 0-4 pass, but seed-0 uses only execution and capture (adoption u2 is not selected) and seed
-  1 sits at the 0.80 share boundary.
+- This v5.0.0 scholarship-enrichment pass separates capture-only support at s2 from eval-gated adoption
+  conversion from s1; all five seeds 0-4 pass with improved action diversity, though belief entropy can
+  rise on some seeds.
+scholarship:
+  source_grounding: 'Formalizes Fabrizio Serafini''s self-improving harness thesis: most AI applications
+    rely on prompts, skill files, and fixed logic that cannot learn from experience, so mistakes repeat
+    and manual updates are required; a self-improving harness combines agents, tools, and evals to both
+    complete a workflow and improve how it is done, turning failures into regression tests and new evals,
+    successes into reusable methods, and testing any change against a live eval set before adoption so
+    reliability improves and cost per task falls, expanding feasible automation and market. It models
+    a team/harness controller choosing execution, capture, or eval-gated adoption; it abstracts away model
+    architecture, eval-set quality, and specific enterprise workflows.'
+  modeling_choices:
+  - The decision maker is an AI application team or harness controller allocating effort between executing
+    a workflow and improving the harness, matching the essay's two jobs.
+  - States are fixed-logic application, eval-gated learning harness, and compounding system of intelligence,
+    compressing the essay's maturity story from repeated mistakes to compounding improvement.
+  - Observations are stagnation, eval-gated improvement, and compounding improvement, designed to overlap
+    because manual patches mimic learning and selective eval gains mimic compounding.
+  - Actions are execute current harness, capture failures/successes, and eval-gate/adopt a change, directly
+    following the essay's three mechanisms.
+  - C rewards compounding improvement over eval-gated gains and stagnation; D starts mixed because manual
+    patches and informal learning coexist with fixed logic; E favors execution as the path of least resistance.
+  parameter_rationale:
+  - A sets s0 to emit o1 0.28 via manual patches and s1 to emit o2 0.42 via selective eval-gated gains,
+    while s2 still emits o0 0.10 and o1 0.22 under distribution shift; these false-positive-prone readouts
+    are authored illustrative priors, not measured eval error rates.
+  - B makes capture from s2 support compounding less stickily (s2 0.52, s1 0.40, s0 0.08) and eval-gated
+    adoption from s1 convert more strongly to compounding (s2 0.62, s1 0.32, s0 0.06) while still regressing
+    at s2 with stale evals; these mechanisms are hand-set illustrative priors.
+  - C=(-1.60,0.05,1.45), D=(0.44,0.36,0.20), E=(0.40,0.32,0.28), and horizon 20 are illustrative priors
+    reflecting stagnation penalties, a mixed starting point, and execution habit; they are never fitted
+    numbers.
+  - The 3x3x3 lens captures the distinction between capturing feedback and actually adopting eval-gated
+    changes; it is not an empirical model of application accuracy or inference cost.
+  empirical_anchors:
+  - Repeated-mistake rate and regression-test coverage per workflow, anchoring the s0 stagnation and capture
+    u1 mechanism.
+  - Share of candidate harness changes adopted only after passing a live eval set and subsequent regression
+    rate, testing the u2 gating and stale-eval risk.
+  - Accuracy, latency, and cost per completed task over successive releases, calibrating compounding improvement
+    and C stakes.
+  - Eval-set drift between offline tests and production outcomes, measuring the false-positive risk in
+    A and the regression risk at s2.
+  rival_explanations:
+  - Most applications may improve mainly through base-model upgrades and prompt/tool changes rather than
+    self-generated evals and reusable methods, making the harness mechanism secondary.
+  - Eval optimization can overfit to the live eval set, producing apparent compounding while degrading
+    on real work, which the model only partially captures through noisy observations.
+  - Organizational incentives and review processes, rather than technical eval gating, may determine whether
+    feedback becomes adopted change.
+  policy_reading: The policy implies capturing failures and successes into regression tests and reusable
+    methods when the application is still fixed-logic, adopting changes only after live eval gating when
+    an eval harness exists, and executing the reliability-growing harness once compounding is credible;
+    it cautions that adopting changes with stale evals at maturity can regress performance and that capture
+    alone does not convert learning into compounding change. These implications break down when the eval
+    set is unrepresentative, when workflow outcomes are too sparse or slow for rapid gating, or when compliance
+    prevents automatic adoption.
+  revision_conditions:
+  - If production telemetry shows eval-gated changes frequently regress despite passing live evals, increase
+    A false positives and s2 adoption regression in B.
+  - If reusable methods matter more than new regression tests, split capture into separate methods and
+    evals states or actions.
+  - If base-model upgrades dominate application improvement, reduce the policy value of self-capture and
+    reframe the states around integration quality.

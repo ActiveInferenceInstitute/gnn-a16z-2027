@@ -71,7 +71,7 @@ A={
 # s2), consolidates responsive s1 (0.66 s1, 0.22 s2), and sustains a shared session as a
 # responsive solo fallback when friends lapse (0.56 to s1, 0.34 s2, 0.10 s0 from s2).
 # u2 invite friends to co-create: premature from shallow s0 (0.50 stays s0, 0.42 s1, 0.08 s2),
-# converts responsive solo s1 into shared co-creation (0.66 to s2, 0.28 s1), and repeated
+# converts responsive solo s1 into shared co-creation (0.72 to s2, 0.23 s1, 0.05 s0), and repeated
 # inviting without solo engagement lapses shared sessions (0.56 to s1, 0.24 s2, 0.20 s0 from s2).
 B={
   ( (0.86, 0.52, 0.36),
@@ -80,9 +80,9 @@ B={
   ( (0.32, 0.12, 0.10),
     (0.56, 0.66, 0.56),
     (0.12, 0.22, 0.34) ),
-  ( (0.50, 0.06, 0.20),
-    (0.42, 0.28, 0.56),
-    (0.08, 0.66, 0.24) )
+  ( (0.50, 0.05, 0.20),
+    (0.42, 0.23, 0.56),
+    (0.08, 0.72, 0.24) )
 }
 
 # C: log preferences; flat/utilitarian outcome penalized mildly, adaptive solo experience valued, shared story best.
@@ -117,7 +117,7 @@ E={(0.54, 0.31, 0.15)}
 # (u1) lifts shallow s0 into responsive solo play (0.56 to s1, 0.12 to s2), consolidates s1
 # (0.66 s1, 0.22 s2), and sustains a shared session as a responsive solo fallback when friends
 # lapse (0.56 s1, 0.34 s2 from s2). Inviting friends (u2) converts responsive solo s1 into
-# shared co-creation (0.66 to s2), is premature from shallow s0 (0.50 s0), and lapses shared
+# shared co-creation (0.72 to s2, 0.23 s1, 0.05 s0), is premature from shallow s0 (0.50 s0), and lapses shared
 # sessions under repeated inviting without solo engagement (0.56 to s1, 0.24 s2 from s2).
 # Novelty sheen makes shallow sessions look adaptive (A[o1|s0]=0.28) and shared sessions
 # rarely feel flat (A[o0|s2]=0.02), so experience depth must be inferred from noisy readouts.

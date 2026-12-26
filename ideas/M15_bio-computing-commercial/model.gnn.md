@@ -14,7 +14,7 @@ Bio-Computing Validation Gate
 
 ## ModelAnnotation
 
-A categorical Active Inference model of Guy Wuollet's bio-computing commercialization idea, in which the decision maker is a bio-computing platform or venture lead deciding whether to sustain and stabilize living neuron cultures, validate them in drug discovery, or scale toward a new computing architecture. Hidden state s[0] is a fragile tissue demo, s[1] is a viable large-scale assay, and s[2] is a commercial bio-computing architecture; observations o[0] are viability failure, o[1] is a validation signal, and o[2] is commercial traction. Actions u[0] sustain and stabilize cultures, u[1] validate in drug discovery and testing, and u[2] scale toward a new architecture. Living things die, so viability failures still occur at commercial scale (o[0] 0.12 in s[2]) and short-lived demos can still produce a validation signal (o[1] 0.26 in s[0]) or premature traction claim (o[2] 0.10 in s[0]); viable assays mostly yield validation signal (o[1] 0.74 in s[1]) and only rarely commercial traction (o[2] 0.04). The log-preference vector C = (-2.2, 0.3, 2.3) favors commercial traction over validation signal over viability failure, the prior D = (0.66, 0.22, 0.12) starts mostly in the fragile tissue-demo state, and the habit prior E = (0.46, 0.24, 0.30) favors the operational default of sustaining cultures; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A categorical Active Inference model of Guy Wuollet's bio-computing commercialization idea, in which the decision maker is a bio-computing platform or venture lead deciding whether to sustain and stabilize living neuron cultures, validate them in drug discovery, or scale toward a new computing architecture. Hidden state s[0] is a fragile tissue demo, s[1] is a viable large-scale assay, and s[2] is a commercial bio-computing architecture; observations o[0] are viability failure, o[1] is a validation signal, and o[2] is commercial traction. Actions u[0] sustain and stabilize cultures, u[1] validate in drug discovery and testing, and u[2] scale toward a new architecture. Living things die, so viability failures still occur at commercial scale (o[0] 0.16 in s[2]) and short-lived demos can still produce a validation signal (o[1] 0.26 in s[0]) or premature traction claim (o[2] 0.10 in s[0]); viable assays mostly yield validation signal (o[1] 0.74 in s[1]) and only rarely commercial traction (o[2] 0.04), while commercial architecture confirms traction in o[2] 0.64 of readouts. The log-preference vector C = (-2.2, 0.3, 2.3) favors commercial traction over validation signal over viability failure, the prior D = (0.66, 0.22, 0.12) starts mostly in the fragile tissue-demo state, and the habit prior E = (0.46, 0.24, 0.30) favors the operational default of sustaining cultures; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -49,14 +49,15 @@ u>s_prime
 
 # A: P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
 # o[0]=viability failure, o[1]=validation signal, o[2]=commercial traction.
-# Living cultures can crash even at commercial s2 (o[0] 0.12), and short-lived demos can produce
+# Living cultures can crash even at commercial s2 (o[0] 0.16), and short-lived demos can produce
 # a validation signal (o[1] 0.26 in s0) or premature traction claim (o[2] 0.10 in s0). Viable
 # assays yield validation signal most often (o[1] 0.74 in s1) and rarely commercial traction
-# (o[2] 0.04), while validation signals remain common in s2 (o[1] 0.20).
+# (o[2] 0.04), while commercial architecture confirms traction in o[2] 0.64 of readouts and
+# validation signals remain at o[1] 0.20.
 A={
-  (0.64, 0.22, 0.12),
+  (0.64, 0.22, 0.16),
   (0.26, 0.74, 0.20),
-  (0.10, 0.04, 0.68)
+  (0.10, 0.04, 0.64)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -152,7 +153,7 @@ gamma: 16.0
 
 ## Footer
 
-Bio-Computing Validation Gate v4 (redesigned Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M15 (Guy Wuollet, Frontier: "We’ll see early commercial applications of bio-computing").
+Bio-Computing Validation Gate v5.0.0 (scholarly enriched Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M15 (Guy Wuollet, Frontier: "We’ll see early commercial applications of bio-computing").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

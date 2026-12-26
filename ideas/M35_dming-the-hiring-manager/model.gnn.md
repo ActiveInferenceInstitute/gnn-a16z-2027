@@ -70,7 +70,7 @@ A={
 # 0.14 to s2), sustains attention from s1 (0.60 s1, 0.28 s2, 0.12 s0), and replenishes
 # public presence from conversations (0.46 s2, 0.44 s1, 0.10 s0 from s2).
 # u2 run upside-down DM hiring: cold outreach fails from s0 (0.64 stays s0, 0.27 s1, 0.09 s2),
-# converts honeypot attention into direct DMs from s1 (0.71 to s2, 0.24 s1), and repeated
+# converts honeypot attention into direct DMs from s1 (0.76 to s2, 0.20 s1, 0.04 s0), and repeated
 # DM hiring without fresh public presence erodes conversations back to attention (0.58 s1,
 # 0.28 s2, 0.14 s0 from s2).
 B={
@@ -80,9 +80,9 @@ B={
   ( (0.26, 0.12, 0.10),
     (0.60, 0.60, 0.44),
     (0.14, 0.28, 0.46) ),
-  ( (0.64, 0.05, 0.14),
-    (0.27, 0.24, 0.58),
-    (0.09, 0.71, 0.28) )
+  ( (0.64, 0.04, 0.14),
+    (0.27, 0.20, 0.58),
+    (0.09, 0.76, 0.28) )
 }
 
 # C: log preferences; slop/silence penalized, top-talent attention valued positively, direct candidate DM best.
@@ -117,7 +117,8 @@ E={(0.64, 0.26, 0.10)}
 # toward process/attention from s2 (0.30 s0, 0.49 s1). Becoming the public honeypot (u1) turns
 # an unseen role into attention (0.60 to s1 from s0), sustains attention (0.60 s1 from s1),
 # and replenishes public presence from conversations (0.46 s2, 0.44 s1 from s2). Upside-down
-# DM hiring (u2) converts honeypot attention into direct DMs (0.71 to s2 from s1), fails cold
+# DM hiring (u2) converts honeypot attention into direct DMs (0.76 to s2 from s1, 0.20 s1,
+# 0.04 s0), fails cold
 # from s0 (0.64 s0), and erodes conversations back to attention when repeated without fresh
 # reach (0.58 s1 from s2). Public posts draw slop alongside attention (A[o0|s1]=0.28) and
 # unseen postings show vanity attention (A[o1|s0]=0.11).

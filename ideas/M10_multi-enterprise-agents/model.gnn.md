@@ -14,7 +14,7 @@ Verifiable Cross-Enterprise Delegation
 
 ## ModelAnnotation
 
-A categorical Active Inference model of Christian Crowley's verifiable cross-enterprise delegation idea, in which the decision maker is the receiving enterprise's authorization gate enforcing customer-granted policy on an inbound cross-enterprise agent request. Hidden state s[0] is invalid or revoked authority, s[1] is ambiguous or partial authority, and s[2] is verifiably authorized within preapproved limits; observations o[0] are verification failure, o[1] is a partial or ambiguous credential, and o[2] is valid delegation. Actions u[0] deny or require manual approval, u[1] challenge the provider or issuer and request fresh signed proof, and u[2] verify signed delegation and enforce limits. The observation model makes false-valid stale credentials a real danger in the revoked state (o[2] 0.24) and false failures substantial for valid authority (o[0] 0.22), so the gate cannot trust a single superficial check across company boundaries. The log-preference vector C = (-2.6, -0.2, 2.5) strongly prefers valid delegation over partial credentials and penalizes verification failure, the prior D = (0.66, 0.21, 0.13) starts mostly invalid or revoked with residual ambiguity and verification chance, and the habit prior E = (0.50, 0.28, 0.22) favors familiar manual denial/approval over cryptographic automation; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A categorical Active Inference model of Christian Crowley's verifiable cross-enterprise delegation idea, in which the decision maker is the receiving enterprise's authorization gate enforcing customer-granted policy on an inbound cross-enterprise agent request. Hidden state s[0] is invalid or revoked authority, s[1] is ambiguous or partial authority, and s[2] is verifiably authorized within preapproved limits; observations o[0] are verification failure, o[1] is a partial or ambiguous credential, and o[2] is valid delegation. Actions u[0] deny or require manual approval, u[1] challenge the provider or issuer and request fresh signed proof, and u[2] verify signed delegation and enforce limits. The observation model makes most revoked credentials fail verification (o[0] 0.70 in s0) while a stale or out-of-scope credential can still look superficially valid when revocation is not queried (o[2] 0.20), and valid authority still suffers false failures (o[0] 0.20 in s2) and partial reads (o[1] 0.16), so the gate cannot trust a single superficial check across company boundaries. The log-preference vector C = (-2.6, -0.2, 2.5) strongly prefers valid delegation over partial credentials and penalizes verification failure, the prior D = (0.66, 0.21, 0.13) starts mostly invalid or revoked with residual ambiguity and verification chance, and the habit prior E = (0.50, 0.28, 0.22) favors familiar manual denial/approval over cryptographic automation; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -49,14 +49,15 @@ u>s_prime
 
 # A: P(o | s); rows o[0..2], columns s[0..2], every column sums to 1.
 # o[0]=verification failure, o[1]=partial or ambiguous credential, o[2]=valid delegation.
-# A revoked or out-of-scope credential can still look superficially valid when revocation is not
-# queried (o[2] 0.24 in s0), while clock skew or format mismatch produces frequent false failures
-# for valid authority (o[0] 0.22 in s2). Partial credentials are the noisiest readout (o[1] 0.58
-# in s1) and cross-company cached attestations can make ambiguous authority look valid (o[2] 0.26 in s1).
+# Most revoked or out-of-scope credentials fail verification (o[0] 0.70 in s0), but a stale
+# credential can still look superficially valid when revocation is not queried (o[2] 0.20 in s0).
+# Valid authority suffers false failures from clock skew or format mismatch (o[0] 0.20 in s2) and
+# partial reads (o[1] 0.16). Partial credentials dominate ambiguous s1 (o[1] 0.58) while cached
+# cross-company attestations make ambiguous authority look valid (o[2] 0.24 in s1).
 A={
-  (0.62, 0.16, 0.22),
-  (0.14, 0.58, 0.18),
-  (0.24, 0.26, 0.60)
+  (0.70, 0.18, 0.20),
+  (0.10, 0.58, 0.16),
+  (0.20, 0.24, 0.64)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -153,7 +154,7 @@ gamma: 16.0
 
 ## Footer
 
-Verifiable Cross-Enterprise Delegation v4 (redesigned Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M10 (Christian Crowley, Frontier: "Unlocking multi-enterprise agents").
+Verifiable Cross-Enterprise Delegation v5.0.0 (scholarly enriched Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M10 (Christian Crowley, Frontier: "Unlocking multi-enterprise agents").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

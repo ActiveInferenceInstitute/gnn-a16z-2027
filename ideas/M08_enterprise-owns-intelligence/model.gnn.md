@@ -14,7 +14,7 @@ Sovereign Enterprise Reward Model
 
 ## ModelAnnotation
 
-An enterprise AI lead, working with a vertical AI partner, chooses how to convert proprietary data and employee judgment into sovereign specialized intelligence: make data and rubrics AI-ready (u0), train the proprietary reward model (u1), or deploy and refine in production (u2). Hidden states are s0 generic and moat-exposed, s1 data and rubrics AI-ready with a reward model calibrating, and s2 sovereign specialized intelligence. Observations are noisy evaluation signals: o0 a data and rubric gap, o1 specialization gains emerging, and o2 defensible performance, where prompt-tuned generic models can look specialized (o1 at s0 0.36) and calibration on the company's own rubric can overfit and read as defensible performance (o2 at s1 0.42). Preferences C = (-2.25, -0.20, 2.40) rank o2 above o1 above o0; prior D = (0.58, 0.28, 0.14) starts heavily on generic s0 with residual calibration and sovereignty, and habit E = (0.44, 0.32, 0.24) tilts toward data/rubric preparation. Transitions encode the essay's mechanism: data and rubric preparation moves s0 into calibration, reward-model training converts calibration into sovereignty but disturbs deployed models at s2, and production deployment holds sovereignty while stale data and rubrics pull it back. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+An enterprise AI lead, working with a vertical AI partner, chooses how to convert proprietary data and employee judgment into sovereign specialized intelligence: make data and rubrics AI-ready (u0), train the proprietary reward model (u1), or deploy and refine in production (u2). Hidden states are s0 generic and moat-exposed, s1 data and rubrics AI-ready with a reward model calibrating, and s2 sovereign specialized intelligence. Observations are noisy evaluation signals: o0 a data and rubric gap, o1 specialization gains emerging, and o2 defensible performance, where prompt-tuned generic models can look specialized (o1 at s0 0.36) and calibration on the company's own rubric can overfit and read as defensible performance (o2 at s1 0.42). Preferences C = (-2.25, -0.20, 2.40) rank o2 above o1 above o0; prior D = (0.58, 0.28, 0.14) starts heavily on generic s0 with residual calibration and sovereignty, and habit E = (0.44, 0.32, 0.24) tilts toward data/rubric preparation. Transitions encode the essay's mechanism: data and rubric preparation moves s0 into calibration, reward-model training without AI-ready data and employee rubrics wastes effort at s0 while converting calibration more strongly into sovereignty and disturbing deployed models at s2, and production deployment holds sovereignty while stale data and rubrics pull it back. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -68,11 +68,11 @@ A={
 #   (s1 0.62, s0 0.30, s2 0.08); from s1 it keeps calibration supplied (s1 0.56,
 #   s2 0.34, s0 0.10); at s2 refreshing data and rubrics maintains sovereignty
 #   with some drift (s2 0.60, s1 0.34, s0 0.06).
-# Action u[1] = train proprietary reward model: weak without AI-ready data and
-#   employee rubrics from s0 (s0 0.64, s1 0.26, s2 0.10); from s1 it calibrates
-#   the reward model on the company's own book of business (s2 0.54, s1 0.38,
-#   s0 0.08); at s2 retraining disturbs the deployed model (s1 0.44, s2 0.46,
-#   s0 0.10).
+# Action u[1] = train proprietary reward model: training without AI-ready data
+#   and employee rubrics wastes effort at s0 (s0 0.68, s1 0.24, s2 0.08); from
+#   s1 it calibrates the reward model on the company's own book of business more
+#   strongly (s2 0.56, s1 0.36, s0 0.08); at s2 retraining disturbs the deployed
+#   model (s1 0.46, s2 0.44, s0 0.10).
 # Action u[2] = deploy and refine in production: premature from s0 (s0 0.74,
 #   s1 0.20, s2 0.06); from s1 production feedback partially helps (s1 0.48,
 #   s2 0.38, s0 0.14); at s2 production deployment and feedback keep the model
@@ -82,9 +82,9 @@ B={
   ( (0.30, 0.10, 0.06),
     (0.62, 0.56, 0.34),
     (0.08, 0.34, 0.60) ),
-  ( (0.64, 0.08, 0.10),
-    (0.26, 0.38, 0.44),
-    (0.10, 0.54, 0.46) ),
+  ( (0.68, 0.08, 0.10),
+    (0.24, 0.36, 0.46),
+    (0.08, 0.56, 0.44) ),
   ( (0.74, 0.14, 0.04),
     (0.20, 0.48, 0.22),
     (0.06, 0.38, 0.74) )
@@ -116,8 +116,9 @@ E={(0.44, 0.32, 0.24)}
 # 1. Prediction under action u:
 #    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
 #    Data/rubric preparation u0 moves generic s0 into calibration s1, reward-model
-#    training u1 converts calibration into sovereignty but disturbs a deployed
-#    model at s2, and production deployment/refinement u2 holds sovereignty at s2.
+#    training u1 wastes effort without AI-ready data at s0, converts calibration
+#    into sovereignty more strongly from s1 (s2 0.56), and disturbs a deployed
+#    model at s2; production deployment/refinement u2 holds sovereignty at s2.
 #
 # 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
 #    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
@@ -181,8 +182,8 @@ num_timesteps: 12
 
 ## Footer
 
-Sovereign Enterprise Reward Model v4 - GNN representation of a16z Big Ideas 2027 idea M08 (Angela Strange & James da Costa, Apps: "In 2027, enterprises will take back ownership of their intelligence").
-v4.0.0 redesign: overfitting-prone evaluation observations, data/rubric-training-deployment transition mechanisms with retraining disturbance, re-scaled preferences and data-prep habit, and regenerated worked-example pointers.
+Sovereign Enterprise Reward Model v5 - GNN representation of a16z Big Ideas 2027 idea M08 (Angela Strange & James da Costa, Apps: "In 2027, enterprises will take back ownership of their intelligence").
+v5.0.0 scholarship enrichment: reward-model training without AI-ready data and employee-defined rubrics now wastes more effort at the generic state, conversion from calibration improves, and retraining disturbs a deployed model slightly more.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

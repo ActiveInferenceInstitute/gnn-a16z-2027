@@ -54,7 +54,7 @@ gnn_model:
   - index: 1
     name: Access in progress
     meaning: The lab is engaged with the media platform and its research is being packaged and clarified
-      for science communication and distribution.
+      for science communication and distribution; slow packaging can look like weak demand.
   - index: 2
     name: Distribution access realized
     meaning: The lab's research reaches a broad audience through the research-media platform, opening
@@ -63,7 +63,7 @@ gnn_model:
   - index: 0
     name: Weak demand signal
     meaning: Little audience engagement, awareness, or demand is visible for the lab's research, though
-      a slow lab can look like weak demand.
+      a slow in-progress lab can look like weak demand.
   - index: 1
     name: Early engagement signal
     meaning: Some audience traction or editorial progress is appearing around the research media piece,
@@ -91,11 +91,11 @@ gnn_model:
   dynamics: 'B gives the editorial formats distinct mechanisms. Direct pitching (u0) is relationship-first:
     it moves unmediated s0 into access-in-progress s1 (0.56, s0 0.34, s2 0.10), deepens s1 toward realized
     s2 (0.42, s1 0.42, s0 0.16), and sustains s2 from s2 (0.56, s1 0.30, s0 0.14). Extending the originals
-    format (u1) is packaging-first: mostly stalls s0 when lab access is absent (0.62 stay s0), converts
-    engagement s1 into strong proof s2 (0.50, s1 0.36, s0 0.14), and saturates from s2 (0.46 stay s2,
-    s1 0.38, s0 0.16). Collaborating with MTS (u2) is distribution-partner-first: slow from s0 (0.48 stay
-    s0, s1 0.40, s2 0.12), builds from s1 (s1 0.44, s2 0.40, s0 0.16), and best sustains realized access
-    from s2 (0.58, s1 0.32, s0 0.10).'
+    format (u1) is packaging-first: mostly stalls s0 when lab access is absent (0.62 stay s0, s1 0.26,
+    s2 0.12), converts engagement s1 into strong proof s2 (0.50, s1 0.36, s0 0.14), and saturates from
+    s2 (0.46 stay s2, s1 0.38, s0 0.16). Collaborating with MTS (u2) is distribution-partner-first: slow
+    from s0 (0.48 stay s0, s1 0.40, s2 0.12), builds from s1 (s1 0.44, s2 0.40, s0 0.16), and best sustains
+    realized access from s2 (0.58, s1 0.32, s0 0.10).'
   prior: D=(0.60, 0.26, 0.14) concentrates on unmediated research s0, reflecting the premise that labs
     have valuable research but need a distribution platform, while leaving mass on access in progress
     and realized reach so funnel stage must be inferred from demand signals.
@@ -108,8 +108,8 @@ active_inference:
   inference_problem: 'The editor cannot directly observe whether a lab''s research is unmediated s0, has
     access in progress s1, or has realized distribution access s2, and must infer the stage from noisy
     audience signals: weak demand o0, early engagement o1, and strong demand proof o2. The stage is uncertain
-    because an in-progress lab can look weak while packaging stalls or look like early engagement, a single
-    spike can look like strong proof, and follow-up pieces can decay into early or weak signals.'
+    because a slow in-progress lab can look weak or show early engagement, a single spike can look like
+    strong proof, and follow-up pieces can decay into early or weak signals.'
   epistemic_value: 'Information gain comes from format experiments that reveal whether a lab is actually
     engaged: direct pitches and originals pieces produce engagement or demand readouts that separate unmediated
     from in-progress and realized access, while MTS distribution tests whether broad reach can be sustained.
@@ -122,9 +122,9 @@ active_inference:
   policy_reading: 'Design intent: pitch labs directly when research is unmediated s0, extend the originals
     format when engagement is in progress s1 to convert it into strong proof, and collaborate with MTS
     once distribution access is realized s2; fall back when format saturation or weak demand pulls belief
-    down. Observed seed-0 illustrative rollout: observations 001220012001 and actions [0,1,1,2,2,1,1,1,2,1,1,1]
-    with counts u0/direct-pitch=1, u1/originals=8, u2/MTS=3 (max single-action share 0.667, preference
-    gain 0.417); all seeds 0-4 pass thresholds in the revised matrices.'
+    down. Observed seed-0 illustrative rollout: observations 001220012001 and actions [0,1,1,2,2,1,0,1,2,1,0,1]
+    with counts u0/direct-pitch=3, u1/originals=6, u2/MTS=3 (max single-action share 0.500, preference
+    gain 0.435); all seeds 0-4 pass thresholds in the v5 matrices.'
 interoperability:
   consumes:
   - port: research_lab_media_signal
@@ -152,9 +152,9 @@ evaluation:
   - research distribution or communication gains reported by labs
   - spinouts caught early, talent-scouting relationships, and brand goodwill from lab access
 assumptions_and_limits:
-- This is a coarse 3x3x3 categorical POMDP, revised in v4/v4.1 to give direct pitching, originals packaging,
-  and MTS collaboration distinct state-contingent mechanisms and a unique seed-0 trace; it is not an empirical
-  forecast or a test of the thesis.
+- This is a coarse 3x3x3 categorical POMDP, revised in v4/v5 to give direct pitching, originals packaging,
+  and MTS collaboration distinct state-contingent mechanisms and sharper demand readouts; it is not an
+  empirical forecast or a test of the thesis.
 - The model compresses the proposal into three media actions and three funnel states; the source's three
   benefits (spinout discovery, talent scouting, and brand goodwill) are folded into realized access rather
   than modeled as separate states.
@@ -164,6 +164,78 @@ assumptions_and_limits:
 - Belief entropy is not assumed to fall monotonically because noisy demand signals and format saturation
   can widen the posterior; all reported rollout diagnostics come from seeded illustrative runs and are
   not empirical estimates.
-- The v4.1 revision makes in-progress labs noisy between weak demand and early engagement with rare strong-proof
-  spikes, preventing overlap with other models' seed-0 traces; preference values and transitions remain
-  explicit illustrative priors and exact t=0/t=1 values are generated in evidence.
+- The v5.0.0 enrichment sharpens unmediated versus in-progress demand readouts in A and adds a structured
+  scholarship rationale; preference values and transitions remain explicit illustrative priors and exact
+  t=0/t=1 values are generated in evidence.
+scholarship:
+  source_grounding: 'The essay argues there is massive demand for good science communication and research
+    media, citing Y Combinator''s Paper Club series as social proof, and that the prestige bar for research
+    media is low. It proposes research media as access: go directly to labs and give them a distribution
+    platform for their research as an extension of originals or a collaboration with MTS, which could
+    catch spinouts early (such as Tutor Intelligence out of MIT CSAIL and Fluid Interfaces spinouts),
+    build early relationships to scout talent from labs like BAIR, SAIL, or the Baker Lab for funding
+    or portco placement, and build a16z brand goodwill. The model formalizes an illustrative editor/platform
+    lead choosing direct pitch, originals extension, or MTS collaboration under hidden lab access funnel
+    stage; it folds the three strategic benefits into realized access and demand-proof observations and
+    leaves out lab consent, MTS contract terms, competing media, and actual spinout/talent outcomes.'
+  modeling_choices:
+  - Decision maker is an illustrative research-media editor or platform lead at an a16z-style media arm,
+    matching the essay's prescription about how a media operator should approach labs.
+  - States s0/s1/s2 track unmediated research, access in progress, and realized distribution access, mirroring
+    the essay's funnel from lab without distribution to engaged packaging to broad audience; three states
+    are the minimum to separate stage-matched editorial actions.
+  - Observations o0/o1/o2 are weak demand, early engagement, and strong demand proof because the essay
+    emphasizes audience demand and proof points; A lets slow packaging look weak and a single spike look
+    like proof.
+  - Actions direct lab pitch, originals format extension, and MTS collaboration are the exact format options
+    named in the essay; B gives relationship-first, packaging-first, and distribution-partner-first mechanisms
+    with saturation and slow-start side effects.
+  - C ranks strong demand proof above early engagement above weak demand to reflect audience pull and
+    access payoff; D starts mostly unmediated because labs need a platform; E carries originals-format
+    habit, and a 12-step horizon captures editorial cycles but not multi-year lab relationships.
+  parameter_rationale:
+  - 'A entries are authored illustrative priors, never fitted or estimated: unmediated s0 reads o0 0.80,
+    o1 0.14, o2 0.06; access-in-progress s1 reads o0 0.44, o1 0.48, o2 0.08 after the v5 refinement; realized
+    s2 reads o0 0.05, o1 0.25, o2 0.70.'
+  - 'B mechanisms are authored illustrative priors: direct pitch u0 moves s0 to s1 .56 (s0 .34, s2 .10),
+    moves s1 to s2 .42 (s1 .42, s0 .16), and sustains s2 .56; originals u1 stalls s0 .62, converts s1
+    to s2 .50 (s1 .36, s0 .14), and saturates s2 to s2 .46/s1 .38/s0 .16; MTS u2 stalls s0 .48, builds
+    s1 to s2 .40 (s1 .44, s0 .16), and best sustains s2 .58 (s1 .32, s0 .10).'
+  - C=(-2.1, 0.5, 2.3) magnitudes encode the high strategic value of proven demand and realized access
+    against the cost of weak demand; D=(0.60, 0.26, 0.14) encodes the unmediated-research prior; E=(0.30,
+    0.42, 0.28) encodes a media organization's originals-format habit; all illustrative rather than estimated.
+  - The 12-step horizon is an authored convenience for an editorial packaging cycle and format saturation;
+    it does not model multi-year lab relationships, MTS contracting, or portfolio outcomes.
+  empirical_anchors:
+  - Audience reach, views, completion, and engagement per research-media piece across lab, topic, and
+    format, to calibrate A demand readouts and C preferences.
+  - Lab participation and consent rates, time from pitch to published piece, and share of pieces produced
+    through direct pitch, originals extension, or MTS collaboration.
+  - Inbound scouting outcomes such as spinout referrals, talent relationships, portfolio-company placements,
+    and brand mentions attributable to research-media pieces.
+  - Retention of labs across episodes, audience familiarity, and competitive entry into research media,
+    to test whether the prestige bar stays low and saturation appears.
+  rival_explanations:
+  - Research labs may self-publish effectively or use existing social/video channels, reducing the value
+    of an a16z-style media platform; the model cannot distinguish distribution access from brand halo.
+  - Research media may function mainly as brand marketing with weak spinout or talent-scouting returns,
+    so strong audience demand does not imply strategic access; the model folds all benefits into realized
+    access.
+  - The prestige bar may rise as entrants crowd research media, or MTS/originals contracts may constrain
+    lab exclusivity; the model lacks competition, quality, and contractual states.
+  policy_reading: 'The policy implies a stage-matched editorial strategy: pitch labs directly when research
+    is unmediated, package engagement through originals when access is in progress, and use MTS collaboration
+    once distribution access is realized while expecting format saturation. For a media arm this supports
+    acting as a lab distribution platform and experimenting with formats as access infrastructure. These
+    implications break down if labs self-distribute, if audience demand does not convert into spinouts,
+    talent relationships, or brand goodwill, if MTS collaboration conflicts with lab exclusivity, or if
+    rising competition raises the quality bar.'
+  revision_conditions:
+  - If labs show low willingness to participate or self-publish effectively, revise D/A or add a lab-bargaining/consent
+    state.
+  - If audience strong-proof observations fail to correlate with spinout discovery, talent scouting, or
+    brand outcomes, decouple strategic-access benefits from demand readouts and expand observations.
+  - If MTS or originals contractual economics dominate format choice, add format-economics and exclusivity
+    states rather than collapsing them into transitions.
+  - If competition raises the prestige bar or research media saturates, add quality or saturation dynamics
+    to the state space.

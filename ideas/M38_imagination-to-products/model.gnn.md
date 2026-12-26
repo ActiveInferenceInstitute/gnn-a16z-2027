@@ -14,7 +14,7 @@ Imagine-to-Make Custom Product
 
 ## ModelAnnotation
 
-An illustrative 3x3x3 categorical POMDP of the imagination-to-product thesis in “From your imagination to real products almost instantly with AI”, where a shopper-creator chooses whether to fall back on an in-stock mass-produced item (u0), visualize and customize a design with AI (u1), or order a custom make (u2). Hidden state s is production readiness: a vague or generic product (s0), a refined custom design close to a buildable specification (s1), or a realized one-of-a-kind product made and shipped (s2). Observations o are noisy readouts of a generic or stalled outcome (o0), a fitting design preview (o1), and a custom product delivered (o2); a slick render can look building-ready when the idea is still vague (A[o1|s0]=0.26), production feasibility can stall a refined design (A[o0|s1]=0.28), and shipping glitches can make delivery look stalled or preview-like (A[o0|s2]=0.14, A[o1|s2]=0.22). Log-preferences C=(-1.9, 0.6, 2.7) rank o0 < o1 < o2, D=(0.73, 0.20, 0.07) starts mostly vague, and E=(0.62, 0.27, 0.11) reflects the in-stock habit. Customizing turns vague ideas into refined designs and begins the next iteration after delivery, ordering converts refined designs into realized products but mostly stalls from vague ideas and remake-resets after delivery, and in-stock purchasing keeps or pulls products back to generic bulk goods; this is illustrative, not an empirical forecast of custom manufacturing adoption.
+An illustrative 3x3x3 categorical POMDP of the imagination-to-product thesis in “From your imagination to real products almost instantly with AI”, where a shopper-creator chooses whether to fall back on an in-stock mass-produced item (u0), visualize and customize a design with AI (u1), or order a custom make (u2). Hidden state s is production readiness: a vague or generic product (s0), a refined custom design close to a buildable specification (s1), or a realized one-of-a-kind product made and shipped (s2). Observations o are noisy readouts of a generic or stalled outcome (o0), a fitting design preview (o1), and a custom product delivered (o2); a slick render can look building-ready when the idea is still vague (A[o1|s0]=0.26), production feasibility can stall a refined design (A[o0|s1]=0.28), and delivered products read as o2 (A[o2|s2]=0.66), though shipping glitches can make them look stalled or preview-like (A[o0|s2]=0.14, A[o1|s2]=0.20). Log-preferences C=(-1.9, 0.6, 2.7) rank o0 < o1 < o2, D=(0.73, 0.20, 0.07) starts mostly vague, and E=(0.62, 0.27, 0.11) reflects the in-stock habit. Customizing turns vague ideas into refined designs and begins the next iteration after delivery, ordering converts refined designs into realized products but mostly stalls from vague ideas and remake-resets after delivery, and in-stock purchasing keeps or pulls products back to generic bulk goods; this is illustrative, not an empirical forecast of custom manufacturing adoption.
 
 ## StateSpaceBlock
 
@@ -55,12 +55,12 @@ u>s_prime
 # a fitting preview (0.26) and rarely like a delivered product (0.06). A refined design (s1)
 # reads as a fitting preview (0.62), while production-feasibility or supply stalls look
 # generic/stalled (0.28) and some renders read as delivery (0.10). A realized product (s2)
-# reads as delivered (0.64), but shipping or misrouting glitches can read as stalled (0.14)
-# or preview-like tracking (0.22).
+# reads as delivered (0.66), but shipping or misrouting glitches can read as stalled (0.14)
+# or preview-like tracking (0.20).
 A={
   (0.68, 0.28, 0.14),
-  (0.26, 0.62, 0.22),
-  (0.06, 0.10, 0.64)
+  (0.26, 0.62, 0.20),
+  (0.06, 0.10, 0.66)
 }
 
 # B: stored as (action, next_state, previous_state). Rows are next states s'[0..2],
@@ -123,7 +123,8 @@ E={(0.62, 0.27, 0.11)}
 # to s2 from s1), mostly stalls from vague s0 (0.76 s0, 0.16 s1, 0.08 s2), and remake-resets
 # from s2 under repeated ordering without a new design (0.60 s1, 0.26 s0, 0.14 s2). Slick
 # renders can look buildable from s0 (A[o1|s0]=0.26) and feasibility stalls can look generic
-# from s1 (A[o0|s1]=0.28).
+# from s1 (A[o0|s1]=0.28), while delivered products read as o2 (A[o2|s2]=0.66) with glitch
+# confusions 0.14/0.20.
 #
 # Exact t=0 policy values and t=1 belief updates are generated from these committed matrices
 # in evidence/worked_examples/M38.json and the manuscript worked-example table; they

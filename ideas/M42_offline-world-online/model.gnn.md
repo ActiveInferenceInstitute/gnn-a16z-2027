@@ -14,7 +14,7 @@ Conversational Offline Marketplace
 
 ## ModelAnnotation
 
-An AI procurement agent acting for a customer chooses whether to require formal vendor onboarding (u[0]), contact vendors on their existing email/SMS/phone channels (u[1]), or coordinate the purchase (u[2]) while transaction progress with an offline vendor is hidden. Hidden states are offline unlisted supply s[0] whose prices and availability live only in conversations, a conversational quote in progress s[1] across messy threads, and a coordinated offline purchase s[2] made with tools the vendor already uses; observations o[0] unlisted/stalled response, o[1] quote gathered, and o[2] purchase completed are asymmetrically noisy because an auto-reply or old website price can impersonate a quote, a slow or busy vendor can look like a stall, and a tentative verbal yes can read as completion before confirmation. C=(-2.0, 0.55, 2.3) ranks completed purchase over gathered quote over stall, D=(0.74, 0.20, 0.06) starts mostly unlisted because much of the economy never onboarded, and E=(0.44, 0.34, 0.22) reflects the habit of requiring formal onboarding from earlier marketplaces. B is state-contingent: onboarding is an incumbent barrier that stalls unlisted supply and erodes active or completed threads; contacting existing channels turns unlisted supply into quotes, clarifies quote threads, and reopens completed threads; coordinating closes gathered quotes but stalls unlisted supply and cycles after fulfillment. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of offline-commerce adoption.
+An AI procurement agent acting for a customer chooses whether to require formal vendor onboarding (u[0]), contact vendors on their existing email/SMS/phone channels (u[1]), or coordinate the purchase (u[2]) while transaction progress with an offline vendor is hidden. Hidden states are offline unlisted supply s[0] whose prices and availability live only in conversations, a conversational quote in progress s[1] across messy threads, and a coordinated offline purchase s[2] made with tools the vendor already uses; observations o[0] unlisted/stalled response, o[1] quote gathered, and o[2] purchase completed are asymmetrically noisy because an auto-reply or old website price can impersonate a quote, a slow vendor can look like a stall, and a tentative yes can read as completion before confirmation. C=(-2.0, 0.55, 2.3) ranks completed purchase over gathered quote over stall, D=(0.74, 0.20, 0.06) starts mostly unlisted because much of the economy never onboarded, and E=(0.44, 0.34, 0.22) reflects the habit of requiring formal onboarding from earlier marketplaces. In this v5 refinement B strengthens the universal-channel conduit (contacting existing channels moves unlisted s0 to quote s1 0.60 and closes quotes s1 into completed s2 0.44) while making completion cycle more realistically back into follow-up/new requests (s2 -> s1 0.46, s0 0.18, s2 0.36). This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of offline-commerce adoption.
 
 ## StateSpaceBlock
 
@@ -61,20 +61,22 @@ A={
 # states s0..s2 and columns are previous states; every column sums to 1.
 # u0 require formal onboarding: stalls unlisted s0 0.84; pushes active quote s1 back to s0 0.48 (s1 0.42, s2 0.10);
 #   migration friction degrades coordinated s2 to s1 0.48/s0 0.16 (s2 0.36).
-# u1 contact existing channels: converts unlisted s0 to conversational quoting s1 0.58 (s0 0.34, s2 0.08); clarifies
-#   quotes from s1 (s1 0.46, s2 0.42, s0 0.12); reopens completed s2 for new requests/follow-up (s1 0.42, s2 0.44, s0 0.14).
-# u2 coordinate purchase: premature from unlisted s0 0.72; converts gathered quote s1 to completed s2 0.52 with
-#   follow-up risk (s1 0.34, s0 0.14); sustains s2 0.38 while cycling new-request resets to s1 0.44/s0 0.18.
+# u1 contact existing channels: converts unlisted s0 to conversational quoting s1 0.60 (s0 0.32, s2 0.08); clarifies
+#   and closes quotes from s1 (s1 0.44, s2 0.44, s0 0.12); reopens completed s2 for new requests/follow-up
+#   (s1 0.46, s2 0.40, s0 0.14).
+# u2 coordinate purchase: premature from unlisted s0 0.72 (s0 0.72, s1 0.22, s2 0.06); converts gathered quote s1
+#   to completed s2 0.52 with follow-up risk (s1 0.34, s0 0.14); resets/sustains completed s2 as s2 0.36,
+#   s1 0.46, s0 0.18 for new customer requests and follow-up.
 B={
   ( (0.84, 0.48, 0.16),
     (0.12, 0.42, 0.48),
     (0.04, 0.10, 0.36) ),
-  ( (0.34, 0.12, 0.14),
-    (0.58, 0.46, 0.42),
-    (0.08, 0.42, 0.44) ),
+  ( (0.32, 0.12, 0.14),
+    (0.60, 0.44, 0.46),
+    (0.08, 0.44, 0.40) ),
   ( (0.72, 0.14, 0.18),
-    (0.22, 0.34, 0.44),
-    (0.06, 0.52, 0.38) )
+    (0.22, 0.34, 0.46),
+    (0.06, 0.52, 0.36) )
 }
 
 # C: log-preferences over o[0..2] with ordering explained in ModelAnnotation.
@@ -102,7 +104,7 @@ E={0.44, 0.34, 0.22}
 # One-step negative expected free energy (PyMDP 1.0 sign convention) and policy posterior:
 #   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic,
 #   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)), u_t ~ q(pi).
-# Mechanism: The three action slices are distinct state-contingent mechanisms; see the B comments above.
+# Mechanism: formal onboarding is a barrier misaligned with unlisted offline vendors; contacting vendors on channels they already use turns unlisted supply into quotes, clarifies and closes quotes, and reopens completed threads; coordinating closes a gathered quote but stalls on unlisted supply and cycles into follow-up or new-request resets.
 # Exact t=0 and t=1 worked numeric values are generated in evidence/worked_examples/M42.json
 # and the manuscript table; they are not hand-copied into this model file.
 
@@ -141,8 +143,8 @@ gamma: 16.0
 
 ## Footer
 
-Conversational Offline Marketplace v4.1 - GNN representation of a16z Big Ideas 2027 idea M42 (Kenan Saleh: "AI will bring the rest of the offline world online").
-v4.1 trace-separation revision: sharper asymmetric A, state-contingent B mechanisms, exact C substitution, unique seed-0 trace.
+Conversational Offline Marketplace v5.0.0 - GNN representation of a16z Big Ideas 2027 idea M42 (Kenan Saleh: "AI will bring the rest of the offline world online").
+v5.0.0 scholarship-enrichment pass: refined asymmetries/mechanisms, exact C substitution, structured scholarship rationale, distinct seed-0 trace.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

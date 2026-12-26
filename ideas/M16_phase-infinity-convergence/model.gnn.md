@@ -14,7 +14,7 @@ Phase-Infinity Evidence Loop
 
 ## ModelAnnotation
 
-A categorical Active Inference model of Julie Yoo's Phase ∞ science-plus-services convergence idea, in which the decision maker is a healthcare product or services company leader deciding whether to keep a siloed product handoff, mine real-world health data, or build the Phase ∞ evidence bridge. Hidden state s[0] is a siloed handoff, s[1] is real-world signal captured, and s[2] is a perpetual evidence-generation machine; observations o[0] are a blind handoff, o[1] is a real-world signal, and o[2] is validated real-world evidence. Actions u[0] keep siloed handoff (preserving the approved product-to-care handoff and existing direct-to-patient channels without new evidence infrastructure), u[1] mine real-world data with consent, security, and privacy, and u[2] build the Phase ∞ bridge embedding research in everyday care. Readouts are noisy: real-world signals can appear in a siloed state through existing direct-to-patient channels (o[1] 0.24 in s[0]), validated evidence is rare even after signal capture until endpoints are embedded (o[2] 0.07 in s[1]), and even a perpetual evidence machine can look blind when consent or endpoints fail (o[0] 0.20 in s[2]) while still often showing real-world signal (o[1] 0.18). The log-preference vector C = (-1.7, 0.35, 1.75) favors validated real-world evidence over real-world signal over blind handoff, the prior D = (0.68, 0.20, 0.12) starts mostly siloed, and the habit prior E = (0.50, 0.24, 0.26) tilts toward the familiar siloed handoff; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A categorical Active Inference model of Julie Yoo's Phase ∞ science-plus-services convergence idea, in which the decision maker is a healthcare product or services company leader deciding whether to keep a siloed product handoff, mine real-world health data, or build the Phase ∞ evidence bridge. Hidden state s[0] is a siloed handoff, s[1] is real-world signal captured, and s[2] is a perpetual evidence-generation machine; observations o[0] are a blind handoff, o[1] is a real-world signal, and o[2] is validated real-world evidence. Actions u[0] keep siloed handoff (preserving the approved product-to-care handoff and existing direct-to-patient channels without new evidence infrastructure), u[1] mine real-world data with consent, security, and privacy, and u[2] build the Phase ∞ bridge embedding research in everyday care; premature bridge-building from a siloed start mostly stalls (u[2] s[0]->s[0] 0.70), but once real-world signal is captured it converts strongly into a perpetual evidence loop (u[2] s[1]->s[2] 0.72). Readouts are noisy: real-world signals can appear in a siloed state through existing direct-to-patient channels (o[1] 0.24 in s[0]), validated evidence is rare even after signal capture until endpoints are embedded (o[2] 0.07 in s[1]), and even a perpetual evidence machine can look blind when consent or endpoints fail (o[0] 0.20 in s[2]) while still often showing real-world signal (o[1] 0.18). The log-preference vector C = (-1.7, 0.35, 1.75) favors validated real-world evidence over real-world signal over blind handoff, the prior D = (0.68, 0.20, 0.12) starts mostly siloed, and the habit prior E = (0.50, 0.24, 0.26) tilts toward the familiar siloed handoff; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -68,8 +68,8 @@ A={
 # u[1] mine real-world data: consent and endpoint setup is slow from siloed s0 (s0 0.58, s1 0.36,
 #   s2 0.06), sustains captured signal s1 partially (s1 0.34, s2 0.52, s0 0.14), and keeps a
 #   perpetual loop fed with fresh data and new hypotheses from s2 (s2 0.50, s1 0.44, s0 0.06).
-# u[2] build the Phase ∞ bridge: premature from s0 without endpoints or partners (s0 0.66, s1 0.26,
-#   s2 0.08), converts captured signal s1 strongly into s2 (s2 0.66, s1 0.22, s0 0.12), and
+# u[2] build the Phase ∞ bridge: premature from s0 without endpoints or partners (s0 0.70, s1 0.22,
+#   s2 0.08), converts captured signal s1 strongly into s2 (s2 0.72, s1 0.18, s0 0.10), and
 #   sustains the bridge infrastructure modestly from s2 (s2 0.54, s1 0.30, s0 0.16).
 B={
   ( (0.50, 0.46, 0.30),
@@ -78,9 +78,9 @@ B={
   ( (0.58, 0.14, 0.06),
     (0.36, 0.34, 0.44),
     (0.06, 0.52, 0.50) ),
-  ( (0.66, 0.12, 0.16),
-    (0.26, 0.22, 0.30),
-    (0.08, 0.66, 0.54) )
+  ( (0.70, 0.10, 0.16),
+    (0.22, 0.18, 0.30),
+    (0.08, 0.72, 0.54) )
 }
 
 # C: log preferences over observations; o[0] < o[1] < o[2].
@@ -154,7 +154,7 @@ gamma: 16.0
 
 ## Footer
 
-Phase-Infinity Evidence Loop v4 (redesigned Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M16 (Julie Yoo, Bio + Health: "Phase ∞: The science + services convergence").
+Phase-Infinity Evidence Loop v5.0.0 (scholarly enriched Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M16 (Julie Yoo, Bio + Health: "Phase ∞: The science + services convergence").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

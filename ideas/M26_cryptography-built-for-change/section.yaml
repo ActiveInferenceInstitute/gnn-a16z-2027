@@ -80,13 +80,13 @@ gnn_model:
   - index: 1
     name: Hedge absorbing pressure
     meaning: Margins or layered cryptography hold without a confirmed break; the main readout of a hardened
-      design (0.60), but an untested rigid design can look hedged (0.25) and redundant agile layers can
+      design (0.56), but an untested rigid design can look hedged (0.25) and redundant agile layers can
       read as hedging (0.12).
   - index: 2
     name: Upgrade absorbed cleanly
     meaning: A scheduled replacement or layered fallback handles a weakened assumption cleanly; dominant
       for agile flexible hardware (0.84), but a hardened software stack with fixed hardware can absorb
-      a software-only upgrade and mimic this readout (0.14).
+      a software-only upgrade and mimic this readout (0.18).
   actions:
   - index: 0
     name: Widen security margins
@@ -99,22 +99,23 @@ gnn_model:
     meaning: Layer multiple cryptographic approaches so one broken assumption does not compromise the
       whole system; complex to bolt onto a rigid design without margins (s0->s0 = 0.58, s0->s1 = 0.26,
       s0->s2 = 0.16), bridges hardened designs into layered resilience (s1->s2 = 0.56, s1->s1 = 0.36),
-      and adds complexity without full agility once agile (s2->s2 = 0.50, s2->s1 = 0.34).
+      and adds complexity without the full agility benefit once agile (s2->s2 = 0.50, s2->s1 = 0.34, s2->s0
+      = 0.16).
   - index: 2
     name: Build agility and flexible hardware
     meaning: Build algorithm agility and flexible cryptographic hardware (HSMs, secure chips); slow and
-      disruptive from rigid (s0->s0 = 0.60, s0->s1 = 0.26, s0->s2 = 0.14), carries hardware-migration
-      disruption risk from hardened (s1->s0 = 0.36, s1->s1 = 0.28, s1->s2 = 0.36), and sustains an agile
-      posture (s2->s2 = 0.66, s2->s1 = 0.22, s2->s0 = 0.12).
+      disruptive from rigid (s0->s0 = 0.60, s0->s1 = 0.26, s0->s2 = 0.14), carries the sharpest hardware-migration
+      disruption risk from a partially hardened design (s1->s0 = 0.40, s1->s1 = 0.26, s1->s2 = 0.34),
+      and sustains an agile posture (s2->s2 = 0.66, s2->s1 = 0.22, s2->s0 = 0.12).
   preference: C = (-2.4, 0.5, 2.4) ranks o2 clean upgrade absorption (2.4) above o1 hedge absorbing pressure
     (0.5) above o0 assumption under stress (-2.4), so clean scheduled replacement is the target, a holding
     hedge is positive, and stress is strongly penalized.
   dynamics: Widening margins (u0) is the cheap rigid-to-hardened move (s0->s1 = 0.80) but cannot create
     replaceable hardware and ossifies agile systems (s2->s1 = 0.36); layering (u1) is the safer hardened-to-agile
-    bridge (s1->s2 = 0.56) because hardware migration (u2) from hardened carries a 0.36 fallback risk
+    bridge (s1->s2 = 0.56) because hardware migration (u2) from hardened carries a 0.40 fallback risk
     to rigid; hardware agility (u2) stalls from rigid (s0->s0 = 0.60) and sustains agile designs (s2->s2
-    = 0.66) while over-engineering erodes them. The likelihood lets a hardened-but-rigid stack mimic a
-    clean upgrade on software-only changes.
+    = 0.66). The likelihood lets a hardened-but-rigid stack mimic a clean upgrade on software-only changes
+    (0.18).
   prior: D = (0.64, 0.24, 0.12) starts mostly in the rigid assumption-bound design left alone for decades,
     with a quarter hardened and only a small agile/flexible-hardware minority, matching the essay's fixed-hardware
     premise.
@@ -127,7 +128,7 @@ active_inference:
   inference_problem: The platform owner must infer whether the deployed system is a rigid assumption-bound
     design, hardened but not agile, or genuinely agile with flexible hardware. A rigid system can look
     hedged in normal operation (0.25), a hardened software stack can absorb a software-only upgrade while
-    fixed hardware remains rigid (o2 from s1 = 0.14), a better attack can still stress hardened margins
+    fixed hardware remains rigid (o2 from s1 = 0.18), a better attack can still stress hardened margins
     (o0 from s1 = 0.26), and redundant agile layers can read as hedging (o1 from s2 = 0.12).
   epistemic_value: Information gain arises when an action spreads predicted next-state outcomes across
     postures with different readout signatures. Margins probe rigid designs by revealing whether hardening
@@ -138,17 +139,88 @@ active_inference:
     recur across actions rather than treating one clean upgrade as proof of agility.
   pragmatic_value: C = (-2.4, 0.5, 2.4) values clean scheduled replacement most, a holding hedge positively,
     and assumption stress strongly negatively. Widening margins is the pragmatic first hardening move
-    from rigid; layering is the safer bridge from hardened to resilient; building algorithm agility and
-    flexible hardware is disruption-prone from rigid or partially hardened designs yet is the sustaining
-    move once agility and replaceable hardware exist. Over-applying margins to an agile design is pragmatically
-    misaligned.
+    from rigid (s0->s1 = 0.80); layering is the safer bridge from hardened to resilient (s1->s2 = 0.56)
+    versus hardware agility's 0.40 fallback risk from hardened; building algorithm agility and flexible
+    hardware is disruption-prone from rigid or partially hardened designs yet is the sustaining move once
+    agility and replaceable hardware exist (s2->s2 = 0.66). Over-applying margins to an agile design is
+    pragmatically misaligned (s2->s1 = 0.36).
   policy_reading: 'Design intent: widen margins when rigid, layer defenses when hardened (avoiding risky
     hardware migration from a partially hardened state), and build or sustain agility and flexible hardware
     once agile. In the seed-0 diagnostic rollout (14 steps) action counts are u0/u1/u2 = [1, 7, 6] with
-    max single-action share 0.500 and preference gain +0.956; sequence begins with margins then alternates
-    layering and hardware agility as stress, hedge, and upgrade readouts revise belief. Seeds 0-4 all
-    pass the recorded thresholds (max share 0.50-0.71, preference gain +0.956 to +2.535); seed 0 exercises
-    all three actions, while seed 4 starts near s2 and exercises two.'
+    max single-action share 0.500, preference gain +0.938, action sequence [0,1,2,1,2,1,1,2,2,1,1,1,2,2],
+    and observation sequence [0,0,2,1,2,0,0,2,2,1,0,1,2,2]. Seeds 0-4 all pass the recorded thresholds
+    (max share 0.50-0.64, preference gain +0.938 to +2.517); seed 0 exercises all three actions, while
+    seeds 1 and 4 exercise two as the system stays near s2 or s1.'
+scholarship:
+  source_grounding: This model formalizes the essay's claim that cryptography moves from once-chosen decade-long
+    designs to ongoing release cycles because every cryptosystem rests on assumptions that may fail; the
+    field treats assumption uncertainty as an ordinary design constraint through wider security margins,
+    algorithm agility, and defense in depth, while fixed-algorithm secure chips and hardware security
+    modules cannot be patched like software and therefore require more flexible cryptographic hardware.
+    The decision maker is a platform owner sequencing these hardening moves before and during assumption
+    stress. The model abstracts concrete algorithms, key-management architectures, standards cycles, and
+    hardware supply chains into three postures and three actions.
+  modeling_choices:
+  - A cryptography platform owner is the decision maker because the essay's three levers—margins, layering,
+    and agility/flexible hardware—are deployed system design commitments with different hardware constraints.
+  - 'Three states capture the essay''s key distinction between merely hardened and genuinely agile: rigid
+    assumption-bound design, hardened but not agile, and agile and resilient with flexible hardware.'
+  - 'Three observations map to operational signals: assumption under stress, a hedge absorbing pressure,
+    and a cleanly absorbed upgrade; this preserves the misleading software-only upgrade readout and untested
+    rigid hedging.'
+  - 'Three actions represent the essay''s named levers: widen security margins, layer defense in depth,
+    and build algorithm agility with flexible hardware.'
+  - A 3x3x3 categorical POMDP is useful because it exposes the hardware chokepoint—hardware migration
+    is disruptive from partially hardened designs—while keeping the state space auditable as an illustration.
+  parameter_rationale:
+  - A is authored so a rigid system can look hedged (0.25), a hardened software stack can mimic a clean
+    upgrade while hardware remains fixed (o2 from s1 = 0.18), and an agile system reads cleanly upgraded
+    (0.84); these are authored illustrative priors, not fitted or estimated numbers.
+  - 'B encodes the essay''s sequencing and reversal risks: margins harden rigid designs (0.80) but ossify
+    agile ones (s2->s1 = 0.36), layering bridges hardened designs to resilience (0.56), hardware agility
+    carries the sharpest disruption from partially hardened designs (s1->s0 = 0.40) and sustains agile
+    systems (0.66).'
+  - C = (-2.4, 0.5, 2.4) assigns the strongest penalty to assumption stress, positive value to a holding
+    hedge, and highest value to cleanly absorbed replacement, matching the essay's goal of turning a weakened
+    assumption into a scheduled upgrade.
+  - D = (0.64, 0.24, 0.12) and E = (0.52, 0.28, 0.20) start mostly in the rigid design and tilt toward
+    the familiar incremental habit of widening margins; both are authored illustrative priors, never fitted
+    estimates.
+  empirical_anchors:
+  - Elapsed time from a weakened cryptographic assumption to a production replacement, and how often replacement
+    requires hardware changes or new secure chips.
+  - Count and independence of cryptographic approaches layered in deployed systems, and whether layered
+    hedges actually survive a single broken assumption.
+  - Share of deployed hardware security modules and secure chips that can accept new algorithms versus
+    fixed-function devices.
+  - Measured security margins against improved attacks and rates of software-only upgrades that leave
+    fixed hardware constraints untouched.
+  rival_explanations:
+  - A pure software-upgrade story holds that algorithm agility alone solves assumption risk; the model
+    can compare agility against margins and layering, but cannot represent policy, standards, or certification
+    bottlenecks that delay software changes.
+  - A margins-first story holds that wider keys and parameters indefinitely absorb better attacks; the
+    model captures margins hardening rigid systems but cannot represent quantitative cryptanalytic cost
+    curves or whether a margin buys enough time for migration.
+  - A hardware-replacement story holds that flexible hardware dominates all other levers; the model includes
+    migration disruption from partially hardened designs but abstracts supply limits, cost, and the installed
+    base of fixed-function devices.
+  policy_reading: The contingent policy implies platforms should widen margins first from a rigid starting
+    point, use layering as the safer bridge from hardened to resilient designs, and reserve full hardware-agility
+    migration for the move that creates or sustains a genuinely agile posture; it cautions against over-applying
+    margins once agile. For institutional design it supports treating hardware refresh cycles as part
+    of cryptography governance rather than a later procurement detail. The implications break down if
+    hardware migration becomes non-disruptive, if margins alone suffice against future attacks, or if
+    software-only agility is sufficient for the deployed threat model.
+  revision_conditions:
+  - Evidence that hardware security modules and secure chips can be upgraded in place with low disruption
+    would reduce the s1-to-s0 migration-risk entry and change the layering-versus-agility tradeoff.
+  - Data showing that cleaner architectural separation lets software agility absorb upgrades without fixed-hardware
+    blockers would lower the o2-from-s1 mimicry entry.
+  - Evidence that wider margins do not ossify agile systems and can be adjusted without losing replaceability
+    would revise the u0 entry on s2.
+  - Measurement of actual assumption-failure timelines and attack improvements would be needed to replace
+    the authored C stakes and stress probabilities with calibrated values.
 interoperability:
   consumes:
   - port: assumption_risk_signal
@@ -177,10 +249,10 @@ evaluation:
   - security margin maintained against improved attacks
 assumptions_and_limits:
 - This 3x3x3 crypto-agility POMDP is a qualitative illustration, not a forecast or empirical test of the
-  2027 prediction; A/B/C/D/E are hand-set priors.
+  2027 prediction; A/B/C/D/E are authored hand-set priors.
 - Wide margins, defense in depth, and algorithm agility/flexible hardware collapse into three slices,
   leaving out concrete algorithms, key management, and hardware-module architectures.
-- The hardened-to-rigid hardware-migration disruption risk (0.36) and the software-only clean-upgrade
-  confusion (o2 from s1 = 0.14) are illustrative devices, not measured migration statistics.
-- Seeds 0-4 all pass the recorded thresholds (max share 0.50-0.71, preference gain +0.956 to +2.535);
+- The hardened-to-rigid hardware-migration disruption risk (0.40) and the software-only clean-upgrade
+  confusion (o2 from s1 = 0.18) are illustrative devices, not measured migration statistics.
+- Seeds 0-4 all pass the recorded thresholds (max share 0.50-0.64, preference gain +0.938 to +2.517);
   clearing these diagnostics does not show real crypto-agility effectiveness.

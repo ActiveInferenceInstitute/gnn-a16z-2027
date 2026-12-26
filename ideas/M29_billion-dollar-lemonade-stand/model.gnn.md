@@ -14,7 +14,7 @@ AI-Native Student Venture Launch
 
 ## ModelAnnotation
 
-This venture model captures the student-entrepreneurship thesis in "The billion $ lemonade stand". A young AI-native founder chooses how to pursue and scale a venture whose attraction state is hidden: a passion experiment before market pull (s[0]), a niche product launched and serving an engaged audience (s[1]), or a global breakout business (s[2]). Observations are tiny lemonade-stand traction (o[0]), niche traction (o[1]), and breakout traction (o[2]); friends-and-family enthusiasm can masquerade as niche traction, niche-community spillover can look like breakout traction, and a breakout leaves a visible niche core. With C = (-2.0, 0.6, 2.6), breakout above niche above local lemonade-stand traction, the actions are build a small lemonade stand (u[0]), launch a niche passion product with the agent fleet (u[1]), and scale the niche product globally (u[2]); a niche launch moves a passion experiment to a launched niche, scaling converts a launched niche into breakout, premature scaling from a passion experiment burns focus, and keeping a community-rooted small stand sustains an already global breakout while over-scaling can fragment it. The prior D = (0.62, 0.24, 0.14) starts mostly in the passion-experiment state with agents ready to launch, and the habit prior E = (0.46, 0.36, 0.18) reflects a student founder's familiarity with small local stands; numbers are illustrative, not a forecast.
+This venture model captures the student-entrepreneurship thesis in "The billion $ lemonade stand". A young AI-native founder chooses how to pursue and scale a venture whose attraction state is a passion experiment before market pull (s[0]), a niche product launched and serving an engaged audience (s[1]), or a global breakout business (s[2]). Observations are tiny lemonade-stand traction (o[0]), niche traction (o[1]), and breakout traction (o[2]); friends-and-family enthusiasm can masquerade as niche traction (0.28), a viral moment can mimic breakout (0.08), niche spillover can mimic breakout (0.20), and a breakout retains a niche core (0.16). With C = (-2.0, 0.6, 2.6), a niche launch converts a passion experiment into a launched niche (s0->s1 = 0.60), scaling converts a launched niche into breakout (s1->s2 = 0.72) but stalls from a passion experiment (s0->s0 = 0.62) and fragments an existing breakout (s2->s1 = 0.54), while a community-rooted small stand sustains breakout (s2->s2 = 0.66) but dilutes earlier-stage ventures. The prior D = (0.62, 0.24, 0.14) starts mostly in the passion-experiment state and E = (0.46, 0.36, 0.18) leans toward niche launching with a local-stand legacy habit; numbers are illustrative, not a forecast.
 
 ## StateSpaceBlock
 
@@ -54,15 +54,15 @@ u>s_prime
 # Observations: o[0]=lemonade-stand traction, o[1]=niche traction,
 # o[2]=breakout traction.
 # Confusions: friends-and-family enthusiasm in a passion experiment can look
-# like niche traction (o[1]|s0 = 0.26) and a one-off viral post like breakout
+# like niche traction (o[1]|s0 = 0.28) and a one-off viral post like breakout
 # (o[2]|s0 = 0.08); a launched niche can still show tiny local traction
 # (o[0]|s1 = 0.18) and adjacent-community spillover can mimic breakout
 # (o[2]|s1 = 0.20); a global breakout retains a niche core
 # (o[1]|s2 = 0.16).
 A={
-  (0.66, 0.18, 0.02),
-  (0.26, 0.62, 0.16),
-  (0.08, 0.20, 0.82)
+  (0.64, 0.18, 0.02),
+  (0.28, 0.62, 0.16),
+  (0.08, 0.2, 0.82)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -82,24 +82,24 @@ A={
 # Action u[2]=scale the niche product globally: premature scaling from a
 # passion experiment stalls and burns focus (s0->s0 = 0.62, s0->s1 = 0.26,
 # s0->s2 = 0.12); on a launched niche it is the conversion move
-# (s1->s2 = 0.68, s1->s1 = 0.22, s1->s0 = 0.10); over-scaling a breakout
-# fragments operations and slips toward niche scale (s2->s1 = 0.50,
-# s2->s2 = 0.34, s2->s0 = 0.16).
+# (s1->s2 = 0.72, s1->s1 = 0.20, s1->s0 = 0.08); over-scaling a breakout
+# fragments operations and slips toward niche scale (s2->s1 = 0.54,
+# s2->s2 = 0.30, s2->s0 = 0.16).
 B={
-  ( (0.70, 0.30, 0.12),
+  (     (0.7, 0.3, 0.12),
     (0.22, 0.54, 0.22),
     (0.08, 0.16, 0.66) ),
-  ( (0.24, 0.10, 0.10),
-    (0.60, 0.46, 0.42),
+  (     (0.24, 0.1, 0.1),
+    (0.6, 0.46, 0.42),
     (0.16, 0.44, 0.48) ),
-  ( (0.62, 0.10, 0.16),
-    (0.26, 0.22, 0.50),
-    (0.12, 0.68, 0.34) )
+  (     (0.62, 0.08, 0.16),
+    (0.26, 0.2, 0.54),
+    (0.12, 0.72, 0.3) )
 }
 
 # C: log preferences favor breakout traction: o[0] lemonade-stand < o[1] niche
 # traction < o[2] breakout traction.
-C={(-2.0, 0.6, 2.6)}
+C={(-2, 0.6, 2.6)}
 
 # D: start mostly in the passion-experiment state (0.62), with 0.24 already
 # niche-launched and 0.14 in breakout.
@@ -113,16 +113,16 @@ E={(0.46, 0.36, 0.18)}
 
 # Generative model: P(o_t, s_t, u_t) = P(s_0) prod_t P(s_t | s_{t-1}, u_{t-1}) P(o_t | s_t),
 # with A[o,s] = P(o|s), B[u,s',s] = P(s'|s,u), and C[o] log-preference over
-# o[0]=lemonade-stand traction, o[1]=niche traction, o[2]=breakout traction, for
-# s[0]=passion experiment, s[1]=niche product launched, s[2]=global breakout.
+# observations [o0=lemonade-stand traction, o1=niche traction, o2=breakout traction]
+# for hidden states [s0=passion experiment, s1=niche product launched, s2=global breakout business].
 # Prediction: q(s') = B[u] q(s), i.e. q(s')_s' = sum_s B[u,s',s] q(s), and
 # q(o|u) = sum_s' A[o,s'] q(s'|u).
 # Likelihood of hidden state s_t after observing o_t is the row A[o_t, s_t].
 # Bayesian belief update after observing o_t:
 #   q(s_t) proportional to A[o_t, s_t] * sum_{s_{t-1}} B[u_{t-1}, s_t, s_{t-1}] q(s_{t-1}),
 #   equivalently q(s_t) proportional to A[o_t, :] elementwise_times (B[u_{t-1}] q(s_{t-1})).
-# Pragmatic value with C = (-2.0, 0.6, 2.6) substituted:
-#   EU(u) = -2.0 q(o0|u) + 0.6 q(o1|u) + 2.6 q(o2|u).
+# Pragmatic value with C = (-2, 0.6, 2.6) substituted:
+#   EU(u) = -2 q(o0|u) + 0.6 q(o1|u) + 2.6 q(o2|u).
 # Epistemic value (expected state information gain):
 #   IG(u) = I(S'; O) = sum_{s',o} q(s'|u) A[o,s'] log( A[o,s'] / q(o|u) ).
 # One-step negative expected free energy (PyMDP 1.0 sign convention):
@@ -171,7 +171,7 @@ gamma: 16.0
 
 ## Footer
 
-AI-Native Student Venture Launch v1.3 (v4 model redesign) - GNN representation of a16z Big Ideas 2027 idea M29 (Jonathan Lai: "The billion $ lemonade stand").
+AI-Native Student Venture Launch v1.5 (v5 scholarship enrichment) - GNN representation of a16z Big Ideas 2027 idea M29 (Jonathan Lai: "The billion $ lemonade stand").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

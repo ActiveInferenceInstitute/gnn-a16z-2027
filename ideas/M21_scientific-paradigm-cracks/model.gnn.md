@@ -51,13 +51,14 @@ u>s_prime
 # anomaly, o[1]=replication in progress, o[2]=firm replicated result; columns are
 # s[0]=dismissed fringe, s[1]=replicated result, s[2]=paradigm crack; every column
 # sums to 1. Asymmetric confusions: fringe reports can emit noisy positive signals
-# (o1 0.26, o2 0.12 from s0); failed or contested replication attempts read as
-# dismissible o0 0.16 from s1; an established crack remains contested, reading as
-# ongoing replication o1 0.36 even when firm results o2 0.58 exist.
+# (o1 0.28, o2 0.14 from s0); failed or contested replication attempts read as
+# dismissible o0 0.14 from s1, while a replicated result emits firm o2 0.40 and
+# ongoing o1 0.46; an established crack remains contested, reading as ongoing
+# replication o1 0.32 while firm results o2 0.64 exist and dismissal is rare 0.04.
 A={
-  (0.62, 0.16, 0.06),
-  (0.26, 0.50, 0.36),
-  (0.12, 0.34, 0.58)
+  (0.58, 0.14, 0.04),
+  (0.28, 0.46, 0.32),
+  (0.14, 0.40, 0.64)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -162,7 +163,7 @@ gamma: 16.0
 
 ## Footer
 
-Anomaly-Replication Paradigm Probe v4 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M21 (Tom Hollands: "Cracks in the scientific paradigm begin to show").
+Anomaly-Replication Paradigm Probe v5 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M21 (Tom Hollands: "Cracks in the scientific paradigm begin to show").
 Redesigned A/B/C/D/E with contested-replication observation confusions and replication/theory transition mechanisms.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 

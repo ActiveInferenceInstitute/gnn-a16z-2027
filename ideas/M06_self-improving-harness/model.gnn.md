@@ -14,7 +14,7 @@ Self-Improving Harness
 
 ## ModelAnnotation
 
-An AI application team or harness controller chooses how to handle each workflow execution and its feedback: execute the workflow with the current harness (u0), capture failures and successes as regression tests, evals, and reusable methods (u1), or eval-gate and adopt a proposed change (u2). Hidden states are s0 a fixed-logic application where mistakes repeat, s1 an eval-gated learning harness, and s2 a compounding system of intelligence. Observations are noisy workflow outcomes: o0 repeated failure and stagnation, o1 eval-gated improvement, and o2 compounding improvement, where manual patches at s0 mimic o1 and eval-gated gains at s1 can look like compounding o2. Preferences C = (-1.60, 0.05, 1.45) rank o2 above o1 above o0; prior D = (0.44, 0.36, 0.20) is deliberately mixed because manual patching and informal learning coexist with fixed logic, and habit E = (0.40, 0.32, 0.28) slightly favors simply executing the current harness. Transitions encode the essay's loop: plain execution locks in stagnation at s0 but harvests compounding reliability at s2, capturing outcomes builds evals and reusable methods, and eval-gated adoption converts an eval harness into compounding improvement while carrying regression risk when adopted with stale evals at s2. This is an illustrative 3x3x3 categorical POMDP, not an empirical application-performance model.
+An AI application team or harness controller chooses how to handle each workflow execution and its feedback: execute the workflow with the current harness (u0), capture failures and successes as regression tests, evals, and reusable methods (u1), or eval-gate and adopt a proposed change (u2). Hidden states are s0 a fixed-logic application where mistakes repeat, s1 an eval-gated learning harness, and s2 a compounding system of intelligence. Observations are noisy workflow outcomes: o0 repeated failure and stagnation, o1 eval-gated improvement, and o2 compounding improvement, where manual patches at s0 mimic o1 and eval-gated gains at s1 can look like compounding o2. Preferences C = (-1.60, 0.05, 1.45) rank o2 above o1 above o0; prior D = (0.44, 0.36, 0.20) is deliberately mixed because manual patching and informal learning coexist with fixed logic, and habit E = (0.40, 0.32, 0.28) slightly favors simply executing the current harness. Transitions encode the essay's loop: plain execution locks in stagnation at s0 but harvests compounding reliability at s2, capturing outcomes builds evals and reusable methods but alone is less sticky at s2, and eval-gated adoption converts an eval harness strongly into compounding improvement while carrying regression risk when adopted with stale evals at s2. This is an illustrative 3x3x3 categorical POMDP, not an empirical application-performance model.
 
 ## StateSpaceBlock
 
@@ -70,23 +70,23 @@ A={
 #   (s2 0.62, s1 0.30, s0 0.08).
 # Action u[1] = capture failures and successes: the route out of fixed logic
 #   (s1 0.58, s0 0.34, s2 0.08); from s1 strengthens evals and methods
-#   (s1 0.54, s2 0.38, s0 0.08); at s2 ongoing capture supports compounding but
-#   does not itself adopt changes (s2 0.54, s1 0.38, s0 0.08).
+#   (s1 0.54, s2 0.38, s0 0.08); at s2 ongoing capture supports compounding less
+#   stickily because capture alone does not adopt changes (s2 0.52, s1 0.40, s0 0.08).
 # Action u[2] = eval-gate and adopt a change: stalls without a live eval set at
-#   s0 (s0 0.76, s1 0.18, s2 0.06); from s1 it converts gated learning into
-#   compounding (s2 0.58, s1 0.34, s0 0.08); at s2 adopting changes with stale
-#   evals carries regression risk (s1 0.44, s2 0.42, s0 0.14).
+#   s0 (s0 0.76, s1 0.18, s2 0.06); from s1 it converts gated learning more
+#   strongly into compounding (s2 0.62, s1 0.32, s0 0.06); at s2 adopting
+#   changes with stale evals carries regression risk (s1 0.44, s2 0.42, s0 0.14).
 # Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
 B={
   ( (0.80, 0.14, 0.08),
     (0.14, 0.58, 0.30),
     (0.06, 0.28, 0.62) ),
   ( (0.34, 0.08, 0.08),
-    (0.58, 0.54, 0.38),
-    (0.08, 0.38, 0.54) ),
-  ( (0.76, 0.08, 0.14),
-    (0.18, 0.34, 0.44),
-    (0.06, 0.58, 0.42) )
+    (0.58, 0.54, 0.40),
+    (0.08, 0.38, 0.52) ),
+  ( (0.76, 0.06, 0.14),
+    (0.18, 0.32, 0.44),
+    (0.06, 0.62, 0.42) )
 }
 
 # C: log preferences ordered o[0] < o[1] < o[2]; stagnation is penalized,
@@ -114,9 +114,10 @@ E={(0.40, 0.32, 0.28)}
 #
 # 1. Prediction under action u:
 #    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
-#    Capturing outcomes u1 builds evals and methods out of fixed logic; eval-gated
-#    adoption u2 converts an eval harness into compounding improvement but risks
-#    regression at s2 with stale evals; execution u0 harvests s2 but locks in s0.
+#    Capturing outcomes u1 builds evals and methods out of fixed logic but does not
+#    itself adopt changes; eval-gated adoption u2 converts an eval harness strongly
+#    into compounding improvement (s2 0.62) but risks regression at s2 with stale
+#    evals; execution u0 harvests s2 but locks in s0.
 #
 # 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
 #    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
@@ -180,8 +181,8 @@ num_timesteps: 20
 
 ## Footer
 
-Self-Improving Harness v4 - GNN representation of a16z Big Ideas 2027 idea M06 (Fabrizio Serafini, Apps: "AI applications will become self-improving harnesses").
-v4.0.0 redesign: false-positive-prone outcome readouts, execute/capture/adopt transition mechanisms with stale-eval regression risk, mixed prior and re-scaled preferences, and regenerated worked-example pointers.
+Self-Improving Harness v5 - GNN representation of a16z Big Ideas 2027 idea M06 (Fabrizio Serafini, Apps: "AI applications will become self-improving harnesses").
+v5.0.0 scholarship enrichment: capture alone is now less sticky at compounding maturity while live eval-gated adoption converts an eval harness more strongly into compounding improvement.
 Illustrative 3x3x3 categorical POMDP; not an empirical application-performance model.
 
 ## Signature

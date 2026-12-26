@@ -52,13 +52,14 @@ u>s_prime
 # are s[0]=exposed/distrusted, s[1]=investing in security, s[2]=trust moat
 # established; every column sums to 1. Asymmetric confusions: exposed s0 vendors
 # can announce security marketing that reads as visible hardening o1 0.34 and some
-# trust o2 0.14; investing s1 still suffers occasional incidents o0 0.16 and early
-# trust recognition o2 0.30; an established moat s2 still faces attempted breaches
-# and scrutiny o0 0.08, o1 0.24 while o2 dominates 0.68.
+# trust o2 0.14 while breach or trust loss is 0.52; investing s1 still suffers
+# occasional incidents o0 0.16 and early trust recognition o2 0.30 with hardening
+# visible 0.54; an established moat s2 still faces attempted breaches and scrutiny
+# o0 0.06, o1 0.22 while trusted protector dominates 0.72.
 A={
-  (0.52, 0.16, 0.08),
-  (0.34, 0.54, 0.24),
-  (0.14, 0.30, 0.68)
+  (0.52, 0.16, 0.06),
+  (0.34, 0.54, 0.22),
+  (0.14, 0.30, 0.72)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -69,21 +70,21 @@ A={
 #   established moat s2 erodes to s0/s1/s2 0.40/0.42/0.18.
 # Slice u[1]=invest in security hardening (track-record building): cannot skip
 #   from exposed to moat; s0 moves to investing s1 0.60 (s0 0.24, s2 0.16); s1
-#   converts to trust moat s2 0.60 (s1 0.32, s0 0.08); s2 sustains moat 0.56 with
-#   s1 0.34 and s0 0.10 because continuous investment is still required.
+#   converts to trust moat s2 0.64 (s1 0.28, s0 0.08); s2 sustains moat 0.60 with
+#   s1 0.32 and s0 0.08 because continuous investment is still required.
 # Slice u[2]=compete on features: copyable features stall exposed s0 (s0 0.64,
 #   s1 0.24, s2 0.12); distract investing s1 (s1 0.46, s0 0.26, s2 0.28); leverage
-#   established trust moat s2 to grow best (s2 0.72, s1 0.22, s0 0.06).
+#   established trust moat s2 to grow best (s2 0.74, s1 0.20, s0 0.06).
 B={
   ( (0.78, 0.56, 0.40),
     (0.14, 0.34, 0.42),
     (0.08, 0.10, 0.18) ),
-  ( (0.24, 0.08, 0.10),
-    (0.60, 0.32, 0.34),
-    (0.16, 0.60, 0.56) ),
+  ( (0.24, 0.08, 0.08),
+    (0.60, 0.28, 0.32),
+    (0.16, 0.64, 0.60) ),
   ( (0.64, 0.26, 0.06),
-    (0.24, 0.46, 0.22),
-    (0.12, 0.28, 0.72) )
+    (0.24, 0.46, 0.20),
+    (0.12, 0.28, 0.74) )
 }
 
 # C: log-preferences over observations o0 < o1 < o2 (breach < hardening visible < trusted protector).
@@ -162,7 +163,7 @@ gamma: 16.0
 
 ## Footer
 
-Trust-Moat Investment Game v4 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M24 (Joel de la Garza: "Security is the New Moat").
+Trust-Moat Investment Game v5 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M24 (Joel de la Garza: "Security is the New Moat").
 Redesigned A/B/C/D/E with security-marketing confusions and trust-moat transition mechanisms.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 

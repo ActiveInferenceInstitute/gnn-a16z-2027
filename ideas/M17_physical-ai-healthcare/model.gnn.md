@@ -51,14 +51,14 @@ u>s_prime
 # o[1]=partial automation value, o[2]=expanded care supply; columns are
 # s[0]=human-only bottleneck, s[1]=partial physical-AI assistance, s[2]=scaled coverage.
 # Every column sums to 1. Asymmetric confusions: from s0 vendor pilots and
-# scheduling or billing gains emit partial value 0.42 and expanded supply 0.12
-# while staffing constraint remains 0.46; from s1 staffing constraint is 0.18 and
-# partial value 0.70 with expanded supply 0.12; from s2 expanded supply is 0.72
-# with partial value 0.20 and staffing constraint 0.08.
+# scheduling or billing gains emit partial value 0.40 and expanded supply 0.12
+# while staffing constraint remains 0.48; from s1 staffing constraint persists at
+# 0.26 while partial value is 0.64 and expanded supply 0.10; from s2 expanded
+# supply is 0.72 with partial value 0.20 and staffing constraint 0.08.
 A={
-  (0.46, 0.18, 0.08),
-  (0.42, 0.70, 0.20),
-  (0.12, 0.12, 0.72)
+  (0.48, 0.26, 0.08),
+  (0.40, 0.64, 0.20),
+  (0.12, 0.10, 0.72)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -163,7 +163,7 @@ gamma: 16.0
 
 ## Footer
 
-Hospital Physical-AI Task Router v4 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M17 (Eva Steinman & Daisy Wolf: "The physical AI revolution").
+Hospital Physical-AI Task Router v5 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M17 (Eva Steinman & Daisy Wolf: "The physical AI revolution").
 Redesigned A/B/C/D/E with domain-specific observation confusions and transition mechanisms.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 

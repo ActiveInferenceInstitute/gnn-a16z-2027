@@ -14,7 +14,7 @@ Goal-to-Experiment Business Loop
 
 ## ModelAnnotation
 
-An experiment-orchestrating agent, or the business experiment system guiding it, chooses how to spend the next unit of effort on a measurable business goal: simulate candidates (u0), run a small live pilot (u1), or scale a validated move (u2). Hidden states are s0 off-target and uncalibrated, s1 a promising candidate under live test, and s2 a validated outcome. Observations are noisy experiment evidence: o0 a prediction-reality gap, o1 a promising but unconfirmed signal, and o2 validated goal progress; o1 is the least diagnostic readout because simulated buyers produce promising signals at s0 (0.40) and small live pilots produce them at s1 (0.68), while validated-looking o2 remains rare off target. Preferences C = (-2.10, -0.25, 2.30) rank o2 above o1 above o0; prior D = (0.50, 0.34, 0.16) spreads mass across uncalibrated hypotheses and candidates already under test, and habit E = (0.46, 0.32, 0.22) tilts toward cheap simulation. Transitions encode the essay's loop: simulation searches broadly from s0 but is uncalibrated against live buyers, a small live pilot validates a candidate from s1 but exposes customers and disrupts a validated rollout, and scaling a validated move with an audit record holds s2 while calibration drift pulls it back. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast or business-outcome model.
+An experiment-orchestrating agent, or the business experiment system guiding it, chooses how to spend the next unit of effort on a measurable business goal: simulate candidates (u0), run a small live pilot (u1), or scale a validated move (u2). Hidden states are s0 off-target and uncalibrated, s1 a promising candidate under live test, and s2 a validated outcome. Observations are noisy experiment evidence: o0 a prediction-reality gap, o1 a promising but unconfirmed signal, and o2 validated goal progress; o1 is the least diagnostic readout because simulated buyers produce promising signals at s0 (0.40) and small live pilots produce them at s1 (0.68), while validated-looking o2 remains rare off target. Preferences C = (-2.10, -0.25, 2.30) rank o2 above o1 above o0; prior D = (0.50, 0.34, 0.16) spreads mass across uncalibrated hypotheses and candidates already under test, and habit E = (0.46, 0.32, 0.22) tilts toward cheap simulation. Transitions encode the essay's loop: simulation searches broadly from s0 (moving to promising s1 with 0.64) but is uncalibrated against live buyers, a small live pilot validates a candidate from s1 but exposes customers and disrupts a validated rollout, and scaling a validated move with an audit record holds s2 while calibration drift pulls it back. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast or business-outcome model.
 
 ## StateSpaceBlock
 
@@ -63,8 +63,8 @@ A={
 # B: stored as (action, next_state, previous_state). Within each action slice,
 # rows are next states s[0..2] and columns are previous states s[0..2]; every
 # column sums to 1.
-# Action u[0] = simulate candidates: broad cheap search from s0 (s1 0.62,
-#   s0 0.28, s2 0.10); from s1 simulation narrows but is uncalibrated against
+# Action u[0] = simulate candidates: broad cheap search from s0 (s1 0.64,
+#   s0 0.26, s2 0.10); from s1 simulation narrows but is uncalibrated against
 #   live outcomes (s1 0.50, s2 0.30, s0 0.20); at s2 simulating instead of
 #   scaling drifts validated momentum back (s1 0.44, s2 0.42, s0 0.14).
 # Action u[1] = small live pilot: costly and noisy before calibration at s0
@@ -78,8 +78,8 @@ A={
 #   holds validated progress (s2 0.74, s1 0.18, s0 0.08).
 # Rows: next s[0], s[1], s[2]. Columns: previous s[0], s[1], s[2].
 B={
-  ( (0.28, 0.20, 0.14),
-    (0.62, 0.50, 0.44),
+  ( (0.26, 0.20, 0.14),
+    (0.64, 0.50, 0.44),
     (0.10, 0.30, 0.42) ),
   ( (0.60, 0.08, 0.10),
     (0.30, 0.32, 0.44),
@@ -113,9 +113,10 @@ E={(0.46, 0.32, 0.22)}
 #
 # 1. Prediction under action u:
 #    q(s' | u) = B[u] q(s),  q(o | u) = A q(s' | u) = sum_{s'} A[o, s'] q(s' | u).
-#    Simulation u0 is the cheap search out of s0, a small live pilot u1 validates
-#    the promising candidate from s1 by comparing predicted and actual outcomes,
-#    and scaling u2 with an audit record holds validated progress at s2.
+#    Simulation u0 is the cheap broad search out of s0 (moving to promising s1
+#    with 0.64), a small live pilot u1 validates the promising candidate from s1
+#    by comparing predicted and actual outcomes, and scaling u2 with an audit
+#    record holds validated progress at s2.
 #
 # 2. Bayesian belief update after observing o_t (having taken u_{t-1}):
 #    q(s_t) = sigma( log A[o_t, :] + log( B[u_{t-1}] q(s_{t-1}) ) )
@@ -179,8 +180,8 @@ num_timesteps: 12
 
 ## Footer
 
-Goal-to-Experiment Business Loop v4 - GNN representation of a16z Big Ideas 2027 idea M07 (Seema Amble, Apps: "Every team operates like engineering").
-v4.0.0 redesign: optimism-prone experiment observations, simulate/pilot/scale transition mechanisms with customer exposure and calibration drift, re-scaled preferences and simulation habit, and regenerated worked-example pointers.
+Goal-to-Experiment Business Loop v5 - GNN representation of a16z Big Ideas 2027 idea M07 (Seema Amble, Apps: "Every team operates like engineering").
+v5.0.0 scholarship enrichment: simulation from off-target states now searches a broader option space before live validation, reflecting the essay's claim that agents can explore far more ideas cheaply.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

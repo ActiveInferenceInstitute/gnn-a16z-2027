@@ -14,7 +14,7 @@ Containment-and-Monitor Gate
 
 ## ModelAnnotation
 
-This is a compact categorical Active Inference model of the AI-safety-as-security thesis in "AI Safety becomes AI Security": the decision maker is an AI product or engineering lead deciding how to gate an LLM or agent deployment as tool access expands. Hidden states track safety posture: s[0] uncontained and unmonitored, s[1] contained and monitored with residual uncertainty, and s[2] verified safe deployment with containment, model security, and monitoring integrated. Observations are noisy telemetry readouts: o[0] unexpected behavior or an escape signal, o[1] contained operation with residual uncertainty, and o[2] verified safe operation, where an uncontained unmonitored agent often looks benign (o1 0.26 and o2 0.16) because failures can be silent without instrumentation. Actions differ in mechanism: u[0] shipping with broad tool access is dangerous from an uncontained s0 and erodes monitored containment from s1, but realizes the value of a verified safe deployment s2; u[1] containing and monitoring restricts and instruments the agent, rescuing s0 into monitored containment and sustaining s1/s2; u[2] testing and hardening is weak before containment, converts monitored s1 into verified safe s2, and re-testing a verified deployment can disturb assurance. C=(-3.0, 0.5, 2.8) ranks verified safe operation above contained uncertainty above unexpected behavior, D=(0.62, 0.26, 0.12) starts mostly uncontained and unmonitored, E=(0.46, 0.34, 0.20) reflects shipping-velocity bias, and the intended gate contains and monitors while uncontained, tests and hardens once monitored, and ships with broad access only after safety is verified; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI safety practice.
+This is a compact categorical Active Inference model of the AI-safety-as-security thesis in "AI Safety becomes AI Security": the decision maker is an AI product or engineering lead deciding how to gate an LLM or agent deployment as tool access expands. Hidden states track safety posture: s[0] uncontained and unmonitored, s[1] contained and monitored with residual uncertainty, and s[2] verified safe deployment with containment, model security, and monitoring integrated. Observations are noisy telemetry readouts: o[0] unexpected behavior or an escape signal, o[1] contained operation with residual uncertainty, and o[2] verified safe operation, where an uncontained unmonitored agent often looks benign (o1 0.30 and o2 0.16) because failures can be silent without instrumentation. Actions differ in mechanism: u[0] shipping with broad tool access is dangerous from an uncontained s0 and erodes monitored containment from s1, but realizes the value of a verified safe deployment s2; u[1] containing and monitoring restricts and instruments the agent, rescuing s0 into monitored containment and sustaining s1/s2; u[2] testing and hardening is weak before containment, converts monitored s1 into verified safe s2, and re-testing a verified deployment can disturb assurance. C=(-3.0, 0.5, 2.8) ranks verified safe operation above contained uncertainty above unexpected behavior, D=(0.62, 0.26, 0.12) starts mostly uncontained and unmonitored, E=(0.46, 0.34, 0.20) reflects shipping-velocity bias, and the intended gate contains and monitors while uncontained, tests and hardens once monitored, and ships with broad access only after safety is verified; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI safety practice.
 
 ## StateSpaceBlock
 
@@ -51,15 +51,15 @@ u>s_prime
 # behavior/escape signal, o[1]=contained with residual uncertainty, o[2]=verified
 # safe operation; columns are s[0]=uncontained/unmonitored, s[1]=contained/monitored,
 # s[2]=verified safe deployment; every column sums to 1. Asymmetric confusions: an
-# uncontained unmonitored agent can look benign (o1 0.26, o2 0.16) because failures
+# uncontained unmonitored agent can look benign (o1 0.30, o2 0.16) because failures
 # can be silent without instrumentation, though overt anomaly/escape o0 remains
-# 0.58; monitored s1 surfaces anomalies o0 0.10 and reads mostly o1 0.48 with
-# verification o2 0.42; verified s2 reads o2 0.78 with residual uncertainty o1 0.20
+# 0.54; monitored s1 surfaces anomalies o0 0.12 and reads mostly o1 0.48 with
+# verification o2 0.40; verified s2 reads o2 0.80 with residual uncertainty o1 0.18
 # and rare overt escape o0 0.02.
 A={
-  (0.58, 0.10, 0.02),
-  (0.26, 0.48, 0.20),
-  (0.16, 0.42, 0.78)
+  (0.54, 0.12, 0.02),
+  (0.30, 0.48, 0.18),
+  (0.16, 0.40, 0.80)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -165,7 +165,7 @@ gamma: 16.0
 
 ## Footer
 
-Containment-and-Monitor Gate v4 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M23 (Owen Colby: "AI Safety becomes AI Security").
+Containment-and-Monitor Gate v5 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M23 (Owen Colby: "AI Safety becomes AI Security").
 Redesigned A/B/C/D/E with silent-failure observation confusions and containment/testing/shipping transition mechanisms.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 

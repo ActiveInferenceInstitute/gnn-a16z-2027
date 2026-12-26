@@ -67,7 +67,7 @@ A={
 # columns are previous states s[0..2]; every column sums to 1.
 # u0 work the manual list: slow discovery from s0 (0.44 stays s0, 0.44 to s1, 0.12 to s2),
 # close and diligence follow-through from s1 (0.38 to s2, 0.48 staying s1), and the person
-# who signs sustaining cleared terms from s2 (0.58 s2, 0.34 s1).
+# who signs sustaining cleared terms from s2 (0.64 s2, 0.30 s1, 0.06 s0).
 # u1 invoke the permissioned call: verify, discover, and stage from s0 (0.62 to s1, 0.18
 # to s2, only 0.20 left unmatched), stage first believer/lead/multistage same-day from s1
 # (0.60 to s2, 0.34 s1), and renew the next milestone from s2 (0.24 s0, 0.42 s1, 0.34 s2).
@@ -75,9 +75,9 @@ A={
 # states (0.33/0.37/0.30), high in information gain and noisy bids; from s1 it leaks back
 # to s0 (0.46, 0.34 s1, 0.20 s2); from s2 it invites renegotiation (0.28 s0, 0.44 s1, 0.28 s2).
 B={
-  ( (0.44, 0.14, 0.08),
-    (0.44, 0.46, 0.34),
-    (0.12, 0.40, 0.58) ),
+  ( (0.44, 0.14, 0.06),
+    (0.44, 0.48, 0.30),
+    (0.12, 0.38, 0.64) ),
   ( (0.20, 0.06, 0.24),
     (0.62, 0.34, 0.42),
     (0.18, 0.60, 0.34) ),
@@ -115,7 +115,7 @@ E={(0.64, 0.25, 0.11)}
 #
 # Manual list work and close follow-through (u0) is slow for discovery from s0 (0.44 stays s0)
 # but converts engagement to terms from s1 (0.38 to s2) and provides the person who signs to
-# sustain cleared terms from s2 (0.58 s2). The permissioned call (u1) is the discover-verify-
+# sustain cleared terms from s2 (0.64 s2, 0.30 s1). The permissioned call (u1) is the discover-verify-
 # stage engine from s0 (0.62 to s1) and s1 (0.60 to s2), and renews staging for the next
 # milestone from s2 (0.24 s0, 0.42 s1, 0.34 s2). Public listing (u2) leaks the visibly-for-sale
 # signal and erodes matched and cleared states (0.46 to s0 from s1; 0.28 s0, 0.44 s1 from s2);

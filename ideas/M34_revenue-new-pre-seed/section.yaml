@@ -97,18 +97,18 @@ gnn_model:
   dynamics: B separates verification, commitment, and legacy proxy regression. Proxy screening (u0) keeps
     unverified proxy matches in s0 (0.86) and regresses verified traction (0.54 to s0, 0.34 s1) or commitments
     (0.38 to s0, 0.42 to s1, 0.20 s2). Verifying traction (u1) converts proxy matches to verified traction
-    (0.63 to s1, 0.17 to s2), sustains verified traction (0.58 s1, 0.36 s2), and re-verifies commitments
-    with diligence churn (0.48 s2, 0.44 s1, 0.08 s0 from s2). Committing to a meeting or early check (u2)
-    stalls from s0 (0.68 stays proxy), converts verified traction into commitment (0.73 to s2, 0.22 s1),
-    and repeated commitments without fresh verification erode commitment back toward verified traction
-    (0.44 to s1, 0.50 s2, 0.06 s0 from s2).
+    (0.67 to s1, 0.17 to s2, 0.16 s0), sustains verified traction (0.58 s1, 0.36 s2), and re-verifies
+    commitments with diligence churn (0.48 s2, 0.44 s1, 0.08 s0 from s2). Committing to a meeting or early
+    check (u2) stalls from s0 (0.68 stays proxy), converts verified traction into commitment (0.73 to
+    s2, 0.22 s1), and repeated commitments without fresh verification erode commitment back toward verified
+    traction (0.44 to s1, 0.50 s2, 0.06 s0 from s2).
   prior: D=(0.79, 0.14, 0.07) starts mostly on the unverified proxy state with meaningful uncertainty,
     reflecting the essay's account of today's seed screen as name-, school-, employer-, and introduction-driven.
   key_tradeoff: 'Legacy proxy screening is cheap and habitually familiar (E[u0]=0.67) but unverifiable:
     it regresses verified and committed relationships and is never policy-argmax on the 231-point grid.
-    Verifying traction is the entry move from proxy matches (policy-argmax on 144 of 231 grid beliefs)
+    Verifying traction is the entry move from proxy matches (policy-argmax on 146 of 231 grid beliefs)
     and the refresh move after commitment, while committing to a meeting or early check is the conversion
-    move from verified traction (87 of 231) that stalls from proxies and erodes back toward verified traction
+    move from verified traction (85 of 231) that stalls from proxies and erodes back toward verified traction
     under repetition. The investor''s agent must infer whether the relationship rests on proxies, verified
     numbers, or a commitment before choosing.'
   horizon: 14
@@ -121,18 +121,19 @@ active_inference:
     with proxy chatter (o1 0.19, o0 0.18 from s2), so the screening basis must be inferred.
   epistemic_value: Verifying traction (u1) and committing (u2) both spread predicted state mass across
     states that the likelihood distinguishes. Over the 231-point grid at gamma 16, policy argmax splits
-    u0 0, u1 144, u2 87; mean IG is 0.202 for u0, 0.259 for u1, 0.257 for u2; IG-maximal counts are u0
-    0, u1 101, u2 130. At the prior D the policy posterior is (0.000, 1.000, 0.000).
+    u0 0, u1 146, u2 85; mean IG is 0.202 for u0, 0.256 for u1, 0.257 for u2; IG-maximal counts are u0
+    0, u1 87, u2 144. At the prior D the policy posterior is (0.000, 1.000, 0.000).
   pragmatic_value: C=(-2.2, 0.2, 2.8) prefers a traction-backed meeting or check (o2) over verified traction
     numbers (o1) and penalizes proxy signals only (o0). Verification moves proxy matches into verified
-    traction (0.63 from s0) and sustains verified traction (0.58 s1), committing converts verified traction
-    into a meeting or check (0.73 to s2), and re-verification sustains commitments; proxy screening keeps
-    or regresses the screen toward opaque proxies, and premature or repeated commitment stalls or erodes.
+    traction (0.67 from s0, 0.16 stays proxy) and sustains verified traction (0.58 s1), committing converts
+    verified traction into a meeting or check (0.73 to s2), and re-verification sustains commitments;
+    proxy screening keeps or regresses the screen toward opaque proxies, and premature or repeated commitment
+    stalls or erodes.
   policy_reading: 'Design intent: verify traction (u1) while the screen is proxy-based or a commitment
     needs diligence refresh, commit to a meeting or early check (u2) once verified traction is inferred,
     and treat proxy screening (u0) as a legacy habit (never policy-argmax on the 231-point grid; policy
-    argmax: u1 144, u2 87, u0 0). On seed 0 the realized action sequence is [1,1,2,1,2,1,1,1,2,2,1,2,1,2],
-    counts u0=0, u1=8, u2=6 (max share 0.571, preference gain +0.730, mean chosen IG 0.253, observation
+    argmax: u1 146, u2 85, u0 0). On seed 0 the realized action sequence is [1,1,2,1,2,1,1,1,2,2,1,2,1,2],
+    counts u0=0, u1=8, u2=6 (max share 0.571, preference gain +0.730, mean chosen IG 0.250, observation
     trace 00122000210122); switches follow noisy proxy, traction, and commitment readouts.'
 interoperability:
   consumes:
@@ -181,3 +182,84 @@ assumptions_and_limits:
   optimum. The essay's anecdotal observations—unnamed growth charts drawing DMs and traction blurbs moving
   intro rates at Speedrun—are cited as motivation, not fitted parameters; t=0/t=1 worked values are generated
   under evidence/worked_examples/M34.json.
+scholarship:
+  source_grounding: 'Formalizes Jacqueline Young''s claim that the pre-revenue seed round is disappearing
+    and the seed round becomes a pricing event on revenue. The essay says the old first screen uses name,
+    school, last employer, and who sent the email—proxies that were the cheapest guess when a company
+    could not be measured—with two thirds of seed deals arriving by introduction. It argues that once
+    revenue from billing, cash from the bank, ownership from the cap table, and usage from the product
+    are verifiable, proxies are worth less and the first screen becomes traction only: founder agents
+    assemble pitches from verified numbers, investor agents rank thousands against theses, and the founder''s
+    name appears when an investor commits to a meeting. It also notes pre-revenue companies move to angels,
+    Speedrun, or compute credits and get a team track verified from the repository rather than the résumé,
+    with earlier first checks where price pays for risk, and that founders will choose investors by verifiable
+    record. The model compresses the investor''s screening agent choosing proxy screen, verify traction,
+    or commit to a meeting or early check over unverified-proxy, verified-traction, and traction-backed-commitment
+    states; it abstracts away pricing, portfolio returns, team-track verification details, and multi-investor
+    competition.'
+  modeling_choices:
+  - The decision maker is a seed investor's screening agent because the essay describes a shift in what
+    the first screen evaluates and how investor agents rank companies.
+  - The three hidden states track the basis of the screening relationship (unverified proxy match, verified
+    traction, traction-backed commitment) because the essay contrasts proxy-based evaluation with measurable
+    numbers and earned meetings.
+  - The three observations separate proxy-only signals, verified traction numbers, and a traction-backed
+    meeting or check, including pseudo-traction noise from unverified charts and lingering proxy chatter
+    around commitments.
+  - The three actions are screen on proxies, verify traction numbers, and commit to a meeting or early
+    check, directly mirroring the essay's legacy screen, the new verification workflow, and the endpoint
+    where the name appears and a meeting or early check is earned.
+  - C values a traction-backed meeting or check far above verified numbers and penalizes proxy-only signals;
+    D starts mostly unverified to reflect today's proxy-driven screen; E tilts toward proxy/introduction
+    screening as the legacy habit; horizon 14 allows multiple verify-commit cycles.
+  parameter_rationale:
+  - 'The A entries are authored illustrative priors: proxy matches emit pseudo-traction readouts with
+    probability 0.35 while verified traction reads sharply as numbers at 0.84, and commitments still show
+    proxy chatter at 0.18. These encode the source''s measurement argument and are not fitted accuracy
+    estimates.'
+  - 'The B entries are authored illustrative priors: proxy screening keeps or regresses opacity (0.86
+    s0; 0.54 s1 to s0), verification converts proxy matches into verified traction (0.67 s1 from s0, 0.16
+    still proxy) and re-verifies commitments, commitment converts verified traction into a meeting or
+    check (0.73 s2 from s1) but stalls from proxies (0.68 s0) and erodes under repetition (0.44 s1, 0.50
+    s2 from s2). They are hand-authored to encode mechanisms, side effects, and reversals, not measured
+    rates.'
+  - C=(-2.2, 0.2, 2.8), D=(0.79, 0.14, 0.07), and E=(0.67, 0.23, 0.10) are authored priors representing
+    the stakes of earning a meeting on hard numbers, the mostly unverified starting screen, and the legacy
+    introduction habit; they are not estimated from venture data.
+  - The horizon of 14 and gamma of 16 are interface conventions for the categorical POMDP; the essay's
+    anecdotal observations about anonymous growth charts and Speedrun traction blurbs are motivation,
+    not fitted parameters.
+  empirical_anchors:
+  - First-screen decisions and conversion to meetings for seed companies, comparing rankings based on
+    proxy fields (name, school, employer, introduction) versus verified billing, bank, cap-table, and
+    usage metrics.
+  - Predictive validity of verified traction versus proxy signals for later company performance or follow-on
+    financing, measurable from investor CRM and portfolio records.
+  - Frequency and outcomes of pre-revenue teams verified through repositories or code artifacts rather
+    than résumés, including time to first check and pricing terms.
+  - Founder-side investor selection data showing whether verifiable investor track records influence which
+    term sheets founders accept, which could test the traction-only-cuts-both-ways mechanism.
+  rival_explanations:
+  - A human-judgment account says investors still back people and that proxies (school, employer, intros)
+    remain informative signals of founder quality; the model treats proxies mainly as unverified regression,
+    so it cannot distinguish genuine proxy informativeness from bias.
+  - A market-cycles account says pre-revenue rounds disappear because capital is scarce or rates are high,
+    not because measurement technology changed; the model abstracts away macro conditions, pricing, and
+    fund supply.
+  - A verification-gaming account says metrics can be manipulated or optimized rather than revealing durable
+    traction; the model assumes verification yields a clean readout and does not include gaming or fraud.
+  policy_reading: The contingent policy implies that an investor screening agent should verify traction
+    whenever the relationship rests on proxies or a commitment needs diligence refresh, commit to a meeting
+    or early check once verified traction is believed, and treat proxy screening as a legacy habit that
+    regresses verification. For fund operations, it supports building verification pipelines and agent-ranked
+    thesis matching rather than relying on résumés and introductions. These implications break down if
+    proxy signals carry real predictive information, if verification is noisy or gameable, or if founder-side
+    selection lets companies avoid investors whose verification feels extractive; the authored transition
+    rates would then understate proxy value or overstate clean verification.
+  revision_conditions:
+  - If empirical screens show proxy signals add predictive power beyond verified metrics, the proxy-regression
+    transitions and the A pseudo-traction confusion should be revised to include informative proxy signal.
+  - If verified metrics turn out to be easy to manipulate, the sharp 0.84 verified-tradition readout and
+    clean commitment transition should be softened to include ambiguous or disputed readouts.
+  - If pre-revenue repository verification reliably yields earlier checks, a separate team-track state
+    or path from s0 to s2 should be added instead of compressing it into the traction-verification action.

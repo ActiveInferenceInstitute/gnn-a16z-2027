@@ -14,7 +14,7 @@ Scientist-Trace R&D Learner
 
 ## ModelAnnotation
 
-A categorical Active Inference model of Lisha Li's 'model the scientist, not just the science' thesis, in which the decision maker is an R&D platform or AI-for-science lead choosing how to invest in modeling nature, collecting expert R&D traces, and running closed-loop experimental programs. Hidden state s[0] is nature-only modeling, s[1] is a trace-trained R&D apprentice, and s[2] is a closed-loop R&D runner; observations o[0] are a physical-experiment bottleneck, o[1] is trace-trained progress, and o[2] are R&D outcome gains such as fab yields or shorter drug cycles. Actions u[0] model nature only, u[1] collect and train on expert traces, and u[2] run closed-loop R&D. Observation noise reflects real R&D confounding and physical bottlenecks: outcome gains can arise from unrelated process engineering in s[0] (o[2] 0.28), trace-trained progress is noisy across states (0.18/0.54/0.40), and even a closed-loop runner still hits physical-experiment bottlenecks (o[0] 0.16 in s[2]) with only o[2] 0.44 confirmed outcome gains. The log-preference vector C = (-2.3, 0.25, 2.4) ranks outcome gains above trace-trained progress above bottleneck, the prior D = (0.56, 0.26, 0.18) starts mostly in nature-only modeling, and the habit prior E = (0.55, 0.26, 0.19) strongly favors the familiar nature-modeling default; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A categorical Active Inference model of Lisha Li's 'model the scientist, not just the science' thesis, in which the decision maker is an R&D platform or AI-for-science lead choosing how to invest in modeling nature, collecting expert R&D traces, and running closed-loop experimental programs. Hidden state s[0] is nature-only modeling, s[1] is a trace-trained R&D apprentice, and s[2] is a closed-loop R&D runner; observations o[0] are a physical-experiment bottleneck, o[1] is trace-trained progress, and o[2] are R&D outcome gains such as fab yields or shorter drug cycles. Actions u[0] model nature only, u[1] collect and train on expert traces, and u[2] run closed-loop R&D. Observation noise reflects real R&D confounding and physical bottlenecks: outcome gains can arise from unrelated process engineering in s[0] (o[2] 0.28), trace-trained progress is noisy across states (0.18/0.54/0.40), and even a closed-loop runner still hits physical-experiment bottlenecks (o[0] 0.16 in s[2]) with only o[2] 0.44 confirmed outcome gains. The log-preference vector C = (-2.3, 0.25, 2.4) ranks outcome gains above trace-trained progress above bottleneck, the prior D = (0.56, 0.26, 0.18) starts mostly in nature-only modeling, and the habit prior E = (0.48, 0.28, 0.24) still tilts toward the familiar nature-modeling default but gives trace collection and closed-loop exploration meaningful weight rather than acting as a pure status-quo habit; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -89,7 +89,7 @@ C={(-2.30, 0.25, 2.40)}
 D={(0.56, 0.26, 0.18)}
 
 # E: habit prior over actions; sums to 1 and encodes real actor bias.
-E={(0.55, 0.26, 0.19)}
+E={(0.48, 0.28, 0.24)}
 
 ## Equations
 
@@ -109,7 +109,7 @@ E={(0.55, 0.26, 0.19)}
 #   IG(u) = I(S'; O) = sum_{s', o} q(s') A[o, s'] log( A[o, s'] / q(o | u) ).
 # One-step negative expected free energy (PyMDP 1.0 sign convention):
 #   neg-EFE(u) = EU(u) + IG(u), where EU(u) is pragmatic and IG(u) is epistemic.
-# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.55, 0.26, 0.19)} and gamma = 16.
+# Policy posterior: q(pi = u) proportional to E[u] exp(gamma * neg-EFE(u)), with E = {(0.48, 0.28, 0.24)} and gamma = 16.
 # (Explicit E weighting: log E[u] is added to gamma * neg-EFE(u) before normalizing.)
 # Mechanism: collecting expert traces u[1] is the entry investment from nature-only s[0];
 # closed-loop R&D u[2] converts trace-trained s[1] into s[2]; modeling nature u[0] consolidates
@@ -152,7 +152,7 @@ gamma: 16.0
 
 ## Footer
 
-Scientist-Trace R&D Learner v4 (redesigned Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M14 (Lisha Li, Infra: "Model the scientist, not just the science: AI learns to do R&D").
+Scientist-Trace R&D Learner v5.0.0 (scholarly enriched Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M14 (Lisha Li, Infra: "Model the scientist, not just the science: AI learns to do R&D").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

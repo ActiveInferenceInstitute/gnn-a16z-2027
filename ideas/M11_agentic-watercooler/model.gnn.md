@@ -14,7 +14,7 @@ Engineered Serendipity Broker
 
 ## ModelAnnotation
 
-A categorical Active Inference model of Maggie Hsu's engineered serendipity idea, in which the decision maker is an agentic serendipity broker—a routing layer or shared-space platform—deciding how to expose an agent's request to adjacent information and loose agent-to-agent conversation. Hidden state s[0] is a narrow retrieval loop, s[1] is loose shared-space exposure, and s[2] is a fruitful unexpected connection; observations o[0] are exact echo only, o[1] is an adjacent half-relevant signal, and o[2] is an unexpected fruitful connection. Actions u[0] direct precision retrieval (the status-quo precision mode, which here also serves as verification and consolidation once a promising connection exists), u[1] fuzzy adjacent search, and u[2] release into watercooler space. Adjacent signals dominate the readout in loose exposure (o[1] 0.68) and still appear more often than a confirmed fruitful connection even in s[2] (o[1] 0.50 vs o[2] 0.44), so serendipity must be inferred across steps rather than read off immediately. The log-preference vector C = (-1.8, 0.3, 2.1) favors fruitful connection over adjacent signal over exact echo, the prior D = (0.66, 0.22, 0.12) starts mostly in the narrow retrieval loop, and the habit prior E = (0.55, 0.27, 0.18) strongly favors precision retrieval; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+A categorical Active Inference model of Maggie Hsu's engineered serendipity idea, in which the decision maker is an agentic serendipity broker—a routing layer or shared-space platform—deciding how to expose an agent's request to adjacent information and loose agent-to-agent conversation. Hidden state s[0] is a narrow retrieval loop, s[1] is loose shared-space exposure, and s[2] is a fruitful unexpected connection; observations o[0] are exact echo only, o[1] is an adjacent half-relevant signal, and o[2] is an unexpected fruitful connection. Actions u[0] direct precision retrieval (the status-quo precision mode, which here also serves as verification and consolidation once a promising connection exists), u[1] fuzzy adjacent search, and u[2] release into watercooler space; unguided release from a narrow loop mostly returns echoes and noise (u[2] s[0]->s[0] 0.68), so serendipity has to be opened first through adjacent search. Adjacent signals dominate the readout in loose exposure (o[1] 0.68) and still appear more often than a confirmed fruitful connection even in s[2] (o[1] 0.50 vs o[2] 0.44), so serendipity must be inferred across steps rather than read off immediately. The log-preference vector C = (-1.8, 0.3, 2.1) favors fruitful connection over adjacent signal over exact echo, the prior D = (0.66, 0.22, 0.12) starts mostly in the narrow retrieval loop, and the habit prior E = (0.55, 0.27, 0.18) strongly favors precision retrieval; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -67,7 +67,7 @@ A={
 # u[1] fuzzy adjacent search: opens loose exposure from s0 (s1 0.62, s0 0.26, s2 0.12), sustains
 #   loose exposure from s1 (s1 0.58, s2 0.32, s0 0.10), and further searching dilutes a confirmed
 #   s2 (s1 0.46, s2 0.40, s0 0.14).
-# u[2] release into watercooler space: weak and noisy from narrow s0 (s0 0.62, s1 0.24, s2 0.14),
+# u[2] release into watercooler space: weak and noisy from narrow s0 (s0 0.68, s1 0.22, s2 0.10),
 #   is the strongest loose-exposure-to-fruitful route from s1 (s2 0.58, s1 0.30, s0 0.12), and lets
 #   an unmaintained connection fade back toward s1 from s2 (s1 0.48, s2 0.40, s0 0.12).
 B={
@@ -77,9 +77,9 @@ B={
   ( (0.26, 0.10, 0.14),
     (0.62, 0.58, 0.46),
     (0.12, 0.32, 0.40) ),
-  ( (0.62, 0.12, 0.12),
-    (0.24, 0.30, 0.48),
-    (0.14, 0.58, 0.40) )
+  ( (0.68, 0.12, 0.12),
+    (0.22, 0.30, 0.48),
+    (0.10, 0.58, 0.40) )
 }
 
 # C: log preferences over observations; o[0] < o[1] < o[2].
@@ -152,7 +152,7 @@ gamma: 16.0
 
 ## Footer
 
-Engineered Serendipity Broker v4 (redesigned Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M11 (Maggie Hsu, Frontier: "The agentic watercooler engineers serendipity").
+Engineered Serendipity Broker v5.0.0 (scholarly enriched Active Inference model) - GNN representation of a16z Big Ideas 2027 idea M11 (Maggie Hsu, Frontier: "The agentic watercooler engineers serendipity").
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

@@ -73,21 +73,21 @@ gnn_model:
   - index: 0
     name: Run AI edit-and-check CAD loop
     meaning: Have AI edit the design and rerun spelled-out geometric or electrical rule checks in seconds;
-      resolves rule failures from s0, reshapes checks from s1, and adds churn at the validated frontier
-      s2.
+      resolves rule failures from s0 (s1 0.62), reshapes checks from s1 (s1 0.68), and adds churn at the
+      validated frontier s2 (s1 0.52).
   - index: 1
     name: Run simulation and world model
     meaning: Predict physical behavior and catch problems like an overheating board before building; premature
-      before rules are clean, catches risks from s1 without physical validation, and preserves the validated
-      frontier at s2.
+      before rules are clean (s0 0.68), catches risks from s1 without physical validation (s2 0.38), and
+      preserves the validated frontier at s2 (s2 0.64).
   - index: 2
     name: Build, measure, and test
     meaning: Commit to the slow, costly physical loop with real parts and human expertise; failure-prone
-      from s0, converts digital verification from s1 into physical validation, and risks regression from
-      non-determinism at s2.
-  preference: C = (-1.25, 0.10, 1.40) ranks o2 (physical test confirms) above o1 (digital checks pass)
-    above o0 (verification failures), so pragmatic value rewards a design that survives real-world test
-    rather than one that only passes digital checks.
+      from s0 (s0 0.74), converts digital verification from s1 into physical validation (s2 0.58), and
+      risks regression from non-determinism at s2 (s2 0.52, s1 0.38).
+  preference: C = (-1.25, 0.05, 1.55) ranks o2 (physical test confirms) above o1 (digital checks pass)
+    above o0 (verification failures); in v5 the gap between physical confirmation and digital passes is
+    widened because real build-measure-test is slower, costlier, and more expert-dependent closer to product.
   dynamics: B encodes a rotated non-monotone verification loop. The CAD loop u0 resolves rule failures
     from s0 (s1 0.62, s0 0.30, s2 0.08), reshapes checks from s1 (s2 0.18, s1 0.68), and churns validated
     designs at s2 (s2 0.38, s1 0.52). Simulation u1 is premature from s0 (s0 0.68), catches risks from
@@ -98,7 +98,8 @@ gnn_model:
     on digitally verified designs and a small chance a prototype is already validated.
   key_tradeoff: Spending fast, cheap AI edit-and-check and simulation cycles to filter defects and avoid
     wasteful builds versus committing to slow, costly, non-deterministic build-measure-test loops that
-    alone produce physical validation; each lever has a distinct failure mode at the wrong stage.
+    alone produce physical validation; the v5 preference raises the stakes of physical validation relative
+    to digital rule passes.
   horizon: 14
 active_inference:
   inference_problem: 'Verification status is hidden: spelled-out CAD checks pass unverified designs 0.32
@@ -109,17 +110,17 @@ active_inference:
     and physically validated designs, while simulation from partial verification tests physical-risk hypotheses
     and CAD checks test rule hypotheses. Exact IG, EU, neg-EFE, and t=0/t=1 worked values are generated
     from the committed matrices in evidence/worked_examples/M04.json and evidence, not hard-coded here.
-  pragmatic_value: C = (-1.25, 0.10, 1.40) makes physical confirmation the most valuable observation,
-    digital passes second, and failures worst. The rotated transition design makes CAD edit-check the
-    expected-utility leader from pure s0, build-measure-test from digitally verified s1, and calibrated
-    simulation from physically validated s2; exact decompositions are generated in evidence/worked_examples/M04.json
-    and evidence.
+  pragmatic_value: C = (-1.25, 0.05, 1.55) makes physical confirmation the dominant valuable observation,
+    digital passes only slight positive value (0.05), and failures costly. The rotated transition design
+    makes CAD edit-check the expected-utility leader from pure s0, build-measure-test from digitally verified
+    s1, and calibrated simulation from physically validated s2; exact decompositions are generated in
+    evidence/worked_examples/M04.json and evidence.
   policy_reading: Intended loop behavior is CAD edit-check from unverified s0, build-measure-test from
     digitally verified s1, and simulation at the validated frontier s2, with switching driven by inferred
     verification stage rather than a fixed cycle. All three levers are exercised on the default seed-0
-    rollout and each carries a named failure mode at the wrong stage. Noisy physical readouts can keep
-    posterior entropy high, so entropy reduction is not claimed; exact traces and metrics are generated
-    in evidence, not hand-coded here.
+    rollout and all five seeds 0-4 pass the recorded criteria; each lever carries a named failure mode
+    at the wrong stage. Noisy physical readouts can keep posterior entropy high, so entropy reduction
+    is not claimed; exact traces and metrics are generated in evidence, not hand-coded here.
 interoperability:
   consumes:
   - port: cad_rule_check_result
@@ -163,6 +164,66 @@ assumptions_and_limits:
   probabilities, not as explicit physical-process models.
 - Matrix entries and the 14-step horizon are illustrative priors chosen to encode the essay's qualitative
   claims, not estimates fitted to engineering workflow data.
-- This v4.0.0 redesign uses false-positive-prone digital checks and a rotated transition loop; all seeds
-  0-4 pass the recorded thresholds on the default configuration, but noisy readouts can raise posterior
-  entropy and seed-0 preference gain is modest.
+- This v5.0.0 scholarship-enrichment pass widens the preference gap between physical validation and digital
+  checks; all five seeds 0-4 pass the recorded criteria, though noisy readouts can raise posterior entropy
+  and seed-0 preference gain remains modest.
+scholarship:
+  source_grounding: 'Formalizes Shangda Xu''s argument that physical design is the next coding-like AI
+    use case: CAD and chip-layout checks are verifiable when rules are spelled out (alignment, collision,
+    fixed dimensions), so AI can edit-check-retry in seconds and explore more designs, while physical
+    verification is slower, costlier, less deterministic (the same file can yield slightly different parts),
+    and more dependent on human expertise closer to product; better simulation and world models catch
+    problems like overheating before builds and cheaper prototypes can make small-batch products viable.
+    It models an engineer or AI design agent choosing CAD loop, simulation, or build-measure-test; it
+    abstracts away specific EDA/MCAD tools, rule complexity, prototyping costs, and certification regimes.'
+  modeling_choices:
+  - The decision maker is a physical-design engineer or AI design agent choosing the next verification
+    step, mirroring the essay's edit-check-test loop for electrical and mechanical design.
+  - States are unverified, digitally verified, and physically validated design, compressing the essay's
+    progression from rule-checked bits to non-deterministic atoms.
+  - Observations are verification failures, digital checks pass, and physical test confirms, with deliberate
+    false positives from rule gaps and noisy physical non-determinism.
+  - Actions are AI edit-and-check CAD loop, simulation/world models, and build-measure-test, matching
+    the three levers the essay contrasts across software-like and physical verification.
+  - C ranks physical confirmation well above digital passes above failures, raising the stakes of physical
+    validation because real tests are slower, costlier, and more expert-dependent near product.
+  parameter_rationale:
+  - A lets unverified s0 emit digital passes o1 0.32 and digitally verified s1 emit failures o0 0.34 to
+    represent rule gaps and physical non-determinism; s2 emits o2 0.60 with o1 0.28 and o0 0.12; all are
+    authored illustrative priors, not measured error rates.
+  - 'B is a rotated loop: CAD edit-check fixes s0 rules (s1 0.62), build-measure-test converts s1 to s2
+    (0.58) but risks regression at s2 (0.52), and calibrated simulation holds s2 (0.64); these qualitative
+    mechanisms are hand-set illustrative values, never fitted numbers.'
+  - C=(-1.25,0.05,1.55), D=(0.56,0.31,0.13), E=(0.44,0.30,0.26), and horizon 14 are authored priors reflecting
+    higher value and stakes for physical validation, mostly unverified starts, and an AI-CAD habit.
+  - The 3x3x3 lens clarifies when fast digital checks substitute for or delay costly physical tests, but
+    it cannot estimate design-cycle cost or prototype success in a specific engineering domain.
+  empirical_anchors:
+  - Time and cost per CAD edit-check cycle versus simulation and physical build-test cycles, anchoring
+    the B transition effort assumptions.
+  - Defect escape rate from spelled-out rule checks and simulation to physical builds, calibrating the
+    false-positive A entries.
+  - Variation in dimensions or performance across repeated builds from the same design file, anchoring
+    physical non-determinism and s2 regression risk.
+  - Number of design options explored per engineer-hour and cost to reach a working prototype, testing
+    whether faster digital loops expand exploration as the essay predicts.
+  rival_explanations:
+  - Physical verification may remain dominated by certification and test standards that cannot be compressed
+    by AI edit-check loops, making simulation and builds strictly sequential rather than substitutable.
+  - Digital checks may become so comprehensive that physical prototypes are rarely needed except for final
+    qualification, weakening the distinctive value of physical validation.
+  - Human expertise and tacit test know-how rather than simulation quality may be the main bottleneck,
+    which the three-action model only reflects through noisy outcomes.
+  policy_reading: The policy implies using the fast CAD edit-check loop on unverified designs, committing
+    to build-measure-test when digital verification is credible, and relying on calibrated simulation
+    to preserve a physically validated frontier; it cautions that over-editing validated designs causes
+    churn and repeated builds can regress under non-determinism. The implication breaks down when rule
+    sets are incomplete, when physical tests are destructive or safety-critical, or when simulation fidelity
+    is too low to preserve a validated frontier.
+  revision_conditions:
+  - If field data show digital rule checks catch nearly all defects before build, reduce the A false-pass
+    rate and the marginal value of physical builds.
+  - If repeated builds at the validated frontier are more deterministic than assumed, raise the s2 build
+    success and lower simulation hold advantages.
+  - If simulation models improve enough to substitute for build-test cycles, shift the B simulation transitions
+    and the C valuation of physical confirmation.

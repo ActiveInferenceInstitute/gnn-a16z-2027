@@ -84,17 +84,18 @@ gnn_model:
     meaning: Hand-finish the work with careful choices and personal quirks until it is lapidary; converts
       details in progress into crafted work but merely polishes a generic base or over-carves a finished
       piece.
-  preference: C=(-2.0, 0.25, 2.4) favors o2 finished craft over o1 iteration over o0 slop, matching the
-    move from vibe-coding to vibe-crafting and the essay's premium on works audiences judge tasteful and
-    professional.
+  preference: C=(-2.15, 0.3, 2.55) favors o2 finished craft over o1 iteration over o0 slop, with sharper
+    stakes matching the essay's premium on extraordinary, tasteful, professional works and aversion to
+    generic slop.
   dynamics: B encodes specific craft-loop mechanisms with backfires. Accepting and shipping (u0) locks
-    default output in s0 (0.78), freezes half-finished drafts into slop (s0 0.42, s1 0.40, s2 0.18), and
-    ships crafted work s2 (0.56) while starting the next default draft (s0 0.32, s1 0.12). Pushing the
-    model out of default (u1) moves default s0 into details in progress s1 (0.52, s0 0.36, s2 0.12), thrashes
-    an in-progress draft across stages from s1 (s0 0.34, s1 0.46, s2 0.20), and over-pushes crafted s2
-    back toward s1 (0.48, s2 0.38, s0 0.14). Carving and finishing details (u2) is ineffective on a generic
-    base from s0 (0.66 stays s0, s1 0.24, s2 0.10), converts details in progress s1 into crafted work
-    s2 (0.58, s1 0.30, s0 0.12), and over-carves crafted s2 into s1 (0.62, s2 0.30, s0 0.10).
+    default output in s0 (0.78, s1 0.14, s2 0.08), freezes half-finished drafts into slop (s0 0.42, s1
+    0.40, s2 0.18), and ships crafted work s2 (0.56) while starting the next default draft (s0 0.32, s1
+    0.12). Pushing the model out of default (u1) moves default s0 into details in progress s1 (0.52, s0
+    0.36, s2 0.12), thrashes an in-progress draft across stages from s1 (s0 0.34, s1 0.46, s2 0.20), and
+    over-pushes crafted s2 back toward s1 (0.48, s2 0.38, s0 0.14). Carving and finishing details (u2)
+    is ineffective on a generic base from s0 (0.66 stays s0, s1 0.24, s2 0.10), converts details in progress
+    s1 into crafted work s2 (0.58, s1 0.30, s0 0.08), and over-carves crafted s2 into s1 (0.62, s2 0.30,
+    s0 0.12).
   prior: D=(0.62, 0.26, 0.12) starts mostly in the model's default output register s0 because AI-assisted
     creation begins from the averaged-out voice that craft must push past, while leaving room for in-progress
     and crafted states that must be inferred from tells, quirks, and finish.
@@ -113,16 +114,16 @@ active_inference:
     whether default polish hides generic choices, carving tests whether details can actually be finished,
     and shipping/consumer exposure reveals residual machine tells. Because finishing craft emits a cleaner
     o2 signal, careful probing helps avoid over-carving a finished piece or shipping slop.'
-  pragmatic_value: C=(-2.0, 0.25, 2.4) prefers finished craft o2 over iteration o1 over slop o0. Pushing
-    (u1) moves default output s0 into details in progress s1 (0.52), carving (u2) converts s1 into crafted
-    work s2 (0.58), and accepting and shipping (u0) ships crafted work s2 (0.56) while starting the next
-    default draft (0.32).
+  pragmatic_value: C=(-2.15, 0.3, 2.55) prefers finished craft o2 over iteration o1 over slop o0 with
+    sharper stakes. Pushing (u1) moves default output s0 into details in progress s1 (0.52), carving (u2)
+    converts s1 into crafted work s2 (0.58), and accepting and shipping (u0) ships crafted work s2 (0.56)
+    while starting the next default draft (0.32).
   policy_reading: 'Design intent: push the model out of its default register when belief favors default
     output s0, carve and finish details when belief favors details in progress s1, and accept and ship
     once crafted work s2 is believed, backing off when pushing thrashes or carving over-works a finished
-    piece. Observed seed-0 illustrative rollout: actions [2,1,2,0,0,1,2,2,0,1,2,2] with counts u0/ship=3,
-    u1/push=3, u2/carve=6 (max single-action share 0.500, preference gain 0.266), using all three craft-loop
-    levers as observations move belief between default, in-progress, and crafted stages.'
+    piece. Observed seed-0 illustrative rollout: observations 102220012001 and actions [2,1,2,0,0,1,2,2,0,1,2,2]
+    with counts u0/ship=3, u1/push=3, u2/carve=6 (max single-action share 0.500, preference gain 0.280);
+    all seeds 0-4 pass thresholds in the v5 matrices.'
 interoperability:
   consumes:
   - port: model_output_draft_signal
@@ -152,9 +153,9 @@ evaluation:
   - rate of user-reported personal quirks or intentional choices
   - audience detection of machine tells versus discernment
 assumptions_and_limits:
-- This is a coarse 3x3x3 categorical POMDP, redesigned in v4 to make the craft loop's pushing, carving,
-  and shipping moves state-contingent with over-push and over-carve backfires; it is not an empirical
-  forecast or a test of the thesis.
+- This is a coarse 3x3x3 categorical POMDP, revised in v4/v5 to make the craft loop's pushing, carving,
+  and shipping moves state-contingent with over-push and over-carve backfires and sharper craft stakes;
+  it is not an empirical forecast or a test of the thesis.
 - The model compresses vibe-crafting into one three-state draft loop and folds the essay's two enabling
   trends (better models and better user skill) into the prior and transition priors rather than modeling
   them separately.
@@ -163,6 +164,78 @@ assumptions_and_limits:
   and physical goods are represented by a single generic maker.
 - The model does not include audience evaluation, distribution, or collaborative craft; slopcore and intentional
   stylistic choices are simplified into the observation readouts.
-- All reported rollout diagnostics come from seeded illustrative runs (seed 0 checked here; integration
-  checks additional seeds) and are not empirical measurements; exact t=0/t=1 worked values are generated
-  in evidence rather than hand-copied here.
+- The v5.0.0 enrichment sharpens C stakes to reflect slop aversion and finished-craft value and adds a
+  structured scholarship rationale; all reported rollout diagnostics come from seeded illustrative runs
+  and are not empirical measurements.
+scholarship:
+  source_grounding: 'The essay predicts that in 2027 most people will encounter AI-made works they consider
+    extraordinary, and that vibecrafting—sweating details to make exactly what one has in mind even in
+    unfamiliar fields, producing work assumed to be professional—will move creation beyond vibecoding.
+    Two trends enable this: better models whose output is harder to dismiss as slop, and users who learn
+    to push models out of the averaged-out default register with its uncanny, roboticized sheen, carving
+    intricate, irreplicable gemstones through lapidary attention to careful choices and personal quirks
+    rather than old machine tells like six fingers. The model formalizes an illustrative maker choosing
+    to accept and ship, push out of default, or carve and finish details under hidden draft stage; it
+    folds the two enabling trends into priors/transitions, compresses all creative domains into one maker,
+    and omits audience evaluation, collaboration, and tool-learning dynamics.'
+  modeling_choices:
+  - Decision maker is an illustrative AI-assisted maker, standing in for the broad population of amateurs
+    and professionals creating across software, writing, art, film, music, games, and physical goods.
+  - States default AI output, details in progress, and crafted work mirror the essay's movement from averaged-out
+    register through sweating details to lapidary, irreplicable work; three states are the minimum to
+    separate push, carve, and ship.
+  - Observations slop, iteration, and finished craft are asymmetric because polished default output can
+    imitate iteration or finish, mid-push drafts can look like slop, and crafted pieces can retain a stray
+    machine tell.
+  - Actions accept/ship, push out of default, and carve details are the essay's craft-loop moves; B encodes
+    shipping lock-in, pushing conversion/thrash/over-push, and carving conversion/over-carve.
+  - C=(-2.15, 0.30, 2.55) sharpens slop aversion and finished-craft payoff while giving visible iteration
+    small positive value; D starts mostly default, E carries shipping habit, and 12 steps allow several
+    revision cycles.
+  parameter_rationale:
+  - 'A entries are authored illustrative priors, never fitted or estimated: default output s0 reads slop
+    o0 0.60, iteration o1 0.28, finished craft o2 0.12; details in progress s1 reads o0 0.22, o1 0.56,
+    o2 0.22; crafted s2 reads o0 0.04, o1 0.16, o2 0.80.'
+  - 'B mechanisms are authored illustrative priors: ship u0 locks s0 .78 (s1 .14, s2 .08), freezes s1
+    to s0 .42/s1 .40/s2 .18, and ships s2 .56 while starting next draft s0 .32/s1 .12; push u1 moves s0
+    to s1 .52 (s0 .36, s2 .12), thrashes s1 to s1 .46/s0 .34/s2 .20, and over-pushes s2 to s1 .48/s2 .38/s0
+    .14; carve u2 stalls s0 .66, converts s1 to s2 .58 (s1 .30, s0 .08), and over-carves s2 to s1 .62/s2
+    .30/s0 .12.'
+  - C=(-2.15, 0.30, 2.55) magnitudes are authored to make slop clearly costly and finished craft strongly
+    rewarding while treating visible iteration as mildly positive; D=(0.62, 0.26, 0.12) encodes default-register
+    start; E=(0.48, 0.30, 0.22) encodes shipping habit; all illustrative rather than estimated.
+  - The 12-step horizon is an authored convenience for several push-carve-ship iterations; it does not
+    model skill acquisition, model capability improvements, or audience feedback loops.
+  empirical_anchors:
+  - Blind audience ratings of taste, intentionality, professionalism, and 'crafted versus slop' for drafts
+    at different revision stages and tool skill levels.
+  - Revision iteration counts, editing time, and frequency of deliberate personal quirks or discernible
+    choices versus machine tells in released works.
+  - Rates of rework, rejection, or over-polishing when creators continue pushing or carving after audience-perceived
+    finish, testing B over-action backfires.
+  - Whether base model improvements raise default-output ratings enough that less user carving is needed,
+    and how tool skill changes the push/carve conversion probabilities.
+  rival_explanations:
+  - Apparent craft may be social signaling, status, or model branding rather than discernible quality;
+    blind audience ratings cannot fully separate signaling from craft, and the model lacks audience/social
+    context.
+  - Better base models may raise default output quality so much that user pushing/carving is unnecessary;
+    the model currently forces default output toward craft only via push and carve.
+  - Audiences may embrace slopcore or intentionally stylized AI slop, making slop a preferred niche rather
+    than low-preference outcome; model C fixes slop below iteration and craft.
+  policy_reading: The policy implies that creators should push out of the default register when a draft
+    is generic, invest carving effort when details are in progress, and ship once crafted rather than
+    over-pushing or over-carving, while avoiding the easy habit of shipping defaults. For tool builders
+    this supports features that expose default sameness and help users add personal quirks and finish.
+    These implications break down if base models make defaults read as crafted, if audiences reward intentional
+    slopcore, if taste is socially or expert-mediated beyond the individual maker, or if perceived quality
+    does not track iterative effort.
+  revision_conditions:
+  - If blind audience experiments show default outputs rated as crafted without user carving, revise A/C
+    or allow default output to reach s2 through model improvement.
+  - If iteration does not correlate with perceived quality or over-polishing is common, revise B/C and
+    the push/carve backfire probabilities.
+  - If expert communities, critics, or audiences dominate evaluation, add audience/critique state rather
+    than only maker-side stage.
+  - If tool skill improves slowly or varies widely across domains, add a skill state or domain-specific
+    transition parameters instead of one generic maker loop.

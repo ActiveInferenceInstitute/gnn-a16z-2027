@@ -95,9 +95,9 @@ gnn_model:
     (0.30 s0, 0.49 s1, 0.21 s2). Becoming the public honeypot (u1) turns an unseen role into attention
     (0.60 to s1 from s0, 0.14 s2), sustains attention (0.60 s1 from s1, 0.28 s2), and replenishes public
     presence from conversations (0.46 s2, 0.44 s1, 0.10 s0 from s2). Upside-down DM hiring (u2) stalls
-    from s0 (0.64 stays unseen), converts honeypot attention into direct DMs (0.71 to s2 from s1, 0.24
-    s1), and erodes conversations back to attention when repeated without fresh public presence (0.58
-    to s1, 0.28 s2, 0.14 s0 from s2).
+    from s0 (0.64 stays unseen), converts honeypot attention into direct DMs (0.76 to s2 from s1, 0.20
+    s1, 0.04 s0), and erodes conversations back to attention when repeated without fresh public presence
+    (0.58 to s1, 0.28 s2, 0.14 s0 from s2).
   prior: D=(0.77, 0.17, 0.06) starts mostly on the unseen state with meaningful uncertainty, reflecting
     the essay's starting point of companies writing JDs and updating careers pages while struggling to
     get top talent's attention.
@@ -117,18 +117,18 @@ active_inference:
     how to show up.
   epistemic_value: Becoming the public honeypot (u1) and running upside-down hiring (u2) spread predicted
     attention across states the likelihood distinguishes. Over the 231-point grid at gamma 16, policy
-    argmax splits u0 0, u1 146, u2 85; mean IG is 0.286 for u0, 0.281 for u1, 0.316 for u2; IG-maximal
-    counts are u0 71, u1 2, u2 158. At the prior D the policy posterior is (0.000, 0.999, 0.001).
+    argmax splits u0 0, u1 138, u2 93; mean IG is 0.286 for u0, 0.281 for u1, 0.314 for u2; IG-maximal
+    counts are u0 73, u1 2, u2 156. At the prior D the policy posterior is (0.000, 0.999, 0.001).
   pragmatic_value: C=(-2.0, 0.9, 2.7) prefers a direct DM from a top candidate (o2) over top-talent attention
     (o1) and penalizes AI slop and silence (o0). Public honeypot reach (u1) moves an unseen role into
     attention (0.60 s1 from s0) and replenishes presence after conversations; upside-down DM hiring (u2)
-    converts attention into direct conversations (0.71 to s2 from s1); conventional JD publishing (u0)
-    keeps or regresses the funnel toward unseen slop.
+    converts attention into direct conversations (0.76 to s2 from s1, 0.20 s1, 0.04 s0); conventional
+    JD publishing (u0) keeps or regresses the funnel toward unseen slop.
   policy_reading: 'Design intent: become the public honeypot (u1) while the role is unseen and whenever
     attention needs replenishing, then run upside-down DM hiring (u2) once honeypot attention is inferred,
     leaving conventional JD publishing (u0) as the legacy process habit (never policy-argmax on the 231-point
-    grid; policy argmax: u1 146, u2 85, u0 0). On seed 0 the realized action sequence is [1,1,2,1,1,2,1,2,1,2,2,2,1,1,1,1],
-    counts u0=0, u1=10, u2=6 (max share 0.625, preference gain +1.747, mean chosen IG 0.284, observation
+    grid; policy argmax: u1 138, u2 93, u0 0). On seed 0 the realized action sequence is [1,2,2,1,1,2,1,2,1,2,2,2,1,1,1,1],
+    counts u0=0, u1=9, u2=7 (max share 0.562, preference gain +1.747, mean chosen IG 0.291, observation
     trace 0012200121012222), with switches driven by noisy attention/slop/DM readouts.'
 interoperability:
   consumes:
@@ -176,3 +176,85 @@ assumptions_and_limits:
   a measured threshold.
 - Seeds 0-4 are checked at horizon 16 and gamma 16; the seed-0 rollout is one illustrative draw, not a
   unique optimum; t=0/t=1 worked values are generated under evidence/worked_examples/M35.json.
+scholarship:
+  source_grounding: Formalizes Katie Shwartz's prediction that in 2027 hiring managers will stop staying
+    behind the scenes and become the public face of their roles, acting as a honeypot for top talent and
+    making opportunities impossible to scroll past on socials, especially X. The essay describes pitching
+    opportunities in a compelling new-media-native way and inviting candidates to DM the hiring manager
+    personally; it says the best hires will be made over socials through DMs, group chats, and threads
+    in an upside-down hiring approach that prioritizes people over process—meeting great people and shaping
+    the role around them instead of opening a role and then searching—and that careers pages will highlight
+    the hiring manager's face, name, and social links plus teammates. It also notes companies spend hours
+    on JDs, careers pages, and resume screening only to get AI slop, while frontier labs and startups
+    compete for a tiny top slice of engineers and operators. The model compresses the hiring manager's
+    choice among publishing a conventional JD, becoming a public honeypot, and running upside-down DM
+    hiring over unseen, honeypot-attention, and upside-down-conversation states; it abstracts away candidate
+    quality distributions, platform algorithms, compensation, and formal HR process.
+  modeling_choices:
+  - The decision maker is a hiring manager because the essay's shift is about how hiring managers show
+    up publicly and interact with candidates rather than how candidates apply through portals.
+  - The three hidden states track the attention funnel (unseen, honeypot attention, upside-down hiring
+    in progress) because the essay's mechanism runs from being buried in slop to drawing top-talent attention
+    to direct conversations that shape roles.
+  - The three observations separate AI slop and silence, top-talent attention, and a direct DM from a
+    top candidate; public posts can draw slop alongside attention, and unseen roles can show vanity attention,
+    so funnel state is uncertain.
+  - The three actions are publish a conventional JD, become the public honeypot, and run upside-down DM
+    hiring, matching the old behind-the-scenes pipeline, the new public-face honeypot, and the people-first
+    conversion step over socials.
+  - C ranks a direct DM from a top candidate above top-talent attention above slop and silence, giving
+    positive value to attention because it is a status and reach signal; D starts mostly unseen; E tilts
+    toward the conventional JD and careers-page habit; horizon 16 covers repeated reach-convert-replenish
+    cycles.
+  parameter_rationale:
+  - 'The A matrix entries are authored illustrative priors: unseen roles emit slop and silence at 0.84
+    with little vanity attention (0.11), honeypot attention reads as top-talent attention at 0.65 but
+    also draws slop at 0.28 and some DMs at 0.07, and upside-down conversations read as a direct DM at
+    0.66 with continued attention at 0.26. These values encode the essay''s qualitative noise claims and
+    are not estimated from recruiting data.'
+  - 'The B entries are authored illustrative priors: a conventional JD keeps the role unseen (0.82 s0)
+    and submerges attention or conversations, public honeypot reach turns s0 into attention (0.60 to s1)
+    and replenishes attention from conversations (0.46 s2, 0.44 s1 from s2), upside-down DM hiring converts
+    attention into direct conversations strongly (0.76 to s2 from s1, 0.20 s1, 0.04 s0), fails cold from
+    s0 (0.64 s0), and erodes back to attention when repeated without fresh reach (0.58 s1 from s2). They
+    are illustrative priors, not fitted transition rates.'
+  - C=(-2.0, 0.9, 2.7), D=(0.77, 0.17, 0.06), and E=(0.64, 0.26, 0.10) are authored priors capturing the
+    negative slop penalty, positive attention value, strong preference for direct candidate DMs, the mostly
+    unseen starting point, and the conventional JD habit.
+  - The horizon of 16 and gamma of 16 are modeling conventions for the POMDP; the essay's phrase about
+    the top 0.01% of engineers and operators is descriptive context, not a calibrated parameter.
+  empirical_anchors:
+  - Hiring-manager social posts and their engagement from qualified candidates (follows, replies, DMs)
+    compared with conventional job-board postings, measurable from recruiting and social analytics.
+  - Share of interviews and hires originating from direct DMs, group chats, or threads versus career-page
+    applications, and quality ratings of inbound candidates to distinguish top-talent attention from AI
+    slop.
+  - Time from first public post or engagement to a direct candidate conversation and role-shaping interview,
+    which could test the replenish-convert cycle.
+  - Careers-page presentation of the hiring manager and teammates versus role-level descriptions, paired
+    with candidate click-through and application quality.
+  rival_explanations:
+  - A conventional-recruiting account says structured job descriptions and inbound funnels remain efficient
+    and that public posting mainly adds noise; the model treats the JD as disfavored legacy behavior and
+    may understate its value for compliance, sorting, or scale.
+  - A platform-algorithm account says reach is driven mainly by social distribution and follower count
+    rather than manager behavior; the model abstracts away platform mechanics and audience size, so it
+    cannot separate honeypot content from distribution effects.
+  - A candidate-quality account says top candidates choose roles based on compensation, mission, and team
+    rather than DMs; the model reduces candidate response to an attention funnel without pay, scope, or
+    mission dimensions.
+  policy_reading: The model's contingent policy implies that hiring managers should build public honeypot
+    reach while the role is unseen or attention needs replenishment, then move to upside-down DM hiring
+    once top-talent attention is inferred, using conventional JD posting only as a legacy fallback. For
+    organizations, it supports letting hiring managers be visible public faces and giving them room to
+    shape roles around candidates. These implications rely on the authored conversion and erosion rates;
+    they break down if conventional JDs remain the main quality filter, if public reach depends mostly
+    on platform algorithms, or if candidates weigh compensation and role substance far more than manager
+    visibility.
+  revision_conditions:
+  - If data show conventional job postings still produce a large share of high-quality hires, the role
+    of u0 and its regression transitions should be revised upward.
+  - If cold DMs convert candidates effectively without prior public honeypot attention, the s0-to-s2 transition
+    for upside-down hiring should be increased and the reach-first sequence weakened.
+  - If public attention decays much faster or saturates with repeated posting, the replenishment and lapse
+    terms for u1 and u2 should be adjusted to include fatigue or audience overlap.

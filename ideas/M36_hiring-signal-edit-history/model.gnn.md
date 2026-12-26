@@ -71,8 +71,8 @@ A={
 # u1 run a revision interview: almost always surfaces revisions from s0 (0.62 to s1, 0.16
 # to s2, 0.22 left opaque), keeps mass across observed revisions and verified judgment from
 # s1 (0.46 s1, 0.46 s2, 0.08 s0), and refreshes verification from s2 (0.44 s1, 0.46 s2, 0.10 s0).
-# u2 center revision history in hiring: stalls from opaque process (0.58 stays s0, 0.28 s1,
-# 0.14 s2), converts observed revisions into verified judgment from s1 (0.76 to s2, 0.20 s1),
+# u2 center revision history in hiring: stalls less from opaque process (0.52 stays s0,
+# 0.32 s1, 0.16 s2), converts observed revisions into verified judgment from s1 (0.76 to s2, 0.20 s1),
 # and repeated centering without a fresh interview calcifies/erodes from s2 (0.56 to s1,
 # 0.32 s2, 0.12 s0).
 B={
@@ -82,9 +82,9 @@ B={
   ( (0.22, 0.08, 0.10),
     (0.62, 0.46, 0.44),
     (0.16, 0.46, 0.46) ),
-  ( (0.58, 0.04, 0.12),
-    (0.28, 0.20, 0.56),
-    (0.14, 0.76, 0.32) )
+  ( (0.52, 0.04, 0.12),
+    (0.32, 0.20, 0.56),
+    (0.16, 0.76, 0.32) )
 }
 
 # C: log preferences; finished-product-only strongly penalized, revision rationale valued, confirmed intervention judgment best.
@@ -120,7 +120,8 @@ E={(0.58, 0.30, 0.12)}
 # from s0 (0.62 to s1, only 0.22 left opaque), keeps mass across observed revisions and
 # verified judgment from s1 (0.46 s1, 0.46 s2), and refreshes verification from s2 (0.44 s1,
 # 0.46 s2). Centering revision history (u2) converts observed revision behavior into verified
-# intervention judgment (0.76 to s2 from s1), stalls from opaque process (0.58 s0), and
+# intervention judgment (0.76 to s2 from s1), stalls less from opaque process (0.52 s0, 0.32 s1,
+# 0.16 s2), and
 # calcifies/erodes from s2 under repeated centering without a fresh interview (0.56 to s1).
 # Polished artifacts can mimic fluent rationale (A[o1|s0]=0.34), while verified judgment reads
 # sharply as confirmed judgment (A[o2|s2]=0.86) with rare artifact-only misreading (A[o0|s2]=0.02).

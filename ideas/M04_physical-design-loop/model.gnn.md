@@ -14,7 +14,7 @@ Physical Design Verification Loop
 
 ## ModelAnnotation
 
-A physical-design engineer or AI design agent chooses the next verification step: run the fast AI edit-and-check CAD loop (u0), run simulation and world models (u1), or build, measure, and test a physical prototype (u2). Hidden states are s0 an unverified design, s1 a digitally verified design, and s2 a physically validated prototype. Observations are noisy verification readouts: o0 verification failures, o1 digital checks pass, and o2 physical test confirms, where rule gaps let an unverified design pass digital checks and physical non-determinism makes digitally verified designs fail or pass noisily. Preferences C = (-1.25, 0.10, 1.40) rank o2 above o1 above o0, so survival in physical test is valued above merely passing rules. Prior D = (0.56, 0.31, 0.13) starts mostly unverified with meaningful digital progress, and habit E = (0.44, 0.30, 0.26) reflects an AI-coding-style bias toward cheap edit-check loops. Transitions are a rotated loop rather than a simple ladder: CAD edit-check is the early rule-fixing lever and causes churn at the validated frontier, build-measure-test converts digital verification to physical validation but risks regression from non-determinism, and calibrated simulation preserves the validated frontier. This is an illustrative 3x3x3 categorical POMDP, not an empirical design-productivity model.
+A physical-design engineer or AI design agent chooses the next verification step: run the fast AI edit-and-check CAD loop (u0), run simulation and world models (u1), or build, measure, and test a physical prototype (u2). Hidden states are s0 an unverified design, s1 a digitally verified design, and s2 a physically validated prototype. Observations are noisy verification readouts: o0 verification failures, o1 digital checks pass, and o2 physical test confirms, where rule gaps let an unverified design pass digital checks and physical non-determinism makes digitally verified designs fail or pass noisily. Preferences C = (-1.25, 0.05, 1.55) rank o2 above o1 above o0, so survival in physical test is valued well above merely passing rules because real tests grow slower, costlier, and more expert-dependent closer to product. Prior D = (0.56, 0.31, 0.13) starts mostly unverified with meaningful digital progress, and habit E = (0.44, 0.30, 0.26) reflects an AI-coding-style bias toward cheap edit-check loops. Transitions are a rotated loop rather than a simple ladder: CAD edit-check is the early rule-fixing lever and causes churn at the validated frontier, build-measure-test converts digital verification to physical validation but risks regression from non-determinism, and calibrated simulation preserves the validated frontier. This is an illustrative 3x3x3 categorical POMDP, not an empirical design-productivity model.
 
 ## StateSpaceBlock
 
@@ -89,8 +89,10 @@ B={
 }
 
 # C: log preferences ordered o[0] < o[1] < o[2]; failures are penalized,
-# digital passes modestly valued, and physical confirmation most valued.
-C={(-1.25, 0.10, 1.40)}
+# digital passes barely valued (0.05), and physical confirmation carries the
+# large payoff (1.55) because build-measure-test is costlier and more
+# expert-dependent closer to product.
+C={(-1.25, 0.05, 1.55)}
 
 # D: most designs start unverified, with meaningful chance digital checks have
 # begun and a small chance a prototype is already validated.
@@ -124,8 +126,8 @@ E={(0.44, 0.30, 0.26)}
 #
 # 3. Pragmatic term, expected utility of physical verification with C substituted:
 #    EU(u) = sum_o q(o | u) C[o]
-#          = -1.25 q(o0 | u) + 0.10 q(o1 | u) + 1.40 q(o2 | u).
-#    A design that survives physical test is valued above one that only passes digital checks.
+#          = -1.25 q(o0 | u) + 0.05 q(o1 | u) + 1.55 q(o2 | u).
+#    A design that survives physical test is valued well above one that only passes digital checks.
 #
 # 4. Epistemic term, expected state information gain about verification stage:
 #    IG(u) = I(S'; O) = sum_{s',o} q(s' | u) A[o, s'] log( A[o, s'] / q(o | u) ),
@@ -178,8 +180,8 @@ num_timesteps: 14
 
 ## Footer
 
-Physical Design Verification Loop v4 - GNN representation of a16z Big Ideas 2027 idea M04 (Shangda Xu, Growth: "The next killer model use case is physical design").
-v4.0.0 redesign: false-positive digital-check observations, rotated CAD/build/simulation transition loop with churn and non-determinism risk, re-scaled preferences and CAD habit, and regenerated worked-example pointers.
+Physical Design Verification Loop v5 - GNN representation of a16z Big Ideas 2027 idea M04 (Shangda Xu, Growth: "The next killer model use case is physical design").
+v5.0.0 scholarship enrichment: preference stakes now price physical validation much higher than digital rule passes, reflecting the slower, costlier, more expert-dependent physical loop closer to product.
 Illustrative 3x3x3 categorical POMDP; not an empirical model of design cycle time.
 
 ## Signature

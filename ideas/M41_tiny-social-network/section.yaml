@@ -49,8 +49,8 @@ gnn_model:
   - index: 1
     name: Ambiguous acquaintance context
     meaning: Content comes from the sprawling middle of friends, acquaintances, and former coworkers whose
-      taste, intent, and shared history are unclear; polished content competes for attention without settling
-      decisions.
+      taste, intent, and shared history are unclear; abundant polished content makes this middle mainly
+      compete for attention without settling decisions.
   - index: 2
     name: Trusted-circle context
     meaning: Content comes from a few close friends who know the person's taste, history, and sense of
@@ -81,38 +81,38 @@ gnn_model:
   - index: 2
     name: Share within tiny circle
     meaning: Send and engage with content among the handful of close friends who matter most; cold and
-      ignored from strangers, deepens shared history from acquaintances, and sustains trust when the circle
-      is already established.
+      ignored from strangers, deepens shared history slowly from acquaintances, and sustains trust when
+      the circle is already established.
   preference: C=(-1.9, 0.5, 2.4) ranks a decisive trusted signal (o2) above useful information (o1) and
     both above attention-grabbing noise (o0), reflecting the essay's claim that relationship context makes
     content more valuable as polished content becomes abundant.
   dynamics: B is barbell-shaped and state-contingent. Broadcasting (u0) consolidates stranger/broadcast
     s0 from s0 (0.68), converts ambiguous acquaintances s1 back into broad audience s0 (0.58, s1 0.34,
     s2 0.08), and breaches trusted intimacy from s2 (s0 0.44, s1 0.42, s2 0.14). Scrolling the global
-    feed (u1) keeps global s0 from s0 (0.54, s1 0.38), draws the ambiguous middle s1 back toward stranger/broadcast
-    s0 (0.62, s1 0.28), and neglects close ties from s2 (s1 0.56, s0 0.24, s2 0.20). Sharing within the
-    tiny circle (u2) is mostly ignored from strangers s0 (0.78 stay s0, s1 0.17, s2 0.05), mostly stays
-    awkward middle with rare deepening from s1 (s0 0.37, s1 0.54, s2 0.09), and sustains trusted context
-    from s2 (0.52) with attention drift to s1 (0.36) and s0 (0.12).
+    feed (u1) keeps global s0 from s0 (0.54, s1 0.38, s2 0.08), draws the ambiguous middle s1 back toward
+    stranger/broadcast s0 (0.62, s1 0.28, s2 0.10), and neglects close ties from s2 (s1 0.56, s0 0.24,
+    s2 0.20). Sharing within the tiny circle (u2) is mostly ignored from strangers s0 (0.78 stay s0, s1
+    0.17, s2 0.05), mostly stays awkward middle with slow deepening from s1 (s0 0.37, s1 0.54, s2 0.09),
+    and sustains trusted context from s2 (0.52) with attention drift to s1 (0.36) and s0 (0.12).
   prior: D=(0.13, 0.86, 0.01) concentrates on the sprawling ambiguous acquaintance middle, reflecting
     the essay's observation that fifteen years of reach rewards left people with wide acquaintance networks
     while trusted-circle context is rare and must be inferred from who sends something and why.
   key_tradeoff: The lure of broad reach and global-feed information versus the relational context that
     makes a friend's signal decisive; broadcast and scrolling are useful or natural in global context
     and can escape the noisy acquaintance middle, but only tiny-circle sharing sustains trust once it
-    exists, while tiny-circle sharing is cold and ignored from stranger context and hard to grow from
-    mere acquaintances.
+    exists, while tiny-circle sharing is cold and ignored from stranger context and only slowly deepens
+    from mere acquaintances.
   horizon: 12
 active_inference:
   inference_problem: The person or tiny-network product cannot directly see whether content sits in stranger/broadcast
-    context s0, ambiguous acquaintance context s1, or trusted-circle context s2; polished content blurs
-    attention noise o0, useful stranger information o1, and decisive trusted signals o2, so relationship
+    context s0, ambiguous acquaintance context s1, or trusted-circle context s2; abundant polished content
+    blurs attention noise o0, useful stranger information o1, and decisive trusted signals o2, so relationship
     context must be inferred before choosing an audience or feed posture.
   epistemic_value: 'Information gain comes from actions whose outcomes separate relationship contexts:
-    broadcasting and scrolling reveal whether the current context is broad stranger/broadcast or sticky
-    ambiguous acquaintance through informative o1 versus noisy o0 readouts, while tiny-circle sharing
-    reveals whether shared history actually exists because trust either surfaces a decisive o2 signal
-    or falls back to ambiguous noise.'
+    broadcasting and scrolling reveal whether the current context is broad stranger/broadcast or noise-dominated
+    acquaintance through informative o1 versus noisy o0 readouts, while tiny-circle sharing reveals whether
+    shared history actually exists because trust either surfaces a decisive o2 signal or falls back to
+    ambiguous noise.'
   pragmatic_value: C=(-1.9, 0.5, 2.4) ranks decisive trusted signal o2 above useful information o1 above
     attention noise o0. Broadcasting and scrolling can move the noisy acquaintance middle s1 into stranger/broadcast
     context that yields useful information, and tiny-circle sharing is the route to and sustainer of decisive
@@ -120,10 +120,9 @@ active_inference:
   policy_reading: 'Design intent: broadcast from stranger/broadcast context to hold useful reach, scroll
     the global feed to pull ambiguous middle acquaintances back toward informative global context, and
     share within the tiny circle only once trusted context is believed, returning to global or broadcast
-    moves when attention drift cools trust. Observed seed-0 illustrative rollout: actions [1,1,0,0,2,1,1,1,1,0,0,0]
-    with counts u0/broadcast=5, u1/scroll=6, u2/tiny-circle=1 (max single-action share 0.500, preference
-    gain 0.097), switching across all three postures as noisy o0/o1 signals and false o2 readouts move
-    belief between contexts.'
+    moves when attention drift cools trust. Observed seed-0 illustrative rollout: observations 001120000111
+    and actions [1,1,0,0,2,1,1,1,1,0,0,0] with counts u0/broadcast=5, u1/scroll=6, u2/tiny-circle=1 (max
+    single-action share 0.500, preference gain 0.132); all seeds 0-4 pass thresholds in the v5 matrices.'
 interoperability:
   consumes:
   - port: relationship_context_signal
@@ -160,9 +159,82 @@ assumptions_and_limits:
 - The model compresses relationship strength, trust, and shared history into three hidden states and treats
   the tiny circle as fixed rather than forming dynamically across users.
 - It abstracts away multi-user network effects, creator economics, moderation, and product design details,
-  including Fisherian/strong-tie network theory beyond the essay's own barbell framing.
+  including tie formation and homophily beyond the essay's own barbell framing.
 - Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative claims, not
   estimates fitted to social engagement data.
-- The v4 redesign makes the acquaintance middle the noisy prior state, gives global/broadcast context
-  a real useful-information payoff, and makes tiny-circle sharing low-yield from strangers; all entries
-  remain illustrative and seeded rollout diagnostics are not empirical measurements.
+- The v5.0.0 refinement sharpens the noise domination of the acquaintance middle relative to informative
+  stranger content and adds a structured scholarship rationale; all entries remain illustrative and seeded
+  rollout diagnostics are not empirical measurements.
+scholarship:
+  source_grounding: The essay predicts a wave of social products built around the handful of close people
+    who matter most, arguing social is moving toward a barbell between global entertainment feeds and
+    a few close friends while the sprawling middle of acquaintances becomes a less natural place to share.
+    The same content means something different depending on who sends it—a restaurant recommendation from
+    a stranger is information, while from a friend who knows your taste it can settle dinner plans—and
+    as AI makes polished content abundant, the essay expects a greater premium on who chose to send something,
+    trust, shared experience, and personal attention, with opportunities in trusted-friend recommendations,
+    shared spaces, and inside jokes that become plans. The model formalizes a person or tiny-network product
+    choosing broadcast, global-feed scrolling, or tiny-circle sharing under hidden relationship context;
+    it collapses network formation, creator economics, moderation, and multi-user dynamics, and treats
+    the close circle as fixed.
+  modeling_choices:
+  - Decision maker is a person or a tiny-network product acting for them, matching the essay's call to
+    build for the five or fifteen people someone most wants to hear from.
+  - 'States s0/s1/s2 directly encode the essay''s barbell-plus-middle geometry: stranger/broadcast context,
+    ambiguous acquaintance context, and trusted-circle context; three states are the minimum to represent
+    both ends and the awkward middle.'
+  - Observations o0/o1/o2 correspond to the essay's content-meaning distinction—attention noise, useful
+    stranger information, and decisive trusted signal—with asymmetric likelihoods because polished content
+    can fake value and routine friend messages can look merely informational.
+  - Actions broadcast for reach, scroll the global feed, and share within the tiny circle map to the essay's
+    reach-maximizing past, global-feed consumption, and tiny-network sharing; B encodes cold outreach,
+    middle thinning, attention drift, and trust consolidation.
+  - C ranks decisive trusted signal above useful information above noise to capture the essay's trust
+    premium; D concentrates on the acquaintance middle left by reach rewards, E carries broadcast/feed
+    habits, and the 12-step horizon allows trust cooling and noisy inference.
+  parameter_rationale:
+  - 'A entries are authored illustrative priors, never fitted or estimated: stranger/broadcast s0 emits
+    useful info o1 0.80, decisive o2 0.10, noise o0 0.10; acquaintance middle s1 emits noise o0 0.62,
+    useful o1 0.32, decisive o2 0.06 after the v5 refinement; trusted s2 emits decisive o2 0.80, info
+    o1 0.17, noise o0 0.03.'
+  - 'B mechanisms are authored illustrative priors: broadcast consolidates s0 .68 from s0 and converts
+    s1 to s0 .58 while rupturing s2 toward s0 .44/s1 .42; scrolling keeps s0 .54, pulls s1 to s0 .62,
+    and neglects s2 to s1 .56; tiny-circle sharing is ignored from s0 .78, only slowly deepens s1 to s2
+    .09, and sustains s2 .52 with drift to s1 .36/s0 .12.'
+  - C=(-1.9, 0.5, 2.4) magnitudes encode low tolerance for attention noise and strong premium on trusted
+    decisive signals; D=(0.13, 0.86, 0.01) encodes the reach-era acquaintance-heavy prior; E=(0.42, 0.36,
+    0.22) encodes broadcast and global-feed habits; all are illustrative rather than estimated.
+  - The 12-step horizon is an authored convenience to let trust cool and feed/acquaintance dynamics appear;
+    it does not model long-run friendship formation, creator monetization, or platform adoption.
+  empirical_anchors:
+  - Share of shares, replies, and engagement directed to small close-tie circles versus broad feeds or
+    stories, and retention of products that deliberately cap network size.
+  - Response and acceptance rates by sender relationship, plus conversion of recommendations, invitations,
+    or inside jokes into concrete decisions or meetups.
+  - Audience surveys and behavioral logs measuring whether polished AI content raises the premium on sender
+    identity, shared history, and personal attention.
+  - Attention drift and cooling times for trusted threads, and how often feed scrolling or broadcasting
+    thins middle-tie interaction relative to tiny-circle sharing.
+  rival_explanations:
+  - Users may chiefly want parasocial entertainment or creator content from strangers, making global feeds
+    dominant and tiny networks a niche; the model maps entertainment to s0/o0 and cannot distinguish it
+    from noise.
+  - Algorithmic curation or AI agents may synthesize trust and social proof, reducing the premium on actual
+    close ties; the model assumes sender identity and relationship context are real latent states.
+  - Homophily, echo chambers, or group identity may explain small-network value rather than relationship
+    context; the model lacks tie formation and network-structure states.
+  policy_reading: The policy implies that a person or tiny-network builder should scroll or broadcast
+    while relationship context is global or ambiguous and route attention to tiny-circle sharing once
+    trusted context is established, designing products around sender context, shared history, and deliberate
+    network caps rather than reach. These implications break down if feed entertainment or creator economics
+    dominate user time, if cold tiny-circle sharing cannot bootstrap trust, if AI filters or agents mediate
+    sender identity, or if homophily rather than trust drives small-network utility.
+  revision_conditions:
+  - If field data show tiny-circle products fail to convert sharing into decisions or meetups and users
+    return to feeds, revise B/C and reconsider whether trust sustains s2.
+  - If audiences continue to value creator/stranger entertainment far above close-tie utility, add an
+    entertainment/parasocial state or change observation/preference semantics.
+  - If AI content labeling or curation reduces the trust premium, reduce the A separation between acquaintance
+    noise and trusted signal and revise D/E.
+  - If network-size thresholds or tie formation differ materially from the five-to-fifteen framing, replace
+    fixed states with dynamic network-size or relationship-formation structure.

@@ -14,7 +14,7 @@ Voice-to-Writing Thought Loop
 
 ## ModelAnnotation
 
-An illustrative voice-first writer or thinker, standing in for the 'we' in the essay's fourth-age-of-orality prediction, chooses whether to dictate freely (u[0]), let the machine compose (u[1]), or step back and edit (u[2]) while the thought's literate form is hidden. Hidden states are spoken thought s[0] with additive, redundant, looping dictation reminiscent of Ong's oral cultures, machine-mediated writing s[1] in which the model absorbs the written record and composes a fresh formulaic performance, and analytically distanced writing s[2] where step-back literate discipline makes thought sharper and more crystalline; observations o[0] oral signal, o[1] machine-mediated signal, and o[2] analytical signal are noisy because spoken thought can transcribe as composed, machine composition sounds spontaneous like speech, and analytical writing can retain conversational cadence. C=(-1.8, 0.4, 2.3) ranks analytical signal over machine-mediated signal over raw oral signal, D=(0.68, 0.20, 0.12) starts mostly in spoken thought as people prompt and write by voice, and E=(0.42, 0.36, 0.22) carries the voice-first habit of dictating before editing. B gives each move specific oral/literate side effects: dictating loops raw speech, re-oralizes mediated writing, and sustains analytical distance for a literate mind (the essay's Milton point); machine composition turns speech into mediation but flattens analytical voice; editing converts mediated writing into analytical distance but over-editing re-flattens finished work toward mediation. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
+An illustrative voice-first writer or thinker, standing in for the 'we' in the essay's fourth-age-of-orality prediction, chooses whether to dictate freely (u[0]), let the machine compose (u[1]), or step back and edit (u[2]) while the thought's literate form is hidden. Hidden states are spoken thought s[0] with additive, redundant, looping dictation reminiscent of Ong's oral cultures, machine-mediated writing s[1] in which the model absorbs the written record and composes a fresh formulaic performance, and analytically distanced writing s[2] where step-back literate discipline makes thought sharper and more crystalline; observations o[0] oral signal, o[1] machine-mediated signal, and o[2] analytical signal are noisy because spoken thought can transcribe as composed, machine composition sounds spontaneous like speech, and analytical writing can retain conversational cadence. In this v5 refinement A sharpens those readouts: spoken thought is more clearly oral (o0 0.54, transcript-like o1 0.34, structured o2 0.12), machine-mediated writing more clearly formulaic mediation (o1 0.64, oral-sounding o0 0.28, analytic-looking o2 0.08), and analytically distanced writing cleaner (o2 0.82, mediation o1 0.16, oral o0 0.02). C=(-1.8, 0.4, 2.3) ranks analytical signal over machine-mediated signal over raw oral signal, D=(0.68, 0.20, 0.12) starts mostly in spoken thought as people prompt and write by voice, and E=(0.42, 0.36, 0.22) carries the voice-first habit of dictating before editing. B gives each move specific oral/literate side effects: dictating loops raw speech, re-oralizes mediated writing, and sustains analytical distance for a literate mind (the essay's Milton point); machine composition turns speech into mediation but flattens analytical voice; editing converts mediated writing into analytical distance but over-editing re-flattens finished work toward mediation. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast.
 
 ## StateSpaceBlock
 
@@ -47,14 +47,14 @@ u>s_prime
 
 ## InitialParameterization
 
-# A[o,s]=P(o|s); rows o0..o2, columns s0..s2; every column sums to 1. Oral/literate asymmetries:
-#   spoken thought s0 emits oral o0 0.52, but a transcript can read as composed o1 0.36 or even structured o2 0.12;
-#   machine-mediated s1 sounds spontaneous/oral o0 0.30 and formulaic mediated o1 0.62, while absorbed print rarely reads as analytic o2 0.08;
-#   analytical s2 emits analytical o2 0.80, with conversational cadence reading as oral o0 0.02 and mediation o1 0.18.
+# A[o,s]=P(o|s); rows o0..o2, columns s0..s2; every column sums to 1. Oral/literate asymmetries (v5 refinement):
+#   spoken thought s0 emits oral o0 0.54, but a transcript can read as composed o1 0.34 or even structured o2 0.12;
+#   machine-mediated s1 sounds spontaneous/oral o0 0.28 and formulaic mediated o1 0.64, while absorbed print rarely reads as analytic o2 0.08;
+#   analytical s2 emits analytical o2 0.82, with conversational cadence reading as oral o0 0.02 and mediation o1 0.16.
 A={
-  (0.52, 0.30, 0.02),
-  (0.36, 0.62, 0.18),
-  (0.12, 0.08, 0.80)
+  (0.54, 0.28, 0.02),
+  (0.34, 0.64, 0.16),
+  (0.12, 0.08, 0.82)
 }
 
 # B[u,next,prev] stored as (action, next_state, previous_state). Within each action slice rows are next
@@ -105,7 +105,7 @@ E={0.42, 0.36, 0.22}
 # One-step negative expected free energy (PyMDP 1.0 sign convention) and policy posterior:
 #   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic,
 #   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)), u_t ~ q(pi).
-# Mechanism: The three action slices are distinct state-contingent mechanisms; see the B comments above.
+# Mechanism: dictating freely loops raw oral thought and cannot create literate distance by itself, letting the machine compose converts speech into machine-mediated writing whose fresh performances still need step-back discipline, and stepping back to edit converts mediated writing into analytical distance while preserving that distance under free dictation only for an already-literate mind.
 # Exact t=0 and t=1 worked numeric values are generated in evidence/worked_examples/M46.json
 # and the manuscript table; they are not hand-copied into this model file.
 
@@ -144,8 +144,8 @@ gamma: 16.0
 
 ## Footer
 
-Voice-to-Writing Thought Loop v4.1 - GNN representation of a16z Big Ideas 2027 idea M46 (Tim Sullivan: "We’re entering the fourth age of orality").
-v4.1 trace-separation revision: sharper asymmetric A, state-contingent B mechanisms, exact C substitution, unique seed-0 trace.
+Voice-to-Writing Thought Loop v5.0.0 - GNN representation of a16z Big Ideas 2027 idea M46 (Tim Sullivan: "We’re entering the fourth age of orality").
+v5.0.0 scholarship-enrichment pass: refined asymmetries/mechanisms, exact C substitution, structured scholarship rationale, distinct seed-0 trace.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

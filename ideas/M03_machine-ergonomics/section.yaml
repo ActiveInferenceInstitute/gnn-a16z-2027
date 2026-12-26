@@ -73,30 +73,34 @@ gnn_model:
   - index: 0
     name: Instrument for data collection
     meaning: Overhaul sensor and camera placement for RL and simulation while protecting IP; entry lever
-      from legacy s0, supports teaming from s1, and reworks sensors at s2 with disturbance risk.
+      from legacy s0, tightens partial teaming toward readiness from s1 (s2 0.38) when sensor coverage
+      is optimized, and reworks sensors at s2 with disruption risk (s2 0.56, s1 0.38).
   - index: 1
     name: Redesign for human-machine teaming
     meaning: Reconfigure layouts and tools into cellular, composable cells empowering technicians; premature
-      from legacy s0, converts instrumented s1 into cellular readiness, and disrupts working cells at
-      s2.
+      from legacy s0, converts instrumented s1 into cellular readiness (s2 0.58), and disrupts working
+      cells at s2 (s1 0.46).
   - index: 2
     name: Encode production logic
     meaning: Embody process knowledge into the factory and build training/fleet infrastructure; premature
-      without captured knowledge at s0, embeds captured knowledge from s1, and holds readiness at s2.
+      without captured knowledge at s0, embeds captured knowledge from s1 (s2 0.52), and holds readiness
+      at s2 with slippage (s2 0.56, s1 0.38).
   preference: C = (-1.55, 0.25, 1.35) ranks o2 (machine-ergonomic readiness) above o1 (partial instrumentation
     and teaming) above o0 (human-centric friction), so pragmatic value rewards a plant that machines can
     actually work in, not merely one that is wired.
-  dynamics: B makes instrumentation u0 the first lever out of legacy s0 (s1 0.48, s0 0.42, s2 0.10), adds
-    sensor coverage from s1 (s1 0.56, s2 0.34), and disturbs cells at s2 (s2 0.58, s1 0.36, s0 0.06).
-    Teaming redesign u1 is premature from s0 (s0 0.68), converts s1 into cellular teaming (s2 0.58, s1
-    0.34), and disrupts s2 (s1 0.46, s2 0.44). Encoding production logic u2 is premature from s0 (s0 0.82),
-    embeds captured knowledge from s1 (s2 0.52, s1 0.42), and holds readiness at s2 with more slippage to
-    partial teaming (s2 0.56, s1 0.38, s0 0.06).
+  dynamics: B makes instrumentation u0 the first lever out of legacy s0 (s1 0.48, s0 0.42, s2 0.10); from
+    s1 sensor coverage optimized for RL and simulation tightens partial teaming toward readiness (s2 0.38,
+    s1 0.54, s0 0.08) after the v5 refinement; at s2 reworking sensors disturbs working cells more (s2
+    0.56, s1 0.38, s0 0.06). Teaming redesign u1 is premature from s0 (s0 0.68), converts s1 into cellular
+    teaming (s2 0.58, s1 0.34), and disrupts s2 (s1 0.46, s2 0.44). Encoding production logic u2 is premature
+    from s0 (s0 0.82), embeds captured knowledge from s1 (s2 0.52, s1 0.42), and holds readiness at s2
+    with more slippage to partial teaming (s2 0.56, s1 0.38, s0 0.06).
   prior: D = (0.60, 0.28, 0.12) starts mostly human-ergonomic legacy because plants and tools were designed
     around operators, while leaving meaningful mass on instrumentation/teaming already underway.
   key_tradeoff: Instrumenting for data now versus redesigning cells into human-machine teams and encoding
-    production logic once instrumentation exists; redesign and re-instrumentation at maturity risk disturbing
-    working cells, and automation comes last.
+    production logic once instrumentation exists; sensor placement optimized for RL/simulation can tighten
+    partial teaming, while redesign and re-instrumentation at maturity disturb working cells and automation
+    comes last.
   horizon: 16
 active_inference:
   inference_problem: 'Machine-ergonomic readiness is a latent condition, not a clean dashboard reading:
@@ -106,21 +110,21 @@ active_inference:
     effects.'
   epistemic_value: Instrumentation, teaming redesign, and process encoding produce different spreads across
     legacy, partial, and cellular states, so their outcomes carry state information about where the plant
-    actually stands. Teaming redesign is most informative when partial instrumentation makes the next
-    step uncertain. Exact IG, EU, neg-EFE, and t=0/t=1 worked values are generated from the committed
+    actually stands. Sensor placement optimized for RL/simulation from partial teaming is both informative
+    and capable of tightening closure, while disruptive re-instrumentation at maturity tests whether ready
+    cells still hold. Exact IG, EU, neg-EFE, and t=0/t=1 worked values are generated from the committed
     matrices in evidence/worked_examples/M03.json and evidence, not hard-coded here.
   pragmatic_value: C = (-1.55, 0.25, 1.35) strongly rewards machine-ergonomic readiness over partial instrumentation
     and human-centric friction. The transition design makes instrumentation the expected-utility leader
     from pure s0, teaming redesign from s1, and encoded production logic from s2, while disruption risk
-    keeps redesign from being blindly repeated at maturity; exact decompositions are in evidence/worked_examples/M03.json
-    and evidence.
-  policy_reading: The design intends instrumentation to make a legacy plant legible, teaming redesign
-    to convert instrumentation into cellular readiness, and encoded production logic to hold readiness
-    once cells exist; redesign at maturity is treated as disruptive. The default seed-0 rollout exercises
-    all three levers, but because s1 and s2 are confusable and encoding holds readiness strongly, some
-    seeds starting at mature s2 can lock onto u2 above the 0.80 single-action share, a residual multi-seed
-    limitation left for integration tuning. Exact traces and metrics are generated in evidence, not hand-coded
-    here.
+    keeps redesign and re-instrumentation from being blindly repeated at maturity; exact decompositions
+    are in evidence/worked_examples/M03.json and evidence.
+  policy_reading: The design intends instrumentation to make a legacy plant legible and, once sensor placement
+    is optimized for RL/simulation, to deepen partial teaming toward cellular readiness; teaming redesign
+    converts instrumentation into cells while disrupting working cells at maturity, and encoded production
+    logic holds readiness once cells exist. The default seed-0 rollout exercises all three levers, and
+    all five seeds 0-4 pass the recorded criteria with single-action share at or below 0.625; exact traces
+    and metrics are generated in evidence, not hand-coded here.
 interoperability:
   consumes:
   - port: factory_data_readiness
@@ -162,6 +166,67 @@ assumptions_and_limits:
   mix craftsmanship and brute force; s2 represents machine-ergonomic readiness, not full autonomy.
 - Matrix entries and the 16-step horizon are illustrative priors chosen to encode the essay's qualitative
   claims, not estimates fitted to factory or labor data.
-- This v4.0.0 redesign makes readiness observations confusable and transitions idea-specific; seed 0 passes
-  the recorded thresholds using all three actions, but some seeds starting at mature s2 lock onto encoding
-  u2 above the 0.80 share, so multi-seed remediation remains for integration.
+- This v5.0.0 scholarship-enrichment pass strengthens RL/simulation sensor instrumentation from partial
+  teaming and documents its disturbance risk at maturity; all five seeds 0-4 pass the recorded criteria,
+  though belief entropy can remain high on some seeds.
+scholarship:
+  source_grounding: 'Formalizes Will Bitsky''s machine-ergonomics thesis: after software was retrofitted
+    for agents in 2026, factories, tools, and hardware must be retrofitted for intelligent machines through
+    sensor/camera data collection for RL and simulation, human-machine teaming, cellular and composable
+    layouts, embodied process knowledge, and production logic encoded into the factory; automation comes
+    last, and v1 factories mix craftsmanship and brute force. It models a factory operations lead choosing
+    instrumentation, teaming redesign, or production-logic encoding; it abstracts away specific cell layouts,
+    robot embodiments, labor relations, IP-security regimes, and capital constraints.'
+  modeling_choices:
+  - The decision maker is a factory operations lead choosing one of three retrofit levers, matching the
+    essay's prescription for plants, tools, and hardware to be redesigned around machine ergonomics.
+  - States are legacy human-ergonomic plant, instrumented human-machine teaming plant, and machine-ergonomic
+    cellular plant, compressing the essay's sequencing from data collection to teaming to embodied production
+    logic.
+  - Observations are human-centric friction, partial instrumentation/teaming, and machine-ergonomic readiness,
+    chosen because local readiness pockets and tacit process knowledge make plant state hard to read directly.
+  - Actions are instrument for data collection, redesign for human-machine teaming, and encode production
+    logic, mirroring the essay's three retrofit levers while noting automation comes last.
+  - Preference C rewards machine-ergonomic readiness over partial teaming and friction; D starts mostly
+    legacy; E tilts toward teaming redesign because human-machine teaming is the visible story.
+  parameter_rationale:
+  - A sets s1 to emit o2 0.42 and o1 0.50 with o0 0.08 while s2 emits o1 0.28 and o2 0.67, encoding local
+    readiness pockets that make s1 and s2 confusable; these are authored illustrative priors, never fitted
+    probabilities.
+  - B makes instrumentation from s0 create legibility (s1 0.48), and from s1 sensor coverage optimized
+    for RL/simulation tighten toward readiness (s2 0.38, s1 0.54) while re-instrumenting s2 disturbs working
+    cells (s2 0.56, s1 0.38); all values are hand-authored illustrative priors.
+  - Teaming redesign u1 converts s1 into cellular readiness (s2 0.58) but disturbs s2 (s1 0.46), and encoding
+    u2 holds readiness with slippage (s2 0.56, s1 0.38); C=(-1.55,0.25,1.35), D=(0.60,0.28,0.12), E=(0.31,0.41,0.28),
+    and horizon 16 are authored illustrative priors.
+  - The 3x3x3 lens captures the essay's order-of-operations problem and disruption risk at maturity; it
+    is not a factory throughput or labor-productivity estimate.
+  empirical_anchors:
+  - Share of production steps with machine-readable sensor/camera coverage and process data usable for
+    RL or simulation, calibrating the instrumentation transition.
+  - Module reuse and reconfiguration time for cellular production cells, anchoring the teaming/cellular-readiness
+    mechanism in B.
+  - Technician productivity, safety incident rates, and human-machine handoff measures, testing the essay's
+    claim that teaming raises productivity and safety.
+  - Time and cost to onboard a robot policy or fleet-management workflow, measuring readiness and maturity
+    transitions.
+  rival_explanations:
+  - Robot capability improvements may let plants automate without full machine-ergonomic retrofit, making
+    the data-collection and teaming sequencing less binding.
+  - Human-centric lean manufacturing may remain more flexible than cellular composable cells for high-mix
+    low-volume production, reversing the preference ordering.
+  - Worker resistance and IP-protection choices around cameras may slow instrumentation more than the
+    model's transition probabilities imply.
+  policy_reading: 'The model implies a staged retrofit: instrument a legacy plant to create legible process
+    data, redesign cells and technician workflows for human-machine teaming once instrumentation exists,
+    and encode production logic to hold cellular readiness at maturity; it cautions against teaming redesign
+    while still legacy and against disruptive re-instrumentation or redesign at a working cellular plant.
+    This breaks down when robots arrive faster than predicted, when IP or privacy rules restrict sensor
+    placement, or when tacit knowledge cannot be embodied without losing flexibility.'
+  revision_conditions:
+  - If factories retrofit sensors and cellular layouts simultaneously rather than sequentially, collapse
+    or restructure the s1 intermediate state and revise B.
+  - If data collection for RL receives little use because robot policies are trained elsewhere, reduce
+    the epistemic/pragmatic value of u0 and revise the prior.
+  - If disruption at mature cells proves smaller than modeled, raise the B self-loop for redesign/instrumentation
+    at s2.

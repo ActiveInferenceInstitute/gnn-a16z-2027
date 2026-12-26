@@ -14,7 +14,7 @@ Lab-to-Media Distribution Funnel
 
 ## ModelAnnotation
 
-A research-media editor or platform lead at an a16z-style media arm chooses how to give a lab a distribution platform: pitch the lab directly (u[0]), extend the originals format (u[1]), or collaborate with MTS (u[2]) while the lab's access funnel stage is hidden. Hidden states are unmediated research s[0], access in progress s[1] (lab engaged and research being packaged), and distribution access realized s[2] where audience reach can yield early spinout discovery, talent-scouting relationships, and brand goodwill; observations o[0] weak demand, o[1] early engagement, and o[2] strong demand proof are noisy because a slow in-progress lab can look weak or show early engagement, while a single spike can look like proof. C=(-2.1, 0.5, 2.3) ranks strong demand proof over early engagement over weak demand, D=(0.60, 0.26, 0.14) concentrates on unmediated research because labs need a distribution platform, and E=(0.30, 0.42, 0.28) reflects a media organization's originals-format habit. B gives the formats different mechanisms: direct pitching is relationship-first and best from unmediated s[0] into progress s[1]; originals packaging converts active engagement s[1] into realized access s[2] but stalls without lab access and saturates from s[2]; MTS collaboration is distribution-partner-first and best sustains s[2] while slower from s[0]. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of research-media strategy.
+A research-media editor or platform lead at an a16z-style media arm chooses how to give a lab a distribution platform: pitch the lab directly (u[0]), extend the originals format (u[1]), or collaborate with MTS (u[2]) while the lab's access funnel stage is hidden. Hidden states are unmediated research s[0], access in progress s[1] (lab engaged and research being packaged), and distribution access realized s[2] where audience reach can yield early spinout discovery, talent-scouting relationships, and brand goodwill; observations o[0] weak demand, o[1] early engagement, and o[2] strong demand proof are noisy because packaging progress can look weak or merely engaging while a single spike can look like proof. In this v5 refinement A makes unmediated labs more clearly weak-demand (o0 0.80, o1 0.14, o2 0.06) and access-in-progress slightly more likely to show early engagement (o1 0.48, o0 0.44, o2 0.08), sharpening the distinction between an uncontacted lab and one being packaged. C=(-2.1, 0.5, 2.3) ranks strong demand proof over early engagement over weak demand, D=(0.60, 0.26, 0.14) concentrates on unmediated research because labs need a distribution platform, and E=(0.30, 0.42, 0.28) reflects a media organization's originals-format habit. B gives the formats different mechanisms: direct pitching is relationship-first and best from unmediated s[0] into progress s[1]; originals packaging converts active engagement s[1] into realized access s[2] but stalls without lab access and saturates from s[2]; MTS collaboration is distribution-partner-first and best sustains s[2] while slower from s[0]. This is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of research-media strategy.
 
 ## StateSpaceBlock
 
@@ -47,24 +47,24 @@ u>s_prime
 
 ## InitialParameterization
 
-# A[o,s]=P(o|s); rows o0..o2, columns s0..s2; every column sums to 1. Asymmetric readouts:
-#   unmediated s0 mostly reads weak demand o0 0.78, but a promising lab can show early buzz o1 0.16 and rare viral o2 0.06;
-#   in-progress s1 is noisy: slow packaging reads weak o0 0.46, early engagement o1 0.46, and only rare spikes read as proof o2 0.08;
+# A[o,s]=P(o|s); rows o0..o2, columns s0..s2; every column sums to 1. Asymmetric readouts (v5 refinement):
+#   unmediated s0 mostly reads weak demand o0 0.80, but a promising lab can show early buzz o1 0.14 and rare viral o2 0.06;
+#   in-progress s1 is noisy: slow packaging reads weak o0 0.44, early engagement o1 0.48, and only rare spikes read as proof o2 0.08;
 #   realized access s2 emits strong proof o2 0.70, though follow-up pieces read as early engagement o1 0.25 or weak o0 0.05.
 A={
-  (0.78, 0.46, 0.05),
-  (0.16, 0.46, 0.25),
+  (0.80, 0.44, 0.05),
+  (0.14, 0.48, 0.25),
   (0.06, 0.08, 0.70)
 }
 
 # B[u,next,prev] stored as (action, next_state, previous_state). Within each action slice rows are next
 # states s0..s2 and columns are previous states; every column sums to 1.
-# u0 pitch labs directly: relationship-first; from unmediated s0 reaches access-in-progress s1 0.56 (s0 0.34, s2 0.10);
-#   from s1 deepens to realized access s2 0.42 (s1 0.42, s0 0.16); from s2 sustains lab access s2 0.56 (s1 0.30, s0 0.14).
-# u1 extend originals format: packaging-first; misaligned without lab access from s0 (stays s0 0.62), converts
-#   engagement s1 into proof s2 0.50 (s1 0.36, s0 0.14), and saturates/fatigues from s2 (s2 0.46, s1 0.38, s0 0.16).
-# u2 collaborate with MTS: distribution partner; slow from s0 (s0 0.48, s1 0.40, s2 0.12), builds from s1 (s1 0.44,
-#   s2 0.40, s0 0.16), and best sustains realized distribution from s2 0.58 (s1 0.32, s0 0.10).
+# u0 pitch labs directly: from unmediated s0 reaches s1 0.56 (s0 0.34, s2 0.10); from s1 moves to
+#   s0 0.16/s1 0.42/s2 0.42; from s2 sustains s2 0.56 (s1 0.30, s0 0.14).
+# u1 extend originals format: misaligned without lab access from s0 (stays s0 0.62, s1 0.26, s2 0.12);
+#   converts engagement s1 into proof s2 0.50 (s1 0.36, s0 0.14); saturates from s2 (s2 0.46, s1 0.38, s0 0.16).
+# u2 collaborate with MTS: slow from s0 (s0 0.48, s1 0.40, s2 0.12); builds from s1 (s1 0.44, s2 0.40,
+#   s0 0.16); best sustains realized distribution from s2 (s2 0.58, s1 0.32, s0 0.10).
 B={
   ( (0.34, 0.16, 0.14),
     (0.56, 0.42, 0.30),
@@ -102,7 +102,7 @@ E={0.30, 0.42, 0.28}
 # One-step negative expected free energy (PyMDP 1.0 sign convention) and policy posterior:
 #   neg-EFE(u) = EU(u) + IG(u), where EU is pragmatic and IG is epistemic,
 #   q(pi = u) ∝ E[u] exp(16 * neg-EFE(u)) / sum_v E[v] exp(16 * neg-EFE(v)), u_t ~ q(pi).
-# Mechanism: The three action slices are distinct state-contingent mechanisms; see the B comments above.
+# Mechanism: research labs need a distribution platform and relationship access, so direct pitching opens labs and originals packaging turns engagement into strong proof, while MTS collaboration supplies durable distribution once access is realized; using originals packaging without lab access or over-explaining an already-realized format backfires.
 # Exact t=0 and t=1 worked numeric values are generated in evidence/worked_examples/M43.json
 # and the manuscript table; they are not hand-copied into this model file.
 
@@ -141,8 +141,8 @@ gamma: 16.0
 
 ## Footer
 
-Lab-to-Media Distribution Funnel v4.1 - GNN representation of a16z Big Ideas 2027 idea M43 (Steven Xiao: "Research media as access").
-v4.1 trace-separation revision: sharper asymmetric A, state-contingent B mechanisms, exact C substitution, unique seed-0 trace.
+Lab-to-Media Distribution Funnel v5.0.0 - GNN representation of a16z Big Ideas 2027 idea M43 (Steven Xiao: "Research media as access").
+v5.0.0 scholarship-enrichment pass: refined asymmetries/mechanisms, exact C substitution, structured scholarship rationale, distinct seed-0 trace.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
 ## Signature

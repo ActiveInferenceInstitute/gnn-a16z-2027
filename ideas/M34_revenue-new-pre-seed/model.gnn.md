@@ -68,8 +68,9 @@ A={
 # u0 screen on proxies (legacy habit): keeps proxy matches unverified (0.86 from s0),
 # regresses verified traction back to proxies (0.54 to s0, 0.34 s1), and erodes commitments
 # (0.38 s0, 0.42 s1, 0.20 s2).
-# u1 verify traction numbers: converts proxy matches into verified traction (0.63 to s1,
-# 0.17 to s2), sustains verified traction and thesis ranking (0.58 s1, 0.36 s2), and
+# u1 verify traction numbers: converts proxy matches into verified traction (0.67 to s1,
+# 0.17 to s2, 0.16 staying proxy), sustains verified traction and thesis ranking (0.58 s1,
+# 0.36 s2), and
 # re-verifies commitments with diligence churn (0.48 s2, 0.44 s1, 0.08 s0).
 # u2 commit to a meeting or early check: stalls from proxies (0.68 stays s0, 0.22 s1, 0.10 s2),
 # converts verified traction into commitment (0.73 to s2, 0.22 s1), and repeated commitments
@@ -79,8 +80,8 @@ B={
   ( (0.86, 0.54, 0.38),
     (0.10, 0.34, 0.42),
     (0.04, 0.12, 0.20) ),
-  ( (0.20, 0.06, 0.08),
-    (0.63, 0.58, 0.44),
+  ( (0.16, 0.06, 0.08),
+    (0.67, 0.58, 0.44),
     (0.17, 0.36, 0.48) ),
   ( (0.68, 0.05, 0.06),
     (0.22, 0.22, 0.44),
@@ -117,7 +118,7 @@ E={(0.67, 0.23, 0.10)}
 # Proxy screening (u0) is the legacy habit: it keeps proxy matches opaque (0.86 s0), regresses
 # verified traction (0.54 to s0) and commitments (0.38 s0, 0.42 s1), and is never policy-argmax
 # on the 231-point grid. Verifying traction (u1) converts proxy matches into verified numbers
-# (0.63 to s1 from s0), sustains verified traction (0.58 s1, 0.36 s2), and re-verifies
+# (0.67 to s1 from s0, 0.16 still proxy), sustains verified traction (0.58 s1, 0.36 s2), and re-verifies
 # commitments with diligence churn (0.48 s2, 0.44 s1 from s2). Committing to a meeting or early
 # check (u2) converts verified traction into commitment (0.73 to s2 from s1), stalls from
 # proxies (0.68 s0), and erodes under repeated commitments without fresh verification (0.44 to

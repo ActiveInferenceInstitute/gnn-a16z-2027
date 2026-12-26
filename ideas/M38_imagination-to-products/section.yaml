@@ -62,10 +62,11 @@ gnn_model:
     name: Fitting design preview
     meaning: The AI-generated visualization or adjustment looks right to the consumer but no physical
       one-of-a-kind product has yet been delivered; a slick render of a vague idea can imitate this (A[o1|s0]=0.26)
-      and delivery tracking can look preview-like (A[o1|s2]=0.22).
+      and delivery tracking can look preview-like (A[o1|s2]=0.20).
   - index: 2
     name: Custom product delivered
-    meaning: A one-of-a-kind physical product matching the imagined design arrives quickly after ordering.
+    meaning: A one-of-a-kind physical product matching the imagined design arrives quickly after ordering
+      (A[o2|s2]=0.66).
   actions:
   - index: 0
     name: Pick in-stock mass-produced item
@@ -100,18 +101,18 @@ gnn_model:
     realized product, but mostly stalls from vague ideas and remake-resets after delivery. Because renders
     can look buildable before production is feasible (A[o1|s0]=0.26) and delivery glitches can look stalled
     or preview-like, production readiness must be inferred; u0 is a deliberately disfavored incumbent
-    habit (never policy-argmax on the 231-point grid; policy argmax: u1 154, u2 77, u0 0).'
+    habit (never policy-argmax on the 231-point grid; policy argmax: u1 153, u2 78, u0 0).'
   horizon: 10
 active_inference:
   inference_problem: The shopper-creator cannot directly observe whether the product is still a vague
     or generic idea (s0), a refined custom design close to a buildable specification (s1), or a realized
     one-of-a-kind product made and shipped (s2). Slick renders make vague ideas emit fitting-preview readouts
     (o1 0.26 from s0), production feasibility stalls make refined designs look generic (o0 0.28 from s1),
-    and shipping glitches make delivered products look stalled or preview-like (o0 0.14, o1 0.22 from
-    s2), so production readiness must be inferred before customizing or ordering.
+    and shipping glitches make delivered products look stalled or preview-like (o0 0.14, o1 0.20 from
+    s2; o2 0.66), so production readiness must be inferred before customizing or ordering.
   epistemic_value: Ordering custom make (u2) spreads predicted outcomes most across the states the likelihood
-    distinguishes. Over the 231-point grid at gamma 16, policy argmax splits u0 0, u1 154, u2 77; mean
-    IG is 0.157 for u0, 0.170 for u1, 0.208 for u2; IG-maximal counts are u0 16, u1 20, u2 195. At the
+    distinguishes. Over the 231-point grid at gamma 16, policy argmax splits u0 0, u1 153, u2 78; mean
+    IG is 0.162 for u0, 0.178 for u1, 0.216 for u2; IG-maximal counts are u0 15, u1 22, u2 194. At the
     prior D the policy posterior is (0.000, 0.997, 0.003).
   pragmatic_value: C=(-1.9, 0.6, 2.7) ranks delivered custom product o2 above fitting design preview o1
     above generic or stalled outcome o0. Customizing (u1) moves vague s0 to refined s1 (0.60) and begins
@@ -121,8 +122,8 @@ active_inference:
   policy_reading: 'Design intent: customize with AI (u1) while the idea is vague and after a delivery
     to start the next item, order a custom make (u2) once a refined design is credible, and treat in-stock
     purchasing (u0) as the incumbent habit (never policy-argmax on the 231-point grid; policy argmax:
-    u1 154, u2 77, u0 0). On seed 0 the realized action sequence is [1,1,1,2,1,2,1,1,1,2], counts u0=0,
-    u1=7, u2=3 (max share 0.700, preference gain +0.557, mean chosen IG 0.189, observation trace 0021200021),
+    u1 153, u2 78, u0 0). On seed 0 the realized action sequence is [1,1,1,2,1,2,1,1,1,2], counts u0=0,
+    u1=7, u2=3 (max share 0.700, preference gain +0.554, mean chosen IG 0.197, observation trace 0021200021),
     with switches driven by preview, stall, and delivery readouts.'
 interoperability:
   consumes:
@@ -162,7 +163,8 @@ assumptions_and_limits:
   costs, returns, shipping logistics, design intellectual property, or platform trust.
 - Matrix entries are explicit illustrative priors chosen to encode the essay's qualitative mechanism;
   they are not estimates fitted to manufacturing or retail data. Render-versus-feasibility confusion (A[o1|s0]=0.26,
-  A[o0|s1]=0.28) and delivery glitches (A[o0|s2]=0.14, A[o1|s2]=0.22) are simplifying illustrative confusions.
+  A[o0|s1]=0.28) and delivery glitches (A[o0|s2]=0.14, A[o1|s2]=0.20) and delivered-product readout (A[o2|s2]=0.66)
+  are simplifying illustrative confusions.
 - Picking an in-stock mass-produced item (u0) is a deliberately disfavored incumbent habit and is never
   policy-argmax on the 231-point grid; ordering from a realized state remake-resets unless a new design
   is ready, and ordering a vague idea mostly stalls (0.76), reflecting an illustrative reading of the
@@ -170,3 +172,83 @@ assumptions_and_limits:
 - Seeds 0-4 are checked at horizon 10 and gamma 16; the seed-0 rollout is one illustrative draw, not a
   unique optimum; t=0/t=1 worked values are generated from the committed matrices under evidence/worked_examples/M38.json
   and the manuscript table.
+scholarship:
+  source_grounding: Formalizes Josh Elman's prediction that AI moves product creation beyond fast fashion
+    and just-in-time bulk inventory—products still mostly designed by someone else, made in bulk, and
+    held in inventory—toward on-demand, one-of-a-kind physical goods. The essay describes imagining a
+    new product, visualizing and customizing it with AI until it is just right, ordering it, and having
+    AI turn it into actual patterns, supplies needed, and the right factory route so it is made and shipped
+    quickly, yielding infinite options where everything is one-of-a-kind. The model compresses a shopper-creator's
+    choice among picking an in-stock mass-produced item, visualizing/customizing with AI, and ordering
+    a custom make over vague/generic, refined-custom-design, and realized-product states; it abstracts
+    away factory capacity, supply availability, pricing, returns, shipping logistics, quality control,
+    design intellectual property, and platform trust. It treats delivery glitches and remake loops as
+    illustration of production friction rather than a forecast of manufacturing performance.
+  modeling_choices:
+  - The decision maker is a shopper-creator choosing whether to buy in stock, iterate on a custom design
+    with AI, or order a one-of-a-kind product because the essay's pathway runs from consumer imagination
+    to physical order.
+  - The three hidden states track production readiness (vague or generic product, refined custom design,
+    realized and shipped one-of-a-kind product) because the essay's distinguishing step is turning an
+    imagined design into buildable patterns, supplies, and factory routing.
+  - The three observations separate generic/stalled outcomes, fitting design previews, and delivered custom
+    products, with renders able to look buildable before production is feasible and delivery glitches
+    able to look stalled or preview-like.
+  - The three actions—pick in-stock mass-produced item, visualize and customize with AI, and order custom
+    make—map directly to the incumbent bulk alternative and the essay's customization-then-order workflow.
+  - C ranks delivered custom product above fitting preview above generic/stalled outcome; D starts mostly
+    vague to reflect bulk in-stock defaults; E tilts strongly toward in-stock buying as the incumbent
+    habit; horizon 10 covers design iteration, ordering, delivery, and the next design loop.
+  parameter_rationale:
+  - 'The A entries are authored illustrative priors: slick renders make vague ideas look like fitting
+    previews at 0.26, feasibility stalls make refined designs look generic at 0.28, and delivered products
+    read as delivered at 0.66 with glitch confusions of 0.14 stalled and 0.20 preview-like. These encode
+    the essay''s imagination-to-production gap and are not fitted conversion or quality metrics.'
+  - 'The B entries are authored illustrative priors: in-stock buying keeps or pulls products generic (0.88
+    s0; 0.54 s1 to s0; 0.38 s0/0.44 s1 from s2), customization moves vague ideas into refined design (0.60
+    to s1, 0.12 s2), iterates on refined designs (0.68 s1), and starts a fresh iteration after delivery
+    (0.58 s1, 0.22 s2, 0.20 s0 from s2), while ordering converts refined designs into realized products
+    with remake risk (0.58 to s2 from s1), mostly stalls from vague ideas (0.76 s0, 0.16 s1, 0.08 s2),
+    and remake-resets from s2 under repeated ordering without a new design (0.60 s1, 0.26 s0, 0.14 s2).
+    They are hand-authored illustrative priors, not estimated manufacturing rates.'
+  - C=(-1.9, 0.6, 2.7), D=(0.73, 0.20, 0.07), and E=(0.62, 0.27, 0.11) are authored priors representing
+    the stakes of a delivered one-of-a-kind product versus a generic item, the mostly vague in-stock starting
+    point, and the in-stock buying habit; they are illustrative, not fitted consumer parameters.
+  - The horizon of 10 and gamma of 16 are conventions of the categorical POMDP interface; the essay's
+    infinite-options vision is compressed into a single remake-loop state transition rather than modeled
+    as a product catalog.
+  empirical_anchors:
+  - Time from imagined design to delivered custom product, and preview-to-delivery fidelity or remake
+    rate for custom orders, measured from e-commerce or manufacturing pipeline logs.
+  - Share of purchases that are made-to-order or one-of-a-kind versus in-stock bulk items, and repeat
+    custom-purchase rates compared with in-stock buying.
+  - Cost and lead-time differences between AI-routed custom production and in-stock inventory, including
+    feasibility failures where designs cannot be translated into available patterns, supplies, or factory
+    capacity.
+  - Customer return, complaint, or cancel rates for custom products with delivery glitches, which could
+    calibrate the delivery confusion terms in A.
+  rival_explanations:
+  - An incumbent-manufacturing account says bulk in-stock goods remain cheaper, faster, and more reliable
+    for most purchases, and custom one-of-a-kind goods stay a niche; the model treats in-stock buying
+    as a disfavored habit and does not include price or convenience tradeoffs.
+  - A supply-chain account says the binding constraint is factory capacity, materials availability, and
+    logistics rather than consumer customization or design readiness; the model compresses these into
+    transition noise and remake resets.
+  - A creative-labor account says the scarce input is good design and taste rather than AI visualization
+    or routing; the model treats refinement as a state transition but cannot distinguish AI-aided design
+    quality from consumer preferences.
+  policy_reading: The model's contingent policy implies that a shopper-creator should customize with AI
+    while the idea is vague and after a delivery to start the next item, order a custom make once a refined
+    design is credible, and treat in-stock purchasing mainly as a fallback. For builders and manufacturers,
+    it points to reducing the render-to-production feasibility gap and remake resets while making the
+    next design iteration easy after delivery. These implications depend on the authored feasibility and
+    remake transitions; they break down if bulk inventory stays much cheaper or faster, if factory capacity
+    and material availability dominate delivery, or if AI-generated design quality is not the bottleneck
+    for consumer demand.
+  revision_conditions:
+  - If real custom-order lead times, remake rates, or unit costs remain much worse than in-stock alternatives,
+    the in-stock habit and remake penalties should be strengthened and the policy reading revised.
+  - If AI routing reliably handles patterns, supplies, and factory selection without feasibility stalls,
+    the s1-to-s0 stall and s2 remake-reset probabilities should be reduced.
+  - If consumer demand is driven mainly by design uniqueness or social status rather than delivery speed,
+    the preference vector C should be revised to weight preview and uniqueness differently.

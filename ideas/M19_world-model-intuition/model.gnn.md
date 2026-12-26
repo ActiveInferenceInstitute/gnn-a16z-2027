@@ -14,7 +14,7 @@ Inverse-Question World Model
 
 ## ModelAnnotation
 
-This is a compact categorical Active Inference model of the world-model intuition thesis in "AI will start to see straight to the answer": the decision maker is a scientific research lead deciding how to turn an AI world model's intuition into a grounded discovery. Hidden states track grounding: s[0] an unverified guess, s[1] a checkable candidate with a concrete prediction, and s[2] a verified insight that survived physical-world checking. Observations are noisy model-and-check readouts: o[0] an ungrounded answer, o[1] a testable lead, and o[2] a verified answer, where fluent world-model outputs can masquerade as verified answers or testable leads from s[0] and verified insights continue to generate testable predictions. Actions differ in mechanism: u[0] conventional forward simulation is slow and assumption-locked, u[1] inverse questioning ("What would make this happen?") is a cheap, broad candidate generator that can confabulate and disturb verified insights, and u[2] a fast physical check in a self-driving-lab loop verifies checkable candidates but wastes effort on vague ungrounded guesses. C=(-2.6, 0.3, 2.8) ranks verified answers above testable leads above ungrounded answers, D=(0.60, 0.26, 0.14) starts mostly on unverified guesses, E=(0.50, 0.30, 0.20) reflects conventional-simulation habit, and the intended adaptive policy asks inverse questions while ungrounded, runs a fast physical check once a candidate is testable, and preserves verified insights with forward simulation; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI world-model capability.
+This is a compact categorical Active Inference model of the world-model intuition thesis in "AI will start to see straight to the answer": the decision maker is a scientific research lead deciding how to turn an AI world model's intuition into a grounded discovery. Hidden states track grounding: s[0] an unverified guess, s[1] a checkable candidate with a concrete prediction, and s[2] a verified insight that survived physical-world checking. Observations are noisy model-and-check readouts: o[0] an ungrounded answer, o[1] a testable lead, and o[2] a verified answer, where fluent world-model outputs can masquerade as verified answers or testable leads from s[0] and verified insights continue to generate testable predictions. Actions differ in mechanism: u[0] conventional forward simulation is slow and assumption-locked, u[1] inverse questioning ("What would make this happen?") is a cheap, broad candidate generator that can confabulate and disturb verified insights, and u[2] a fast physical check in a self-driving-lab loop verifies checkable candidates but wastes effort on vague ungrounded guesses and can occasionally produce misleading confirmation. C=(-2.6, 0.3, 2.8) ranks verified answers above testable leads above ungrounded answers, D=(0.60, 0.26, 0.14) starts mostly on unverified guesses, E=(0.50, 0.30, 0.20) reflects conventional-simulation habit, and the intended adaptive policy asks inverse questions while ungrounded, runs a fast physical check once a candidate is testable, and preserves verified insights with forward simulation; this is an illustrative 3x3x3 categorical POMDP, not an empirical forecast of AI world-model capability.
 
 ## StateSpaceBlock
 
@@ -51,14 +51,14 @@ u>s_prime
 # o[1]=testable lead, o[2]=verified answer; columns are s[0]=unverified guess,
 # s[1]=checkable candidate, s[2]=verified insight; every column sums to 1.
 # Asymmetric confusions: a fluent world-model answer can read as a testable lead
-# (0.34) or even a verified answer (0.22) from s0; a checkable candidate can read
-# as ungrounded when a check is ambiguous (0.30), as a testable lead (0.58), or as
-# verified (0.12); a verified insight still emits testable leads (0.24) as new
+# (0.34) or even a verified answer (0.24) from s0; a checkable candidate can read
+# as ungrounded when a check is ambiguous (0.26), as a testable lead (0.60), or as
+# verified (0.14); a verified insight still emits testable leads (0.22) as new
 # predictions follow while rarely reading as ungrounded (0.02).
 A={
-  (0.44, 0.30, 0.02),
-  (0.34, 0.58, 0.24),
-  (0.22, 0.12, 0.74)
+  (0.42, 0.26, 0.02),
+  (0.34, 0.60, 0.22),
+  (0.24, 0.14, 0.76)
 }
 
 # B: stored as (action, next_state, previous_state). Within each action slice,
@@ -74,9 +74,10 @@ A={
 #   (s1 0.54, s2 0.28, s0 0.18); from s2 chases alternatives and disturbs grounded
 #   insight (s2 0.32, s1 0.44, s0 0.24).
 # Slice u[2]=fast physical check (self-driving-lab verification): weak on vague
-#   unverified guesses (s0 0.74, s1 0.20, s2 0.06); converts a checkable candidate
-#   to verified insight 0.78 (s1 0.18, s0 0.04); reconfirms verified insight less
-#   strongly than simulation (s2 0.56, s1 0.32, s0 0.12).
+#   unverified guesses (s0 0.70, s1 0.20) with a misleading false-verification risk
+#   s2 0.10; converts a checkable candidate to verified insight 0.78 (s1 0.18,
+#   s0 0.04); reconfirms verified insight less strongly than simulation (s2 0.56,
+#   s1 0.32, s0 0.12).
 B={
   ( (0.68, 0.14, 0.06),
     (0.24, 0.62, 0.14),
@@ -84,9 +85,9 @@ B={
   ( (0.24, 0.18, 0.24),
     (0.66, 0.54, 0.44),
     (0.10, 0.28, 0.32) ),
-  ( (0.74, 0.04, 0.12),
+  ( (0.70, 0.04, 0.12),
     (0.20, 0.18, 0.32),
-    (0.06, 0.78, 0.56) )
+    (0.10, 0.78, 0.56) )
 }
 
 # C: log-preferences over observations o0 < o1 < o2 (ungrounded < testable lead < verified answer).
@@ -165,7 +166,7 @@ gamma: 16.0
 
 ## Footer
 
-Inverse-Question World Model v4 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M19 (Scott Duke Kominers: "AI will start to see straight to the answer").
+Inverse-Question World Model v5 - situation-specific Active Inference model of a16z Big Ideas 2027 idea M19 (Scott Duke Kominers: "AI will start to see straight to the answer").
 Redesigned A/B/C/D/E with domain-specific observation confusions and research-tool transition mechanisms.
 Illustrative 3x3x3 categorical POMDP; not an empirical forecast.
 
