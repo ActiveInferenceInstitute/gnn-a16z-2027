@@ -58,6 +58,7 @@ REQUIRED_SECTION_KEYS = (
     "mechanism",
     "bottleneck",
     "gnn_model",
+    "scholarship",
     "interoperability",
     "evaluation",
     "assumptions_and_limits",
@@ -85,6 +86,20 @@ ACTIVE_INFERENCE_FIELDS = (
     ("epistemic_value", 50),
     ("pragmatic_value", 50),
     ("policy_reading", 50),
+)
+SCHOLARSHIP_STRING_FIELDS = (
+    ("source_grounding", 140),
+    ("policy_reading", 120),
+)
+SCHOLARSHIP_LIST_FIELDS = (
+    ("modeling_choices", 4, 6, 45),
+    ("parameter_rationale", 3, 5, 60),
+    ("empirical_anchors", 3, 5, 45),
+    ("rival_explanations", 2, 4, 45),
+    ("revision_conditions", 2, 4, 45),
+)
+SCHOLARSHIP_ALL_FIELDS = tuple(name for name, _ in SCHOLARSHIP_STRING_FIELDS) + tuple(
+    name for name, _, _, _ in SCHOLARSHIP_LIST_FIELDS
 )
 REFINED_LABEL = "v2_refined"
 BASELINE_LABEL = "v1_baseline"
@@ -280,6 +295,26 @@ def section_incompleteness(section: Any) -> str | None:
             return "active_inference contains TODO/placeholder values"
         if len(value.strip()) < minimum:
             return f"active_inference.{key} must be at least {minimum} characters"
+
+    scholarship = section.get("scholarship")
+    if not isinstance(scholarship, dict):
+        return "scholarship block incomplete"
+    unexpected_ss = sorted(set(scholarship) - set(SCHOLARSHIP_ALL_FIELDS))
+    if unexpected_ss:
+        return f"scholarship has unexpected keys: {', '.join(unexpected_ss)}"
+    for key, minimum in SCHOLARSHIP_STRING_FIELDS:
+        value = scholarship.get(key)
+        if not isinstance(value, str) or not value.strip():
+            return f"scholarship.{key} must be a non-empty string"
+        if len(value.strip()) < minimum:
+            return f"scholarship.{key} must be at least {minimum} characters"
+    for key, lo, hi, minimum in SCHOLARSHIP_LIST_FIELDS:
+        items = scholarship.get(key)
+        if not isinstance(items, list) or not (lo <= len(items) <= hi):
+            return f"scholarship.{key} must be a list of {lo}-{hi} entries"
+        for item in items:
+            if not isinstance(item, str) or len(item.strip()) < minimum:
+                return f"scholarship.{key} entries must be strings of at least {minimum} characters"
 
     if _contains_placeholder(section):
         return "contains TODO/placeholder values"
@@ -860,6 +895,41 @@ def _criteria_sentence(metrics: Mapping[str, Any], thresholds: Mapping[str, Any]
 
 # ---------------------------------------------------------------------------
 # Per-idea README
+
+
+def _scholarship_lines(section: Mapping[str, Any]) -> list[str]:
+    sch = section.get("scholarship") if isinstance(section.get("scholarship"), Mapping) else {}
+    lines = [
+        "## Scholarship and modeling rationale",
+        "",
+        "Structured scholarly context authored alongside this model: how the formalization maps to its",
+        "source, why its state space and parameters were chosen, what empirical observables could",
+        "calibrate it, which rival interpretations remain, and what would justify revision. Parameters",
+        "remain hand-authored illustrative priors, not fitted estimates.",
+        "",
+        "### Source grounding",
+        "",
+        *_prose(sch.get("source_grounding", "")),
+        "",
+        "### Modeling choices",
+        "",
+    ]
+    for item in sch.get("modeling_choices", []) or []:
+        lines.append(f"- {_text(item)}")
+    lines += ["", "### Parameter rationale", ""]
+    for item in sch.get("parameter_rationale", []) or []:
+        lines.append(f"- {_text(item)}")
+    lines += ["", "### Empirical anchors", ""]
+    for item in sch.get("empirical_anchors", []) or []:
+        lines.append(f"- {_text(item)}")
+    lines += ["", "### Rival explanations", ""]
+    for item in sch.get("rival_explanations", []) or []:
+        lines.append(f"- {_text(item)}")
+    lines += ["", "### Policy reading", "", *_prose(sch.get("policy_reading", "")), "", "### Revision conditions", ""]
+    for item in sch.get("revision_conditions", []) or []:
+        lines.append(f"- {_text(item)}")
+    lines.append("")
+    return lines
 
 
 def _figure_lines(
@@ -1823,6 +1893,8 @@ def render_idea_readme(
         ]
         lines += _table(["Index", "Name", "Meaning"], rows, align=["---:", "---", "---"])
         lines.append("")
+
+    lines += _scholarship_lines(section)
 
     lines += [
         "## Interoperability",

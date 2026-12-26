@@ -387,11 +387,11 @@ def test_summarize_interop_evidence_terminology_and_values() -> None:
     assert summary["n_edges"] == 63
     assert summary["steps"] == 24
     assert summary["seeds"] == 8
-    assert math.isclose(summary["mean_edge_rate"], 0.08622685185185186, rel_tol=1e-9)
+    assert math.isclose(summary["mean_edge_rate"], 0.09151785714285714, rel_tol=1e-9)
     assert math.isclose(summary["min_edge_rate"], 0.005208333333333333, rel_tol=1e-9)
-    assert math.isclose(summary["max_edge_rate"], 0.24479166666666666, rel_tol=1e-9)
-    assert math.isclose(summary["min_chain_mean"], 0.037760416666666666, rel_tol=1e-9)
-    assert math.isclose(summary["max_chain_mean"], 0.13169642857142858, rel_tol=1e-9)
+    assert math.isclose(summary["max_edge_rate"], 0.23958333333333334, rel_tol=1e-9)
+    assert math.isclose(summary["min_chain_mean"], 0.04296875, rel_tol=1e-9)
+    assert math.isclose(summary["max_chain_mean"], 0.1324404761904762, rel_tol=1e-9)
     assert summary["covered"] == 46 and summary["total"] == 46
     short_labels = {chain["id"]: chain["short_label"] for chain in chains}
     assert short_labels["section-1-intelligence-gets-physical"] == "S1 Intelligence"

@@ -125,6 +125,42 @@ def _make_section(number: int, **overrides: object) -> dict:
         ],
         "bottleneck": f"Synthetic bottleneck for idea {number:02d} described in enough words.",
         "active_inference": _make_active_reading(number),
+        "scholarship": {
+            "source_grounding": (
+                f"Fixture source grounding for synthetic idea {number:02d}: the formal model "
+                "isolates a measurable decision situation from the synthetic source while "
+                "explicitly leaving aside broader empirical and institutional questions."
+            ),
+            "modeling_choices": [
+                f"Fixture modeling choice one for idea {number:02d} with sufficient detail.",
+                f"Fixture modeling choice two for idea {number:02d} with sufficient detail.",
+                f"Fixture modeling choice three for idea {number:02d} with sufficient detail.",
+                f"Fixture modeling choice four for idea {number:02d} with sufficient detail.",
+            ],
+            "parameter_rationale": [
+                f"Fixture parameter rationale one for idea {number:02d}; illustrative only and not an estimate.",
+                f"Fixture parameter rationale two for idea {number:02d}; illustrative only and not an estimate.",
+                f"Fixture parameter rationale three for idea {number:02d}; illustrative only and not an estimate.",
+            ],
+            "empirical_anchors": [
+                f"Fixture empirical anchor one for synthetic idea {number:02d} with detail.",
+                f"Fixture empirical anchor two for synthetic idea {number:02d} with detail.",
+                f"Fixture empirical anchor three for synthetic idea {number:02d} with detail.",
+            ],
+            "rival_explanations": [
+                f"Fixture rival explanation one for synthetic idea {number:02d} with detail.",
+                f"Fixture rival explanation two for synthetic idea {number:02d} with detail.",
+            ],
+            "policy_reading": (
+                f"Fixture policy reading for synthetic idea {number:02d}: the formal model suggests "
+                "how a decision maker might adapt actions to inferred state, while remaining an "
+                "illustrative toy rather than a warrant for real-world policy."
+            ),
+            "revision_conditions": [
+                f"Fixture revision condition one for synthetic idea {number:02d} with detail.",
+                f"Fixture revision condition two for synthetic idea {number:02d} with detail.",
+            ],
+        },
         "gnn_model": {
             "name": _model_name(number),
             "model_class": "categorical_pomdp_3x3x3",
@@ -2453,6 +2489,7 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
         "Meets recorded criteria on 5/5 seeds",
         "State contingency (belief-simplex grid)",
         "Scale-free payoff",
+        "Scholarship and modeling rationale",
         "Recorded criteria were not met under 1 of 7 seed-0 one-factor perturbations",
         "[vector PDF](../../manuscript/figures/models_pdf/M01.pdf)",
     ):
@@ -2470,20 +2507,20 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
         "Meets recorded criteria on 46/46 models across every seed",
         "230/230 model-seeds passed",
         "Seed-0 action+observation traces number 46 distinct across 46 models",
-        "minimum `max(|ΔA|,|ΔB|) = 0.17`",
+        "minimum `max(|ΔA|,|ΔB|) = 0.18`",
         "| `baseline` | 184/184 | 46/46 |",
         "| `c_scale_0.5` | 183/184 | 45/46 | M01 (max_action_share) |",
-        "| `c_scale_1.5` | 182/184 | 45/46 | M06 (distinct_actions, max_action_share) |",
-        "| `b_mix_uniform_0.2` | 183/184 | 45/46 | M17 (preference_gain) |",
-        "| `a_mix_uniform_0.2` | 176/184 | 39/46 | M06 (distinct_actions, max_action_share); M09 (max_action_share);",
+        "| `c_scale_1.5` | 184/184 | 46/46 | \u2014 |",
+        "| `b_mix_uniform_0.2` | 183/184 | 45/46 | M09 (max_action_share) |",
+        "| `a_mix_uniform_0.2` | 177/184 | 40/46 | M09 (max_action_share); M14 (preference_gain);",
         "| Grid-optimal actions per model (1 / 2 / 3) | 0 / 11 / 35 |",
-        "| Models with an unexercised grid-optimal action | 9 (M01, M06\u2013M07, M10, M12, M19, M23, M32\u2013M33) |",
+        "| Models with an unexercised grid-optimal action | 8 (M01, M07, M10, M12, M19, M23, M32\u2013M33) |",
         "M20 exercises all three actions at seed 0 in this evidence",
         "coverage 46/46 models",
-        "| `default` | 24 | 0\u20137 | 0.0862 |",
+        "| `default` | 24 | 0\u20137 | 0.0915 |",
         "committed_default_matches = yes",
         "Maximum absolute neg-EFE error against PyMDP float32 output = 3.04e-07",
-        "maximum absolute policy-posterior probability error = 7.49e-07",
+        "maximum absolute policy-posterior probability error = 5.89e-07",
         "[`docs/red_team_models.md`](../docs/red_team_models.md)",
         "[`docs/red_team_science.md`](../docs/red_team_science.md)",
         "[`docs/red_team_paper.md`](../docs/red_team_paper.md)",

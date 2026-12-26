@@ -57,8 +57,8 @@ The cover is composed from the committed corpus and evidence files:
   `evidence/baseline_v1_active_inference.json`,
   `evidence/state_contingency_summary.json`,
   `evidence/interop_results.json`, and `evidence/worked_examples_summary.json`
-  (46/46 validated, 230/230 model-seed runs, 35 / 11 models with 3 / 2
-  grid-optimal actions, mean action entropy against the v1 baseline, 11
+  (46/46 validated, 230/230 model-seed runs, 27 / 19 models using 3 / 2
+  actions at seed 0, mean action entropy against the v1 baseline, 11
   chains/63 edges, 46/46 worked examples matching PyMDP).
 - **46-model atlas:** 46 tiles in idea order. Each tile gives the model code,
   `distinct actions / 3`, and a three-segment seed-0 action-share bar
@@ -85,7 +85,7 @@ layout is identical across the 46 plates so readers can compare ideas visually:
 | Idea in brief + decision situation | A two-column front panel: the authored `thesis` (or `request_or_prediction` fallback) on the left; **Decision situation** on the right with **Who decides** (the authored decision maker) and the whole leading sentence(s) of the shorter of **Bottleneck** / **Key tradeoff**, wrapped by measured text width so no sentence is cut off or ellipsised. The thesis font auto-fits from 8.0 to 7.0 pt and the box height adapts. |
 | Panels A–E | Reused print-first panels from `visualize.py`: **(A)** likelihood `A[o,s]`; **(B)** dynamics `B[u,s′,s]` (action slices, rows next state, columns previous state); **(C)** log-preference `C`, prior `D`, habit `E`; **(D)** closed-loop beliefs `q(s_t)` with true-state markers and aligned `s_t`/`o_t`/`u_t` strips; **(E)** per-timestep chosen EU/IG and maximum policy probability. |
 | Panel F | **Decision at a glance**: horizontal `t=0` policy-probability bars (`q(π)`) with the selected action outlined, plus four evidence-derived lines: selected action/`q(π)`/max share; `t=0` EU, IG, neg-EFE; seed-0 action counts and 231-point grid-optimal counts; seeds met (`0–4`), sensitivity conditions met, and preference gain. |
-| Benchmark band | Full-width three-box band directly below the six panels: **(1) Performance benchmark** — seed-0 criteria/4, actions/3, action entropy `H`, max share, preference gain `PG`, chosen `EU`, `IG`; seeds 0–4 pass count, per-seed distinct actions, minimum seed `PG`; 231-point simplex optimal counts and entropy; v1→v4 deltas for `H`, share, `IG`, scale-free `PGn` and `EUq`; corpus ranks `/46` (1 = best) for `H`, share, `IG`, `PG`, `EU`; worked `t=0` max policy probability, EFE recomputation error and `|Δq|` error. **(2) Sensitivity screen (8)** — eight pass/fail cells (`base`, `C×0.5`, `C×1.5`, `B mix`, `A mix`, `D mix`, `γ=8`, `γ=32`) showing gates passed `/4` and pass/fail mark, plus pass count and minimum-condition `PG`. **(3) State space & context** — `3×3×3 POMDP`, horizon `T`, `γ`, column-stochastic `A,B` note, `C` range, priors `D` and habit `E` vectors, observation–state mutual information `I(O;S)`, mean self-transition, best-IG action counts, tie points, interoperability chain/port counts, and a stacked 231-point grid-optimal action-share bar. |
+| Benchmark band | Full-width three-box band directly below the six panels: **(1) Performance benchmark** — seed-0 criteria/4, actions/3, action entropy `H`, max share, preference gain `PG`, chosen `EU`, `IG`; seeds 0–4 pass count, per-seed distinct actions, minimum seed `PG`; 231-point simplex optimal counts and entropy; v1→v5 deltas for `H`, share, `IG`, scale-free `PGn` and `EUq`; corpus ranks `/46` (1 = best) for `H`, share, `IG`, `PG`, `EU`; worked `t=0` max policy probability, EFE recomputation error and `|Δq|` error. **(2) Sensitivity screen (8)** — eight pass/fail cells (`base`, `C×0.5`, `C×1.5`, `B mix`, `A mix`, `D mix`, `γ=8`, `γ=32`) showing gates passed `/4` and pass/fail mark, plus pass count and minimum-condition `PG`. **(3) State space & context** — `3×3×3 POMDP`, horizon `T`, `γ`, column-stochastic `A,B` note, `C` range, priors `D` and habit `E` vectors, observation–state mutual information `I(O;S)`, mean self-transition, best-IG action counts, tie points, interoperability chain/port counts, and a stacked 231-point grid-optimal action-share bar. |
 | Vocabulary | Full hidden-state, observation and action labels in three colour-swatched columns, wrapped by measured width (bold first line) so names never collide across columns or truncate. |
 | Reading + provenance | A compact fixed "Reading" key (panel and abbreviation legend) and the illustrative-model caveat plus evidence/model path, GNN version/commit, PyMDP version, and model-section cross-reference. |
 
@@ -176,7 +176,7 @@ page boundary; layout constants are versioned in `abstracts.py`.
   state-space figures) is generated only from the same committed JSON files
   used by the paper and catalog.
 - Two residual corpus facts are still visible in the plates and are not hidden:
-  20/46 models use two actions at seed 0 (their atlas tiles show two bar
+  19/46 models use two actions at seed 0 (their atlas tiles show two bar
   segments) — in 11 the unused action is never policy-optimal on the grid, and
-  in 9 it is grid-optimal somewhere but unexercised — and all 46 seed-0
+  in 8 it is grid-optimal somewhere but unexercised — and all 46 seed-0
   action+observation traces are distinct (no trace collisions).

@@ -75,9 +75,9 @@ export PYTHONPATH=src
 ```
 
 `v2_refined` is the retained label for the refined Active Inference evidence
-family; after the v3 remediation and v4.0.0 model-specific redesign it describes
-the regenerated refined models. See `docs/red_team_remediation.md` for both the
-v3 record and the v4.0.0 addendum.
+family; after the v3 remediation, v4.0.0 model-specific redesign, and v5.0.0
+scholarship-enrichment pass it describes the regenerated refined models. See
+`docs/red_team_remediation.md` for the v3 record and the v4/v5 addenda.
 Generated READMEs, figures, paper outputs, and the paper manifest are derived:
 rebuild them, never hand-edit. The four red-team reports and
 `docs/red_team_remediation.md` record what v3 changed and what remains limited.

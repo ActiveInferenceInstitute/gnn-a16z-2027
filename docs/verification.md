@@ -426,7 +426,7 @@ What the audit checks (all 91 checks must pass on the integrated release):
   (1860 px wide, valid signature/size) and 49 main vector PDFs exist, plus all 47
   full-page graphical abstract PNG plates (1860×2556 px; cover + 46 ideas) and
   47 vector PDF plates; `manuscript/generated/manifest.json` (schema 2.1,
-  paper version 4.0) hashes exactly all 538 expected inputs (corpus,
+  paper version 5.0) hashes exactly all 538 expected inputs (corpus,
   sections/models, evidence, narrative/support sources, 98 main figure files,
   and 94 graphical abstract files) and all 49 deterministic outputs
   (Markdown/TeX/HTML + 46 model cards), plus the PDF SHA-256, and every recorded

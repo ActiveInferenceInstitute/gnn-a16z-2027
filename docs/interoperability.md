@@ -424,9 +424,9 @@ Default output: `evidence/interop_results.json` (`schema_version: "1.0"`).
     "n_chains": 11,
     "section_loops": 6,
     "spanning_loops": 5,
-    "mean_response_rate": 0.08622685185185186,
+    "mean_response_rate": 0.09151785714285714,
     "min_edge_response_rate": 0.005208333333333333,
-    "max_edge_response_rate": 0.24479166666666666
+    "max_edge_response_rate": 0.23958333333333334
   }
 }
 ```
@@ -458,22 +458,22 @@ Field definitions:
 The committed `evidence/interop_results.json` was produced by running
 `"$PY" scripts/run_interop.py` against the real 46 merged models. It is not hand-written
 and contains no partial-run or fabricated values. This checked-in run was refreshed after
-the v4.0.0 model-specific redesign, so the rates below reflect the current v4.0.0 matrices
-and chains.
+the v5.0.0 scholarship-enrichment and generative-model pass, so the rates below reflect the
+current v5.0.0 matrices and chains.
 
 | Chain | Kind | Sequence | Mean response rate |
 | --- | --- | --- | ---: |
-| `section-1-intelligence-gets-physical` | section | M01→M02→M03→M04→M05 | 0.037760 |
-| `section-2-the-company-that-learns` | section | M06→M07→M08→M09→M10→M11→M12→M13 | 0.096726 |
-| `section-3-life-reengineered` | section | M14→M15→M16→M17→M18→M19→M20→M21 | 0.074405 |
-| `section-4-trust-under-fire` | section | M22→M23→M24→M25→M26→M27→M28 | 0.095486 |
-| `section-5-the-new-founder-class` | section | M29→M30→M31→M32→M33→M34→M35→M36 | 0.131696 |
-| `section-6-what-we-buy-watch-and-play` | section | M37→M38→M39→M40→M41→M42→M43→M44→M45→M46 | 0.072338 |
-| `spanning-trustworthy-atoms` | spanning | M01→M10→M22→M28→M24 | 0.122396 |
-| `spanning-science-to-care` | spanning | M14→M06→M23→M16→M17→M19 | 0.100000 |
-| `spanning-agent-economy` | spanning | M09→M10→M40→M39→M41→M12 | 0.072917 |
-| `spanning-verifiable-software-to-capital` | spanning | M25→M27→M10→M40→M33 | 0.074219 |
-| `spanning-attention-to-capital` | spanning | M35→M43→M44→M36→M34→M33 | 0.057292 |
+| `section-1-intelligence-gets-physical` | section | M01→M02→M03→M04→M05 | 0.042969 |
+| `section-2-the-company-that-learns` | section | M06→M07→M08→M09→M10→M11→M12→M13 | 0.108631 |
+| `section-3-life-reengineered` | section | M14→M15→M16→M17→M18→M19→M20→M21 | 0.083333 |
+| `section-4-trust-under-fire` | section | M22→M23→M24→M25→M26→M27→M28 | 0.093750 |
+| `section-5-the-new-founder-class` | section | M29→M30→M31→M32→M33→M34→M35→M36 | 0.132440 |
+| `section-6-what-we-buy-watch-and-play` | section | M37→M38→M39→M40→M41→M42→M43→M44→M45→M46 | 0.071759 |
+| `spanning-trustworthy-atoms` | spanning | M01→M10→M22→M28→M24 | 0.126302 |
+| `spanning-science-to-care` | spanning | M14→M06→M23→M16→M17→M19 | 0.104167 |
+| `spanning-agent-economy` | spanning | M09→M10→M40→M39→M41→M12 | 0.086458 |
+| `spanning-verifiable-software-to-capital` | spanning | M25→M27→M10→M40→M33 | 0.083333 |
+| `spanning-attention-to-capital` | spanning | M35→M43→M44→M36→M34→M33 | 0.064583 |
 
 - Chains: **11** (6 section loops, 5 spanning loops); typed edges: **63**; each edge has
   **192** seed-step observations.
@@ -481,19 +481,18 @@ and chains.
   Coverage is a design constraint enforced by construction: full mode raises
   `CoverageError` before simulation if any code is missing, so 46/46 is not an empirical
   finding.
-- Summary: mean edge response rate **≈ 0.0862** (`0.08622685185185186`), minimum edge
+- Summary: mean edge response rate **≈ 0.0915** (`0.09151785714285714`), minimum edge
   **≈ 0.0052** (`0.005208333333333333`, edge `M03->M04` in `section-1-intelligence-gets-physical`, 1 mismatching seed-step out of 192), maximum edge
-  **≈ 0.2448** (`0.24479166666666666`, edge `M31->M32`, 47 mismatching seed-steps out of
-  192). Chain-mean response rates range from **0.0378** (`section-1-intelligence-gets-physical`)
-  to **0.1317** (`section-5-the-new-founder-class`); the edge-level and chain-mean
+  **≈ 0.2396** (`0.23958333333333334`, edge `M12->M13`, 46 mismatching seed-steps out of
+  192). Chain-mean response rates range from **0.0430** (`section-1-intelligence-gets-physical`)
+  to **0.1324** (`section-5-the-new-founder-class`); the edge-level and chain-mean
   ranges are different statistics and should be named separately.
 - All 63 chain-edge response rates are strictly between 0 and 1 (no degenerate
   zero-response or always-flipping edges at these settings). The lowest edges are
-  `M03->M04` (0.0052: 1 mismatching seed-step out of 192), then the three
-  rate-0.0156 edges (`spanning-agent-economy:M10->M40`, `spanning-agent-economy:M39->M41`,
-  `spanning-verifiable-software-to-capital:M10->M40`), then `section-3-life-reengineered:M20->M21`
-  (0.0208). These are low-sensitivity couplings under the illustrative priors, not
-  missing edges or errors.
+  `M03->M04` (0.0052: 1 mismatching seed-step out of 192), then
+  `section-6-what-we-buy-watch-and-play:M42->M43` and `spanning-attention-to-capital:M35->M43`
+  (0.0208), then `section-1-intelligence-gets-physical:M04->M05` (0.0260). These are
+  low-sensitivity couplings under the illustrative priors, not missing edges or errors.
 
 Exact per-edge histograms, rates, and action traces are in the file. Re-running the default
 command reproduces the file deterministically (assuming unchanged model matrices and chain
@@ -507,21 +506,21 @@ definitions, tables, and caveats are in [`docs/interop_sensitivity.md`](interop_
 The default condition reproduces the committed `evidence/interop_results.json` field by
 field (`scripts/run_interop_sensitivity.py --check` passes). Headline descriptive results:
 
-- Condition mean response rates range from **0.0797** (`short_horizon`, T=12) to **0.0896**
-  (`shifted_seeds`, seeds 8–15); the default is 0.0862, the third seed block (seeds 16–23)
-  is 0.0870, and the long horizon (T=48) is 0.0876. All 63 chain-edge rates remain
+- Condition mean response rates range from **0.0845** (`short_horizon`, T=12) to **0.0961**
+  (`shifted_seeds`, seeds 8–15); the default is 0.0915, the third seed block (seeds 16–23)
+  is 0.0928, and the long horizon (T=48) is 0.0919. All 63 chain-edge rates remain
   strictly between 0 and 1 in the default, shifted-seed, long-horizon, and
   third-seed-block conditions (`degenerate_edges = 0`); the short horizon has
-  **2 degenerate edges** (`M03->M04` and `M39->M41` at rate 0.0) because
+  **1 degenerate edge** (`M03->M04` at rate 0.0) because
   it halves the observation count per edge.
-- Across the three seed blocks at T=24, the mean per-edge range is **0.0333**, the widest
-  per-edge range is **0.0677** (`section-1-intelligence-gets-physical:M04->M05`), and the maximum
-  chain-mean range is **0.0234** (`section-4-trust-under-fire`).
-- Across horizons T=12/24/48 at seeds 0–7, the mean per-edge range is **0.0243**, the
-  widest per-edge range is **0.0703** (`section-5-the-new-founder-class:M31->M32`), and the maximum
-  chain-mean range is **0.0214** (`section-6-what-we-buy-watch-and-play`).
-- Chain-rank Spearman ρ against the default is **0.791** (`shifted_seeds`), **0.736**
-  (`third_seed_block`), **0.936** (`short_horizon`), and **0.864** (`long_horizon`). Full
+- Across the three seed blocks at T=24, the mean per-edge range is **0.0328**, the widest
+  per-edge range is **0.0781** (`section-3-life-reengineered:M18->M19`), and the maximum
+  chain-mean range is **0.0234** (`spanning-trustworthy-atoms`).
+- Across horizons T=12/24/48 at seeds 0–7, the mean per-edge range is **0.0250**, the
+  widest per-edge range is **0.0703** (`spanning-attention-to-capital:M43->M44`), and the maximum
+  chain-mean range is **0.0229** (`section-6-what-we-buy-watch-and-play`).
+- Chain-rank Spearman ρ against the default is **0.845** (`shifted_seeds`), **0.882**
+  (`third_seed_block`), **0.927** (`short_horizon`), and **0.955** (`long_horizon`). Full
   chain ordering is not stable across seed blocks; these are descriptive ranges across
   deterministic streams, not confidence intervals or population inference.
 

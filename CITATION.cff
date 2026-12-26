@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or paper, please cite it as below."
 title: "gnn-a16z-2027: Forty-Six Big Ideas 2027 as Standalone and Interoperable Generalized Notation Notation Models"
 type: software
-version: "4.0.0"
+version: "5.0.0"
 license: Apache-2.0
 date-released: 2026-12-25
 authors:
@@ -18,11 +18,11 @@ identifiers:
     value: "10.5281/zenodo.25643073"
     description: "Concept DOI (cite this for the project series)"
   - type: doi
-    value: "10.5281/zenodo.25645059"
-    description: "Version DOI for release 4.0.0"
+    value: "10.5281/zenodo.25646329"
+    description: "Version DOI for release 5.0.0"
   - type: url
-    value: "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v4.0.0"
-    description: "GitHub release v4.0.0"
+    value: "https://github.com/ActiveInferenceInstitute/gnn-a16z-2027/releases/tag/v5.0.0"
+    description: "GitHub release v5.0.0"
 keywords:
   - Generalized Notation Notation
   - GNN

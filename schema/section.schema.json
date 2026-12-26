@@ -25,6 +25,7 @@
     "bottleneck",
     "gnn_model",
     "active_inference",
+    "scholarship",
     "interoperability",
     "evaluation",
     "assumptions_and_limits"
@@ -121,6 +122,54 @@
         "epistemic_value": { "type": "string", "minLength": 50 },
         "pragmatic_value": { "type": "string", "minLength": 50 },
         "policy_reading": { "type": "string", "minLength": 50 }
+      }
+    },
+    "scholarship": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Structured scholarly rationale connecting this formal model to its source essay, domain mechanisms, empirical observables, rival interpretations, and revision conditions.",
+      "required": [
+        "source_grounding",
+        "modeling_choices",
+        "parameter_rationale",
+        "empirical_anchors",
+        "rival_explanations",
+        "policy_reading",
+        "revision_conditions"
+      ],
+      "properties": {
+        "source_grounding": { "type": "string", "minLength": 140 },
+        "modeling_choices": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 45 }
+        },
+        "parameter_rationale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": { "type": "string", "minLength": 60 }
+        },
+        "empirical_anchors": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": { "type": "string", "minLength": 45 }
+        },
+        "rival_explanations": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": { "type": "string", "minLength": 45 }
+        },
+        "policy_reading": { "type": "string", "minLength": 120 },
+        "revision_conditions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": { "type": "string", "minLength": 45 }
+        }
       }
     },
     "interoperability": {

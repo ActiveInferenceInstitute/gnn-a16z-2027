@@ -326,6 +326,15 @@ Review of the v3.2 plates and rollouts found that many of the 46 3×3×3 POMDPs 
 - **Measured diversity and robustness:** all 46 `A` matrices are distinct; across 1,035 model pairs the minimum pairwise `max(|ΔA|,|ΔB|)` is **0.17** and the median is **0.48** (0 identical pairs). Seed-0 rollouts yield **46/46 distinct observation traces, 46/46 distinct action traces, and 46/46 distinct action+observation traces**, with **30 distinct action-count profiles** and 8 distinct four-step observation prefixes. All 46 models pass strict GNN validation and seed-0 recorded criteria, and all five seeds (seeds 0–4: **230/230 model-seed runs**, 46/46 models). The one-factor sensitivity screen passes 184/184 checks at baseline; `a_mix_uniform_0.2` is the most disruptive condition at 176/184 (39/46 models preserve all criteria), no condition loses an EFE-consistency check. Regenerated analyses are recorded in `evidence/` and summarized in the manuscript's §3.2 diversity paragraph.
 - **Versioning and release metadata:** the repository, manuscript, paper version, CITATION.cff, codemeta.json, `.zenodo.json`, `manuscript/publication.json`, README, and cover/front matter are versioned **4.0.0** (paper **4.0**), with the stable concept DOI `10.5281/zenodo.25643073` and version DOI `10.5281/zenodo.25645059` for this release. All evidence, analyses, 49 main figures, 47 graphical abstract plates, catalog cards, 4.0 manuscript outputs, and manifest are regenerated from the revised models.
 
+### v5.0.0 addition: structured scholarship and deeper situation-specific enrichment
+
+Version 5.0.0 strengthens the scholarly and domain-generative layer across all 46 ideas:
+
+- **Required scholarship schema.** Every `section.yaml` now carries a schema-required `scholarship` block with `source_grounding`, `modeling_choices` (4–6 items), `parameter_rationale` (3–5 items), `empirical_anchors` (3–5 items), `rival_explanations` (2–4 items), `policy_reading`, and `revision_conditions` (2–4 items). Six scoped batch agents authored these blocks from the frozen source paragraphs and domain reasoning without inventing citations or quantitative evidence.
+- **Generative-model and model-card refinement.** Agents revised observation confusions, action-conditioned side effects/reversals, preferences, priors, and habits where fidelity could be sharpened; aligned state/observation/action meanings, model cards, `ModelAnnotation`, equations, and `active_inference` readings; and preserved frozen metadata, verbatim excerpts, labels/indices, interoperability port names/types, and the 3×3×3 GNN interface.
+- **Measured results after regeneration.** All 46 models pass strict GNN validation and seed-0 recorded criteria (27 use all three actions, 19 use two; mean normalized entropy 0.761; mean preference gain 0.658); all 46 pass all five seeds (230/230 model-seed runs); baseline sensitivity passes 184/184 gates (worst `a_mix_uniform_0.2` 177/184, 40/46 preserve all; `c_scale_1.5` and `gamma_32` preserve all 184; no EFE-consistency losses). All 46 `A` matrices and all 46 seed-0 action+observation traces are distinct (min pairwise `max(|ΔA|,|ΔB|) = 0.18`, median 0.48; 31 action-count profiles). Interoperability default mean response rate is 0.091518 (min 0.005208, max 0.239583); condition means span 0.0845–0.0961 with chain-rank correlations 0.85–0.95 and at most 1 degenerate edge (short horizon).
+- **Rendering and release.** Generated idea READMEs, model cards, and manuscript model subsections now render the scholarship rationale alongside evidence; the paper is 381 pages / 151,769 words, paper version 5.0, release 5.0.0, with version DOI `10.5281/zenodo.25646329`. All evidence, analyses, 192 figure files, catalog cards, manifest, and manuscript outputs were regenerated from the revised models; release audit passes 91/91 and the full test suite passes 282 tests (1 skipped).
+
 ---
 
 ## 6. Residual limitations after v4.0.0
@@ -338,14 +347,14 @@ Review of the v3.2 plates and rollouts found that many of the 46 3×3×3 POMDPs 
   diagnostics. The 230/230 multi-seed pass rate should therefore be read as a
   robustness property of the remediated artifact family, not as confirmatory
   evidence that arbitrary authored models would pass.
-- **Trace uniqueness resolved in v4.0.0.** All 46 `A` matrices and all 46 A/B
-  matrix pairs are distinct (min pairwise `max(|ΔA|,|ΔB|) = 0.17`, median 0.48),
+- **Trace uniqueness resolved in v4.0.0/v5.0.0.** All 46 `A` matrices and all 46 A/B
+  matrix pairs are distinct (min pairwise `max(|ΔA|,|ΔB|) = 0.18`, median 0.48),
   and all 46 seed-0 action+observation traces are distinct (46/46); the v3.2
   coincidence between M23 and M45 no longer holds in the regenerated evidence.
-- **Two-action structure.** 20/46 models exercise two actions at seed 0: in 11
+- **Two-action structure.** 19/46 models exercise two actions at seed 0: in 11
   the unused action is never policy-optimal on the grid (an explicitly documented
-  dominated foil), and in 9 it is policy-optimal on part of the belief simplex
-  but unexercised at seed 0. "All actions exercised" holds for 26/46 models, and
+  dominated foil), and in 8 it is policy-optimal on part of the belief simplex
+  but unexercised at seed 0. "All actions exercised" holds for 27/46 models, and
   all three actions are policy-optimal somewhere on the grid for 35/46 models.
 - **Exploratory inference.** Bootstrap intervals, paired effects, and McNemar
   tests describe these 46 models; they are not population inference and were

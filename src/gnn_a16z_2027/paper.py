@@ -87,7 +87,7 @@ FIG_INTEROP_CHAINS = 3
 FIG_MODEL_OFFSET = 3
 PAPER_SLUG = "gnn-a16z-2027"
 PAPER_DATE = "2026-12-24"
-PAPER_VERSION = "4.0"
+PAPER_VERSION = "5.0"
 PAPER_TITLE = (
     "Forty-Six Ideas as Formal Decision Models: A Reproducible GNN Corpus "
     "for a16z Big Ideas 2027"
@@ -3346,6 +3346,27 @@ def _condense_failure(text: Any) -> str:
     return _condense_field(text, 18, ["; ", ": ", ", or ", ", and ", ", but ", ", "], min_words=8)
 
 
+def _scholarship_paragraph(section: dict[str, Any]) -> str:
+    sch = section.get("scholarship") if isinstance(section.get("scholarship"), dict) else None
+    if not sch:
+        return "**Scholarship and modeling rationale (authored).** No structured scholarship block was supplied."
+    def items(v: Any) -> str:
+        if isinstance(v, list):
+            cleaned = [_escape_md(_sentence(str(x))) for x in v if str(x).strip()]
+            return " ".join(f"({i}) {x}" for i, x in enumerate(cleaned, 1))
+        return _escape_md(_sentence(str(v or "")))
+    return (
+        "**Scholarship and modeling rationale (authored, not empirical validation).** "
+        f"Source grounding: {_escape_md(_sentence(str(sch.get('source_grounding', ''))))} "
+        f"Modeling choices: {items(sch.get('modeling_choices'))} "
+        f"Parameter rationale: {items(sch.get('parameter_rationale'))} "
+        f"Empirical anchors: {items(sch.get('empirical_anchors'))} "
+        f"Rival explanations: {items(sch.get('rival_explanations'))} "
+        f"Policy implications: {_escape_md(_sentence(str(sch.get('policy_reading', ''))))} "
+        f"Revision conditions: {items(sch.get('revision_conditions'))}"
+    )
+
+
 def _design_intent_paragraph(section: dict[str, Any]) -> str:
     active = section.get("active_inference")
     if not isinstance(active, dict):
@@ -3549,6 +3570,7 @@ def render_model_subsection(
         model_heading(number, code, name),
         attr,
         model_para,
+        _scholarship_paragraph(section),
         _design_intent_paragraph(section),
         _observed_run_paragraph(data, section, code),
         _ports_evaluation_paragraph(section),
@@ -3646,6 +3668,30 @@ def render_model_card(
     lines.append(f"- **Dynamics:** {model.get('dynamics', '')}")
     lines.append(f"- **Prior:** {model.get('prior', '')}")
     lines.append(f"- **Key tradeoff:** {model.get('key_tradeoff', '')}")
+    lines.append("")
+    scholarship = section.get("scholarship") if isinstance(section.get("scholarship"), dict) else {}
+    lines.append("## Scholarship and modeling rationale")
+    lines.append("")
+    if scholarship:
+        lines.append(f"- **Source grounding:** {scholarship.get('source_grounding', '')}")
+        lines.append("- **Modeling choices:**")
+        for item in scholarship.get("modeling_choices", []) or []:
+            lines.append(f"  - {item}")
+        lines.append("- **Parameter rationale:**")
+        for item in scholarship.get("parameter_rationale", []) or []:
+            lines.append(f"  - {item}")
+        lines.append("- **Empirical anchors:**")
+        for item in scholarship.get("empirical_anchors", []) or []:
+            lines.append(f"  - {item}")
+        lines.append("- **Rival explanations:**")
+        for item in scholarship.get("rival_explanations", []) or []:
+            lines.append(f"  - {item}")
+        lines.append(f"- **Policy reading:** {scholarship.get('policy_reading', '')}")
+        lines.append("- **Revision conditions:**")
+        for item in scholarship.get("revision_conditions", []) or []:
+            lines.append(f"  - {item}")
+    else:
+        lines.append("Not available in this build.")
     lines.append("")
     lines.append("## Active inference reading (design intent, authored)")
     lines.append("")
@@ -3865,8 +3911,9 @@ def _render_results_inventory(data: PaperData, tables: TableRegistry, figures: d
         else:
             out.append(
                 f"Across the {len(data.sections)} completed structured sections, idea_kind is {kind_phrase}; "
-                "every section carries the required structured `active_inference` reading and validates against "
-                "the section schema."
+                "every section carries the required structured `active_inference` reading and a structured "
+                "`scholarship` block (source grounding, modeling choices, parameter rationale, empirical anchors, "
+                "rival explanations, policy reading, and revision conditions) and validates against the section schema."
             )
         out.append("")
     if "fig:corpus-map" in figures:
@@ -4739,6 +4786,12 @@ def _remediation_details(data: PaperData) -> str:
         f"{stats.get('n_distinct_action_traces', 'n/a')} distinct action traces, and "
         f"{stats.get('n_action_count_profiles', 'n/a')} distinct action-count profiles, while all 46 strict GNN "
         "validations and seed-0 recorded criteria pass."
+        "\n\n"
+        "A v5.0.0 enrichment pass then added a schema-required structured `scholarship` block to every section "
+        "(source grounding, modeling choices, parameter rationale, empirical anchors, rival explanations, policy "
+        "reading, and revision conditions) and refined domain-specific mechanisms where fidelity could be sharpened; "
+        "each model card and manuscript subsection renders this rationale alongside the regenerated evidence. The "
+        "scholarship block is qualitative reasoning and calibration planning, not empirical validation."
         "\n\n"
         "What remains uncertain is not hidden. The models are illustrative hand-authored 3×3×3 POMDPs with no "
         "empirical calibration; the five fixed seeds are not a population sample; the one-factor sensitivity screen "

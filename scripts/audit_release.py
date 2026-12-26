@@ -852,6 +852,8 @@ def _audit_ideas(
             rtxt = a.read_text(f"{d_rel}/README.md") or ""
             if f"figures/models/{code}.png" not in rtxt or "Active inference" not in rtxt:
                 readme_errors.append(f"{code}: README missing figure link or Active Inference reading")
+            if "Scholarship and modeling rationale" not in rtxt:
+                readme_errors.append(f"{code}: README missing scholarship and modeling rationale")
 
     # Directory inventory.
     expected_dirs = {f"{x.get('code')}_{x.get('slug')}" for x in ideas}
@@ -3407,7 +3409,7 @@ def _audit_figures_and_paper(
     else:
         if manifest.get("schema_version") != "2.1":
             m_errors.append("schema_version != 2.1")
-        if manifest.get("paper") != "gnn-a16z-2027" or manifest.get("paper_version") != "4.0":
+        if manifest.get("paper") != "gnn-a16z-2027" or manifest.get("paper_version") != "5.0":
             m_errors.append("paper slug/version mismatch")
         if manifest.get("complete_inputs") is not True or manifest.get("partial") is not False:
             m_errors.append("complete_inputs/partial flags invalid")

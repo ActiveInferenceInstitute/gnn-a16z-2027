@@ -20,7 +20,7 @@ Documentation index for `gnn-a16z-2027`. Start with the repository
 | [robustness_analysis.md](robustness_analysis.md) | Multi-seed (0–4) robustness, one-factor parameter sensitivity, and paired baseline-vs-refined bootstrap analysis. |
 | [state_contingency_analysis.md](state_contingency_analysis.md) | Gate-independent belief-simplex state-contingency diagnostics, scale-free payoff metrics, and paired normalized comparisons. |
 | [scholarship_notes.md](scholarship_notes.md) | Verified citations added for the v3 scholarly framing, claim-to-source checks, and positioning notes. |
-| [red_team_remediation.md](red_team_remediation.md) | Finding-by-finding mapping from the four independent red-team reports to v3 fixes, plus the v4.0.0 model-specific redesign addendum, verification, and residual limitations. |
+| [red_team_remediation.md](red_team_remediation.md) | Finding-by-finding mapping from the four independent red-team reports to v3 fixes, plus the v4.0.0 model-specific redesign and v5.0.0 scholarship-enrichment addenda, verification, and residual limitations. |
 | [red_team_science.md](red_team_science.md) · [red_team_code.md](red_team_code.md) · [red_team_paper.md](red_team_paper.md) · [red_team_models.md](red_team_models.md) | The four independent v2 red-team reports, retained verbatim as the audit trail. |
 | [corpus_audit.md](corpus_audit.md) | Independent adversarial audit of the frozen source corpus, metadata, and clean archives (PASS). |
 

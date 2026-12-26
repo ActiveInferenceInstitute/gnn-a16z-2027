@@ -163,3 +163,19 @@ executable consistency are not empirical validity. No new external references
 were added in this pass; the v3.2 DOI-verified bibliography remains in force,
 and every quantitative diversity statement is computed from committed
 `evidence/` by the paper builder.
+
+
+## v5.0 addendum: structured scholarship rationale for all 46 models
+
+Version 5.0.0 makes scholarship a schema-required part of every structured section.
+Each `section.yaml` now carries a `scholarship` block recording (1) source grounding
+and deliberate abstractions, (2) modeling choices justifying the decision maker,
+3×3×3 partition, preference, dynamics, prior, habit, and horizon, (3) parameter
+rationale mapping illustrative `A`/`B`/`C`/`D`/`E` choices to qualitative domain
+claims while marking them as authored priors, (4) empirical anchors that could
+calibrate or falsify the model without fabricated citations or statistics,
+(5) rival explanations, (6) policy reading with limits, and (7) revision conditions.
+The catalog and manuscript model subsections render these blocks beside the evidence.
+No new external bibliography entries were added in this pass; the DOI-verified
+43-entry bibliography remains in force, and every quantitative statement in the
+scholarship-aware manuscript is generated from committed `evidence/`.

@@ -123,47 +123,49 @@ and metrics were hardened; and multi-seed, sensitivity, belief-simplex, scale-fr
 payoff, interop-sensitivity, and worked-example analyses were added. The
 finding-by-finding record is [`red_team_remediation.md`](red_team_remediation.md).
 
-After v4.0.0 model-specific redesign and regeneration, the recorded evidence shows:
+After v5.0.0 scholarship enrichment and generative-model refinement, the recorded
+evidence shows:
 
 - **Design seed (seed 0):** 46/46 models meet the recorded design criteria
   (`distinct_actions ≥ 2`, `max_action_share ≤ 0.80`, `preference_gain > 0`, EFE
-  recomputation error ≤ 1e-2). 26 models use all three actions and 20 use two; mean
-  normalized action entropy is 0.753, mean max single-action share 0.557, mean
-  preference gain 0.656, mean chosen expected utility 0.505, mean chosen state
-  information gain 0.221, mean belief-entropy reduction −0.161; maximum EFE
-  recomputation error is 3.66 × 10⁻⁷.
+  recomputation error ≤ 1e-2). 27 models use all three actions and 19 use two; mean
+  normalized action entropy is 0.761, mean max single-action share 0.553, mean
+  preference gain 0.658, mean chosen expected utility 0.510, mean chosen state
+  information gain 0.223, mean belief-entropy reduction −0.155; maximum EFE
+  recomputation error is 3.51 × 10⁻⁷.
 - **Generative-model diversity (descriptive):** all 46 `A` matrices are distinct;
-  across 1,035 model pairs the minimum pairwise `max(|ΔA|,|ΔB|)` is 0.17 and the
+  across 1,035 model pairs the minimum pairwise `max(|ΔA|,|ΔB|)` is 0.18 and the
   median is 0.48 (no identical matrix pairs). Seed-0 rollouts yield 46 distinct
   observation traces, 46 distinct action traces, 46 distinct action+observation
-  traces, and 30 distinct action-count profiles.
+  traces, and 31 distinct action-count profiles. Every section also carries the
+  schema-required structured `scholarship` rationale block.
 - **Multi-seed robustness (seeds 0–4):** 230/230 model-seed runs meet the recorded
   criteria; all 46 models pass every seed. Before v3 remediation the same analysis
   passed 208/230 model-seed runs and 33/46 models across all seeds.
 - **One-factor sensitivity (seed 0):** of 184 recorded-criteria checks across 46
   models per condition, 184 pass at baseline; 183 under `c_scale_0.5` (45/46 models
-  preserve all criteria), 182 under `c_scale_1.5` (45/46), 183 under
-  `b_mix_uniform_0.2` (45/46), 176 under `a_mix_uniform_0.2` (39/46), 182 under
-  `d_mix_uniform_0.3` (44/46), 184 under `gamma_8` (46/46), and 183 under `gamma_32`
-  (45/46). No condition loses an EFE-consistency check.
+  preserve all criteria), 184 under `c_scale_1.5` (46/46), 183 under
+  `b_mix_uniform_0.2` (45/46), 177 under `a_mix_uniform_0.2` (40/46), 182 under
+  `d_mix_uniform_0.3` (44/46), 183 under `gamma_8` (45/46), and 184 under `gamma_32`
+  (46/46). No condition loses an EFE-consistency check.
 - **Scale-free payoff:** normalized preference gain `PG/(max C − min C)` moves from
-  0.253 (v1) to 0.147 (v4.0.0), with paired 95% bootstrap CI [−0.129, −0.081] and 4
-  models up / 42 down; quantile chosen EU moves from 0.741 to 0.591 (CI [−0.172,
-  −0.129]; 0 up / 46 down). The raw preference-gain drop (1.128 → 0.656, −0.472 nats)
-  decomposes into 98.9% within-model normalized change and 1.1% `C`-range scaling
-  (Shapley `C`-scale share 0.3%).
+  0.253 (v1) to 0.147 (v5.0.0), with paired 95% bootstrap CI [−0.128, −0.081] and 3
+  models up / 43 down; quantile chosen EU moves from 0.741 to 0.591 (CI [−0.172,
+  −0.129]; 0 up / 46 down). The raw preference-gain drop (1.128 → 0.658, −0.471 nats)
+  decomposes into 99.7% within-model normalized change and 0.3% `C`-range scaling
+  (Shapley `C`-scale share −0.3%).
 - **Belief-simplex state contingency:** on a 21×21 simplex grid (231 beliefs,
   step 0.05), 0 tie points occur; 35 models have three EFE-optimal actions and 11
   have two; no model has a single effective optimal action; every action observed at
   seed 0 is grid-optimal (mean observed-actions grid-optimal fraction 1.000), while
-  9 models leave at least one grid-optimal action unexercised at seed 0 (mean
-  grid-optimal observed fraction 0.935) and 11 other two-action models leave a
+  8 models leave at least one grid-optimal action unexercised at seed 0 (mean
+  grid-optimal observed fraction 0.942) and 11 other two-action models leave a
   never-policy-optimal action unused.
 - **Interoperability:** 11 chains, 63 edges, coverage 46/46 by construction; default
-  mean edge response rate 0.086227 (min 0.005208, max 0.244792); across alternate
-  seed blocks and horizons (T = 12/24/48), condition means span 0.0797–0.0896 with
-  chain-rank correlations 0.74–0.94; all edges stay strictly in (0,1) in four
-  conditions and the short horizon (T=12) has 2 zero-response edges.
+  mean edge response rate 0.091518 (min 0.005208, max 0.239583); across alternate
+  seed blocks and horizons (T = 12/24/48), condition means span 0.0845–0.0961 with
+  chain-rank correlations 0.85–0.95; all edges stay strictly in (0,1) in four
+  conditions and the short horizon (T=12) has 1 zero-response edge.
 
 All comparisons across versions or seeds are descriptive summaries of the committed
 evidence sets (`evidence/baseline_v1_active_inference.json`,
@@ -173,35 +175,36 @@ evidence sets (`evidence/baseline_v1_active_inference.json`,
 
 The following limits still follow directly:
 
-- **Thresholds are design targets chosen after observing v1, and v3/v4 remediation
-  used held-out-seed diagnostics.** The 230/230 multi-seed pass rate is a property
-  of the remediated artifact family, not evidence that arbitrary authored models
-  would pass or that the criteria are the right scientific criteria. The
-  gate-independent simplex diagnostics are reported alongside the criteria because
-  passing a self-chosen bar is vulnerable to Goodhart effects.
+- **Thresholds are design targets chosen after observing v1, and v3/v4/v5
+  remediation passes used held-out-seed diagnostics.** The 230/230 multi-seed pass
+  rate is a property of the remediated artifact family, not evidence that arbitrary
+  authored models would pass or that the criteria are the right scientific criteria.
+  The gate-independent simplex diagnostics are reported alongside the criteria
+  because passing a self-chosen bar is vulnerable to Goodhart effects.
 - **Balanced adaptivity trades single-minded payoff for flexibility.** Mean chosen
   expected utility and mean preference gain are lower than in v1, while action
-  diversity is higher and chosen information gain is about flat (0.218 → 0.221,
-  paired CI [−0.021, 0.028]). 20 models legitimately use two actions at seed 0: in
+  diversity is higher and chosen information gain is about flat (0.218 → 0.223,
+  paired CI [−0.019, 0.029]). 19 models legitimately use two actions at seed 0: in
   11 the unused action is never policy-optimal on the grid (an explicitly documented
-  dominated foil), and in 9 it is grid-optimal somewhere but unexercised; using all
+  dominated foil), and in 8 it is grid-optimal somewhere but unexercised; using all
   three actions is not a corpus-wide requirement. Mean belief entropy does not
-  systematically fall (seed-0 mean reduction −0.161), so belief convergence is not
+  systematically fall (seed-0 mean reduction −0.155), so belief convergence is not
   treated as a success gate.
 - **Evidence is real, but it is evidence about the model system only.** The
   decomposition `neg-EFE = EU + state-IG` is recomputed from the GNN matrices and
   PyMDP posterior beliefs and checked against PyMDP's reported values (maximum
-  absolute error 3.66 × 10⁻⁷ at seed 0; all 46 t = 0 worked examples agree within
-  1e-5, max neg-EFE error 3.04 × 10⁻⁷ and max policy-posterior error 7.49 × 10⁻⁷;
-  all 46 t = 1 belief updates match PyMDP to max |Δq1| 1.05 × 10⁻⁷). That
+  absolute error 3.51 × 10⁻⁷ at seed 0; all 46 t = 0 worked examples agree within
+  1e-5, max neg-EFE error 3.04 × 10⁻⁷ and max policy-posterior error 5.89 × 10⁻⁷;
+  all 46 t = 1 belief updates match PyMDP to max |Δq1| 8.89 × 10⁻⁸). That
   establishes implementation and bookkeeping consistency, not that the illustrative
   priors, state definitions, or causal channels correspond to any real market,
   technology, or policy.
 - **Distinct traces, not independent dynamics.** All 46 `A` matrices and all 46
   seed-0 action+observation traces are distinct (minimum pairwise
-  `max(|ΔA|,|ΔB|) = 0.17`, median 0.48, no identical pairs; 30 action-count
+  `max(|ΔA|,|ΔB|) = 0.18`, median 0.48, no identical pairs; 31 action-count
   profiles), but the models still share the fixed 3×3×3 interface and vocabulary;
-  heterogeneity of authored matrices is not empirical validation.
+  heterogeneity of authored matrices and structured scholarship is not empirical
+  validation.
 
 The 49 main figures under `manuscript/figures/` (300 dpi PNGs plus vector PDF
 companions in `models_pdf/` and `pdf/`, 98 files) visualize the matrices, belief

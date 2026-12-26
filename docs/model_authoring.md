@@ -49,6 +49,13 @@ The schema is `schema/section.schema.json`. All fields are required. Guidance:
 | `gnn_model.prior` | What `D` says about the initial state and why it fits the idea. |
 | `gnn_model.key_tradeoff` | The central tradeoff the decision maker faces. |
 | `gnn_model.horizon` | Integer in 5..40; must equal `ModelTimeHorizon` and `num_timesteps`. |
+| `scholarship.source_grounding` | 1+ paragraphs mapping the formal model faithfully to the source contribution and naming what it abstracts away. |
+| `scholarship.modeling_choices` | 4-6 entries justifying the decision maker, states, observations, actions, preference, dynamics, prior, habit, and horizon; why a 3x3x3 lens is useful and what it omits. |
+| `scholarship.parameter_rationale` | 3-5 entries mapping illustrative `A` confusions, `B` mechanisms/reversals, `C` stakes, `D` prior, and `E` habits to qualitative domain claims; explicitly note these are illustrative priors, not fitted estimates. |
+| `scholarship.empirical_anchors` | 3-5 concrete observables, experiments, or operational measurements that could calibrate or falsify the model; never fabricate citations or numbers. |
+| `scholarship.rival_explanations` | 2-4 alternative interpretations/models and what this formalization can or cannot distinguish from them. |
+| `scholarship.policy_reading` | What contingent policies imply for the actor or institutional design, plus where those implications break down. |
+| `scholarship.revision_conditions` | 2-4 evidence, critiques, or measurement results that should trigger revision of states, mechanisms, or parameters. |
 | `interoperability.consumes` | 1-3 input ports. `port` is snake_case; `semantic_type` is one of the schema enum values; describe the upstream signal as an observation. |
 | `interoperability.exposes` | 1-3 output ports describing what this model's three actions can signal downstream. |
 | `evaluation.success_signal` / `failure_signal` | What evidence would support or count against the thesis **if someone tested it** (not a result you observed). |

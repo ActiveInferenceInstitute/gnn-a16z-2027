@@ -1654,7 +1654,7 @@ def _kpi_rows(cover: dict[str, Any]) -> list[tuple[str, str]]:
     return [
         (f"{valid_passed}/{models_total}", "GNN strict + matrix validation"),
         (f"{runs_passed}/{runs_total}", "model-seed runs (0\u20134) pass criteria"),
-        (f"{d3} / {d2}", "models: 3 / 2 grid-optimal actions"),
+        (f"{d3} / {d2}", "models using 3 / 2 actions at seed 0"),
         (f"{entropy:.3f}", f"mean action entropy (v1 {base_entropy:.3f})"),
         (f"{chains} \u00b7 {edges}", f"interop chains \u00b7 edges; {models_total}/{models_total} covered"),
         (

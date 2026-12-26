@@ -1398,7 +1398,7 @@ def test_complete_fixture_builds_all_46_models(tmp_path: Path) -> None:
 
     manifest = json.loads((out / "generated" / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["schema_version"] == "2.1"
-    assert manifest["paper_version"] == "4.0"
+    assert manifest["paper_version"] == "5.0"
     assert manifest["partial"] is False
     assert manifest["n_models_included"] == 46
     assert manifest["n_models_expected"] == 46
