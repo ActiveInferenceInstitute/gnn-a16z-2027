@@ -87,7 +87,7 @@ FIG_INTEROP_CHAINS = 3
 FIG_MODEL_OFFSET = 3
 PAPER_SLUG = "gnn-a16z-2027"
 PAPER_DATE = "2026-12-24"
-PAPER_VERSION = "3.2"
+PAPER_VERSION = "4.0"
 PAPER_TITLE = (
     "Forty-Six Ideas as Formal Decision Models: A Reproducible GNN Corpus "
     "for a16z Big Ideas 2027"
@@ -1853,6 +1853,21 @@ def _model_trace_stats(data: PaperData) -> dict[str, Any]:
         if isinstance(acts, list) and isinstance(obs, list):
             traces[(tuple(acts), tuple(obs))].append(code)
     duplicates = {key: codes for key, codes in traces.items() if len(codes) > 1}
+    action_traces: set[tuple[int, ...]] = set()
+    observation_traces: set[tuple[int, ...]] = set()
+    count_profiles: set[tuple[int, ...]] = set()
+    for code in data.codes:
+        sim = data.simulation_models.get(code)
+        if not isinstance(sim, dict):
+            continue
+        acts = sim.get("actions")
+        obs = sim.get("observations")
+        if isinstance(acts, list):
+            action_traces.add(tuple(acts))
+            counts = tuple(sorted((acts.count(index) for index in range(3)), reverse=True))
+            count_profiles.add(counts)
+        if isinstance(obs, list):
+            observation_traces.add(tuple(obs))
 
     codes = [c for c in data.codes if c in data.extracted_models]
     n_pairs = len(codes) * (len(codes) - 1) // 2
@@ -1874,8 +1889,11 @@ def _model_trace_stats(data: PaperData) -> dict[str, Any]:
                 min_distance = d
                 min_pair = (a, b)
     return {
-        "n_models": len(traces) and sum(len(v) for v in traces.values()),
+        "n_models": sum(len(v) for v in traces.values()),
         "n_distinct_traces": len(traces),
+        "n_distinct_action_traces": len(action_traces),
+        "n_distinct_observation_traces": len(observation_traces),
+        "n_action_count_profiles": len(count_profiles),
         "duplicates": duplicates,
         "duplicate_codes": sorted({c for codes in duplicates.values() for c in codes}),
         "n_traced_models": sum(len(v) for v in traces.values()),
@@ -3904,6 +3922,37 @@ def _render_results_pipeline(data: PaperData, tables: TableRegistry) -> list[str
     div_sentence = _action_diversity_sentence(data)
     if div_sentence:
         out += [div_sentence, ""]
+    diversity = _model_trace_stats(data)
+    if diversity.get("n_traced_models", 0) >= 2:
+        dup_codes = diversity.get("duplicate_codes") or []
+        if dup_codes:
+            trace_note = (
+                f"{diversity['n_distinct_traces']} distinct seed-0 action+observation traces "
+                f"across {diversity['n_traced_models']} models (coincidental duplicates: {', '.join(dup_codes)})"
+            )
+        else:
+            trace_note = (
+                f"all {diversity['n_distinct_traces']} seed-0 action+observation traces are distinct "
+                f"across {diversity['n_traced_models']} models"
+            )
+        matrix_note = ""
+        if diversity.get("min_matrix_distance") is not None:
+            matrix_note = (
+                f"; across {diversity.get('n_matrix_pairs_compared', 'n/a')} A/B matrix pairs, "
+                f"the minimum pairwise max(|ΔA|,|ΔB|) is {_fmt(diversity['min_matrix_distance'], 2)}"
+            )
+        out += [
+            "**Generative-model diversity.** Each v4.0 model uses a situation-specific observation "
+            "confusion matrix and action-conditioned transition mechanisms rather than a shared "
+            f"stage-progression template. The seed-0 rollouts yield {trace_note}, "
+            f"{diversity.get('n_distinct_observation_traces', 'n/a')} distinct observation traces, "
+            f"{diversity.get('n_distinct_action_traces', 'n/a')} distinct action traces, and "
+            f"{diversity.get('n_action_count_profiles', 'n/a')} distinct action-count profiles"
+            + matrix_note
+            + ". These descriptive diversity counts measure heterogeneity of the authored illustrative "
+            "artifacts, not empirical validity.",
+            "",
+        ]
     beliefs = [e.get("all_beliefs_valid") for _, e in entries if isinstance(e.get("all_beliefs_valid"), bool)]
     if beliefs:
         out += [f"All belief trajectories were marked valid in {sum(1 for b in beliefs if b is True)} of {len(beliefs)} models.", ""]
@@ -4254,10 +4303,16 @@ def _render_results_state_contingency(data: PaperData, tables: TableRegistry) ->
         counts = m20.get("action_counts")
         sc20 = sc.get("models", {}).get("M20", {}) if isinstance(sc.get("models"), dict) else {}
         if isinstance(counts, list):
+            m20_unex = sc20.get("never_observed_but_optimal_on_grid") or []
+            m20_note = (
+                " and leaves no grid-optimal action unexercised."
+                if not m20_unex
+                else f" but leaves grid-optimal action(s) {m20_unex} unexercised at seed 0."
+            )
             out.append(
-                "M20 (AI-assisted mathematical modeling) now exercises all three actions at seed 0 "
-                f"(counts {counts}, grid-optimal n = {sc20.get('n_optimal_actions', 'n/a')}); no model was left with a "
-                "grid-optimal action unexercised in the v3 evidence."
+                "M20 (AI-assisted mathematical modeling) exercises all three actions at seed 0 "
+                f"(counts {counts}, grid-optimal n = {sc20.get('n_optimal_actions', 'n/a')})"
+                + m20_note
             )
             out.append("")
     out.append(
@@ -4580,11 +4635,33 @@ def _two_three_action_sentence(data: PaperData) -> str:
         return "The state-contingency evidence was unavailable in this build."
     agg = sc.get("aggregates", {})
     hist = agg.get("optimal_action_count_histogram", {})
+    models = sc.get("models", {}) if isinstance(sc.get("models"), dict) else {}
+    unused_codes: list[str] = []
+    never_opt: list[str] = []
+    unexercised_opt: list[str] = []
+    for code, entry in sorted(models.items()):
+        if not isinstance(entry, dict):
+            continue
+        unused = entry.get("unused_actions") or []
+        if not unused:
+            continue
+        unused_codes.append(code)
+        never = set(entry.get("grid_never_optimal_actions") or [])
+        if set(unused) <= never:
+            never_opt.append(code)
+        else:
+            unexercised_opt.append(code)
+    unused_detail = ""
+    if unused_codes:
+        unused_detail = (
+            f" At seed 0, {len(unused_codes)} models use two actions: in {len(never_opt)} the unused action is never "
+            f"policy-optimal on the grid (a dominated foil), and in {len(unexercised_opt)} it is grid-optimal "
+            "somewhere on the simplex but unexercised in the rollout, an explicit structural limit of the "
+            "illustrative dynamics."
+        )
     return (
         f"{hist.get('2', 'n/a')} of {agg.get('models', 'n/a')} models have exactly two policy-optimal actions on the "
-        f"grid and {hist.get('3', 'n/a')} have all three; the two-action models retain one action that is never "
-        "policy-optimal on the grid and is never selected at seed 0, an explicit structural limit of the illustrative "
-        "dynamics."
+        f"grid and {hist.get('3', 'n/a')} have all three." + unused_detail
     )
 
 
@@ -4652,6 +4729,16 @@ def _remediation_details(data: PaperData) -> str:
         f"{_fmt_sci(worked.get('max_abs_efe_error'))}, max |Δ q(π)| = "
         f"{_fmt_sci(worked.get('max_abs_policy_probability_error'))}, and max |Δ q1| = "
         f"{_fmt_sci(worked.get('max_abs_t1_belief_error'))} across the 46 models."
+        "\n\n"
+        "A v4.0.0 model-specific redesign then re-authored every model's observation model, action-conditioned "
+        "transition mechanisms, preferences, prior, and habit around its situation's distinctive signals and "
+        "tradeoffs, revised each structured section and Active Inference reading to match, and removed stale "
+        "hand-copied worked numbers from model files in favor of generated evidence. In the regenerated corpus "
+        f"{pair_phrase}; {dup_phrase}; the seed-0 rollouts produce "
+        f"{stats.get('n_distinct_observation_traces', 'n/a')} distinct observation traces, "
+        f"{stats.get('n_distinct_action_traces', 'n/a')} distinct action traces, and "
+        f"{stats.get('n_action_count_profiles', 'n/a')} distinct action-count profiles, while all 46 strict GNN "
+        "validations and seed-0 recorded criteria pass."
         "\n\n"
         "What remains uncertain is not hidden. The models are illustrative hand-authored 3×3×3 POMDPs with no "
         "empirical calibration; the five fixed seeds are not a population sample; the one-factor sensitivity screen "
@@ -5114,11 +5201,23 @@ def _ai_discussion_prose(data: PaperData) -> str:
     if sc is not None:
         agg = sc.get("aggregates", {})
         h = agg.get("optimal_action_count_histogram", {})
+        unex_codes = agg.get("models_unexercised_grid_optimal_actions") or []
+        unex_note = (
+            f"{len(unex_codes)} models leave at least one grid-optimal action unexercised at seed 0 "
+            f"({', '.join(unex_codes)})"
+            if unex_codes
+            else "no model leaves a grid-optimal action unexercised"
+        )
+        observed_all_opt = not (agg.get("models_with_never_optimal_on_grid_but_observed") or [])
+        observed_note = (
+            "every observed seed-0 action is grid-optimal"
+            if observed_all_opt
+            else "some observed seed-0 actions are never grid-optimal"
+        )
         frags.append(
             f"Independently of the checks, the belief-simplex diagnostic found {h.get('1', 0)}/"
             f"{h.get('2', 0)}/{h.get('3', 0)} models with 1/2/3 policy-optimal actions (all 46 have at least two and "
-            f"{h.get('3', 0)} have all three); every observed seed-0 action is grid-optimal and no grid-optimal action "
-            f"is left unexercised, including M20's central action."
+            f"{h.get('3', 0)} have all three); {observed_note} and {unex_note}."
         )
     if sens is not None:
         conds = sens.get("conditions", {})
@@ -5137,12 +5236,7 @@ def _ai_discussion_prose(data: PaperData) -> str:
             "The one-factor sensitivity screen is reassuring for C-scale changes, D diffusion, and γ = 8/32, but "
             "single-model fragility remains under selected A/B perturbations or halved C ("
             + ("; ".join(frag_names) if frag_names else "none")
-            + "). " + _two_three_action_sentence(data).replace(
-                "the two-action models retain one action that is never policy-optimal on the grid and is never "
-                "selected at seed 0, an explicit structural limit of the illustrative dynamics.",
-                "this is an honest structural limit of the illustrative dynamics, not a claim that two actions "
-                "exhaust the essay's options.",
-            )
+            + "). " + _two_three_action_sentence(data)
         )
     stats = _model_trace_stats(data)
     dup_codes = stats.get("duplicate_codes") or []

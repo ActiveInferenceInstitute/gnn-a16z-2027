@@ -2453,7 +2453,7 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
         "Meets recorded criteria on 5/5 seeds",
         "State contingency (belief-simplex grid)",
         "Scale-free payoff",
-        "Met recorded criteria under all seed-0 parameter perturbations",
+        "Recorded criteria were not met under 1 of 7 seed-0 one-factor perturbations",
         "[vector PDF](../../manuscript/figures/models_pdf/M01.pdf)",
     ):
         assert fragment in m01, fragment
@@ -2461,7 +2461,7 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
     assert "PASS (4 of 4 checks)" not in m01
 
     m20 = (REPO_ROOT / "ideas" / "M20_ai-mathematical-modeling" / "README.md").read_text(encoding="utf-8")
-    assert "| Action counts (seed 0) | u0 Hand-formulate from experience = 5; u1 AI-generate alternatives = 4; u2 Stress-test against the problem = 1 |" in m20
+    assert "| Action counts (seed 0) | u0 Hand-formulate from experience = 6; u1 AI-generate alternatives = 3; u2 Stress-test against the problem = 1 |" in m20
     assert "unused in seed 0: none" in m20
 
     index = (REPO_ROOT / "ideas" / "README.md").read_text(encoding="utf-8")
@@ -2469,21 +2469,21 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
         "## V3 at a glance",
         "Meets recorded criteria on 46/46 models across every seed",
         "230/230 model-seeds passed",
-        "45 distinct traces across 46 models",
-        "`M23` and `M45` share one trace",
-        "minimum `max(|ΔA|,|ΔB|) = 0.11`",
+        "Seed-0 action+observation traces number 46 distinct across 46 models",
+        "minimum `max(|ΔA|,|ΔB|) = 0.17`",
         "| `baseline` | 184/184 | 46/46 |",
-        "| `c_scale_0.5` | 182/184 | 45/46 | M43 (distinct_actions, max_action_share) |",
-        "| `b_mix_uniform_0.2` | 183/184 | 45/46 | M36 (preference_gain) |",
-        "| `a_mix_uniform_0.2` | 183/184 | 45/46 | M27 (preference_gain) |",
-        "| Grid-optimal actions per model (1 / 2 / 3) | 0 / 20 / 26 |",
-        "| Models with an unexercised grid-optimal action | 0 (none) |",
-        "M20 now uses all three actions",
+        "| `c_scale_0.5` | 183/184 | 45/46 | M01 (max_action_share) |",
+        "| `c_scale_1.5` | 182/184 | 45/46 | M06 (distinct_actions, max_action_share) |",
+        "| `b_mix_uniform_0.2` | 183/184 | 45/46 | M17 (preference_gain) |",
+        "| `a_mix_uniform_0.2` | 176/184 | 39/46 | M06 (distinct_actions, max_action_share); M09 (max_action_share);",
+        "| Grid-optimal actions per model (1 / 2 / 3) | 0 / 11 / 35 |",
+        "| Models with an unexercised grid-optimal action | 9 (M01, M06\u2013M07, M10, M12, M19, M23, M32\u2013M33) |",
+        "M20 exercises all three actions at seed 0 in this evidence",
         "coverage 46/46 models",
-        "| `default` | 24 | 0\u20137 | 0.0990 |",
+        "| `default` | 24 | 0\u20137 | 0.0862 |",
         "committed_default_matches = yes",
-        "Maximum absolute neg-EFE error against PyMDP float32 output = 4.82e-07",
-        "maximum absolute policy-posterior probability error = 7.21e-07",
+        "Maximum absolute neg-EFE error against PyMDP float32 output = 3.04e-07",
+        "maximum absolute policy-posterior probability error = 7.49e-07",
         "[`docs/red_team_models.md`](../docs/red_team_models.md)",
         "[`docs/red_team_science.md`](../docs/red_team_science.md)",
         "[`docs/red_team_paper.md`](../docs/red_team_paper.md)",
@@ -2496,7 +2496,7 @@ def test_real_repository_check_passes_and_v3_content_is_present() -> None:
         "[`docs/visualization.md`](../docs/visualization.md)",
         "### Baseline v1 \u2192 v3 seed-0 tradeoffs and scale-free metrics",
         "| 1 | [M01](M01_cost-down-everything/README.md) | Cost-Down Learning Curve |",
-        "| 1 | [M01](M01_cost-down-everything/README.md) | 3 / 6 / 3 | 3 / 3 | 5/5 | 3 / 3 | met |",
+        "| 1 | [M01](M01_cost-down-everything/README.md) | 0 / 8 / 4 | 2 / 3 | 5/5 | 3 / 3 | met |",
     ):
         assert fragment in index, fragment
     assert "4/4 independent quality gates" not in index

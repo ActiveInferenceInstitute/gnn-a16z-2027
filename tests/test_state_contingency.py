@@ -309,45 +309,57 @@ def test_real_state_contingency_summary_structure_and_expected_counts() -> None:
 
     agg = data["aggregates"]
     assert agg["models"] == 46
-    assert agg["optimal_action_count_histogram"] == {"1": 0, "2": 20, "3": 26}
-    assert agg["best_ig_action_count_histogram"] == {"1": 1, "2": 12, "3": 33}
+    assert agg["optimal_action_count_histogram"] == {"1": 0, "2": 11, "3": 35}
+    assert agg["best_ig_action_count_histogram"] == {"1": 1, "2": 20, "3": 25}
     assert sum(agg["optimal_action_count_histogram"].values()) == 46
     assert sum(agg["best_ig_action_count_histogram"].values()) == 46
-    assert agg["mean_n_optimal_actions"] == pytest.approx(118 / 46)
+    assert agg["mean_n_optimal_actions"] == pytest.approx(127 / 46)
     assert agg["mean_simplex_action_entropy_normalized"] == pytest.approx(
-        0.7506835781263083
+        0.7616509604751343
     )
     assert agg["models_with_effectively_single_optimal_action"] == []
     assert agg["models_with_never_optimal_on_grid_but_observed"] == []
     assert agg["models_with_zero_grid_optimal_but_observed"] == []
-    assert agg["models_unexercised_grid_optimal_actions"] == []
-    assert agg["unexercised_grid_optimal_actions_by_model"] == {}
+    assert agg["models_unexercised_grid_optimal_actions"] == [
+        "M01", "M06", "M07", "M10", "M12", "M19", "M23", "M32", "M33"
+    ]
+    assert agg["unexercised_grid_optimal_actions_by_model"] == {
+        "M01": [0],
+        "M06": [2],
+        "M07": [0],
+        "M10": [2],
+        "M12": [0],
+        "M19": [1],
+        "M23": [0],
+        "M32": [1],
+        "M33": [2],
+    }
     assert agg["observed_distinct_actions_histogram"] == {"1": 0, "2": 20, "3": 26}
     assert agg["mean_observed_distinct_actions"] == pytest.approx(118 / 46)
-    assert agg["mean_grid_optimal_observed_fraction"] == pytest.approx(1.0)
+    assert agg["mean_grid_optimal_observed_fraction"] == pytest.approx(0.9347826086956522)
 
     assert len(data["groups"]) == 6
     assert sum(group["models"] for group in data["groups"].values()) == 46
     assert data["groups"]["The New Founder Class"]["optimal_action_count_histogram"] == {
         "1": 0,
-        "2": 8,
-        "3": 0,
+        "2": 3,
+        "3": 5,
     }
 
 
 def test_real_m01_and_m20_selected_values() -> None:
     data = json.loads(STATE_SUMMARY.read_text(encoding="utf-8"))
     m01 = data["models"]["M01"]
-    assert m01["optimal_action_counts"] == [35, 141, 55]
+    assert m01["optimal_action_counts"] == [20, 180, 31]
     assert m01["optimal_action_fractions"] == pytest.approx(
-        [35 / 231, 141 / 231, 55 / 231]
+        [20 / 231, 180 / 231, 31 / 231]
     )
     assert m01["n_optimal_actions"] == 3
-    assert m01["simplex_action_entropy_normalized"] == pytest.approx(0.8455485612287912)
-    assert m01["best_ig_action_counts"] == [45, 64, 122]
-    assert m01["observed_action_counts"] == [3, 6, 3]
-    assert m01["unused_actions"] == []
-    assert m01["never_observed_but_optimal_on_grid"] == []
+    assert m01["simplex_action_entropy_normalized"] == pytest.approx(0.6150932083807297)
+    assert m01["best_ig_action_counts"] == [15, 63, 153]
+    assert m01["observed_action_counts"] == [0, 8, 4]
+    assert m01["unused_actions"] == [0]
+    assert m01["never_observed_but_optimal_on_grid"] == [0]
 
     # Recompute M01 directly from committed matrices and check it matches the summary.
     A, B, C, D, E, gamma, actions = sc.load_model_matrices("M01", EVIDENCE)
@@ -357,13 +369,13 @@ def test_real_m01_and_m20_selected_values() -> None:
     assert recomputed["simplex_action_entropy_normalized"] == pytest.approx(
         m01["simplex_action_entropy_normalized"]
     )
-    assert actions[:3] == [1, 0, 1]
+    assert actions[:3] == [1, 1, 1]
 
     m20 = data["models"]["M20"]
-    assert m20["optimal_action_counts"] == [38, 77, 116]
+    assert m20["optimal_action_counts"] == [91, 77, 63]
     assert m20["n_optimal_actions"] == 3
     assert m20["all_actions_ever_optimal"] is True
-    assert m20["observed_action_counts"] == [5, 4, 1]
+    assert m20["observed_action_counts"] == [6, 3, 1]
     assert m20["unused_actions"] == []
     assert m20["never_observed_but_optimal_on_grid"] == []
     assert m20["never_optimal_on_grid_but_observed"] == []
@@ -389,71 +401,71 @@ def test_real_normalized_metrics_summary_and_paired_values() -> None:
     assert m01["v1"]["preference_gain_raw"] == pytest.approx(1.0766666666666667)
     assert m01["v1"]["preference_gain_normalized"] == pytest.approx(1.0766666666666667 / 4.0)
     assert m01["v1"]["chosen_eu_quantile"] == pytest.approx((1.0376543110976792 + 2.0) / 4.0)
-    assert m01["v2"]["c_min"] == pytest.approx(-2.0)
-    assert m01["v2"]["c_max"] == pytest.approx(1.65)
-    assert m01["v2"]["c_range"] == pytest.approx(3.65)
-    assert m01["v2"]["preference_gain_raw"] == pytest.approx(0.5076406666666667)
-    assert m01["v2"]["preference_gain_normalized"] == pytest.approx(0.13907963470319637)
+    assert m01["v2"]["c_min"] == pytest.approx(-2.3)
+    assert m01["v2"]["c_max"] == pytest.approx(2.2)
+    assert m01["v2"]["c_range"] == pytest.approx(4.5)
+    assert m01["v2"]["preference_gain_raw"] == pytest.approx(0.5813133333333331)
+    assert m01["v2"]["preference_gain_normalized"] == pytest.approx(0.1291807407407407)
     assert m01["v2"]["chosen_eu_quantile"] == pytest.approx(
-        (0.11010385542883656 + 2.0) / 3.65
+        (0.2777181991811549 + 2.3) / 4.5
     )
 
     paired = data["paired"]
     pg_norm = paired["preference_gain_normalized"]
     assert pg_norm["n"] == 46
     assert pg_norm["baseline_mean"] == pytest.approx(0.25271277918378093)
-    assert pg_norm["refined_mean"] == pytest.approx(0.1874616521103505)
-    assert pg_norm["mean_diff"] == pytest.approx(-0.06525112707343042)
-    assert (pg_norm["n_up"], pg_norm["n_down"], pg_norm["n_tie"]) == (13, 33, 0)
+    assert pg_norm["refined_mean"] == pytest.approx(0.14726574362136446)
+    assert pg_norm["mean_diff"] == pytest.approx(-0.10544703556241647)
+    assert (pg_norm["n_up"], pg_norm["n_down"], pg_norm["n_tie"]) == (4, 42, 0)
     assert pg_norm["bootstrap_ci_95"][0] < pg_norm["mean_diff"] < pg_norm["bootstrap_ci_95"][1]
-    assert pg_norm["standardized_paired_effect"] == pytest.approx(-0.8892498374773152)
+    assert pg_norm["standardized_paired_effect"] == pytest.approx(-1.2356826407284822)
 
     eu_q = paired["chosen_eu_quantile"]
     assert eu_q["baseline_mean"] == pytest.approx(0.7412483734228231)
-    assert eu_q["refined_mean"] == pytest.approx(0.5924505573260668)
-    assert (eu_q["n_up"], eu_q["n_down"], eu_q["n_tie"]) == (3, 43, 0)
-    assert eu_q["mean_diff"] == pytest.approx(-0.1487978160967563)
+    assert eu_q["refined_mean"] == pytest.approx(0.5905075209333035)
+    assert (eu_q["n_up"], eu_q["n_down"], eu_q["n_tie"]) == (0, 46, 0)
+    assert eu_q["mean_diff"] == pytest.approx(-0.15074085248951957)
 
     raw_pg = paired["preference_gain_raw"]
     assert raw_pg["baseline_mean"] == pytest.approx(1.1282153692201518)
-    assert raw_pg["refined_mean"] == pytest.approx(0.7675035614216701)
-    assert (raw_pg["n_up"], raw_pg["n_down"], raw_pg["n_tie"]) == (12, 34, 0)
+    assert raw_pg["refined_mean"] == pytest.approx(0.655876865079365)
+    assert (raw_pg["n_up"], raw_pg["n_down"], raw_pg["n_tie"]) == (5, 41, 0)
 
     raw_eu = paired["chosen_eu_raw"]
     assert raw_eu["baseline_mean"] == pytest.approx(1.0971067308465976)
-    assert raw_eu["refined_mean"] == pytest.approx(0.41346976750027453)
-    assert (raw_eu["n_up"], raw_eu["n_down"], raw_eu["n_tie"]) == (4, 42, 0)
+    assert raw_eu["refined_mean"] == pytest.approx(0.5046701029121248)
+    assert (raw_eu["n_up"], raw_eu["n_down"], raw_eu["n_tie"]) == (3, 43, 0)
 
     c_range = paired["c_range"]
     assert c_range["baseline_mean"] == pytest.approx(4.39891304347826)
-    assert c_range["refined_mean"] == pytest.approx(4.179347826086956)
-    assert (c_range["n_up"], c_range["n_down"], c_range["n_tie"]) == (14, 21, 11)
+    assert c_range["refined_mean"] == pytest.approx(4.508695652173913)
+    assert (c_range["n_up"], c_range["n_down"], c_range["n_tie"]) == (25, 20, 1)
 
     decomposition = data["decomposition"]
     assert decomposition["raw_preference_gain_drop"] == pytest.approx(
-        -0.36071180779848167
+        -0.4723385041407867
     )
     assert decomposition["counterfactual_v2_pg_norm_at_v1_c_range"] == pytest.approx(
-        0.8239772683812062
+        0.6611794753708129
     )
     assert decomposition["within_model_normalized_contribution_at_v1_scale"] == pytest.approx(
-        -0.3042381008389457
+        -0.46703589384933886
     )
     assert decomposition["c_scale_contribution_at_v2_normalized_pg"] == pytest.approx(
-        -0.05647370695953607
+        -0.005302610291447892
     )
     assert (
         decomposition["within_model_normalized_contribution_at_v1_scale"]
         + decomposition["c_scale_contribution_at_v2_normalized_pg"]
     ) == pytest.approx(decomposition["raw_preference_gain_drop"])
     assert decomposition["alternative_c_scale_contribution_at_v1_normalized_pg"] == pytest.approx(
-        -0.07698197452055684
+        0.0020429081485035497
     )
     assert decomposition["shapley_c_scale_contribution"] == pytest.approx(
-        -0.06672784074004645
+        -0.0016298510714721711
     )
     assert decomposition["correlation_delta_pg_raw_vs_delta_c_range"] == pytest.approx(
-        0.5401339471893132
+        0.45673231180718854
     )
 
 

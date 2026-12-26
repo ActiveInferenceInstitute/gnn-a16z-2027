@@ -229,21 +229,21 @@ def test_parse_m01_matrices() -> None:
     model = parse_model_file(M01_MODEL_PATH, code="M01")
     assert model.code == "M01"
     assert model.name == "Cost-Down Learning Curve"
-    # V3 refined M01 (a state-contingent cost-down model): exact values are
-    # verified against the authored model file and the live GNN extractor.
+    # V4.0.0 model-specific M01 (a state-contingent cost-down model): exact values
+    # are verified against the authored model file and the live GNN extractor.
     assert model.A == (
-        (0.80, 0.12, 0.04),
-        (0.15, 0.76, 0.14),
-        (0.05, 0.12, 0.82),
+        (0.58, 0.30, 0.06),
+        (0.36, 0.52, 0.26),
+        (0.06, 0.18, 0.68),
     )
     assert len(model.B) == 3
     assert all(len(sl) == 3 and all(len(row) == 3 for row in sl) for sl in model.B)
-    assert model.B[0][0][0] == pytest.approx(0.38)
-    assert model.B[1][1][1] == pytest.approx(0.46)
-    assert model.B[2][2][2] == pytest.approx(0.64)
-    assert model.C == (-2.0, 0.14, 1.65)
-    assert model.D == (0.62, 0.26, 0.12)
-    assert model.E == (0.36, 0.36, 0.28)
+    assert model.B[0][0][0] == pytest.approx(0.42)
+    assert model.B[1][1][1] == pytest.approx(0.36)
+    assert model.B[2][2][2] == pytest.approx(0.78)
+    assert model.C == (-2.3, -0.15, 2.2)
+    assert model.D == (0.58, 0.28, 0.14)
+    assert model.E == (0.34, 0.42, 0.24)
 
 
 def test_parse_template_is_canonical_and_distinct_from_refined_m01() -> None:
@@ -417,15 +417,16 @@ def test_belief_update_and_policy_respond_to_observations() -> None:
     assert all(0.0 <= x <= 1.0 for x in p0 + p2)
     assert p0 != p2
     # After the high-cost observation (b0) the pilot action is more likely than
-    # after the low-cost observation (b2); after b2 the commit-volume action gains
-    # probability. With a draw of 0.45 the sampled action changes from u0 to u1.
+    # after the low-cost observation (b2); after b2 the commit-volume and automate
+    # actions gain probability. With a draw of 0.8 the sampled action changes from
+    # u1 to u2.
     assert p0[0] > p2[0]
     assert p0[1] < p2[1]
-    draw = 0.45
+    draw = 0.8
     a0 = sample_categorical(p0, _FixedRng(draw))
     a2 = sample_categorical(p2, _FixedRng(draw))
-    assert a0 == 0
-    assert a2 == 1
+    assert a0 == 1
+    assert a2 == 2
 
     # EFE components are internally consistent.
     comps = expected_free_energy_components(model, b0)
@@ -437,7 +438,7 @@ def test_belief_update_and_policy_respond_to_observations() -> None:
         assert comp["expected_free_energy"] == pytest.approx(
             -(comp["expected_utility"] + comp["state_info_gain"] + comp["habit_log"])
         )
-    assert p0[0] == max(p0)
+    assert p0[1] == max(p0)
 
 
 def test_belief_prior_propagates_through_b_and_agent_step() -> None:

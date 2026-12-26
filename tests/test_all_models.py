@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 
-from gnn_a16z_2027.paths import corpus_ideas, model_path, section_path
+from gnn_a16z_2027.paths import EVIDENCE_DIR, corpus_ideas, model_path, section_path
 from gnn_a16z_2027.validate import parse_gnn_sections, validate_all
 
 
@@ -45,6 +46,44 @@ def test_matrix_parameter_blocks_are_distinct_across_models():
         fingerprints.setdefault(fp, []).append(code)
     duplicates = [codes for codes in fingerprints.values() if len(codes) > 1]
     assert duplicates == [], f"identical A-E parameter blocks across models: {duplicates}"
+
+
+def test_v4_seed0_traces_and_matrices_are_distinct_across_corpus():
+    """v4.0 model-specific redesign: every model has distinct seed-0 traces and A/B separation."""
+    codes = [idea["code"] for idea in corpus_ideas()]
+    obs_traces: set[tuple[int, ...]] = set()
+    act_traces: set[tuple[int, ...]] = set()
+    both_traces: set[tuple[tuple[int, ...], tuple[int, ...]]] = set()
+    matrices: dict[str, tuple[list[list[float]], list[list[list[float]]]]] = {}
+    for code in codes:
+        model_dir = EVIDENCE_DIR / "models" / code
+        sim = json.loads((model_dir / "simulation.json").read_text(encoding="utf-8"))
+        ext = json.loads((model_dir / "extracted.json").read_text(encoding="utf-8"))["data"]
+        actions = tuple(int(x) for x in sim["actions"])
+        observations = tuple(int(x) for x in sim["observations"])
+        obs_traces.add(observations)
+        act_traces.add(actions)
+        both_traces.add((actions, observations))
+        matrices[code] = (ext["A_matrix"], ext["B_matrix"])
+    assert len(obs_traces) == len(codes) == 46
+    assert len(act_traces) == len(codes) == 46
+    assert len(both_traces) == len(codes) == 46
+    worst = None
+    for i, left in enumerate(codes):
+        A1, B1 = matrices[left]
+        for right in codes[i + 1 :]:
+            A2, B2 = matrices[right]
+            d_a = max(abs(A1[r][c] - A2[r][c]) for r in range(3) for c in range(3))
+            d_b = max(
+                abs(B1[u][r][c] - B2[u][r][c])
+                for u in range(3)
+                for r in range(3)
+                for c in range(3)
+            )
+            distance = max(d_a, d_b)
+            if worst is None or distance < worst:
+                worst = distance
+    assert worst is not None and worst > 0.15, worst
 
 
 def test_every_section_states_the_illustrative_limit():

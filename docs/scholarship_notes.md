@@ -144,3 +144,22 @@ documentation and provenance devices rather than additional evidential weight.
 Methods, abstract, data/code availability, and the canonical formalism registry
 (Definition 9, equations 22–23) were updated consistently; all quantitative
 claims remain generated from committed evidence.
+
+## v4.0 addendum: model-specific scholarship and generative diversity
+
+The v4.0.0 redesign treats scholarship as inseparable from the generative
+model. Across all 46 idea directories, state, observation, and action meanings,
+the `gnn_model` preference/dynamics/prior/tradeoff fields, `active_inference`
+readings, `ModelAnnotation`, and equation commentary were rewritten to match
+each situation's actual observation confusions and action-conditioned
+transition mechanisms, and stale hand-copied worked values were removed from
+model files in favor of generated evidence. Introduction, Methods, Discussion,
+and Data/Code Availability now describe the model-specific redesign, its
+diversity audit (all 46 `A` matrices distinct; 46 distinct seed-0 observation
+traces, 46 distinct action traces, 46 distinct action+observation traces, and 30
+distinct action-count profiles), and its limits.
+The discussion explicitly retains the epistemic caveat that heterogeneity and
+executable consistency are not empirical validity. No new external references
+were added in this pass; the v3.2 DOI-verified bibliography remains in force,
+and every quantitative diversity statement is computed from committed
+`evidence/` by the paper builder.

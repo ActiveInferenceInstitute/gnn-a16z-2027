@@ -3407,7 +3407,7 @@ def _audit_figures_and_paper(
     else:
         if manifest.get("schema_version") != "2.1":
             m_errors.append("schema_version != 2.1")
-        if manifest.get("paper") != "gnn-a16z-2027" or manifest.get("paper_version") != "3.2":
+        if manifest.get("paper") != "gnn-a16z-2027" or manifest.get("paper_version") != "4.0":
             m_errors.append("paper slug/version mismatch")
         if manifest.get("complete_inputs") is not True or manifest.get("partial") is not False:
             m_errors.append("complete_inputs/partial flags invalid")

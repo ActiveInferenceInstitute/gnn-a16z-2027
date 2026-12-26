@@ -342,9 +342,13 @@ def test_lowercase_placeholders_and_template_markers_fail(monkeypatch, tmp_path)
     fake_root = _stage_fake_repo(tmp_path, monkeypatch)
     section = _section_file(fake_root, "M01")
     text = section.read_text(encoding="utf-8")
-    # Append inside the folded thesis block (keeps YAML valid).
-    text = text.replace("thesis: >-\n", "thesis: >-\n    tbd todo FIXME\n", 1)
-    section.write_text(text, encoding="utf-8")
+    # Append inside the thesis scalar (keeps YAML valid for either plain or folded style).
+    lines = text.splitlines()
+    for idx, line in enumerate(lines):
+        if line.startswith("thesis:"):
+            lines[idx] = line + " tbd todo FIXME"
+            break
+    section.write_text("\n".join(lines) + "\n", encoding="utf-8")
     report = validate_all(codes=["M01"], run_gnn=False)
     assert report["ok"] is False
     errors = " ".join(report["ideas"]["M01"]["errors"])

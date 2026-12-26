@@ -329,7 +329,7 @@ def test_load_model_data_m01_matches_evidence_and_metrics() -> None:
     lines = viz._diagnostic_lines(data)
     assert len(lines) == 7
     joined = "\n".join(lines)
-    assert "actions 3/3" in joined
+    assert "actions 2/3" in joined
     assert "preference gain" in joined
     assert "chosen EU" in joined and "IG" in joined
     assert "EFE err" in joined
@@ -387,11 +387,11 @@ def test_summarize_interop_evidence_terminology_and_values() -> None:
     assert summary["n_edges"] == 63
     assert summary["steps"] == 24
     assert summary["seeds"] == 8
-    assert math.isclose(summary["mean_edge_rate"], 0.09895833333333333, rel_tol=1e-9)
-    assert math.isclose(summary["min_edge_rate"], 0.026041666666666668, rel_tol=1e-9)
-    assert math.isclose(summary["max_edge_rate"], 0.3177083333333333, rel_tol=1e-9)
-    assert math.isclose(summary["min_chain_mean"], 0.06770833333333333, rel_tol=1e-9)
-    assert math.isclose(summary["max_chain_mean"], 0.14285714285714285, rel_tol=1e-9)
+    assert math.isclose(summary["mean_edge_rate"], 0.08622685185185186, rel_tol=1e-9)
+    assert math.isclose(summary["min_edge_rate"], 0.005208333333333333, rel_tol=1e-9)
+    assert math.isclose(summary["max_edge_rate"], 0.24479166666666666, rel_tol=1e-9)
+    assert math.isclose(summary["min_chain_mean"], 0.037760416666666666, rel_tol=1e-9)
+    assert math.isclose(summary["max_chain_mean"], 0.13169642857142858, rel_tol=1e-9)
     assert summary["covered"] == 46 and summary["total"] == 46
     short_labels = {chain["id"]: chain["short_label"] for chain in chains}
     assert short_labels["section-1-intelligence-gets-physical"] == "S1 Intelligence"

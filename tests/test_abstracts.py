@@ -147,10 +147,10 @@ def test_load_cover_and_idea_evidence() -> None:
     assert data["code"] == "M01"
     assert data["model_name"] == "Cost-Down Learning Curve"
     assert data["section_data"]["title"] == "Cost down everything"
-    assert data["metrics"]["distinct_actions"] == 3
+    assert data["metrics"]["distinct_actions"] == 2
     assert data["seeds_total"] == 5 and data["sensitivity_total"] == 8
     assert data["multiseed"]["pass_count"] == 5
-    assert data["sensitivity_passed"] == 8
+    assert data["sensitivity_passed"] == 7
     assert data["worked"]["t0"]["selected_action_index"] == data["metrics"]["action_counts"].index(
         max(data["metrics"]["action_counts"])
     )
@@ -158,7 +158,7 @@ def test_load_cover_and_idea_evidence() -> None:
     assert facts["criteria_met"] == 4
     assert sum(facts["action_counts"]) == data["metrics"]["timesteps"]
     assert sum(facts["grid_counts"]) == ga.load_idea_abstract_data("M01", ROOT)["state"]["grid_points"]
-    assert facts["distinct_actions"] == 3
+    assert facts["distinct_actions"] == 2
     assert facts["selected_idx"] == 1
     # v3.2 dense-plate evidence: situation excerpt, ranks, sensitivity details, and state-space stats.
     situation = data["situation"]

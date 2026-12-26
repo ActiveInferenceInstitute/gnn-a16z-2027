@@ -1497,12 +1497,30 @@ def _state_contingency_lines(
         "",
     ]
     if unused:
-        lines += [
-            "This model uses two of the three actions in its seed-0 rollout; the unused action is "
-            "never policy-optimal on the grid (a documented dominated foil), while every observed "
-            "action is grid-optimal somewhere.",
-            "",
-        ]
+        grid_never_optimal = state_contingency_model.get("grid_never_optimal_actions") or []
+        never_unused = [a for a in unused if a in grid_never_optimal]
+        unexercised_unused = [a for a in unused if a not in grid_never_optimal]
+        if never_unused and not unexercised_unused:
+            lines += [
+                "This model uses two of the three actions in its seed-0 rollout; the unused action is "
+                "never policy-optimal on the grid (a documented dominated foil), while every observed "
+                "action is grid-optimal somewhere.",
+                "",
+            ]
+        elif unexercised_unused and not never_unused:
+            lines += [
+                "This model uses two of the three actions in its seed-0 rollout; the unused action is "
+                "policy-optimal on part of the belief simplex but unexercised at seed 0, while every "
+                "observed action is grid-optimal somewhere.",
+                "",
+            ]
+        else:
+            lines += [
+                f"This model uses two of the three actions in its seed-0 rollout; unused actions {unused}: "
+                f"{never_unused} are never policy-optimal on the grid and {unexercised_unused} are "
+                "grid-optimal somewhere but unexercised, while every observed action is grid-optimal somewhere.",
+                "",
+            ]
     return lines
 
 
@@ -2385,11 +2403,31 @@ def _state_contingency_index_lines(state_contingency: Mapping[str, Any] | None) 
     ]
     lines += _table(["Statistic", "Value"], rows, align=["---", "---"])
     lines += [""]
+    unused_never_opt: list[str] = []
+    unused_unexercised: list[str] = []
+    for code, entry in sorted(model_entries.items()):
+        if not isinstance(entry, Mapping):
+            continue
+        unused = entry.get("unused_actions") or []
+        if not unused:
+            continue
+        never = set(entry.get("grid_never_optimal_actions") or [])
+        if set(unused) <= never:
+            unused_never_opt.append(str(code))
+        else:
+            unused_unexercised.append(str(code))
+    observed_fraction = _num(aggregates.get("mean_observed_actions_grid_optimal_fraction"))
+    observed_all_opt = not (aggregates.get("models_with_never_optimal_on_grid_but_observed") or [])
     unused_sentence = (
-        "In every model, each seed-0 observed action is policy-optimal somewhere on the grid, "
-        "and every grid-optimal action is observed in that model's seed-0 rollout; the mean "
-        f"fractions are {_num(aggregates.get('mean_observed_actions_grid_optimal_fraction'))} and "
-        f"{_num(aggregates.get('mean_grid_optimal_observed_fraction'))}. "
+        "In every model, each seed-0 observed action is policy-optimal somewhere on the grid; the mean "
+        f"fraction of observed actions that are grid-optimal is {observed_fraction} and the mean fraction of "
+        f"grid-optimal actions observed at seed 0 is {_num(aggregates.get('mean_grid_optimal_observed_fraction'))}. "
+        if observed_all_opt
+        else (
+            "Some seed-0 observed actions are never grid-optimal; the mean fraction of observed actions "
+            f"that are grid-optimal is {observed_fraction} and the mean fraction of grid-optimal actions "
+            f"observed at seed 0 is {_num(aggregates.get('mean_grid_optimal_observed_fraction'))}. "
+        )
     )
     if unused_mismatch:
         unused_sentence += (
@@ -2397,16 +2435,18 @@ def _state_contingency_index_lines(state_contingency: Mapping[str, Any] | None) 
             + _code_list(unused_mismatch)
             + ". "
         )
-    elif isinstance(unused_codes, list) and unused_codes:
+    if isinstance(unused_codes, list) and unused_codes:
         unused_sentence += (
-            f"{len(unused_codes)} models use two actions in seed 0; in each, the unused action is "
-            "never policy-optimal on the grid (a documented dominated foil), while all three "
-            "actions remain grid-optimal in "
+            f"{len(unused_codes)} models use two actions in seed 0: in {len(unused_never_opt)} the unused "
+            "action is never policy-optimal on the grid (a documented dominated foil), and in "
+            f"{len(unused_unexercised)} it is grid-optimal somewhere on the simplex but unexercised at seed 0"
+            + (f" ({_code_list(unused_unexercised)})" if unused_unexercised else "")
+            + f", while all three actions remain grid-optimal in "
             f"{len(aggregates.get('models_with_all_actions_ever_optimal') or [])} models. "
         )
     if isinstance(unexercised_codes, list) and not unexercised_codes:
         m20_note = (
-            " (M20 now uses all three actions)"
+            " (M20 uses all three actions)"
             if _state_model_exercises_all(state_contingency, "M20")
             else ""
         )
@@ -2414,6 +2454,11 @@ def _state_contingency_index_lines(state_contingency: Mapping[str, Any] | None) 
             "No model leaves a grid-optimal action unexercised in this regenerated evidence"
             + m20_note
             + "."
+        )
+    elif isinstance(unexercised_codes, list) and unexercised_codes:
+        unused_sentence += (
+            f"{len(unexercised_codes)} models leave at least one grid-optimal action unexercised at seed 0 "
+            f"({_code_list(unexercised_codes)})."
         )
     lines += [
         unused_sentence,
@@ -2725,13 +2770,31 @@ def _audit_summary_lines(
         if _state_model_exercises_all(state_contingency, "M20")
         else ""
     )
-    unused_clause = (
-        f"; {len(unused_codes)} models retain an unused third action in seed 0, which is never "
-        "policy-optimal on the grid (documented dominated foils rather than evidence of three "
-        "exercised levers)."
-        if unused_codes
-        else "."
-    )
+    n_never_unused = 0
+    n_unexercised_unused = 0
+    if unused_codes:
+        sc_entries = (
+            state_contingency.get("models", {})
+            if isinstance(state_contingency, Mapping) and isinstance(state_contingency.get("models"), Mapping)
+            else {}
+        )
+        for code in unused_codes:
+            entry = sc_entries.get(code) if isinstance(sc_entries.get(code), Mapping) else None
+            if entry is None:
+                continue
+            unused = entry.get("unused_actions") or []
+            never = set(entry.get("grid_never_optimal_actions") or [])
+            if unused and set(unused) <= never:
+                n_never_unused += 1
+            else:
+                n_unexercised_unused += 1
+        unused_clause = (
+            f"; {len(unused_codes)} models use two actions at seed 0 ({n_never_unused} leave a never-policy-optimal "
+            f"action unused and {n_unexercised_unused} leave a grid-optimal action unexercised), an explicit "
+            "structural limit of the illustrative dynamics rather than evidence of three exercised levers in every model."
+        )
+    else:
+        unused_clause = "."
     lines += [
         "The v3 release addressed four red-team audits: "
         "[`docs/red_team_models.md`](../docs/red_team_models.md) (H1\u2013H8, M1\u2013M4, S1\u2013S5, "
@@ -2801,8 +2864,9 @@ def _audit_summary_lines(
     lines += [
         "- **Honest residual limitations.** Thresholds and criteria are post-hoc; distinct actions "
         "is implied by the max-share bound at T >= 5 and the EFE check is numerical bookkeeping; "
-        f"{_plain(len(unused_codes))} models effectively exercise two actions with a dominated "
-        f"foil;{m20_residual} the one-factor sensitivity screen is "
+        f"{_plain(len(unused_codes))} models use two actions at seed 0 ({n_never_unused} leave a "
+        f"never-policy-optimal foil unused and {n_unexercised_unused} leave a grid-optimal action "
+        f"unexercised);{m20_residual} the one-factor sensitivity screen is "
         "selected, not a global uncertainty analysis; the bootstrap intervals are descriptive of "
         "this fixed authored corpus and exploratory; all models are illustrative hand-authored "
         "priors, not empirical forecasts or tests of any a16z thesis.",

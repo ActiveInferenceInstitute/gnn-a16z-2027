@@ -1,6 +1,6 @@
 # Robustness, sensitivity, and paired-effect analysis
 
-This document defines the v3 robustness layer for the 46 Active Inference models
+This document defines the v3-schema robustness layer (regenerated for the v4.0.0 models) for the 46 Active Inference models
 in `gnn-a16z-2027`. The layer is implemented in
 `src/gnn_a16z_2027/robustness.py`, exposed by `scripts/run_robustness.py`, and
 writes a single machine-readable artifact, `evidence/robustness_summary.json`.
@@ -249,8 +249,8 @@ is the only supported way to regenerate the committed
 `evidence/robustness_summary.json`.
 
 Runtime is dominated by PyMDP/JAX compilation and rollouts. On the reference M4
-Pro workstation the committed full run took **499.3 s (8.3 min)** for 552
-simulations: 189.2 s multi-seed, 309.6 s sensitivity, and 0.19 s paired. The
+Pro workstation the committed full run took **427.2 s (7.1 min)** for 552
+simulations (168.5 s multi-seed, 257.7 s sensitivity, 0.19 s paired). The
 generated JSON records the exact wall time. Paired-only runs finish in well under
 a second. `--seeds` controls the multi-seed mode; the sensitivity screen is always
 evaluated at seed 0 (its baseline is reused from the multi-seed cache when seed 0
@@ -258,70 +258,59 @@ is included).
 
 ## 7. Results (default full run)
 
-Numbers below are from the committed default run (552 simulations, 499.3 s).
+Numbers below are from the committed default run (552 simulations, 427.2 s).
 They are descriptive summaries of this corpus, not confirmatory tests.
 
 **Seed-0 agreement.** `validation.seed0_matches_official` is `true` for all 46
 models; `max_seed0_abs_difference` is exactly `0.0` over all compared fields,
-`matrix_validation_errors` and `simulation_errors` are `0`, and
+`matrix_validation_errors` and `simulation_errors` are `0` and `0`, and
 `total_simulations` is `552`.
 
 **Multi-seed (seeds 0–4).**
 
-- 208 of 230 model-seeds passed all four gates (90.4%); 33 of 46 models passed
-  all five seeds, and every model passed at least one seed.
-- Pass counts by seed: seed 0: 46/46 (the official snapshot), seed 1: 40/46,
-  seed 2: 42/46, seed 3: 44/46, seed 4: 36/46.
-- The 13 models that failed at least one seed were M08–M13, M15, M16, M26, M33,
-  M39, M40, and M41. All their failures were `max_action_share` (12 models, 21
-  model-seeds) and/or `distinct_actions` (M08–M11, 5 model-seeds); M13 failed
-  `preference_gain` on seed 4 only (1 model-seed). No model ever failed the EFE
-  recomputation check.
-- Across all 230 model-seeds the distinct-action histogram was 1 action: 5,
-  2 actions: 135, 3 actions: 90; mean distinct actions 2.370, mean normalized
-  action entropy 0.674, mean preference gain 1.378, mean chosen information gain
-  0.277.
-- Section pass rates ranged from 0.675 (`The Company That Learns`, 2/8 models
-  passing all seeds) to 1.0 (`Intelligence Gets Physical`, 5/5). Full per-seed
+- 230 of 230 model-seeds passed all four gates (100.0%); 46 of 46 models passed
+  all five seeds, and every model passed at least one seed. No model failed any gate
+  on any seed.
+- Pass counts by seed: seed 0: 46/46, seed 1: 46/46, seed 2: 46/46, seed 3: 46/46, seed 4: 46/46.
+- Across all 230 model-seeds the distinct-action histogram was 1 action: 0,
+  2 actions: 115, 3 actions: 115; mean distinct actions 2.500, mean normalized
+  action entropy 0.723, mean preference gain 1.053, mean chosen information gain
+  0.221.
+- Section pass rates are 1.0 for all six section groups (all models pass every seed). Full per-seed
   and per-group detail is in `multiseed`.
 
 **Sensitivity (seed 0).** Baseline passes all 184 model-gates (46 models × 4).
-`c_scale_0.5`, `c_scale_1.5`, `b_mix_uniform_0.2`, and `gamma_32` preserve all
-184 gates and all 46 models. `a_mix_uniform_0.2` is the most disruptive condition
-(−5 gates; 41/46 models preserve all gates), followed by `d_mix_uniform_0.3` and
-`gamma_8` (−1 gate each; 45/46 models). Every gate loss is `max_action_share`;
-`distinct_actions`, `preference_gain`, and `efe_recomputed` are never lost under
-these perturbations. The five `a_mix_uniform_0.2` losses are M09, M11, M20, M37,
-and M42; M11 also loses `max_action_share` under `d_mix_uniform_0.3`, and M37
-under `gamma_8`.
 
-Mean shifts mirror the intended mechanism: halving/doubling `C` salience moves
-mean preference gain by −0.423/+0.425 with no gate loss; `a_mix_uniform_0.2`
-lowers mean preference gain by 0.224 and mean action entropy by 0.043;
-`d_mix_uniform_0.3` lowers mean preference gain by 0.130. The top fragility
-screen entries are M20, M37, M42, M11, and M09 (each losing one gate under
-sensor noise), while M38 shifts preference gain substantially (mean absolute
-delta 0.331) without losing a gate.
+| Condition | Gates passed / 184 | Models preserving all | Failing models |
+| --- | ---: | ---: | --- |
+| `baseline` | 184 | 46/46 | none |
+| `c_scale_0.5` | 183 | 45/46 | M01 |
+| `c_scale_1.5` | 182 | 45/46 | M06 |
+| `b_mix_uniform_0.2` | 183 | 45/46 | M17 |
+| `a_mix_uniform_0.2` | 176 | 39/46 | M06, M09, M10, M14, M37, M41, M42 |
+| `d_mix_uniform_0.3` | 182 | 44/46 | M14, M41 |
+| `gamma_8` | 184 | 46/46 | none |
+| `gamma_32` | 183 | 45/46 | M06 |
 
-**Paired v1 vs v2 (n = 46).**
+The worst condition is `a_mix_uniform_0.2` (−8 gates; 39/46 models preserve all): M06 (distinct actions, max action share); M09 (max action share); M10 (preference gain); M14 (preference gain); M37 (preference gain); M41 (preference gain); M42 (max action share). Other losses: `c_scale_0.5`: M01 (max action share); `c_scale_1.5`: M06 (distinct actions, max action share); `b_mix_uniform_0.2`: M17 (preference gain); `d_mix_uniform_0.3`: M14 (preference gain); M41 (preference gain); `gamma_32`: M06 (max action share). No condition loses an EFE-consistency check (`efe_recomputed` = 0 across all conditions).
 
-- Gate pass: 7/46 baseline → 46/46 refined; transitions 39 fail→pass, 0
-  pass→fail, 7 both-pass, 0 both-fail. Exploratory exact McNemar p = 3.6e-12.
-- Distinct actions +1.087 (bootstrap 95% CI 0.913 to 1.261; 39 positive, 7 zero,
-  0 negative), normalized action entropy +0.589 (0.519 to 0.658; 45/1/0), and
-  maximum action share −0.362 (−0.405 to −0.318; 0/2/44).
-- Mean chosen information gain +0.0748 (0.0567 to 0.0925; 39/0/7), while mean
-  chosen expected utility fell −0.435 (−0.532 to −0.343; 3/0/43) and preference
-  gain fell −0.287 (−0.386 to −0.195; 8/0/38). Refined preference gain remained
-  positive for all 46 models at seed 0, but the margin is smaller.
-- Belief entropy reduction moved −0.193 (−0.305 to −0.071; 11/0/35) and mean
-  normalized policy entropy moved −0.0615 (−0.131 to +0.0064; 23/0/23), the only
-  interval that includes zero.
-- Descriptive standardized paired effects ranged from −2.42 (`max_action_share`)
-  to +2.38 (`action_entropy_normalized`) in absolute magnitude; see
+Mean preference gain moves from 0.656 at baseline to 0.321 under halved C and 0.972 under 1.5× C; `a_mix_uniform_0.2` lowers mean preference gain to 0.424 and mean action entropy to 0.728. The top fragility-screen entries are M06 (2 max gates lost), M09 (1 max gates lost), M42 (1 max gates lost), M01 (1 max gates lost), M41 (1 max gates lost).
+
+**Paired v1 vs v4.0.0 (n = 46).**
+
+- Gate pass: 7/46 baseline → 46/46 refined; transitions 39 fail→pass, 0 pass→fail, 7 both-pass, 0 both-fail. Exploratory exact McNemar p = 3.6e-12.
+- Distinct actions: +1.348 → +2.565 (diff +1.217, bootstrap 95% CI +1.022 to +1.413).
+- Normalized action entropy: +0.154 → +0.753 (diff +0.600, bootstrap 95% CI +0.520 to +0.676).
+- Maximum action share: +0.919 → +0.557 (diff -0.362, bootstrap 95% CI -0.412 to -0.308).
+- Mean chosen information gain: +0.218 → +0.221 (diff +0.003, bootstrap 95% CI -0.021 to +0.028).
+- Mean chosen expected utility: +1.097 → +0.505 (diff -0.592, bootstrap 95% CI -0.695 to -0.491).
+- Preference gain: +1.128 → +0.656 (diff -0.472, bootstrap 95% CI -0.589 to -0.352).
+- Belief entropy reduction: +0.170 → -0.161 (diff -0.331, bootstrap 95% CI -0.440 to -0.217).
+- Mean normalized policy entropy: +0.348 → +0.382 (diff +0.034, bootstrap 95% CI -0.046 to +0.112).
+- Descriptive standardized paired effects ranged from -2.00 (max_action_share) to +2.33 (gate_pass); see
   `paired_analysis.metrics` for every interval, sign count, and effect.
 
-## 8. How the v3 paper and catalog should cite this
+## 8. How the v4.0.0 paper and catalog should cite this
 
 - Cite the multi-seed result as seed stability of an illustrative model set, e.g.
   "across five seeds, X of 46 models passed every Active Inference gate; the
