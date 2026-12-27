@@ -693,6 +693,25 @@ def write_worked_examples(
     return documents, summary
 
 
+def _matches_recomputation(saved: Any, fresh: Any) -> bool:
+    """Allow only floating-point roundoff across platform math libraries."""
+    if type(saved) is not type(fresh):
+        return False
+    if isinstance(saved, float):
+        # log/exp and subsequent sums can differ in their last bits. Keep
+        # this far below the 1e-9 decomposition and 1e-5 PyMDP checks.
+        return math.isfinite(saved) and math.isclose(saved, fresh, rel_tol=1e-13, abs_tol=1e-14)
+    if isinstance(saved, dict):
+        return saved.keys() == fresh.keys() and all(
+            _matches_recomputation(value, fresh[key]) for key, value in saved.items()
+        )
+    if isinstance(saved, list):
+        return len(saved) == len(fresh) and all(
+            _matches_recomputation(a, b) for a, b in zip(saved, fresh, strict=True)
+        )
+    return saved == fresh
+
+
 def check_worked_examples(
     codes: Iterable[str],
     *,
@@ -718,7 +737,7 @@ def check_worked_examples(
         except json.JSONDecodeError as exc:
             errors.append(f"{code}: invalid JSON in {path}: {exc}")
             continue
-        if committed != documents[code]:
+        if not _matches_recomputation(committed, documents[code]):
             errors.append(f"{code}: {path} differs from fresh recomputation")
     if not summary_out.exists():
         errors.append(f"missing summary {summary_out}")
@@ -735,7 +754,7 @@ def check_worked_examples(
     fresh_comparable = {
         key: value for key, value in fresh_summary.items() if key != "generated_at"
     }
-    if committed_comparable != fresh_comparable:
+    if not _matches_recomputation(committed_comparable, fresh_comparable):
         errors.append(f"{summary_out} differs from fresh recomputation (excluding generated_at)")
     return errors
 
