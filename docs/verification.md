@@ -488,7 +488,7 @@ review.
 
 - **`tests`** — `ubuntu-latest`, matrix Python `3.12` and `3.14`, `astral-sh/setup-uv`,
   `uv sync --frozen --extra dev`, `uv run --frozen ruff check src scripts tests`,
-  installs Pandoc and Poppler before `uv run --frozen pytest`, then `scripts/build_repo.py --check` and
+  installs checksum-verified Pandoc 3.15 and Poppler before `uv run --frozen pytest`, then `scripts/build_repo.py --check` and
   `scripts/build_paper.py --check` (generated catalog and paper manifest), then
   runs `scripts/audit_release.py`. No `GNN_HOME`
   is provided; these are the hermetic unit/integration tests plus the release

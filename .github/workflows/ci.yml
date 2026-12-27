@@ -35,7 +35,15 @@ jobs:
         run: uv run --frozen ruff check src scripts tests
 
       - name: Install paper and audit tools
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq pandoc poppler-utils
+        working-directory: ${{ runner.temp }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          # Ubuntu's packaged Pandoc lacks --math-method=mathml.
+          curl --fail --location --retry 3 --output pandoc.deb https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-1-amd64.deb
+          echo '8cb01c687bb34322bbd52e8f159ef91132cba729030f047ffcb4a9cc8b2f35e4  pandoc.deb' | sha256sum --check -
+          dpkg-deb --extract pandoc.deb pandoc
+          echo "$RUNNER_TEMP/pandoc/usr/bin" >> "$GITHUB_PATH"
 
       - name: Run unit tests
         run: uv run --frozen pytest
