@@ -34,6 +34,9 @@ jobs:
       - name: Lint with ruff
         run: uv run --frozen ruff check src scripts tests
 
+      - name: Install paper and audit tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq pandoc poppler-utils
+
       - name: Run unit tests
         run: uv run --frozen pytest
 
@@ -41,9 +44,6 @@ jobs:
         run: |
           uv run --frozen python scripts/build_repo.py --check
           uv run --frozen python scripts/build_paper.py --check
-
-      - name: Install Poppler utilities
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
 
       - name: Independent release audit (hash, value, and layout invariants)
         run: uv run --frozen python scripts/audit_release.py
@@ -68,12 +68,12 @@ jobs:
           enable-cache: true
 
       # GNN version 2026.12.16 (pyproject version 2026.12.16; git describe
-      # v2026.12.16-64-ge218900b5). Pinned to the full commit SHA of the
+      # v2026.12.16-64-g7a3ac3293). Pinned to the full commit SHA of the
       # Generalized_Notation_Notation checkout verified on the development host.
       - name: Clone pinned GNN checkout
         run: |
           git clone https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git "$GITHUB_WORKSPACE/Generalized_Notation_Notation"
-          git -C "$GITHUB_WORKSPACE/Generalized_Notation_Notation" checkout --detach e218900b5a9950947a1a50b26655b19c6347f6e9
+          git -C "$GITHUB_WORKSPACE/Generalized_Notation_Notation" checkout --detach 7a3ac3293aa119456ed2262b798dc90c23cdb826
 
       - name: Install GNN frozen environment
         working-directory: Generalized_Notation_Notation

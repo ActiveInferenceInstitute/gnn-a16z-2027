@@ -40,7 +40,7 @@ PY="$GNN_HOME/.venv/bin/python"
 ```
 
 The CI `gnn-validation` job pins the GNN checkout to the full commit SHA
-`e218900b5a9950947a1a50b26655b19c6347f6e9` (GNN version `2026.12.16`), pins
+`7a3ac3293aa119456ed2262b798dc90c23cdb826` (GNN version `2026.12.16`), pins
 `uv` 0.13.6 (required by GNN's `uv.toml`, `>=0.13.6,<0.14`), installs the frozen
 GNN environment with `uv sync --frozen --python 3.14` inside the GNN checkout,
 and runs `scripts/validate_repo.py --gnn --verbose` with the GNN venv Python.
@@ -488,14 +488,14 @@ review.
 
 - **`tests`** — `ubuntu-latest`, matrix Python `3.12` and `3.14`, `astral-sh/setup-uv`,
   `uv sync --frozen --extra dev`, `uv run --frozen ruff check src scripts tests`,
-  `uv run --frozen pytest`, then `scripts/build_repo.py --check` and
+  installs Pandoc and Poppler before `uv run --frozen pytest`, then `scripts/build_repo.py --check` and
   `scripts/build_paper.py --check` (generated catalog and paper manifest), then
-  installs Poppler utilities and runs `scripts/audit_release.py`. No `GNN_HOME`
+  runs `scripts/audit_release.py`. No `GNN_HOME`
   is provided; these are the hermetic unit/integration tests plus the release
   audit over committed artifacts.
 - **`gnn-validation`** — `ubuntu-latest`, `uv` and Python `3.14`; clones
   `ActiveInferenceInstitute/Generalized_Notation_Notation` at the pinned full SHA
-  `e218900b5a9950947a1a50b26655b19c6347f6e9` (GNN version `2026.12.16`), runs
+  `7a3ac3293aa119456ed2262b798dc90c23cdb826` (GNN version `2026.12.16`), runs
   `uv sync --frozen --python 3.14` inside the GNN checkout, then runs:
   ```sh
   GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation"

@@ -612,3 +612,20 @@ def test_committed_worked_example_evidence_matches_recomputation():
     assert math.isclose(sum(m01["t0"]["actions"][0]["expected_utility_terms"]), m01["t0"]["actions"][0]["expected_utility"], abs_tol=1e-9)
     assert math.isclose(sum(m01["t1"]["posterior_q1"]), 1.0, abs_tol=1e-9)
     assert summary["max_abs_t1_belief_error"] <= builder.TOLERANCE
+
+
+def test_recomputation_limits_roundoff_to_finite_floats():
+    matches = load_builder()._matches_recomputation
+    saved = {"values": [0.25, 1, True]}
+    assert matches(saved, {"values": [math.nextafter(0.25, 1.0), 1, True]})
+    for changed in (
+        [0.250000000001, 1, True],
+        [math.inf, 1, True],
+        [math.nan, 1, True],
+        [0.25, True, True],
+        [0.25, 1, 1],
+        [0.25, 1],
+    ):
+        assert not matches(saved, {"values": changed})
+    assert not matches(saved, {**saved, "extra": 0})
+    assert not matches(math.inf, math.inf)
