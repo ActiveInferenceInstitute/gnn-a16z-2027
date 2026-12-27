@@ -498,7 +498,7 @@ review.
   `7a3ac3293aa119456ed2262b798dc90c23cdb826` (GNN version `2026.12.16`), runs
   `uv sync --frozen --python 3.14` inside the GNN checkout, then runs:
   ```sh
-  GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation"
+  export GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation"
   PYTHONPATH=src "$GNN_HOME/.venv/bin/python" scripts/validate_repo.py --gnn --verbose
   PYTHONPATH=src "$GNN_HOME/.venv/bin/python" scripts/score_active_inference.py --all --thresholds
   ```

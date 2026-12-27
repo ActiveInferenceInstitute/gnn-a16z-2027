@@ -81,10 +81,10 @@ jobs:
 
       - name: Validate sections and models with GNN
         run: |
-          GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation"
+          export GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation"
           PYTHONPATH=src "$GNN_HOME/.venv/bin/python" scripts/validate_repo.py --gnn --verbose
 
       - name: Score Active Inference criteria with the live GNN parser and PyMDP
         run: |
-          GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation"
+          export GNN_HOME="$GITHUB_WORKSPACE/Generalized_Notation_Notation"
           PYTHONPATH=src "$GNN_HOME/.venv/bin/python" scripts/score_active_inference.py --all --thresholds
