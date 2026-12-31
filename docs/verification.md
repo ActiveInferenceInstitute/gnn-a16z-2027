@@ -483,8 +483,9 @@ review.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on `push`, `pull_request`, and
-`workflow_dispatch`:
+`.github/workflows/ci.yml` runs on pushes to `main`, `pull_request`, and
+`workflow_dispatch`, with superseded runs on the same ref cancelled by
+`concurrency`:
 
 - **`tests`** — `ubuntu-latest`, matrix Python `3.12` and `3.14`, `astral-sh/setup-uv`,
   `uv sync --frozen --extra dev`, `uv run --frozen ruff check src scripts tests`,
@@ -513,8 +514,9 @@ provenance/rendered scripts, evidence, interoperability, figures, graphical
 abstract plates, manuscript manifest/output hashes, PDF page order/layout/links,
 and required docs (`--root` and `--json` available; see `--help`). It requires
 the Poppler tools and is intended for the integrated repository, not partial
-branches. The CI workflow runs the unit-test + audit job and the live-GNN
-validation/scoring job on every push and pull request.
+branches. The CI workflow runs the unit-test + audit job (with a 20-minute
+timeout) and the live-GNN validation/scoring job on every push to `main`, every
+pull request, and on demand via `workflow_dispatch`.
 
 ## Green is not proof
 
