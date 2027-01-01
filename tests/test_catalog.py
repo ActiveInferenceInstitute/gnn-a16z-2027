@@ -1230,7 +1230,10 @@ def _write_evidence(root: Path, ideas: list[dict]) -> tuple[dict, dict]:
     return refined_summary, baseline_summary
 
 
-def _write_figures(root: Path, numbers: range | list[int] = range(1, 47)) -> None:
+_DEFAULT_FIGURES = range(1, 47)
+
+
+def _write_figures(root: Path, numbers: range | list[int] = _DEFAULT_FIGURES) -> None:
     model_dir = root / "manuscript" / "figures" / "models"
     model_pdf_dir = root / "manuscript" / "figures" / "models_pdf"
     model_dir.mkdir(parents=True, exist_ok=True)
