@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "commit": "4978b9877e0c9e0270f9bfce8a1f2c058ca2f467",
+    "measured_at": "2027-01-01"
+  },
+  "default_branch": "main",
+  "repo": "ActiveInferenceInstitute/gnn-a16z-2027",
+  "schema": "aii-readiness/v1",
+  "standard_version": "1.1.0",
+  "tier": "python-library",
+  "waivers": []
+}
