@@ -1,0 +1,14 @@
+{
+  "anchors": [
+    "pyproject.toml",
+    "CITATION.cff",
+    ".zenodo.json",
+    "codemeta.json",
+    "README.md"
+  ],
+  "mode": "snapshot",
+  "rationale": "Calendar snapshot of the reviewed repository state while preserving the published v6.0.0 package, Zenodo version DOI 10.5281/zenodo.25648136, codemeta, and 398-page manuscript boundary. Model specifications and archived release identifiers remain unchanged.",
+  "repository": "ActiveInferenceInstitute/gnn-a16z-2027",
+  "schema": 1,
+  "tag": "v2027.01.01"
+}
