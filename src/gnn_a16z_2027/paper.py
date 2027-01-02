@@ -49,12 +49,50 @@ from .formalisms import (
     render_entry_markdown,
     render_formalisms_latex,
 )
+
+# Preserve the paper module’s public and private helper imports for callers.
+from .paper_render import _assemble_semantic_markdown as _assemble_semantic_markdown
+from .paper_render import _bookmark_label as _bookmark_label
+from .paper_render import _build_env as _build_env
+from .paper_render import _compile_pdf as _compile_pdf
+from .paper_render import _find_pdf_engine as _find_pdf_engine
+from .paper_render import _html_header as _html_header
+from .paper_render import _latex_graphical_abstract_pages as _latex_graphical_abstract_pages
+from .paper_render import _polish_cited_markdown as _polish_cited_markdown
+from .paper_render import _postprocess_tex as _postprocess_tex
+from .paper_render import _render_variant as _render_variant
+from .paper_render import _replace_markers as _replace_markers
+from .paper_render import _run as _run
+from .paper_render import _tool_version as _tool_version
+from .paper_render import _transform_anchors_for_latex as _transform_anchors_for_latex
+from .paper_render import _transform_headings_for_latex as _transform_headings_for_latex
+from .paper_render import _yaml_front_matter as _yaml_front_matter
 from .paper_tables import (
     TableRegistry,
     TableSpec,
     postprocess_html_tables,
     render_markdown_table,
 )
+from .paper_validation import _check_int_list as _check_int_list
+from .paper_validation import _check_int_list_range as _check_int_list_range
+from .paper_validation import _check_number_or_int as _check_number_or_int
+from .paper_validation import _check_prob_vector as _check_prob_vector
+from .paper_validation import _section_errors as _section_errors
+from .paper_validation import _validate_active_model_file as _validate_active_model_file
+from .paper_validation import _validate_ai_metrics as _validate_ai_metrics
+from .paper_validation import _validate_ai_summary as _validate_ai_summary
+from .paper_validation import _validate_evidence_summary as _validate_evidence_summary
+from .paper_validation import _validate_extracted as _validate_extracted
+from .paper_validation import _validate_interop_results as _validate_interop_results
+from .paper_validation import _validate_interop_sensitivity as _validate_interop_sensitivity
+from .paper_validation import _validate_model_summary as _validate_model_summary
+from .paper_validation import _validate_normalized_metrics as _validate_normalized_metrics
+from .paper_validation import _validate_robustness as _validate_robustness
+from .paper_validation import _validate_simulation as _validate_simulation
+from .paper_validation import _validate_state_contingency as _validate_state_contingency
+from .paper_validation import _validate_validation_report as _validate_validation_report
+from .paper_validation import _validate_worked_model as _validate_worked_model
+from .paper_validation import _validate_worked_summary as _validate_worked_summary
 from .paths import ROOT
 
 EXPECTED_MODELS = 46
@@ -5271,48 +5309,3 @@ def check_paper(
         "out_dir": str(out_dir),
         "n_complete_sections": len(data.sections) if data is not None else 0,
     }
-
-
-
-
-
-
-
-# Re-export extracted validation and rendering helpers so existing callers
-# of ``gnn_a16z_2027.paper`` keep the exact same module surface.
-from .paper_render import _assemble_semantic_markdown as _assemble_semantic_markdown
-from .paper_render import _bookmark_label as _bookmark_label
-from .paper_render import _build_env as _build_env
-from .paper_render import _compile_pdf as _compile_pdf
-from .paper_render import _find_pdf_engine as _find_pdf_engine
-from .paper_render import _html_header as _html_header
-from .paper_render import _latex_graphical_abstract_pages as _latex_graphical_abstract_pages
-from .paper_render import _polish_cited_markdown as _polish_cited_markdown
-from .paper_render import _postprocess_tex as _postprocess_tex
-from .paper_render import _render_variant as _render_variant
-from .paper_render import _replace_markers as _replace_markers
-from .paper_render import _run as _run
-from .paper_render import _tool_version as _tool_version
-from .paper_render import _transform_anchors_for_latex as _transform_anchors_for_latex
-from .paper_render import _transform_headings_for_latex as _transform_headings_for_latex
-from .paper_render import _yaml_front_matter as _yaml_front_matter  # noqa: E402
-from .paper_validation import _check_int_list as _check_int_list
-from .paper_validation import _check_int_list_range as _check_int_list_range
-from .paper_validation import _check_number_or_int as _check_number_or_int
-from .paper_validation import _check_prob_vector as _check_prob_vector
-from .paper_validation import _section_errors as _section_errors  # noqa: E402
-from .paper_validation import _validate_active_model_file as _validate_active_model_file
-from .paper_validation import _validate_ai_metrics as _validate_ai_metrics
-from .paper_validation import _validate_ai_summary as _validate_ai_summary
-from .paper_validation import _validate_evidence_summary as _validate_evidence_summary
-from .paper_validation import _validate_extracted as _validate_extracted
-from .paper_validation import _validate_interop_results as _validate_interop_results
-from .paper_validation import _validate_interop_sensitivity as _validate_interop_sensitivity
-from .paper_validation import _validate_model_summary as _validate_model_summary
-from .paper_validation import _validate_normalized_metrics as _validate_normalized_metrics
-from .paper_validation import _validate_robustness as _validate_robustness
-from .paper_validation import _validate_simulation as _validate_simulation
-from .paper_validation import _validate_state_contingency as _validate_state_contingency
-from .paper_validation import _validate_validation_report as _validate_validation_report
-from .paper_validation import _validate_worked_model as _validate_worked_model
-from .paper_validation import _validate_worked_summary as _validate_worked_summary

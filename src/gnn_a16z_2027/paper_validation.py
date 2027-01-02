@@ -1,7 +1,8 @@
 """Input validation helpers for the gnn-a16z-2027 paper builder.
 
-Extracted verbatim from :mod:`gnn_a16z_2027.paper`, which re-exports every
-function under its original name.
+Shared with :mod:`gnn_a16z_2027.paper`, which re-exports every
+function under its original name. Import the builder at call time so either
+module can be loaded first.
 """
 
 from __future__ import annotations
@@ -10,21 +11,6 @@ import math
 from typing import Any
 
 from .active_inference import validate_matrices
-from .paper import (
-    AI_CHECK_KEYS,
-    AI_THRESHOLD_KEYS,
-    NORMALIZED_PAIRED_KEYS,
-    REQUIRED_AI_COUNT_KEYS,
-    REQUIRED_AI_MODEL_KEYS,
-    REQUIRED_EVIDENCE_MODEL_KEYS,
-    REQUIRED_INTEROP_SUMMARY_KEYS,
-    REQUIRED_SENSITIVITY_CONDITIONS,
-    TODO_RE,
-    _as_float,
-    _compress_codes,
-    _find_placeholders,
-    _norm_ws,
-)
 
 
 def _section_errors(
@@ -33,6 +19,8 @@ def _section_errors(
     validator: Any | None,
     rel_path: str,
 ) -> list[str]:
+    from . import paper
+
     errs: list[str] = []
     if not isinstance(section, dict):
         return [f"{rel_path}: section.yaml is not a mapping"]
@@ -43,7 +31,7 @@ def _section_errors(
             errs.append(f"{rel_path}: schema {loc}: {err.message}")
         if len(schema_errors) > 12:
             errs.append(f"{rel_path}: ... and {len(schema_errors) - 12} more schema errors")
-    todo_hits = _find_placeholders(section)
+    todo_hits = paper._find_placeholders(section)
     if todo_hits:
         errs.append(f"{rel_path}: {len(todo_hits)} placeholder(s) remain (e.g. {todo_hits[0]})")
 
@@ -71,9 +59,9 @@ def _section_errors(
         errs.append(f"{rel_path}: source.anchor does not match corpus")
     if src.get("heading") != idea.get("source_heading"):
         errs.append(f"{rel_path}: source.heading does not match corpus")
-    excerpt = _norm_ws(src.get("excerpt", "")) if isinstance(src, dict) else ""
-    if excerpt and not TODO_RE.search(excerpt):
-        paras = [_norm_ws(p) for p in idea.get("paragraphs", [])]
+    excerpt = paper._norm_ws(src.get("excerpt", "")) if isinstance(src, dict) else ""
+    if excerpt and not paper.TODO_RE.search(excerpt):
+        paras = [paper._norm_ws(p) for p in idea.get("paragraphs", [])]
         if not any(excerpt in p for p in paras):
             errs.append(f"{rel_path}: source.excerpt is not a verbatim substring of a source paragraph")
 
@@ -144,10 +132,12 @@ def _check_int_list_range(
 
 
 def _check_prob_vector(value: Any, length: int, errs: list[str], label: str, *, tol: float = 1e-3) -> None:
+    from . import paper
+
     if not (isinstance(value, list) and len(value) == length):
         errs.append(f"{label} must be a list of {length} numbers")
         return
-    nums = [_as_float(x) for x in value]
+    nums = [paper._as_float(x) for x in value]
     if any(x is None for x in nums):
         errs.append(f"{label} must contain finite numbers")
         return
@@ -159,6 +149,8 @@ def _check_prob_vector(value: Any, length: int, errs: list[str], label: str, *, 
 
 
 def _validate_evidence_summary(data: Any, ideas: list[dict[str, Any]]) -> list[str]:
+    from . import paper
+
     prefix = "evidence/summary.json"
     errs: list[str] = []
     if not isinstance(data, dict):
@@ -173,7 +165,7 @@ def _validate_evidence_summary(data: Any, ideas: list[dict[str, Any]]) -> list[s
     planned = {idea["code"]: idea.get("planned_model_name") for idea in ideas}
     missing = [c for c in codes if c not in models]
     if missing:
-        errs.append(f"{prefix}: incomplete models; missing {len(missing)} of {len(codes)} ({_compress_codes(missing)})")
+        errs.append(f"{prefix}: incomplete models; missing {len(missing)} of {len(codes)} ({paper._compress_codes(missing)})")
     computed = {"models": len([c for c in codes if c in models]), "gnn_valid": 0, "rendered": 0, "executed": 0, "simulated": 0}
     for code in codes:
         entry = models.get(code)
@@ -181,7 +173,7 @@ def _validate_evidence_summary(data: Any, ideas: list[dict[str, Any]]) -> list[s
             if code not in missing:
                 errs.append(f"{prefix}: models.{code} is not an object")
             continue
-        for key in REQUIRED_EVIDENCE_MODEL_KEYS:
+        for key in paper.REQUIRED_EVIDENCE_MODEL_KEYS:
             if key not in entry:
                 errs.append(f"{prefix}: models.{code} missing required field '{key}'")
         for key in ("gnn_valid", "rendered", "executed", "simulation_success"):
@@ -218,6 +210,8 @@ def _validate_evidence_summary(data: Any, ideas: list[dict[str, Any]]) -> list[s
 
 
 def _validate_validation_report(data: Any, ideas: list[dict[str, Any]]) -> list[str]:
+    from . import paper
+
     prefix = "evidence/validation.json"
     errs: list[str] = []
     if not isinstance(data, dict):
@@ -243,11 +237,13 @@ def _validate_validation_report(data: Any, ideas: list[dict[str, Any]]) -> list[
         else:
             missing = [idea["code"] for idea in ideas if idea["code"] not in ideas_obj]
             if missing:
-                errs.append(f"{prefix}: ideas missing {_compress_codes(missing)}")
+                errs.append(f"{prefix}: ideas missing {paper._compress_codes(missing)}")
     return errs
 
 
 def _validate_interop_results(data: Any, ideas: list[dict[str, Any]]) -> list[str]:
+    from . import paper
+
     prefix = "evidence/interop_results.json"
     errs: list[str] = []
     if not isinstance(data, dict):
@@ -284,7 +280,7 @@ def _validate_interop_results(data: Any, ideas: list[dict[str, Any]]) -> list[st
         if isinstance(covered, list):
             missing_cov = [c for c in codes if c not in set(covered)]
             if missing_cov:
-                errs.append(f"{prefix}: coverage missing {len(missing_cov)} models ({_compress_codes(missing_cov)})")
+                errs.append(f"{prefix}: coverage missing {len(missing_cov)} models ({paper._compress_codes(missing_cov)})")
         else:
             errs.append(f"{prefix}: coverage.models_covered must be a list")
             covered = []
@@ -297,7 +293,7 @@ def _validate_interop_results(data: Any, ideas: list[dict[str, Any]]) -> list[st
     if not isinstance(summary, dict):
         errs.append(f"{prefix}: missing 'summary' object")
     else:
-        for key in REQUIRED_INTEROP_SUMMARY_KEYS:
+        for key in paper.REQUIRED_INTEROP_SUMMARY_KEYS:
             if key not in summary:
                 errs.append(f"{prefix}: summary missing required field '{key}'")
             elif key == "n_chains":
@@ -314,6 +310,8 @@ def _validate_interop_results(data: Any, ideas: list[dict[str, Any]]) -> list[st
 
 
 def _validate_interop_sensitivity(data: Any) -> list[str]:
+    from . import paper
+
     prefix = "evidence/interop_sensitivity.json"
     errs: list[str] = []
     if not isinstance(data, dict):
@@ -324,7 +322,7 @@ def _validate_interop_sensitivity(data: Any) -> list[str]:
     if not isinstance(conditions, dict):
         errs.append(f"{prefix}: missing 'conditions' object")
         conditions = {}
-    for name in REQUIRED_SENSITIVITY_CONDITIONS:
+    for name in paper.REQUIRED_SENSITIVITY_CONDITIONS:
         if name not in conditions:
             errs.append(f"{prefix}: missing condition '{name}'")
             continue
@@ -364,10 +362,12 @@ def _validate_interop_sensitivity(data: Any) -> list[str]:
 
 
 def _validate_ai_metrics(entry: Any, *, label: str, errs: list[str]) -> None:
+    from . import paper
+
     if not isinstance(entry, dict):
         errs.append(f"{label}: entry is not an object")
         return
-    for key in REQUIRED_AI_MODEL_KEYS:
+    for key in paper.REQUIRED_AI_MODEL_KEYS:
         if key not in entry:
             errs.append(f"{label}: missing required field '{key}'")
     counts = entry.get("action_counts")
@@ -403,7 +403,7 @@ def _validate_ai_metrics(entry: Any, *, label: str, errs: list[str]) -> None:
         if not isinstance(checks, dict):
             errs.append(f"{label}.checks must be an object")
         else:
-            for key in AI_CHECK_KEYS:
+            for key in paper.AI_CHECK_KEYS:
                 if key not in checks:
                     errs.append(f"{label}.checks missing '{key}'")
                 elif not isinstance(checks[key], bool):
@@ -411,6 +411,8 @@ def _validate_ai_metrics(entry: Any, *, label: str, errs: list[str]) -> None:
 
 
 def _validate_ai_summary(data: Any, ideas: list[dict[str, Any]], rel_path: str) -> list[str]:
+    from . import paper
+
     prefix = rel_path
     errs: list[str] = []
     if not isinstance(data, dict):
@@ -421,7 +423,7 @@ def _validate_ai_summary(data: Any, ideas: list[dict[str, Any]], rel_path: str) 
     if not isinstance(thresholds, dict):
         errs.append(f"{prefix}: missing 'thresholds' object")
     else:
-        for key in AI_THRESHOLD_KEYS:
+        for key in paper.AI_THRESHOLD_KEYS:
             if key not in thresholds:
                 errs.append(f"{prefix}: thresholds missing '{key}'")
             else:
@@ -430,7 +432,7 @@ def _validate_ai_summary(data: Any, ideas: list[dict[str, Any]], rel_path: str) 
     if not isinstance(counts, dict):
         errs.append(f"{prefix}: missing 'counts' object")
     else:
-        for key in REQUIRED_AI_COUNT_KEYS:
+        for key in paper.REQUIRED_AI_COUNT_KEYS:
             if key not in counts:
                 errs.append(f"{prefix}: counts missing '{key}'")
             else:
@@ -440,7 +442,7 @@ def _validate_ai_summary(data: Any, ideas: list[dict[str, Any]], rel_path: str) 
             if not isinstance(failed, dict):
                 errs.append(f"{prefix}: counts.checks_failed must be an object")
             else:
-                for key in AI_CHECK_KEYS:
+                for key in paper.AI_CHECK_KEYS:
                     if key in failed:
                         _check_number_or_int(failed[key], errs, f"{prefix}: counts.checks_failed.{key}")
     model_entries = data.get("models")
@@ -450,7 +452,7 @@ def _validate_ai_summary(data: Any, ideas: list[dict[str, Any]], rel_path: str) 
         missing = [idea["code"] for idea in ideas if idea["code"] not in model_entries]
         if missing:
             errs.append(
-                f"{prefix}: incomplete models; missing {len(missing)} of {len(ideas)} ({_compress_codes(missing)})"
+                f"{prefix}: incomplete models; missing {len(missing)} of {len(ideas)} ({paper._compress_codes(missing)})"
             )
         for idea in ideas:
             code = idea["code"]
@@ -506,6 +508,8 @@ def _validate_active_model_file(data: Any, code: str, rel_path: str) -> list[str
 
 
 def _validate_robustness(data: Any, ideas: list[dict[str, Any]]) -> list[str]:
+    from . import paper
+
     prefix = "evidence/robustness_summary.json"
     errs: list[str] = []
     if not isinstance(data, dict):
@@ -546,7 +550,7 @@ def _validate_robustness(data: Any, ideas: list[dict[str, Any]]) -> list[str]:
         else:
             missing = [c for c in codes if c not in ms_models]
             if missing:
-                errs.append(f"{prefix}: multiseed.models missing {_compress_codes(missing)}")
+                errs.append(f"{prefix}: multiseed.models missing {paper._compress_codes(missing)}")
             for code in codes:
                 entry = ms_models.get(code)
                 if not isinstance(entry, dict):
@@ -595,6 +599,8 @@ def _validate_robustness(data: Any, ideas: list[dict[str, Any]]) -> list[str]:
 
 
 def _validate_state_contingency(data: Any, ideas: list[dict[str, Any]]) -> list[str]:
+    from . import paper
+
     prefix = "evidence/state_contingency_summary.json"
     errs: list[str] = []
     if not isinstance(data, dict):
@@ -608,7 +614,7 @@ def _validate_state_contingency(data: Any, ideas: list[dict[str, Any]]) -> list[
     codes = [idea["code"] for idea in ideas]
     missing = [c for c in codes if c not in models]
     if missing:
-        errs.append(f"{prefix}: models missing {_compress_codes(missing)}")
+        errs.append(f"{prefix}: models missing {paper._compress_codes(missing)}")
     for code in codes:
         entry = models.get(code)
         if not isinstance(entry, dict):
@@ -647,6 +653,8 @@ def _validate_state_contingency(data: Any, ideas: list[dict[str, Any]]) -> list[
 
 
 def _validate_normalized_metrics(data: Any, ideas: list[dict[str, Any]]) -> list[str]:
+    from . import paper
+
     prefix = "evidence/normalized_metrics_summary.json"
     errs: list[str] = []
     if not isinstance(data, dict):
@@ -660,7 +668,7 @@ def _validate_normalized_metrics(data: Any, ideas: list[dict[str, Any]]) -> list
     codes = [idea["code"] for idea in ideas]
     missing = [c for c in codes if c not in models]
     if missing:
-        errs.append(f"{prefix}: models missing {_compress_codes(missing)}")
+        errs.append(f"{prefix}: models missing {paper._compress_codes(missing)}")
     metric_keys = ("c_min", "c_max", "c_range", "c_mean", "preference_gain_raw", "preference_gain_normalized", "chosen_eu_raw", "chosen_eu_quantile")
     for code in codes:
         entry = models.get(code)
@@ -677,7 +685,7 @@ def _validate_normalized_metrics(data: Any, ideas: list[dict[str, Any]]) -> list
                 else:
                     _check_number_or_int(block[key], errs, f"{prefix}: models.{code}.{version}.{key}")
     paired = data.get("paired") if isinstance(data.get("paired"), dict) else {}
-    for key in NORMALIZED_PAIRED_KEYS:
+    for key in paper.NORMALIZED_PAIRED_KEYS:
         block = paired.get(key)
         if not isinstance(block, dict):
             errs.append(f"{prefix}: paired missing '{key}'")
@@ -686,7 +694,7 @@ def _validate_normalized_metrics(data: Any, ideas: list[dict[str, Any]]) -> list
             if sub not in block:
                 errs.append(f"{prefix}: paired.{key} missing '{sub}'")
         ci = block.get("bootstrap_ci_95")
-        if not (isinstance(ci, list) and len(ci) == 2 and all(_as_float(x) is not None for x in ci)):
+        if not (isinstance(ci, list) and len(ci) == 2 and all(paper._as_float(x) is not None for x in ci)):
             errs.append(f"{prefix}: paired.{key}.bootstrap_ci_95 must be two finite numbers")
     decomp = data.get("decomposition") if isinstance(data.get("decomposition"), dict) else {}
     if decomp:
@@ -698,11 +706,13 @@ def _validate_normalized_metrics(data: Any, ideas: list[dict[str, Any]]) -> list
     fallback = data.get("v1_c_ranges_fallback") if isinstance(data.get("v1_c_ranges_fallback"), dict) else {}
     missing_fb = [c for c in codes if c not in fallback]
     if missing_fb:
-        errs.append(f"{prefix}: v1_c_ranges_fallback missing {_compress_codes(missing_fb)}")
+        errs.append(f"{prefix}: v1_c_ranges_fallback missing {paper._compress_codes(missing_fb)}")
     return errs
 
 
 def _validate_worked_model(data: Any, code: str, number: int, rel_path: str) -> list[str]:
+    from . import paper
+
     errs: list[str] = []
     if not isinstance(data, dict):
         return [f"{rel_path}: top-level JSON value is not an object"]
@@ -752,25 +762,25 @@ def _validate_worked_model(data: Any, code: str, number: int, rel_path: str) -> 
             if key not in row:
                 errs.append(f"{rel_path}: t0.actions[{i}] missing '{key}'")
         vec = row.get("predicted_next_state")
-        if not (isinstance(vec, list) and len(vec) == n_states and all(_as_float(x) is not None for x in vec)):
+        if not (isinstance(vec, list) and len(vec) == n_states and all(paper._as_float(x) is not None for x in vec)):
             errs.append(f"{rel_path}: t0.actions[{i}].predicted_next_state must be {n_states} finite numbers")
         vec = row.get("predicted_observation")
-        if not (isinstance(vec, list) and len(vec) == n_obs and all(_as_float(x) is not None for x in vec)):
+        if not (isinstance(vec, list) and len(vec) == n_obs and all(paper._as_float(x) is not None for x in vec)):
             errs.append(f"{rel_path}: t0.actions[{i}].predicted_observation must be {n_obs} finite numbers")
         for key in ("expected_utility", "info_gain", "neg_efe", "policy_probability", "pymdp_neg_efe", "pymdp_policy_probability"):
             _check_number_or_int(row.get(key), errs, f"{rel_path}: t0.actions[{i}].{key}")
         vec = row.get("expected_utility_terms")
-        if not (isinstance(vec, list) and len(vec) == n_obs and all(_as_float(x) is not None for x in vec)):
+        if not (isinstance(vec, list) and len(vec) == n_obs and all(paper._as_float(x) is not None for x in vec)):
             errs.append(f"{rel_path}: t0.actions[{i}].expected_utility_terms must be {n_obs} finite numbers")
         vec = row.get("info_gain_by_observation")
-        if not (isinstance(vec, list) and len(vec) == n_obs and all(_as_float(x) is not None for x in vec)):
+        if not (isinstance(vec, list) and len(vec) == n_obs and all(paper._as_float(x) is not None for x in vec)):
             errs.append(f"{rel_path}: t0.actions[{i}].info_gain_by_observation must be {n_obs} finite numbers")
         terms = row.get("info_gain_terms")
         if not (
             isinstance(terms, list)
             and len(terms) == n_states
             and all(
-                isinstance(inner, list) and len(inner) == n_obs and all(_as_float(x) is not None for x in inner)
+                isinstance(inner, list) and len(inner) == n_obs and all(paper._as_float(x) is not None for x in inner)
                 for inner in terms
             )
         ):
@@ -792,10 +802,10 @@ def _validate_worked_model(data: Any, code: str, number: int, rel_path: str) -> 
             errs.append(f"{rel_path}: t1.observation_index must be in 0..{n_obs - 1}")
         for key in ("predicted_next_state", "unnormalized_posterior", "posterior_q1", "pymdp_q1"):
             vec = t1.get(key)
-            if not (isinstance(vec, list) and len(vec) == n_states and all(_as_float(x) is not None for x in vec)):
+            if not (isinstance(vec, list) and len(vec) == n_states and all(paper._as_float(x) is not None for x in vec)):
                 errs.append(f"{rel_path}: t1.{key} must be {n_states} finite numbers")
         vec = t1.get("predicted_observation")
-        if not (isinstance(vec, list) and len(vec) == n_obs and all(_as_float(x) is not None for x in vec)):
+        if not (isinstance(vec, list) and len(vec) == n_obs and all(paper._as_float(x) is not None for x in vec)):
             errs.append(f"{rel_path}: t1.predicted_observation must be {n_obs} finite numbers")
         for key in ("predicted_observation", "posterior_q1", "pymdp_q1"):
             _check_prob_vector(t1.get(key), n_obs if key == "predicted_observation" else n_states, errs, f"{rel_path}: t1.{key}")
@@ -820,6 +830,8 @@ def _validate_worked_model(data: Any, code: str, number: int, rel_path: str) -> 
 
 
 def _validate_worked_summary(data: Any, ideas: list[dict[str, Any]]) -> list[str]:
+    from . import paper
+
     prefix = "evidence/worked_examples_summary.json"
     errs: list[str] = []
     if not isinstance(data, dict):
@@ -839,7 +851,7 @@ def _validate_worked_summary(data: Any, ideas: list[dict[str, Any]]) -> list[str
         codes = [idea["code"] for idea in ideas]
         missing = [c for c in codes if c not in per_model]
         if missing:
-            errs.append(f"{prefix}: per_model missing {_compress_codes(missing)}")
+            errs.append(f"{prefix}: per_model missing {paper._compress_codes(missing)}")
         for code in codes:
             entry = per_model.get(code)
             if not isinstance(entry, dict):
@@ -889,6 +901,8 @@ def _validate_extracted(data: Any, code: str, rel_path: str) -> tuple[list[str],
 
 
 def _validate_simulation(data: Any, code: str, rel_path: str) -> list[str]:
+    from . import paper
+
     errs: list[str] = []
     if not isinstance(data, dict):
         return [f"{rel_path}: top-level JSON value is not an object"]
@@ -921,7 +935,7 @@ def _validate_simulation(data: Any, code: str, rel_path: str) -> list[str]:
         arr = data.get(key)
         if isinstance(arr, list):
             for idx, row in enumerate(arr):
-                if not (isinstance(row, list) and len(row) == expected_len and all(_as_float(x) is not None for x in row)):
+                if not (isinstance(row, list) and len(row) == expected_len and all(paper._as_float(x) is not None for x in row)):
                     errs.append(f"{rel_path}: {key}[{idx}] must contain {expected_len} finite numbers")
                     break
     params = data.get("model_parameters")
@@ -936,12 +950,14 @@ def _validate_simulation(data: Any, code: str, rel_path: str) -> list[str]:
 
 
 def _validate_model_summary(data: Any, code: str, rel_path: str) -> list[str]:
+    from . import paper
+
     errs: list[str] = []
     if not isinstance(data, dict):
         return [f"{rel_path}: top-level JSON value is not an object"]
     if data.get("code") != code:
         errs.append(f"{rel_path}: code does not match {code}")
-    for key in REQUIRED_EVIDENCE_MODEL_KEYS + ("model_name",):
+    for key in paper.REQUIRED_EVIDENCE_MODEL_KEYS + ("model_name",):
         if key not in data:
             errs.append(f"{rel_path}: missing '{key}'")
     if "action_counts" in data:
