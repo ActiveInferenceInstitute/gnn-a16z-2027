@@ -81,13 +81,15 @@ jobs:
           python-version: "3.14"
           enable-cache: true
 
-      # GNN version 2026.12.16 (pyproject version 2026.12.16; git describe
-      # v2026.12.16-64-g7a3ac3293). Pinned to the full commit SHA of the
-      # Generalized_Notation_Notation checkout verified on the development host.
-      - name: Clone pinned GNN checkout
-        run: |
-          git clone https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git "$GITHUB_WORKSPACE/Generalized_Notation_Notation"
-          git -C "$GITHUB_WORKSPACE/Generalized_Notation_Notation" checkout --detach 7a3ac3293aa119456ed2262b798dc90c23cdb826
+      # GNN 2026.12.16, pinned to the exact source commit used for validation.
+      - name: Check out pinned GNN
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ActiveInferenceInstitute/Generalized_Notation_Notation
+          ref: 7a3ac3293aa119456ed2262b798dc90c23cdb826
+          path: Generalized_Notation_Notation
+          fetch-depth: 1
+          persist-credentials: false
 
       - name: Install GNN frozen environment
         working-directory: Generalized_Notation_Notation
