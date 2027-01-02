@@ -1,7 +1,8 @@
 """Markdown, LaTeX, HTML, and PDF rendering helpers for gnn-a16z-2027.
 
-Extracted verbatim from :mod:`gnn_a16z_2027.paper`, which re-exports every
-function under its original name.
+Shared with :mod:`gnn_a16z_2027.paper`, which re-exports every
+function under its original name. Import the builder at call time so either
+module can be loaded first.
 """
 
 from __future__ import annotations
@@ -14,36 +15,10 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from .abstracts import COVER_STEM as GRAPHICAL_ABSTRACT_COVER_STEM
 from .formalisms import FormalismRegistry
-from .paper import (
-    FORMALISM_PLACEHOLDER_RE,
-    NARRATIVE_FILES,
-    PAPER_AUTHOR,
-    PAPER_DATE,
-    PAPER_DESCRIPTION,
-    PAPER_KEYWORDS,
-    PAPER_SUBTITLE,
-    PAPER_TITLE,
-    PLACEHOLDER_RE,
-    FigureSpec,
-    PaperBuildError,
-    PaperData,
-    _norm_ws,
-    _render_placeholders,
-    _source_epoch,
-    render_figure,
-    render_formalisms_block_latex,
-    render_formalisms_block_markdown,
-    render_graphical_abstracts_front,
-    render_model_equations_latex,
-    render_model_equations_markdown,
-    render_model_index_block,
-    render_results,
-    resolve_placeholders,
-)
 from .paper_tables import (
     TableRegistry,
     render_html_table_markdown,
@@ -51,15 +26,20 @@ from .paper_tables import (
     render_markdown_table,
 )
 
+if TYPE_CHECKING:
+    from . import paper
 
-def _yaml_front_matter(data: PaperData) -> str:
+
+def _yaml_front_matter(data: paper.PaperData) -> str:
+    from . import paper
+
     lines = ["---"]
-    lines.append(f"title: {json.dumps(PAPER_TITLE, ensure_ascii=False)}")
-    lines.append(f"subtitle: {json.dumps(PAPER_SUBTITLE, ensure_ascii=False)}")
-    lines.append(f"author: {json.dumps(PAPER_AUTHOR, ensure_ascii=False)}")
+    lines.append(f"title: {json.dumps(paper.PAPER_TITLE, ensure_ascii=False)}")
+    lines.append(f"subtitle: {json.dumps(paper.PAPER_SUBTITLE, ensure_ascii=False)}")
+    lines.append(f"author: {json.dumps(paper.PAPER_AUTHOR, ensure_ascii=False)}")
     lines.append(f"date: {json.dumps(data.paper_date)}")
-    lines.append(f"description: {json.dumps(PAPER_DESCRIPTION, ensure_ascii=False)}")
-    lines.append("keywords: [" + ", ".join(json.dumps(k, ensure_ascii=False) for k in PAPER_KEYWORDS) + "]")
+    lines.append(f"description: {json.dumps(paper.PAPER_DESCRIPTION, ensure_ascii=False)}")
+    lines.append("keywords: [" + ", ".join(json.dumps(k, ensure_ascii=False) for k in paper.PAPER_KEYWORDS) + "]")
     lines.append("lang: en")
     lines.append("---")
     return "\n".join(lines) + "\n"
@@ -67,6 +47,8 @@ def _yaml_front_matter(data: PaperData) -> str:
 
 def _polish_cited_markdown(md: str) -> str:
     """Flatten citeproc's CSL div container into unnumbered anchored paragraphs."""
+    from . import paper
+
     if md.startswith("---\n"):
         end = md.find("\n---\n", 4)
         if end != -1:
@@ -98,14 +80,14 @@ def _polish_cited_markdown(md: str) -> str:
             else:
                 if ln.strip() == ":::" or ln.strip() == "":
                     if cur_text:
-                        entries.append((cur_id, _norm_ws(" ".join(cur_text))))
+                        entries.append((cur_id, paper._norm_ws(" ".join(cur_text))))
                         cur_id = None
                         cur_text = []
                 else:
                     cur_text.append(ln.strip())
             j += 1
         if cur_id is not None and cur_text:
-            entries.append((cur_id, _norm_ws(" ".join(cur_text))))
+            entries.append((cur_id, paper._norm_ws(" ".join(cur_text))))
         if not entries:
             out.append(line)
             i += 1
@@ -123,7 +105,7 @@ def _polish_cited_markdown(md: str) -> str:
     # '[[' sequence survives in the readable output.
     polished = re.sub(
         r"\[\[([^\]]+?)\]\{\.nocase\}([^\]]*?)\]\((#[^)]+)\)",
-        lambda m: f"[{_norm_ws(m.group(1) + m.group(2))}]({m.group(3)})",
+        lambda m: f"[{paper._norm_ws(m.group(1) + m.group(2))}]({m.group(3)})",
         polished,
         flags=re.S,
     )
@@ -134,7 +116,7 @@ def _polish_cited_markdown(md: str) -> str:
     )
     polished = re.sub(
         r"\[\[([^\]]+?)\]\]\((#[^)]+)\)",
-        lambda m: f"[{_norm_ws(m.group(1))}]({m.group(2)})",
+        lambda m: f"[{paper._norm_ws(m.group(1))}]({m.group(2)})",
         polished,
         flags=re.S,
     )
@@ -143,13 +125,15 @@ def _polish_cited_markdown(md: str) -> str:
 
 
 def _assemble_semantic_markdown(
-    data: PaperData,
+    data: paper.PaperData,
     ctx: dict[str, str],
     root: Path,
     tables: TableRegistry,
-    figures: dict[str, FigureSpec],
+    figures: dict[str, paper.FigureSpec],
     eqsets: dict[str, Any],
 ) -> str:
+    from . import paper
+
     parts: list[str] = []
     if data.allow_partial:
         parts.append(
@@ -157,29 +141,31 @@ def _assemble_semantic_markdown(
             f"{len(data.ideas)} model sections and was produced with `--allow-partial`; it is not "
             "the final manuscript.\n"
         )
-    for name in NARRATIVE_FILES:
+    for name in paper.NARRATIVE_FILES:
         text = (root / "manuscript" / name).read_text(encoding="utf-8")
-        rendered = _render_placeholders(text, ctx, source=name).rstrip()
+        rendered = paper._render_placeholders(text, ctx, source=name).rstrip()
         parts.append(rendered)
         if name == "00_abstract.md":
-            parts.append(render_model_index_block(data))
+            parts.append(paper.render_model_index_block(data))
         if name == "02_methods.md":
-            parts.append(render_results(data, tables, figures, eqsets).rstrip())
+            parts.append(paper.render_results(data, tables, figures, eqsets).rstrip())
     combined = "\n\n".join(p.strip() for p in parts).rstrip() + "\n"
-    if PLACEHOLDER_RE.search(combined):
-        raise PaperBuildError("Unresolved placeholder remains in combined Markdown")
+    if paper.PLACEHOLDER_RE.search(combined):
+        raise paper.PaperBuildError("Unresolved placeholder remains in combined Markdown")
     return combined
 
 
 def _replace_markers(
     body: str,
     fmt: str,
-    data: PaperData,
+    data: paper.PaperData,
     tables: TableRegistry,
-    figures: dict[str, FigureSpec],
+    figures: dict[str, paper.FigureSpec],
     registry: FormalismRegistry,
     eqsets: dict[str, Any],
 ) -> str:
+    from . import paper
+
     marker_re = re.compile(r"<!--GNN([A-Z]+):([A-Za-z0-9_.\-:]+)-->")
 
     def repl(match: re.Match[str]) -> str:
@@ -196,25 +182,25 @@ def _replace_markers(
             fig = figures.get(ident)
             if fig is None:
                 return ""
-            return "\n" + render_figure(fig, fmt) + "\n"
+            return "\n" + paper.render_figure(fig, fmt) + "\n"
         if kind == "BLOCK":
             if ident == "graphical-abstracts":
                 if fmt == "latex":
                     return ""
-                return "\n" + render_graphical_abstracts_front(data, fmt) + "\n"
+                return "\n" + paper.render_graphical_abstracts_front(data, fmt) + "\n"
             if ident == "formalisms":
                 if fmt == "latex":
-                    return "\n" + render_formalisms_block_latex(registry) + "\n"
-                return "\n" + render_formalisms_block_markdown(registry) + "\n"
+                    return "\n" + paper.render_formalisms_block_latex(registry) + "\n"
+                return "\n" + paper.render_formalisms_block_markdown(registry) + "\n"
             if ident.startswith("modeleq-"):
                 code = ident.split("-", 1)[1]
                 eqset = eqsets.get(code)
                 if eqset is None:
                     return ""
                 if fmt == "latex":
-                    return "\n" + render_model_equations_latex(eqset) + "\n"
-                return "\n" + render_model_equations_markdown(eqset) + "\n"
-        raise PaperBuildError(f"unknown generated marker {match.group(0)!r}")
+                    return "\n" + paper.render_model_equations_latex(eqset) + "\n"
+                return "\n" + paper.render_model_equations_markdown(eqset) + "\n"
+        raise paper.PaperBuildError(f"unknown generated marker {match.group(0)!r}")
 
     return marker_re.sub(repl, body)
 
@@ -257,15 +243,17 @@ def _transform_headings_for_latex(body: str) -> str:
 def _render_variant(
     body: str,
     fmt: str,
-    data: PaperData,
+    data: paper.PaperData,
     tables: TableRegistry,
-    figures: dict[str, FigureSpec],
+    figures: dict[str, paper.FigureSpec],
     registry: FormalismRegistry,
     eqsets: dict[str, Any],
 ) -> str:
+    from . import paper
+
     rendered = _replace_markers(body, fmt, data, tables, figures, registry, eqsets)
     model_eq_numbers = {f"{eq.number}" for eqset in eqsets.values() for eq in eqset.equations}
-    rendered = resolve_placeholders(rendered, registry, fmt=fmt, model_eq_numbers=model_eq_numbers)
+    rendered = paper.resolve_placeholders(rendered, registry, fmt=fmt, model_eq_numbers=model_eq_numbers)
     # Insert model anchors/labels after Pandoc citeproc so raw anchors are not
     # mangled into raw-inline HTML by the markdown writer.
     anchored_lines: list[str] = []
@@ -286,32 +274,38 @@ def _render_variant(
         rendered = _transform_anchors_for_latex(rendered)
         rendered = _transform_headings_for_latex(rendered)
     if re.search(r"<!--GNN(?:TABLE|FIG|BLOCK):", rendered):
-        raise PaperBuildError(f"unresolved generated marker remains in {fmt} variant")
-    leftover = FORMALISM_PLACEHOLDER_RE.search(rendered)
+        raise paper.PaperBuildError(f"unresolved generated marker remains in {fmt} variant")
+    leftover = paper.FORMALISM_PLACEHOLDER_RE.search(rendered)
     if leftover:
-        raise PaperBuildError(f"unresolved formalism placeholder remains in {fmt} variant: {leftover.group(0)!r}")
+        raise paper.PaperBuildError(f"unresolved formalism placeholder remains in {fmt} variant: {leftover.group(0)!r}")
     return rendered
 
 
 def _run(cmd: list[str], *, cwd: Path, env: dict[str, str] | None = None, timeout: int = 300) -> subprocess.CompletedProcess[str]:
+    from . import paper
+
     try:
         return subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, env=env, timeout=timeout)
     except FileNotFoundError as exc:
-        raise PaperBuildError(f"required executable not found: {cmd[0]}") from exc
+        raise paper.PaperBuildError(f"required executable not found: {cmd[0]}") from exc
     except subprocess.TimeoutExpired as exc:
-        raise PaperBuildError(f"command timed out: {' '.join(cmd)}") from exc
+        raise paper.PaperBuildError(f"command timed out: {' '.join(cmd)}") from exc
 
 
 def _build_env(paper_date: str) -> dict[str, str]:
+    from . import paper
+
     env = os.environ.copy()
-    env["SOURCE_DATE_EPOCH"] = _source_epoch(paper_date)
+    env["SOURCE_DATE_EPOCH"] = paper._source_epoch(paper_date)
     env.setdefault("JAX_PLATFORMS", "cpu")
     return env
 
 
 def _bookmark_label(text: Any) -> str:
     """ASCII-safe bookmark text without TeX-active characters."""
-    cleaned = _norm_ws(text)
+    from . import paper
+
+    cleaned = paper._norm_ws(text)
     out = []
     for ch in cleaned:
         if ch.isascii() and (ch.isalnum() or ch in " .,:;()-_/+"):
@@ -326,7 +320,7 @@ def _bookmark_label(text: Any) -> str:
     return value or "Model"
 
 
-def _latex_graphical_abstract_pages(data: PaperData) -> str:
+def _latex_graphical_abstract_pages(data: paper.PaperData) -> str:
     """Raw LaTeX pages: cover graphical abstract (p. 1) + 46 idea plates (pp. 2-47)."""
     cover_pdf = f"figures/{GRAPHICAL_ABSTRACT_COVER_STEM}.pdf"
     lines: list[str] = [
@@ -356,9 +350,11 @@ def _latex_graphical_abstract_pages(data: PaperData) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _postprocess_tex(tex: str, data: PaperData | None = None) -> str:
+def _postprocess_tex(tex: str, data: paper.PaperData | None = None) -> str:
     # Pandoc emits hidelinks after header-includes; strip it so the preamble's
     # dark-red hyperref package options are the only active link policy.
+    from . import paper
+
     tex = re.sub(r"\n?\s*hidelinks,?\n?", "\n", tex)
     if data is not None:
         # Replace the standard title page with the cover graphical abstract
@@ -371,7 +367,7 @@ def _postprocess_tex(tex: str, data: PaperData | None = None) -> str:
             count=1,
         )
         if count != 1:
-            raise PaperBuildError("Could not locate \\maketitle in generated LaTeX to insert graphical abstracts")
+            raise paper.PaperBuildError("Could not locate \\maketitle in generated LaTeX to insert graphical abstracts")
     else:
         # Legacy fallback (used only when no PaperData is supplied).
         tex = re.sub(r"(?m)^\\maketitle\s*$", "\\\\maketitle\n\\\\clearpage", tex, count=1)
@@ -397,15 +393,17 @@ def _tool_version(cmd: list[str]) -> str | None:
 
 
 def _html_header(css_text: str) -> str:
+    from . import paper
+
     meta = [
-        f'<meta name="description" content="{html_lib.escape(PAPER_DESCRIPTION)}">',
-        f'<meta name="author" content="{html_lib.escape(PAPER_AUTHOR)}">',
-        f'<meta name="keywords" content="{html_lib.escape(", ".join(PAPER_KEYWORDS))}">',
-        f'<meta name="dcterms.date" content="{PAPER_DATE}">',
-        f'<meta name="citation_title" content="{html_lib.escape(PAPER_TITLE)}">',
-        f'<meta name="citation_author" content="{html_lib.escape(PAPER_AUTHOR)}">',
-        f'<meta name="citation_publication_date" content="{PAPER_DATE}">',
-        f'<meta name="citation_keywords" content="{html_lib.escape(", ".join(PAPER_KEYWORDS))}">',
+        f'<meta name="description" content="{html_lib.escape(paper.PAPER_DESCRIPTION)}">',
+        f'<meta name="author" content="{html_lib.escape(paper.PAPER_AUTHOR)}">',
+        f'<meta name="keywords" content="{html_lib.escape(", ".join(paper.PAPER_KEYWORDS))}">',
+        f'<meta name="dcterms.date" content="{paper.PAPER_DATE}">',
+        f'<meta name="citation_title" content="{html_lib.escape(paper.PAPER_TITLE)}">',
+        f'<meta name="citation_author" content="{html_lib.escape(paper.PAPER_AUTHOR)}">',
+        f'<meta name="citation_publication_date" content="{paper.PAPER_DATE}">',
+        f'<meta name="citation_keywords" content="{html_lib.escape(", ".join(paper.PAPER_KEYWORDS))}">',
     ]
     return "\n".join(meta) + "\n<style>\n" + css_text + "\n</style>\n"
 
@@ -416,9 +414,11 @@ def _compile_pdf(
     paper_date: str,
     figures_dir: Path | None = None,
 ) -> str:
+    from . import paper
+
     engine = _find_pdf_engine()
     if engine is None:
-        raise PaperBuildError(
+        raise paper.PaperBuildError(
             "No LaTeX PDF engine found (looked for tectonic, xelatex, pdflatex). "
             "Install one or pass --skip-pdf."
         )
@@ -447,19 +447,19 @@ def _compile_pdf(
                 outputs.extend([proc2.stdout, proc2.stderr])
                 proc = proc2
         else:
-            raise PaperBuildError(f"Unsupported PDF engine: {engine_name}")
+            raise paper.PaperBuildError(f"Unsupported PDF engine: {engine_name}")
         combined = "\n".join(outputs)
         if proc.returncode != 0:
             tail = combined.strip()[-2500:]
-            raise PaperBuildError(f"{engine_name} failed to compile the LaTeX manuscript:\n{tail}")
+            raise paper.PaperBuildError(f"{engine_name} failed to compile the LaTeX manuscript:\n{tail}")
         if "Missing character:" in combined and "There is no" in combined:
             bad_lines = [ln for ln in combined.splitlines() if "Missing character" in ln][:10]
-            raise PaperBuildError(
+            raise paper.PaperBuildError(
                 f"{engine_name} reported missing glyphs while compiling the manuscript:\n" + "\n".join(bad_lines)
             )
         produced = tmpdir / (local_tex.stem + ".pdf")
         if not produced.exists() or produced.stat().st_size == 0:
-            raise PaperBuildError(f"{engine_name} did not produce a PDF file")
+            raise paper.PaperBuildError(f"{engine_name} did not produce a PDF file")
         pdf_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(produced, pdf_path)
     return engine_name
